@@ -1435,80 +1435,32 @@ u32 FarmingTutorialWorld::vfunc_48(i32 kind)
     return data.palette_cache.ResourceCount() - 1;
 }
 
+MapTerrainView FarmingTutorialWorld::GetMapTerrain(u32 map_id)
+{
+    if (map_id > MAP_LAKE_MINE_FLOOR_255)
+        return MapTerrainView(nullptr, nullptr, 0, 0);
+    GameSceneWorldMap * current = data.map.value;
+    u32 current_map = current->map;
+    u32 data_id = current_map == map_id
+        ? current->map_data_id : SelectMapDataId(map_id, 1, 0, 0, 0);
+    MapData const * descriptor = GetMapData(data_id);
+    u32 width = descriptor->width;
+    u32 height = descriptor->height;
+    if (current_map == map_id) {
+        GameSceneWorldMap * active = data.map.value;
+        // The native active-map path performs this lookup before reading its grid.
+        GetMapData(active->map_data_id);
+        u8 const * indices = nullptr;
+        FieldRenderTileAttributes const * attributes = active->tile_attributes;
+        return MapTerrainView(attributes, indices, width, height);
+    }
+    u8 const * indices = static_cast<u8 const *>(descriptor->terrain_map);
+    FieldRenderTileAttributes const * attributes =
+        static_cast<FieldRenderTileAttributes const *>(descriptor->terrain_data);
+    return MapTerrainView(attributes, indices, width, height);
+}
+
 asm_unified(
-    "thumb_func_start GetMapTerrain__20FarmingTutorialWorldUi\n"
-    "GetMapTerrain__20FarmingTutorialWorldUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #4\n"
-    "adds r5, r0, #0\n"
-    "mov sb, r1\n"
-    "adds r4, r2, #0\n"
-    "ldr r0, .Lfarming_tutorial_world_0cd0\n"
-    "cmp r4, r0\n"
-    "bls .Lfarming_tutorial_world_0cd4\n"
-    "movs r0, #0\n"
-    "str r0, [r5]\n"
-    "str r0, [r5, #4]\n"
-    "strh r0, [r5, #8]\n"
-    "b .Lfarming_tutorial_world_0d26\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0cd0: .word 0x233\n"
-    ".Lfarming_tutorial_world_0cd4:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1, #4]\n"
-    "ldr r7, [r0]\n"
-    "cmp r7, r4\n"
-    "bne .Lfarming_tutorial_world_0ce2\n"
-    "ldr r0, [r0, #4]\n"
-    "b .Lfarming_tutorial_world_0cf2\n"
-    ".Lfarming_tutorial_world_0ce2:\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #1\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl SelectMapDataId\n"
-    ".Lfarming_tutorial_world_0cf2:\n"
-    "bl GetMapData\n"
-    "ldrh r6, [r0, #0x20]\n"
-    "ldrh r1, [r0, #0x22]\n"
-    "mov r8, r1\n"
-    "cmp r7, r4\n"
-    "bne .Lfarming_tutorial_world_0d1a\n"
-    "mov r0, sb\n"
-    "ldr r4, [r0, #4]\n"
-    "ldr r0, [r4, #4]\n"
-    "bl GetMapData\n"
-    "movs r1, #0\n"
-    "ldr r0, [r4, #0x2c]\n"
-    "str r0, [r5]\n"
-    "str r1, [r5, #4]\n"
-    "strh r6, [r5, #8]\n"
-    "mov r1, r8\n"
-    "strh r1, [r5, #0xa]\n"
-    "b .Lfarming_tutorial_world_0d28\n"
-    ".Lfarming_tutorial_world_0d1a:\n"
-    "ldr r1, [r0, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "str r0, [r5]\n"
-    "str r1, [r5, #4]\n"
-    "strh r6, [r5, #8]\n"
-    "mov r0, r8\n"
-    ".Lfarming_tutorial_world_0d26:\n"
-    "strh r0, [r5, #0xa]\n"
-    ".Lfarming_tutorial_world_0d28:\n"
-    "adds r0, r5, #0\n"
-    "add sp, #4\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
     "thumb_func_start CreateFarmingTutorialWorld\n"
     "CreateFarmingTutorialWorld:\n"
     "push {r4, lr}\n"

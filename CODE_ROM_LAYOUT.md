@@ -1,3 +1,7 @@
+## 教学世界地形查询的原生边界（2026-11-29）
+
+FarmingTutorialWorld::GetMapTerrain四版共用C++实现，保持原136字节代码及常量池跨度。直接属性网格和字节索引网格分别以已有MapTerrainView构造，保留原返回对象ABI、当前地图及范围判断。原生工厂保留其所需Thumb入口；没有固定长度、填充、子section或地址补正。四版完整对象及默认ROM与baserom匹配，统计见[进度](PROGRESS.md)。
+
 ## 精灵渲染器析构的原生边界（2026-11-29）
 
 ResourceSpriteRenderer析构四版同步恢复，保持原280字节函数及常量池范围。存储对象的句柄遍历、缓存节点及池所有者按真实成员生命周期生成，删除地区重复析构及独立空宏块；后继LoadResourceSprite仍保留原生汇编和所需Thumb入口对齐。没有新增布局字段、填充、固定地址或链接子项。四版相关完整对象及默认ROM匹配，统计见[进度](PROGRESS.md)。
