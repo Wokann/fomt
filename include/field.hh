@@ -78,9 +78,12 @@ struct Field
 
     FieldPlot const * TryPlotAt(i32 x, i32 y) const
     {
+        FieldPlot const * plot;
         if (Contains(x, y))
-            return &PlotAt(x, y);
-        return nullptr;
+            plot = &PlotAt(x, y);
+        else
+            plot = nullptr;
+        return plot;
     }
 
     FieldPlotRenderData const * PlotRenderDataAt(i32 x, i32 y) const

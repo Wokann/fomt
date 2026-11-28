@@ -149,7 +149,7 @@ struct GameSceneWorld : GameObject {
     virtual bool DigMineSoil(Location const & location, u32 & item_code);
     virtual bool BreakMineRock(Location const & location, u32 & item_code);
     virtual bool UseAxeAtLocation(Location const & location, u32 level);
-    virtual bool vfunc_D4(Location const & location) asm("func_0801D23C");
+    virtual bool UseSickleAtLocation(Location const & location);
     virtual u32 vfunc_D8(Location const & location) asm("func_0801D3FC");
     virtual void vfunc_DC(Location const & location, i32 id) asm("func_0801D4E0");
     virtual void vfunc_E0(Location const & location, RucksackItem & output) asm("func_0801D5BC");

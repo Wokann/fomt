@@ -1,3 +1,7 @@
+## 镰刀地块及地图引用（2026-11-29）
+
+镰刀入口正常调用既有农田查询、Barn::AddStoredBushels、精灵所有者与RefreshFieldPlotTiles，按Field真实宽度及双图块行距计算相邻格。入口改为UseSickleAtLocation的普通C++符号，虚表槽位保持。借用查询签名和边界条件不变；三个完整对象与四版默认ROM通过各自baserom逐字节及SHA-1比较。未匹配的地表命中助手保留原汇编。
+
 ## 农田锤斧及地鼠调用关系（2026-11-29）
 
 农田工具命中通过GetLargeFieldPlotQuadrant确定原有多格障碍物左上角，正常调用ApplyHammerToFarmPlot或ApplyAxeToFarmPlot处理一格或四格。目标FieldPlot、重读后的邻居、现有地图所有者与RefreshFieldPlotTiles之间保持真实引用。锤击地鼠复用现有精灵动画资源、场景音频和农夫统计更新调用，未引入裸偏移访问。

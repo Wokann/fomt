@@ -101,7 +101,7 @@ struct GameObject : GameObjectBase
     virtual bool DigMineSoil(Location const & location, u32 & item_code) = 0;
     virtual bool BreakMineRock(Location const & location, u32 & item_code) = 0;
     virtual bool UseAxeAtLocation(Location const & location, u32 level) = 0;
-    virtual bool vfunc_D4(Location const & location) = 0;
+    virtual bool UseSickleAtLocation(Location const & location) = 0;
     virtual u32 vfunc_D8(Location const & location) = 0;
     virtual void vfunc_DC(Location const & location, i32 id) = 0;
     virtual void vfunc_E0(Location const & location, RucksackItem & output) = 0;
