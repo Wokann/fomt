@@ -145,10 +145,10 @@ struct GameSceneWorld : GameObject {
     virtual void RefreshMapTimeOfDayPalette() asm("RefreshWorldMapTimeOfDayPalette");
     virtual void vfunc_BC(GameTime const & time) asm("func_0801EAA0");
     virtual u32 vfunc_C0(Location const & location) asm("func_0801C29C");
-    virtual bool vfunc_C4(Location const & location, u32 level) asm("func_0801CA1C");
+    virtual bool UseHammerAtLocation(Location const & location, u32 level);
     virtual bool DigMineSoil(Location const & location, u32 & item_code);
     virtual bool BreakMineRock(Location const & location, u32 & item_code);
-    virtual bool vfunc_D0(Location const & location, u32 level) asm("func_0801CEFC");
+    virtual bool UseAxeAtLocation(Location const & location, u32 level);
     virtual bool vfunc_D4(Location const & location) asm("func_0801D23C");
     virtual u32 vfunc_D8(Location const & location) asm("func_0801D3FC");
     virtual void vfunc_DC(Location const & location, i32 id) asm("func_0801D4E0");
@@ -274,6 +274,11 @@ struct GameSceneFieldItemToolResult {
 
 
 EXTERN_C
+
+bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 power);
+bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 power);
+bool ApplyFieldItemToolAtLocation(GameSceneWorld & world, Location const & location,
+    i32 power, bool hammer, GameSceneFieldItemToolResult & result);
 
 bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
     GameSceneMineCellLocation & output);

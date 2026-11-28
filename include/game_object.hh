@@ -97,10 +97,10 @@ struct GameObject : GameObjectBase
     // Script SetGameTime forwards a borrowed packed time at this slot.
     virtual void vfunc_BC(GameTime const & time) = 0;
     virtual u32 vfunc_C0(Location const & location) = 0;
-    virtual bool vfunc_C4(Location const & location, u32 level) = 0;
+    virtual bool UseHammerAtLocation(Location const & location, u32 level) = 0;
     virtual bool DigMineSoil(Location const & location, u32 & item_code) = 0;
     virtual bool BreakMineRock(Location const & location, u32 & item_code) = 0;
-    virtual bool vfunc_D0(Location const & location, u32 level) = 0;
+    virtual bool UseAxeAtLocation(Location const & location, u32 level) = 0;
     virtual bool vfunc_D4(Location const & location) = 0;
     virtual u32 vfunc_D8(Location const & location) = 0;
     virtual void vfunc_DC(Location const & location, i32 id) = 0;
