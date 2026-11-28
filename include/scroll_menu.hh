@@ -5,9 +5,9 @@
 #include "hardware_context.hh"
 #include "resource_handle.hh"
 #include "smart_ptr.hh"
+#include "scroll_state.hh"
 
 struct ScrollMenu;
-struct ScrollState;
 
 // Both row formats are selected by their vertical position while scrolling.
 struct ScrollMenuSpriteRow
@@ -28,6 +28,13 @@ struct ScrollMenuTransferRow
 
 struct ScrollMenuSpriteRows
 {
+    ~ScrollMenuSpriteRows()
+    {
+        destroy_ptrs(first, last);
+        if (first != nullptr)
+            free(first);
+    }
+
     ScrollMenuSpriteRow * first;
     ScrollMenuSpriteRow * last;
     u32 unk_08;
@@ -36,6 +43,13 @@ struct ScrollMenuSpriteRows
 
 struct ScrollMenuTransferRows
 {
+    ~ScrollMenuTransferRows()
+    {
+        destroy_ptrs(first, last);
+        if (first != nullptr)
+            free(first);
+    }
+
     ScrollMenuTransferRow * first;
     ScrollMenuTransferRow * last;
     u32 unk_08;
@@ -55,7 +69,7 @@ struct ScrollMenuPage
     ScrollMenu * GetMenu() const;
 
     ScrollMenu * menu;
-    ScrollState * scroll;
+    ScrollStateOwner scroll;
     u32 unk_08;
     // The title occupies 22 columns by two rows of 4bpp tiles.
     u8 title_tiles[22 * 2 * 32];

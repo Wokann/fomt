@@ -25,8 +25,7 @@ struct ScrollBufferRows {
     ScrollBufferRow & operator[](u32 index) { return *(Begin() + index); }
     ~ScrollBufferRows()
     {
-        typedef __type_traits<ScrollBufferRow>::has_trivial_destructor Trait;
-        destroy_range_inl(first, last, Trait());
+        destroy_ptrs(first, last);
         if (first != nullptr) free(first);
     }
 private:
@@ -64,6 +63,13 @@ struct ScrollState {
     HardwareDisplayState * display;
     ScrollBufferRows rows;
     ScrollBufferUploadCommand upload;
+};
+
+
+// UI containers own the CPU scroll state, including its rows and upload command.
+struct ScrollStateOwner {
+    ScrollState * value;
+    ~ScrollStateOwner() { delete value; }
 };
 
 

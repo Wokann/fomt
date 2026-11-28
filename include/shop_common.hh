@@ -21,6 +21,7 @@ struct ShopScreenList {
     u32 storage[(sizeof(T) * Capacity + sizeof(u32) - 1) / sizeof(u32)];
 
     ShopScreenList() : count(0) {}
+    ~ShopScreenList() { destroy_ptrs(Begin(), End()); }
     u32 Size() const { return count; }
     T * Begin() { return reinterpret_cast<T *>(storage); }
     T * End() { return &(*this)[count]; }
@@ -71,7 +72,7 @@ struct ShopScreenCore : HardwareContext {
     u32 selected_row;
     i32 previous_selected_row;
     HardwareMusicPlayerSlot music;
-    ScrollState * scroll;
+    ScrollStateOwner scroll;
     // Fixed native capacities, not counts of the current shop's ROM catalog.
     ShopScreenList<ShopScreenRow, 40> rows;
     ShopScreenList<u32, 40> catalog;

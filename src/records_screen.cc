@@ -9032,7 +9032,7 @@ asm_unified(
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;
-    ScrollState * state = scroll;
+    ScrollState * state = scroll.value;
     if (days != 0) {
         u32 days_part = days % 30;
         if (days_part != 0) {
@@ -19060,7 +19060,7 @@ asm_unified(
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;
-    ScrollState * state = scroll;
+    ScrollState * state = scroll.value;
     if (days != 0) {
         u32 days_part = days % 30;
         if (days_part != 0) {

@@ -9414,7 +9414,7 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * image)
@@ -9454,7 +9454,7 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage * image)
@@ -9490,7 +9490,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 asm_unified(
@@ -30877,7 +30877,7 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * image)
@@ -30917,7 +30917,7 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage * image)
@@ -30953,7 +30953,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
             ++count;
         }
     }
-    SetScrollBottomLimit(scroll, (count * 5 + 5) * 8);
+    SetScrollBottomLimit(scroll.value, (count * 5 + 5) * 8);
 }
 
 asm_unified(

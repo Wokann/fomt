@@ -66,13 +66,10 @@ template <typename T, u32 Capacity>
 struct FestivalSelectionRecords {
     FestivalSelectionRecords() : count(0) {}
     T * Begin() { return reinterpret_cast<T *>(storage); }
-    T * End() { return &Begin()[count]; }
+    T * End() { return reinterpret_cast<T *>(&storage[count * sizeof(T) / sizeof(u32)]); }
     ~FestivalSelectionRecords()
     {
-        T * first = Begin();
-        T * last = End();
-        for (; first != last; ++first)
-            first->~T();
+        destroy_ptrs(Begin(), End());
     }
     u32 count;
     u32 storage[Capacity * sizeof(T) / sizeof(u32)];
@@ -138,7 +135,6 @@ struct FestivalAnimalSelectionScene : AScene {
 struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalAnimalSelectionCore(SceneTransitionOwner next, GameStateSaveImage * image,
         MaryFestivalAnimalKind kind) asm("ConstructFestivalAnimalSelectionCore");
-    ~FestivalAnimalSelectionCore();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     MaryFestivalAnimalKind kind;
@@ -171,15 +167,6 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     u32 unk_4174;
 };
 
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
 
 
 
