@@ -1,3 +1,7 @@
+## 镇地图核心的编译器生成析构（2026-11-29）
+
+TownMapUiCore无自定义析构行为，原生入口对应隐式析构；编译器从实际图标树、图标范围及资源／UI成员生成清理和基类调用，保留原虚表符号和析构标志ABI。图标范围复用已有通用destroy_ptrs，不增加新运行库或复制数据。四版town_map_lifetimes、town_map、town_map_transition和game_scene完整对象的装载内容、重定位及符号边界保持，默认ROM与各自baserom逐字节及SHA-1一致；普通待高级化四版各473。
+
 ## 地图树的真实值、链接与迭代器接口（2026-11-29）
 
 InsertSavedMapTreeNode和InsertTownMapMarkerNode恢复不可变键的节点值构造、普通分配失败重试、左右链接更新和共享重平衡。TownMapMarkerCounts::InsertWithHint使用实际按值迭代器及条目const引用，保留原链接符号和隐藏返回位置；末尾提示传递迭代器节点。存档地图节点改用共享树链接前缀，已有查找、清理及重置调用同步使用真实类型。四版saved_map_tree、saved_map_tree_erase、world_saved_map、town_map_lifetimes、town_map、town_map_transition、game_scene完整对象的装载内容、重定位和符号边界一致，默认ROM对各自baserom逐字节及SHA-1通过；没有地址补正、专属选项或工具链改动。普通待高级化四版各474，仍不表示整个目标完成。

@@ -267,9 +267,8 @@ struct TownMapUiScene : AScene {
 };
 
 // Construction is inlined in the native TownMapUiScene constructor. The core
-// destructor still owns the original native container/resource cleanup.
+// members own their containers and borrowed resource lifetimes.
 struct TownMapUiCore : HardwareContext {
-    ~TownMapUiCore();
 
     GameStateSaveImage * save;
     SceneTransitionOwner continuation;

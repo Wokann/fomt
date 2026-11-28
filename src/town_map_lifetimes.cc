@@ -1,5 +1,6 @@
 #pragma implementation "town_map.hh"
 #include "town_map.hh"
+#include "utility/container_algorithms.hh"
 
 
 void EraseTownMapMarkerNodes(TownMapMarkerCounts * counts, TownMapMarkerNode * node)
@@ -169,94 +170,22 @@ TownMapMarkerIterator TownMapMarkerCounts::InsertWithHint(
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "thumb_func_start _._13TownMapUiCore\n"
-    "_._13TownMapUiCore:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, r8\n"
-    "    push {r7}\n"
-    "    adds r5, r0, #0\n"
-    "    mov r8, r1\n"
-    "    movs r0, #238\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r0, [r4, #8]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ltown_tree_3_0\n"
-    "    ldr r0, [r4, #4]\n"
-    "    ldr r1, [r0, #4]\n"
-    "    adds r0, r4, #0\n"
-    "    bl EraseTownMapMarkerNodes\n"
-    "    ldr r0, [r4, #4]\n"
-    "    str r0, [r0, #8]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    movs r1, #0\n"
-    "    str r1, [r0, #4]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    str r0, [r0, #12]\n"
-    "    str r1, [r4, #8]\n"
-    ".Ltown_tree_3_0:\n"
-    "    ldr r0, [r4, #4]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ltown_tree_3_1\n"
-    "    bl free\n"
-    ".Ltown_tree_3_1:\n"
-    "    movs r1, #230\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r2, [r0, #4]\n"
-    "    ldr r1, [r0, #0]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #32\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #28\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #24\n"
-    "    cmp r1, r2\n"
-    "    beq .Ltown_tree_3_3\n"
-    ".Ltown_tree_3_2:\n"
-    "    adds r1, #28\n"
-    "    cmp r1, r2\n"
-    "    bne .Ltown_tree_3_2\n"
-    ".Ltown_tree_3_3:\n"
-    "    ldr r0, [r0, #0]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ltown_tree_3_4\n"
-    "    bl free\n"
-    ".Ltown_tree_3_4:\n"
-    "    movs r0, #206\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    ldr r0, .Ltown_tree_3_6\n"
-    "    str r0, [r1, #0]\n"
-    "    str r0, [r5, #40]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    bl _._22ResourceSpriteRenderer\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl _._24MapClockStatusHudContent\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #2\n"
-    "    bl _._12UiStateOwner\n"
-    "    ldr r1, [r5, #12]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ltown_tree_3_5\n"
-    "    ldr r0, [r1, #0]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Ltown_tree_3_5:\n"
-    "    adds r0, r5, #0\n"
-    "    mov r1, r8\n"
-    "    bl _._15HardwareContext\n"
-    "    pop {r3}\n"
-    "    mov r8, r3\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".Ltown_tree_3_6: .word __vt_23IndexedResourceProvider\n"
-);
+inline TownMapMarkerCounts::~TownMapMarkerCounts()
+{
+    if (node_count != 0) {
+        EraseTownMapMarkerNodes(this, static_cast<TownMapMarkerNode *>(header->parent));
+        TownMapMarkerLink(header->left) = header;
+        TownMapMarkerLink(header->parent) = nullptr;
+        TownMapMarkerLink(header->right) = header;
+        node_count = 0;
+    }
+    if (header != nullptr)
+        free(header);
+}
+
+inline TownMapMarkers::~TownMapMarkers()
+{
+    destroy_ptrs(first, last);
+    if (first != nullptr)
+        free(first);
+}
