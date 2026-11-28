@@ -1,3 +1,7 @@
+## 玩家构造、析构与虚表的共同符号（2026-11-29）
+
+func_08024708／func_08024974统一为ConstructPlayerActor，func_08024814／func_08024A80统一为DestroyPlayerActor；对应构造调用和玩家虚表析构槽改用共同符号。海外func_08024724与JP func_080244B8的完整实现相同，统一后仍保留后者未知基名。三组虚表相同地区分支合并，其他尚未证明相同的槽位保留。四版player_actor及player_actor_lifetimes完整对象的装载字节、重定位和符号边界保持，四版默认ROM各自对baserom逐字节及SHA-1通过；未改编译器、预处理器、LDS或输出。
+
 ## 海外商店节点插入及玩家构造引用（2026-11-29）
 
 商店映射保留资源指针作为键，返回已有槽位或新节点迭代器，继续正常调用malloc、RetryMemoryAllocation、红黑树重平衡和free；完整既有.text字节、全部重定位及原入口边界一致。商店显示调用者未改动。实际placement构造引入的库字面量不在既有LDS的该对象.text输入内且无代码引用，按现状记录，不新增链接排除规则或补丁。玩家两个地址名收敛为PlayerActorConstructionHook，构造调用和后继原生函数边界保持。四版默认完整ROM的baserom逐字节及SHA-1校验通过。提示插入函数未完成，不据此宣称海外差额已全部消除。

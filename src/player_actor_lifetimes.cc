@@ -10,15 +10,9 @@ asm_unified(
     "gPlayerActorVTable:\n"
     "    .word 0\n"
     "    .word 0\n"
-#if defined(REGION_JP)
-    "    .word func_08024814\n"
+    "    .word DestroyPlayerActor\n"
     "    .word GetBox__C11PlayerActor\n"
     "    .word vfunc_10__11PlayerActor\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "    .word func_08024A80\n"
-    "    .word GetBox__C11PlayerActor\n"
-    "    .word vfunc_10__11PlayerActor\n"
-#endif
     "    .word vfunc_14__7AEntity\n"
 #if defined(REGION_JP)
     "    .word func_08024A64\n"
@@ -29,13 +23,8 @@ asm_unified(
     "    .word SuspendNormalUpdates__11PlayerActor\n"
     "    .word ResumeNormalUpdates__11PlayerActor\n"
     "    .word IsNormalUpdateSuspended__C7AEntity\n"
-#if defined(REGION_JP)
     "    .word UpdateWhileSuspended__11PlayerActorRC19EntityUpdateContext\n"
     "    .word CreateVisualController__11PlayerActor\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "    .word UpdateWhileSuspended__11PlayerActorRC19EntityUpdateContext\n"
-    "    .word CreateVisualController__11PlayerActor\n"
-#endif
     "    .word vfunc_34__12AActorEntity\n"
     "    .word SetEventScript__12AActorEntityi\n"
 #if defined(REGION_JP)
@@ -92,13 +81,7 @@ asm_unified(
     "    .word IsClockPausedByAction__11PlayerActor\n"
     "    .word SetUpdateSuspended__11PlayerActorUc\n"
     "    .word GetUpdateSuspended__C11PlayerActor\n"
-#if defined(REGION_JP)
     "    .word vfunc_A4__11PlayerActor\n"
     "    .word EnterHotSpringBathingState__11PlayerActor\n"
     "    .word ExitHotSpringBathingState__11PlayerActor\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "    .word vfunc_A4__11PlayerActor\n"
-    "    .word EnterHotSpringBathingState__11PlayerActor\n"
-    "    .word ExitHotSpringBathingState__11PlayerActor\n"
-#endif
 );
