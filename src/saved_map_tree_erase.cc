@@ -3,8 +3,8 @@
 void EraseSavedMapTreeNodes(SavedMapTreeState * state, SavedMapTreeNode * node)
 {
     while (node != nullptr) {
-        EraseSavedMapTreeNodes(state, node->right);
-        SavedMapTreeNode * left = node->left;
+        EraseSavedMapTreeNodes(state, static_cast<SavedMapTreeNode *>(node->right));
+        SavedMapTreeNode * left = static_cast<SavedMapTreeNode *>(node->left);
         if (node != nullptr)
             free(node);
         node = left;

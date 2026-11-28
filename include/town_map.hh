@@ -173,12 +173,24 @@ struct TownMapMarkerCountEntry {
     u8 count;
 };
 
-struct TownMapMarkerNode : RedBlackTreeNode {
-    TownMapMarkerCountEntry entry;
+struct TownMapMarkerStoredEntry {
+    TownMapMarkerPosition const position;
+    u8 count;
+    TownMapMarkerStoredEntry(TownMapMarkerCountEntry const & value)
+        : position(value.position), count(value.count) {}
+    static void * operator new(size_t, void * storage) throw() { return storage; }
 };
+
+struct TownMapMarkerNode : RedBlackTreeNode {
+    TownMapMarkerStoredEntry entry;
+};
+
+struct TownMapMarkerIterator;
 
 struct TownMapMarkerCounts {
     inline ~TownMapMarkerCounts();
+    TownMapMarkerIterator InsertWithHint(TownMapMarkerIterator hint,
+        TownMapMarkerCountEntry const & entry) asm("InsertTownMapMarkerCountWithHint");
 
     u32 unk_00;
     TownMapMarkerNode * header;
@@ -293,13 +305,11 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
 void EraseTownMapMarkerNodes(TownMapMarkerCounts * counts, TownMapMarkerNode * node);
 // The iterator copy constructor gives the native return-storage ABI.
 TownMapMarkerIterator InsertTownMapMarkerNode(TownMapMarkerCounts * counts,
-    TownMapMarkerNode * position, TownMapMarkerNode * parent,
-    TownMapMarkerCountEntry const * entry, TownMapMarkerNode * right_hint);
+    RedBlackTreeNode * position, RedBlackTreeNode * parent,
+    TownMapMarkerCountEntry const & entry, RedBlackTreeNode * right_hint);
 TownMapMarkerInsertResult InsertTownMapMarkerCount(TownMapMarkerCounts * counts,
     TownMapMarkerCountEntry const * entry);
-TownMapMarkerIterator * InsertTownMapMarkerCountWithHint(TownMapMarkerIterator * result,
-    TownMapMarkerCounts * counts,
-    TownMapMarkerIterator const * hint, TownMapMarkerCountEntry const * entry);
+
 
 EXTERN_C_END
 

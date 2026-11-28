@@ -8923,10 +8923,10 @@ EC void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_p
     tree->next_palette_index = first_palette_index;
     SavedMapTreeState * state = &tree->state;
     if (state->node_count != 0) {
-        EraseSavedMapTreeNodes(state, state->header->parent);
-        state->header->left = state->header;
-        state->header->parent = nullptr;
-        state->header->right = state->header;
+        EraseSavedMapTreeNodes(state, static_cast<SavedMapTreeNode *>(state->header->parent));
+        SavedMapTreeLink(state->header->left) = state->header;
+        SavedMapTreeLink(state->header->parent) = nullptr;
+        SavedMapTreeLink(state->header->right) = state->header;
         state->node_count = 0;
     }
 }
@@ -9054,7 +9054,7 @@ asm_unified(
 
 extern "C" SavedMapTreeNode * GetFirstSavedMapTreeNode(SavedMapTree * tree)
 {
-    SavedMapTreeIterator position(tree->state.header->left);
+    SavedMapTreeIterator position(static_cast<SavedMapTreeNode *>(tree->state.header->left));
     return position.node;
 }
 

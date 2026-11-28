@@ -2,6 +2,7 @@
 #define SAVED_MAP_TREE_HH
 
 #include "prelude.h"
+#include "red_black_tree.hh"
 #include <stdlib.h>
 #include "allocation_failure.hh"
 
@@ -18,15 +19,25 @@ struct SavedMapTreeEntry {
     SavedMapGraphicsSlot slot;
 };
 
+// A linked map key is immutable; the graphics slot remains its mapped value.
+struct SavedMapTreeStoredEntry {
+    i32 const key;
+    SavedMapGraphicsSlot slot;
+    SavedMapTreeStoredEntry(SavedMapTreeEntry const & value)
+        : key(value.key), slot(value.slot) {}
+    static void * operator new(size_t, void * storage) throw() { return storage; }
+};
+
 // This is the same 16-byte link prefix used by the shared red-black-tree
 // rotations. The sentinel allocation also reserves space for an entry.
-struct SavedMapTreeNode {
-    bool black;
-    SavedMapTreeNode * parent;
-    SavedMapTreeNode * left;
-    SavedMapTreeNode * right;
-    SavedMapTreeEntry entry;
+struct SavedMapTreeNode : RedBlackTreeNode {
+    SavedMapTreeStoredEntry entry;
 };
+
+inline SavedMapTreeNode *& SavedMapTreeLink(RedBlackTreeNode *& link)
+{
+    return reinterpret_cast<SavedMapTreeNode *&>(link);
+}
 
 struct SavedMapTreeState {
     u8 unk_00[4];
@@ -67,8 +78,8 @@ EXTERN_C
 // Release the saved-map tree before forwarding the original destructor flags.
 void DestroySavedWorldMap(GameSceneSavedMap * map, int flags);
 SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
-    SavedMapTreeNode * position, SavedMapTreeNode * parent,
-    SavedMapTreeEntry const * entry, SavedMapTreeNode * right_hint);
+    RedBlackTreeNode * position, RedBlackTreeNode * parent,
+    SavedMapTreeEntry const & entry, RedBlackTreeNode * right_hint);
 // Signed keys are unique; an existing key returns its original node.
 SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * state,
     SavedMapTreeEntry const * entry);

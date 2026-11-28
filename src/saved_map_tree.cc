@@ -9,139 +9,65 @@ static inline bool SavedMapTreeKeyLess(i32 const & first, i32 const & second)
 }
 
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".thumb\n"
-    ".align 2, 0\n"
-    "\n"
-    "\tthumb_func_start InsertSavedMapTreeNode\n"
-    "InsertSavedMapTreeNode: @ 0x080E4244\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tadds r7, r0, #0\n"
-    "\tadds r6, r1, #0\n"
-    "\tldr r4, [sp, #0x14]\n"
-    "\tadds r5, r3, #0\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tcmp r5, r0\n"
-    "\tbeq .L080E426E\n"
-    "\tldr r0, [sp, #0x18]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E42AE\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E426E\n"
-    "\tmovs r2, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r5, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbge .L080E426A\n"
-    "\tmovs r2, #1\n"
-    ".L080E426A:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E42AE\n"
-    ".L080E426E:\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tadds r2, r0, #0\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E4282\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r2, r0, #0\n"
-    ".L080E4282:\n"
-    "\tadds r1, r2, #0\n"
-    "\tadds r1, #0x10\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E4292\n"
-    "\tldr r0, [r4]\n"
-    "\tstr r0, [r2, #0x10]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r1, #4]\n"
-    ".L080E4292:\n"
-    "\tadds r4, r2, #0\n"
-    "\tstr r4, [r5, #8]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tcmp r5, r1\n"
-    "\tbne .L080E42A4\n"
-    "\tstr r4, [r5, #4]\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tstr r4, [r0, #0xc]\n"
-    "\tb .L080E42E0\n"
-    ".L080E42A4:\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tcmp r5, r0\n"
-    "\tbne .L080E42E0\n"
-    "\tstr r4, [r1, #8]\n"
-    "\tb .L080E42E0\n"
-    ".L080E42AE:\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tadds r2, r0, #0\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E42C2\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r2, r0, #0\n"
-    ".L080E42C2:\n"
-    "\tadds r1, r2, #0\n"
-    "\tadds r1, #0x10\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E42D2\n"
-    "\tldr r0, [r4]\n"
-    "\tstr r0, [r2, #0x10]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r1, #4]\n"
-    ".L080E42D2:\n"
-    "\tadds r4, r2, #0\n"
-    "\tstr r4, [r5, #0xc]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tcmp r5, r0\n"
-    "\tbne .L080E42E0\n"
-    "\tstr r4, [r1, #0xc]\n"
-    ".L080E42E0:\n"
-    "\tstr r5, [r4, #4]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [r4, #8]\n"
-    "\tstr r0, [r4, #0xc]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tadds r1, #4\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl RebalanceRedBlackTreeAfterInsert\n"
-    "\tldr r0, [r6, #8]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r6, #8]\n"
-    "\tstr r4, [r7]\n"
-    "\tadds r0, r7, #0\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
+static inline SavedMapTreeNode * ConstructSavedMapTreeNode(SavedMapTreeEntry const & entry)
+{
+    SavedMapTreeNode * node = static_cast<SavedMapTreeNode *>(malloc(sizeof(SavedMapTreeNode)));
+    if (node == nullptr)
+        node = static_cast<SavedMapTreeNode *>(RetryMemoryAllocation(sizeof(SavedMapTreeNode)));
+    new (&node->entry) SavedMapTreeStoredEntry(entry);
+    return node;
+}
 
-);
+extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
+    RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
+    SavedMapTreeEntry const & entry, RedBlackTreeNode * right_hint)
+{
+    SavedMapTreeNode * parent = static_cast<SavedMapTreeNode *>(parent_base);
+    SavedMapTreeNode * node;
+    if (parent == state->header || (right_hint == nullptr
+        && (position != nullptr || SavedMapTreeKeyLess(entry.key, parent->entry.key)))) {
+        node = ConstructSavedMapTreeNode(entry);
+        SavedMapTreeLink(parent->left) = node;
+        if (parent == state->header) {
+            SavedMapTreeLink(parent->parent) = node;
+            SavedMapTreeLink(state->header->right) = node;
+        } else if (parent == SavedMapTreeLink(state->header->left)) {
+            SavedMapTreeLink(state->header->left) = node;
+        }
+    } else {
+        node = ConstructSavedMapTreeNode(entry);
+        SavedMapTreeLink(parent->right) = node;
+        if (parent == SavedMapTreeLink(state->header->right))
+            SavedMapTreeLink(state->header->right) = node;
+    }
+    node->parent = parent;
+    node->left = nullptr;
+    node->right = nullptr;
+    RebalanceRedBlackTreeAfterInsert(node, state->header->parent);
+    ++state->node_count;
+    return SavedMapTreeIterator(node);
+}
 
 extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * state,
     SavedMapTreeEntry const * entry)
 {
     SavedMapTreeNode * parent = state->header;
-    SavedMapTreeNode * position = parent->parent;
+    SavedMapTreeNode * position = static_cast<SavedMapTreeNode *>(parent->parent);
     bool less = true;
     while (position != nullptr) {
         parent = position;
         less = SavedMapTreeKeyLess(entry->key, position->entry.key);
-        position = less ? position->left : position->right;
+        position = static_cast<SavedMapTreeNode *>(less ? position->left : position->right);
     }
     SavedMapTreeIterator previous(parent);
     if (less) {
-        SavedMapTreeIterator begin(state->header->left);
+        SavedMapTreeIterator begin(static_cast<SavedMapTreeNode *>(state->header->left));
         if (previous == begin)
-            return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
-        previous.node = reinterpret_cast<SavedMapTreeNode *>(PreviousRedBlackTreeNode(
-            reinterpret_cast<RedBlackTreeNode *>(previous.node)));
+            return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, *entry, nullptr), true);
+        previous.node = static_cast<SavedMapTreeNode *>(PreviousRedBlackTreeNode(previous.node));
     }
     if (SavedMapTreeKeyLess(previous.node->entry.key, entry->key))
-        return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
+        return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, *entry, nullptr), true);
     return SavedMapTreeInsertResult(previous, false);
 }
 
@@ -150,10 +76,10 @@ void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
 {
     SavedMapTreeState * state = &map->saved_tree.state;
     if (state->node_count != 0) {
-        EraseSavedMapTreeNodes(state, state->header->parent);
-        state->header->left = state->header;
-        state->header->parent = nullptr;
-        state->header->right = state->header;
+        EraseSavedMapTreeNodes(state, static_cast<SavedMapTreeNode *>(state->header->parent));
+        SavedMapTreeLink(state->header->left) = state->header;
+        SavedMapTreeLink(state->header->parent) = nullptr;
+        SavedMapTreeLink(state->header->right) = state->header;
         state->node_count = 0;
     }
     if (state->header != nullptr)
@@ -163,6 +89,7 @@ void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
 
 asm_unified(
     ".text\n"
+    ".include \"asm/macro.inc\"\n"
     "thumb_func_start __12SavedMapTree\n"
     "__12SavedMapTree:\n"
     "    push {r4, r5, r6, lr}\n"
