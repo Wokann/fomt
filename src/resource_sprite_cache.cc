@@ -80,13 +80,6 @@ void RebalanceRedBlackTreeAfterInsert(RedBlackTreeNode * node, RedBlackTreeNode 
 }
 
 
-// A typed tree exposes its base-node links as references to its node type.
-template <typename Node>
-static inline Node *& ResourceSpriteCacheLink(RedBlackTreeNode *& link)
-{
-    return reinterpret_cast<Node *&>(link);
-}
-
 template <typename Key>
 static inline bool ResourceSpriteCacheKeyLess(Key const & first, Key const & second)
 {
@@ -180,7 +173,7 @@ extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSprit
             return ResourceSpriteTileInsertResult(InsertResourceSpriteTileNode(cache, position, parent, *entry, nullptr), true);
         previous.node = static_cast<ResourceSpriteTileNode *>(PreviousRedBlackTreeNode(previous.node));
     }
-    if (ResourceSpriteCacheKeyLess(previous.node->entry.source, entry->source))
+    if (ResourceSpriteCacheKeyLess(static_cast<ResourceSpriteTileNode *>(previous.node)->entry.source, entry->source))
         return ResourceSpriteTileInsertResult(InsertResourceSpriteTileNode(cache, position, parent, *entry, nullptr), true);
     return ResourceSpriteTileInsertResult(previous, false);
 }
@@ -455,7 +448,7 @@ extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(Resourc
             return ResourceSpritePaletteInsertResult(InsertResourceSpritePaletteNode(cache, position, parent, *entry, nullptr), true);
         previous.node = static_cast<ResourceSpritePaletteNode *>(PreviousRedBlackTreeNode(previous.node));
     }
-    if (ResourceSpriteCacheKeyLess(previous.node->entry.source, entry->source))
+    if (ResourceSpriteCacheKeyLess(static_cast<ResourceSpritePaletteNode *>(previous.node)->entry.source, entry->source))
         return ResourceSpritePaletteInsertResult(InsertResourceSpritePaletteNode(cache, position, parent, *entry, nullptr), true);
     return ResourceSpritePaletteInsertResult(previous, false);
 }

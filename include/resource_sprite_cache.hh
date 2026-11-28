@@ -2,6 +2,7 @@
 #define RESOURCE_SPRITE_CACHE_HH
 
 #include "prelude.h"
+#include <stdlib.h>
 #include "resource_archive.hh"
 #include "red_black_tree.hh"
 #include "obj_tile_pool.hh"
@@ -42,6 +43,13 @@ struct ResourceSpritePaletteNode : RedBlackTreeNode {
     ResourceSpritePaletteStoredEntry entry;
 };
 
+// A typed tree exposes its base-node links as references to its node type.
+template <typename Node>
+static inline Node *& ResourceSpriteCacheLink(RedBlackTreeNode *& link)
+{
+    return reinterpret_cast<Node *&>(link);
+}
+
 struct ResourceSpriteTileIterator;
 struct ResourceSpritePaletteIterator;
 
@@ -49,6 +57,9 @@ struct ResourceSpritePaletteIterator;
 // two surrounding scalar fields remain unnamed; native setup initializes
 // +0x0C but does not initialize +0x00.
 struct ResourceSpriteTileCache {
+    inline ~ResourceSpriteTileCache();
+    inline ResourceSpriteTileIterator Begin();
+    inline ResourceSpriteTileIterator End();
     u32 unk_00;
     ResourceSpriteTileNode * header;
     u32 count;
@@ -58,6 +69,9 @@ struct ResourceSpriteTileCache {
 };
 
 struct ResourceSpritePaletteCache {
+    inline ~ResourceSpritePaletteCache();
+    inline ResourceSpritePaletteIterator Begin();
+    inline ResourceSpritePaletteIterator End();
     u32 unk_00;
     ResourceSpritePaletteNode * header;
     u32 count;
@@ -67,20 +81,26 @@ struct ResourceSpritePaletteCache {
 };
 
 struct ResourceSpriteTileIterator {
+    inline ResourceSpriteTileIterator & operator++();
     ResourceSpriteTileIterator() {}
     explicit ResourceSpriteTileIterator(ResourceSpriteTileNode * value) : node(value) {}
     ResourceSpriteTileIterator(ResourceSpriteTileIterator const & other) : node(other.node) {}
-    ResourceSpriteTileNode * node;
+    RedBlackTreeNode * node;
 };
 struct ResourceSpritePaletteIterator {
+    inline ResourceSpritePaletteIterator & operator++();
     ResourceSpritePaletteIterator() {}
     explicit ResourceSpritePaletteIterator(ResourceSpritePaletteNode * value) : node(value) {}
     ResourceSpritePaletteIterator(ResourceSpritePaletteIterator const & other) : node(other.node) {}
-    ResourceSpritePaletteNode * node;
+    RedBlackTreeNode * node;
 };
 inline bool operator==(ResourceSpriteTileIterator const & first, ResourceSpriteTileIterator const & second)
 {
     return first.node == second.node;
+}
+inline bool operator!=(ResourceSpriteTileIterator const & first, ResourceSpriteTileIterator const & second)
+{
+    return first.node != second.node;
 }
 struct ResourceSpriteTileInsertResult {
     ResourceSpriteTileInsertResult(ResourceSpriteTileIterator const & position, bool success)
@@ -91,6 +111,10 @@ struct ResourceSpriteTileInsertResult {
 inline bool operator==(ResourceSpritePaletteIterator const & first, ResourceSpritePaletteIterator const & second)
 {
     return first.node == second.node;
+}
+inline bool operator!=(ResourceSpritePaletteIterator const & first, ResourceSpritePaletteIterator const & second)
+{
+    return first.node != second.node;
 }
 struct ResourceSpritePaletteInsertResult {
     ResourceSpritePaletteInsertResult(ResourceSpritePaletteIterator const & position, bool success)
@@ -131,6 +155,7 @@ inline bool operator!=(ResourceSpritePaletteConstIterator const & first,
 
 struct ResourceSpriteRendererStorage {
     ResourceSpriteRendererStorage() asm("ConstructResourceSpriteRendererStorage");
+    inline ~ResourceSpriteRendererStorage();
     ObjTilePoolOwner tiles;
     ResourceSpriteTileCache tile_cache;
     ObjPalettePoolOwner palettes;
@@ -171,5 +196,77 @@ void DrawCachedResourceSprites(ResourceSpriteRendererStorage * storage, Hardware
 ResourceSpriteRendererStorage * ConstructResourceSpriteRendererStorage(ResourceSpriteRendererStorage * storage);
 
 EXTERN_C_END
+
+
+inline ResourceSpriteTileCache::~ResourceSpriteTileCache()
+{
+    if (count != 0) {
+        EraseResourceSpriteTileNodes(this, static_cast<ResourceSpriteTileNode *>(header->parent));
+        ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->left) = header;
+        ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->parent) = nullptr;
+        ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->right) = header;
+        count = 0;
+    }
+    if (header != nullptr)
+        free(header);
+}
+
+inline ResourceSpriteTileIterator ResourceSpriteTileCache::Begin()
+{
+    return ResourceSpriteTileIterator(static_cast<ResourceSpriteTileNode *>(header->left));
+}
+
+inline ResourceSpriteTileIterator ResourceSpriteTileCache::End()
+{
+    return ResourceSpriteTileIterator(header);
+}
+
+inline ResourceSpriteTileIterator & ResourceSpriteTileIterator::operator++()
+{
+    node = NextRedBlackTreeNode(node);
+    return *this;
+}
+
+
+inline ResourceSpritePaletteCache::~ResourceSpritePaletteCache()
+{
+    if (count != 0) {
+        EraseResourceSpritePaletteNodes(this, static_cast<ResourceSpritePaletteNode *>(header->parent));
+        ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->left) = header;
+        ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->parent) = nullptr;
+        ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->right) = header;
+        count = 0;
+    }
+    if (header != nullptr)
+        free(header);
+}
+
+inline ResourceSpritePaletteIterator ResourceSpritePaletteCache::Begin()
+{
+    return ResourceSpritePaletteIterator(static_cast<ResourceSpritePaletteNode *>(header->left));
+}
+
+inline ResourceSpritePaletteIterator ResourceSpritePaletteCache::End()
+{
+    return ResourceSpritePaletteIterator(header);
+}
+
+inline ResourceSpritePaletteIterator & ResourceSpritePaletteIterator::operator++()
+{
+    node = NextRedBlackTreeNode(node);
+    return *this;
+}
+
+inline ResourceSpriteRendererStorage::~ResourceSpriteRendererStorage()
+{
+    ResourceSpriteTileIterator tile = tile_cache.Begin();
+    ResourceSpriteTileIterator tile_end = tile_cache.End();
+    for (; tile != tile_end; ++tile)
+        ReleaseObjTileHandle(&tiles, static_cast<ResourceSpriteTileNode *>(tile.node)->entry.handle);
+    ResourceSpritePaletteIterator palette = palette_cache.Begin();
+    ResourceSpritePaletteIterator palette_end = palette_cache.End();
+    for (; palette != palette_end; ++palette)
+        ReleaseObjPaletteHandle(&palettes, static_cast<ResourceSpritePaletteNode *>(palette.node)->entry.handle);
+}
 
 #endif // RESOURCE_SPRITE_CACHE_HH

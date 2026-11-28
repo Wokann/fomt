@@ -5,15 +5,21 @@
 
 #include "resource_sprite_cache.hh"
 
+struct ResourceSpriteRendererStorageOwner {
+    explicit ResourceSpriteRendererStorageOwner(ResourceSpriteRendererStorage * contents)
+        : value(contents) {}
+    ~ResourceSpriteRendererStorageOwner() { delete value; }
+    ResourceSpriteRendererStorage * value;
+};
+
 // Owns the tile/palette cache shared by the farm and town map renderers.
-// Its existing native constructor/destructor implement the actual C++ ABI.
 #pragma interface "resource_sprite_renderer.hh"
 struct ResourceSpriteRenderer
 {
     ResourceSpriteRenderer();
     virtual ~ResourceSpriteRenderer();
 
-    ResourceSpriteRendererStorage * storage;
+    ResourceSpriteRendererStorageOwner storage;
 };
 
 
@@ -24,7 +30,7 @@ void LoadResourceSprite(ResourceSpriteRenderer * renderer, IndexedResourceGroupR
 void DrawResourceSprite(ResourceSpriteRenderer * renderer, HardwareSpriteBufferState * buffer,
     IndexedResourceGroupResult const & group, i32 x, i32 y);
 // A missing cached source returns -1; a found source is resolved through its
-// allocation handle. These are complete native functions, not Load's tail.
+// allocation handle.
 i32 FindResourceSpriteTileIndex(ResourceSpriteRenderer const * renderer, IndexedResourceTileUnit const * source);
 i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer, IndexedResourcePaletteBank const * source);
 
