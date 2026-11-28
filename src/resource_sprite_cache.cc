@@ -3,11 +3,6 @@
 #include <stdlib.h>
 #include <new>
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".thumb\n"
-);
 
 void RotateRedBlackTreeLeft(RedBlackTreeNode * node, RedBlackTreeNode *& root)
 {
@@ -138,9 +133,6 @@ extern "C" ResourceSpriteTileIterator InsertResourceSpriteTileNode(ResourceSprit
     return ResourceSpriteTileIterator(node);
 }
 
-asm_unified(
-    ".text\n"
-);
 
 RedBlackTreeNode * PreviousRedBlackTreeNode(RedBlackTreeNode * node)
 {
@@ -193,251 +185,87 @@ extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSprit
     return ResourceSpriteTileInsertResult(previous, false);
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "\tthumb_func_start InsertResourceSpriteTileWithHint\n"
-    "InsertResourceSpriteTileWithHint: \n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sb\n"
-    "\tmov r6, r8\n"
-    "\tpush {r6, r7}\n"
-    "\tsub sp, #0x18\n"
-    "\tadds r7, r0, #0\n"
-    "\tadds r6, r1, #0\n"
-    "\tmov r8, r2\n"
-    "\tadds r4, r3, #0\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tldr r2, [r2]\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tcmp r2, r0\n"
-    "\tbne .L080E24D4\n"
-    "\tldr r0, [r6, #8]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2474\n"
-    "\tadd r0, sp, #8\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpriteTile\n"
-    "\tldr r0, [sp, #8]\n"
-    "\tb .L080E25E8\n"
-    ".L080E2474:\n"
-    "\tmovs r0, #0\n"
-    "\tldr r1, [r2, #0x10]\n"
-    "\tadds r3, r2, #0\n"
-    "\tldr r2, [r4]\n"
-    "\tcmp r2, r1\n"
-    "\tbhs .L080E2482\n"
-    "\tmovs r0, #1\n"
-    ".L080E2482:\n"
-    "\tmov sb, r0\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2548\n"
-    "\tmovs r0, #0\n"
-    "\tcmp r1, r2\n"
-    "\tbhs .L080E2490\n"
-    "\tmovs r0, #1\n"
-    ".L080E2490:\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2498\n"
-    "\tstr r3, [r7]\n"
-    "\tb .L080E25EA\n"
-    ".L080E2498:\n"
-    "\tstr r3, [sp, #8]\n"
-    "\tadds r0, r3, #0\n"
-    "\tbl NextRedBlackTreeNode\n"
-    "\tadds r2, r0, #0\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tcmp r2, r0\n"
-    "\tbne .L080E24B0\n"
-    "\tmov r0, r8\n"
-    "\tldr r3, [r0]\n"
-    "\tb .L080E25AE\n"
-    ".L080E24B0:\n"
-    "\tmovs r3, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E24BE\n"
-    "\tmovs r3, #1\n"
-    ".L080E24BE:\n"
-    "\tcmp r3, #0\n"
-    "\tbne .L080E24C4\n"
-    "\tb .L080E25DC\n"
-    ".L080E24C4:\n"
-    "\tmov r1, r8\n"
-    "\tldr r3, [r1]\n"
-    "\tldr r0, [r3, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E25AE\n"
-    "\tstr r4, [sp]\n"
-    "\tmov r0, sb\n"
-    "\tb .L080E25C2\n"
-    ".L080E24D4:\n"
-    "\tcmp r2, r1\n"
-    "\tbne .L080E24FE\n"
-    "\tldr r3, [r2, #0xc]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r3, #0x10]\n"
-    "\tldr r0, [r4]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E24E6\n"
-    "\tmovs r5, #1\n"
-    ".L080E24E6:\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L080E24F0\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r2, [sp, #4]\n"
-    "\tb .L080E25B2\n"
-    ".L080E24F0:\n"
-    "\tadd r0, sp, #8\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpriteTile\n"
-    "\tldr r0, [sp, #8]\n"
-    "\tb .L080E25E8\n"
-    ".L080E24FE:\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tadds r0, r2, #0\n"
-    "\tbl PreviousRedBlackTreeNode\n"
-    "\tadds r2, r0, #0\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tmov r1, r8\n"
-    "\tldr r3, [r1]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r3, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E251A\n"
-    "\tmovs r5, #1\n"
-    ".L080E251A:\n"
-    "\tmov sb, r5\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L080E255A\n"
-    "\tmovs r0, #0\n"
-    "\tmov ip, r0\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r0, r1\n"
-    "\tbhs .L080E2530\n"
-    "\tmovs r1, #1\n"
-    "\tmov ip, r1\n"
-    ".L080E2530:\n"
-    "\tmov r0, ip\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E255A\n"
-    "\tldr r0, [r5, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2548\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r5, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tmovs r2, #0\n"
-    "\tb .L080E25CA\n"
-    ".L080E2548:\n"
-    "\tstr r4, [sp]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r3, #0\n"
-    "\tbl InsertResourceSpriteTileNode\n"
-    "\tb .L080E25EA\n"
-    ".L080E255A:\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tbl NextRedBlackTreeNode\n"
-    "\tmov ip, r0\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tmovs r0, #1\n"
-    "\tmov r1, sb\n"
-    "\teors r1, r0\n"
-    "\tmov r0, sb\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E25D2\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r0, #0x10]\n"
-    "\tadds r3, r0, #0\n"
-    "\tldr r2, [r4]\n"
-    "\tcmp r1, r2\n"
-    "\tbhs .L080E2586\n"
-    "\tmovs r5, #1\n"
-    ".L080E2586:\n"
-    "\tadds r1, r5, #0\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E25D2\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tmov r5, ip\n"
-    "\tcmp r5, r0\n"
-    "\tbeq .L080E25A8\n"
-    "\tmovs r0, #0\n"
-    "\tmov ip, r0\n"
-    "\tldr r0, [r5, #0x10]\n"
-    "\tcmp r2, r0\n"
-    "\tbhs .L080E25A2\n"
-    "\tmovs r0, #1\n"
-    "\tmov ip, r0\n"
-    ".L080E25A2:\n"
-    "\tmov r0, ip\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E25D2\n"
-    ".L080E25A8:\n"
-    "\tldr r0, [r3, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E25BE\n"
-    ".L080E25AE:\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r3, [sp, #4]\n"
-    ".L080E25B2:\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tmovs r2, #0\n"
-    "\tbl InsertResourceSpriteTileNode\n"
-    "\tb .L080E25EA\n"
-    ".L080E25BE:\n"
-    "\tstr r4, [sp]\n"
-    "\tmovs r0, #0\n"
-    ".L080E25C2:\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r5, #0\n"
-    ".L080E25CA:\n"
-    "\tadds r3, r5, #0\n"
-    "\tbl InsertResourceSpriteTileNode\n"
-    "\tb .L080E25EA\n"
-    ".L080E25D2:\n"
-    "\tcmp sb, r1\n"
-    "\tbne .L080E25DC\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tb .L080E25E8\n"
-    ".L080E25DC:\n"
-    "\tadd r0, sp, #0x10\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpriteTile\n"
-    "\tldr r0, [sp, #0x10]\n"
-    ".L080E25E8:\n"
-    "\tstr r0, [r7]\n"
-    ".L080E25EA:\n"
-    "\tadds r0, r7, #0\n"
-    "\tadd sp, #0x18\n"
-    "\tpop {r3, r4}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
-);
+struct ResourceSpriteTileKeyOfValue {
+    void const * const & operator()(ResourceSpriteTileEntry const & value) const
+    {
+        return value.source;
+    }
+    void const * const & operator()(ResourceSpriteTileStoredEntry const & value) const
+    {
+        return value.source;
+    }
+};
+
+static inline ResourceSpriteTileStoredEntry & ResourceSpriteTileValue(RedBlackTreeNode * node)
+{
+    return static_cast<ResourceSpriteTileNode *>(node)->entry;
+}
+
+static inline void const * const & ResourceSpriteTileKey(RedBlackTreeNode * node)
+{
+    return ResourceSpriteTileKeyOfValue()(ResourceSpriteTileValue(node));
+}
+
+ResourceSpriteTileIterator ResourceSpriteTileCache::InsertWithHint(
+    ResourceSpriteTileIterator hint, ResourceSpriteTileEntry const & entry)
+{
+    if (hint.node == ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->left)) {
+        if (count == 0)
+            return InsertResourceSpriteTile(this, &entry).iterator;
+        if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node))) {
+            return InsertResourceSpriteTileNode(this, hint.node, hint.node, entry, nullptr);
+        } else {
+            bool after_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
+            if (!after_position)
+                return hint;
+            ResourceSpriteTileIterator after(hint);
+            after.node = static_cast<ResourceSpriteTileNode *>(NextRedBlackTreeNode(after.node));
+            if (after.node == header)
+                return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
+            if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node))) {
+                if (ResourceSpriteCacheLink<ResourceSpriteTileNode>(hint.node->right) == nullptr)
+                    return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
+                else
+                    return InsertResourceSpriteTileNode(this, after.node, after.node, entry, nullptr);
+            } else {
+                return InsertResourceSpriteTile(this, &entry).iterator;
+            }
+        }
+    } else if (hint.node == header) {
+        if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->right)), ResourceSpriteTileKeyOfValue()(entry)))
+            return InsertResourceSpriteTileNode(this, nullptr, ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->right), entry, header);
+        else
+            return InsertResourceSpriteTile(this, &entry).iterator;
+    } else {
+        ResourceSpriteTileIterator before(hint);
+        before.node = static_cast<ResourceSpriteTileNode *>(PreviousRedBlackTreeNode(before.node));
+        bool before_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node));
+        if (before_position && ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(before.node), ResourceSpriteTileKeyOfValue()(entry))) {
+            if (ResourceSpriteCacheLink<ResourceSpriteTileNode>(before.node->right) == nullptr)
+                return InsertResourceSpriteTileNode(this, nullptr, before.node, entry, before.node);
+            else
+                return InsertResourceSpriteTileNode(this, hint.node, hint.node, entry, nullptr);
+        } else {
+            ResourceSpriteTileIterator after(hint);
+            after.node = static_cast<ResourceSpriteTileNode *>(NextRedBlackTreeNode(after.node));
+            bool after_position = !before_position;
+            if (!before_position)
+                after_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
+            if (!before_position && after_position && (after.node == header
+                || ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node)))) {
+                if (ResourceSpriteCacheLink<ResourceSpriteTileNode>(hint.node->right) == nullptr)
+                    return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
+                else
+                    return InsertResourceSpriteTileNode(this, after.node, after.node, entry, nullptr);
+            } else {
+                if (before_position == after_position)
+                    return hint;
+                else
+                    return InsertResourceSpriteTile(this, &entry).iterator;
+            }
+        }
+    }
+}
 
 RedBlackTreeNode * EraseRedBlackTreeNode(RedBlackTreeNode * node, RedBlackTreeNode *& root,
     RedBlackTreeNode *& first, RedBlackTreeNode *& last)
@@ -632,251 +460,87 @@ extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(Resourc
     return ResourceSpritePaletteInsertResult(previous, false);
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "\tthumb_func_start InsertResourceSpritePaletteWithHint\n"
-    "InsertResourceSpritePaletteWithHint: \n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sb\n"
-    "\tmov r6, r8\n"
-    "\tpush {r6, r7}\n"
-    "\tsub sp, #0x18\n"
-    "\tadds r7, r0, #0\n"
-    "\tadds r6, r1, #0\n"
-    "\tmov r8, r2\n"
-    "\tadds r4, r3, #0\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tldr r2, [r2]\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tcmp r2, r0\n"
-    "\tbne .L080E2A00\n"
-    "\tldr r0, [r6, #8]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E29A0\n"
-    "\tadd r0, sp, #8\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpritePalette\n"
-    "\tldr r0, [sp, #8]\n"
-    "\tb .L080E2B14\n"
-    ".L080E29A0:\n"
-    "\tmovs r0, #0\n"
-    "\tldr r1, [r2, #0x10]\n"
-    "\tadds r3, r2, #0\n"
-    "\tldr r2, [r4]\n"
-    "\tcmp r2, r1\n"
-    "\tbhs .L080E29AE\n"
-    "\tmovs r0, #1\n"
-    ".L080E29AE:\n"
-    "\tmov sb, r0\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2A74\n"
-    "\tmovs r0, #0\n"
-    "\tcmp r1, r2\n"
-    "\tbhs .L080E29BC\n"
-    "\tmovs r0, #1\n"
-    ".L080E29BC:\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E29C4\n"
-    "\tstr r3, [r7]\n"
-    "\tb .L080E2B16\n"
-    ".L080E29C4:\n"
-    "\tstr r3, [sp, #8]\n"
-    "\tadds r0, r3, #0\n"
-    "\tbl NextRedBlackTreeNode\n"
-    "\tadds r2, r0, #0\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tcmp r2, r0\n"
-    "\tbne .L080E29DC\n"
-    "\tmov r0, r8\n"
-    "\tldr r3, [r0]\n"
-    "\tb .L080E2ADA\n"
-    ".L080E29DC:\n"
-    "\tmovs r3, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E29EA\n"
-    "\tmovs r3, #1\n"
-    ".L080E29EA:\n"
-    "\tcmp r3, #0\n"
-    "\tbne .L080E29F0\n"
-    "\tb .L080E2B08\n"
-    ".L080E29F0:\n"
-    "\tmov r1, r8\n"
-    "\tldr r3, [r1]\n"
-    "\tldr r0, [r3, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E2ADA\n"
-    "\tstr r4, [sp]\n"
-    "\tmov r0, sb\n"
-    "\tb .L080E2AEE\n"
-    ".L080E2A00:\n"
-    "\tcmp r2, r1\n"
-    "\tbne .L080E2A2A\n"
-    "\tldr r3, [r2, #0xc]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r3, #0x10]\n"
-    "\tldr r0, [r4]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E2A12\n"
-    "\tmovs r5, #1\n"
-    ".L080E2A12:\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L080E2A1C\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r2, [sp, #4]\n"
-    "\tb .L080E2ADE\n"
-    ".L080E2A1C:\n"
-    "\tadd r0, sp, #8\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpritePalette\n"
-    "\tldr r0, [sp, #8]\n"
-    "\tb .L080E2B14\n"
-    ".L080E2A2A:\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tadds r0, r2, #0\n"
-    "\tbl PreviousRedBlackTreeNode\n"
-    "\tadds r2, r0, #0\n"
-    "\tstr r2, [sp, #8]\n"
-    "\tmov r1, r8\n"
-    "\tldr r3, [r1]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r3, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E2A46\n"
-    "\tmovs r5, #1\n"
-    ".L080E2A46:\n"
-    "\tmov sb, r5\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L080E2A86\n"
-    "\tmovs r0, #0\n"
-    "\tmov ip, r0\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r0, r1\n"
-    "\tbhs .L080E2A5C\n"
-    "\tmovs r1, #1\n"
-    "\tmov ip, r1\n"
-    ".L080E2A5C:\n"
-    "\tmov r0, ip\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E2A86\n"
-    "\tldr r0, [r5, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2A74\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r5, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tmovs r2, #0\n"
-    "\tb .L080E2AF6\n"
-    ".L080E2A74:\n"
-    "\tstr r4, [sp]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r3, #0\n"
-    "\tbl InsertResourceSpritePaletteNode\n"
-    "\tb .L080E2B16\n"
-    ".L080E2A86:\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tbl NextRedBlackTreeNode\n"
-    "\tmov ip, r0\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tmovs r0, #1\n"
-    "\tmov r1, sb\n"
-    "\teors r1, r0\n"
-    "\tmov r0, sb\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2AFE\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tmovs r5, #0\n"
-    "\tldr r1, [r0, #0x10]\n"
-    "\tadds r3, r0, #0\n"
-    "\tldr r2, [r4]\n"
-    "\tcmp r1, r2\n"
-    "\tbhs .L080E2AB2\n"
-    "\tmovs r5, #1\n"
-    ".L080E2AB2:\n"
-    "\tadds r1, r5, #0\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E2AFE\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tmov r5, ip\n"
-    "\tcmp r5, r0\n"
-    "\tbeq .L080E2AD4\n"
-    "\tmovs r0, #0\n"
-    "\tmov ip, r0\n"
-    "\tldr r0, [r5, #0x10]\n"
-    "\tcmp r2, r0\n"
-    "\tbhs .L080E2ACE\n"
-    "\tmovs r0, #1\n"
-    "\tmov ip, r0\n"
-    ".L080E2ACE:\n"
-    "\tmov r0, ip\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E2AFE\n"
-    ".L080E2AD4:\n"
-    "\tldr r0, [r3, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2AEA\n"
-    ".L080E2ADA:\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r3, [sp, #4]\n"
-    ".L080E2ADE:\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tmovs r2, #0\n"
-    "\tbl InsertResourceSpritePaletteNode\n"
-    "\tb .L080E2B16\n"
-    ".L080E2AEA:\n"
-    "\tstr r4, [sp]\n"
-    "\tmovs r0, #0\n"
-    ".L080E2AEE:\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r5, #0\n"
-    ".L080E2AF6:\n"
-    "\tadds r3, r5, #0\n"
-    "\tbl InsertResourceSpritePaletteNode\n"
-    "\tb .L080E2B16\n"
-    ".L080E2AFE:\n"
-    "\tcmp sb, r1\n"
-    "\tbne .L080E2B08\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1]\n"
-    "\tb .L080E2B14\n"
-    ".L080E2B08:\n"
-    "\tadd r0, sp, #0x10\n"
-    "\tadds r1, r6, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl InsertResourceSpritePalette\n"
-    "\tldr r0, [sp, #0x10]\n"
-    ".L080E2B14:\n"
-    "\tstr r0, [r7]\n"
-    ".L080E2B16:\n"
-    "\tadds r0, r7, #0\n"
-    "\tadd sp, #0x18\n"
-    "\tpop {r3, r4}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
-);
+struct ResourceSpritePaletteKeyOfValue {
+    void const * const & operator()(ResourceSpritePaletteEntry const & value) const
+    {
+        return value.source;
+    }
+    void const * const & operator()(ResourceSpritePaletteStoredEntry const & value) const
+    {
+        return value.source;
+    }
+};
+
+static inline ResourceSpritePaletteStoredEntry & ResourceSpritePaletteValue(RedBlackTreeNode * node)
+{
+    return static_cast<ResourceSpritePaletteNode *>(node)->entry;
+}
+
+static inline void const * const & ResourceSpritePaletteKey(RedBlackTreeNode * node)
+{
+    return ResourceSpritePaletteKeyOfValue()(ResourceSpritePaletteValue(node));
+}
+
+ResourceSpritePaletteIterator ResourceSpritePaletteCache::InsertWithHint(
+    ResourceSpritePaletteIterator hint, ResourceSpritePaletteEntry const & entry)
+{
+    if (hint.node == ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->left)) {
+        if (count == 0)
+            return InsertResourceSpritePalette(this, &entry).iterator;
+        if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node))) {
+            return InsertResourceSpritePaletteNode(this, hint.node, hint.node, entry, nullptr);
+        } else {
+            bool after_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
+            if (!after_position)
+                return hint;
+            ResourceSpritePaletteIterator after(hint);
+            after.node = static_cast<ResourceSpritePaletteNode *>(NextRedBlackTreeNode(after.node));
+            if (after.node == header)
+                return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
+            if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node))) {
+                if (ResourceSpriteCacheLink<ResourceSpritePaletteNode>(hint.node->right) == nullptr)
+                    return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
+                else
+                    return InsertResourceSpritePaletteNode(this, after.node, after.node, entry, nullptr);
+            } else {
+                return InsertResourceSpritePalette(this, &entry).iterator;
+            }
+        }
+    } else if (hint.node == header) {
+        if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->right)), ResourceSpritePaletteKeyOfValue()(entry)))
+            return InsertResourceSpritePaletteNode(this, nullptr, ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->right), entry, header);
+        else
+            return InsertResourceSpritePalette(this, &entry).iterator;
+    } else {
+        ResourceSpritePaletteIterator before(hint);
+        before.node = static_cast<ResourceSpritePaletteNode *>(PreviousRedBlackTreeNode(before.node));
+        bool before_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node));
+        if (before_position && ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(before.node), ResourceSpritePaletteKeyOfValue()(entry))) {
+            if (ResourceSpriteCacheLink<ResourceSpritePaletteNode>(before.node->right) == nullptr)
+                return InsertResourceSpritePaletteNode(this, nullptr, before.node, entry, before.node);
+            else
+                return InsertResourceSpritePaletteNode(this, hint.node, hint.node, entry, nullptr);
+        } else {
+            ResourceSpritePaletteIterator after(hint);
+            after.node = static_cast<ResourceSpritePaletteNode *>(NextRedBlackTreeNode(after.node));
+            bool after_position = !before_position;
+            if (!before_position)
+                after_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
+            if (!before_position && after_position && (after.node == header
+                || ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node)))) {
+                if (ResourceSpriteCacheLink<ResourceSpritePaletteNode>(hint.node->right) == nullptr)
+                    return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
+                else
+                    return InsertResourceSpritePaletteNode(this, after.node, after.node, entry, nullptr);
+            } else {
+                if (before_position == after_position)
+                    return hint;
+                else
+                    return InsertResourceSpritePalette(this, &entry).iterator;
+            }
+        }
+    }
+}
 
 RedBlackTreeNode * NextRedBlackTreeNode(RedBlackTreeNode * node)
 {
@@ -923,6 +587,9 @@ void EraseResourceSpritePaletteNodes(ResourceSpritePaletteCache * cache, Resourc
 }
 
 asm_unified(
+    ".text\n"
+    ".include \"asm/macro.inc\"\n"
+    ".thumb\n"
     "    .align 2, 0\n"
     "\tthumb_func_start DrawCachedResourceSprites\n"
     "DrawCachedResourceSprites: \n"

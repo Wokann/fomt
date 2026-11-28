@@ -42,6 +42,9 @@ struct ResourceSpritePaletteNode : RedBlackTreeNode {
     ResourceSpritePaletteStoredEntry entry;
 };
 
+struct ResourceSpriteTileIterator;
+struct ResourceSpritePaletteIterator;
+
 // A separately allocated header node owns the root/first/last links. The
 // two surrounding scalar fields remain unnamed; native setup initializes
 // +0x0C but does not initialize +0x00.
@@ -50,6 +53,8 @@ struct ResourceSpriteTileCache {
     ResourceSpriteTileNode * header;
     u32 count;
     u32 unk_0C;
+    ResourceSpriteTileIterator InsertWithHint(ResourceSpriteTileIterator hint,
+        ResourceSpriteTileEntry const & entry) asm("InsertResourceSpriteTileWithHint");
 };
 
 struct ResourceSpritePaletteCache {
@@ -57,6 +62,8 @@ struct ResourceSpritePaletteCache {
     ResourceSpritePaletteNode * header;
     u32 count;
     u32 unk_0C;
+    ResourceSpritePaletteIterator InsertWithHint(ResourceSpritePaletteIterator hint,
+        ResourceSpritePaletteEntry const & entry) asm("InsertResourceSpritePaletteWithHint");
 };
 
 struct ResourceSpriteTileIterator {
@@ -143,26 +150,20 @@ RedBlackTreeNode * NextRedBlackTreeNode(RedBlackTreeNode * node);
 RedBlackTreeNode * EraseRedBlackTreeNode(RedBlackTreeNode * node, RedBlackTreeNode *& root,
     RedBlackTreeNode *& first, RedBlackTreeNode *& last);
 
-// The real JP iterator copy constructor makes the compiler pass return
-// storage in r0. Other native interfaces retain their explicit ABI views.
+// Iterator copy construction uses the native hidden return storage in r0.
+// Hinted insertion is declared on its owning cache above.
 ResourceSpriteTileIterator InsertResourceSpriteTileNode(
     ResourceSpriteTileCache * cache,
     RedBlackTreeNode * position, RedBlackTreeNode * parent,
     ResourceSpriteTileEntry const & entry, RedBlackTreeNode * right_hint);
 ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSpriteTileCache * cache,
     ResourceSpriteTileEntry const * entry);
-ResourceSpriteTileIterator * InsertResourceSpriteTileWithHint(ResourceSpriteTileIterator * result,
-    ResourceSpriteTileCache * cache,
-    ResourceSpriteTileIterator const * hint, ResourceSpriteTileEntry const * entry);
 ResourceSpritePaletteIterator InsertResourceSpritePaletteNode(
     ResourceSpritePaletteCache * cache,
     RedBlackTreeNode * position, RedBlackTreeNode * parent,
     ResourceSpritePaletteEntry const & entry, RedBlackTreeNode * right_hint);
 ResourceSpritePaletteInsertResult InsertResourceSpritePalette(ResourceSpritePaletteCache * cache,
     ResourceSpritePaletteEntry const * entry);
-ResourceSpritePaletteIterator * InsertResourceSpritePaletteWithHint(ResourceSpritePaletteIterator * result,
-    ResourceSpritePaletteCache * cache,
-    ResourceSpritePaletteIterator const * hint, ResourceSpritePaletteEntry const * entry);
 void EraseResourceSpriteTileNodes(ResourceSpriteTileCache * cache, ResourceSpriteTileNode * node);
 void EraseResourceSpritePaletteNodes(ResourceSpritePaletteCache * cache, ResourceSpritePaletteNode * node);
 void DrawCachedResourceSprites(ResourceSpriteRendererStorage * storage, HardwareSpriteBufferState * buffer,

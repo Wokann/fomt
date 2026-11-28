@@ -23,6 +23,8 @@ struct ShopResourceSlotNode : RedBlackTreeNode {
     ShopResourceSlotStoredEntry entry;
 };
 
+struct ShopResourceSlotIterator;
+
 // The separately allocated header owns root/first/last links. Only +0x0C is
 // initialized among these two otherwise unidentified words.
 struct ShopResourceSlotMap {
@@ -30,6 +32,8 @@ struct ShopResourceSlotMap {
     ShopResourceSlotNode * header;
     u32 count;
     u32 unk_0C;
+    ShopResourceSlotIterator InsertWithHint(ShopResourceSlotIterator hint,
+        ShopResourceSlotEntry const & entry) asm("InsertShopResourceSlotWithHint");
 };
 
 struct ShopResourceSlotIterator {
@@ -59,8 +63,6 @@ ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotMap * map,
 // Existing source pointers keep their previous slot and return inserted=false.
 ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotMap * map,
     ShopResourceSlotEntry const * entry);
-ShopResourceSlotIterator InsertShopResourceSlotWithHint(ShopResourceSlotMap * map,
-    ShopResourceSlotIterator const * hint, ShopResourceSlotEntry const * entry);
 EXTERN_C_END
 #endif
 
