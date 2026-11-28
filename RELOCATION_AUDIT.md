@@ -1,3 +1,7 @@
+## 海外商店节点插入及玩家构造引用（2026-11-29）
+
+商店映射保留资源指针作为键，返回已有槽位或新节点迭代器，继续正常调用malloc、RetryMemoryAllocation、红黑树重平衡和free；完整既有.text字节、全部重定位及原入口边界一致。商店显示调用者未改动。实际placement构造引入的库字面量不在既有LDS的该对象.text输入内且无代码引用，按现状记录，不新增链接排除规则或补丁。玩家两个地址名收敛为PlayerActorConstructionHook，构造调用和后继原生函数边界保持。四版默认完整ROM的baserom逐字节及SHA-1校验通过。提示插入函数未完成，不据此宣称海外差额已全部消除。
+
 ## 镰刀地块及地图引用（2026-11-29）
 
 镰刀入口正常调用既有农田查询、Barn::AddStoredBushels、精灵所有者与RefreshFieldPlotTiles，按Field真实宽度及双图块行距计算相邻格。入口改为UseSickleAtLocation的普通C++符号，虚表槽位保持。借用查询签名和边界条件不变；三个完整对象与四版默认ROM通过各自baserom逐字节及SHA-1比较。未匹配的地表命中助手保留原汇编。

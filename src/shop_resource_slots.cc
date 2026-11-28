@@ -1,243 +1,104 @@
 #include "shop_resource_slots.hh"
 
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#include "resource_sprite_cache.hh"
+#include "allocation_failure.hh"
+#include <stdlib.h>
+#include <new>
+
+// A typed tree exposes its base-node links as references to its node type.
+template <typename Node>
+static inline Node *& ShopResourceSlotLink(RedBlackTreeNode *& link)
+{
+    return reinterpret_cast<Node *&>(link);
+}
+
+template <typename Key>
+static inline bool ShopResourceSlotKeyLess(Key const & first, Key const & second)
+{
+    return first < second;
+}
+
+template <typename Node, typename StoredEntry, typename Entry>
+static inline Node * ConstructShopResourceSlotNode(Entry const & entry)
+{
+    Node * node = static_cast<Node *>(malloc(sizeof(Node)));
+    if (node == nullptr)
+        node = static_cast<Node *>(RetryMemoryAllocation(sizeof(Node)));
+    new (&node->entry) StoredEntry(entry);
+    return node;
+}
+
+void EraseShopResourceSlotNodes(ShopResourceSlotMap * cache, ShopResourceSlotNode * node)
+{
+    while (node)
+    {
+        EraseShopResourceSlotNodes(cache, (ShopResourceSlotNode *)node->right);
+        ShopResourceSlotNode * left = (ShopResourceSlotNode *)node->left;
+        if (node) free(node);
+        node = left;
+    }
+}
+
+extern "C" ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotMap * cache,
+    RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
+    ShopResourceSlotEntry const & entry, RedBlackTreeNode * right_hint)
+{
+    ShopResourceSlotNode * parent = static_cast<ShopResourceSlotNode *>(parent_base);
+    ShopResourceSlotNode * node;
+    if (parent == cache->header || (right_hint == nullptr
+        && (position != nullptr || ShopResourceSlotKeyLess(entry.source, parent->entry.source)))) {
+        node = ConstructShopResourceSlotNode<ShopResourceSlotNode, ShopResourceSlotStoredEntry>(entry);
+        ShopResourceSlotLink<ShopResourceSlotNode>(parent->left) = node;
+        if (parent == cache->header) {
+            ShopResourceSlotLink<ShopResourceSlotNode>(parent->parent) = node;
+            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right) = node;
+        } else if (parent == ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left)) {
+            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left) = node;
+        }
+    } else {
+        node = ConstructShopResourceSlotNode<ShopResourceSlotNode, ShopResourceSlotStoredEntry>(entry);
+        ShopResourceSlotLink<ShopResourceSlotNode>(parent->right) = node;
+        if (parent == ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right))
+            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right) = node;
+    }
+    node->parent = parent;
+    node->left = nullptr;
+    node->right = nullptr;
+    RebalanceRedBlackTreeAfterInsert(node, cache->header->parent);
+    ++cache->count;
+    return ShopResourceSlotIterator(node);
+}
+
+extern "C" ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotMap * cache,
+    ShopResourceSlotEntry const * entry)
+{
+    ShopResourceSlotNode * parent = cache->header;
+    ShopResourceSlotNode * position = ShopResourceSlotLink<ShopResourceSlotNode>(parent->parent);
+    bool less = true;
+    while (position != nullptr) {
+        parent = position;
+        less = ShopResourceSlotKeyLess(entry->source, position->entry.source);
+        position = less ? ShopResourceSlotLink<ShopResourceSlotNode>(position->left)
+            : ShopResourceSlotLink<ShopResourceSlotNode>(position->right);
+    }
+    ShopResourceSlotIterator previous(parent);
+    if (less) {
+        ShopResourceSlotIterator begin(ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left));
+        if (previous == begin)
+            return ShopResourceSlotInsertResult(InsertShopResourceSlotNode(cache, position, parent, *entry, nullptr), true);
+        previous.node = static_cast<ShopResourceSlotNode *>(PreviousRedBlackTreeNode(previous.node));
+    }
+    if (ShopResourceSlotKeyLess(previous.node->entry.source, entry->source))
+        return ShopResourceSlotInsertResult(InsertShopResourceSlotNode(cache, position, parent, *entry, nullptr), true);
+    return ShopResourceSlotInsertResult(previous, false);
+}
+
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
     ".thumb\n"
     ".align 2, 0\n"
-    "\n"
-    "\tthumb_func_start EraseShopResourceSlotNodes\n"
-    "EraseShopResourceSlotNodes: @ 0x080E54C4\n"
-    "\tpush {r4, r5, r6, lr}\n"
-    "\tadds r6, r0, #0\n"
-    "\tadds r4, r1, #0\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .L080E54E8\n"
-    ".L080E54CE:\n"
-    "\tldr r1, [r4, #0xc]\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl EraseShopResourceSlotNodes\n"
-    "\tldr r5, [r4, #8]\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .L080E54E2\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl free\n"
-    ".L080E54E2:\n"
-    "\tadds r4, r5, #0\n"
-    "\tcmp r4, #0\n"
-    "\tbne .L080E54CE\n"
-    ".L080E54E8:\n"
-    "\tpop {r4, r5, r6}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    "\n"
-    "\tthumb_func_start InsertShopResourceSlotNode\n"
-    "InsertShopResourceSlotNode: @ 0x080E54F0\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tadds r7, r0, #0\n"
-    "\tadds r6, r1, #0\n"
-    "\tldr r4, [sp, #0x14]\n"
-    "\tadds r5, r3, #0\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tcmp r5, r0\n"
-    "\tbeq .L080E551A\n"
-    "\tldr r0, [sp, #0x18]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E555A\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E551A\n"
-    "\tmovs r2, #0\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r5, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E5516\n"
-    "\tmovs r2, #1\n"
-    ".L080E5516:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E555A\n"
-    ".L080E551A:\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tadds r2, r0, #0\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E552E\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r2, r0, #0\n"
-    ".L080E552E:\n"
-    "\tadds r1, r2, #0\n"
-    "\tadds r1, #0x10\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E553E\n"
-    "\tldr r0, [r4]\n"
-    "\tstr r0, [r2, #0x10]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r1, #4]\n"
-    ".L080E553E:\n"
-    "\tadds r4, r2, #0\n"
-    "\tstr r4, [r5, #8]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tcmp r5, r1\n"
-    "\tbne .L080E5550\n"
-    "\tstr r4, [r5, #4]\n"
-    "\tldr r0, [r6, #4]\n"
-    "\tstr r4, [r0, #0xc]\n"
-    "\tb .L080E558C\n"
-    ".L080E5550:\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tcmp r5, r0\n"
-    "\tbne .L080E558C\n"
-    "\tstr r4, [r1, #8]\n"
-    "\tb .L080E558C\n"
-    ".L080E555A:\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tadds r2, r0, #0\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E556E\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r2, r0, #0\n"
-    ".L080E556E:\n"
-    "\tadds r1, r2, #0\n"
-    "\tadds r1, #0x10\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E557E\n"
-    "\tldr r0, [r4]\n"
-    "\tstr r0, [r2, #0x10]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r1, #4]\n"
-    ".L080E557E:\n"
-    "\tadds r4, r2, #0\n"
-    "\tstr r4, [r5, #0xc]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tcmp r5, r0\n"
-    "\tbne .L080E558C\n"
-    "\tstr r4, [r1, #0xc]\n"
-    ".L080E558C:\n"
-    "\tstr r5, [r4, #4]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [r4, #8]\n"
-    "\tstr r0, [r4, #0xc]\n"
-    "\tldr r1, [r6, #4]\n"
-    "\tadds r1, #4\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl RebalanceRedBlackTreeAfterInsert\n"
-    "\tldr r0, [r6, #8]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r6, #8]\n"
-    "\tstr r4, [r7]\n"
-    "\tadds r0, r7, #0\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
-    "\tthumb_func_start InsertShopResourceSlot\n"
-    "InsertShopResourceSlot: @ 0x080E55B0\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, r8\n"
-    "\tpush {r7}\n"
-    "\tsub sp, #0x14\n"
-    "\tadds r6, r0, #0\n"
-    "\tmov r8, r1\n"
-    "\tadds r7, r2, #0\n"
-    "\tldr r4, [r1, #4]\n"
-    "\tldr r5, [r4, #4]\n"
-    "\tmovs r0, #1\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L080E55E6\n"
-    "\tldr r2, [r7]\n"
-    ".L080E55CA:\n"
-    "\tadds r4, r5, #0\n"
-    "\tmovs r1, #0\n"
-    "\tldr r0, [r4, #0x10]\n"
-    "\tcmp r2, r0\n"
-    "\tbhs .L080E55D6\n"
-    "\tmovs r1, #1\n"
-    ".L080E55D6:\n"
-    "\tadds r0, r1, #0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E55E0\n"
-    "\tldr r5, [r4, #8]\n"
-    "\tb .L080E55E2\n"
-    ".L080E55E0:\n"
-    "\tldr r5, [r4, #0xc]\n"
-    ".L080E55E2:\n"
-    "\tcmp r5, #0\n"
-    "\tbne .L080E55CA\n"
-    ".L080E55E6:\n"
-    "\tstr r4, [sp, #8]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E5620\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1, #4]\n"
-    "\tldr r0, [r0, #8]\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tmovs r1, #0\n"
-    "\tcmp r4, r0\n"
-    "\tbne .L080E55FC\n"
-    "\tmovs r1, #1\n"
-    ".L080E55FC:\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L080E5618\n"
-    "\tstr r7, [sp]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadd r0, sp, #0x10\n"
-    "\tmov r1, r8\n"
-    "\tadds r2, r5, #0\n"
-    "\tadds r3, r4, #0\n"
-    "\tbl InsertShopResourceSlotNode\n"
-    "\tmovs r1, #1\n"
-    "\tldr r0, [sp, #0x10]\n"
-    "\tb .L080E564A\n"
-    ".L080E5618:\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl PreviousRedBlackTreeNode\n"
-    "\tstr r0, [sp, #8]\n"
-    ".L080E5620:\n"
-    "\tldr r2, [sp, #8]\n"
-    "\tmovs r3, #0\n"
-    "\tldr r1, [r2, #0x10]\n"
-    "\tldr r0, [r7]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E562E\n"
-    "\tmovs r3, #1\n"
-    ".L080E562E:\n"
-    "\tadds r0, r3, #0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080E5650\n"
-    "\tstr r7, [sp]\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [sp, #4]\n"
-    "\tadd r0, sp, #0xc\n"
-    "\tmov r1, r8\n"
-    "\tadds r2, r5, #0\n"
-    "\tadds r3, r4, #0\n"
-    "\tbl InsertShopResourceSlotNode\n"
-    "\tmovs r1, #1\n"
-    "\tldr r0, [sp, #0xc]\n"
-    ".L080E564A:\n"
-    "\tstr r0, [r6]\n"
-    "\tstrb r1, [r6, #4]\n"
-    "\tb .L080E5654\n"
-    ".L080E5650:\n"
-    "\tstr r2, [r6]\n"
-    "\tstrb r0, [r6, #4]\n"
-    ".L080E5654:\n"
-    "\tadds r0, r6, #0\n"
-    "\tadd sp, #0x14\n"
-    "\tpop {r3}\n"
-    "\tmov r8, r3\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
     "\tthumb_func_start InsertShopResourceSlotWithHint\n"
     "InsertShopResourceSlotWithHint: @ 0x080E5664\n"
     "\tpush {r4, r5, r6, r7, lr}\n"

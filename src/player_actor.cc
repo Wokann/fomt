@@ -744,7 +744,7 @@ asm_unified(
     "    adds r0, #1\n"
     "    strb r5, [r0]\n"
     "    adds r0, r7, #0\n"
-    "    bl func_0802C070\n"
+    "    bl PlayerActorConstructionHook\n"
     "    adds r0, r7, #0\n"
     "    bl SelectActionAnimation__11PlayerActor\n"
     "    lsls r0, r0, #0x10\n"
@@ -1310,7 +1310,7 @@ asm_unified(
     "    adds r0, #1\n"
     "    strb r5, [r0]\n"
     "    adds r0, r7, #0\n"
-    "    bl func_0802C2DC\n"
+    "    bl PlayerActorConstructionHook\n"
     "    adds r0, r7, #0\n"
     "    bl SelectActionAnimation__11PlayerActor\n"
     "    lsls r0, r0, #0x10\n"
@@ -24837,14 +24837,11 @@ bool FarmingTutorialPlayer::IsActionActive() const
     return action_active;
 }
 
-asm_unified(
-    ".text\n"
-);
-#if defined(REGION_JP)
-
-extern "C" void func_0802C070(void * self)
+extern "C" void PlayerActorConstructionHook(PlayerActor * self)
 {
 }
+
+#if defined(REGION_JP)
 
 asm_unified(
     "    .align 2, 0\n"
@@ -25573,11 +25570,8 @@ asm_unified(
 );
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 asm_unified(
-    "    thumb_func_start func_0802C2DC\n"
-    "func_0802C2DC: @ 0x0802C2DC\n"
-    "    bx lr\n"
+    ".text\n"
     "    .align 2, 0\n"
-    "\n"
     "    thumb_func_start func_0802C2E0\n"
     "func_0802C2E0: @ 0x0802C2E0\n"
     "    push {r4, r5, r6, r7, lr}\n"

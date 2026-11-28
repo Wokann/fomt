@@ -12,8 +12,15 @@ struct ShopResourceSlotEntry {
     u32 slot;
 };
 
+struct ShopResourceSlotStoredEntry {
+    void const * const source;
+    u32 slot;
+    ShopResourceSlotStoredEntry(ShopResourceSlotEntry const & value)
+        : source(value.source), slot(value.slot) {}
+};
+
 struct ShopResourceSlotNode : RedBlackTreeNode {
-    ShopResourceSlotEntry entry;
+    ShopResourceSlotStoredEntry entry;
 };
 
 // The separately allocated header owns root/first/last links. Only +0x0C is
@@ -25,8 +32,19 @@ struct ShopResourceSlotMap {
     u32 unk_0C;
 };
 
-struct ShopResourceSlotIterator { ShopResourceSlotNode * node; };
+struct ShopResourceSlotIterator {
+    ShopResourceSlotIterator() {}
+    explicit ShopResourceSlotIterator(ShopResourceSlotNode * value) : node(value) {}
+    ShopResourceSlotIterator(ShopResourceSlotIterator const & other) : node(other.node) {}
+    ShopResourceSlotNode * node;
+};
+inline bool operator==(ShopResourceSlotIterator const & first, ShopResourceSlotIterator const & second)
+{
+    return first.node == second.node;
+}
 struct ShopResourceSlotInsertResult {
+    ShopResourceSlotInsertResult(ShopResourceSlotIterator const & position, bool success)
+        : iterator(position), inserted(success) {}
     ShopResourceSlotIterator iterator;
     bool inserted;
 };
@@ -36,8 +54,8 @@ EXTERN_C
 // Release the subtree's nodes; the caller separately frees its header.
 void EraseShopResourceSlotNodes(ShopResourceSlotMap * map, ShopResourceSlotNode * node);
 ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotMap * map,
-    ShopResourceSlotNode * position, ShopResourceSlotNode * parent,
-    ShopResourceSlotEntry const * entry, ShopResourceSlotNode * right_hint);
+    RedBlackTreeNode * position, RedBlackTreeNode * parent,
+    ShopResourceSlotEntry const & entry, RedBlackTreeNode * right_hint);
 // Existing source pointers keep their previous slot and return inserted=false.
 ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotMap * map,
     ShopResourceSlotEntry const * entry);
