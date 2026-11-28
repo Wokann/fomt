@@ -1,3 +1,7 @@
+## 小精灵目标类型到世界实体的地图查询（2026-11-29）
+
+目标结构的类型及x_or_index成员绑定固定场地或动物／产物实体槽位，沿已有GameObject::GetEntity的const虚调用读取AEntity地图；空目标和缺失实体返回MAP_NONE。四版harvest_sprite_actor、harvest_sprite_actor_lifetimes、farming_tutorial_world及game_world完整对象的装载内容、重定位及符号边界保持，默认完整ROM各自与baserom逐字节及SHA-1一致。普通待高级化四版各467，总数及排除项不变。
+
 ## 教学地形的直接／索引视图返回（2026-11-29）
 
 教程世界地形查询通过已有地图所有者解析当前地图与描述符，直接网格和属性表／索引网格保留各自指针、宽高及真实返回对象构造。共享MapTerrainView布局及其他调用者未改变。四版教程世界、普通世界和教程调用者三个完整对象的装载内容、重定位及符号边界保持，默认完整ROM各自与baserom逐字节及SHA-1一致；普通待高级化四版各468，排除项和总数未变。

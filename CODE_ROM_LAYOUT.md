@@ -1,3 +1,7 @@
+## 小精灵工作目标查询的原生边界（2026-11-29）
+
+GetHarvestSpriteWorkTargetMap四版共用C++实现，保持原124字节函数、跳转表及常量池跨度。既有目标位域决定固定地图或实体槽位，动态实体经const世界接口查询；原数据、后续函数和链接组织不变，无固定长度、填充或地址补正。四版完整对象及默认ROM匹配，统计见[进度](PROGRESS.md)。
+
 ## 教学世界地形查询的原生边界（2026-11-29）
 
 FarmingTutorialWorld::GetMapTerrain四版共用C++实现，保持原136字节代码及常量池跨度。直接属性网格和字节索引网格分别以已有MapTerrainView构造，保留原返回对象ABI、当前地图及范围判断。原生工厂保留其所需Thumb入口；没有固定长度、填充、子section或地址补正。四版完整对象及默认ROM与baserom匹配，统计见[进度](PROGRESS.md)。
