@@ -1,3 +1,7 @@
+## 小精灵工作资源绘制的真实字段（2026-11-29）
+
+HarvestSpriteController::Draw 恢复为 274 字节 C++，保留两字节自然对齐和原 276 字节范围。使用实际 resource_x、resource_y、duration 及资源精灵成员，借用既有队列和绘制缓冲区；相机坐标和资源帧数据不建立额外副本。四版两个完整相关对象及默认 ROM 匹配，统计见 [进度](PROGRESS.md)。
+
 ## 小精灵演员及目标坐标的结构返回（2026-11-29）
 
 HarvestSpriteActor 构造函数恢复为 260 字节 C++，GetHarvestSpriteWorkTargetPosition 恢复为 192 字节 C++。前者使用真实 ActorLocation 返回值构造基类，后者使用 Vec2 的正常返回 ABI 调用鸡舍、牲畜屋、孕栏和实体位置查询。共享目标仍为原八字节布局，构造函数的成员借用及保存状态布局保持。四版完整对象和默认 ROM 均匹配，统计见 [进度](PROGRESS.md)。
