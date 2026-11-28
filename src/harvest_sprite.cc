@@ -26,7 +26,7 @@ HarvestSprite::HarvestSprite(ActorLocation const & location)
     current_task = TASK_NONE;
     work_days_left = 0;
     played_minigame = false;
-    unk_1C = 0;
+    work_state = 0;
 
     task_exp[0] = 0;
     task_exp[1] = 0;
@@ -141,35 +141,35 @@ void HarvestSprite::DayUpdate()
 
 void HarvestSprite::method_0809E7C8(void const *)
 {
-    unk_1C = 0;
+    work_state = 0;
 }
 
 void HarvestSprite::method_0809E7D0(void const *)
 {
-    unk_1C = 1;
+    work_state = 1;
 }
 
-void HarvestSprite::method_0809E7D8(UnkBarnAnimal2C const * param)
+void HarvestSprite::SetWorkMovementState(HarvestSpriteWorkStateData const & data)
 {
-    unk_20 = *param;
-    unk_1C = 2;
+    work_state_data = data;
+    work_state = 2;
 }
 
-void HarvestSprite::method_0809E7E4(UnkBarnAnimal2C const * param)
+void HarvestSprite::SetWorkTargetState(HarvestSpriteWorkStateData const & data)
 {
-    unk_20 = *param;
-    unk_1C = 3;
+    work_state_data = data;
+    work_state = 3;
 }
 
-void HarvestSprite::method_0809E7F0(UnkBarnAnimal2C const * param)
+void HarvestSprite::method_0809E7F0(HarvestSpriteWorkStateData const & data)
 {
-    unk_20 = *param;
-    unk_1C = 4;
+    work_state_data = data;
+    work_state = 4;
 }
 
 void HarvestSprite::method_0809E7FC(void const *)
 {
-    unk_1C = 5;
+    work_state = 5;
 }
 
 ActorLocation * InitializeHarvestSpriteHutLocation(ActorLocation * location, u32 slot)
@@ -200,15 +200,13 @@ bool operator==(HarvestSpriteWorkTarget const & left, HarvestSpriteWorkTarget co
         return true;
     case 1:
     case 2:
-        // The encoded coordinate pair occupies bits 8-23 of the first word.
-        return (*reinterpret_cast<u32 const *>(&left) & 0x00FFFF00)
-            == (*reinterpret_cast<u32 const *>(&right) & 0x00FFFF00);
+        return left.x_or_index == right.x_or_index && left.y == right.y;
     case 3:
     case 4:
     case 6:
     case 7:
     case 8:
-        return left.payload[0] == right.payload[0];
+        return left.x_or_index == right.x_or_index;
     default:
         // Preserve the native non-equality of kind 5 and out-of-range kinds.
         return false;

@@ -4188,7 +4188,7 @@ bool GameScene::IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id)
     if (static_cast<u32>(sprite_id) - CHARACTER_STAID <= CHARACTER_TIMID - CHARACTER_STAID) {
         AEntity * entity = current->game_object.value->GetEntity(sprite_id);
         if (entity != nullptr)
-            return func_08033B24(static_cast<HarvestSpriteActor *>(entity));
+            return HasNoAvailableHarvestSpriteWorkTarget(static_cast<HarvestSpriteActor *>(entity));
     }
     return false;
 }

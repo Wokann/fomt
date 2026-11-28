@@ -6,14 +6,6 @@
 
 #pragma interface "harvest_sprite_actor.hh"
 
-// Raw native result slot. The helper initializes it; there is no implicit
-// saved-target constructor at the caller.
-struct EntityUiHarvestSpriteResult
-{
-    u8 flags;
-    u8 unknown_01[7];
-};
-
 // The work actor adds one resource sprite to the common two-sprite controller.
 // Its drawing path reads signed world coordinates and a frame countdown.
 struct HarvestSpriteController : EntitySpriteController {
@@ -43,7 +35,7 @@ struct HarvestSpriteActor : AActorEntity {
 
     u8 entry_index;
     HarvestSprite * harvest_sprite;
-    HarvestSpriteWorkTarget const * entries;
+    HarvestSpriteWorkTarget * entries;
     Farm * farm;
     u8 unk_40;
     u8 unk_41;
@@ -52,9 +44,9 @@ struct HarvestSpriteActor : AActorEntity {
 
 
 
-extern "C" void func_080330F4(EntityUiHarvestSpriteResult * result,
-    Farm * farm, GameObject * game_object, Location const * location,
-    HarvestSprite::Task task, HarvestSpriteWorkTarget const * entries);
+extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm,
+    GameObject * world, Location const & location, HarvestSprite::Task task,
+    HarvestSpriteWorkTarget const * entries);
 
 // Resolve fixed work locations or the current map of the selected target entity.
 extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * target,
@@ -68,7 +60,12 @@ extern "C" bool RollHarvestSpriteWorkChance(u32 friendship);
 extern "C" u32 func_08033914(u32 task_experience);
 
 // Test the selected work entry before and after its shared result calculation.
-extern "C" bool func_08033B24(HarvestSpriteActor * state);
+extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state);
+
+extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavior,
+    i32 facing, i32 speed);
+extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state);
+extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state);
 
 // Lookup the animation for the actor's state byte and the supplied selector.
 extern "C" u32 func_08034248(HarvestSpriteActor const * state, u32 value);

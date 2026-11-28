@@ -6,17 +6,31 @@
 #include "npc.hh"
 #include "unknown_types.hh"
 
+enum HarvestSpriteWorkTargetKind {
+    HARVEST_SPRITE_TARGET_NONE = 0,
+    HARVEST_SPRITE_TARGET_01 = 1,
+    HARVEST_SPRITE_TARGET_02 = 2,
+    HARVEST_SPRITE_TARGET_03 = 3,
+    HARVEST_SPRITE_TARGET_04 = 4,
+    HARVEST_SPRITE_TARGET_05 = 5,
+    HARVEST_SPRITE_TARGET_06 = 6,
+    HARVEST_SPRITE_TARGET_07 = 7,
+    HARVEST_SPRITE_TARGET_08 = 8,
+};
+
 // Shared reservations used when selecting the seven sprites' work targets.
-// Kind 1/2 use the first two payload bytes as a field-plot coordinate pair;
-// the other comparable kinds use one target index. The rest remains opaque.
-// Construction clears only the kind; all other storage keeps its old contents.
+// Plot targets use bits 8-23 as a coordinate pair; indexed targets use bits
+// 8-15 as a slot. Kind and spare bits share the original first byte.
+// Construction clears only the kind and leaves all other storage untouched.
 struct HarvestSpriteWorkTarget
 {
-    HarvestSpriteWorkTarget() { kind = 0; }
+    HarvestSpriteWorkTarget() { kind = HARVEST_SPRITE_TARGET_NONE; }
 
-    u32 kind : 4;
+    HarvestSpriteWorkTargetKind kind : 4;
     u32 : 4;
-    u8 payload[7];
+    u32 x_or_index : 8;
+    u32 y : 8;
+    u8 unknown_03[5];
 };
 
 
@@ -24,6 +38,13 @@ bool operator==(HarvestSpriteWorkTarget const & left, HarvestSpriteWorkTarget co
 bool HasHarvestSpriteWorkTarget(HarvestSpriteWorkTarget const * targets, HarvestSpriteWorkTarget const & value);
 void SetHarvestSpriteWorkTarget(HarvestSpriteWorkTarget * targets, u32 slot, HarvestSpriteWorkTarget const & value);
 void ClearHarvestSpriteWorkTarget(HarvestSpriteWorkTarget * targets, u32 slot);
+
+struct HarvestSpriteWorkStateData
+{
+    u32 frames_remaining : 16;
+    u32 unknown_02 : 8;
+    u32 unknown_03 : 8;
+};
 
 struct HarvestSprite : public Npc
 {
@@ -54,9 +75,9 @@ struct HarvestSprite : public Npc
     // retain the pointer ABI without guessing the original tag type.
     void method_0809E7C8(void const * unk_data);
     void method_0809E7D0(void const * unk_data);
-    void method_0809E7D8(UnkBarnAnimal2C const * param);
-    void method_0809E7E4(UnkBarnAnimal2C const * param);
-    void method_0809E7F0(UnkBarnAnimal2C const * param);
+    void SetWorkMovementState(HarvestSpriteWorkStateData const & data);
+    void SetWorkTargetState(HarvestSpriteWorkStateData const & data);
+    void method_0809E7F0(HarvestSpriteWorkStateData const & data);
     void method_0809E7FC(void const * unk_data);
 
     /* +14 */ u8 task_exp[3];
@@ -64,8 +85,8 @@ struct HarvestSprite : public Npc
     /* +1A */ u32 current_task : 2;
     /* +1A */ u32 work_days_left : 3;
     /* +1A */ bool played_minigame : 1;
-    /* +1C */ u32 unk_1C;
-    /* +20 */ UnkBarnAnimal2C unk_20;
+    /* +1C */ u32 work_state;
+    /* +20 */ HarvestSpriteWorkStateData work_state_data;
 };
 
 // The hut initializer reads three bytes from each four-byte record.
