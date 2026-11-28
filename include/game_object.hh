@@ -96,7 +96,7 @@ struct GameObject : GameObjectBase
     virtual void RefreshMapTimeOfDayPalette() = 0;
     // Script SetGameTime forwards a borrowed packed time at this slot.
     virtual void vfunc_BC(GameTime const & time) = 0;
-    virtual u32 vfunc_C0(Location const & location) = 0;
+    virtual u32 DigFarmSoil(Location const & location) = 0;
     virtual bool UseHammerAtLocation(Location const & location, u32 level) = 0;
     virtual bool DigMineSoil(Location const & location, u32 & item_code) = 0;
     virtual bool BreakMineRock(Location const & location, u32 & item_code) = 0;
@@ -110,7 +110,7 @@ struct GameObject : GameObjectBase
     virtual bool vfunc_EC(u32 map_id, u32 level) = 0;
     virtual bool vfunc_F0(u32 map_id, u32 level) = 0;
     virtual void vfunc_F4() = 0;
-    virtual void SpawnPendingFarmDigEffects() = 0;
+    virtual void SpawnPendingFarmMoles() = 0;
     virtual void RedrawRucksackShelfAfterPurchase() = 0;
     virtual void RedrawBlueFeatherShelfAfterPurchase() = 0;
     virtual void vfunc_104() = 0;

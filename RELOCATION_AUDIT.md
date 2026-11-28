@@ -1,3 +1,9 @@
+## 农田锤斧及地鼠调用关系（2026-11-29）
+
+农田工具命中通过GetLargeFieldPlotQuadrant确定原有多格障碍物左上角，正常调用ApplyHammerToFarmPlot或ApplyAxeToFarmPlot处理一格或四格。目标FieldPlot、重读后的邻居、现有地图所有者与RefreshFieldPlotTiles之间保持真实引用。锤击地鼠复用现有精灵动画资源、场景音频和农夫统计更新调用，未引入裸偏移访问。
+
+DigFarmSoil和SpawnPendingFarmMoles改为实际用途名及普通C++符号，原虚表槽位不变。四版game_world、game_world_tables、game_world_interface的装载字节、重定位与符号边界保持，默认完整ROM分别通过各自baserom逐字节和SHA-1比较。无固定地址或输出修补。
+
 ## 世界工具命中入口的调用链（2026-11-29）
 
 锤子与斧头入口通过已有TryGetFarmPlotAtLocation及真实GameSceneFarmPlotLocation查询农田地块；农田和其他场地道具的工具命中辅助入口同步语义名及正常重定位调用。移除成功时使用GameSceneFieldItemToolResult中的种类和坐标创建既有效果，未引入ROM地址或新硬编码布局。

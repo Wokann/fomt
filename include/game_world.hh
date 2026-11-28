@@ -25,21 +25,21 @@ struct RucksackItem;
 struct Article;
 struct Product;
 
-// Native construction clears four records; update/draw code uses a 12-byte stride.
-// The low state/phase bits, tile coordinates and indexed-sprite owner are
-// verified. The records' gameplay role and the remaining bits stay unknown.
-struct GameSceneWorldUnk1080Entry {
-    GameSceneWorldUnk1080Entry() : state(0), unk_08(nullptr) {}
+// Four transient farm moles share a 12-byte record. State tracks pending or
+// active sprites; phase tracks appearance, waiting, and retreat.
+struct FarmMoleState {
+    FarmMoleState() : state(0), sprite(nullptr) {}
 
     u8 State() const { return state; }
-    u8 unk_00;
+    u8 Phase() const { return phase; }
+    u8 remaining_frames;
     u8 state : 2;
     u8 phase : 2;
     u8 unk_01_04 : 4;
     u8 unk_02[2];
     u16 tile_x;
     u16 tile_y;
-    SmartPtr<GameSceneIndexedSprite> unk_08;
+    SmartPtr<GameSceneIndexedSprite> sprite;
 };
 
 // A borrowed save calendar advances after 25 update ticks. Its packed
@@ -144,7 +144,7 @@ struct GameSceneWorld : GameObject {
     virtual void ChangeMap(Location const & location, bool unk);
     virtual void RefreshMapTimeOfDayPalette() asm("RefreshWorldMapTimeOfDayPalette");
     virtual void vfunc_BC(GameTime const & time) asm("func_0801EAA0");
-    virtual u32 vfunc_C0(Location const & location) asm("func_0801C29C");
+    virtual u32 DigFarmSoil(Location const & location);
     virtual bool UseHammerAtLocation(Location const & location, u32 level);
     virtual bool DigMineSoil(Location const & location, u32 & item_code);
     virtual bool BreakMineRock(Location const & location, u32 & item_code);
@@ -158,7 +158,7 @@ struct GameSceneWorld : GameObject {
     virtual bool vfunc_EC(u32 map_id, u32 level) asm("func_0801CBB0");
     virtual bool vfunc_F0(u32 map_id, u32 level) asm("func_0801CFB8");
     virtual void vfunc_F4() asm("func_0801C3DC");
-    virtual void SpawnPendingFarmDigEffects();
+    virtual void SpawnPendingFarmMoles();
     virtual void RedrawRucksackShelfAfterPurchase() asm("func_0801DE30");
     virtual void RedrawBlueFeatherShelfAfterPurchase() asm("func_0801DE3C");
     virtual void vfunc_104() asm("func_0801DE48");
@@ -211,7 +211,7 @@ struct GameSceneWorld : GameObject {
     SmartPtr<GameSceneIndexedSprite> hill_seasonal_sprites[2];
     SmartPtr<GameSceneIndexedSprite> winter_and_fireplace_sprites[2];
     SmartPtr<GameSceneWeatherEffect> weather_effect;
-    GameSceneWorldUnk1080Entry unk_1080[4];
+    FarmMoleState farm_moles[4];
     // Rebuild retained event icons from the scene controller during construction.
     GameSceneWorldEventIconSprites event_icon_sprites;
     // The callback sets the first byte; native update consumes and clears it.
@@ -275,6 +275,8 @@ struct GameSceneFieldItemToolResult {
 
 EXTERN_C
 
+u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power);
+u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power);
 bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 power);
 bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 power);
 bool ApplyFieldItemToolAtLocation(GameSceneWorld & world, Location const & location,
@@ -285,7 +287,7 @@ bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
 
 bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,
     GameSceneFarmPlotLocation & output);
-u32 func_0801740C(FieldPlot const & plot);
+i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot);
 u32 func_0801746C(FieldPlot const & plot);
 bool func_080174C8(Farm & farm, FieldItemState & items, u32 index, i32 season,
     i32 power, bool hammer, GameSceneFieldItemToolResult & result);
