@@ -9,7 +9,7 @@
 #include "field_render_farm_house_data.hh"
 
 struct GameStateSaveImage;
-struct FieldRenderTileAttributes;
+union FieldRenderTileAttributes;
 struct FieldRenderRectDescriptor;
 struct FieldPlot;
 struct FieldPlotRenderData;
@@ -159,6 +159,10 @@ Vec2 ClampWorldMapCameraPosition(GameSceneWorldMap const * map, i32 x, i32 y);
 void SetWorldMapCameraPosition(GameSceneWorldMap * map, i32 x, i32 y);
 void PanWorldMapCameraTo(GameSceneWorldMap * map, i32 x, i32 y, u32 speed);
 bool IsWorldMapCameraMovementComplete(GameSceneWorldMap const * map);
+
+// Refresh the mine cell's three two-tile rows and its collision state.
+void RefreshMineCellTiles(GameSceneWorldMap * map, u32 tile_x, u32 tile_y,
+    u32 cell_type, u16 const * tilemap);
 
 EXTERN_C_END
 

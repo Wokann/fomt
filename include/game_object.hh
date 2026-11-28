@@ -98,8 +98,8 @@ struct GameObject : GameObjectBase
     virtual void vfunc_BC(GameTime const & time) = 0;
     virtual u32 vfunc_C0(Location const & location) = 0;
     virtual bool vfunc_C4(Location const & location, u32 level) = 0;
-    virtual bool vfunc_C8(Location const & location, u32 & item_code) = 0;
-    virtual bool vfunc_CC(Location const & location, u32 & item_code) = 0;
+    virtual bool DigMineSoil(Location const & location, u32 & item_code) = 0;
+    virtual bool BreakMineRock(Location const & location, u32 & item_code) = 0;
     virtual bool vfunc_D0(Location const & location, u32 level) = 0;
     virtual bool vfunc_D4(Location const & location) = 0;
     virtual u32 vfunc_D8(Location const & location) = 0;
@@ -110,7 +110,7 @@ struct GameObject : GameObjectBase
     virtual bool vfunc_EC(u32 map_id, u32 level) = 0;
     virtual bool vfunc_F0(u32 map_id, u32 level) = 0;
     virtual void vfunc_F4() = 0;
-    virtual void vfunc_F8() = 0;
+    virtual void SpawnPendingFarmDigEffects() = 0;
     virtual void RedrawRucksackShelfAfterPurchase() = 0;
     virtual void RedrawBlueFeatherShelfAfterPurchase() = 0;
     virtual void vfunc_104() = 0;

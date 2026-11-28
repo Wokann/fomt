@@ -15,7 +15,7 @@ extern "C" bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & b
             for (i32 x = left; x < right; ++x) {
                 FieldRenderTileAttributes const & tile = attributes[indices != nullptr
                     ? indices[x + y * width] : x + y * width];
-                if (tile.unk_00_00 || tile.unk_00_01)
+                if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
                     return true;
             }
         }
@@ -44,7 +44,7 @@ extern "C" void ClipMapTerrainMovement(MapTerrainView const & map, Box const & b
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00 || tile.unk_00_01)
+                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
                         goto down_blocked;
                 }
                 distance += 8;
@@ -65,7 +65,7 @@ down_done:
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00 || tile.unk_00_01)
+                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
                         goto up_blocked;
                 }
                 distance -= 8;
@@ -86,7 +86,7 @@ up_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00 || tile.unk_00_01)
+                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
                         goto left_blocked;
                 }
                 distance -= 8;
@@ -108,7 +108,7 @@ left_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00 || tile.unk_00_01)
+                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
                         goto right_blocked;
                 }
                 distance += 8;
@@ -143,7 +143,7 @@ extern "C" void ClipMapTerrainMovementIgnoringFlag1(MapTerrainView const & map, 
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00)
+                    if (tile.fields.unk_00_00)
                         goto down_blocked;
                 }
                 distance += 8;
@@ -164,7 +164,7 @@ down_done:
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00)
+                    if (tile.fields.unk_00_00)
                         goto up_blocked;
                 }
                 distance -= 8;
@@ -185,7 +185,7 @@ up_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00)
+                    if (tile.fields.unk_00_00)
                         goto left_blocked;
                 }
                 distance -= 8;
@@ -207,7 +207,7 @@ left_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.unk_00_00)
+                    if (tile.fields.unk_00_00)
                         goto right_blocked;
                 }
                 distance += 8;
@@ -330,9 +330,9 @@ asm_unified(
 // Byte-grid tail alignment is not an extra row or an attribute record.
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_146[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x005B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x005B } },
 };
 
 u8 const gUnk_FieldRenderResource_147[][17] ALIGN(4) = {
@@ -354,18 +354,18 @@ u8 const gUnk_FieldRenderResource_147[][17] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_098[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0055 },
-    { false, false, 0x0058, 0, 0x0000 },
-    { false, false, 0x0059, 0, 0x0000 },
-    { false, false, 0x005A, 0, 0x0000 },
-    { false, false, 0x005C, 0, 0x0000 },
-    { false, false, 0x005D, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01EA },
-    { true, false, 0x0000, 0, 0x01EB },
-    { true, false, 0x0058, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0055 } },
+    { { false, false, 0x0058, 0x0000 } },
+    { { false, false, 0x0059, 0x0000 } },
+    { { false, false, 0x005A, 0x0000 } },
+    { { false, false, 0x005C, 0x0000 } },
+    { { false, false, 0x005D, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01EA } },
+    { { true, false, 0x0000, 0x01EB } },
+    { { true, false, 0x0058, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_099[][150] ALIGN(4) = {
@@ -472,11 +472,11 @@ u8 const gUnk_MapDataResource_099[][150] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_120[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x005C, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0057 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x005C, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0057 } },
 };
 
 u8 const gUnk_FieldRenderResource_121[][42] ALIGN(4) = {
@@ -523,14 +523,14 @@ u8 const gUnk_FieldRenderResource_121[][42] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_247[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0061, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x005E },
-    { true, false, 0x0000, 0, 0x005F },
-    { true, false, 0x0000, 0, 0x0060 },
-    { true, false, 0x0000, 0, 0x0062 },
-    { true, false, 0x0000, 0, 0x0063 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0061, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x005E } },
+    { { true, false, 0x0000, 0x005F } },
+    { { true, false, 0x0000, 0x0060 } },
+    { { true, false, 0x0000, 0x0062 } },
+    { { true, false, 0x0000, 0x0063 } },
 };
 
 u8 const gUnk_MapDataResource_248[][30] ALIGN(4) = {
@@ -565,19 +565,19 @@ u8 const gUnk_MapDataResource_248[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_062[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x006A, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0064 },
-    { true, false, 0x0000, 0, 0x0067 },
-    { true, false, 0x0000, 0, 0x0069 },
-    { true, false, 0x0000, 0, 0x006C },
-    { true, false, 0x0000, 0, 0x006D },
-    { true, false, 0x0000, 0, 0x006E },
-    { true, false, 0x0000, 0, 0x01EC },
-    { true, false, 0x0000, 0, 0x01ED },
-    { true, true, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x006A, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0064 } },
+    { { true, false, 0x0000, 0x0067 } },
+    { { true, false, 0x0000, 0x0069 } },
+    { { true, false, 0x0000, 0x006C } },
+    { { true, false, 0x0000, 0x006D } },
+    { { true, false, 0x0000, 0x006E } },
+    { { true, false, 0x0000, 0x01EC } },
+    { { true, false, 0x0000, 0x01ED } },
+    { { true, true, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_063[][64] ALIGN(4) = {
@@ -664,10 +664,10 @@ u8 const gUnk_MapDataResource_063[][64] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_137[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0065 },
-    { true, true, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0065 } },
+    { { true, true, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FieldRenderResource_138[][22] ALIGN(4) = {
@@ -710,11 +710,11 @@ u8 const gUnk_FieldRenderResource_138[][22] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_130[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0066 },
-    { true, false, 0x0000, 0, 0x006B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0066 } },
+    { { true, false, 0x0000, 0x006B } },
 };
 
 u8 const gUnk_FieldRenderResource_131[][17] ALIGN(4) = {
@@ -741,8 +741,8 @@ u8 const gUnk_FieldRenderResource_131[][17] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_141[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0068 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0068 } },
 };
 
 u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
@@ -753,19 +753,19 @@ u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_271[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x007B, 0, 0x0000 },
-    { false, false, 0x007C, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0074 },
-    { true, false, 0x0000, 0, 0x0075 },
-    { true, false, 0x0000, 0, 0x0076 },
-    { true, false, 0x0000, 0, 0x0077 },
-    { true, false, 0x0000, 0, 0x0078 },
-    { true, false, 0x0000, 0, 0x0079 },
-    { true, false, 0x0000, 0, 0x007A },
-    { true, false, 0x0000, 0, 0x007D },
-    { true, false, 0x0000, 0, 0x01D2 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x007B, 0x0000 } },
+    { { false, false, 0x007C, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0074 } },
+    { { true, false, 0x0000, 0x0075 } },
+    { { true, false, 0x0000, 0x0076 } },
+    { { true, false, 0x0000, 0x0077 } },
+    { { true, false, 0x0000, 0x0078 } },
+    { { true, false, 0x0000, 0x0079 } },
+    { { true, false, 0x0000, 0x007A } },
+    { { true, false, 0x0000, 0x007D } },
+    { { true, false, 0x0000, 0x01D2 } },
 };
 
 u8 const gUnk_MapDataResource_272[][30] ALIGN(4) = {
@@ -800,18 +800,18 @@ u8 const gUnk_MapDataResource_272[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_276[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0086, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x007E },
-    { true, false, 0x0000, 0, 0x007F },
-    { true, false, 0x0000, 0, 0x0080 },
-    { true, false, 0x0000, 0, 0x0081 },
-    { true, false, 0x0000, 0, 0x0082 },
-    { true, false, 0x0000, 0, 0x0083 },
-    { true, false, 0x0000, 0, 0x0084 },
-    { true, false, 0x0000, 0, 0x0085 },
-    { true, false, 0x0000, 0, 0x0087 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0086, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x007E } },
+    { { true, false, 0x0000, 0x007F } },
+    { { true, false, 0x0000, 0x0080 } },
+    { { true, false, 0x0000, 0x0081 } },
+    { { true, false, 0x0000, 0x0082 } },
+    { { true, false, 0x0000, 0x0083 } },
+    { { true, false, 0x0000, 0x0084 } },
+    { { true, false, 0x0000, 0x0085 } },
+    { { true, false, 0x0000, 0x0087 } },
 };
 
 u8 const gUnk_MapDataResource_277[][30] ALIGN(4) = {
@@ -846,7 +846,7 @@ u8 const gUnk_MapDataResource_277[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_212[] = {
-    { true, false, 0x0000, 0, 0x008B },
+    { { true, false, 0x0000, 0x008B } },
 };
 
 u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
@@ -858,7 +858,7 @@ u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_208[] = {
-    { true, false, 0x0000, 0, 0x0088 },
+    { { true, false, 0x0000, 0x0088 } },
 };
 
 u8 const gUnk_FieldRenderResource_209[][3] ALIGN(4) = {
@@ -870,16 +870,16 @@ u8 const gUnk_FieldRenderResource_209[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_198[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0088 },
-    { false, false, 0x0000, 0, 0x008B },
-    { false, false, 0x008F, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0089 },
-    { true, false, 0x0000, 0, 0x008A },
-    { true, false, 0x0000, 0, 0x008C },
-    { true, false, 0x0000, 0, 0x008D },
-    { true, false, 0x0000, 0, 0x0090 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0088 } },
+    { { false, false, 0x0000, 0x008B } },
+    { { false, false, 0x008F, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0089 } },
+    { { true, false, 0x0000, 0x008A } },
+    { { true, false, 0x0000, 0x008C } },
+    { { true, false, 0x0000, 0x008D } },
+    { { true, false, 0x0000, 0x0090 } },
 };
 
 u8 const gUnk_MapDataResource_199[][46] ALIGN(4) = {
@@ -928,18 +928,18 @@ u8 const gUnk_MapDataResource_199[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_181[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0099, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0091 },
-    { true, false, 0x0000, 0, 0x0092 },
-    { true, false, 0x0000, 0, 0x0093 },
-    { true, false, 0x0000, 0, 0x0094 },
-    { true, false, 0x0000, 0, 0x0095 },
-    { true, false, 0x0000, 0, 0x0096 },
-    { true, false, 0x0000, 0, 0x0097 },
-    { true, false, 0x0000, 0, 0x0098 },
-    { true, false, 0x0000, 0, 0x01D3 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0099, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0091 } },
+    { { true, false, 0x0000, 0x0092 } },
+    { { true, false, 0x0000, 0x0093 } },
+    { { true, false, 0x0000, 0x0094 } },
+    { { true, false, 0x0000, 0x0095 } },
+    { { true, false, 0x0000, 0x0096 } },
+    { { true, false, 0x0000, 0x0097 } },
+    { { true, false, 0x0000, 0x0098 } },
+    { { true, false, 0x0000, 0x01D3 } },
 };
 
 u8 const gUnk_MapDataResource_182[][30] ALIGN(4) = {
@@ -974,9 +974,9 @@ u8 const gUnk_MapDataResource_182[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_041[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00A7 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00A7 } },
 };
 
 u8 const gUnk_FieldRenderResource_042[][17] ALIGN(4) = {
@@ -997,9 +997,9 @@ u8 const gUnk_FieldRenderResource_042[][17] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_033[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00A7 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00A7 } },
 };
 
 u8 const gUnk_FieldRenderResource_034[][9] ALIGN(4) = {
@@ -1020,24 +1020,24 @@ u8 const gUnk_FieldRenderResource_034[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_006[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00A6, 0, 0x0000 },
-    { false, false, 0x00AC, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x009A },
-    { true, false, 0x0000, 0, 0x009B },
-    { true, false, 0x0000, 0, 0x009C },
-    { true, false, 0x0000, 0, 0x009D },
-    { true, false, 0x0000, 0, 0x009F },
-    { true, false, 0x0000, 0, 0x00A0 },
-    { true, false, 0x0000, 0, 0x00A1 },
-    { true, false, 0x0000, 0, 0x00A2 },
-    { true, false, 0x0000, 0, 0x00A3 },
-    { true, false, 0x0000, 0, 0x00A4 },
-    { true, false, 0x0000, 0, 0x00A5 },
-    { true, false, 0x0000, 0, 0x00AD },
-    { true, false, 0x0000, 0, 0x01D0 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00A6, 0x0000 } },
+    { { false, false, 0x00AC, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x009A } },
+    { { true, false, 0x0000, 0x009B } },
+    { { true, false, 0x0000, 0x009C } },
+    { { true, false, 0x0000, 0x009D } },
+    { { true, false, 0x0000, 0x009F } },
+    { { true, false, 0x0000, 0x00A0 } },
+    { { true, false, 0x0000, 0x00A1 } },
+    { { true, false, 0x0000, 0x00A2 } },
+    { { true, false, 0x0000, 0x00A3 } },
+    { { true, false, 0x0000, 0x00A4 } },
+    { { true, false, 0x0000, 0x00A5 } },
+    { { true, false, 0x0000, 0x00AD } },
+    { { true, false, 0x0000, 0x01D0 } },
 };
 
 u8 const gUnk_MapDataResource_007[][128] ALIGN(4) = {
@@ -1132,9 +1132,9 @@ u8 const gUnk_MapDataResource_007[][128] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_014[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00A8 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00A8 } },
 };
 
 u8 const gUnk_FieldRenderResource_015[][24] ALIGN(4) = {
@@ -1154,9 +1154,9 @@ u8 const gUnk_FieldRenderResource_015[][24] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_008[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00A9 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00A9 } },
 };
 
 u8 const gUnk_FieldRenderResource_009[][16] ALIGN(4) = {
@@ -1176,9 +1176,9 @@ u8 const gUnk_FieldRenderResource_009[][16] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_002[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00AA },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00AA } },
 };
 
 u8 const gUnk_FieldRenderResource_003[][8] ALIGN(4) = {
@@ -1198,9 +1198,9 @@ u8 const gUnk_FieldRenderResource_003[][8] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_026[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00AB },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00AB } },
 };
 
 u8 const gUnk_FieldRenderResource_027[][22] ALIGN(4) = {
@@ -1221,9 +1221,9 @@ u8 const gUnk_FieldRenderResource_027[][22] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_020[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00AB },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00AB } },
 };
 
 u8 const gUnk_FieldRenderResource_021[][12] ALIGN(4) = {
@@ -1244,15 +1244,15 @@ u8 const gUnk_FieldRenderResource_021[][12] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_087[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00AF, 0, 0x0000 },
-    { false, false, 0x00B0, 0, 0x0000 },
-    { false, false, 0x00B1, 0, 0x0000 },
-    { false, false, 0x00B2, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00AE },
-    { true, false, 0x0000, 0, 0x00B3 },
-    { true, false, 0x0000, 0, 0x01EE },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00AF, 0x0000 } },
+    { { false, false, 0x00B0, 0x0000 } },
+    { { false, false, 0x00B1, 0x0000 } },
+    { { false, false, 0x00B2, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00AE } },
+    { { true, false, 0x0000, 0x00B3 } },
+    { { true, false, 0x0000, 0x01EE } },
 };
 
 u8 const gUnk_MapDataResource_088[][128] ALIGN(4) = {
@@ -1323,18 +1323,18 @@ u8 const gUnk_MapDataResource_088[][128] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_312[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00BC, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00B4 },
-    { true, false, 0x0000, 0, 0x00B6 },
-    { true, false, 0x0000, 0, 0x00B7 },
-    { true, false, 0x0000, 0, 0x00B8 },
-    { true, false, 0x0000, 0, 0x00B9 },
-    { true, false, 0x0000, 0, 0x00BA },
-    { true, false, 0x0000, 0, 0x00BB },
-    { true, false, 0x0000, 0, 0x00BD },
-    { true, false, 0x0000, 0, 0x00BF },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00BC, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00B4 } },
+    { { true, false, 0x0000, 0x00B6 } },
+    { { true, false, 0x0000, 0x00B7 } },
+    { { true, false, 0x0000, 0x00B8 } },
+    { { true, false, 0x0000, 0x00B9 } },
+    { { true, false, 0x0000, 0x00BA } },
+    { { true, false, 0x0000, 0x00BB } },
+    { { true, false, 0x0000, 0x00BD } },
+    { { true, false, 0x0000, 0x00BF } },
 };
 
 u8 const gUnk_MapDataResource_313[][30] ALIGN(4) = {
@@ -1369,22 +1369,22 @@ u8 const gUnk_MapDataResource_313[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_171[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x00BE },
-    { false, false, 0x00C9, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00B7 },
-    { true, false, 0x0000, 0, 0x00BE },
-    { true, false, 0x0000, 0, 0x00BF },
-    { true, false, 0x0000, 0, 0x00C0 },
-    { true, false, 0x0000, 0, 0x00C1 },
-    { true, false, 0x0000, 0, 0x00C2 },
-    { true, false, 0x0000, 0, 0x00C3 },
-    { true, false, 0x0000, 0, 0x00C4 },
-    { true, false, 0x0000, 0, 0x00C5 },
-    { true, false, 0x0000, 0, 0x00C6 },
-    { true, false, 0x0000, 0, 0x00C7 },
-    { true, false, 0x0000, 0, 0x00C8 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x00BE } },
+    { { false, false, 0x00C9, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00B7 } },
+    { { true, false, 0x0000, 0x00BE } },
+    { { true, false, 0x0000, 0x00BF } },
+    { { true, false, 0x0000, 0x00C0 } },
+    { { true, false, 0x0000, 0x00C1 } },
+    { { true, false, 0x0000, 0x00C2 } },
+    { { true, false, 0x0000, 0x00C3 } },
+    { { true, false, 0x0000, 0x00C4 } },
+    { { true, false, 0x0000, 0x00C5 } },
+    { { true, false, 0x0000, 0x00C6 } },
+    { { true, false, 0x0000, 0x00C7 } },
+    { { true, false, 0x0000, 0x00C8 } },
 };
 
 u8 const gUnk_MapDataResource_172[][36] ALIGN(4) = {
@@ -1433,7 +1433,7 @@ u8 const gUnk_MapDataResource_172[][36] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_155[] = {
-    { true, false, 0x0000, 0, 0x01D6 },
+    { { true, false, 0x0000, 0x01D6 } },
 };
 
 u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
@@ -1443,7 +1443,7 @@ u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_220[] = {
-    { true, false, 0x0000, 0, 0x00CD },
+    { { true, false, 0x0000, 0x00CD } },
 };
 
 u8 const gUnk_FieldRenderResource_221[][3] ALIGN(4) = {
@@ -1455,24 +1455,24 @@ u8 const gUnk_FieldRenderResource_221[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_164[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x00CD },
-    { false, false, 0x00CE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00CA },
-    { true, false, 0x0000, 0, 0x00CB },
-    { true, false, 0x0000, 0, 0x00CC },
-    { true, false, 0x0000, 0, 0x00CF },
-    { true, false, 0x0000, 0, 0x00D0 },
-    { true, false, 0x0000, 0, 0x01D5 },
-    { true, false, 0x0000, 0, 0x01D7 },
-    { true, false, 0x0000, 0, 0x01D8 },
-    { true, false, 0x0000, 0, 0x01D9 },
-    { true, false, 0x0000, 0, 0x01DA },
-    { true, false, 0x0000, 0, 0x01DB },
-    { true, false, 0x0000, 0, 0x01DC },
-    { true, false, 0x0000, 0, 0x01DD },
-    { true, false, 0x0000, 0, 0x01DE },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x00CD } },
+    { { false, false, 0x00CE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00CA } },
+    { { true, false, 0x0000, 0x00CB } },
+    { { true, false, 0x0000, 0x00CC } },
+    { { true, false, 0x0000, 0x00CF } },
+    { { true, false, 0x0000, 0x00D0 } },
+    { { true, false, 0x0000, 0x01D5 } },
+    { { true, false, 0x0000, 0x01D7 } },
+    { { true, false, 0x0000, 0x01D8 } },
+    { { true, false, 0x0000, 0x01D9 } },
+    { { true, false, 0x0000, 0x01DA } },
+    { { true, false, 0x0000, 0x01DB } },
+    { { true, false, 0x0000, 0x01DC } },
+    { { true, false, 0x0000, 0x01DD } },
+    { { true, false, 0x0000, 0x01DE } },
 };
 
 u8 const gUnk_MapDataResource_165[][36] ALIGN(4) = {
@@ -1521,7 +1521,7 @@ u8 const gUnk_MapDataResource_165[][36] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_152[] = {
-    { true, false, 0x0000, 0, 0x01DF },
+    { { true, false, 0x0000, 0x01DF } },
 };
 
 u8 const gUnk_FieldRenderResource_153[][2] ALIGN(4) = {
@@ -1531,7 +1531,7 @@ u8 const gUnk_FieldRenderResource_153[][2] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_167[] = {
-    { true, false, 0x0000, 0, 0x01D4 },
+    { { true, false, 0x0000, 0x01D4 } },
 };
 
 u8 const gUnk_FieldRenderResource_168[][9] ALIGN(4) = {
@@ -1543,7 +1543,7 @@ u8 const gUnk_FieldRenderResource_168[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_161[] = {
-    { true, false, 0x0000, 0, 0x01E0 },
+    { { true, false, 0x0000, 0x01E0 } },
 };
 
 u8 const gUnk_FieldRenderResource_162[][9] ALIGN(4) = {
@@ -1555,7 +1555,7 @@ u8 const gUnk_FieldRenderResource_162[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_164[] = {
-    { true, false, 0x0000, 0, 0x01E1 },
+    { { true, false, 0x0000, 0x01E1 } },
 };
 
 u8 const gUnk_FieldRenderResource_165[][9] ALIGN(4) = {
@@ -1567,8 +1567,8 @@ u8 const gUnk_FieldRenderResource_165[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_108[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00DC },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00DC } },
 };
 
 u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
@@ -1580,23 +1580,23 @@ u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_232[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00DE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00D1 },
-    { true, false, 0x0000, 0, 0x00D2 },
-    { true, false, 0x0000, 0, 0x00D3 },
-    { true, false, 0x0000, 0, 0x00D4 },
-    { true, false, 0x0000, 0, 0x00D5 },
-    { true, false, 0x0000, 0, 0x00D6 },
-    { true, false, 0x0000, 0, 0x00D7 },
-    { true, false, 0x0000, 0, 0x00D8 },
-    { true, false, 0x0000, 0, 0x00D9 },
-    { true, false, 0x0000, 0, 0x00DA },
-    { true, false, 0x0000, 0, 0x00DB },
-    { true, false, 0x0000, 0, 0x00DD },
-    { true, false, 0x0000, 0, 0x016B },
-    { true, false, 0x0000, 0, 0x01D0 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00DE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00D1 } },
+    { { true, false, 0x0000, 0x00D2 } },
+    { { true, false, 0x0000, 0x00D3 } },
+    { { true, false, 0x0000, 0x00D4 } },
+    { { true, false, 0x0000, 0x00D5 } },
+    { { true, false, 0x0000, 0x00D6 } },
+    { { true, false, 0x0000, 0x00D7 } },
+    { { true, false, 0x0000, 0x00D8 } },
+    { { true, false, 0x0000, 0x00D9 } },
+    { { true, false, 0x0000, 0x00DA } },
+    { { true, false, 0x0000, 0x00DB } },
+    { { true, false, 0x0000, 0x00DD } },
+    { { true, false, 0x0000, 0x016B } },
+    { { true, false, 0x0000, 0x01D0 } },
 };
 
 u8 const gUnk_MapDataResource_233[][42] ALIGN(4) = {
@@ -1631,17 +1631,17 @@ u8 const gUnk_MapDataResource_233[][42] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_227[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00DE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00D1 },
-    { true, false, 0x0000, 0, 0x00D2 },
-    { true, false, 0x0000, 0, 0x00D3 },
-    { true, false, 0x0000, 0, 0x00D4 },
-    { true, false, 0x0000, 0, 0x00D9 },
-    { true, false, 0x0000, 0, 0x00DA },
-    { true, false, 0x0000, 0, 0x00DD },
-    { true, false, 0x0000, 0, 0x01D0 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00DE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00D1 } },
+    { { true, false, 0x0000, 0x00D2 } },
+    { { true, false, 0x0000, 0x00D3 } },
+    { { true, false, 0x0000, 0x00D4 } },
+    { { true, false, 0x0000, 0x00D9 } },
+    { { true, false, 0x0000, 0x00DA } },
+    { { true, false, 0x0000, 0x00DD } },
+    { { true, false, 0x0000, 0x01D0 } },
 };
 
 u8 const gUnk_MapDataResource_228[][30] ALIGN(4) = {
@@ -1676,15 +1676,15 @@ u8 const gUnk_MapDataResource_228[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_326[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00E4, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00DF },
-    { true, false, 0x0000, 0, 0x00E0 },
-    { true, false, 0x0000, 0, 0x00E1 },
-    { true, false, 0x0000, 0, 0x00E2 },
-    { true, false, 0x0000, 0, 0x00E3 },
-    { true, false, 0x0000, 0, 0x0213 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00E4, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00DF } },
+    { { true, false, 0x0000, 0x00E0 } },
+    { { true, false, 0x0000, 0x00E1 } },
+    { { true, false, 0x0000, 0x00E2 } },
+    { { true, false, 0x0000, 0x00E3 } },
+    { { true, false, 0x0000, 0x0213 } },
 };
 
 u8 const gUnk_MapDataResource_327[][30] ALIGN(4) = {
@@ -1719,20 +1719,20 @@ u8 const gUnk_MapDataResource_327[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_188[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00ED, 0, 0x0000 },
-    { false, false, 0x00EE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00E5 },
-    { true, false, 0x0000, 0, 0x00E6 },
-    { true, false, 0x0000, 0, 0x00E7 },
-    { true, false, 0x0000, 0, 0x00E8 },
-    { true, false, 0x0000, 0, 0x00E9 },
-    { true, false, 0x0000, 0, 0x00EA },
-    { true, false, 0x0000, 0, 0x00EB },
-    { true, false, 0x0000, 0, 0x00EC },
-    { true, false, 0x0000, 0, 0x01E2 },
-    { true, false, 0x0000, 0, 0x01E3 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00ED, 0x0000 } },
+    { { false, false, 0x00EE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00E5 } },
+    { { true, false, 0x0000, 0x00E6 } },
+    { { true, false, 0x0000, 0x00E7 } },
+    { { true, false, 0x0000, 0x00E8 } },
+    { { true, false, 0x0000, 0x00E9 } },
+    { { true, false, 0x0000, 0x00EA } },
+    { { true, false, 0x0000, 0x00EB } },
+    { { true, false, 0x0000, 0x00EC } },
+    { { true, false, 0x0000, 0x01E2 } },
+    { { true, false, 0x0000, 0x01E3 } },
 };
 
 u8 const gUnk_MapDataResource_189[][46] ALIGN(4) = {
@@ -1781,7 +1781,7 @@ u8 const gUnk_MapDataResource_189[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_204[] = {
-    { true, false, 0x0000, 0, 0x00EF },
+    { { true, false, 0x0000, 0x00EF } },
 };
 
 u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
@@ -1793,7 +1793,7 @@ u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_200[] = {
-    { true, false, 0x0000, 0, 0x00F0 },
+    { { true, false, 0x0000, 0x00F0 } },
 };
 
 u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
@@ -1805,18 +1805,18 @@ u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_193[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x00FA, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00F1 },
-    { true, false, 0x0000, 0, 0x00F2 },
-    { true, false, 0x0000, 0, 0x00F3 },
-    { true, false, 0x0000, 0, 0x00F4 },
-    { true, false, 0x0000, 0, 0x00F5 },
-    { true, false, 0x0000, 0, 0x00F6 },
-    { true, false, 0x0000, 0, 0x00F7 },
-    { true, false, 0x0000, 0, 0x00F8 },
-    { true, false, 0x0000, 0, 0x00F9 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x00FA, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00F1 } },
+    { { true, false, 0x0000, 0x00F2 } },
+    { { true, false, 0x0000, 0x00F3 } },
+    { { true, false, 0x0000, 0x00F4 } },
+    { { true, false, 0x0000, 0x00F5 } },
+    { { true, false, 0x0000, 0x00F6 } },
+    { { true, false, 0x0000, 0x00F7 } },
+    { { true, false, 0x0000, 0x00F8 } },
+    { { true, false, 0x0000, 0x00F9 } },
 };
 
 u8 const gUnk_MapDataResource_194[][46] ALIGN(4) = {
@@ -1865,7 +1865,7 @@ u8 const gUnk_MapDataResource_194[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_180[] = {
-    { true, false, 0x0000, 0, 0x010F },
+    { { true, false, 0x0000, 0x010F } },
 };
 
 u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
@@ -1877,18 +1877,18 @@ u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_147[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x010F },
-    { false, false, 0x0110, 0, 0x0000 },
-    { false, false, 0x0111, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00FB },
-    { true, false, 0x0000, 0, 0x00FC },
-    { true, false, 0x0000, 0, 0x00FD },
-    { true, false, 0x0000, 0, 0x010D },
-    { true, false, 0x0000, 0, 0x010E },
-    { true, false, 0x0000, 0, 0x011D },
-    { true, false, 0x0000, 0, 0x01E4 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x010F } },
+    { { false, false, 0x0110, 0x0000 } },
+    { { false, false, 0x0111, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00FB } },
+    { { true, false, 0x0000, 0x00FC } },
+    { { true, false, 0x0000, 0x00FD } },
+    { { true, false, 0x0000, 0x010D } },
+    { { true, false, 0x0000, 0x010E } },
+    { { true, false, 0x0000, 0x011D } },
+    { { true, false, 0x0000, 0x01E4 } },
 };
 
 u8 const gUnk_MapDataResource_148[][46] ALIGN(4) = {
@@ -1937,7 +1937,7 @@ u8 const gUnk_MapDataResource_148[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_188[] = {
-    { true, false, 0x0000, 0, 0x0102 },
+    { { true, false, 0x0000, 0x0102 } },
 };
 
 u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
@@ -1949,7 +1949,7 @@ u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_184[] = {
-    { true, false, 0x0000, 0, 0x0103 },
+    { { true, false, 0x0000, 0x0103 } },
 };
 
 u8 const gUnk_FieldRenderResource_185[][3] ALIGN(4) = {
@@ -1961,21 +1961,21 @@ u8 const gUnk_FieldRenderResource_185[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_152[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x010C, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00FE },
-    { true, false, 0x0000, 0, 0x00FF },
-    { true, false, 0x0000, 0, 0x0100 },
-    { true, false, 0x0000, 0, 0x0101 },
-    { true, false, 0x0000, 0, 0x0104 },
-    { true, false, 0x0000, 0, 0x0105 },
-    { true, false, 0x0000, 0, 0x0106 },
-    { true, false, 0x0000, 0, 0x0107 },
-    { true, false, 0x0000, 0, 0x0108 },
-    { true, false, 0x0000, 0, 0x0109 },
-    { true, false, 0x0000, 0, 0x010A },
-    { true, false, 0x0000, 0, 0x010B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x010C, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00FE } },
+    { { true, false, 0x0000, 0x00FF } },
+    { { true, false, 0x0000, 0x0100 } },
+    { { true, false, 0x0000, 0x0101 } },
+    { { true, false, 0x0000, 0x0104 } },
+    { { true, false, 0x0000, 0x0105 } },
+    { { true, false, 0x0000, 0x0106 } },
+    { { true, false, 0x0000, 0x0107 } },
+    { { true, false, 0x0000, 0x0108 } },
+    { { true, false, 0x0000, 0x0109 } },
+    { { true, false, 0x0000, 0x010A } },
+    { { true, false, 0x0000, 0x010B } },
 };
 
 u8 const gUnk_MapDataResource_153[][46] ALIGN(4) = {
@@ -2024,7 +2024,7 @@ u8 const gUnk_MapDataResource_153[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_171[] = {
-    { true, false, 0x0000, 0, 0x01D1 },
+    { { true, false, 0x0000, 0x01D1 } },
 };
 
 u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
@@ -2035,7 +2035,7 @@ u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_196[] = {
-    { true, false, 0x0000, 0, 0x0112 },
+    { { true, false, 0x0000, 0x0112 } },
 };
 
 u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
@@ -2047,7 +2047,7 @@ u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_192[] = {
-    { true, false, 0x0000, 0, 0x0113 },
+    { { true, false, 0x0000, 0x0113 } },
 };
 
 u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
@@ -2059,17 +2059,17 @@ u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_157[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x011C, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0114 },
-    { true, false, 0x0000, 0, 0x0115 },
-    { true, false, 0x0000, 0, 0x0116 },
-    { true, false, 0x0000, 0, 0x0117 },
-    { true, false, 0x0000, 0, 0x0118 },
-    { true, false, 0x0000, 0, 0x0119 },
-    { true, false, 0x0000, 0, 0x011A },
-    { true, false, 0x0000, 0, 0x011B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x011C, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0114 } },
+    { { true, false, 0x0000, 0x0115 } },
+    { { true, false, 0x0000, 0x0116 } },
+    { { true, false, 0x0000, 0x0117 } },
+    { { true, false, 0x0000, 0x0118 } },
+    { { true, false, 0x0000, 0x0119 } },
+    { { true, false, 0x0000, 0x011A } },
+    { { true, false, 0x0000, 0x011B } },
 };
 
 u8 const gUnk_MapDataResource_158[][46] ALIGN(4) = {
@@ -2118,16 +2118,16 @@ u8 const gUnk_MapDataResource_158[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_215[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0124, 0, 0x0000 },
-    { false, false, 0x0125, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x011E },
-    { true, false, 0x0000, 0, 0x011F },
-    { true, false, 0x0000, 0, 0x0120 },
-    { true, false, 0x0000, 0, 0x0121 },
-    { true, false, 0x0000, 0, 0x0122 },
-    { true, false, 0x0000, 0, 0x0123 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0124, 0x0000 } },
+    { { false, false, 0x0125, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x011E } },
+    { { true, false, 0x0000, 0x011F } },
+    { { true, false, 0x0000, 0x0120 } },
+    { { true, false, 0x0000, 0x0121 } },
+    { { true, false, 0x0000, 0x0122 } },
+    { { true, false, 0x0000, 0x0123 } },
 };
 
 u8 const gUnk_MapDataResource_216[][30] ALIGN(4) = {
@@ -2162,16 +2162,16 @@ u8 const gUnk_MapDataResource_216[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_220[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0129 },
-    { false, false, 0x012C, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0126 },
-    { true, false, 0x0000, 0, 0x0127 },
-    { true, false, 0x0000, 0, 0x0128 },
-    { true, false, 0x0000, 0, 0x0129 },
-    { true, false, 0x0000, 0, 0x012A },
-    { true, false, 0x0000, 0, 0x012B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0129 } },
+    { { false, false, 0x012C, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0126 } },
+    { { true, false, 0x0000, 0x0127 } },
+    { { true, false, 0x0000, 0x0128 } },
+    { { true, false, 0x0000, 0x0129 } },
+    { { true, false, 0x0000, 0x012A } },
+    { { true, false, 0x0000, 0x012B } },
 };
 
 u8 const gUnk_MapDataResource_221[][30] ALIGN(4) = {
@@ -2206,19 +2206,19 @@ u8 const gUnk_MapDataResource_221[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_205[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0131, 0, 0x0000 },
-    { false, false, 0x0132, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x012D },
-    { true, false, 0x0000, 0, 0x012E },
-    { true, false, 0x0000, 0, 0x012F },
-    { true, false, 0x0000, 0, 0x0130 },
-    { true, false, 0x0000, 0, 0x0134 },
-    { true, false, 0x0000, 0, 0x0135 },
-    { true, false, 0x0000, 0, 0x0136 },
-    { true, false, 0x0000, 0, 0x0137 },
-    { true, false, 0x0000, 0, 0x0138 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0131, 0x0000 } },
+    { { false, false, 0x0132, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x012D } },
+    { { true, false, 0x0000, 0x012E } },
+    { { true, false, 0x0000, 0x012F } },
+    { { true, false, 0x0000, 0x0130 } },
+    { { true, false, 0x0000, 0x0134 } },
+    { { true, false, 0x0000, 0x0135 } },
+    { { true, false, 0x0000, 0x0136 } },
+    { { true, false, 0x0000, 0x0137 } },
+    { { true, false, 0x0000, 0x0138 } },
 };
 
 u8 const gUnk_MapDataResource_206[][30] ALIGN(4) = {
@@ -2253,21 +2253,21 @@ u8 const gUnk_MapDataResource_206[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_210[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0133, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x012D },
-    { true, false, 0x0000, 0, 0x012F },
-    { true, false, 0x0000, 0, 0x0139 },
-    { true, false, 0x0000, 0, 0x013A },
-    { true, false, 0x0000, 0, 0x013B },
-    { true, false, 0x0000, 0, 0x013C },
-    { true, false, 0x0000, 0, 0x013D },
-    { true, false, 0x0000, 0, 0x013E },
-    { true, false, 0x0000, 0, 0x013F },
-    { true, false, 0x0000, 0, 0x0140 },
-    { true, false, 0x0000, 0, 0x0141 },
-    { true, false, 0x0000, 0, 0x0142 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0133, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x012D } },
+    { { true, false, 0x0000, 0x012F } },
+    { { true, false, 0x0000, 0x0139 } },
+    { { true, false, 0x0000, 0x013A } },
+    { { true, false, 0x0000, 0x013B } },
+    { { true, false, 0x0000, 0x013C } },
+    { { true, false, 0x0000, 0x013D } },
+    { { true, false, 0x0000, 0x013E } },
+    { { true, false, 0x0000, 0x013F } },
+    { { true, false, 0x0000, 0x0140 } },
+    { { true, false, 0x0000, 0x0141 } },
+    { { true, false, 0x0000, 0x0142 } },
 };
 
 u8 const gUnk_MapDataResource_211[][30] ALIGN(4) = {
@@ -2302,16 +2302,16 @@ u8 const gUnk_MapDataResource_211[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_319[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0143 },
-    { false, false, 0x0149, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0143 },
-    { true, false, 0x0000, 0, 0x0144 },
-    { true, false, 0x0000, 0, 0x0145 },
-    { true, false, 0x0000, 0, 0x0146 },
-    { true, false, 0x0000, 0, 0x0147 },
-    { true, false, 0x0000, 0, 0x0148 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0143 } },
+    { { false, false, 0x0149, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0143 } },
+    { { true, false, 0x0000, 0x0144 } },
+    { { true, false, 0x0000, 0x0145 } },
+    { { true, false, 0x0000, 0x0146 } },
+    { { true, false, 0x0000, 0x0147 } },
+    { { true, false, 0x0000, 0x0148 } },
 };
 
 u8 const gUnk_MapDataResource_320[][30] ALIGN(4) = {
@@ -2346,17 +2346,17 @@ u8 const gUnk_MapDataResource_320[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_307[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0152, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x014A },
-    { true, false, 0x0000, 0, 0x014B },
-    { true, false, 0x0000, 0, 0x014C },
-    { true, false, 0x0000, 0, 0x014D },
-    { true, false, 0x0000, 0, 0x014E },
-    { true, false, 0x0000, 0, 0x014F },
-    { true, false, 0x0000, 0, 0x0150 },
-    { true, false, 0x0000, 0, 0x0151 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0152, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x014A } },
+    { { true, false, 0x0000, 0x014B } },
+    { { true, false, 0x0000, 0x014C } },
+    { { true, false, 0x0000, 0x014D } },
+    { { true, false, 0x0000, 0x014E } },
+    { { true, false, 0x0000, 0x014F } },
+    { { true, false, 0x0000, 0x0150 } },
+    { { true, false, 0x0000, 0x0151 } },
 };
 
 u8 const gUnk_MapDataResource_308[][30] ALIGN(4) = {
@@ -2391,7 +2391,7 @@ u8 const gUnk_MapDataResource_308[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_104[] = {
-    { true, false, 0x0000, 0, 0x0155 },
+    { { true, false, 0x0000, 0x0155 } },
 };
 
 u8 const gUnk_FieldRenderResource_105[][3] ALIGN(4) = {
@@ -2403,8 +2403,8 @@ u8 const gUnk_FieldRenderResource_105[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_090[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0157 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0157 } },
 };
 
 u8 const gUnk_FieldRenderResource_091[][6] ALIGN(4) = {
@@ -2419,9 +2419,9 @@ u8 const gUnk_FieldRenderResource_091[][6] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_100[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0162 },
-    { true, false, 0x0000, 0, 0x015B },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0162 } },
+    { { true, false, 0x0000, 0x015B } },
 };
 
 u8 const gUnk_FieldRenderResource_101[][3] ALIGN(4) = {
@@ -2434,9 +2434,9 @@ u8 const gUnk_FieldRenderResource_101[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_084[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x015D },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x015D } },
 };
 
 u8 const gUnk_FieldRenderResource_085[][10] ALIGN(4) = {
@@ -2458,19 +2458,19 @@ u8 const gUnk_FieldRenderResource_085[][10] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_264[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0166, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0156 },
-    { true, false, 0x0000, 0, 0x0158 },
-    { true, false, 0x0000, 0, 0x0159 },
-    { true, false, 0x0000, 0, 0x015A },
-    { true, false, 0x0000, 0, 0x015C },
-    { true, false, 0x0000, 0, 0x015F },
-    { true, false, 0x0000, 0, 0x0162 },
-    { true, false, 0x0000, 0, 0x0163 },
-    { true, false, 0x0000, 0, 0x0164 },
-    { true, false, 0x0000, 0, 0x0165 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0166, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0156 } },
+    { { true, false, 0x0000, 0x0158 } },
+    { { true, false, 0x0000, 0x0159 } },
+    { { true, false, 0x0000, 0x015A } },
+    { { true, false, 0x0000, 0x015C } },
+    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, 0x0162 } },
+    { { true, false, 0x0000, 0x0163 } },
+    { { true, false, 0x0000, 0x0164 } },
+    { { true, false, 0x0000, 0x0165 } },
 };
 
 u8 const gUnk_MapDataResource_265[][59] ALIGN(4) = {
@@ -2505,7 +2505,7 @@ u8 const gUnk_MapDataResource_265[][59] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_097[] = {
-    { true, false, 0x0000, 0, 0x015E },
+    { { true, false, 0x0000, 0x015E } },
 };
 
 u8 const gUnk_FieldRenderResource_098[][3] ALIGN(4) = {
@@ -2516,19 +2516,19 @@ u8 const gUnk_FieldRenderResource_098[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_259[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0166, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0156 },
-    { true, false, 0x0000, 0, 0x0158 },
-    { true, false, 0x0000, 0, 0x0159 },
-    { true, false, 0x0000, 0, 0x015A },
-    { true, false, 0x0000, 0, 0x015C },
-    { true, false, 0x0000, 0, 0x015F },
-    { true, false, 0x0000, 0, 0x0162 },
-    { true, false, 0x0000, 0, 0x0163 },
-    { true, false, 0x0000, 0, 0x0164 },
-    { true, false, 0x0000, 0, 0x0165 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0166, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0156 } },
+    { { true, false, 0x0000, 0x0158 } },
+    { { true, false, 0x0000, 0x0159 } },
+    { { true, false, 0x0000, 0x015A } },
+    { { true, false, 0x0000, 0x015C } },
+    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, 0x0162 } },
+    { { true, false, 0x0000, 0x0163 } },
+    { { true, false, 0x0000, 0x0164 } },
+    { { true, false, 0x0000, 0x0165 } },
 };
 
 u8 const gUnk_MapDataResource_260[][45] ALIGN(4) = {
@@ -2563,8 +2563,8 @@ u8 const gUnk_MapDataResource_260[][45] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_072[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x015F },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x015F } },
 };
 
 u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
@@ -2574,8 +2574,8 @@ u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_080[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x015F },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x015F } },
 };
 
 u8 const gUnk_FieldRenderResource_081[][4] ALIGN(4) = {
@@ -2585,8 +2585,8 @@ u8 const gUnk_FieldRenderResource_081[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_076[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x015F },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x015F } },
 };
 
 u8 const gUnk_FieldRenderResource_077[][4] ALIGN(4) = {
@@ -2596,8 +2596,8 @@ u8 const gUnk_FieldRenderResource_077[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_060[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0160 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0160 } },
 };
 
 u8 const gUnk_FieldRenderResource_061[][4] ALIGN(4) = {
@@ -2610,8 +2610,8 @@ u8 const gUnk_FieldRenderResource_061[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_056[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FieldRenderResource_057[][4] ALIGN(4) = {
@@ -2624,8 +2624,8 @@ u8 const gUnk_FieldRenderResource_057[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_068[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0161 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0161 } },
 };
 
 u8 const gUnk_FieldRenderResource_069[][4] ALIGN(4) = {
@@ -2639,7 +2639,7 @@ u8 const gUnk_FieldRenderResource_069[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_064[] = {
-    { false, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FieldRenderResource_065[][4] ALIGN(4) = {
@@ -2653,9 +2653,9 @@ u8 const gUnk_FieldRenderResource_065[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_087[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0213 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0213 } },
 };
 
 u8 const gUnk_FieldRenderResource_088[][6] ALIGN(4) = {
@@ -2670,18 +2670,18 @@ u8 const gUnk_FieldRenderResource_088[][6] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_254[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0166, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0156 },
-    { true, false, 0x0000, 0, 0x0158 },
-    { true, false, 0x0000, 0, 0x0159 },
-    { true, false, 0x0000, 0, 0x015C },
-    { true, false, 0x0000, 0, 0x015F },
-    { true, false, 0x0000, 0, 0x0162 },
-    { true, false, 0x0000, 0, 0x0163 },
-    { true, false, 0x0000, 0, 0x0164 },
-    { true, false, 0x0000, 0, 0x0165 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0166, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0156 } },
+    { { true, false, 0x0000, 0x0158 } },
+    { { true, false, 0x0000, 0x0159 } },
+    { { true, false, 0x0000, 0x015C } },
+    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, 0x0162 } },
+    { { true, false, 0x0000, 0x0163 } },
+    { { true, false, 0x0000, 0x0164 } },
+    { { true, false, 0x0000, 0x0165 } },
 };
 
 u8 const gUnk_MapDataResource_255[][30] ALIGN(4) = {
@@ -2716,8 +2716,8 @@ u8 const gUnk_MapDataResource_255[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_052[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0165 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0165 } },
 };
 
 u8 const gUnk_FieldRenderResource_053[][4] ALIGN(4) = {
@@ -2730,8 +2730,8 @@ u8 const gUnk_FieldRenderResource_053[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_048[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FieldRenderResource_049[][4] ALIGN(4) = {
@@ -2744,7 +2744,7 @@ u8 const gUnk_FieldRenderResource_049[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_094[] = {
-    { true, false, 0x0000, 0, 0x0167 },
+    { { true, false, 0x0000, 0x0167 } },
 };
 
 u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
@@ -2754,11 +2754,11 @@ u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_076[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0168, 0, 0x0000 },
-    { false, false, 0x0169, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x016A },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0168, 0x0000 } },
+    { { false, false, 0x0169, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x016A } },
 };
 
 u8 const gUnk_MapDataResource_077[][64] ALIGN(4) = {
@@ -2813,39 +2813,39 @@ u8 const gUnk_MapDataResource_077[][64] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_034[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x016F },
-    { false, false, 0x0000, 0, 0x0170 },
-    { false, false, 0x008E, 0, 0x0000 },
-    { false, false, 0x017B, 0, 0x0000 },
-    { false, false, 0x017D, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x016B },
-    { true, false, 0x0000, 0, 0x016C },
-    { true, false, 0x0000, 0, 0x016D },
-    { true, false, 0x0000, 0, 0x016E },
-    { true, false, 0x0000, 0, 0x016F },
-    { true, false, 0x0000, 0, 0x0170 },
-    { true, false, 0x0000, 0, 0x0171 },
-    { true, false, 0x0000, 0, 0x0172 },
-    { true, false, 0x0000, 0, 0x0173 },
-    { true, false, 0x0000, 0, 0x0174 },
-    { true, false, 0x0000, 0, 0x0175 },
-    { true, false, 0x0000, 0, 0x0176 },
-    { true, false, 0x0000, 0, 0x0177 },
-    { true, false, 0x0000, 0, 0x0178 },
-    { true, false, 0x0000, 0, 0x0179 },
-    { true, false, 0x0000, 0, 0x017A },
-    { true, false, 0x0000, 0, 0x017C },
-    { true, false, 0x0000, 0, 0x01EF },
-    { true, false, 0x0000, 0, 0x01F0 },
-    { true, false, 0x0000, 0, 0x01F1 },
-    { true, false, 0x0000, 0, 0x01F2 },
-    { true, false, 0x0000, 0, 0x01F3 },
-    { true, false, 0x0000, 0, 0x01F4 },
-    { true, false, 0x0000, 0, 0x01F5 },
-    { true, false, 0x0000, 0, 0x01F6 },
-    { true, false, 0x0000, 0, 0x01F7 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x016F } },
+    { { false, false, 0x0000, 0x0170 } },
+    { { false, false, 0x008E, 0x0000 } },
+    { { false, false, 0x017B, 0x0000 } },
+    { { false, false, 0x017D, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x016B } },
+    { { true, false, 0x0000, 0x016C } },
+    { { true, false, 0x0000, 0x016D } },
+    { { true, false, 0x0000, 0x016E } },
+    { { true, false, 0x0000, 0x016F } },
+    { { true, false, 0x0000, 0x0170 } },
+    { { true, false, 0x0000, 0x0171 } },
+    { { true, false, 0x0000, 0x0172 } },
+    { { true, false, 0x0000, 0x0173 } },
+    { { true, false, 0x0000, 0x0174 } },
+    { { true, false, 0x0000, 0x0175 } },
+    { { true, false, 0x0000, 0x0176 } },
+    { { true, false, 0x0000, 0x0177 } },
+    { { true, false, 0x0000, 0x0178 } },
+    { { true, false, 0x0000, 0x0179 } },
+    { { true, false, 0x0000, 0x017A } },
+    { { true, false, 0x0000, 0x017C } },
+    { { true, false, 0x0000, 0x01EF } },
+    { { true, false, 0x0000, 0x01F0 } },
+    { { true, false, 0x0000, 0x01F1 } },
+    { { true, false, 0x0000, 0x01F2 } },
+    { { true, false, 0x0000, 0x01F3 } },
+    { { true, false, 0x0000, 0x01F4 } },
+    { { true, false, 0x0000, 0x01F5 } },
+    { { true, false, 0x0000, 0x01F6 } },
+    { { true, false, 0x0000, 0x01F7 } },
 };
 
 u8 const gUnk_MapDataResource_035[][176] ALIGN(4) = {
@@ -2940,19 +2940,19 @@ u8 const gUnk_MapDataResource_035[][176] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_125[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0185, 0, 0x0000 },
-    { false, false, 0x0186, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x017E },
-    { true, false, 0x0000, 0, 0x017F },
-    { true, false, 0x0000, 0, 0x0180 },
-    { true, false, 0x0000, 0, 0x0181 },
-    { true, false, 0x0000, 0, 0x0182 },
-    { true, false, 0x0000, 0, 0x0183 },
-    { true, false, 0x0000, 0, 0x0184 },
-    { true, false, 0x0000, 0, 0x0187 },
-    { true, false, 0x0000, 0, 0x01E5 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0185, 0x0000 } },
+    { { false, false, 0x0186, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x017E } },
+    { { true, false, 0x0000, 0x017F } },
+    { { true, false, 0x0000, 0x0180 } },
+    { { true, false, 0x0000, 0x0181 } },
+    { { true, false, 0x0000, 0x0182 } },
+    { { true, false, 0x0000, 0x0183 } },
+    { { true, false, 0x0000, 0x0184 } },
+    { { true, false, 0x0000, 0x0187 } },
+    { { true, false, 0x0000, 0x01E5 } },
 };
 
 u8 const gUnk_MapDataResource_126[][30] ALIGN(4) = {
@@ -2987,7 +2987,7 @@ u8 const gUnk_MapDataResource_126[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_174[] = {
-    { true, false, 0x0000, 0, 0x018B },
+    { { true, false, 0x0000, 0x018B } },
 };
 
 u8 const gUnk_FieldRenderResource_175[][3] ALIGN(4) = {
@@ -2999,16 +2999,16 @@ u8 const gUnk_FieldRenderResource_175[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_130[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0188 },
-    { false, false, 0x018F, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0188 },
-    { true, false, 0x0000, 0, 0x0189 },
-    { true, false, 0x0000, 0, 0x018A },
-    { true, false, 0x0000, 0, 0x018C },
-    { true, false, 0x0000, 0, 0x018D },
-    { true, false, 0x0000, 0, 0x018E },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0188 } },
+    { { false, false, 0x018F, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0188 } },
+    { { true, false, 0x0000, 0x0189 } },
+    { { true, false, 0x0000, 0x018A } },
+    { { true, false, 0x0000, 0x018C } },
+    { { true, false, 0x0000, 0x018D } },
+    { { true, false, 0x0000, 0x018E } },
 };
 
 u8 const gUnk_MapDataResource_131[][30] ALIGN(4) = {
@@ -3043,9 +3043,9 @@ u8 const gUnk_MapDataResource_131[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_343[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0153, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0153, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_344[][30] ALIGN(4) = {
@@ -3078,8 +3078,8 @@ u8 const gUnk_MapDataResource_344[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_348[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_349[][60] ALIGN(4) = {
@@ -3156,8 +3156,8 @@ u8 const gUnk_MapDataResource_349[][60] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_353[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_354[][30] ALIGN(4) = {
@@ -3206,8 +3206,8 @@ u8 const gUnk_MapDataResource_354[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_358[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_359[][30] ALIGN(4) = {
@@ -3240,10 +3240,10 @@ u8 const gUnk_MapDataResource_359[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_363[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0190, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0190, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_364[][30] ALIGN(4) = {
@@ -3270,9 +3270,9 @@ u8 const gUnk_MapDataResource_364[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_368[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0191, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0191, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_369[][30] ALIGN(4) = {
@@ -3305,8 +3305,8 @@ u8 const gUnk_MapDataResource_369[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_002[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0194 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0194 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_003[][6] ALIGN(4) = {
@@ -3317,16 +3317,16 @@ u8 const gUnk_FarmHouseVisualResource_003[][6] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_020[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0000, 0, 0x0198 },
-    { false, false, 0x0199, 0, 0x0000 },
-    { false, false, 0x019A, 0, 0x0000 },
-    { false, false, 0x019B, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0192 },
-    { true, false, 0x0000, 0, 0x0193 },
-    { true, false, 0x0000, 0, 0x0195 },
-    { true, false, 0x0000, 0, 0x0198 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0000, 0x0198 } },
+    { { false, false, 0x0199, 0x0000 } },
+    { { false, false, 0x019A, 0x0000 } },
+    { { false, false, 0x019B, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0192 } },
+    { { true, false, 0x0000, 0x0193 } },
+    { { true, false, 0x0000, 0x0195 } },
+    { { true, false, 0x0000, 0x0198 } },
 };
 
 u8 const gUnk_MapDataResource_021[][60] ALIGN(4) = {
@@ -3389,8 +3389,8 @@ u8 const gUnk_MapDataResource_021[][60] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_008[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0196 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0196 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_009[][21] ALIGN(4) = {
@@ -3402,8 +3402,8 @@ u8 const gUnk_FarmHouseVisualResource_009[][21] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_032[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0197 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0197 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_033[][4] ALIGN(4) = {
@@ -3415,8 +3415,8 @@ u8 const gUnk_FarmHouseVisualResource_033[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_039[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_040[][12] ALIGN(4) = {
@@ -3435,8 +3435,8 @@ u8 const gUnk_FarmHouseVisualResource_040[][12] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_020[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_021[][13] ALIGN(4) = {
@@ -3455,8 +3455,8 @@ u8 const gUnk_FarmHouseVisualResource_021[][13] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_026[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_027[][24] ALIGN(4) = {
@@ -3490,14 +3490,14 @@ u8 const gUnk_FarmHouseVisualResource_027[][24] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_135[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x019F, 0, 0x0000 },
-    { false, false, 0x01A0, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x019C },
-    { true, false, 0x0000, 0, 0x019D },
-    { true, false, 0x0000, 0, 0x019E },
-    { true, false, 0x0000, 0, 0x01A1 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x019F, 0x0000 } },
+    { { false, false, 0x01A0, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x019C } },
+    { { true, false, 0x0000, 0x019D } },
+    { { true, false, 0x0000, 0x019E } },
+    { { true, false, 0x0000, 0x01A1 } },
 };
 
 u8 const gUnk_MapDataResource_136[][30] ALIGN(4) = {
@@ -3532,13 +3532,13 @@ u8 const gUnk_MapDataResource_136[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_140[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x01A6, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01A2 },
-    { true, false, 0x0000, 0, 0x01A3 },
-    { true, false, 0x0000, 0, 0x01A4 },
-    { true, false, 0x0000, 0, 0x01A5 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x01A6, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01A2 } },
+    { { true, false, 0x0000, 0x01A3 } },
+    { { true, false, 0x0000, 0x01A4 } },
+    { { true, false, 0x0000, 0x01A5 } },
 };
 
 u8 const gUnk_MapDataResource_141[][30] ALIGN(4) = {
@@ -3573,16 +3573,16 @@ u8 const gUnk_MapDataResource_141[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_331[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x01AE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x00E3 },
-    { true, false, 0x0000, 0, 0x01A9 },
-    { true, false, 0x0000, 0, 0x01AA },
-    { true, false, 0x0000, 0, 0x01AB },
-    { true, false, 0x0000, 0, 0x01AC },
-    { true, false, 0x0000, 0, 0x01AD },
-    { true, false, 0x0000, 0, 0x01AF },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x01AE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x00E3 } },
+    { { true, false, 0x0000, 0x01A9 } },
+    { { true, false, 0x0000, 0x01AA } },
+    { { true, false, 0x0000, 0x01AB } },
+    { { true, false, 0x0000, 0x01AC } },
+    { { true, false, 0x0000, 0x01AD } },
+    { { true, false, 0x0000, 0x01AF } },
 };
 
 u8 const gUnk_MapDataResource_332[][30] ALIGN(4) = {
@@ -3617,18 +3617,18 @@ u8 const gUnk_MapDataResource_332[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_176[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x01B8, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01B0 },
-    { true, false, 0x0000, 0, 0x01B1 },
-    { true, false, 0x0000, 0, 0x01B2 },
-    { true, false, 0x0000, 0, 0x01B3 },
-    { true, false, 0x0000, 0, 0x01B4 },
-    { true, false, 0x0000, 0, 0x01B5 },
-    { true, false, 0x0000, 0, 0x01B6 },
-    { true, false, 0x0000, 0, 0x01B7 },
-    { true, false, 0x0000, 0, 0x01E6 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x01B8, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01B0 } },
+    { { true, false, 0x0000, 0x01B1 } },
+    { { true, false, 0x0000, 0x01B2 } },
+    { { true, false, 0x0000, 0x01B3 } },
+    { { true, false, 0x0000, 0x01B4 } },
+    { { true, false, 0x0000, 0x01B5 } },
+    { { true, false, 0x0000, 0x01B6 } },
+    { { true, false, 0x0000, 0x01B7 } },
+    { { true, false, 0x0000, 0x01E6 } },
 };
 
 u8 const gUnk_MapDataResource_177[][30] ALIGN(4) = {
@@ -3663,8 +3663,8 @@ u8 const gUnk_MapDataResource_177[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_116[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01B9 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01B9 } },
 };
 
 u8 const gUnk_FieldRenderResource_117[][3] ALIGN(4) = {
@@ -3676,31 +3676,31 @@ u8 const gUnk_FieldRenderResource_117[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_242[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x01CE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x016B },
-    { true, false, 0x0000, 0, 0x01BA },
-    { true, false, 0x0000, 0, 0x01BB },
-    { true, false, 0x0000, 0, 0x01BC },
-    { true, false, 0x0000, 0, 0x01BD },
-    { true, false, 0x0000, 0, 0x01BE },
-    { true, false, 0x0000, 0, 0x01BF },
-    { true, false, 0x0000, 0, 0x01C0 },
-    { true, false, 0x0000, 0, 0x01C1 },
-    { true, false, 0x0000, 0, 0x01C2 },
-    { true, false, 0x0000, 0, 0x01C3 },
-    { true, false, 0x0000, 0, 0x01C4 },
-    { true, false, 0x0000, 0, 0x01C5 },
-    { true, false, 0x0000, 0, 0x01C6 },
-    { true, false, 0x0000, 0, 0x01C7 },
-    { true, false, 0x0000, 0, 0x01C8 },
-    { true, false, 0x0000, 0, 0x01C9 },
-    { true, false, 0x0000, 0, 0x01CA },
-    { true, false, 0x0000, 0, 0x01CB },
-    { true, false, 0x0000, 0, 0x01CC },
-    { true, false, 0x0000, 0, 0x01CD },
-    { true, false, 0x0000, 0, 0x01D0 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x01CE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x016B } },
+    { { true, false, 0x0000, 0x01BA } },
+    { { true, false, 0x0000, 0x01BB } },
+    { { true, false, 0x0000, 0x01BC } },
+    { { true, false, 0x0000, 0x01BD } },
+    { { true, false, 0x0000, 0x01BE } },
+    { { true, false, 0x0000, 0x01BF } },
+    { { true, false, 0x0000, 0x01C0 } },
+    { { true, false, 0x0000, 0x01C1 } },
+    { { true, false, 0x0000, 0x01C2 } },
+    { { true, false, 0x0000, 0x01C3 } },
+    { { true, false, 0x0000, 0x01C4 } },
+    { { true, false, 0x0000, 0x01C5 } },
+    { { true, false, 0x0000, 0x01C6 } },
+    { { true, false, 0x0000, 0x01C7 } },
+    { { true, false, 0x0000, 0x01C8 } },
+    { { true, false, 0x0000, 0x01C9 } },
+    { { true, false, 0x0000, 0x01CA } },
+    { { true, false, 0x0000, 0x01CB } },
+    { { true, false, 0x0000, 0x01CC } },
+    { { true, false, 0x0000, 0x01CD } },
+    { { true, false, 0x0000, 0x01D0 } },
 };
 
 #if defined(REGION_JP)
@@ -3784,21 +3784,21 @@ u8 const gUnk_MapDataResource_243[][76] ALIGN(4) = {
 #endif
 
 FieldRenderTileAttributes const gUnk_MapDataResource_237[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x01CE, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01BA },
-    { true, false, 0x0000, 0, 0x01C2 },
-    { true, false, 0x0000, 0, 0x01C3 },
-    { true, false, 0x0000, 0, 0x01C4 },
-    { true, false, 0x0000, 0, 0x01C5 },
-    { true, false, 0x0000, 0, 0x01C6 },
-    { true, false, 0x0000, 0, 0x01C7 },
-    { true, false, 0x0000, 0, 0x01C8 },
-    { true, false, 0x0000, 0, 0x01CA },
-    { true, false, 0x0000, 0, 0x01CB },
-    { true, false, 0x0000, 0, 0x01CD },
-    { true, false, 0x0000, 0, 0x01D0 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x01CE, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01BA } },
+    { { true, false, 0x0000, 0x01C2 } },
+    { { true, false, 0x0000, 0x01C3 } },
+    { { true, false, 0x0000, 0x01C4 } },
+    { { true, false, 0x0000, 0x01C5 } },
+    { { true, false, 0x0000, 0x01C6 } },
+    { { true, false, 0x0000, 0x01C7 } },
+    { { true, false, 0x0000, 0x01C8 } },
+    { { true, false, 0x0000, 0x01CA } },
+    { { true, false, 0x0000, 0x01CB } },
+    { { true, false, 0x0000, 0x01CD } },
+    { { true, false, 0x0000, 0x01D0 } },
 };
 
 u8 const gUnk_MapDataResource_238[][46] ALIGN(4) = {
@@ -3841,8 +3841,8 @@ u8 const gUnk_MapDataResource_238[][46] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_112[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01CF },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01CF } },
 };
 
 u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
@@ -3854,7 +3854,7 @@ u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_216[] = {
-    { true, false, 0x0000, 0, 0x0201 },
+    { { true, false, 0x0000, 0x0201 } },
 };
 
 u8 const gUnk_FieldRenderResource_217[][3] ALIGN(4) = {
@@ -3866,18 +3866,18 @@ u8 const gUnk_FieldRenderResource_217[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_295[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0207, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01E7 },
-    { true, false, 0x0000, 0, 0x01FF },
-    { true, false, 0x0000, 0, 0x0200 },
-    { true, false, 0x0000, 0, 0x0202 },
-    { true, false, 0x0000, 0, 0x0203 },
-    { true, false, 0x0000, 0, 0x0204 },
-    { true, false, 0x0000, 0, 0x0205 },
-    { true, false, 0x0000, 0, 0x0206 },
-    { true, false, 0x0000, 0, 0x0208 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0207, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01E7 } },
+    { { true, false, 0x0000, 0x01FF } },
+    { { true, false, 0x0000, 0x0200 } },
+    { { true, false, 0x0000, 0x0202 } },
+    { { true, false, 0x0000, 0x0203 } },
+    { { true, false, 0x0000, 0x0204 } },
+    { { true, false, 0x0000, 0x0205 } },
+    { { true, false, 0x0000, 0x0206 } },
+    { { true, false, 0x0000, 0x0208 } },
 };
 
 u8 const gUnk_MapDataResource_296[][30] ALIGN(4) = {
@@ -3912,25 +3912,25 @@ u8 const gUnk_MapDataResource_296[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_048[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x020C, 0, 0x0000 },
-    { false, false, 0x020D, 0, 0x0000 },
-    { false, false, 0x020E, 0, 0x0000 },
-    { false, false, 0x020F, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01F8 },
-    { true, false, 0x0000, 0, 0x01F9 },
-    { true, false, 0x0000, 0, 0x01FA },
-    { true, false, 0x0000, 0, 0x01FB },
-    { true, false, 0x0000, 0, 0x01FC },
-    { true, false, 0x0000, 0, 0x01FD },
-    { true, false, 0x0000, 0, 0x01FE },
-    { true, false, 0x0000, 0, 0x0209 },
-    { true, false, 0x0000, 0, 0x020A },
-    { true, false, 0x0000, 0, 0x020B },
-    { true, false, 0x0000, 0, 0x0210 },
-    { true, false, 0x0000, 0, 0x0212 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x020C, 0x0000 } },
+    { { false, false, 0x020D, 0x0000 } },
+    { { false, false, 0x020E, 0x0000 } },
+    { { false, false, 0x020F, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01F8 } },
+    { { true, false, 0x0000, 0x01F9 } },
+    { { true, false, 0x0000, 0x01FA } },
+    { { true, false, 0x0000, 0x01FB } },
+    { { true, false, 0x0000, 0x01FC } },
+    { { true, false, 0x0000, 0x01FD } },
+    { { true, false, 0x0000, 0x01FE } },
+    { { true, false, 0x0000, 0x0209 } },
+    { { true, false, 0x0000, 0x020A } },
+    { { true, false, 0x0000, 0x020B } },
+    { { true, false, 0x0000, 0x0210 } },
+    { { true, false, 0x0000, 0x0212 } },
 };
 
 u8 const gUnk_MapDataResource_049[][173] ALIGN(4) = {
@@ -4001,10 +4001,10 @@ u8 const gUnk_MapDataResource_049[][173] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_124[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01FD },
-    { true, false, 0x0000, 0, 0x0211 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01FD } },
+    { { true, false, 0x0000, 0x0211 } },
 };
 
 u8 const gUnk_FieldRenderResource_125[][14] ALIGN(4) = {
@@ -4027,10 +4027,10 @@ u8 const gUnk_FieldRenderResource_125[][14] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_112[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0214, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0214, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0214, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0214, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_113[][60] ALIGN(4) = {
@@ -4097,18 +4097,18 @@ u8 const gUnk_MapDataResource_113[][60] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_336[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x021D, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0213 },
-    { true, false, 0x0000, 0, 0x0215 },
-    { true, false, 0x0000, 0, 0x0216 },
-    { true, false, 0x0000, 0, 0x0217 },
-    { true, false, 0x0000, 0, 0x0218 },
-    { true, false, 0x0000, 0, 0x0219 },
-    { true, false, 0x0000, 0, 0x021A },
-    { true, false, 0x0000, 0, 0x021B },
-    { true, false, 0x0000, 0, 0x021C },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x021D, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0213 } },
+    { { true, false, 0x0000, 0x0215 } },
+    { { true, false, 0x0000, 0x0216 } },
+    { { true, false, 0x0000, 0x0217 } },
+    { { true, false, 0x0000, 0x0218 } },
+    { { true, false, 0x0000, 0x0219 } },
+    { { true, false, 0x0000, 0x021A } },
+    { { true, false, 0x0000, 0x021B } },
+    { { true, false, 0x0000, 0x021C } },
 };
 
 u8 const gUnk_MapDataResource_337[][30] ALIGN(4) = {
@@ -4143,8 +4143,8 @@ u8 const gUnk_MapDataResource_337[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_372[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, true, 0x0000, 0, 0x0000 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, true, 0x0000, 0x0000 } },
 };
 
 u8 const gUnk_MapDataResource_373[][30] ALIGN(4) = {
@@ -4171,18 +4171,18 @@ u8 const gUnk_MapDataResource_373[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_300[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0226, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01E8 },
-    { true, false, 0x0000, 0, 0x021E },
-    { true, false, 0x0000, 0, 0x021F },
-    { true, false, 0x0000, 0, 0x0221 },
-    { true, false, 0x0000, 0, 0x0222 },
-    { true, false, 0x0000, 0, 0x0223 },
-    { true, false, 0x0000, 0, 0x0224 },
-    { true, false, 0x0000, 0, 0x0225 },
-    { true, false, 0x0000, 0, 0x0227 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0226, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01E8 } },
+    { { true, false, 0x0000, 0x021E } },
+    { { true, false, 0x0000, 0x021F } },
+    { { true, false, 0x0000, 0x0221 } },
+    { { true, false, 0x0000, 0x0222 } },
+    { { true, false, 0x0000, 0x0223 } },
+    { { true, false, 0x0000, 0x0224 } },
+    { { true, false, 0x0000, 0x0225 } },
+    { { true, false, 0x0000, 0x0227 } },
 };
 
 u8 const gUnk_MapDataResource_301[][30] ALIGN(4) = {
@@ -4217,20 +4217,20 @@ u8 const gUnk_MapDataResource_301[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_283[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x022F, 0, 0x0000 },
-    { false, false, 0x0230, 0, 0x0000 },
-    { false, false, 0x0231, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x01E9 },
-    { true, false, 0x0000, 0, 0x0228 },
-    { true, false, 0x0000, 0, 0x0229 },
-    { true, false, 0x0000, 0, 0x022A },
-    { true, false, 0x0000, 0, 0x022B },
-    { true, false, 0x0000, 0, 0x022C },
-    { true, false, 0x0000, 0, 0x022D },
-    { true, false, 0x0000, 0, 0x022E },
-    { true, false, 0x0000, 0, 0x0232 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x022F, 0x0000 } },
+    { { false, false, 0x0230, 0x0000 } },
+    { { false, false, 0x0231, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x01E9 } },
+    { { true, false, 0x0000, 0x0228 } },
+    { { true, false, 0x0000, 0x0229 } },
+    { { true, false, 0x0000, 0x022A } },
+    { { true, false, 0x0000, 0x022B } },
+    { { true, false, 0x0000, 0x022C } },
+    { { true, false, 0x0000, 0x022D } },
+    { { true, false, 0x0000, 0x022E } },
+    { { true, false, 0x0000, 0x0232 } },
 };
 
 u8 const gUnk_MapDataResource_284[][30] ALIGN(4) = {
@@ -4265,15 +4265,15 @@ u8 const gUnk_MapDataResource_284[][30] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_MapDataResource_288[] = {
-    { false, false, 0x0000, 0, 0x0000 },
-    { false, false, 0x0238, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0000 },
-    { true, false, 0x0000, 0, 0x0233 },
-    { true, false, 0x0000, 0, 0x0234 },
-    { true, false, 0x0000, 0, 0x0235 },
-    { true, false, 0x0000, 0, 0x0236 },
-    { true, false, 0x0000, 0, 0x0237 },
-    { true, false, 0x0000, 0, 0x0239 },
+    { { false, false, 0x0000, 0x0000 } },
+    { { false, false, 0x0238, 0x0000 } },
+    { { true, false, 0x0000, 0x0000 } },
+    { { true, false, 0x0000, 0x0233 } },
+    { { true, false, 0x0000, 0x0234 } },
+    { { true, false, 0x0000, 0x0235 } },
+    { { true, false, 0x0000, 0x0236 } },
+    { { true, false, 0x0000, 0x0237 } },
+    { { true, false, 0x0000, 0x0239 } },
 };
 
 u8 const gUnk_MapDataResource_289[][30] ALIGN(4) = {

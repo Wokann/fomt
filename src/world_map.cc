@@ -1022,7 +1022,7 @@ void GameSceneWorldMap::RefreshAppearance(i32 period, u32 first_weight, u32 seco
             }
         }
     } else {
-        FieldRenderTileAttributes empty = { false, false, 0, 0, 0 };
+        FieldRenderTileAttributes empty = { { false, false, 0, 0 } };
         std::fill(tile_attributes, tile_attributes + 0x3C80, empty);
     }
     LoadTilemaps();
@@ -1340,8 +1340,8 @@ EC void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
             u32 index = position.x + column + (position.y + row) * map_width;
             u16 & tile = map->tile_layers[layer][index];
             tile = 0x3FF;
-            map->tile_attributes[index].unk_00_00 = false;
-            map->tile_attributes[index].unk_02_01 = 0;
+            map->tile_attributes[index].fields.unk_00_00 = false;
+            map->tile_attributes[index].fields.unk_02_01 = 0;
         }
     }
     map->view_changed = true;

@@ -146,8 +146,8 @@ struct GameSceneWorld : GameObject {
     virtual void vfunc_BC(GameTime const & time) asm("func_0801EAA0");
     virtual u32 vfunc_C0(Location const & location) asm("func_0801C29C");
     virtual bool vfunc_C4(Location const & location, u32 level) asm("func_0801CA1C");
-    virtual bool vfunc_C8(Location const & location, u32 & item_code) asm("func_0801C49C");
-    virtual bool vfunc_CC(Location const & location, u32 & item_code) asm("func_0801CAD8");
+    virtual bool DigMineSoil(Location const & location, u32 & item_code);
+    virtual bool BreakMineRock(Location const & location, u32 & item_code);
     virtual bool vfunc_D0(Location const & location, u32 level) asm("func_0801CEFC");
     virtual bool vfunc_D4(Location const & location) asm("func_0801D23C");
     virtual u32 vfunc_D8(Location const & location) asm("func_0801D3FC");
@@ -158,7 +158,7 @@ struct GameSceneWorld : GameObject {
     virtual bool vfunc_EC(u32 map_id, u32 level) asm("func_0801CBB0");
     virtual bool vfunc_F0(u32 map_id, u32 level) asm("func_0801CFB8");
     virtual void vfunc_F4() asm("func_0801C3DC");
-    virtual void vfunc_F8() asm("func_0801C3E0");
+    virtual void SpawnPendingFarmDigEffects();
     virtual void RedrawRucksackShelfAfterPurchase() asm("func_0801DE30");
     virtual void RedrawBlueFeatherShelfAfterPurchase() asm("func_0801DE3C");
     virtual void vfunc_104() asm("func_0801DE48");
@@ -236,6 +236,14 @@ struct GameSceneFarmPlotLocation {
     u16 row;
 };
 
+// Tile anchor and logical mine-cell coordinates, written only on success.
+struct GameSceneMineCellLocation {
+    u16 tile_x;
+    u16 tile_y;
+    u16 column;
+    u16 row;
+};
+
 // Tool hits distinguish an unsupported target from a supported but unfinished
 // removal. Kind and coordinates are valid only when removed is true.
 struct Farm;
@@ -266,6 +274,9 @@ struct GameSceneFieldItemToolResult {
 
 
 EXTERN_C
+
+bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
+    GameSceneMineCellLocation & output);
 
 bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,
     GameSceneFarmPlotLocation & output);

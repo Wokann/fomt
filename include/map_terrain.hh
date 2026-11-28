@@ -3,15 +3,21 @@
 
 #include "prelude.h"
 
-// Rectangle patches copy all four bytes. Plot refreshes change bit 0 and
-// the upper halfword's bits 1..15; rectangle blocking checks bits 0 and 1.
-struct FieldRenderTileAttributes
+// Rectangle patches copy all four bytes. Bits 2..16 hold the tile script;
+// plot metadata uses bits 17..31. Movement checks the two low flags.
+union FieldRenderTileAttributes
 {
-    bool unk_00_00 : 1;
-    bool unk_00_01 : 1;
-    u32 unk_00_02 : 14;
-    u16 unk_02_00 : 1;
-    u16 unk_02_01 : 15;
+    struct Fields {
+        bool unk_00_00 : 1;
+        bool unk_00_01 : 1;
+        u32 script_id : 15;
+        u16 unk_02_01 : 15;
+    };
+
+    enum { SCRIPT_MASK = ((1u << 15) - 1) << 2 };
+
+    Fields fields;
+    u32 bits;
 };
 
 

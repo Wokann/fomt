@@ -4,6 +4,7 @@
 #include "map_patch_flags.hh"
 #include "compression.hh"
 #include "game_state.hh"
+#include "data/scripts/fomt_scripts.mary.h"
 #include "map_data.hh"
 #include "map_selection.h"
 #include "field_render_rect_descriptors.hh"
@@ -586,7 +587,7 @@ asm_unified(
     "str r0, [sp]\n"
     "mov r0, r8\n"
     "adds r3, r4, #0\n"
-    "bl func_080AA540\n"
+    "bl RefreshMineCellTiles\n"
     "adds r5, #1\n"
     ".Lgame_map_after_animation_reset_0492:\n"
     "adds r0, r6, #0\n"
@@ -8223,202 +8224,49 @@ asm_unified(
     ".Lgame_map_after_animation_reset_3ed4: .word 0xFFFFFC1F\n"
     ".Lgame_map_after_animation_reset_3ed8: .word 0x0000559F\n"
     ".Lgame_map_after_animation_reset_3edc: .word BlendRgb5PaletteBank\n"
-    "thumb_func_start func_080AA540\n"
-    "func_080AA540:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #4\n"
-    "mov sb, r0\n"
-    "mov sl, r1\n"
-    "adds r7, r2, #0\n"
-    "str r3, [sp]\n"
-    "ldr r5, [sp, #0x24]\n"
-    "ldr r0, [r0, #4]\n"
-    "bl GetMapData\n"
-    "ldrh r0, [r0, #0x20]\n"
-    "mov r8, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lgame_map_after_animation_reset_3f5c\n"
-    "subs r0, r7, #1\n"
-    "mov r1, r8\n"
-    "muls r1, r0, r1\n"
-    "adds r0, r1, #0\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2, #0x18]\n"
-    "lsls r0, r0, #1\n"
-    "mov r3, sl\n"
-    "lsls r4, r3, #1\n"
-    "adds r1, r4, r1\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r5, #0\n"
-    "movs r2, #4\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "muls r0, r7, r0\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2, #0x14]\n"
-    "lsls r0, r0, #1\n"
-    "adds r1, r4, r1\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r5, #4\n"
-    "movs r2, #4\n"
-    "bl memcpy\n"
-    "adds r0, r7, #1\n"
-    "mov r3, r8\n"
-    "muls r3, r0, r3\n"
-    "adds r0, r3, #0\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2, #0x14]\n"
-    "lsls r0, r0, #1\n"
-    "adds r4, r4, r1\n"
-    "adds r0, r0, r4\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #8\n"
-    "movs r2, #4\n"
-    "bl memcpy\n"
-    "mov r1, sb\n"
-    "adds r1, #0x29\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    ".Lgame_map_after_animation_reset_3f5c:\n"
-    "movs r3, #0\n"
-    "mov ip, r3\n"
-    "mov r6, r8\n"
-    "muls r6, r7, r6\n"
-    "adds r5, r7, #1\n"
-    "ldr r0, [sp]\n"
-    "cmp r0, #4\n"
-    "bhi .Lgame_map_after_animation_reset_401a\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lgame_map_after_animation_reset_3f78\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_3f78: .word .Lgame_map_after_animation_reset_3f7c\n"
-    ".Lgame_map_after_animation_reset_3f7c:\n"
-    ".word .Lgame_map_after_animation_reset_401a\n"
-    ".word .Lgame_map_after_animation_reset_401a\n"
-    ".word .Lgame_map_after_animation_reset_3f90\n"
-    ".word .Lgame_map_after_animation_reset_3fc0\n"
-    ".word .Lgame_map_after_animation_reset_4010\n"
-    ".Lgame_map_after_animation_reset_3f90:\n"
-    "mov r6, r8\n"
-    "muls r6, r7, r6\n"
-    "mov r1, sl\n"
-    "adds r2, r1, r6\n"
-    "mov r3, sb\n"
-    "ldr r0, [r3, #0x2c]\n"
-    "lsls r2, r2, #2\n"
-    "adds r2, r2, r0\n"
-    "adds r5, r7, #1\n"
-    "mov r1, r8\n"
-    "muls r1, r5, r1\n"
-    "add r1, sl\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r0\n"
-    "ldr r0, [r1, #4]\n"
-    "ldr r4, .Lgame_map_after_animation_reset_3fb8\n"
-    "ands r0, r4\n"
-    "ldr r3, .Lgame_map_after_animation_reset_3fbc\n"
-    "b .Lgame_map_after_animation_reset_3fe4\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_3fb8: .word 0xFFFE0003\n"
-    ".Lgame_map_after_animation_reset_3fbc: .word 0x00000F48\n"
-    ".Lgame_map_after_animation_reset_3fc0:\n"
-    "mov r6, r8\n"
-    "muls r6, r7, r6\n"
-    "mov r1, sl\n"
-    "adds r2, r1, r6\n"
-    "mov r3, sb\n"
-    "ldr r0, [r3, #0x2c]\n"
-    "lsls r2, r2, #2\n"
-    "adds r2, r2, r0\n"
-    "adds r5, r7, #1\n"
-    "mov r1, r8\n"
-    "muls r1, r5, r1\n"
-    "add r1, sl\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r0\n"
-    "ldr r0, [r1, #4]\n"
-    "ldr r4, .Lgame_map_after_animation_reset_4008\n"
-    "ands r0, r4\n"
-    "ldr r3, .Lgame_map_after_animation_reset_400c\n"
-    ".Lgame_map_after_animation_reset_3fe4:\n"
-    "orrs r0, r3\n"
-    "str r0, [r1, #4]\n"
-    "ldr r0, [r1]\n"
-    "ands r0, r4\n"
-    "orrs r0, r3\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r2, #4]\n"
-    "ands r0, r4\n"
-    "orrs r0, r3\n"
-    "str r0, [r2, #4]\n"
-    "ldr r0, [r2]\n"
-    "ands r0, r4\n"
-    "orrs r0, r3\n"
-    "str r0, [r2]\n"
-    "movs r0, #0\n"
-    "mov ip, r0\n"
-    "b .Lgame_map_after_animation_reset_401a\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_4008: .word 0xFFFE0003\n"
-    ".Lgame_map_after_animation_reset_400c: .word 0x00000F4C\n"
-    ".Lgame_map_after_animation_reset_4010:\n"
-    "movs r1, #1\n"
-    "mov ip, r1\n"
-    "mov r6, r8\n"
-    "muls r6, r7, r6\n"
-    "adds r5, r7, #1\n"
-    ".Lgame_map_after_animation_reset_401a:\n"
-    "mov r2, sl\n"
-    "adds r4, r2, r6\n"
-    "mov r3, sb\n"
-    "ldr r0, [r3, #0x2c]\n"
-    "lsls r4, r4, #2\n"
-    "adds r4, r4, r0\n"
-    "mov r1, r8\n"
-    "muls r1, r5, r1\n"
-    "add r1, sl\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r0\n"
-    "ldrb r3, [r1, #4]\n"
-    "movs r2, #2\n"
-    "rsbs r2, r2, #0\n"
-    "adds r0, r2, #0\n"
-    "ands r0, r3\n"
-    "mov r3, ip\n"
-    "orrs r0, r3\n"
-    "strb r0, [r1, #4]\n"
-    "mov r5, ip\n"
-    "ldrb r3, [r1]\n"
-    "adds r0, r2, #0\n"
-    "ands r0, r3\n"
-    "orrs r0, r5\n"
-    "strb r0, [r1]\n"
-    "ldrb r1, [r4, #4]\n"
-    "adds r0, r2, #0\n"
-    "ands r0, r1\n"
-    "orrs r0, r5\n"
-    "strb r0, [r4, #4]\n"
-    "ldrb r0, [r4]\n"
-    "ands r2, r0\n"
-    "orrs r2, r5\n"
-    "strb r2, [r4]\n"
-    "add sp, #4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
 );
+
+EC void RefreshMineCellTiles(GameSceneWorldMap * map, u32 x, u32 y,
+    u32 cell_type, u16 const * tilemap)
+{
+    u32 width = GetMapData(map->map_data_id)->width;
+    if (tilemap != nullptr) {
+        memcpy(map->tile_layers[2] + x + (y - 1) * width, tilemap, 4);
+        memcpy(map->tile_layers[1] + x + y * width, tilemap + 2, 4);
+        memcpy(map->tile_layers[1] + x + (y + 1) * width, tilemap + 4, 4);
+        map->view_changed = true;
+    }
+    bool blocked = false;
+    switch (cell_type) {
+    case MINE_CELL_DOWN_LADDER:
+        map->tile_attributes[x + y * width].fields.script_id =
+            map->tile_attributes[x + 1 + y * width].fields.script_id =
+            map->tile_attributes[x + (y + 1) * width].fields.script_id =
+            map->tile_attributes[x + 1 + (y + 1) * width].fields.script_id =
+                EventScript_0978_MineEvent_DescendFloorAndReportDepth;
+        blocked = false;
+        break;
+    case MINE_CELL_UP_LADDER:
+        map->tile_attributes[x + y * width].fields.script_id =
+            map->tile_attributes[x + 1 + y * width].fields.script_id =
+            map->tile_attributes[x + (y + 1) * width].fields.script_id =
+            map->tile_attributes[x + 1 + (y + 1) * width].fields.script_id =
+                EventScript_0979_MineEvent_ReturnToSurfaceChoice;
+        blocked = false;
+        break;
+    case MINE_CELL_ROCK:
+        blocked = true;
+        break;
+    case MINE_CELL_SOIL:
+    case MINE_CELL_DUG_SOIL:
+    default:
+        break;
+    }
+    map->tile_attributes[x + y * width].fields.unk_00_00 =
+        map->tile_attributes[x + 1 + y * width].fields.unk_00_00 =
+        map->tile_attributes[x + (y + 1) * width].fields.unk_00_00 =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_00_00 = blocked;
+}
 
 EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
     FieldPlot const * plot, FieldPlotRenderData const * render_data)
@@ -8436,14 +8284,14 @@ EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
         memcpy(map->tile_layers[1] + x + (y + 1) * width, render_data->tiles[2], 4);
         map->view_changed = true;
     }
-    map->tile_attributes[x + y * width].unk_00_00 =
-        map->tile_attributes[x + 1 + y * width].unk_00_00 =
-        map->tile_attributes[x + (y + 1) * width].unk_00_00 =
-        map->tile_attributes[x + 1 + (y + 1) * width].unk_00_00 = plot->IsTerrainBlocking();
-    map->tile_attributes[x + y * width].unk_02_01 =
-        map->tile_attributes[x + 1 + y * width].unk_02_01 =
-        map->tile_attributes[x + (y + 1) * width].unk_02_01 =
-        map->tile_attributes[x + 1 + (y + 1) * width].unk_02_01 = plot->method_0800A0A4();
+    map->tile_attributes[x + y * width].fields.unk_00_00 =
+        map->tile_attributes[x + 1 + y * width].fields.unk_00_00 =
+        map->tile_attributes[x + (y + 1) * width].fields.unk_00_00 =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_00_00 = plot->IsTerrainBlocking();
+    map->tile_attributes[x + y * width].fields.unk_02_01 =
+        map->tile_attributes[x + 1 + y * width].fields.unk_02_01 =
+        map->tile_attributes[x + (y + 1) * width].fields.unk_02_01 =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_02_01 = plot->method_0800A0A4();
 }
 
 EC void RefreshWorldMapPatch(GameSceneSavedMap * map, u32 index)

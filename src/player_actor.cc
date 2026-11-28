@@ -23018,19 +23018,19 @@ bool IsActorTerrainBlocked(AActorEntity const & actor)
     Box & box = box_value;
     if (IsMapTerrainBoxBlocked(terrain, box))
         return true;
-    // Mine collision checks the two terrain attribute fields; their individual roles remain unknown.
+    // Mine collision also rejects tiles with scripts.
     if (map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255) {
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, box.x1 / 8, box.y1 / 8);
-        if (tile != nullptr && (tile->unk_00_02 != 0 || (u32)tile->unk_02_00 != 0))
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, box.x1 / 8, (box.y2 - 1) / 8);
-        if (tile != nullptr && (tile->unk_00_02 != 0 || (u32)tile->unk_02_00 != 0))
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, box.y1 / 8);
-        if (tile != nullptr && (tile->unk_00_02 != 0 || (u32)tile->unk_02_00 != 0))
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, (box.y2 - 1) / 8);
-        if (tile != nullptr && (tile->unk_00_02 != 0 || (u32)tile->unk_02_00 != 0))
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
             return true;
     }
     return false;
@@ -26410,7 +26410,7 @@ void PlayerActor::InitializeToolCharge()
         GameObject * world = game_object;
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, x >> 3, y >> 3);
-        if (tile != nullptr && tile->unk_00_01) {
+        if (tile != nullptr && tile->fields.unk_00_01) {
             action_state = 0x1B;
             tool_action_kind = PLAYER_TOOL_ACTION_NONE;
             ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
