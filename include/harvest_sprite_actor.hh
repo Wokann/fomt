@@ -56,6 +56,10 @@ extern "C" void func_080330F4(EntityUiHarvestSpriteResult * result,
     Farm * farm, GameObject * game_object, Location const * location,
     HarvestSprite::Task task, HarvestSpriteWorkTarget const * entries);
 
+// Resolve fixed work locations or the current map of the selected target entity.
+extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * target,
+    Farm const * farm, GameObject const * world);
+
 // Missing target entities use (0, 0); positions are signed world pixels.
 extern "C" Vec2 GetHarvestSpriteTargetEntityPosition(GameObject const * world, u32 entity_id);
 extern "C" bool RollHarvestSpriteWorkChance(u32 friendship);

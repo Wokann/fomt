@@ -1,3 +1,7 @@
+## 小精灵显示对象的正常构造（2026-11-29）
+
+HarvestSpriteActor::CreateVisualController 恢复为 98 字节 C++ 函数及两字节自然对齐，保留原 100 字节范围。普通 new 使用已有 HarvestSpriteController 类型，效果资源和二位模式经共用枚举接口设置。工作目标地图查询仅改为语义名，仍计汇编；其地域差异和物理顺序保持。四版完整相关对象与默认 ROM 匹配，统计见 [进度](PROGRESS.md)。
+
 ## 保存地图树的首节点与结束节点（2026-11-29）
 
 GetFirstSavedMapTreeNode 的 12 字节和 GetSavedMapTreeEnd 的 10 字节恢复为 C++，后接两字节自然对齐，保留原 24 字节范围。使用现有迭代器类型及真实头节点链接；树、图块槽和资源数据布局不变。四版完整对象及默认 ROM 匹配，统计见 [进度](PROGRESS.md)。

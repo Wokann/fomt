@@ -3696,13 +3696,6 @@ extern "C" u32 GetDogEffectOffsetKind(u32 growth_stage)
     return 6;
 }
 
-static inline void StartAnimalSpriteEffect(EntitySpriteController * controller,
-    u32 index, EntitySpriteEffectMode mode)
-{
-    controller->effect.SetAnimation(index);
-    controller->effect_mode = mode;
-}
-
 EntityVisualController * DogActor::CreateVisualController()
 {
     u32 growth = dog->GetGrowthStage();
@@ -3710,7 +3703,7 @@ EntityVisualController * DogActor::CreateVisualController()
         GetDogAuxRenderProfile(growth), GetDogEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
     if (last_behavior == 8)
-        StartAnimalSpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -4133,7 +4126,7 @@ EntityVisualController * HorseActor::CreateVisualController()
     HorseSpriteController * controller = new HorseSpriteController(this, horse->GetGrowthStage());
     EntityVisualController * visual = controller;
     if (last_behavior == 4)
-        StartAnimalSpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -4431,7 +4424,7 @@ EntityVisualController * ChickenActor::CreateVisualController()
     if (last_behavior == sleeping_behavior) {
         u32 hour = game_object->GetClock()->calendar.time.clock_hour;
         if (hour < 6 || hour > 20) {
-            StartAnimalSpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+            StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
         }
     }
     return controller;
@@ -4877,7 +4870,7 @@ EntityVisualController * CowActor::CreateVisualController()
         GetCowAuxRenderProfile(growth), GetCowEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
     if (last_behavior == 4)
-        StartAnimalSpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -5319,7 +5312,7 @@ EntityVisualController * SheepActor::CreateVisualController()
         GetSheepAuxRenderProfile(growth), GetSheepEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
     if (last_behavior == 4)
-        StartAnimalSpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 

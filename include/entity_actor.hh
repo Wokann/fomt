@@ -235,6 +235,13 @@ inline void EntitySpriteController::StartEffect(u32 index, bool persistent)
     this->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
 }
 
+static inline void StartEntitySpriteEffect(EntitySpriteController * controller,
+    u32 index, EntitySpriteEffectMode mode)
+{
+    controller->effect.SetAnimation(index);
+    controller->effect_mode = mode;
+}
+
 inline void EntitySpriteController::StopEffect()
 {
     this->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
