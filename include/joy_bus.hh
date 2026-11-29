@@ -16,7 +16,7 @@ struct JoyBusCommand {
     void const * buffer;
     u32 unk_14;
     u32 halfword_count;
-    u16 transferred_halfwords;
+    u16 checksum;
     u16 unk_1E;
 };
 
@@ -26,8 +26,8 @@ struct JoyBusContext {
     u32 state;
     u32 local_code;
     u32 remote_code;
-    u32 unk_0C;
-    u32 unk_10;
+    volatile u32 register_retry_ticks;
+    volatile u32 command_timeout_ticks;
     u32 unk_14;
     u32 unk_18;
     u32 unk_1C;
@@ -68,7 +68,8 @@ void ClearJoyBusCommandQueue(void);
 // Link-register reset is a no-op in JP/US, with real writes in EU/DE.
 void ResetJoyBusLinkRegisters(void);
 void HandleJoyBusResetSignal(void);
-u32 UpdateJoyBusCommunication(void);
+void UpdateJoyBusCommunication(void);
+void func_080D0A94(u32 result);
 void ConfigureJoyBusRegisters(u32 reset_serial, u32 set_status_flags);
 
 // Native transport entry points used by the protocol adapter.

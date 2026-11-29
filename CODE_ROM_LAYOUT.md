@@ -1,3 +1,9 @@
+## JoyBus 普通更新函数（2026-11-30）
+
+UpdateJoyBusCommunication 的原 232 字节范围由共同 C 实现生成；寄存器重设、队列推进、超时入口顺序不变。两个实际异步共享计数器声明 volatile，只修正访问语义，不改变存储。命令末尾半字由收发消费者确认是 checksum；其原位置、宽度和初值不变。
+
+没有新增文件、section、LDS 条目、对齐填充或工具链修改。四版五个完整相关对象和各自默认完整 ROM 均匹配 baserom，普通待高级化各 395，详见 PROGRESS.md。
+
 ## JoyBus 中断和传输命令（2026-11-30）
 
 原 func_080D0558 与 func_080D0704 分别由共同 C 函数 QueueJoyBusTransfer（132 字节）及 HandleJoyBusInterrupt（136 字节）生成。保留实际原生入口顺序、32 字节 JoyBusCommand 布局和尚未高级化的接收／发送处理；新增真实成员只解释原有字段，不增加存储。

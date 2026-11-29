@@ -40,8 +40,8 @@ void StartJoyBusCommunication(void)
         context->result = 0;
         context->unk_184 = 0;
         context->unk_17C = 0;
-        context->unk_0C = 0;
-        context->unk_10 = 0;
+        context->register_retry_ticks = 0;
+        context->command_timeout_ticks = 0;
         // The native initializer sets only kind; do not zero the payload.
         command.kind = 0;
         EnqueueJoyBusCommand(&command);
@@ -59,124 +59,45 @@ void StopJoyBusCommunication(void)
     }
 }
 
+void UpdateJoyBusCommunication(void)
+{
+    if (gJoyBusContext->state != 0) {
+        gJoyBusContext->unk_1C = gJoyBusContext->unk_184;
+        if (gCurrentJoyBusCommand->kind == 0) {
+            if (!IsJoyBusCommandQueueEmpty() && gJoyBusContext->result == 0) {
+                AdvanceJoyBusCommandQueue();
+                gJoyBusContext->command_timeout_ticks = 0;
+            } else if (gJoyBusContext->unk_14 != 0) {
+                gJoyBusContext->unk_14 = 0;
+                gJoyBusContext->unk_18 = gJoyBusContext->result;
+                gJoyBusContext->result = 0;
+                ClearJoyBusCommandQueue();
+            }
+        }
+        ++gJoyBusContext->register_retry_ticks;
+        if (gJoyBusContext->register_retry_ticks > 10) {
+            gJoyBusContext->register_retry_ticks = 0;
+            if (gCurrentJoyBusCommand->kind != 0) {
+                if (gCurrentJoyBusCommand->kind == 1)
+                    ConfigureJoyBusRegisters(1, 0);
+                else
+                    ConfigureJoyBusRegisters(1, 1);
+            }
+        }
+        ++gJoyBusContext->command_timeout_ticks;
+        if (gCurrentJoyBusCommand->kind > 1
+            && gJoyBusContext->command_timeout_ticks > 180) {
+            func_080D0A94(11);
+            gJoyBusContext->unk_14 = 0;
+            gJoyBusContext->unk_18 = 10;
+            gJoyBusContext->result = 0;
+            ClearJoyBusCommandQueue();
+        }
+    }
+}
+
 #if defined(REGION_JP)
-asm_unified(
-    "    .align 2, 0\n"
-    "\n"
-    "    .global UpdateJoyBusCommunication\n"
-    "    .thumb_func\n"
-    "UpdateJoyBusCommunication: @ 0x080CFBE0\n"
-    "\tpush {r4, r5, lr}\n"
-    "\tldr r5, .L080CFC20 @ =gJoyBusContext\n"
-    "\tldr r1, [r5]\n"
-    "\tldr r0, [r1]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080CFCBA\n"
-    "\tmovs r2, #0xc2\n"
-    "\tlsls r2, r2, #1\n"
-    "\tadds r0, r1, r2\n"
-    "\tldr r0, [r0]\n"
-    "\tstr r0, [r1, #0x1c]\n"
-    "\tldr r0, .L080CFC24 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080CFC46\n"
-    "\tbl IsJoyBusCommandQueueEmpty\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080CFC28\n"
-    "\tldr r0, [r5]\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r4, [r0]\n"
-    "\tcmp r4, #0\n"
-    "\tbne .L080CFC28\n"
-    "\tbl AdvanceJoyBusCommandQueue\n"
-    "\tldr r0, [r5]\n"
-    "\tstr r4, [r0, #0x10]\n"
-    "\tb .L080CFC46\n"
-    "\t.align 2, 0\n"
-    ".L080CFC20: .word gJoyBusContext\n"
-    ".L080CFC24: .word gCurrentJoyBusCommand\n"
-    ".L080CFC28:\n"
-    "\tldr r0, .L080CFC74 @ =gJoyBusContext\n"
-    "\tldr r3, [r0]\n"
-    "\tldr r0, [r3, #0x14]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080CFC46\n"
-    "\tmovs r2, #0\n"
-    "\tstr r2, [r3, #0x14]\n"
-    "\tmovs r0, #0xc0\n"
-    "\tlsls r0, r0, #1\n"
-    "\tadds r1, r3, r0\n"
-    "\tldr r0, [r1]\n"
-    "\tstr r0, [r3, #0x18]\n"
-    "\tstr r2, [r1]\n"
-    "\tbl ClearJoyBusCommandQueue\n"
-    ".L080CFC46:\n"
-    "\tldr r0, .L080CFC74 @ =gJoyBusContext\n"
-    "\tldr r1, [r0]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r1, #0xc]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tcmp r0, #0xa\n"
-    "\tbls .L080CFC84\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [r1, #0xc]\n"
-    "\tldr r0, .L080CFC78 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080CFC84\n"
-    "\tcmp r0, #1\n"
-    "\tbne .L080CFC7C\n"
-    "\tmovs r0, #1\n"
-    "\tmovs r1, #0\n"
-    "\tbl ConfigureJoyBusRegisters\n"
-    "\tb .L080CFC84\n"
-    "\t.align 2, 0\n"
-    ".L080CFC74: .word gJoyBusContext\n"
-    ".L080CFC78: .word gCurrentJoyBusCommand\n"
-    ".L080CFC7C:\n"
-    "\tmovs r0, #1\n"
-    "\tmovs r1, #1\n"
-    "\tbl ConfigureJoyBusRegisters\n"
-    ".L080CFC84:\n"
-    "\tldr r4, .L080CFCC0 @ =gJoyBusContext\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r1, #0x10]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r1, #0x10]\n"
-    "\tldr r0, .L080CFCC4 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #1\n"
-    "\tbls .L080CFCBA\n"
-    "\tldr r0, [r1, #0x10]\n"
-    "\tcmp r0, #0xb4\n"
-    "\tbls .L080CFCBA\n"
-    "\tmovs r0, #0xb\n"
-    "\tbl func_080D0A94\n"
-    "\tldr r0, [r4]\n"
-    "\tmovs r2, #0\n"
-    "\tstr r2, [r0, #0x14]\n"
-    "\tmovs r1, #0xa\n"
-    "\tstr r1, [r0, #0x18]\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tstr r2, [r0]\n"
-    "\tbl ClearJoyBusCommandQueue\n"
-    ".L080CFCBA:\n"
-    "\tpop {r4, r5}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".L080CFCC0: .word gJoyBusContext\n"
-    ".L080CFCC4: .word gCurrentJoyBusCommand\n"
-);
+
 
 void func_080D0444(u32 a, u32 b)
 {
@@ -195,7 +116,7 @@ void func_080D0454(u32 mode)
     command.kind = 3;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
 
@@ -299,129 +220,7 @@ asm_unified(
 );
 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-asm_unified(
-    "\t.ifdef REGION_DE\n"
-    "\t.else\n"
-    "\t.ifdef REGION_EU\n"
-    "\t.else\n"
-    "\t.endif\n"
-    "\t.endif\n"
-    "    .align 2, 0\n"
-    "\n"
-    "\tthumb_func_start UpdateJoyBusCommunication\n"
-    "UpdateJoyBusCommunication: @ 0x080D035C\n"
-    "\tpush {r4, r5, lr}\n"
-    "\tldr r5, .L080D039C @ =gJoyBusContext\n"
-    "\tldr r1, [r5]\n"
-    "\tldr r0, [r1]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080D0436\n"
-    "\tmovs r2, #0xc2\n"
-    "\tlsls r2, r2, #1\n"
-    "\tadds r0, r1, r2\n"
-    "\tldr r0, [r0]\n"
-    "\tstr r0, [r1, #0x1c]\n"
-    "\tldr r0, .L080D03A0 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080D03C2\n"
-    "\tbl IsJoyBusCommandQueueEmpty\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080D03A4\n"
-    "\tldr r0, [r5]\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r4, [r0]\n"
-    "\tcmp r4, #0\n"
-    "\tbne .L080D03A4\n"
-    "\tbl AdvanceJoyBusCommandQueue\n"
-    "\tldr r0, [r5]\n"
-    "\tstr r4, [r0, #0x10]\n"
-    "\tb .L080D03C2\n"
-    "\t.align 2, 0\n"
-    ".L080D039C: .word gJoyBusContext\n"
-    ".L080D03A0: .word gCurrentJoyBusCommand\n"
-    ".L080D03A4:\n"
-    "\tldr r0, .L080D03F0 @ =gJoyBusContext\n"
-    "\tldr r3, [r0]\n"
-    "\tldr r0, [r3, #0x14]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080D03C2\n"
-    "\tmovs r2, #0\n"
-    "\tstr r2, [r3, #0x14]\n"
-    "\tmovs r0, #0xc0\n"
-    "\tlsls r0, r0, #1\n"
-    "\tadds r1, r3, r0\n"
-    "\tldr r0, [r1]\n"
-    "\tstr r0, [r3, #0x18]\n"
-    "\tstr r2, [r1]\n"
-    "\tbl ClearJoyBusCommandQueue\n"
-    ".L080D03C2:\n"
-    "\tldr r0, .L080D03F0 @ =gJoyBusContext\n"
-    "\tldr r1, [r0]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r1, #0xc]\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tcmp r0, #0xa\n"
-    "\tbls .L080D0400\n"
-    "\tmovs r0, #0\n"
-    "\tstr r0, [r1, #0xc]\n"
-    "\tldr r0, .L080D03F4 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080D0400\n"
-    "\tcmp r0, #1\n"
-    "\tbne .L080D03F8\n"
-    "\tmovs r0, #1\n"
-    "\tmovs r1, #0\n"
-    "\tbl ConfigureJoyBusRegisters\n"
-    "\tb .L080D0400\n"
-    "\t.align 2, 0\n"
-    ".L080D03F0: .word gJoyBusContext\n"
-    ".L080D03F4: .word gCurrentJoyBusCommand\n"
-    ".L080D03F8:\n"
-    "\tmovs r0, #1\n"
-    "\tmovs r1, #1\n"
-    "\tbl ConfigureJoyBusRegisters\n"
-    ".L080D0400:\n"
-    "\tldr r4, .L080D043C @ =gJoyBusContext\n"
-    "\tldr r1, [r4]\n"
-    "\tldr r0, [r1, #0x10]\n"
-    "\tadds r0, #1\n"
-    "\tstr r0, [r1, #0x10]\n"
-    "\tldr r0, .L080D0440 @ =gCurrentJoyBusCommand\n"
-    "\tldr r0, [r0]\n"
-    "\tldr r0, [r0]\n"
-    "\tcmp r0, #1\n"
-    "\tbls .L080D0436\n"
-    "\tldr r0, [r1, #0x10]\n"
-    "\tcmp r0, #0xb4\n"
-    "\tbls .L080D0436\n"
-    "\tmovs r0, #0xb\n"
-    "\tbl func_080D0A94\n"
-    "\tldr r0, [r4]\n"
-    "\tmovs r2, #0\n"
-    "\tstr r2, [r0, #0x14]\n"
-    "\tmovs r1, #0xa\n"
-    "\tstr r1, [r0, #0x18]\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tstr r2, [r0]\n"
-    "\tbl ClearJoyBusCommandQueue\n"
-    ".L080D0436:\n"
-    "\tpop {r4, r5}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".L080D043C: .word gJoyBusContext\n"
-    ".L080D0440: .word gCurrentJoyBusCommand\n"
-    "\n"
-);
+
 
 void func_080D0444(u32 a, u32 b)
 {
@@ -440,7 +239,7 @@ void func_080D0454(u32 mode)
     command.kind = 3;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
 
@@ -553,21 +352,21 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 3;
     command.buffer = incoming;
     incoming_size += 1;
     incoming_size >>= 1;
     command.halfword_count = incoming_size;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 2;
     command.buffer = outgoing;
     outgoing_size += 1;
     outgoing_size >>= 1;
     command.halfword_count = outgoing_size;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     gJoyBusContext->unk_1C = 0;
     gJoyBusContext->unk_20 = outgoing_size + incoming_size;
@@ -588,17 +387,17 @@ void func_080D05DC(void)
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 3;
     command.buffer = &gJoyBusContext->unk_2C;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 2;
     command.buffer = &gJoyBusContext->unk_28;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
 
@@ -620,7 +419,6 @@ u32 func_080D0678(void)
         | ((u32)gJoyBusContext->unk_2C[3] << 24);
 }
 
-extern void func_080D0A94(u32 command);
 void func_080D06A8(void)
 {
     func_080D0A94(0xB);
@@ -657,17 +455,17 @@ void func_080D05DC(void)
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 3;
     command.buffer = &gJoyBusContext->unk_2C;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = 2;
     command.buffer = &gJoyBusContext->unk_28;
     command.halfword_count = 2;
-    command.transferred_halfwords = 0;
+    command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
 
@@ -689,7 +487,6 @@ u32 func_080D0678(void)
         | ((u32)gJoyBusContext->unk_2C[3] << 24);
 }
 
-extern void func_080D0A94(u32 command);
 void func_080D06A8(void)
 {
     func_080D0A94(0xB);
@@ -738,8 +535,8 @@ void HandleJoyBusInterrupt(void)
         FinishJoyBusCommand(result);
     }
     REG_JOYCNT = events;
-    gJoyBusContext->unk_0C = 0;
-    gJoyBusContext->unk_10 = 0;
+    gJoyBusContext->register_retry_ticks = 0;
+    gJoyBusContext->command_timeout_ticks = 0;
 }
 
 #if defined(REGION_JP)

@@ -1,6 +1,12 @@
+## JoyBus 更新、中断计数器及超时引用（2026-11-30）
+
+JoyBusLinkProtocol::UpdateTransport 继续直接调用 UpdateJoyBusCommunication，既有队列、寄存器重设及同步结束入口保持符号引用。更新函数与实际中断通过 register_retry_ticks／command_timeout_ticks 共享计数，原访问宽度和读取顺序由 volatile 成员自然生成；没有添加地址别名或包装入口。收发端的 checksum 与独立的命令 +0x08 进度相区分。
+
+四版五个相关完整对象的装载字节、重定位和实际符号边界一致；原 Makefile 完整默认 ROM 均与各自 baserom 逐字节及 SHA-1 一致。无专属选项、链接后修补或机制修复。
+
 ## JoyBus 中断注册与缓冲区引用（2026-11-30）
 
-GameCube 场景的第 7 号中断处理直接引用 HandleJoyBusInterrupt，JoyBusLinkProtocol::ExchangeBuffers 直接调用 QueueJoyBusTransfer。正文使用既有硬件寄存器定义、JoyBusContext 及已确认的 JoyBusCommand 成员；接收值在实际 u32 局部量中取址后传递给原处理函数。缓冲区指针、半字总数和传输进度以真实字段表示，队列复制布局和全局上下文重新读取顺序不变。
+GameCube 场景的第 7 号中断处理直接引用 HandleJoyBusInterrupt，JoyBusLinkProtocol::ExchangeBuffers 直接调用 QueueJoyBusTransfer。正文使用既有硬件寄存器定义、JoyBusContext 及已确认的 JoyBusCommand 成员；接收值在实际 u32 局部量中取址后传递给原处理函数。缓冲区指针、半字总数和校验和以真实字段表示，队列复制布局和全局上下文重新读取顺序不变。
 
 四版五个相关完整对象的装载字节、重定位及实际符号边界一致；make -j16 jp us eu de 后，各完整默认 ROM 均与各自 baserom 逐字节及 SHA-1 一致。无编译器修改、专属选项、链接后修补或可选模式变化。
 
