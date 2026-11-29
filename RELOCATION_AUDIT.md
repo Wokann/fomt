@@ -1,3 +1,9 @@
+## 斗鸡攻击的槽位与资源句柄借用（2026-11-30）
+
+UpdateChickenFestivalAttack 从既有槽位读取 Q8 坐标、方向和动作计数，通过原 IsChickenFestivalTargetInCone、ResolveChickenFestivalClash 以及两个既有动作标志函数维持调用链。命中动画经真实资源所有者 Get() 借用同一 IndexedResourceHandle，未新增包装对象、裸偏移或数据副本。
+
+四版斗鸡核心、生命周期与小游戏场景完整对象的实际装载字节、重定位和符号边界一致；四版默认完整 ROM 均与各自 baserom 逐字节及 SHA-1 一致。未修改工具链、编译选项或链接布局。
+
 ## 日历对话的窗口、事件文本及配偶姓名引用（2026-11-30）
 
 CalendarSceneCore::UpdateDialogue 使用既有 UiStateOwner::Update 及五个硬件查询接口，借用实际音乐槽位数组；选中事件仍指向原 19 份节日／婚姻文本与无计划回退。婚姻分支通过 image->npcs 的 GetPartnerCharacterId／GetCharacterName 更新 text_variables.partner_name，再传递同一文本变量对象。

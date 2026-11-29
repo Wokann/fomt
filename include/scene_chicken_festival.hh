@@ -29,6 +29,7 @@ struct ChickenFestivalSprite {
 
 struct ChickenFestivalResourceHandleOwner {
     IndexedResourceHandle * value;
+    IndexedResourceHandle * Get() const { return value; }
     ~ChickenFestivalResourceHandleOwner() { delete value; }
 };
 
@@ -219,6 +220,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
 extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore *);
 extern "C" void func_080B9428(ChickenFestivalMinigameCore *);
 
+extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore *, u8 index, u8 target_index);
 extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore *);
 
 extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot *);
