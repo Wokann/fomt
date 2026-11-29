@@ -8382,7 +8382,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r0, #0x6c\n"
     "adds r0, r7, r0\n"
-    "bl func_080BA0C4\n"
+    "bl SelectChickenFestivalParticipantAction\n"
     "movs r0, #0\n"
     "strb r0, [r4]\n"
     ".Lchicken_festival_4358:\n"
@@ -12256,138 +12256,73 @@ u8 ChickenFestivalMinigameCore::GetRelativeTargetDirection(u8 origin, u8 target)
         relative -= 8;
     return relative;
 }
-asm_unified(
-    "thumb_func_start func_080BA0C4\n"
-    "func_080BA0C4:\n"
-    "push {r4, r5, lr}\n"
-    "adds r5, r0, #0\n"
-    "movs r4, #0x64\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_6468\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r1, r0, #0x10\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x22\n"
-    "ldrb r0, [r0]\n"
-    "adds r2, r0, #0\n"
-    "cmp r2, #0x50\n"
-    "bhi .Lchicken_festival_6490\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x2f\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_647c\n"
-    "cmp r1, #0x1d\n"
-    "bhi .Lchicken_festival_646c\n"
-    "movs r0, #0\n"
-    "b .Lchicken_festival_650c\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6468: .word 0xffff\n"
-    ".Lchicken_festival_646c:\n"
-    "cmp r1, #0x2c\n"
-    "bhi .Lchicken_festival_6474\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_6474:\n"
-    "cmp r1, #0x3b\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_647c:\n"
-    "cmp r1, #0x22\n"
-    "bls .Lchicken_festival_650c\n"
-    "cmp r1, #0x36\n"
-    "bhi .Lchicken_festival_6488\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_6488:\n"
-    "cmp r1, #0x4a\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_6490:\n"
-    "subs r0, #0x51\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x9f\n"
-    "bhi .Lchicken_festival_64d0\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x2f\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_64bc\n"
-    "cmp r1, #0x22\n"
-    "bhi .Lchicken_festival_64ac\n"
-    "movs r0, #0\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64ac:\n"
-    "cmp r1, #0x2c\n"
-    "bhi .Lchicken_festival_64b4\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64b4:\n"
-    "cmp r1, #0x36\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64bc:\n"
-    "cmp r1, #0x27\n"
-    "bls .Lchicken_festival_650c\n"
-    "cmp r1, #0x36\n"
-    "bhi .Lchicken_festival_64c8\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64c8:\n"
-    "cmp r1, #0x45\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64d0:\n"
-    "cmp r2, #0xf0\n"
-    "bls .Lchicken_festival_650e\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x2f\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_64f6\n"
-    "cmp r1, #0x27\n"
-    "bhi .Lchicken_festival_64e6\n"
-    "movs r0, #0\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64e6:\n"
-    "cmp r1, #0x2c\n"
-    "bhi .Lchicken_festival_64ee\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64ee:\n"
-    "cmp r1, #0x31\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_64f6:\n"
-    "cmp r1, #0x2c\n"
-    "bls .Lchicken_festival_650c\n"
-    "cmp r1, #0x36\n"
-    "bhi .Lchicken_festival_6502\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_6502:\n"
-    "cmp r1, #0x40\n"
-    "bhi .Lchicken_festival_650a\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_650c\n"
-    ".Lchicken_festival_650a:\n"
-    "movs r0, #3\n"
-    ".Lchicken_festival_650c:\n"
-    "str r0, [r5, #0x10]\n"
-    ".Lchicken_festival_650e:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    "\n"
-);
+extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot * slot)
+{
+    u32 percentage_range = 100;
+    u32 roll = (percentage_range * (static_cast<u32>(rand()) & 0xFFFF)) >> 16;
+    u8 affection = slot->affection;
+    if (slot->affection <= 80) {
+        if (slot->unk_2F) {
+            if (roll < 30)
+                slot->action_choice = 0;
+            else if (roll < 45)
+                slot->action_choice = 1;
+            else if (roll < 60)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        } else {
+            if (roll < 35)
+                slot->action_choice = 0;
+            else if (roll < 55)
+                slot->action_choice = 1;
+            else if (roll < 75)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        }
+    } else if (static_cast<u8>(affection - 81) <= 159) {
+        if (slot->unk_2F) {
+            if (roll < 35)
+                slot->action_choice = 0;
+            else if (roll < 45)
+                slot->action_choice = 1;
+            else if (roll < 55)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        } else {
+            if (roll < 40)
+                slot->action_choice = 0;
+            else if (roll < 55)
+                slot->action_choice = 1;
+            else if (roll < 70)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        }
+    } else if (slot->affection > 240) {
+        if (slot->unk_2F) {
+            if (roll < 40)
+                slot->action_choice = 0;
+            else if (roll < 45)
+                slot->action_choice = 1;
+            else if (roll < 50)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        } else {
+            if (roll < 45)
+                slot->action_choice = 0;
+            else if (roll < 55)
+                slot->action_choice = 1;
+            else if (roll < 65)
+                slot->action_choice = 2;
+            else
+                slot->action_choice = 3;
+        }
+    }
+}
 
 void ChickenFestivalSlot::Move()
 {

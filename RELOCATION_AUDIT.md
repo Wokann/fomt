@@ -1,3 +1,7 @@
+## 鸡祭参赛记录与行为调用（2026-11-29）
+
+UpdateParticipantSlots 的实际调用从核心 +0x6C 起按 64 字节槽位传入 ChickenFestivalSlot，行为抽选通过类型成员读取 +0x22 友好度和 +0x2F 未知字节，写入 +0x10 行为结果。友好度字段来源与参赛鸡数据初始化一致；+0x0C 缓存朝向由图像刷新中的比较确认。原地址名入口改为 SelectChickenFestivalParticipantAction，声明和调用同步，无别名、包装或裸偏移绕过。鸡祭及生命周期完整对象四版的装载内容、重定位和实际符号边界一致，四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。
+
 ## 小精灵返家坐标与工作状态（2026-11-29）
 
 返家逻辑通过 GameTime 位域读取时刻，利用 Farm::GetBarnExitPosition／GetCoopExitPosition 按值返回 Vec2，经 AEntity::SetLocation 转到牧场，再清除共享工作目标。按值局部对象对应原隐藏返回缓冲区生命周期，不绑定产生额外复制的临时引用。工作状态 5 设置器保留原不读载荷的 PCv 接口；原地址名改为 TryStartHarvestSpriteReturnHome 与 SetReturningHomeState，实际入口、声明和调用同步，无别名或包装层。五份完整对象的装载内容、重定位与符号边界四版一致；四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。

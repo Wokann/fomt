@@ -70,21 +70,23 @@ struct ChickenFestivalSlot {
     u32 state;                    /* +0x00 */
     u8 unk_04[4];                 /* +0x04 */
     u32 direction;                /* +0x08 */
-    u8 unk_0C[0x14 - 0x0C];       /* +0x0C */
+    u32 cached_direction;         /* +0x0C */
+    u32 action_choice;            /* +0x10 */
     u32 flags;                    /* +0x14 */
     u32 unk_18;                   /* +0x18, signed countdown */
     u8 unk_1C;                    /* +0x1C */
     u8 unk_1D;                    /* +0x1D */
     u16 y_q8;                     /* +0x1E, Q8.8 position */
     u16 x_q8;                     /* +0x20, Q8.8 position */
-    u8 unk_22;                    /* +0x22 */
+    u8 affection;                 /* +0x22 */
     u8 movement_step;             /* +0x23, Q8.8 increment */
     u8 unk_24[2];                 /* +0x24 */
     u8 unk_26;                    /* +0x26 */
     u8 unk_27[2];                 /* +0x27 */
     u8 unk_29;                    /* +0x29 */
     u16 unk_2A;                   /* +0x2A, resolved offset */
-    u8 unk_2C[4];                 /* +0x2C, +0x2D used by the phase updater */
+    u8 unk_2C[3];                 /* +0x2C, +0x2D used by the phase updater */
+    u8 unk_2F;                    /* +0x2F */
     u8 unk_30;                    /* +0x30 */
     u8 unk_31;                    /* +0x31 */
     char name[14];                /* +0x32 */
@@ -202,6 +204,8 @@ struct ChickenFestivalMinigameCore : HardwareContext {
 
 
 
+
+extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot *);
 
 extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
     u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,
