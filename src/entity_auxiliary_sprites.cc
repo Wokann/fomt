@@ -201,7 +201,7 @@ void EntityAuxiliarySprites::Draw(WorldSpriteDrawBuffer * buffer, i32 x, i32 y, 
     u16 tile_offset = entry.tile_index;
     // Auxiliary groups retain a fixed depth key, independent of actor Y.
     u32 sort_key = 0x8000;
-    GameObject * source = world;
+    GameObjectBase * source = world;
     GameScenePaletteIndices const & palette_indices = indices;
     // All four source priorities map to hardware OBJ priority 2.
     SubmitWorldSpriteRecords(buffer, x, y, 0xAA, sort_key, entry.group.sprites,

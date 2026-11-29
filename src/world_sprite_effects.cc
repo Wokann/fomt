@@ -445,7 +445,7 @@ inline void WorldSpriteEffectFrames::PrepareResources(HardwareDmaQueue & queue)
 inline void WorldSpriteEffectsState::Draw(WorldSpriteDrawBuffer * buffer, HardwareDmaQueue & queue)
 {
     WorldSpriteEffectsState * data = this;
-    GameObject * world = data->world;
+    GameObjectBase * world = data->world;
     if (data->tiles_upload_pending) {
         for (u32 kind = 0; kind < ARRAY_COUNT(data->frames); ++kind) {
             WorldSpriteEffectFrames & frame = data->frames[kind];

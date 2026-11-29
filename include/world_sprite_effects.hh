@@ -46,7 +46,7 @@ struct WorldSpriteEffectInstance {
 };
 
 struct WorldSpriteEffectsState {
-    GameObject * world;
+    GameObjectBase * world;
     // Farm/forest/mountain-mid winter data select the snow resource variant.
     bool use_snow_resources;
     bool tiles_upload_pending;
@@ -95,7 +95,8 @@ struct WorldSpriteEffectsState {
 
 struct WorldSpriteEffects {
     WorldSpriteEffectsState * state;
-    WorldSpriteEffects(GameObject * world, i32 map_data);
+    WorldSpriteEffects(GameObjectBase * world, i32 map_data)
+        asm("__18WorldSpriteEffectsP10GameObjecti");
     ~WorldSpriteEffects();
     void Update();
     // Drawing shares the world priority buffer and DMA queue.

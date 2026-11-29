@@ -17,13 +17,14 @@ struct EntityAuxiliarySpriteEntry {
 };
 
 struct EntityAuxiliarySprites {
-    GameObject * world;
+    GameObjectBase * world;
     EntityAuxiliarySpriteEntry entries[3];
     GameScenePaletteIndices indices;
     u8 unk_9C;
 
     // The shared native constructor implements this real C++ ABI.
-    explicit EntityAuxiliarySprites(GameObject * source);
+    explicit EntityAuxiliarySprites(GameObjectBase * source)
+        asm("__22EntityAuxiliarySpritesP10GameObject");
     ~EntityAuxiliarySprites();
     void PrepareResources(HardwareDmaQueue & queue);
     void Draw(WorldSpriteDrawBuffer * buffer, i32 x, i32 y, u32 kind) const;

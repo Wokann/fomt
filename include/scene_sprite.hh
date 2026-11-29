@@ -2,6 +2,7 @@
 #define SCENE_SPRITE_HH
 
 #include "prelude.h"
+#include "game_object.hh"
 #include "resource_handle.hh"
 #include "obj_tile_collection_storage.hh"
 #include <string.h>
@@ -92,7 +93,7 @@ EXTERN_C
 // sprite index. The return counts visible records even when the queue is full.
 u32 SubmitWorldSpriteRecords(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
     u32 priorities, u32 sort_key, IndexedResourceSpriteRange const & range,
-    GameObject * palette_source, u32 tile_offset,
+    GameObjectBase * palette_source, u32 tile_offset,
     GameScenePaletteIndices const & palette_map) __attribute__((long_call));
 
 EXTERN_C_END
