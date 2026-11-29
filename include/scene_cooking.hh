@@ -113,7 +113,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     i16 phase;
     i8 dialogue_phase;
     u8 dialogue_choice;
-    i16 dialogue_id;
+    u16 dialogue_id;
     CookingTextVariables text_variables;
 };
 
@@ -200,6 +200,7 @@ extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore *, RucksackItem
 extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
 
 extern "C" void RenderCookingCursor(CookingSceneCore *);
+extern "C" void UpdateCookingDialogue(CookingSceneCore *);
 
 extern "C" u16 func_080977A0(CookingSceneCore const *, CookingRecipeRecord const &, CookingRecipeEvaluation &);
 extern "C" i16 func_08097800(CookingSceneCore *, CookingRecipeEvaluation const &);

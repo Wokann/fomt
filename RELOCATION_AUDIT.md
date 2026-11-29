@@ -1,3 +1,9 @@
+## 料理对话、选择及文本变量调用（2026-11-30）
+
+UpdateCookingDialogue通过core->ui读取实际选择，使用已有选择／文本显示及UI标志接口，按原对话编号关联对应文本与core->text_variables。保留日版分开的两条“维持原状”和海外复用文本，以及“不足食材时继续”的既有地区差异。原生调用者直接引用共同函数，无新增别名或包装入口。
+
+四版料理及生命周期完整对象的实际装载字节、重定位和符号边界一致；原Makefile默认完整ROM均与各自baserom逐字节及SHA-1一致。没有固定引用、链接后修补、可选模式或资源变化。
+
 ## 料理执行的材料、持物及结果引用（2026-11-30）
 
 ExecuteCookingRecipe通过真实ingredients数组、SelectMatchingCookingIngredients、farmer.rucksack及farm.farm_house.GetFridge()定位并消耗材料；Food／Article经现有持物接口写入farmer.held_item。求值结果及后续原生处理函数使用明确的CookingRecipeRecord／CookingRecipeEvaluation引用契约；调用实际入口，不增加别名或包装函数。
