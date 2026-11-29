@@ -659,7 +659,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl func_080C3B18\n"
     "adds r0, r7, #0\n"
-    "bl func_080C3C18\n"
+    "bl ResetState__25HarvestSpriteWateringCore\n"
     "adds r0, r7, #0\n"
     "bl LoadWateringMinigameGraphics\n"
     "adds r0, r7, #0\n"
@@ -7124,122 +7124,43 @@ asm_unified(
     ".Lwatering_09_00f8: .word gUnk_080C3B18Values\n"
     ".Lwatering_09_00fc: .word 0x97c\n"
     "\n"
-    "thumb_func_start func_080C3C18\n"
-    "func_080C3C18:\n"
-    "push {r4, lr}\n"
-    "ldr r1, .Lwatering_10_00c8\n"
-    "adds r2, r0, r1\n"
-    "movs r1, #2\n"
-    "str r1, [r2]\n"
-    "ldr r2, .Lwatering_10_00cc\n"
-    "adds r1, r0, r2\n"
-    "movs r2, #0\n"
-    "movs r3, #1\n"
-    "strb r3, [r1]\n"
-    "ldr r4, .Lwatering_10_00d0\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "subs r4, #0x29\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "adds r4, #8\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "subs r4, #4\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "adds r4, #8\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "adds r4, #4\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "adds r4, #0xbc\n"
-    "adds r1, r0, r4\n"
-    "strb r3, [r1]\n"
-    "adds r4, #1\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r4, #1\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r4, #1\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r4, #1\n"
-    "adds r1, r0, r4\n"
-    "strb r3, [r1]\n"
-    "ldr r3, .Lwatering_10_00d4\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #4\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #2\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "subs r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #9\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #0xc\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #1\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "subs r4, #0xc6\n"
-    "adds r3, r0, r4\n"
-    "movs r1, #0x78\n"
-    "strb r1, [r3]\n"
-    "ldr r1, .Lwatering_10_00d8\n"
-    "adds r3, r0, r1\n"
-    "movs r1, #0x98\n"
-    "strb r1, [r3]\n"
-    "ldr r3, .Lwatering_10_00dc\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #2\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "ldr r1, .Lwatering_10_00e0\n"
-    "adds r3, r0, r1\n"
-    "movs r1, #0x19\n"
-    "strb r1, [r3]\n"
-    "ldr r3, .Lwatering_10_00e4\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #0xc5\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "ldr r1, .Lwatering_10_00e8\n"
-    "adds r0, r0, r1\n"
-    "strb r2, [r0]\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_10_00c8: .word 0x8bc\n"
-    ".Lwatering_10_00cc: .word 0x8c4\n"
-    ".Lwatering_10_00d0: .word 0x8c5\n"
-    ".Lwatering_10_00d4: .word 0x96d\n"
-    ".Lwatering_10_00d8: .word 0x8b5\n"
-    ".Lwatering_10_00dc: .word 0x8b7\n"
-    ".Lwatering_10_00e0: .word 0x97b\n"
-    ".Lwatering_10_00e4: .word 0x97e\n"
-    ".Lwatering_10_00e8: .word 0x97f\n"
-    "\n"
+);
+
+void HarvestSpriteWateringCore::ResetState()
+{
+    motion_state = 2;
+    direction_changed = 1;
+    unk_8C5 = 0;
+    unk_89C = 0;
+    animations_paused = 0;
+    unk_8A0 = 0;
+    unk_8A8 = 0;
+    unk_8AC = 0;
+    input_enabled = 1;
+    unk_969 = 0;
+    succeeded = 0;
+    unk_96B = 0;
+    unk_96C = 1;
+    unk_96D = 0;
+    unk_970 = 0;
+    unk_96F = 0;
+    unk_96E = 0;
+    unk_978 = 0;
+    unk_97A = 0;
+    unk_979 = 0;
+    unk_8B4 = 120;
+    unk_8B5 = 152;
+    unk_8B7 = 0;
+    unk_8B6 = 0;
+    unk_8B9 = 0;
+    unk_8B8 = 0;
+    unk_97B = 25;
+    unk_97E = 0;
+    unk_97D = 0;
+    unk_97F = 0;
+}
+
+asm_unified(
     "thumb_func_start func_080C3D04\n"
     "func_080C3D04:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -7427,7 +7348,7 @@ asm_unified(
     "movs r4, #0\n"
     "str r4, [sp, #0x84]\n"
     "adds r0, r7, #0\n"
-    "bl func_080C3C18\n"
+    "bl ResetState__25HarvestSpriteWateringCore\n"
     "movs r2, #0\n"
     "ldr r6, .Lwatering_11_021c\n"
     "adds r0, r7, r6\n"

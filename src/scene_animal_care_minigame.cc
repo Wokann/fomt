@@ -714,7 +714,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl func_080B09B0\n"
     "adds r0, r7, #0\n"
-    "bl func_080B0AA0\n"
+    "bl ResetState__27HarvestSpriteAnimalCareCore\n"
     "adds r0, r7, #0\n"
     "bl LoadAnimalCareMinigameGraphics\n"
     "adds r0, r7, #0\n"
@@ -6327,162 +6327,41 @@ asm_unified(
     ".align 2, 0\n"
     ".Lanimal_care_11_00ec: .word 0x90e\n"
     "\n"
-    "thumb_func_start func_080B0AA0\n"
-    "func_080B0AA0:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-#if defined(REGION_JP)
-    "mov r7, r9\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov r7, sb\n"
-#endif
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "adds r3, r0, #0\n"
-    "ldr r0, .Lanimal_care_12_00f4\n"
-    "adds r1, r3, r0\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "movs r2, #0\n"
-    "movs r5, #0\n"
-    "movs r7, #1\n"
-    "ldr r1, .Lanimal_care_12_00f8\n"
-    "adds r4, r3, r1\n"
-    "ldr r6, .Lanimal_care_12_00fc\n"
-    "adds r6, r6, r3\n"
-    "mov r8, r6\n"
-    "movs r0, #0x8f\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, r0, r3\n"
-#if defined(REGION_JP)
-    "mov r9, r0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov sb, r0\n"
-#endif
-    "adds r1, #0x14\n"
-    "adds r1, r1, r3\n"
-    "mov ip, r1\n"
-    ".Lanimal_care_12_0030:\n"
-    "str r5, [r4]\n"
-    "str r5, [r4, #0x28]\n"
-    "mov r6, ip\n"
-    "adds r6, #4\n"
-    "mov ip, r6\n"
-    "subs r6, #4\n"
-    "stm r6!, {r5}\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r2\n"
-    "movs r0, #0x70\n"
-    "strb r0, [r1]\n"
-    "lsls r1, r2, #1\n"
-#if defined(REGION_JP)
-    "mov r6, r9\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov r6, sb\n"
-#endif
-    "strh r5, [r6]\n"
-    "ldr r6, .Lanimal_care_12_0100\n"
-    "adds r0, r3, r6\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    "subs r6, #0x19\n"
-    "adds r0, r3, r6\n"
-    "adds r0, r0, r1\n"
-    "strh r5, [r0]\n"
-    "ldr r1, .Lanimal_care_12_0104\n"
-    "adds r0, r3, r1\n"
-    "adds r0, r0, r2\n"
-    "strb r5, [r0]\n"
-    "adds r6, #0x1e\n"
-    "adds r0, r3, r6\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    "adds r1, #0x19\n"
-    "adds r0, r3, r1\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    "adds r6, #0xa\n"
-    "adds r0, r3, r6\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    "adds r4, #4\n"
-    "movs r0, #2\n"
-#if defined(REGION_JP)
-    "add r9, r0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add sb, r0\n"
-#endif
-    "adds r2, #1\n"
-    "cmp r2, #4\n"
-    "ble .Lanimal_care_12_0030\n"
-    "movs r4, #0x8e\n"
-    "lsls r4, r4, #4\n"
-    "adds r1, r3, r4\n"
-    "movs r2, #0\n"
-    "movs r0, #0x78\n"
-    "strb r0, [r1]\n"
-    "subs r6, #0x19\n"
-    "adds r1, r3, r6\n"
-    "movs r0, #0x3c\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .Lanimal_care_12_0108\n"
-    "adds r0, r3, r1\n"
-    "strb r2, [r0]\n"
-    "adds r4, #0x2c\n"
-    "adds r0, r3, r4\n"
-    "strb r2, [r0]\n"
-    "adds r6, #2\n"
-    "adds r0, r3, r6\n"
-    "strb r2, [r0]\n"
-    "ldr r0, .Lanimal_care_12_010c\n"
-    "adds r1, r3, r0\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lanimal_care_12_0110\n"
-    "adds r0, r3, r1\n"
-    "str r2, [r0]\n"
-    "subs r4, #0xd0\n"
-    "adds r0, r3, r4\n"
-    "str r2, [r0]\n"
-    "subs r6, #0xcd\n"
-    "adds r0, r3, r6\n"
-    "str r2, [r0]\n"
-    "adds r1, #0xdc\n"
-    "adds r0, r3, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "adds r4, #0xed\n"
-    "adds r0, r3, r4\n"
-    "strb r1, [r0]\n"
-    "adds r6, #0xea\n"
-    "adds r0, r3, r6\n"
-    "strb r2, [r0]\n"
-    "ldr r1, .Lanimal_care_12_0114\n"
-    "adds r0, r3, r1\n"
-    "strb r2, [r0]\n"
-    "adds r4, #3\n"
-    "adds r0, r3, r4\n"
-    "strb r2, [r0]\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-#if defined(REGION_JP)
-    "mov r9, r4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov sb, r4\n"
-#endif
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_12_00f4: .word 0x844\n"
-    ".Lanimal_care_12_00f8: .word 0x848\n"
-    ".Lanimal_care_12_00fc: .word 0x8e1\n"
-    ".Lanimal_care_12_0100: .word 0x915\n"
-    ".Lanimal_care_12_0104: .word 0x906\n"
-    ".Lanimal_care_12_0108: .word 0x8fa\n"
-    ".Lanimal_care_12_010c: .word 0x884\n"
-    ".Lanimal_care_12_0110: .word 0x838\n"
-    ".Lanimal_care_12_0114: .word 0x92b\n"
-    "\n"
+);
+
+void HarvestSpriteAnimalCareCore::ResetState()
+{
+    selection_index = 0;
+    for (i32 i = 0; i < 5; ++i) {
+        unk_848[i] = 0;
+        unk_870[i] = 0;
+        timers[i] = 0;
+        unk_8E1[i] = 112;
+        unk_8F0[i] = 0;
+        unk_915[i] = 1;
+        unk_8FC[i] = 0;
+        counters[i] = 0;
+        unk_91A[i] = 1;
+        phase_flags[i] = 1;
+        unk_924[i] = 1;
+    }
+    match_value = 120;
+    unk_90B = 60;
+    unk_8FA = 0;
+    unk_90C = 0;
+    unk_90D = 0;
+    match_index = 2;
+    phase = 0;
+    animations_paused = 0;
+    unk_840 = 0;
+    unk_914 = 1;
+    unk_929 = 1;
+    unk_92A = 0;
+    unk_92B = 0;
+    succeeded = 0;
+}
+
+asm_unified(
     "thumb_func_start RunInstructions__27HarvestSpriteAnimalCareCore\n"
     "RunInstructions__27HarvestSpriteAnimalCareCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -6727,7 +6606,7 @@ asm_unified(
     "b .Lanimal_care_14_0428\n"
     ".Lanimal_care_14_0102:\n"
     "adds r0, r7, #0\n"
-    "bl func_080B0AA0\n"
+    "bl ResetState__27HarvestSpriteAnimalCareCore\n"
     "movs r1, #0x83\n"
     "lsls r1, r1, #3\n"
     "adds r0, r7, r1\n"

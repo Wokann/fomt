@@ -84,6 +84,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     SceneTransitionOwner Run();
     void RunInstructions();
     void WaitForStart();
+    void ResetState();
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
@@ -131,19 +132,25 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 match_index;          /* +0x884, husbandry match index (5 = none) */
     AnimalCareMinigameTileHandles tiles;
     u8 match_value;           /* +0x8E0, compared against the husbandry table */
-    u8 unk_8E1[0xF]; /* unknown storage */
+    u8 unk_8E1[5];
+    u8 unk_8E6[10];
     u16 unk_8F0[5];           /* +0x8F0, zeroed per slot */
     u8 unk_8FA;               /* +0x8FA */
     u8 unk_8FB;               /* +0x8FB */
     u16 unk_8FC[5];           /* +0x8FC, zeroed per slot */
     u8 counters[5];           /* +0x906, counts up to 0x3C */
-    u8 unk_90B[0x910 - 0x90B];
+    u8 unk_90B;
+    u8 unk_90C;
+    u8 unk_90D;
+    u8 unk_90E[2];
     u32 unk_910;
     u8 unk_914;               /* +0x914 */
     u8 unk_915[5];            /* +0x915, set to 1 per slot */
     u8 unk_91A[0x91F - 0x91A];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
-    u8 unk_924[7];            /* +0x924 */
+    u8 unk_924[5];
+    u8 unk_929;
+    u8 unk_92A;
     u8 unk_92B;               /* +0x92B */
     bool succeeded;
     u8 unk_92D[0x930 - 0x92D];
