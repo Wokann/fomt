@@ -224,7 +224,7 @@ void BlacksmithShopResultSceneCore::UpdateDescription(i32 selection)
         } else {
             RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
             if (!item.IsEmpty())
-                text = func_080CFA38(this, item_description, item);
+                text = FormatMenuRucksackItemDescription(this, item_description, item);
         }
         break;
     }

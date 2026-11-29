@@ -193,4 +193,6 @@ inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)
 }
 
 
+extern "C" u8 ReadCookingIngredient(CookingSceneCore *, RucksackItem &, i32 page, i32 slot);
+
 #endif // SCENE_COOKING_HH

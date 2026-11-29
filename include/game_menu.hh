@@ -93,7 +93,7 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix *, FixedStr<99> &
     Tool const &, u8 held);
 char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> &,
     HeldItem const *);
-char const * func_080CFA38(GameSceneMenuCorePrefix *, FixedStr<99> &, RucksackItem);
+char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> &, RucksackItem);
 void UpdateMenuCursorRendering(GameSceneMenuCursorData *);
 void UpdateMenuSpriteRendering(GameSceneMenuSpriteData *);
 void UpdateMenuTilemapRendering(GameSceneMenuTilemapData *);

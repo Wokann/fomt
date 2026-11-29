@@ -1,3 +1,9 @@
+## 物品说明及料理食材入口（2026-11-30）
+
+FormatMenuRucksackItemDescription 取代原 func_080CFA38 的240字节汇编。ReadCookingIngredient 取代原 func_08096EE8 的204字节跨度，由202字节 C++ 函数及正常对齐生成。料理原地区大汇编按该真实入口分成前后两段，同位置放置一份共同实现；后继汇编入口沿用既有 thumb_func_start 完成所需函数对齐。没有新的文件、section、LDS条目或填充数组。
+
+四版完整ROM均与各自baserom逐字节及SHA-1一致。普通待高级化各404；统计细节见PROGRESS.md。
+
 ## 飞盘排行榜运行入口（2026-11-30）
 
 FrisbeeScoreboardCore::Run 的原 492 字节跨度由共同 C++ 函数体 490 字节和正常函数对齐生成，两套地区汇编实现被移除。其余 InitializeDisplay、字形写入及 UpdateArrows 保留原汇编和所需段／常量池组织，没有空对齐块、固定填充或 LDS 改动。两份完整对象及四版默认 ROM 均通过各自原版对照，普通待高级化各 406，详见 PROGRESS.md。

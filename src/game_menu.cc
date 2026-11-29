@@ -4714,126 +4714,35 @@ asm_unified(
     ".Lmenu_10_4_03b8: .word gText_ItemStatus_BasketHoldingSuffix\n"
 #endif
     "\n"
-    "thumb_func_start func_080CFA38\n"
-    "func_080CFA38:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0xc\n"
-    "adds r6, r1, #0\n"
-    "str r2, [sp]\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    "mov r1, sb\n"
-    "strb r1, [r6]\n"
-    "mov r0, sp\n"
-    "bl GetKind__C12RucksackItem\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_10_5_0026\n"
-    "cmp r0, #1\n"
-    "beq .Lmenu_10_5_0056\n"
-    "b .Lmenu_10_5_00e0\n"
-    ".Lmenu_10_5_0026:\n"
-    "mov r0, sp\n"
-    "bl IsWrapped__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_10_5_0044\n"
-    "add r4, sp, #4\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "bl GetFood__C12RucksackItem\n"
-    "adds r0, r4, #0\n"
-    "bl GetName__C4Food\n"
-    "b .Lmenu_10_5_0072\n"
-    ".Lmenu_10_5_0044:\n"
-    "add r4, sp, #4\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "bl GetFood__C12RucksackItem\n"
-    "adds r0, r4, #0\n"
-    "bl GetDesc__C4Food\n"
-    "b .Lmenu_10_5_00de\n"
-    ".Lmenu_10_5_0056:\n"
-    "mov r0, sp\n"
-    "bl IsWrapped__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_10_5_00cc\n"
-    "mov r0, sp\n"
-    "bl GetArticle__C12RucksackItem\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #8\n"
-    "strb r1, [r0]\n"
-    "bl GetName__C7Article\n"
-    ".Lmenu_10_5_0072:\n"
-    "adds r5, r0, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x63\n"
-    "bls .Lmenu_10_5_0080\n"
-    "movs r4, #0x63\n"
-    ".Lmenu_10_5_0080:\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "mov r1, sb\n"
-    "strb r1, [r0]\n"
-    "ldr r0, .Lmenu_10_5_00c8\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lmenu_10_5_00c4\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lmenu_10_5_00b4\n"
-    "adds r4, r5, #0\n"
-    ".Lmenu_10_5_00b4:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r7, r4\n"
-    "mov r1, sb\n"
-    "strb r1, [r0]\n"
-    ".Lmenu_10_5_00c4:\n"
-    "mov sb, r6\n"
-    "b .Lmenu_10_5_00e0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lmenu_10_5_00c8: .word gItemStatusWrappedAsPresentTextRef\n"
-    ".Lmenu_10_5_00cc:\n"
-    "mov r0, sp\n"
-    "bl GetArticle__C12RucksackItem\n"
-    "adds r1, r0, #0\n"
-    "mov r0, sp\n"
-    "adds r0, #9\n"
-    "strb r1, [r0]\n"
-    "bl GetDesc__C7Article\n"
-    ".Lmenu_10_5_00de:\n"
-    "mov sb, r0\n"
-    ".Lmenu_10_5_00e0:\n"
-    "mov r0, sb\n"
-    "add sp, #0xc\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
 );
+
+char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> & output, RucksackItem item)
+{
+    char const * description = nullptr;
+    output[0] = '\0';
+    switch (item.GetKind()) {
+    case RucksackItem::KIND_FOOD:
+        if (item.IsWrapped()) {
+            output = item.GetFood().GetName();
+            output += gItemStatusWrappedAsPresentTextRef;
+            description = output;
+        } else {
+            description = item.GetFood().GetDesc();
+        }
+        break;
+    case RucksackItem::KIND_ARTICLE:
+        if (item.IsWrapped()) {
+            output = item.GetArticle().GetName();
+            output += gItemStatusWrappedAsPresentTextRef;
+            description = output;
+        } else {
+            description = item.GetArticle().GetDesc();
+        }
+        break;
+    }
+    return description;
+}
+
 
 // Selection targets in up, down, left, right order.
 MenuGridNavigation const gMenuGridNavigation[18] = {

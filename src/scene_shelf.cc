@@ -139,7 +139,7 @@ void ShelfSceneCore::UpdateDescription(i32 selection)
     } else if (selection <= 8) {
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (!item.IsEmpty())
-            text = func_080CFA38(this, item_description, item);
+            text = FormatMenuRucksackItemDescription(this, item_description, item);
     } else {
         u32 page = tilemap.value->unk_BC;
         u32 index = page * 8 + GetItemIndex(selection, 0);

@@ -1,3 +1,9 @@
+## 料理局部入口调用及背包说明引用（2026-11-30）
+
+ReadCookingIngredient 直接使用 GameStateSaveImage::farmer.rucksack 与 farm.farm_house.GetFridge()，不再把这些成员当作裸字节偏移。JP 两处 bl .Lauto_080969A4 原来直达同一函数起点，均改为 ReadCookingIngredient；原本的其他调用也使用同一正式符号。对象比较明确保留这两条新增 R_ARM_THM_CALL 记录，核对原分支目的与符号值相同，并逐字节确认其余装载内容没有变化；没有修改实际对象或ROM来掩盖差异。
+
+FormatMenuRucksackItemDescription 借用现有物品名称／说明及礼物后缀，写入真实 FixedStr<99>，各调用方同步使用语义名。两函数及五个调用方共七份完整对象四版核对，默认完整ROM均与各自baserom逐字节及SHA-1一致。
+
 ## 飞盘排行榜运行中的渐变与滚动引用（2026-11-30）
 
 Run 使用既有 HardwareBlendOwner 持有 HardwareBlendObject，经真实 blend 成员的 Begin／End 接口准备渐变，再由硬件命令链调用 Append。IsQueued 读取实际链接状态；输入、音乐槽、滚动成员和显示状态均沿用现有类型。滚动半字写入 background_scroll[1][1]，没有把显示配置当作 ROM 地址。
