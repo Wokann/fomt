@@ -208,10 +208,19 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u8 unk_B5A;                /* +0xB5A */
     u8 unk_B5B;                 /* +0xB5B */
     u8 cone_radii[2];            /* +0xB5C */
-    u8 unk_B5E[0xB6A - 0xB5E];  /* +0xB5E */
+    u8 default_movement_step;    /* +0xB5E */
+    u8 unk_B5F;
+    u16 unk_B60;
+    u16 unk_B62;
+    u16 unk_B64;
+    u16 unk_B66;
+    u16 unk_B68;
     ChickenFestivalResponseThresholds response_thresholds[4]; /* +0xB6A */
-    u16 cone_half_angles[2];      /* +0xB72 */
-    u8 unk_B76[2];               /* +0xB76 */
+    u16 cone_half_angle;        /* +0xB72 */
+    u8 unk_B74;
+    u8 unk_B75;
+    u8 unk_B76;
+    u8 unk_B77;
 };
 
 

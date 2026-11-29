@@ -10667,7 +10667,7 @@ extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCor
     if (core->slots[1].state <= 1) {
         if (IsChickenFestivalTargetInCone(core, core->slots[1].y_q8, core->slots[1].x_q8,
             core->slots[1].direction, core->slots[0].y_q8, core->slots[0].x_q8,
-            core->cone_radii[1], core->cone_half_angles[0])) {
+            core->cone_radii[1], core->cone_half_angle)) {
             if (core->slots[1].affection > 80) {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll < core->response_thresholds[0].high_affection)
@@ -10756,10 +10756,10 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
         {
             if (IsChickenFestivalTargetInCone(core, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
                     core->slots[target_index].direction, core->slots[index].y_q8, core->slots[index].x_q8,
-                    core->cone_radii[1], core->cone_half_angles[0])
+                    core->cone_radii[1], core->cone_half_angle)
                 && IsChickenFestivalTargetInCone(core, core->slots[index].y_q8, core->slots[index].x_q8,
                     core->slots[index].direction, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
-                    core->cone_radii[1], core->cone_half_angles[0]))
+                    core->cone_radii[1], core->cone_half_angle))
             {
                 core->slots[index].unk_2C[1] = 0;
                 core->slots[index].unk_2C[2] = 1;
@@ -10777,7 +10777,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
     {
         if (IsChickenFestivalTargetInCone(core, core->slots[index].y_q8, core->slots[index].x_q8,
             core->slots[index].direction, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
-            core->cone_radii[1], core->cone_half_angles[0]))
+            core->cone_radii[1], core->cone_half_angle))
         {
             func_080B97FC(core, index);
             ResolveIndexedResourceHandle(core->handles_91C[target_index].Get(), 2);
