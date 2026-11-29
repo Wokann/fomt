@@ -37,50 +37,6 @@ inline void PlayerSpriteSlots::Push(PlayerSpriteSlot const & slot)
 
 
 
-// Keep the native jump table in the order of its shared mine codes.
-#define MINE_REWARD_CASE(table, code, target) \
-    "    .if (. - " #table ") != (" STRINGIFY(code) " * 4)\n" \
-    "    .error \"Mine reward jump table is out of order\"\n" \
-    "    .endif\n" \
-    "    .word " #target "\n"
-
-// Use the same item enums as C++. agbcp's %a prints an assembler expression
-// without the Thumb immediate prefix, and .equ emits no code or data.
-#define DEFINE_MINE_REWARD_ID(id) asm volatile (".equ .L" #id ", %a0" : : "i" (id))
-#define DEFINE_MINE_REWARD_IDS() \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_SICKLE_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_HOE_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_AXE_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_HAMMER_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_WATERING_CAN_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_FISHING_ROD_CURSED); \
-    DEFINE_MINE_REWARD_ID(ITEM_TOOL_TELEPORT_STONE); \
-    DEFINE_MINE_REWARD_ID(ITEM_FOOD_BLACK_GRASS); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_JUNK_ORE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_COPPER); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_SILVER); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_GOLD); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_MYSTRILE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_ORICHALC); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_ADAMANTITE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_MOON_STONE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_SAND_ROSE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_PINK_DIAMOND); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_ALEXANDRITE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_MYTHIC_STONE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_DIAMOND); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_EMERALD); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_RUBY); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_TOPAZ); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_PERIDOT); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_FLUORITE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_AGATE); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_AMETHYST); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_HARVEST_GODDESS_JEWEL); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_KAPPA_JEWEL); \
-    DEFINE_MINE_REWARD_ID(ITEM_ARTICLE_LITHOGRAPH); \
-    DEFINE_MINE_REWARD_ID(AUDIO_SFX_ITEM_OBTAINED)
-
 // This contiguous block immediately precedes the existing Entity-UI data.
 // Native callers establish the widths and offsets below; unresolved fields keep
 // their original gUnk names instead of receiving speculative game meanings.
@@ -3909,743 +3865,119 @@ u32 PlayerActor::GetToolFatiguePenalty() const
     return penalty;
 }
 
-#if defined(REGION_JP)
+extern "C" void GivePlayerTool(PlayerActor *, Tool const &);
+extern "C" void GivePlayerMoney(PlayerActor *, u32 amount);
 
-
-#if defined(REGION_JP)
-extern "C" NAKED void GivePlayerMineItem(PlayerActor *, u32)
+extern "C" void GivePlayerMineItem(PlayerActor * player, u32 item_code)
 {
-    DEFINE_MINE_REWARD_IDS();
-    asm_unified(
-    "    push {r4, r5, r6, lr}\n"
-    "    sub sp, #0x28\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r1, #" STRINGIFY(MINE_ITEM_LITHOGRAPH) "\n"
-    "    bhi .Ljp_0802599C\n"
-    "    lsls r0, r1, #2\n"
-    "    ldr r1, .Ljp_0802590C @ =.Ljp_08025910\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802590C: .word .Ljp_08025910\n"
-    ".Ljp_08025910: @ jump table\n"
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_NONE, .Ljp_0802599C)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_DOWN_LADDER, .Ljp_0802599C)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_MONEY, .Ljp_08025A46)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_POWER_BERRY, .Ljp_080259A6)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_SICKLE_CURSED, .Ljp_080259B4)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_HOE_CURSED, .Ljp_080259BC)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_AXE_CURSED, .Ljp_080259C6)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_HAMMER_CURSED, .Ljp_080259D0)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_WATERING_CAN_CURSED, .Ljp_080259DA)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_FISHING_ROD_CURSED, .Ljp_080259E2)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_TELEPORT_STONE, .Ljp_080259FC)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_BLACK_GRASS, .Ljp_08025A62)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_JUNK_ORE, .Ljp_08025A8C)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_COPPER, .Ljp_08025A98)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_SILVER, .Ljp_08025AA2)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_GOLD, .Ljp_08025AAE)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_MYSTRILE, .Ljp_08025ABA)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_ORICHALC, .Ljp_08025AC6)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_ADAMANTITE, .Ljp_08025AD0)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_MOON_STONE, .Ljp_08025ADC)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_SAND_ROSE, .Ljp_08025AE8)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_PINK_DIAMOND, .Ljp_08025AF4)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_ALEXANDRITE, .Ljp_08025AFE)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_MYTHIC_STONE, .Ljp_08025B0A)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_DIAMOND, .Ljp_08025B16)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_EMERALD, .Ljp_08025B22)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_RUBY, .Ljp_08025B2C)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_TOPAZ, .Ljp_08025B38)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_PERIDOT, .Ljp_08025B44)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_FLUORITE, .Ljp_08025B50)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_AGATE, .Ljp_08025B5A)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_AMETHYST, .Ljp_08025B66)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_HARVEST_GODDESS_JEWEL, .Ljp_08025B72)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_KAPPA_JEWEL, .Ljp_08025B7E)
-    MINE_REWARD_CASE(.Ljp_08025910, MINE_ITEM_LITHOGRAPH, .Ljp_08025BA0)
-    ".Ljp_0802599C:\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_080259A6:\n"
-    "    ldr r0, [r6, #0x14]\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, [r0] @ PlayerActor::ObtainPowerBerry\n"
-    "    adds r0, r6, #0\n"
-    "    bl _call_via_r1\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_080259B4:\n"
-    "    add r4, sp, #8\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_SICKLE_CURSED\n"
-    "    b .Ljp_080259EA\n"
-    ".Ljp_080259BC:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #9\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_HOE_CURSED\n"
-    "    b .Ljp_080259EA\n"
-    ".Ljp_080259C6:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xa\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_AXE_CURSED\n"
-    "    b .Ljp_080259EA\n"
-    ".Ljp_080259D0:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xb\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_HAMMER_CURSED\n"
-    "    b .Ljp_080259EA\n"
-    ".Ljp_080259DA:\n"
-    "    add r4, sp, #0xc\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_WATERING_CAN_CURSED\n"
-    "    b .Ljp_080259EA\n"
-    ".Ljp_080259E2:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xd\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_FISHING_ROD_CURSED\n"
-    ".Ljp_080259EA:\n"
-    "    bl __4ToolUi\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GivePlayerTool\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_080259F8:\n"
-    "    ldr r0, [r4]\n"
-    "    b .Ljp_08025A3E\n"
-    ".Ljp_080259FC:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xe\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_TELEPORT_STONE\n"
-    "    bl __4ToolUi\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GivePlayerTool\n"
-    "    ldr r0, [r6]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .Ljp_08025A3A\n"
-    ".Ljp_08025A28:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080259F8\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .Ljp_08025A28\n"
-    ".Ljp_08025A3A:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".Ljp_08025A3E:\n"
-    "    movs r1, #.LAUDIO_SFX_ITEM_OBTAINED\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_08025A46:\n"
-    "    bl rand\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08025A52\n"
-    "    adds r1, #0xf\n"
-    ".Ljp_08025A52:\n"
-    "    asrs r1, r1, #4\n"
-    "    lsls r1, r1, #4\n"
-    "    subs r1, r0, r1\n"
-    "    adds r1, #5\n"
-    "    adds r0, r6, #0\n"
-    "    bl GivePlayerMoney\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_08025A62:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_FOOD_BLACK_GRASS\n"
-    "    bl __4FoodUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #5\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r0, r1\n"
-    "    mov r1, sp\n"
-    "    adds r1, #6\n"
-    "    ldrb r1, [r1]\n"
-    "    lsls r1, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG4Food\n"
-    "    b .Ljp_08025B92\n"
-    ".Ljp_08025A8C:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xf\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_JUNK_ORE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025A98:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_COPPER\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AA2:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x11\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_SILVER\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AAE:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x12\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_GOLD\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025ABA:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x13\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MYSTRILE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AC6:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x14\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ORICHALC\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AD0:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x15\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ADAMANTITE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025ADC:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x16\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MOON_STONE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AE8:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x17\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_SAND_ROSE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AF4:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x18\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_PINK_DIAMOND\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025AFE:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x19\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ALEXANDRITE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B0A:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1a\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MYTHIC_STONE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B16:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1b\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_DIAMOND\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B22:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x1c\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_EMERALD\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B2C:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1d\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_RUBY\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B38:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1e\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_TOPAZ\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B44:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1f\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_PERIDOT\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B50:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_FLUORITE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B5A:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x21\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_AGATE\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B66:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x22\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_AMETHYST\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B72:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x23\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_HARVEST_GODDESS_JEWEL\n"
-    "    b .Ljp_08025B86\n"
-    ".Ljp_08025B7E:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x24\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_KAPPA_JEWEL\n"
-    ".Ljp_08025B86:\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG7Article\n"
-    ".Ljp_08025B92:\n"
-    "    ldr r3, [r5, #0x5c]\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    b .Ljp_08025BC2\n"
-    ".Ljp_08025BA0:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x25\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_LITHOGRAPH\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG7Article\n"
-    "    ldr r3, [r5, #0x5c]\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    ".Ljp_08025BC2:\n"
-    "    add sp, #0x28\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    );
+    switch (item_code) {
+    case MINE_ITEM_NONE:
+    case MINE_ITEM_DOWN_LADDER:
+    default:
+        player->action_state = 0;
+        break;
+    case MINE_ITEM_POWER_BERRY:
+        player->ObtainPowerBerry();
+        break;
+    case MINE_ITEM_SICKLE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_SICKLE_CURSED));
+        break;
+    case MINE_ITEM_HOE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_HOE_CURSED));
+        break;
+    case MINE_ITEM_AXE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_AXE_CURSED));
+        break;
+    case MINE_ITEM_HAMMER_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_HAMMER_CURSED));
+        break;
+    case MINE_ITEM_WATERING_CAN_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_WATERING_CAN_CURSED));
+        break;
+    case MINE_ITEM_FISHING_ROD_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_FISHING_ROD_CURSED));
+        break;
+    case MINE_ITEM_TELEPORT_STONE:
+        GivePlayerTool(player, Tool(ITEM_TOOL_TELEPORT_STONE));
+        FindActorSoundPlayer(player->game_object->GetSongPlayerPool())->Start(AUDIO_SFX_ITEM_OBTAINED);
+        break;
+    case MINE_ITEM_MONEY:
+        GivePlayerMoney(player, rand() % 16 + 5);
+        break;
+    case MINE_ITEM_BLACK_GRASS:
+        player->SetHeldItem(RucksackItem(Food(ITEM_FOOD_BLACK_GRASS)), false);
+        break;
+    case MINE_ITEM_JUNK_ORE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_JUNK_ORE)), false);
+        break;
+    case MINE_ITEM_COPPER:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_COPPER)), false);
+        break;
+    case MINE_ITEM_SILVER:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_SILVER)), false);
+        break;
+    case MINE_ITEM_GOLD:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_GOLD)), false);
+        break;
+    case MINE_ITEM_MYSTRILE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MYSTRILE)), false);
+        break;
+    case MINE_ITEM_ORICHALC:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ORICHALC)), false);
+        break;
+    case MINE_ITEM_ADAMANTITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ADAMANTITE)), false);
+        break;
+    case MINE_ITEM_MOON_STONE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MOON_STONE)), false);
+        break;
+    case MINE_ITEM_SAND_ROSE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_SAND_ROSE)), false);
+        break;
+    case MINE_ITEM_PINK_DIAMOND:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_PINK_DIAMOND)), false);
+        break;
+    case MINE_ITEM_ALEXANDRITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ALEXANDRITE)), false);
+        break;
+    case MINE_ITEM_MYTHIC_STONE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MYTHIC_STONE)), false);
+        break;
+    case MINE_ITEM_DIAMOND:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_DIAMOND)), false);
+        break;
+    case MINE_ITEM_EMERALD:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_EMERALD)), false);
+        break;
+    case MINE_ITEM_RUBY:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_RUBY)), false);
+        break;
+    case MINE_ITEM_TOPAZ:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_TOPAZ)), false);
+        break;
+    case MINE_ITEM_PERIDOT:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_PERIDOT)), false);
+        break;
+    case MINE_ITEM_FLUORITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_FLUORITE)), false);
+        break;
+    case MINE_ITEM_AGATE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_AGATE)), false);
+        break;
+    case MINE_ITEM_AMETHYST:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_AMETHYST)), false);
+        break;
+    case MINE_ITEM_HARVEST_GODDESS_JEWEL:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_HARVEST_GODDESS_JEWEL)), false);
+        break;
+    case MINE_ITEM_KAPPA_JEWEL:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_KAPPA_JEWEL)), false);
+        break;
+    case MINE_ITEM_LITHOGRAPH:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_LITHOGRAPH)), false);
+        break;
+    }
 }
-#endif
-
-asm_unified(
-    "    .align 2, 0\n"
-    "\n"
-);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-
-
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern "C" NAKED void GivePlayerMineItem(PlayerActor *, u32)
-{
-    DEFINE_MINE_REWARD_IDS();
-    asm_unified(
-    "    push {r4, r5, r6, lr}\n"
-    "    sub sp, #0x28\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r1, #" STRINGIFY(MINE_ITEM_LITHOGRAPH) "\n"
-    "    bhi .L08025C08\n"
-    "    lsls r0, r1, #2\n"
-    "    ldr r1, .L08025B78 @ =.L08025B7C\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L08025B78: .word .L08025B7C\n"
-    ".L08025B7C: @ jump table\n"
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_NONE, .L08025C08)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_DOWN_LADDER, .L08025C08)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_MONEY, .L08025CB2)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_POWER_BERRY, .L08025C12)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_SICKLE_CURSED, .L08025C20)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_HOE_CURSED, .L08025C28)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_AXE_CURSED, .L08025C32)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_HAMMER_CURSED, .L08025C3C)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_WATERING_CAN_CURSED, .L08025C46)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_FISHING_ROD_CURSED, .L08025C4E)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_TELEPORT_STONE, .L08025C68)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_BLACK_GRASS, .L08025CCE)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_JUNK_ORE, .L08025CF8)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_COPPER, .L08025D04)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_SILVER, .L08025D0E)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_GOLD, .L08025D1A)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_MYSTRILE, .L08025D26)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_ORICHALC, .L08025D32)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_ADAMANTITE, .L08025D3C)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_MOON_STONE, .L08025D48)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_SAND_ROSE, .L08025D54)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_PINK_DIAMOND, .L08025D60)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_ALEXANDRITE, .L08025D6A)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_MYTHIC_STONE, .L08025D76)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_DIAMOND, .L08025D82)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_EMERALD, .L08025D8E)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_RUBY, .L08025D98)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_TOPAZ, .L08025DA4)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_PERIDOT, .L08025DB0)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_FLUORITE, .L08025DBC)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_AGATE, .L08025DC6)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_AMETHYST, .L08025DD2)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_HARVEST_GODDESS_JEWEL, .L08025DDE)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_KAPPA_JEWEL, .L08025DEA)
-    MINE_REWARD_CASE(.L08025B7C, MINE_ITEM_LITHOGRAPH, .L08025E0C)
-    ".L08025C08:\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    b .L08025E2E\n"
-    ".L08025C12:\n"
-    "    ldr r0, [r6, #0x14]\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, [r0] @ PlayerActor::ObtainPowerBerry\n"
-    "    adds r0, r6, #0\n"
-    "    bl _call_via_r1\n"
-    "    b .L08025E2E\n"
-    ".L08025C20:\n"
-    "    add r4, sp, #8\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_SICKLE_CURSED\n"
-    "    b .L08025C56\n"
-    ".L08025C28:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #9\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_HOE_CURSED\n"
-    "    b .L08025C56\n"
-    ".L08025C32:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xa\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_AXE_CURSED\n"
-    "    b .L08025C56\n"
-    ".L08025C3C:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xb\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_HAMMER_CURSED\n"
-    "    b .L08025C56\n"
-    ".L08025C46:\n"
-    "    add r4, sp, #0xc\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_WATERING_CAN_CURSED\n"
-    "    b .L08025C56\n"
-    ".L08025C4E:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xd\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_FISHING_ROD_CURSED\n"
-    ".L08025C56:\n"
-    "    bl __4ToolUi\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GivePlayerTool\n"
-    "    b .L08025E2E\n"
-    ".L08025C64:\n"
-    "    ldr r0, [r4]\n"
-    "    b .L08025CAA\n"
-    ".L08025C68:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xe\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_TOOL_TELEPORT_STONE\n"
-    "    bl __4ToolUi\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GivePlayerTool\n"
-    "    ldr r0, [r6]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .L08025CA6\n"
-    ".L08025C94:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L08025C64\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .L08025C94\n"
-    ".L08025CA6:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".L08025CAA:\n"
-    "    movs r1, #.LAUDIO_SFX_ITEM_OBTAINED\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .L08025E2E\n"
-    ".L08025CB2:\n"
-    "    bl rand\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, #0\n"
-    "    bge .L08025CBE\n"
-    "    adds r1, #0xf\n"
-    ".L08025CBE:\n"
-    "    asrs r1, r1, #4\n"
-    "    lsls r1, r1, #4\n"
-    "    subs r1, r0, r1\n"
-    "    adds r1, #5\n"
-    "    adds r0, r6, #0\n"
-    "    bl GivePlayerMoney\n"
-    "    b .L08025E2E\n"
-    ".L08025CCE:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_FOOD_BLACK_GRASS\n"
-    "    bl __4FoodUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #5\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r0, r1\n"
-    "    mov r1, sp\n"
-    "    adds r1, #6\n"
-    "    ldrb r1, [r1]\n"
-    "    lsls r1, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG4Food\n"
-    "    b .L08025DFE\n"
-    ".L08025CF8:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0xf\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_JUNK_ORE\n"
-    "    b .L08025DF2\n"
-    ".L08025D04:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_COPPER\n"
-    "    b .L08025DF2\n"
-    ".L08025D0E:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x11\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_SILVER\n"
-    "    b .L08025DF2\n"
-    ".L08025D1A:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x12\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_GOLD\n"
-    "    b .L08025DF2\n"
-    ".L08025D26:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x13\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MYSTRILE\n"
-    "    b .L08025DF2\n"
-    ".L08025D32:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x14\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ORICHALC\n"
-    "    b .L08025DF2\n"
-    ".L08025D3C:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x15\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ADAMANTITE\n"
-    "    b .L08025DF2\n"
-    ".L08025D48:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x16\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MOON_STONE\n"
-    "    b .L08025DF2\n"
-    ".L08025D54:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x17\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_SAND_ROSE\n"
-    "    b .L08025DF2\n"
-    ".L08025D60:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x18\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_PINK_DIAMOND\n"
-    "    b .L08025DF2\n"
-    ".L08025D6A:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x19\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_ALEXANDRITE\n"
-    "    b .L08025DF2\n"
-    ".L08025D76:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1a\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_MYTHIC_STONE\n"
-    "    b .L08025DF2\n"
-    ".L08025D82:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1b\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_DIAMOND\n"
-    "    b .L08025DF2\n"
-    ".L08025D8E:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x1c\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_EMERALD\n"
-    "    b .L08025DF2\n"
-    ".L08025D98:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1d\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_RUBY\n"
-    "    b .L08025DF2\n"
-    ".L08025DA4:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1e\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_TOPAZ\n"
-    "    b .L08025DF2\n"
-    ".L08025DB0:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1f\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_PERIDOT\n"
-    "    b .L08025DF2\n"
-    ".L08025DBC:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_FLUORITE\n"
-    "    b .L08025DF2\n"
-    ".L08025DC6:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x21\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_AGATE\n"
-    "    b .L08025DF2\n"
-    ".L08025DD2:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x22\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_AMETHYST\n"
-    "    b .L08025DF2\n"
-    ".L08025DDE:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x23\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_HARVEST_GODDESS_JEWEL\n"
-    "    b .L08025DF2\n"
-    ".L08025DEA:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    add r4, sp, #0x24\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_KAPPA_JEWEL\n"
-    ".L08025DF2:\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG7Article\n"
-    ".L08025DFE:\n"
-    "    ldr r3, [r5, #0x5c]\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    b .L08025E2E\n"
-    ".L08025E0C:\n"
-    "    ldr r5, [r6, #0x14]\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x25\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #.LITEM_ARTICLE_LITHOGRAPH\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItemG7Article\n"
-    "    ldr r3, [r5, #0x5c]\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    ".L08025E2E:\n"
-    "    add sp, #0x28\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    );
-}
-#endif
-
-asm_unified(
-    "    .align 2, 0\n"
-    "\n"
-);
-#endif
 
 void PlayerActor::PickUpDog()
 {
@@ -21970,9 +21302,6 @@ asm_unified(
 );
 #endif
 
-#undef DEFINE_MINE_REWARD_IDS
-#undef DEFINE_MINE_REWARD_ID
-#undef MINE_REWARD_CASE
 
 u32 PlayerActor::GetMaxWateringCanCapacity() const
 {
