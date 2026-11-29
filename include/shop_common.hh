@@ -25,6 +25,13 @@ struct ShopScreenList {
     u32 Size() const { return count; }
     T * Begin() { return reinterpret_cast<T *>(storage); }
     T * End() { return &(*this)[count]; }
+    void PushBack(T const & value)
+    {
+        if (count < Capacity) {
+            new (End()) T(value);
+            ++count;
+        }
+    }
     T & operator[](u32 index)
     {
         return *reinterpret_cast<T *>(reinterpret_cast<u8 *>(this)

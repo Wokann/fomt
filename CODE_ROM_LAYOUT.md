@@ -1,3 +1,7 @@
+## 铁匠铺资源行入口（2026-11-29）
+
+BlacksmithShopSceneCore::AppendResourceRow 由普通 C++ 自然生成，四版保持原 232 字节跨度及后继函数边界。资源归档、精灵、资源组和列表行使用现有类型；剩余 DrawToolIcon、DrawCatalog、PrepareCraftOrder 及主循环保留真实汇编。未增加填充、固定地址或子 section。四版完整所属对象和默认 ROM 匹配，统计见[进度](PROGRESS.md)。
+
 ## 铁匠铺结果页的物品与说明入口（2026-11-29）
 
 BlacksmithShopResultSceneCore 的 DrawItems、UpdateDescription 以正常 C++ 生成，保留原 492、304 字节跨度和全部后继内容边界。剩余 DrawTools 及场景主循环仍为真实汇编；原汇编宏和指令状态按实际需要保留，未添加填充、子 section 或链接规则。四版完整对象及默认完整 ROM 匹配，统计见[进度](PROGRESS.md)。
