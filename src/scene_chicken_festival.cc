@@ -1695,7 +1695,7 @@ asm_unified(
     ".Lchicken_festival_0f70:\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x90]\n"
-    "bl func_080BA2C4\n"
+    "bl UpdateChickenFestivalDialogue\n"
     "str r0, [sp, #0x90]\n"
     "b .Lchicken_festival_11be\n"
     ".align 2, 0\n"
@@ -12049,362 +12049,135 @@ extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start func_080BA2C4\n"
-    "func_080BA2C4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x10\n"
-    "adds r7, r0, #0\n"
-    "mov sl, r1\n"
-    "movs r0, #0xe3\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "bl GetState__C12UiStateOwner\n"
-    "adds r6, r0, #0\n"
-    "ldr r4, [r4]\n"
-    "str r4, [sp, #0xc]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "ldr r0, [sp, #0xc]\n"
-    "mov r1, r8\n"
-    "mov r2, sb\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "cmp r0, #6\n"
-    "bls .Lchicken_festival_669a\n"
-    "b .Lchicken_festival_68ba\n"
-    ".Lchicken_festival_669a:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lchicken_festival_66a4\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_66a4: .word .Lchicken_festival_66a8\n"
-    ".Lchicken_festival_66a8:\n"
-    ".word .Lchicken_festival_66c4\n"
-    ".word .Lchicken_festival_6842\n"
-    ".word .Lchicken_festival_6842\n"
-    ".word .Lchicken_festival_670c\n"
-    ".word .Lchicken_festival_6842\n"
-    ".word .Lchicken_festival_6842\n"
-    ".word .Lchicken_festival_6842\n"
-    ".Lchicken_festival_66c4:\n"
-    "ldr r1, .Lchicken_festival_66d8\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_66e0\n"
-    "ldr r2, .Lchicken_festival_66dc\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "b .Lchicken_festival_68ba\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_66d8: .word 0xb34\n"
-    ".Lchicken_festival_66dc: .word 0xb14\n"
-    ".Lchicken_festival_66e0:\n"
-    "ldr r1, .Lchicken_festival_6704\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lchicken_festival_66f6\n"
-    "ldr r2, .Lchicken_festival_6708\n"
-    "adds r0, r7, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0xb3\n"
-    "bhi .Lchicken_festival_66f6\n"
-    "b .Lchicken_festival_68ba\n"
-    ".Lchicken_festival_66f6:\n"
-    "movs r1, #0xe3\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl func_08050D5C\n"
-    "b .Lchicken_festival_68ba\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6704: .word 0xb3c\n"
-    ".Lchicken_festival_6708: .word 0xb3b\n"
-    ".Lchicken_festival_670c:\n"
-    "cmp r6, #5\n"
-    "bgt .Lchicken_festival_671a\n"
-    "cmp r6, #4\n"
-    "bge .Lchicken_festival_6780\n"
-    "cmp r6, #1\n"
-    "beq .Lchicken_festival_672c\n"
-    "b .Lchicken_festival_671e\n"
-    ".Lchicken_festival_671a:\n"
-    "cmp r6, #6\n"
-    "beq .Lchicken_festival_67c0\n"
-    ".Lchicken_festival_671e:\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "bl func_08050D74\n"
-    "b .Lchicken_festival_6842\n"
-    ".Lchicken_festival_672c:\n"
-    "ldr r1, .Lchicken_festival_677c\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bne .Lchicken_festival_674c\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x84\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0\n"
-    "ble .Lchicken_festival_674c\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    ".Lchicken_festival_674c:\n"
-    "ldr r1, .Lchicken_festival_677c\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #5\n"
-    "bne .Lchicken_festival_676c\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x84\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lchicken_festival_676c\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    ".Lchicken_festival_676c:\n"
-    "ldr r1, .Lchicken_festival_677c\n"
-    "adds r0, r7, r1\n"
-    "ldrb r1, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl ShowChickenFestivalInstruction\n"
-    "b .Lchicken_festival_6842\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_677c: .word 0xb3c\n"
-    ".Lchicken_festival_6780:\n"
-    "ldr r2, .Lchicken_festival_67b0\n"
-    "adds r1, r7, r2\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "movs r4, #0\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #6\n"
-    "bne .Lchicken_festival_6842\n"
-    "movs r1, #0xe3\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lchicken_festival_67b4\n"
-    "ldr r2, .Lchicken_festival_67b8\n"
-    "ldr r3, .Lchicken_festival_67bc\n"
-    "str r4, [sp]\n"
-    "str r4, [sp, #4]\n"
-    "str r4, [sp, #8]\n"
-    "bl func_08050E30\n"
-    "b .Lchicken_festival_6842\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_67b0: .word 0xb3c\n"
-    ".Lchicken_festival_67b4: .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion\n"
-    ".Lchicken_festival_67b8: .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes\n"
-#if defined(REGION_JP)
-    ".Lchicken_festival_67bc:\n"
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_67bc: .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain\n"
-#endif
-    ".Lchicken_festival_67c0:\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "cmp r0, #1\n"
-    "beq .Lchicken_festival_67d6\n"
-    "cmp r0, #2\n"
-    "beq .Lchicken_festival_6834\n"
-    "b .Lchicken_festival_6842\n"
-    ".Lchicken_festival_67d6:\n"
-    "ldr r1, .Lchicken_festival_67ec\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .Lchicken_festival_6804\n"
-    "cmp r0, #1\n"
-    "bgt .Lchicken_festival_67f0\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_67f6\n"
-    "b .Lchicken_festival_681c\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_67ec: .word 0xb18\n"
-    ".Lchicken_festival_67f0:\n"
-    "cmp r0, #2\n"
-    "beq .Lchicken_festival_6814\n"
-    "b .Lchicken_festival_681c\n"
-    ".Lchicken_festival_67f6:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lchicken_festival_6800\n"
-    "bl func_08050D8C\n"
-    "b .Lchicken_festival_681c\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6800:\n"
-#if defined(REGION_DE)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart\n"
-#endif
-    ".Lchicken_festival_6804:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lchicken_festival_6810\n"
-    "bl func_08050D8C\n"
-    "b .Lchicken_festival_681c\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6810:\n"
-#if defined(REGION_DE)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart\n"
-#endif
-    ".Lchicken_festival_6814:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lchicken_festival_6830\n"
-    "bl func_08050D8C\n"
-    ".Lchicken_festival_681c:\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-    "b .Lchicken_festival_6842\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6830:\n"
-#if defined(REGION_DE)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart\n"
-#endif
-    ".Lchicken_festival_6834:\n"
-    "ldr r1, .Lchicken_festival_68d4\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "ldr r2, .Lchicken_festival_68d8\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    ".Lchicken_festival_6842:\n"
-    "mov r0, sl\n"
-    "cmp r0, #0x77\n"
-    "bgt .Lchicken_festival_684c\n"
-    "movs r1, #1\n"
-    "add sl, r1\n"
-    ".Lchicken_festival_684c:\n"
-    "mov r2, sl\n"
-    "cmp r2, #0x78\n"
-    "bne .Lchicken_festival_687a\n"
-    "movs r0, #0xb5\n"
-    "lsls r0, r0, #4\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "movs r1, #0x7a\n"
-    "mov sl, r1\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lchicken_festival_68dc\n"
-    "bl func_08050D8C\n"
-    "ldr r0, [r4]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    ".Lchicken_festival_687a:\n"
-    "mov r0, sl\n"
-    "subs r0, #0x7a\n"
-    "cmp r0, #0x59\n"
-    "bhi .Lchicken_festival_6886\n"
-    "movs r0, #1\n"
-    "add sl, r0\n"
-    ".Lchicken_festival_6886:\n"
-    "mov r1, sl\n"
-    "cmp r1, #0xd4\n"
-    "bne .Lchicken_festival_68ba\n"
-    "movs r2, #0xb5\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r7, r2\n"
-    "movs r5, #0\n"
-    "str r5, [r0]\n"
-    "movs r0, #0x79\n"
-    "mov sl, r0\n"
-    "movs r1, #0xe3\n"
-    "lsls r1, r1, #3\n"
-    "adds r4, r7, r1\n"
-    "ldr r0, [r4]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "ldr r0, [r4]\n"
-    "bl func_08050D74\n"
-    "ldr r2, .Lchicken_festival_68d8\n"
-    "adds r0, r7, r2\n"
-    "strb r5, [r0]\n"
-    "ldr r0, .Lchicken_festival_68e0\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    ".Lchicken_festival_68ba:\n"
-    "adds r0, r7, #0\n"
-    "bl func_080B5318\n"
-    "mov r0, sl\n"
-    "add sp, #0x10\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_68d4: .word 0xb3c\n"
-    ".Lchicken_festival_68d8: .word 0xb33\n"
-    ".Lchicken_festival_68dc:\n"
-#if defined(REGION_DE)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".word gText_HarvestSpriteMiniGame_ChickenFestival_Start\n"
-#endif
-    ".Lchicken_festival_68e0: .word 0xb34\n"
-    "\n"
+extern "C" void func_080B5318(ChickenFestivalMinigameCore *);
 
-);
+extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core, i32 timer)
+{
+    i32 previous_state = core->ui_state.Get()->GetState();
+    UiStateOwner * window = core->ui_state.Get();
+    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareMusicPlayerSlot * music = &core->music_players[1];
+    switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
+    {
+    case 0:
+        if (core->unk_B33[1])
+            core->phase = 2;
+        else
+        {
+            if (core->unk_B3B[1] == 3 && core->unk_B3B[0] <= 179)
+                break;
+            func_08050D5C(core->ui_state.Get());
+        }
+        break;
+    case 3:
+        switch (previous_state)
+        {
+        default:
+            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            break;
+        case 1:
+            if (core->unk_B3B[1] == 4 && static_cast<i32>(core->slots[0].unk_18) > 0)
+                core->ui_state.Get()->DisableResume();
+            if (core->unk_B3B[1] == 5 && core->slots[0].unk_18 == 0)
+                core->ui_state.Get()->DisableResume();
+            ShowChickenFestivalInstruction(core, core->unk_B3B[1]);
+            break;
+        case 4:
+        case 5:
+            ++core->unk_B3B[1];
+            if (core->unk_B3B[1] == 6)
+                func_08050E30(core->ui_state.Get(),
+                    gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
+                    gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
+#if defined(REGION_JP)
+                    gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes,
+#else
+                    gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain,
+#endif
+                    nullptr, nullptr, nullptr);
+            break;
+        case 6:
+            switch (core->ui_state.Get()->GetChoiceResult())
+            {
+            case 1:
+                switch (core->round_index)
+                {
+                case 0:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+#if defined(REGION_DE)
+                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak);
+#else
+                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart);
+#endif
+                    break;
+                case 1:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+#if defined(REGION_DE)
+                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak);
+#else
+                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart);
+#endif
+                    break;
+                case 2:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+#if defined(REGION_DE)
+                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak);
+#else
+                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart);
+#endif
+                    break;
+                }
+                core->ui_state.Get()->DisableResume();
+                timer = 0;
+                break;
+            case 2:
+                core->unk_B3B[1] = 1;
+                core->unk_B33[0] = 1;
+                break;
+            }
+            break;
+        }
+        // Continue the inter-round timing even when no instruction changed.
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+        if (timer <= 119)
+            ++timer;
+        if (timer == 120)
+        {
+            core->unk_B50 = 1;
+            timer = 122;
+            core->ui_state.Get()->EnableResume();
+            func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+#if defined(REGION_DE)
+                gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak);
+#else
+                gText_HarvestSpriteMiniGame_ChickenFestival_Start);
+#endif
+            core->ui_state.Get()->DisableResume();
+        }
+        if (static_cast<u32>(timer - 122) <= 89)
+            ++timer;
+        if (timer == 212)
+        {
+            core->unk_B50 = 0;
+            timer = 121;
+            core->ui_state.Get()->EnableResume();
+            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            core->unk_B33[0] = 0;
+            core->unk_B33[1] = 1;
+        }
+        break;
+    }
+    func_080B5318(core);
+    return timer;
+}
 
 void ShowChickenFestivalInstruction(ChickenFestivalMinigameCore * core, u32 instruction)
 {
