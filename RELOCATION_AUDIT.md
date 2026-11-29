@@ -1,3 +1,9 @@
+## 飞盘排行榜运行中的渐变与滚动引用（2026-11-30）
+
+Run 使用既有 HardwareBlendOwner 持有 HardwareBlendObject，经真实 blend 成员的 Begin／End 接口准备渐变，再由硬件命令链调用 Append。IsQueued 读取实际链接状态；输入、音乐槽、滚动成员和显示状态均沿用现有类型。滚动半字写入 background_scroll[1][1]，没有把显示配置当作 ROM 地址。
+
+场景返回值仍由既有 SceneTransitionOwner 正常构造和销毁；没有输出补丁、专属选项、接口特化、虚假活跃值或新增栈占位。四版排行榜及生命周期完整对象的装载内容、重定位和真实入口边界一致，默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。
+
 ## 资源缓存的节点分配与所有权（2026-11-29）
 
 ResourceSpriteRenderer 原有 new ResourceSpriteRendererStorage 正常调用同一构造入口。存储依次构造图块池、图块树、调色板池、调色板树；两棵树的首字段使用实际无状态节点分配器，原头指针、计数及末尾未知字段保持原布局。哨兵按完整节点大小分配，颜色及空父链接通过新分配结果初始化，左右自链接经现有 ResourceSpriteCacheLink 接口写入；不构造键值载荷。
