@@ -56,6 +56,7 @@ void RefreshWorldMapPatch(GameSceneSavedMap * map, u32 index);
 void func_080AA89C(GameSceneWorldMap * map);
 void func_080AA8BC(GameSceneWorldMap * map);
 void func_080AA8DC(GameSceneSavedMap * map);
+bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map);
 void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
     FieldPlot const * plot, FieldPlotRenderData const * render_data);
 
