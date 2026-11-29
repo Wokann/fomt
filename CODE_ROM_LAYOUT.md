@@ -1,3 +1,9 @@
+## 料理配方确认入口（2026-11-30）
+
+ConfirmCookingRecipe 在原 func_08097AE4 的物理位置由共同 C++ 自然生成 596 字节；四版原生分支合并至现有类型和所有者实现。前后的未转换入口、数据及自然对齐保持原边界，没有新增文件、section、LDS 条目、固定地址、填充或工具链修改。
+
+四版料理及生命周期完整对象及各自默认完整 ROM 均匹配 baserom。普通待高级化各 390，详见 PROGRESS.md。
+
 ## 动物照料小游戏两个输入入口（2026-11-30）
 
 UpdateAnimalCareInput 和 ApplyAnimalCareFeedAction 在原 func_080B3518／func_080B3A28 的位置由共同 C++ 自然生成 412／384 字节。selection_index 的有符号声明恢复原分支语义，原大小和布局不变。移除只服务于已转换入口的孤立对齐块，后继原生入口维持必要对齐。

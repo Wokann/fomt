@@ -200,6 +200,7 @@ extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore *, RucksackItem
 extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
 
 extern "C" void RenderCookingCursor(CookingSceneCore *);
+extern "C" i16 ConfirmCookingRecipe(CookingSceneCore *, u32 current_recipe);
 extern "C" void UpdateCookingDialogue(CookingSceneCore *);
 
 extern "C" u16 func_080977A0(CookingSceneCore const *, CookingRecipeRecord const &, CookingRecipeEvaluation &);

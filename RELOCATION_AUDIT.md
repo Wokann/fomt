@@ -1,3 +1,9 @@
+## 料理配方确认的引用与清理（2026-11-30）
+
+原料理主循环直接引用 ConfirmCookingRecipe；正文通过实际 recipe_334／recipe_348、cooking_recipes.LearnRecipe、ui 和 palette_320 访问记录与资源。原生配方显示函数使用真实记录引用，器具显示函数保留原 u16／u16／u8 实参契约。渐变对象由现有 HardwareBlendOwner 持有、通过硬件队列运行并在原位置销毁。
+
+四版完整料理及生命周期对象的装载字节、重定位和真实符号边界一致；完整默认 ROM 与各自 baserom 逐字节及 SHA-1 一致。没有新增裸偏移、别名包装、专属选项或链接后修补。
+
 ## 动物照料输入、槽位及喂食调用（2026-11-30）
 
 原场景调用者直接引用 UpdateAnimalCareInput；其 A 键路径绑定 ApplyAnimalCareFeedAction，START 仍调用现有 ToggleAnimalCareAnimationPause。正文使用实际 HardwareContext、五槽数组与 HardwareMusicPlayerSlot，保持分支内取槽位的顺序及对应状态、计时器和脏标记写入。
