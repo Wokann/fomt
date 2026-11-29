@@ -28,6 +28,18 @@ struct ScrollMenuTransferRow
 
 struct ScrollMenuSpriteRows
 {
+    void PushBack(ScrollMenuSpriteRow const & value);
+
+private:
+    static void * AllocateBytes(u32 bytes);
+    static ScrollMenuSpriteRow * Allocate(u32 count);
+    static ScrollMenuSpriteRow * CopyRows(ScrollMenuSpriteRow const * first,
+        ScrollMenuSpriteRow const * last, ScrollMenuSpriteRow * destination);
+    static ScrollMenuSpriteRow * FillRows(ScrollMenuSpriteRow * first,
+        u32 count, ScrollMenuSpriteRow const & value);
+    void Grow(ScrollMenuSpriteRow * old_end, u32 count, ScrollMenuSpriteRow const & value);
+
+public:
     ~ScrollMenuSpriteRows()
     {
         destroy_ptrs(first, last);

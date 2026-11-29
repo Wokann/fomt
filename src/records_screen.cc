@@ -1,4 +1,5 @@
 #include "records_screen.hh"
+#include "scroll_menu_rows.hh"
 #include "config.h"
 #include "game_state.hh"
 #include "scroll_state.hh"
@@ -4728,7 +4729,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r6, [sp, #0x208]\n"
     "\tldr r0, [r6, #0x18]\n"
     "\tldr r7, [sp, #0x20c]\n"
@@ -4783,7 +4784,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r1, [sp, #0x208]\n"
     "\tldr r0, [r1, #0x18]\n"
     "\tlsls r4, r7, #6\n"
@@ -4835,7 +4836,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r1, [sp, #0x208]\n"
     "\tldr r0, [r1, #0x18]\n"
     "\tlsls r4, r7, #6\n"
@@ -4881,7 +4882,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r0, [r5, #0x18]\n"
     "\tldr r3, [sp, #0x20c]\n"
     "\tlsls r4, r3, #6\n"
@@ -7325,7 +7326,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x194\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -7578,7 +7579,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x1a4\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -7831,7 +7832,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x1b4\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -8971,7 +8972,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadds r4, #2\n"
     "\tstr r4, [sp, #0x20c]\n"
     "\tldr r0, [r7]\n"
@@ -9062,217 +9063,6 @@ u32 OtherRecordsPage::Draw()
     RecordsScreenPage::Draw();
     return 1;
 }
-
-asm_unified(
-    "    .align 2, 0\n"
-    "\t.global func_08075334\n"
-    "\t.thumb_func\n"
-    "func_08075334:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x1c\n"
-    "\tldr r4, [sp, #0x3c]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tmov r1, sp\n"
-    "\tstrh r2, [r1]\n"
-    "\tstr r3, [sp, #8]\n"
-    "\tstr r4, [sp, #0xc]\n"
-    "\tldr r1, .Ljp_08074FD0\n"
-    "\tadds r5, r0, r1\n"
-    "\tmov sb, sp\n"
-    "\tldr r1, [r5, #4]\n"
-    "\tldr r0, [r5, #0xc]\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .Ljp_08074FD4\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_08074FC6\n"
-    "\tadds r0, r1, #0\n"
-    "\tmov r1, sp\n"
-    "\tldm r1!, {r2, r3, r4}\n"
-    "\tstm r0!, {r2, r3, r4}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".Ljp_08074FC6:\n"
-    "\tldr r0, [r5, #4]\n"
-    "\tadds r0, #0x10\n"
-    "\tstr r0, [r5, #4]\n"
-    "\tb .Ljp_0807509A\n"
-    "\t.align 2, 0\n"
-    ".Ljp_08074FD0: .word 0x00000594\n"
-    ".Ljp_08074FD4:\n"
-    "\tmov sl, r1\n"
-    "\tmovs r0, #1\n"
-    "\tstr r0, [sp, #0x14]\n"
-    "\tldr r1, [r5]\n"
-    "\tmov r6, sl\n"
-    "\tsubs r0, r6, r1\n"
-    "\tasrs r4, r0, #4\n"
-    "\tstr r4, [sp, #0x10]\n"
-    "\tadd r2, sp, #0x14\n"
-    "\tadd r0, sp, #0x10\n"
-    "\tcmp r4, #1\n"
-    "\tbhs .Ljp_08074FEE\n"
-    "\tadds r0, r2, #0\n"
-    ".Ljp_08074FEE:\n"
-    "\tldr r0, [r0]\n"
-    "\tadds r0, r4, r0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_0807500E\n"
-    "\tlsls r4, r0, #4\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl malloc\n"
-    "\tmov r8, r4\n"
-    "\tcmp r0, #0\n"
-    "\tbne .Ljp_0807500A\n"
-    "\tmov r0, r8\n"
-    "\tbl RetryMemoryAllocation\n"
-    ".Ljp_0807500A:\n"
-    "\tldr r1, [r5]\n"
-    "\tb .Ljp_08075012\n"
-    ".Ljp_0807500E:\n"
-    "\tmovs r0, #0\n"
-    "\tmov r8, r0\n"
-    ".Ljp_08075012:\n"
-    "\tadds r4, r0, #0\n"
-    "\tstr r4, [sp, #0x18]\n"
-    "\tadds r2, r1, #0\n"
-    "\tadds r3, r4, #0\n"
-    "\tcmp r2, sl\n"
-    "\tbeq .Ljp_08075036\n"
-    ".Ljp_0807501E:\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .Ljp_0807502E\n"
-    "\tadds r0, r3, #0\n"
-    "\tadds r1, r2, #0\n"
-    "\tldm r1!, {r4, r6, r7}\n"
-    "\tstm r0!, {r4, r6, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".Ljp_0807502E:\n"
-    "\tadds r2, #0x10\n"
-    "\tadds r3, #0x10\n"
-    "\tcmp r2, sl\n"
-    "\tbne .Ljp_0807501E\n"
-    ".Ljp_08075036:\n"
-    "\tadds r4, r3, #0\n"
-    "\tldr r0, [sp, #0x14]\n"
-    "\tcmp r0, #1\n"
-    "\tbne .Ljp_08075052\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .Ljp_0807504E\n"
-    "\tadds r0, r4, #0\n"
-    "\tmov r1, sb\n"
-    "\tldm r1!, {r2, r3, r7}\n"
-    "\tstm r0!, {r2, r3, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".Ljp_0807504E:\n"
-    "\tadds r4, #0x10\n"
-    "\tb .Ljp_08075074\n"
-    ".Ljp_08075052:\n"
-    "\tadds r3, r0, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .Ljp_08075072\n"
-    ".Ljp_0807505A:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .Ljp_0807506A\n"
-    "\tadds r0, r2, #0\n"
-    "\tmov r1, sb\n"
-    "\tldm r1!, {r4, r6, r7}\n"
-    "\tstm r0!, {r4, r6, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".Ljp_0807506A:\n"
-    "\tsubs r3, #1\n"
-    "\tadds r2, #0x10\n"
-    "\tcmp r3, #0\n"
-    "\tbne .Ljp_0807505A\n"
-    ".Ljp_08075072:\n"
-    "\tadds r4, r2, #0\n"
-    ".Ljp_08075074:\n"
-    "\tldr r2, [r5, #4]\n"
-    "\tldr r1, [r5]\n"
-    "\tadds r0, r1, #0\n"
-    "\tcmp r1, r2\n"
-    "\tbeq .Ljp_08075084\n"
-    ".Ljp_0807507E:\n"
-    "\tadds r0, #0x10\n"
-    "\tcmp r0, r2\n"
-    "\tbne .Ljp_0807507E\n"
-    ".Ljp_08075084:\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_0807508E\n"
-    "\tadds r0, r1, #0\n"
-    "\tbl free\n"
-    ".Ljp_0807508E:\n"
-    "\tldr r0, [sp, #0x18]\n"
-    "\tadd r0, r8\n"
-    "\tldr r1, [sp, #0x18]\n"
-    "\tstr r1, [r5]\n"
-    "\tstr r4, [r5, #4]\n"
-    "\tstr r0, [r5, #0xc]\n"
-    ".Ljp_0807509A:\n"
-    "\tadd sp, #0x1c\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-);
-
-u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSprite::Task task) const
-{
-    u32 experience = 0;
-    u32 best = 0;
-    for (i32 i = 0; i < 7; ++i) {
-        GameStateSaveImage const * save = reinterpret_cast<GameStateSaveImage const *>(context);
-        HarvestSprite const * sprite = save->npcs.GetHarvestSpriteByIndex(i);
-        if (sprite != nullptr) {
-            u32 current = sprite->GetMinigameExp(task);
-            if (experience < current) {
-                best = i;
-                experience = current;
-            }
-        }
-    }
-    return best;
-}
-
-void RecordsScreenCore::SelectPage(u32 page)
-{
-    ScrollMenuPageOwner selected;
-
-    switch (static_cast<i32>(page))
-    {
-    case PAGE_SHIPPING:
-        selected = new ShippingRecordsPage(this, this->save);
-        break;
-
-    case PAGE_FISHING:
-        selected = new FishingRecordsPage(this, this->save);
-        break;
-
-    case PAGE_OTHER:
-        selected = new OtherRecordsPage(this, this->save);
-        break;
-    }
-
-    SetScrollMenuPage(this, selected);
-}
-
-asm_unified(
-    "    .align 2, 0\n"
-);
-
-
-
 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 
@@ -14427,7 +14217,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r6, [sp, #0x208]\n"
     "\tldr r0, [r6, #0x18]\n"
     "\tldr r7, [sp, #0x20c]\n"
@@ -14482,7 +14272,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r1, [sp, #0x208]\n"
     "\tldr r0, [r1, #0x18]\n"
     "\tlsls r4, r7, #6\n"
@@ -14539,7 +14329,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r1, [sp, #0x208]\n"
     "\tldr r0, [r1, #0x18]\n"
     "\tlsls r4, r7, #6\n"
@@ -14589,7 +14379,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tldr r0, [r5, #0x18]\n"
     "\tldr r3, [sp, #0x20c]\n"
     "\tlsls r4, r3, #6\n"
@@ -17273,7 +17063,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x194\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -17535,7 +17325,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x1a4\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -17797,7 +17587,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadd r1, sp, #0x1b4\n"
     "\tmovs r5, #0xc\n"
     "\tmovs r6, #2\n"
@@ -18998,7 +18788,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tmov r0, sb\n"
     "\tmovs r1, #0x10\n"
-    "\tbl func_08075334\n"
+    "\tbl AppendRecordsScreenSpriteRow\n"
     "\tadds r4, #2\n"
     "\tstr r4, [sp, #0x20c]\n"
     "\tldr r0, [r7]\n"
@@ -19092,169 +18882,19 @@ u32 OtherRecordsPage::Draw()
     return 1;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "\tthumb_func_start func_08075334\n"
-    "func_08075334: @ 0x08075334\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x1c\n"
-    "\tldr r4, [sp, #0x3c]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tmov r1, sp\n"
-    "\tstrh r2, [r1]\n"
-    "\tstr r3, [sp, #8]\n"
-    "\tstr r4, [sp, #0xc]\n"
-    "\tldr r1, .L08075374 @ =0x00000594\n"
-    "\tadds r5, r0, r1\n"
-    "\tmov sb, sp\n"
-    "\tldr r1, [r5, #4]\n"
-    "\tldr r0, [r5, #0xc]\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .L08075378\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L0807536A\n"
-    "\tadds r0, r1, #0\n"
-    "\tmov r1, sp\n"
-    "\tldm r1!, {r2, r3, r4}\n"
-    "\tstm r0!, {r2, r3, r4}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".L0807536A:\n"
-    "\tldr r0, [r5, #4]\n"
-    "\tadds r0, #0x10\n"
-    "\tstr r0, [r5, #4]\n"
-    "\tb .L0807543E\n"
-    "\t.align 2, 0\n"
-    ".L08075374: .word 0x00000594\n"
-    ".L08075378:\n"
-    "\tmov sl, r1\n"
-    "\tmovs r0, #1\n"
-    "\tstr r0, [sp, #0x14]\n"
-    "\tldr r1, [r5]\n"
-    "\tmov r6, sl\n"
-    "\tsubs r0, r6, r1\n"
-    "\tasrs r4, r0, #4\n"
-    "\tstr r4, [sp, #0x10]\n"
-    "\tadd r2, sp, #0x14\n"
-    "\tadd r0, sp, #0x10\n"
-    "\tcmp r4, #1\n"
-    "\tbhs .L08075392\n"
-    "\tadds r0, r2, #0\n"
-    ".L08075392:\n"
-    "\tldr r0, [r0]\n"
-    "\tadds r0, r4, r0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080753B2\n"
-    "\tlsls r4, r0, #4\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl malloc\n"
-    "\tmov r8, r4\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080753AE\n"
-    "\tmov r0, r8\n"
-    "\tbl RetryMemoryAllocation\n"
-    ".L080753AE:\n"
-    "\tldr r1, [r5]\n"
-    "\tb .L080753B6\n"
-    ".L080753B2:\n"
-    "\tmovs r0, #0\n"
-    "\tmov r8, r0\n"
-    ".L080753B6:\n"
-    "\tadds r4, r0, #0\n"
-    "\tstr r4, [sp, #0x18]\n"
-    "\tadds r2, r1, #0\n"
-    "\tadds r3, r4, #0\n"
-    "\tcmp r2, sl\n"
-    "\tbeq .L080753DA\n"
-    ".L080753C2:\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .L080753D2\n"
-    "\tadds r0, r3, #0\n"
-    "\tadds r1, r2, #0\n"
-    "\tldm r1!, {r4, r6, r7}\n"
-    "\tstm r0!, {r4, r6, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".L080753D2:\n"
-    "\tadds r2, #0x10\n"
-    "\tadds r3, #0x10\n"
-    "\tcmp r2, sl\n"
-    "\tbne .L080753C2\n"
-    ".L080753DA:\n"
-    "\tadds r4, r3, #0\n"
-    "\tldr r0, [sp, #0x14]\n"
-    "\tcmp r0, #1\n"
-    "\tbne .L080753F6\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .L080753F2\n"
-    "\tadds r0, r4, #0\n"
-    "\tmov r1, sb\n"
-    "\tldm r1!, {r2, r3, r7}\n"
-    "\tstm r0!, {r2, r3, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".L080753F2:\n"
-    "\tadds r4, #0x10\n"
-    "\tb .L08075418\n"
-    ".L080753F6:\n"
-    "\tadds r3, r0, #0\n"
-    "\tadds r2, r4, #0\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .L08075416\n"
-    ".L080753FE:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L0807540E\n"
-    "\tadds r0, r2, #0\n"
-    "\tmov r1, sb\n"
-    "\tldm r1!, {r4, r6, r7}\n"
-    "\tstm r0!, {r4, r6, r7}\n"
-    "\tldr r1, [r1]\n"
-    "\tstr r1, [r0]\n"
-    ".L0807540E:\n"
-    "\tsubs r3, #1\n"
-    "\tadds r2, #0x10\n"
-    "\tcmp r3, #0\n"
-    "\tbne .L080753FE\n"
-    ".L08075416:\n"
-    "\tadds r4, r2, #0\n"
-    ".L08075418:\n"
-    "\tldr r2, [r5, #4]\n"
-    "\tldr r1, [r5]\n"
-    "\tadds r0, r1, #0\n"
-    "\tcmp r1, r2\n"
-    "\tbeq .L08075428\n"
-    ".L08075422:\n"
-    "\tadds r0, #0x10\n"
-    "\tcmp r0, r2\n"
-    "\tbne .L08075422\n"
-    ".L08075428:\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L08075432\n"
-    "\tadds r0, r1, #0\n"
-    "\tbl free\n"
-    ".L08075432:\n"
-    "\tldr r0, [sp, #0x18]\n"
-    "\tadd r0, r8\n"
-    "\tldr r1, [sp, #0x18]\n"
-    "\tstr r1, [r5]\n"
-    "\tstr r4, [r5, #4]\n"
-    "\tstr r0, [r5, #0xc]\n"
-    ".L0807543E:\n"
-    "\tadd sp, #0x1c\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    "\n"
-);
+
+#endif
+
+EC void AppendRecordsScreenSpriteRow(RecordsScreenPage * page, i32 x, i32 y,
+    u8 const * tiles, u16 const * palette)
+{
+    ScrollMenuSpriteRow row;
+    row.x = x;
+    row.y = y;
+    row.tiles = tiles;
+    row.palette = palette;
+    page->sprites.PushBack(row);
+}
 
 u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSprite::Task task) const
 {
@@ -19296,13 +18936,6 @@ void RecordsScreenCore::SelectPage(u32 page)
     SetScrollMenuPage(this, selected);
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-);
-
-
-
-#endif
 
 void RecordsScreenCore::ChangePage(i32 direction)
 {
@@ -19332,8 +18965,6 @@ RecordsScreenScene::RecordsScreenScene(SceneTransitionOwner next, GameStateSaveI
 {
 }
 
-#if defined(REGION_JP)
-
 RecordsScreenScene::~RecordsScreenScene()
 {
 }
@@ -19344,55 +18975,20 @@ SceneTransitionOwner RecordsScreenScene::Run()
     return continuation;
 }
 
-extern "C" void func_08075334(u32 a, u32 b, u32 c,
-    u8 const * tiles, u8 const * palette);
-extern "C" void func_08075678(u32 a, u32 b, u32 c, IndexedResourceGroupResult const * group)
+extern "C" void AppendRecordsScreenGroupSpriteRow(RecordsScreenPage * page, i32 x, i32 y, IndexedResourceGroupResult const * group)
 {
-    func_08075334(a, b, c,
+    AppendRecordsScreenSpriteRow(page, x, y,
         reinterpret_cast<u8 const *>(group->tiles.GetData()),
-        reinterpret_cast<u8 const *>(group->palettes.GetData()));
+        reinterpret_cast<u16 const *>(group->palettes.GetData()));
 }
 
-extern "C" void func_08075334(u32 a, u32 b, u32 c,
-    u8 const * tiles, u8 const * palette);
-extern "C" void func_08075690(u32 a, u32 b, u32 c, u32 index, u32 extra)
+extern "C" void AppendRecordsScreenMinigameSpriteRow(RecordsScreenPage * page, i32 x, i32 y, u32 index, u32 extra)
 {
     RecordsScreenTaskResourcePair const * pair =
         &gRecordsScreenMinigameTaskResources[index];
-    func_08075334(a, b, c, pair->tiles, pair->palette);
+    AppendRecordsScreenSpriteRow(page, x, y, pair->tiles, reinterpret_cast<u16 const *>(pair->palette));
 }
 
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-
-RecordsScreenScene::~RecordsScreenScene()
-{
-}
-
-SceneTransitionOwner RecordsScreenScene::Run()
-{
-    RunScrollMenu(core.value);
-    return continuation;
-}
-
-extern "C" void func_08075334(u32 a, u32 b, u32 c,
-    u8 const * tiles, u8 const * palette);
-extern "C" void func_08075678(u32 a, u32 b, u32 c, IndexedResourceGroupResult const * group)
-{
-    func_08075334(a, b, c,
-        reinterpret_cast<u8 const *>(group->tiles.GetData()),
-        reinterpret_cast<u8 const *>(group->palettes.GetData()));
-}
-
-extern "C" void func_08075334(u32 a, u32 b, u32 c,
-    u8 const * tiles, u8 const * palette);
-extern "C" void func_08075690(u32 a, u32 b, u32 c, u32 index, u32 extra)
-{
-    RecordsScreenTaskResourcePair const * pair =
-        &gRecordsScreenMinigameTaskResources[index];
-    func_08075334(a, b, c, pair->tiles, pair->palette);
-}
-
-#endif
 
 #include FOMT_TEXT_INCLUDE(records_screen.cc)
 
