@@ -222,7 +222,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "add r5, sp, #0x10\n"
     "movs r1, #0x80\n"
     "lsls r1, r1, #1\n"
@@ -346,7 +346,7 @@ asm_unified(
     "b .Lrefrigerator_7_0504\n"
     ".Lrefrigerator_7_019a:\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0\n"
     "mov r1, r8\n"
@@ -697,7 +697,7 @@ asm_unified(
     "ldr r0, [sp, #0xc]\n"
     "str r0, [r6]\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -896,7 +896,7 @@ asm_unified(
     "ldr r0, [sp, #0x10]\n"
     "str r0, [r6]\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sl\n"
@@ -977,7 +977,7 @@ asm_unified(
     "movs r1, #1\n"
     "bl AddAmount__9FoodStackUi\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sl\n"
@@ -1121,7 +1121,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "bl .Lrefrigerator_8_0f20\n"
     ".Lrefrigerator_8_0328:\n"
     "adds r0, r6, #0\n"
@@ -1159,7 +1159,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "b .Lrefrigerator_8_03ce\n"
     ".Lrefrigerator_8_0382:\n"
     "ldr r4, [r5]\n"
@@ -1427,7 +1427,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sl\n"
@@ -1670,7 +1670,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sl\n"
@@ -1906,7 +1906,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "ldr r4, [sp, #0x50]\n"
     "ldr r0, [r4]\n"
     "bl func_080CF054\n"
@@ -2594,7 +2594,7 @@ asm_unified(
     "ldr r0, [r1]\n"
     "bl ClearHeldItem\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x20]\n"
@@ -2724,7 +2724,7 @@ asm_unified(
     "ldr r0, [r1]\n"
     "bl ClearHeldItem\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "b .Lrefrigerator_9_03e4\n"
     ".Lrefrigerator_9_01b6:\n"
     "ldr r0, [sp, #0x1c]\n"
@@ -2810,7 +2810,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x20]\n"
@@ -2972,7 +2972,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     ".Lrefrigerator_9_03e4:\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
@@ -3194,7 +3194,7 @@ asm_unified(
     "ldr r0, [r1]\n"
     "bl ClearHeldItem\n"
     "ldr r0, [r7, #0x78]\n"
-    "bl func_080CC0B4\n"
+    "bl ClearMenuGridHeaderIcon\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -3432,7 +3432,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CBA60\n"
+    "bl ClearMenuGridCellIcon\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -3545,21 +3545,19 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
 }
 
 
-extern "C" void func_080CC0B4(void *);
-extern "C" void func_080CBA60(void *, u32);
 
 void RefrigeratorSceneCore::DiscardItem(i32 selection)
 {
     if (selection == 0)
     {
         ClearHeldItem(held_item);
-        func_080CC0B4(left_panel.value);
+        ClearMenuGridHeaderIcon(left_panel.value);
     }
     else if (selection <= 8)
     {
         RucksackItem item =
             rucksack->ExtractItemAt(GetItemIndex(selection, 0));
-        func_080CBA60(left_panel.value, GetItemIndex(selection, 0));
+        ClearMenuGridCellIcon(left_panel.value, GetItemIndex(selection, 0));
     }
     else
     {

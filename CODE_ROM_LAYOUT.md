@@ -1,3 +1,7 @@
+## 物品菜单图标更新与清除的原生边界（2026-11-29）
+
+四版同步恢复格子数量148、标题数量132、格子清除144、标题清除128字节，共552字节C++。四个地址名入口改为SetMenuGridCellQuantity、SetMenuGridHeaderQuantity、ClearMenuGridCellIcon和ClearMenuGridHeaderIcon；五个调用模块同步更新。保留原入口、数据及后继内容边界，按正常.text编译；邻接已恢复代码间的空.text汇编块移除。没有填充、固定长度或链接子项。四版完整对象与默认ROM匹配，统计见[进度](PROGRESS.md)。
+
 ## 滚动位置更新的原生边界（2026-11-29）
 
 SetScrollPosition四版同步恢复为304字节C++，四份地区汇编合为一份实现；构造函数仍保留真实汇编。背景纵向偏移、图块行区间和上传接口均沿用已有类型。没有固定长度、填充、地址或链接子项；四版完整对象及默认ROM匹配，统计见[进度](PROGRESS.md)。

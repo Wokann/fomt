@@ -12,6 +12,9 @@
 // Coordinate-byte pairs retain the native four-byte record alignment.
 // Each consumer selects pixel coordinates or tilemap coordinates.
 struct ALIGN(4) MenuGridPosition {
+    u8 const & GetX() const { return x; }
+    u8 const & GetY() const { return y; }
+
     u8 x;
     u8 y;
 };
@@ -55,6 +58,8 @@ static inline bool IsMenuItemIconEmpty(GameMenuItemIcon const * icon)
 // Retain their counted lifetime instead of interpreting unused slots as items.
 #pragma interface "game_menu.hh"
 struct GameMenuIconList {
+    GameMenuItemIcon & operator[](u32 index) { return items[index]; }
+
     u32 count;
     GameMenuItemIcon items[8];
     ~GameMenuIconList()
@@ -103,6 +108,10 @@ void QueueMenuPanelTilemapRect(GameMenuPanel *, u16 * destination, u16 first_til
     u32 width, u32 height, u16 palette, u32 row_stride);
 void QueueMenuPanelDecimal(GameMenuPanel *, u32 value, u16 * right_tile,
     u16 base_tile, u16 palette, u32 row_stride);
+void SetMenuGridCellQuantity(GameMenuTilemapPanel *, u32 index, u32 quantity);
+void SetMenuGridHeaderQuantity(GameMenuTilemapPanel *, u32 quantity);
+void ClearMenuGridCellIcon(GameMenuTilemapPanel *, u32 index);
+void ClearMenuGridHeaderIcon(GameMenuTilemapPanel *);
 void func_080CB090(GameMenuTilemapPanel *);
 void func_080CC310(GameMenuSpritePanel *);
 void func_080CCDEC(GameMenuSpritePanel *, u32 index);

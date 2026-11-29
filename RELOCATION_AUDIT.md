@@ -1,3 +1,7 @@
+## 物品菜单图标、坐标和绘制队列（2026-11-29）
+
+四个数量／清除入口通过GameMenuTilemapPanel::state读取实际图标记录，坐标来自既有格子或标题表，按值取得坐标快照后借用其两个u8分量。二维tilemap地址经BG_SCREEN_ADDR和32列行视图生成，矩形及数字绘制交给已有命令队列；未引入裸对象偏移、强制寄存器、额外栈槽或地址修补。背包、工具箱、冰箱、置物棚、料理共五个模块直接引用新语义符号，移除冰箱和置物棚中旧的void*重复声明。四版各6个完整对象的装载内容、重定位和实际入口边界一致；正常完整构建的四版默认ROM分别通过baserom逐字节及SHA-1比较。
+
 ## 滚动缓冲区到显示状态及行上传的引用（2026-11-29）
 
 SetScrollPosition通过ScrollState读取显示影子、缓冲区位置和上下边界；实际u16偏移值写入已有HardwareDisplayState接口或REG_BG1VOFS，行区间交给UploadScrollBufferRows。没有裸偏移、手写虚表或新的运行时包装。四版完整scroll_state和相邻scroll_menu对象的装载内容、重定位及实际符号边界保持，原Makefile构建的四版默认ROM分别与baserom逐字节及SHA-1一致。普通待高级化各465，总数及排除项未变。
