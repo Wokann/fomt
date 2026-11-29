@@ -8875,7 +8875,7 @@ asm_unified(
     ".Lanimal_care_17_0318: .word 0x83c\n"
     ".Lanimal_care_17_031c:\n"
     "adds r0, r6, #0\n"
-    "bl func_080B3518\n"
+    "bl UpdateAnimalCareInput\n"
     "adds r0, r6, #0\n"
     "bl func_080B36B4\n"
     "adds r0, r6, #0\n"
@@ -11527,217 +11527,66 @@ extern "C" void func_080B34DC(HarvestSpriteAnimalCareCore * self)
     self->match_index = 5;
 }
 
+extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
+{
+    GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
+    u32 held = GetHardwareHeldKeys(reinterpret_cast<void * const *>(core));
+    u32 pressed = GetHardwarePressedKeys(reinterpret_cast<void * const *>(core));
+    switch (core->selection_index) {
+    case 1:
+    case 2:
+        {
+            u32 horizontal = held & (DPAD_LEFT | DPAD_RIGHT);
+            if (horizontal == 0) {
+                func_080B34DC(core);
+                if (core->match_index != 5) {
+                    core->selection_index = 0;
+                    core->unk_929 = 1;
+                }
+            } else if ((held & DPAD_LEFT) && core->selection_index != 1) {
+                core->selection_index = 1;
+                core->unk_929 = 1;
+            } else if ((held & DPAD_RIGHT) && core->selection_index != 2) {
+                core->selection_index = 2;
+                core->unk_929 = 1;
+            }
+        }
+        break;
+    case 0:
+        if ((held & A_BUTTON) && core->unk_914)
+            ApplyAnimalCareFeedAction(core);
+        if (core->selection_index == 0) {
+            if (held & DPAD_LEFT) {
+                core->selection_index = 1;
+                core->unk_929 = 1;
+            } else if (held & DPAD_RIGHT) {
+                core->selection_index = 2;
+                core->unk_929 = 1;
+            }
+        }
+        break;
+    case 3:
+        if (++core->unk_8FA > 30) {
+            core->selection_index = 0;
+            core->unk_929 = 1;
+            core->unk_8FA = 0;
+            if (held & A_BUTTON)
+                core->unk_914 = 0;
+        }
+        break;
+    }
+    if (core->unk_914 == 0 && (held & A_BUTTON) == 0)
+        core->unk_914 = 1;
+    if (core->selection_index == 1 && core->match_value > 73)
+        core->match_value -= 2;
+    else if (core->selection_index == 2 && core->match_value <= 166)
+        core->match_value += 2;
+    if (pressed & START_BUTTON)
+        ToggleAnimalCareAnimationPause(core);
+}
+
 asm_unified(
     "    .align 2, 0\n"
-    "thumb_func_start func_080B3518\n"
-    "func_080B3518:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "adds r4, r0, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareHeldKeys\n"
-    "adds r7, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "mov r8, r0\n"
-    "ldr r0, .Lanimal_care_20_0030\n"
-    "adds r6, r4, r0\n"
-    "ldr r1, [r6]\n"
-    "cmp r1, #2\n"
-    "bgt .Lanimal_care_20_0034\n"
-    "cmp r1, #1\n"
-    "bge .Lanimal_care_20_003a\n"
-    "cmp r1, #0\n"
-    "beq .Lanimal_care_20_009c\n"
-    "b .Lanimal_care_20_012a\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_0030: .word 0x844\n"
-    ".Lanimal_care_20_0034:\n"
-    "cmp r1, #3\n"
-    "beq .Lanimal_care_20_00fc\n"
-    "b .Lanimal_care_20_012a\n"
-    ".Lanimal_care_20_003a:\n"
-    "movs r5, #0x30\n"
-    "ands r5, r7\n"
-    "cmp r5, #0\n"
-    "bne .Lanimal_care_20_0064\n"
-    "adds r0, r4, #0\n"
-    "bl func_080B34DC\n"
-    "ldr r1, .Lanimal_care_20_005c\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #5\n"
-    "beq .Lanimal_care_20_012a\n"
-    "str r5, [r6]\n"
-    "ldr r2, .Lanimal_care_20_0060\n"
-    "adds r1, r4, r2\n"
-    "b .Lanimal_care_20_00f0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_005c: .word 0x884\n"
-    ".Lanimal_care_20_0060: .word 0x929\n"
-    ".Lanimal_care_20_0064:\n"
-    "movs r0, #0x20\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_0076\n"
-    "cmp r1, #1\n"
-    "beq .Lanimal_care_20_0076\n"
-    "movs r1, #1\n"
-    "str r1, [r6]\n"
-    "b .Lanimal_care_20_00ca\n"
-    ".Lanimal_care_20_0076:\n"
-    "movs r0, #0x10\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_012a\n"
-    "ldr r0, .Lanimal_care_20_0094\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "beq .Lanimal_care_20_012a\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r2, .Lanimal_care_20_0098\n"
-    "adds r1, r4, r2\n"
-    "b .Lanimal_care_20_00f0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_0094: .word 0x844\n"
-    ".Lanimal_care_20_0098: .word 0x929\n"
-    ".Lanimal_care_20_009c:\n"
-    "movs r0, #1\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_00b4\n"
-    "ldr r1, .Lanimal_care_20_00d4\n"
-    "adds r0, r4, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_00b4\n"
-    "adds r0, r4, #0\n"
-    "bl func_080B3A28\n"
-    ".Lanimal_care_20_00b4:\n"
-    "ldr r0, .Lanimal_care_20_00d8\n"
-    "adds r2, r4, r0\n"
-    "ldr r0, [r2]\n"
-    "cmp r0, #0\n"
-    "bne .Lanimal_care_20_012a\n"
-    "movs r0, #0x20\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_00e0\n"
-    "movs r1, #1\n"
-    "str r1, [r2]\n"
-    ".Lanimal_care_20_00ca:\n"
-    "ldr r2, .Lanimal_care_20_00dc\n"
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "b .Lanimal_care_20_012a\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_00d4: .word 0x914\n"
-    ".Lanimal_care_20_00d8: .word 0x844\n"
-    ".Lanimal_care_20_00dc: .word 0x929\n"
-    ".Lanimal_care_20_00e0:\n"
-    "movs r0, #0x10\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_012a\n"
-    "movs r0, #2\n"
-    "str r0, [r2]\n"
-    "ldr r0, .Lanimal_care_20_00f8\n"
-    "adds r1, r4, r0\n"
-    ".Lanimal_care_20_00f0:\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lanimal_care_20_012a\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_00f8: .word 0x929\n"
-    ".Lanimal_care_20_00fc:\n"
-    "ldr r1, .Lanimal_care_20_0158\n"
-    "adds r2, r4, r1\n"
-    "ldrb r0, [r2]\n"
-    "adds r0, #1\n"
-    "movs r3, #0\n"
-    "strb r0, [r2]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x1e\n"
-    "bls .Lanimal_care_20_012a\n"
-    "str r3, [r6]\n"
-    "adds r1, #0x2f\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "strb r3, [r2]\n"
-    "adds r0, r7, #0\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_012a\n"
-    "ldr r2, .Lanimal_care_20_015c\n"
-    "adds r0, r4, r2\n"
-    "strb r3, [r0]\n"
-    ".Lanimal_care_20_012a:\n"
-    "ldr r0, .Lanimal_care_20_015c\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bne .Lanimal_care_20_013e\n"
-    "movs r0, #1\n"
-    "ands r7, r0\n"
-    "cmp r7, #0\n"
-    "bne .Lanimal_care_20_013e\n"
-    "strb r0, [r1]\n"
-    ".Lanimal_care_20_013e:\n"
-    "ldr r1, .Lanimal_care_20_0160\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .Lanimal_care_20_0164\n"
-    "movs r2, #0x8e\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r4, r2\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0x49\n"
-    "bls .Lanimal_care_20_0164\n"
-    "subs r0, #2\n"
-    "b .Lanimal_care_20_017c\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_0158: .word 0x8fa\n"
-    ".Lanimal_care_20_015c: .word 0x914\n"
-    ".Lanimal_care_20_0160: .word 0x844\n"
-    ".Lanimal_care_20_0164:\n"
-    "ldr r1, .Lanimal_care_20_0198\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #2\n"
-    "bne .Lanimal_care_20_017e\n"
-    "movs r2, #0x8e\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r4, r2\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0xa6\n"
-    "bhi .Lanimal_care_20_017e\n"
-    "adds r0, #2\n"
-    ".Lanimal_care_20_017c:\n"
-    "strb r0, [r1]\n"
-    ".Lanimal_care_20_017e:\n"
-    "movs r0, #8\n"
-    "mov r1, r8\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_20_018e\n"
-    "adds r0, r4, #0\n"
-    "bl ToggleAnimalCareAnimationPause\n"
-    ".Lanimal_care_20_018e:\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_20_0198: .word 0x844\n"
-    "\n"
     "thumb_func_start func_080B36B4\n"
     "func_080B36B4:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -12107,192 +11956,47 @@ extern "C" u16 func_080B3A10(HarvestSpriteAnimalCareCore const * core)
     return table[core->unk_934];
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start func_080B3A28\n"
-    "func_080B3A28:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "adds r4, r0, #0\n"
-    "bl func_080B34DC\n"
-    "ldr r1, .Lanimal_care_28_0090\n"
-    "adds r0, r4, r1\n"
-    "movs r2, #3\n"
-    "mov sb, r2\n"
-    "str r2, [r0]\n"
-    "ldr r3, .Lanimal_care_28_0094\n"
-    "adds r0, r4, r3\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    "movs r7, #1\n"
-    "strb r7, [r0]\n"
-    "ldr r2, .Lanimal_care_28_0098\n"
-    "adds r5, r4, r2\n"
-    "ldr r1, [r5]\n"
-    "lsls r3, r1, #2\n"
-    "movs r0, #0x87\n"
-    "lsls r0, r0, #4\n"
-    "adds r6, r4, r0\n"
-    "adds r2, r6, r3\n"
-    "ldr r0, [r2]\n"
-    "cmp r0, #0\n"
-    "bne .Lanimal_care_28_00ac\n"
-    "ldr r2, .Lanimal_care_28_009c\n"
-    "adds r0, r4, r2\n"
-    "adds r0, r0, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .Lanimal_care_28_0048\n"
-    "b .Lanimal_care_28_0170\n"
-    ".Lanimal_care_28_0048:\n"
-    "lsls r1, r1, #1\n"
-    "movs r3, #0x8f\n"
-    "lsls r3, r3, #4\n"
-    "adds r0, r4, r3\n"
-    "adds r0, r0, r1\n"
-    "movs r2, #0\n"
-    "mov r1, r8\n"
-    "strh r1, [r0]\n"
-    "ldr r1, [r5]\n"
-    "lsls r1, r1, #2\n"
-    "subs r3, #0x94\n"
-    "adds r0, r4, r3\n"
-    "adds r0, r0, r1\n"
-    "str r7, [r0]\n"
-    "ldr r0, .Lanimal_care_28_00a0\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .Lanimal_care_28_00a4\n"
-    "adds r0, r4, r1\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r0, r1\n"
-    "strb r7, [r0]\n"
-    "adds r3, #0xaa\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r0, r1\n"
-    "strb r2, [r0]\n"
-    "ldr r1, .Lanimal_care_28_00a8\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lanimal_care_28_0170\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_28_0090: .word 0x844\n"
-    ".Lanimal_care_28_0094: .word 0x929\n"
-    ".Lanimal_care_28_0098: .word 0x884\n"
-    ".Lanimal_care_28_009c: .word 0x848\n"
-    ".Lanimal_care_28_00a0: .word 0x90d\n"
-    ".Lanimal_care_28_00a4: .word 0x91f\n"
-    ".Lanimal_care_28_00a8: .word 0x814\n"
-    ".Lanimal_care_28_00ac:\n"
-    "cmp r0, #1\n"
-    "bne .Lanimal_care_28_0118\n"
-    "mov r3, r8\n"
-    "str r3, [r2]\n"
-    "lsls r1, r1, #1\n"
-    "movs r2, #0x8f\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r4, r2\n"
-    "adds r0, r0, r1\n"
-    "strh r3, [r0]\n"
-    "ldr r3, .Lanimal_care_28_0108\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r0, r1\n"
-    "strb r7, [r0]\n"
-    "ldr r2, [r5]\n"
-    "lsls r1, r2, #2\n"
-    "subs r3, #0xcd\n"
-    "adds r0, r4, r3\n"
-    "adds r0, r0, r1\n"
-    "str r7, [r0]\n"
-    "adds r3, #0x14\n"
-    "adds r0, r4, r3\n"
-    "adds r0, r0, r1\n"
-    "movs r1, #2\n"
-    "str r1, [r0]\n"
-    "ldr r1, .Lanimal_care_28_010c\n"
-    "adds r0, r4, r1\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    "ldr r2, .Lanimal_care_28_0110\n"
-    "adds r0, r4, r2\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r0, r1\n"
-    "strb r7, [r0]\n"
-    "adds r3, #0xc3\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r0, r1\n"
-    "strb r7, [r0]\n"
-    "ldr r1, .Lanimal_care_28_0114\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0x6c\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lanimal_care_28_0170\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_28_0108: .word 0x915\n"
-    ".Lanimal_care_28_010c: .word 0x91a\n"
-    ".Lanimal_care_28_0110: .word 0x924\n"
-    ".Lanimal_care_28_0114: .word 0x814\n"
-    ".Lanimal_care_28_0118:\n"
-    "ldr r2, .Lanimal_care_28_0150\n"
-    "adds r0, r4, r2\n"
-    "movs r1, #0x6c\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r1, [r5]\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r6, r0\n"
-    "mov r3, r8\n"
-    "str r3, [r0]\n"
-    "ldr r2, .Lanimal_care_28_0154\n"
-    "adds r0, r4, r2\n"
-    "adds r0, r0, r1\n"
-    "strb r7, [r0]\n"
-    "ldr r2, [r5]\n"
-    "lsls r1, r2, #2\n"
-    "ldr r3, .Lanimal_care_28_0158\n"
-    "adds r0, r4, r3\n"
-    "adds r1, r0, r1\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #4\n"
-    "bne .Lanimal_care_28_0160\n"
-    "mov r0, sb\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lanimal_care_28_015c\n"
-    "adds r0, r4, r1\n"
-    "b .Lanimal_care_28_016c\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_28_0150: .word 0x814\n"
-    ".Lanimal_care_28_0154: .word 0x924\n"
-    ".Lanimal_care_28_0158: .word 0x848\n"
-    ".Lanimal_care_28_015c: .word 0x91a\n"
-    ".Lanimal_care_28_0160:\n"
-    "cmp r0, #5\n"
-    "bne .Lanimal_care_28_0170\n"
-    "movs r0, #6\n"
-    "str r0, [r1]\n"
-    "ldr r3, .Lanimal_care_28_017c\n"
-    "adds r0, r4, r3\n"
-    ".Lanimal_care_28_016c:\n"
-    "adds r0, r0, r2\n"
-    "strb r7, [r0]\n"
-    ".Lanimal_care_28_0170:\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_28_017c: .word 0x91a\n"
-    "\n"
-);
+extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
+{
+    func_080B34DC(core);
+    core->selection_index = 3;
+    core->unk_929 = 1;
+    if (core->unk_870[core->match_index] == 0) {
+        if (core->unk_848[core->match_index] == 1) {
+            core->unk_8F0[core->match_index] = 0;
+            core->timers[core->match_index] = 1;
+            ++core->unk_90D;
+            core->phase_flags[core->match_index] = 1;
+            core->counters[core->match_index] = 0;
+            core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
+        }
+    } else if (core->unk_870[core->match_index] == 1) {
+        u32 feed_slot = core->match_index;
+        core->unk_870[feed_slot] = 0;
+        core->unk_8F0[feed_slot] = 0;
+        core->unk_915[core->match_index] = 1;
+        u32 animation_slot = core->match_index;
+        core->unk_848[animation_slot] = 1;
+        core->timers[animation_slot] = 2;
+        core->unk_91A[animation_slot] = 1;
+        core->unk_924[core->match_index] = 1;
+        core->phase_flags[core->match_index] = 1;
+        core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
+    } else {
+        core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
+        u32 feed_slot = core->match_index;
+        core->unk_870[feed_slot] = 0;
+        core->unk_924[feed_slot] = 1;
+        u32 animation_slot = core->match_index;
+        if (core->unk_848[animation_slot] == 4) {
+            core->unk_848[animation_slot] = 3;
+            core->unk_91A[animation_slot] = 1;
+        } else if (core->unk_848[animation_slot] == 5) {
+            core->unk_848[animation_slot] = 6;
+            core->unk_91A[animation_slot] = 1;
+        }
+    }
+}
 
 extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core)
 {

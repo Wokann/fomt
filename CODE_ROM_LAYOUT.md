@@ -1,3 +1,9 @@
+## 动物照料小游戏两个输入入口（2026-11-30）
+
+UpdateAnimalCareInput 和 ApplyAnimalCareFeedAction 在原 func_080B3518／func_080B3A28 的位置由共同 C++ 自然生成 412／384 字节。selection_index 的有符号声明恢复原分支语义，原大小和布局不变。移除只服务于已转换入口的孤立对齐块，后继原生入口维持必要对齐。
+
+没有新文件、section、LDS 条目、固定地址、填充或工具链修改。四版三个完整对象及默认完整 ROM 均匹配各自 baserom，普通待高级化各 391，详见 PROGRESS.md。
+
 ## JoyBus 匿名独立例程的正式边界（2026-11-30）
 
 握手初始化之后、QueueJoyBusTransfer 之前的两个既有 100 字节例程分别恢复为 QueueJoyBusSend 和 QueueJoyBusReceive。首入口原仅局部标签 .L080D0490，另一入口原无标签；当前公开函数名覆盖原有机器码边界，不增加代码、填充、调用、section 或 LDS 条目。

@@ -126,7 +126,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 phase;
     u32 animations_paused;
     u32 unk_840;
-    u32 selection_index;      /* +0x844, indexes the husbandry selection values */
+    i32 selection_index;      /* +0x844, indexes the husbandry selection values */
     u32 unk_848[5];           /* +0x848, five zeroed words */
     i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
     u32 unk_870[5];           /* +0x870, five zeroed words */
@@ -186,6 +186,9 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5];
 extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[4];
 
+extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core);
+extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core);
+extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core);
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 

@@ -1,3 +1,9 @@
+## 动物照料输入、槽位及喂食调用（2026-11-30）
+
+原场景调用者直接引用 UpdateAnimalCareInput；其 A 键路径绑定 ApplyAnimalCareFeedAction，START 仍调用现有 ToggleAnimalCareAnimationPause。正文使用实际 HardwareContext、五槽数组与 HardwareMusicPlayerSlot，保持分支内取槽位的顺序及对应状态、计时器和脏标记写入。
+
+四版所属场景、生命周期及小游戏场景入口三个完整对象的装载字节、重定位及真实符号边界一致；默认完整 ROM 均与各自 baserom 逐字节及 SHA-1 一致。没有裸偏移替代、新别名入口、编译器补正或链接后修补。
+
 ## JoyBus 单向发送／接收命令引用（2026-11-30）
 
 QueueJoyBusSend／QueueJoyBusReceive 使用既有上下文、控制字、调用者缓冲区及 EnqueueJoyBusCommand，保留真实两命令顺序、半字数量和校验和。它们对应既有两个匿名独立例程，不是为匹配创造的新函数；目前未发现入向调用，本阶段也没有新增调用或别名。
