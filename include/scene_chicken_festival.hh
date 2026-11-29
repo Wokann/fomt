@@ -113,6 +113,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u16 GetSpriteAnimationIndex(i32 kind, u32 index, u32 frame) const;
     void ResetRun();
     void SelectRoundOpponent();
+    u8 GetRelativeTargetDirection(u8 origin, u8 target) const;
     void PrepareRoundDisplay();
     void SetSlotState2(u8 index);
     void SetSlotState4(u8 index);
