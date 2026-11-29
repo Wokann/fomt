@@ -72,6 +72,8 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     void PrepareDisplay();
     void WaitForStart();
     void TogglePause();
+    void UpdateHarvestCompletion();
+    void ResetState();
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
@@ -100,13 +102,31 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HardwareSoundMainCommand sound_main;
     u32 phase;
     i32 activity_state;
-    u8 unk_5A8[0x5B0 - 0x5A8];
+    u32 unk_5A8;
+    i32 animation_stage;
     HarvestingMinigameTileHandles tiles;
-    u8 unk_5F8[0x604 - 0x5F8];
+    u8 rapid_press_count;
+    u8 slow_press_count;
+    u8 press_count;
+    u8 press_interval_frames;
+    u8 idle_input_frames;
+    u8 unk_5FD;
+    u8 harvested_count;
+    u8 mistake_count;
+    u8 unk_600[4];
     u32 unk_604;
-    u8 unk_608[0x610 - 0x608];
+    u8 unk_608;
+    u8 action_active;
+    u8 harvest_succeeded;
+    u8 unk_60B;
+    u8 unk_60C;
+    u8 unk_60D;
+    u8 animation_dirty;
+    u8 force_idle_animation;
     bool succeeded;
-    u8 unk_611[0x614 - 0x611];
+    u8 unk_611;
+    u8 unk_612;
+    u8 unk_613;
     u32 sprite_variant;
     u32 unk_618;
     u8 experience;

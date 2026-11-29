@@ -5,6 +5,7 @@
 #include <new>
 #include "hardware_display_state.hh"
 #include "gbaio.h"
+#include "fomt_constants.hh"
 #include "compression.hh"
 #include "hardware_dma.hh"
 #include "hardware_display_state.hh"
@@ -486,7 +487,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl func_080BE954\n"
     "adds r0, r7, #0\n"
-    "bl func_080BEA34\n"
+    "bl ResetState__27HarvestSpriteHarvestingCore\n"
     "adds r0, r7, #0\n"
     "bl LoadHarvestingMinigameGraphics\n"
     "adds r0, r7, #0\n"
@@ -5085,85 +5086,33 @@ asm_unified(
     "bx r0\n"
     ".align 2, 0\n"
     "\n"
-    "thumb_func_start func_080BEA34\n"
-    "func_080BEA34:\n"
-    "push {r4, lr}\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r0, r2\n"
-    "movs r2, #0\n"
-    "str r2, [r1]\n"
-    "ldr r3, .Lharvesting_10_0090\n"
-    "adds r1, r0, r3\n"
-    "str r2, [r1]\n"
-    "movs r4, #0xb5\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r0, r4\n"
-    "str r2, [r1]\n"
-    "adds r3, #8\n"
-    "adds r1, r0, r3\n"
-    "str r2, [r1]\n"
-    "adds r4, #0x53\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #0x4e\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "subs r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "subs r3, #2\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #4\n"
-    "adds r3, r0, r4\n"
-    "movs r1, #0x3c\n"
-    "strb r1, [r3]\n"
-    "ldr r3, .Lharvesting_10_0094\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "movs r1, #0xc1\n"
-    "lsls r1, r1, #3\n"
-    "adds r3, r0, r1\n"
-    "movs r1, #0x85\n"
-    "strb r1, [r3]\n"
-    "ldr r3, .Lharvesting_10_0098\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #0xb\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r3, #2\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #4\n"
-    "adds r1, r0, r4\n"
-    "movs r3, #1\n"
-    "strb r3, [r1]\n"
-    "subs r4, #2\n"
-    "adds r1, r0, r4\n"
-    "strb r2, [r1]\n"
-    "adds r4, #1\n"
-    "adds r1, r0, r4\n"
-    "strb r3, [r1]\n"
-    "ldr r3, .Lharvesting_10_009c\n"
-    "adds r1, r0, r3\n"
-    "strb r2, [r1]\n"
-    "adds r4, #3\n"
-    "adds r0, r0, r4\n"
-    "strb r2, [r0]\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_10_0090: .word 0x5a4\n"
-    ".Lharvesting_10_0094: .word 0x5fe\n"
-    ".Lharvesting_10_0098: .word 0x609\n"
-    ".Lharvesting_10_009c: .word 0x60f\n"
-    "\n"
+);
+
+void HarvestSpriteHarvestingCore::ResetState()
+{
+    phase = 0;
+    activity_state = 0;
+    unk_5A8 = 0;
+    animation_stage = 0;
+    press_interval_frames = 0;
+    press_count = 0;
+    slow_press_count = 0;
+    rapid_press_count = 0;
+    unk_5FD = 60;
+    harvested_count = 0;
+    mistake_count = 0;
+    unk_608 = 0x85;
+    action_active = 0;
+    harvest_succeeded = 0;
+    unk_60B = 0;
+    animation_dirty = 1;
+    unk_60C = 0;
+    unk_60D = 1;
+    force_idle_animation = 0;
+    succeeded = 0;
+}
+
+asm_unified(
     "thumb_func_start func_080BEAD4\n"
     "func_080BEAD4:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -9245,103 +9194,34 @@ asm_unified(
     "bx r0\n"
     ".align 2, 0\n"
     "\n"
-    "thumb_func_start func_080C0910\n"
-    "func_080C0910:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, .Lharvesting_16_0024\n"
-    "adds r2, r4, r0\n"
-    "ldrb r0, [r2]\n"
-    "cmp r0, #0x13\n"
-    "bne .Lharvesting_16_0040\n"
-    "ldr r1, .Lharvesting_16_0028\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lharvesting_16_0030\n"
-    "ldr r2, .Lharvesting_16_002c\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "b .Lharvesting_16_00b4\n"
-    ".align 2, 0\n"
-    ".Lharvesting_16_0024: .word 0x5fa\n"
-    ".Lharvesting_16_0028: .word 0x5ac\n"
-    ".Lharvesting_16_002c: .word 0x60a\n"
-    ".Lharvesting_16_0030:\n"
-    "ldr r3, .Lharvesting_16_003c\n"
-    "adds r1, r4, r3\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lharvesting_16_00b4\n"
-    ".align 2, 0\n"
-    ".Lharvesting_16_003c: .word 0x60a\n"
-    ".Lharvesting_16_0040:\n"
-    "cmp r0, #0x14\n"
-    "bne .Lharvesting_16_00b4\n"
-    "ldr r1, .Lharvesting_16_007c\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "movs r3, #0xbf\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r4, r3\n"
-    "strb r1, [r0]\n"
-    "strb r1, [r2]\n"
-    "ldr r2, .Lharvesting_16_0080\n"
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "adds r3, #0x12\n"
-    "adds r0, r4, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lharvesting_16_0088\n"
-    "ldr r1, .Lharvesting_16_0084\n"
-    "adds r0, r4, r1\n"
-    "ldrb r1, [r0]\n"
-    "adds r1, #1\n"
-    "strb r1, [r0]\n"
-    "subs r2, #0x89\n"
-    "adds r0, r4, r2\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lharvesting_16_009e\n"
-    ".align 2, 0\n"
-    ".Lharvesting_16_007c: .word 0x5f9\n"
-    ".Lharvesting_16_0080: .word 0x609\n"
-    ".Lharvesting_16_0084: .word 0x5ff\n"
-    ".Lharvesting_16_0088:\n"
-    "ldr r3, .Lharvesting_16_00bc\n"
-    "adds r0, r4, r3\n"
-    "ldrb r1, [r0]\n"
-    "adds r1, #1\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0xb0\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xbc\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".Lharvesting_16_009e:\n"
-    "ldr r2, .Lharvesting_16_00c0\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "ldr r3, .Lharvesting_16_00c4\n"
-    "adds r0, r4, r3\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "subs r2, #8\n"
-    "adds r0, r4, r2\n"
-    "str r1, [r0]\n"
-    ".Lharvesting_16_00b4:\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_16_00bc: .word 0x5fe\n"
-    ".Lharvesting_16_00c0: .word 0x5ac\n"
-    ".Lharvesting_16_00c4: .word 0x60e\n"
-    "\n"
+);
+
+void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
+{
+    if (press_count == 19) {
+        if (animation_stage == 3)
+            harvest_succeeded = 0;
+        else
+            harvest_succeeded = 1;
+    } else if (press_count == 20) {
+        slow_press_count = 0;
+        rapid_press_count = 0;
+        press_count = 0;
+        action_active = 0;
+        if (harvest_succeeded == 0) {
+            ++mistake_count;
+            music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
+        } else {
+            ++harvested_count;
+            music_players[2].Start(AUDIO_SFX_STAR_SPARKLE);
+        }
+        animation_stage = 0;
+        animation_dirty = 1;
+        activity_state = 1;
+    }
+}
+
+asm_unified(
     "thumb_func_start func_080C09D8\n"
     "func_080C09D8:\n"
     "push {r4, lr}\n"
@@ -9667,7 +9547,7 @@ asm_unified(
     "strb r0, [r1]\n"
     ".Lharvesting_20_00f4:\n"
     "adds r0, r4, #0\n"
-    "bl func_080C0910\n"
+    "bl UpdateHarvestCompletion__27HarvestSpriteHarvestingCore\n"
     ".Lharvesting_20_00fa:\n"
     "pop {r4, r5}\n"
     "pop {r0}\n"
