@@ -67,8 +67,8 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
 extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state);
 extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state);
 
-// Lookup the animation for the actor's state byte and the supplied selector.
-extern "C" u32 func_08034248(HarvestSpriteActor const * state, u32 value);
+// Look up this sprite's animation for the selected behavior.
+extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * state, u32 behavior);
 
 // The flag at byte 0x41 still has no confirmed game-level meaning.
 extern "C" void ClearEntityUiUnknownFlag41(HarvestSpriteActor * state);

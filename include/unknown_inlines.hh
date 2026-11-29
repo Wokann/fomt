@@ -29,3 +29,9 @@ inline I fill_n_inl(I beg, S n, V const & value)
 
     return beg;
 }
+
+template <typename T>
+inline T abs_inl(T value)
+{
+    return value < 0 ? -value : value;
+}
