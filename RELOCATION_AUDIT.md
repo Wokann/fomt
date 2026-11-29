@@ -1,3 +1,9 @@
+## 第 5 类环境精灵的运动与动画引用（2026-11-30）
+
+WorldAmbientKind5 的原虚表继续绑定同一 Update 方法；正文使用已有随机、正余弦和动画资源接口，读取真实 motion、phase、phase_step、height_q16。两个可切换的动画分支通过实际资源句柄更新并共同维护 animation 字段，不增加包装函数或别名。
+
+四版六个相关完整对象的装载字节、重定位及真实符号边界一致；原 Makefile 默认完整 ROM 均与各自 baserom 逐字节及 SHA-1 一致。没有裸偏移替代、专属选项、编译器补正或链接后修补。
+
 ## 料理配方确认的引用与清理（2026-11-30）
 
 原料理主循环直接引用 ConfirmCookingRecipe；正文通过实际 recipe_334／recipe_348、cooking_recipes.LearnRecipe、ui 和 palette_320 访问记录与资源。原生配方显示函数使用真实记录引用，器具显示函数保留原 u16／u16／u8 实参契约。渐变对象由现有 HardwareBlendOwner 持有、通过硬件队列运行并在原位置销毁。
