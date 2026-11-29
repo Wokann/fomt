@@ -9,6 +9,11 @@
 // Native allocation and initialization include the trailing bytes through +0xC5.
 // The untouched +0x30 word still has unknown declaration ownership.
 // The player owns this native catch record; this interface only borrows it.
+struct PlayerOffset {
+    i32 x;
+    i32 y;
+};
+
 struct RucksackItem;
 struct Article;
 struct Food;
@@ -83,6 +88,7 @@ struct PlayerActor : PlayerActorBase {
     void UpdateToolSelectionInput(HardwareInputState * input);
     void SelectNearestAnimal(AnimalInteractionPredicate predicate);
     AnimalActor * GetSelectedAnimal() const;
+    void OrientOffset(PlayerOffset & offset, i32 facing) const asm("OrientPlayerOffset");
     void PickUpDog();
     void PickUpChicken(u8 slot);
     void PickUpBasket();

@@ -46156,89 +46156,27 @@ u32 PlayerActor::IsActionTargetEntityId(u32 entity_id) const
     return entity_id - ENTITY_FARM_DOG <= ENTITY_BARN_ANIMAL_SLOT_16 - ENTITY_FARM_DOG;
 }
 
-#if defined(REGION_JP)
-asm_unified(
-    "    .align 2, 0\n"
-    "    .global sub_08031D70\n"
-    "    .thumb_func\n"
-    "sub_08031D70:\n"
-    "    push {lr}\n"
-    "    cmp r2, #1\n"
-    "    beq .Ljp_08031D90\n"
-    "    cmp r2, #1\n"
-    "    bgt .Ljp_08031D80\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08031D86\n"
-    "    b .Ljp_08031DA4\n"
-    ".Ljp_08031D80:\n"
-    "    cmp r2, #2\n"
-    "    beq .Ljp_08031D9E\n"
-    "    b .Ljp_08031DA4\n"
-    ".Ljp_08031D86:\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    str r0, [r1]\n"
-    "    str r2, [r1, #4]\n"
-    "    b .Ljp_08031DA4\n"
-    ".Ljp_08031D90:\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    negs r0, r0\n"
-    "    str r0, [r1]\n"
-    "    negs r0, r2\n"
-    "    str r0, [r1, #4]\n"
-    "    b .Ljp_08031DA4\n"
-    ".Ljp_08031D9E:\n"
-    "    ldr r0, [r1]\n"
-    "    negs r0, r0\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08031DA4:\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-asm_unified(
-    "    .align 2, 0\n"
-    "    .global sub_08031FDC\n"
-    "    .thumb_func\n"
-    "sub_08031FDC:\n"
-    "    push {lr}\n"
-    "    cmp r2, #1\n"
-    "    beq .L08031FFC\n"
-    "    cmp r2, #1\n"
-    "    bgt .L08031FEC\n"
-    "    cmp r2, #0\n"
-    "    beq .L08031FF2\n"
-    "    b .L08032010\n"
-    ".L08031FEC:\n"
-    "    cmp r2, #2\n"
-    "    beq .L0803200A\n"
-    "    b .L08032010\n"
-    ".L08031FF2:\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    str r0, [r1]\n"
-    "    str r2, [r1, #4]\n"
-    "    b .L08032010\n"
-    ".L08031FFC:\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    negs r0, r0\n"
-    "    str r0, [r1]\n"
-    "    negs r0, r2\n"
-    "    str r0, [r1, #4]\n"
-    "    b .L08032010\n"
-    ".L0803200A:\n"
-    "    ldr r0, [r1]\n"
-    "    negs r0, r0\n"
-    "    str r0, [r1]\n"
-    ".L08032010:\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
-#endif
+void PlayerActor::OrientOffset(PlayerOffset & offset, i32 facing) const
+{
+    i32 x;
+    switch (facing) {
+    case FACING_DOWN: {
+        x = offset.x;
+        offset.x = offset.y;
+        offset.y = x;
+        break;
+    }
+    case FACING_UP: {
+        x = offset.x;
+        offset.x = -offset.y;
+        offset.y = -x;
+        break;
+    }
+    case FACING_LEFT:
+        offset.x = -offset.x;
+        break;
+    }
+}
 
 PlayerHeldGraphic * PlayerActor::GetHeldGraphic()
 {

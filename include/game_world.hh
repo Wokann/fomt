@@ -184,7 +184,7 @@ struct GameSceneWorld : GameObject {
     virtual GameSceneSongPlayerPool & GetSongPlayerPool();
     virtual void LightFireplaceAtLocation(MaryMapId map);
     virtual void SetVaseArticleId(MaryItemArticleId article);
-    virtual void vfunc_158(Location const & location, RucksackItem const & item) asm("func_0801EE00");
+    virtual u32 vfunc_158(Location const & location, RucksackItem const & item) asm("func_0801EE00");
     virtual void ShipProduct(Product const & product);
     virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x, MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id) asm("CreateWorldEventIcon");
     virtual void RemoveEventIcon(MaryEventIconSlot slot) asm("RemoveWorldEventIcon");

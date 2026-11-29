@@ -136,7 +136,7 @@ struct GameObject : GameObjectBase
     virtual GameSceneSongPlayerPool & GetSongPlayerPool() = 0;
     virtual void LightFireplaceAtLocation(MaryMapId map) = 0;
     virtual void SetVaseArticleId(MaryItemArticleId article) = 0;
-    virtual void vfunc_158(Location const & location, RucksackItem const & item) = 0;
+    virtual u32 vfunc_158(Location const & location, RucksackItem const & item) = 0;
     virtual void ShipProduct(Product const & product) = 0;
     virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
         MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id) = 0;
