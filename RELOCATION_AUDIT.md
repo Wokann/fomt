@@ -1,3 +1,7 @@
+## NPC路径和时钟驱动的日程切换（2026-11-29）
+
+查询沿NPC的schedule_info、当前日程／路径索引和GameObject::GetClock实际虚接口读取路径、时刻及计时状态；不引入裸偏移或新的运行时包装。默认四版完整npc_entity对象的装载内容、重定位和实际入口边界保持，末尾对齐由编译器正常生成。原Makefile完整构建的四版默认ROM分别与baserom逐字节及SHA-1一致，普通待高级化四版各466，总数及排除项未变。
+
 ## 小精灵目标类型到世界实体的地图查询（2026-11-29）
 
 目标结构的类型及x_or_index成员绑定固定场地或动物／产物实体槽位，沿已有GameObject::GetEntity的const虚调用读取AEntity地图；空目标和缺失实体返回MAP_NONE。四版harvest_sprite_actor、harvest_sprite_actor_lifetimes、farming_tutorial_world及game_world完整对象的装载内容、重定位及符号边界保持，默认完整ROM各自与baserom逐字节及SHA-1一致。普通待高级化四版各467，总数及排除项不变。
