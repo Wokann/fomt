@@ -112,7 +112,7 @@ void ShelfSceneCore::DrawShelfPage(u32 page)
             func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
-            func_080CCDEC(right_panel.value, slot);
+            ClearSpriteMenuCellIcon(right_panel.value, slot);
         }
     }
 }
@@ -461,7 +461,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Lshelf_7_04e0\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -483,7 +483,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lshelf_7_04e0\n"
     ".Lshelf_7_02da:\n"
     "mov r3, r8\n"
@@ -2058,7 +2058,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "ldr r1, [sp, #0x50]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -2221,7 +2221,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     ".Lshelf_8_0d0c:\n"
     "ldr r3, [sp, #0x50]\n"
     "ldr r0, [r3]\n"
@@ -2242,7 +2242,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Lshelf_8_0e76\n"
     ".Lshelf_8_0d38:\n"
     "ldr r0, [r6]\n"
@@ -2278,7 +2278,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r3, [sp, #0x50]\n"
     "ldr r0, [r3]\n"
     "bl func_080CF054\n"
@@ -2303,7 +2303,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lshelf_8_0e76\n"
     ".Lshelf_8_0dca:\n"
     "ldr r0, [r6]\n"
@@ -2478,7 +2478,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lshelf_9_0388\n"
     ".Lshelf_9_00c4:\n"
     "ldr r0, [r6]\n"
@@ -2661,7 +2661,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lshelf_9_0388\n"
     ".Lshelf_9_0268:\n"
     "ldr r0, [r6]\n"
@@ -3290,7 +3290,7 @@ void ShelfSceneCore::DiscardItem(i32 selection)
         ArticleStack * slot = shelf->GetArticleStackAt(index);
         ArticleStack empty;
         memcpy(slot, &empty, sizeof(empty));
-        func_080CCDEC(right_panel.value, GetItemIndex(selection, 0));
+        ClearSpriteMenuCellIcon(right_panel.value, GetItemIndex(selection, 0));
     }
 }
 

@@ -1,3 +1,7 @@
+## 精灵菜单数量与清除的原生边界（2026-11-29）
+
+四版同步恢复格子数量 164、格子清除 108、标题数量 152、标题清除 96 字节，共 520 字节 C++。入口更名为 SetSpriteMenuCellQuantity、ClearSpriteMenuCellIcon、SetSpriteMenuHeaderQuantity、ClearSpriteMenuHeaderIcon，五个调用模块同步更新。正常 .text 编译保留实际入口、数据和后继边界，不增加填充、固定长度或链接子项。完整对象和默认完整 ROM 匹配，统计见[进度](PROGRESS.md)。
+
 ## 物品菜单图标更新与清除的原生边界（2026-11-29）
 
 四版同步恢复格子数量148、标题数量132、格子清除144、标题清除128字节，共552字节C++。四个地址名入口改为SetMenuGridCellQuantity、SetMenuGridHeaderQuantity、ClearMenuGridCellIcon和ClearMenuGridHeaderIcon；五个调用模块同步更新。保留原入口、数据及后继内容边界，按正常.text编译；邻接已恢复代码间的空.text汇编块移除。没有填充、固定长度或链接子项。四版完整对象与默认ROM匹配，统计见[进度](PROGRESS.md)。

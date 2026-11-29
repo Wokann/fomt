@@ -140,7 +140,7 @@ void ToolChestSceneCore::DrawToolChestPage(u32 page)
             func_080CC728(panel, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
-            func_080CCDEC(right_panel.value, slot);
+            ClearSpriteMenuCellIcon(right_panel.value, slot);
         }
     }
 }
@@ -763,7 +763,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0x0\n"
     "adds r0, r4, #0x0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Ltool_chest_7_06e6\n"
     ".Ltool_chest_7_051c:\n"
     "mov r2, r8\n"
@@ -810,7 +810,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Ltool_chest_7_06e6\n"
     ".Ltool_chest_7_058a:\n"
     "add r0, sp, #0x4\n"
@@ -1192,7 +1192,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r0, [r7, #0x78]\n"
     "bl ClearMenuGridHeaderIcon\n"
     "bl .Ltool_chest_8_112c\n"
@@ -1783,7 +1783,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0x0\n"
     "adds r0, r4, #0x0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "ldr r2, [r7, #0x78]\n"
     "mov r8, r2\n"
     "adds r0, r7, #0x0\n"
@@ -1910,7 +1910,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     ".Ltool_chest_8_0864:\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0x0\n"
@@ -2551,7 +2551,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0x0\n"
     "adds r0, r4, #0x0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "ldr r3, [sp, #0x70]\n"
     "ldr r0, [r3]\n"
     "adds r0, #0xbc\n"
@@ -2731,7 +2731,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r2, [sp, #0x70]\n"
     "ldr r0, [r2]\n"
     "adds r0, #0xbc\n"
@@ -2751,7 +2751,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0x0\n"
     "adds r0, r4, #0x0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Ltool_chest_8_112c\n"
     ".Ltool_chest_8_0fec:\n"
     "ldr r0, [r6]\n"
@@ -2777,7 +2777,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r4, [sp, #0x70]\n"
     "ldr r0, [r4]\n"
     "adds r0, #0xbc\n"
@@ -2802,7 +2802,7 @@ asm_unified(
     "adds r2, r0, #0x0\n"
     "adds r0, r5, #0x0\n"
     "adds r1, r4, #0x0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Ltool_chest_8_112c\n"
     ".Ltool_chest_8_1066:\n"
     "ldr r0, [r6]\n"

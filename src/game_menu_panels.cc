@@ -3937,145 +3937,39 @@ asm_unified(
     ".Lmenu_2_7_0300: .word 0x600f080\n"
     ".Lmenu_2_7_0304: .word 0x600f082\n"
     "\n"
-    "thumb_func_start func_080CCD48\n"
-    "func_080CCD48:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #0x10\n"
-    "adds r6, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "adds r5, r2, #0\n"
-    "lsls r0, r4, #1\n"
-    "adds r0, r0, r4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r1, #0x86\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r5, #0\n"
-    "bl SetMenuItemIconQuantity\n"
-    "lsls r4, r4, #2\n"
-    "ldr r0, .Lmenu_2_8_0094\n"
-    "adds r4, r4, r0\n"
-    "ldr r1, [r4]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0xf\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "ldr r2, .Lmenu_2_8_0098\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "str r1, [sp, #0xc]\n"
-    "add r4, sp, #0xc\n"
-    "ldrb r1, [r4, #1]\n"
-    "lsls r1, r1, #6\n"
-    "adds r0, r4, #0\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r2, .Lmenu_2_8_009c\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r1, r0\n"
-    "movs r0, #1\n"
-    "str r0, [sp]\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "str r0, [sp, #4]\n"
-    "movs r7, #0x20\n"
-    "str r7, [sp, #8]\n"
-    "adds r0, r6, #0\n"
-    "movs r2, #0x54\n"
-    "movs r3, #2\n"
-    "bl QueueMenuPanelTilemapRect\n"
-    "cmp r5, #1\n"
-    "bls .Lmenu_2_8_0088\n"
-    "ldrb r2, [r4, #1]\n"
-    "lsls r2, r2, #6\n"
-    "add r0, sp, #0xc\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r1, .Lmenu_2_8_00a0\n"
-    "adds r0, r0, r1\n"
-    "adds r2, r2, r0\n"
-    "mov r0, r8\n"
-    "str r0, [sp]\n"
-    "str r7, [sp, #4]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "movs r3, #0x20\n"
-    "bl QueueMenuPanelDecimal\n"
-    ".Lmenu_2_8_0088:\n"
-    "add sp, #0x10\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lmenu_2_8_0094: .word gMenuGridCellTilePositions\n"
-    ".Lmenu_2_8_0098: .word 0xffffff00\n"
-    ".Lmenu_2_8_009c: .word 0x600f080\n"
-    ".Lmenu_2_8_00a0: .word 0x600f082\n"
-    "\n"
-    "thumb_func_start func_080CCDEC\n"
-    "func_080CCDEC:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r5, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "lsls r0, r4, #1\n"
-    "adds r0, r0, r4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r5\n"
-    "movs r1, #0x86\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "bl ClearMenuItemIcon\n"
-    "lsls r4, r4, #2\n"
-    "ldr r0, .Lmenu_2_9_0060\n"
-    "adds r4, r4, r0\n"
-    "ldr r1, [r4]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0xf\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "ldr r2, .Lmenu_2_9_0064\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "str r1, [sp, #0xc]\n"
-    "add r0, sp, #0xc\n"
-    "ldrb r1, [r0, #1]\n"
-    "lsls r1, r1, #6\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r2, .Lmenu_2_9_0068\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r1, r0\n"
-    "movs r0, #1\n"
-    "str r0, [sp]\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #4]\n"
-    "movs r0, #0x20\n"
-    "str r0, [sp, #8]\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #0x54\n"
-    "movs r3, #2\n"
-    "bl QueueMenuPanelTilemapRect\n"
-    "add sp, #0x10\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lmenu_2_9_0060: .word gMenuGridCellTilePositions\n"
-    ".Lmenu_2_9_0064: .word 0xffffff00\n"
-    ".Lmenu_2_9_0068: .word 0x600f080\n"
-    "\n"
+);
+
+static inline MenuGridPosition GetSpriteMenuTilePosition(MenuGridPosition const & source)
+{
+    MenuGridPosition position = source;
+    position.x += 15;
+    return position;
+}
+
+extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index, u32 quantity)
+{
+    SetMenuItemIconQuantity(&panel->state.icons[index], quantity);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridCellTilePositions[index]);
+    QueueMenuPanelTilemapRect(panel,
+        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        0x54, 2, 1, 0, 32);
+    if (quantity > 1)
+        QueueMenuPanelDecimal(panel, quantity,
+            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            0x20, 0, 32);
+}
+
+extern "C" void ClearSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
+{
+    ClearMenuItemIcon(&panel->state.icons[index]);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridCellTilePositions[index]);
+    QueueMenuPanelTilemapRect(panel,
+        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        0x54, 2, 1, 0, 32);
+}
+
+asm_unified(
+    ".text\n"
     "thumb_func_start func_080CCE58\n"
     "func_080CCE58:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -4894,125 +4788,31 @@ asm_unified(
     ".Lmenu_2_11_02e8: .word 0x600f080\n"
     ".Lmenu_2_11_02ec: .word 0x600f082\n"
     "\n"
-    "thumb_func_start func_080CD43C\n"
-    "func_080CD43C:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r4, r1\n"
-    "adds r1, r5, #0\n"
-    "bl SetMenuItemIconQuantity\n"
-    "ldr r0, .Lmenu_2_12_0088\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0xf\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "ldr r2, .Lmenu_2_12_008c\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "str r1, [sp, #0xc]\n"
-    "add r6, sp, #0xc\n"
-    "ldrb r1, [r6, #1]\n"
-    "lsls r1, r1, #6\n"
-    "adds r0, r6, #0\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r2, .Lmenu_2_12_0090\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r1, r0\n"
-    "movs r0, #1\n"
-    "str r0, [sp]\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "str r0, [sp, #4]\n"
-    "movs r7, #0x20\n"
-    "str r7, [sp, #8]\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #0x54\n"
-    "movs r3, #2\n"
-    "bl QueueMenuPanelTilemapRect\n"
-    "cmp r5, #1\n"
-    "bls .Lmenu_2_12_007a\n"
-    "ldrb r2, [r6, #1]\n"
-    "lsls r2, r2, #6\n"
-    "add r0, sp, #0xc\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r1, .Lmenu_2_12_0094\n"
-    "adds r0, r0, r1\n"
-    "adds r2, r2, r0\n"
-    "mov r0, r8\n"
-    "str r0, [sp]\n"
-    "str r7, [sp, #4]\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "movs r3, #0x20\n"
-    "bl QueueMenuPanelDecimal\n"
-    ".Lmenu_2_12_007a:\n"
-    "add sp, #0x10\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lmenu_2_12_0088: .word gMenuGridHeaderTilePosition\n"
-    ".Lmenu_2_12_008c: .word 0xffffff00\n"
-    ".Lmenu_2_12_0090: .word 0x600f080\n"
-    ".Lmenu_2_12_0094: .word 0x600f082\n"
-    "\n"
-    "thumb_func_start func_080CD4D4\n"
-    "func_080CD4D4:\n"
-    "push {r4, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r4, r1\n"
-    "bl ClearMenuItemIcon\n"
-    "ldr r0, .Lmenu_2_13_0054\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0xf\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "ldr r2, .Lmenu_2_13_0058\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "str r1, [sp, #0xc]\n"
-    "add r0, sp, #0xc\n"
-    "ldrb r1, [r0, #1]\n"
-    "lsls r1, r1, #6\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #1\n"
-    "ldr r2, .Lmenu_2_13_005c\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r1, r0\n"
-    "movs r0, #1\n"
-    "str r0, [sp]\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #4]\n"
-    "movs r0, #0x20\n"
-    "str r0, [sp, #8]\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #0x54\n"
-    "movs r3, #2\n"
-    "bl QueueMenuPanelTilemapRect\n"
-    "add sp, #0x10\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lmenu_2_13_0054: .word gMenuGridHeaderTilePosition\n"
-    ".Lmenu_2_13_0058: .word 0xffffff00\n"
-    ".Lmenu_2_13_005c: .word 0x600f080\n"
 );
+
+extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 quantity)
+{
+    SetMenuItemIconQuantity(&panel->state.header_icon, quantity);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridHeaderTilePosition);
+    QueueMenuPanelTilemapRect(panel,
+        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        0x54, 2, 1, 0, 32);
+    if (quantity > 1)
+        QueueMenuPanelDecimal(panel, quantity,
+            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            0x20, 0, 32);
+}
+
+extern "C" void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
+{
+    ClearMenuItemIcon(&panel->state.header_icon);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridHeaderTilePosition);
+    QueueMenuPanelTilemapRect(panel,
+        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        0x54, 2, 1, 0, 32);
+}
+
+
 
 MenuGridPosition GetMenuGridRightCellPosition(GameMenuPanel const *, i32 index)
 {

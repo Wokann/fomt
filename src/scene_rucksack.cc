@@ -455,7 +455,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "add r5, sp, #0x10\n"
     "movs r1, #0x82\n"
     "lsls r1, r1, #1\n"
@@ -582,7 +582,7 @@ asm_unified(
     "b .Lrucksack_0_0530\n"
     ".Lrucksack_0_04d6:\n"
     "ldr r0, [r7, #0x7c]\n"
-    "bl func_080CD4D4\n"
+    "bl ClearSpriteMenuHeaderIcon\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1526,7 +1526,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Lrucksack_1_08de\n"
     ".Lrucksack_1_0800:\n"
     "adds r0, r6, #0\n"
@@ -1564,7 +1564,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1706,7 +1706,6 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
 }
 
 
-extern "C" void func_080CD4D4(void * panel);
 
 void RucksackMenuCore::DiscardItem(i32 selection)
 {
@@ -1721,7 +1720,7 @@ void RucksackMenuCore::DiscardItem(i32 selection)
         }
 
         ClearHeldItem(this->held_item);
-        func_080CD4D4(this->right_panel.value);
+        ClearSpriteMenuHeaderIcon(this->right_panel.value);
     }
     else
     {
@@ -1736,7 +1735,7 @@ void RucksackMenuCore::DiscardItem(i32 selection)
                 func_0800ED2C(this->save->farmer);
         }
 
-        func_080CCDEC(this->right_panel.value,
+        ClearSpriteMenuCellIcon(this->right_panel.value,
             this->GetItemIndex(selection, 0));
     }
 }

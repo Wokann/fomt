@@ -112,7 +112,7 @@ void RefrigeratorSceneCore::DrawFridgePage(u32 page)
             func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
-            func_080CCDEC(right_panel.value, slot);
+            ClearSpriteMenuCellIcon(right_panel.value, slot);
         }
     }
 }
@@ -472,7 +472,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Lrefrigerator_7_0504\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -495,7 +495,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lrefrigerator_7_0504\n"
     ".Lrefrigerator_7_02f0:\n"
     "ldr r0, [r4]\n"
@@ -2200,7 +2200,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "ldr r2, [sp, #0x50]\n"
     "ldr r0, [r2]\n"
     "bl func_080CF054\n"
@@ -2358,7 +2358,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r3, [sp, #0x50]\n"
     "ldr r0, [r3]\n"
     "bl func_080CF054\n"
@@ -2379,7 +2379,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCDEC\n"
+    "bl ClearSpriteMenuCellIcon\n"
     "b .Lrefrigerator_8_0f20\n"
     ".Lrefrigerator_8_0dee:\n"
     "ldr r0, [r6]\n"
@@ -2415,7 +2415,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "ldr r1, [sp, #0x50]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -2440,7 +2440,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lrefrigerator_8_0f20\n"
     ".Lrefrigerator_8_0e80:\n"
     "ldr r0, [r6]\n"
@@ -2608,7 +2608,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lrefrigerator_9_040c\n"
     ".Lrefrigerator_9_00ba:\n"
     "ldr r0, [r6]\n"
@@ -2824,7 +2824,7 @@ asm_unified(
     "adds r2, r0, #0\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CCD48\n"
+    "bl SetSpriteMenuCellQuantity\n"
     "b .Lrefrigerator_9_040c\n"
     ".Lrefrigerator_9_02a0:\n"
     "ldr r0, [r6]\n"
@@ -3565,7 +3565,7 @@ void RefrigeratorSceneCore::DiscardItem(i32 selection)
         FoodStack * slot = fridge->GetFoodStackAt(index);
         FoodStack empty;
         *slot = empty;
-        func_080CCDEC(right_panel.value, GetItemIndex(selection, 0));
+        ClearSpriteMenuCellIcon(right_panel.value, GetItemIndex(selection, 0));
     }
 }
 
