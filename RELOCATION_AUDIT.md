@@ -1,3 +1,7 @@
+## 农场状态页类与所有权引用（2026-11-29）
+
+页面编号绑定现有 FarmStatusOverviewPage、FarmStatusChickenPage、FarmStatusCowPage、FarmStatusSheepPage、FarmStatusHarvestSpritesPage、FarmStatusEarningsPage、FarmStatusToolsPage 构造，保留 save 与菜单参数，使用既有 ScrollMenuPageOwner 及 SetScrollMenuPage。分派、构造、删除、所有权转移和后继边界四版一致；五份完整关联对象及各自 baserom 默认整版的逐字节和 SHA-1 比较通过。
+
 ## 矿洞编号到玩家奖励的引用（2026-11-29）
 
 分派入口将矿洞内部编号绑定到真实 Tool、Food、Article 及 RucksackItem 构造，不把矿洞编号直接当作背包道具编号。力量果实及持物调用保持原玩家虚方法，工具和金币沿用仍为原生汇编的真实入口；飞行石音效使用现有非空音效池选择。原 271 条指令、跳转目标、调用、重定位及后继边界四版一致，两个完整对象及各自 baserom 默认整版的逐字节和 SHA-1 比较均通过。

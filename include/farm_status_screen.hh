@@ -71,6 +71,16 @@ struct FarmStatusScreenScene : AScene
 };
 
 struct FarmStatusScreenCore : ScrollMenu {
+    enum Page {
+        PAGE_OVERVIEW,
+        PAGE_CHICKENS,
+        PAGE_COWS,
+        PAGE_SHEEP,
+        PAGE_HARVEST_SPRITES,
+        PAGE_EARNINGS,
+        PAGE_TOOLS,
+    };
+
     FarmStatusScreenCore(GameStateSaveImage * image, u8 argument);
     virtual void ChangePage(i32 direction);
     void SelectPage(u32 page);
