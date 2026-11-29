@@ -1,3 +1,9 @@
+## 日历对话的窗口、事件文本及配偶姓名引用（2026-11-30）
+
+CalendarSceneCore::UpdateDialogue 使用既有 UiStateOwner::Update 及五个硬件查询接口，借用实际音乐槽位数组；选中事件仍指向原 19 份节日／婚姻文本与无计划回退。婚姻分支通过 image->npcs 的 GetPartnerCharacterId／GetCharacterName 更新 text_variables.partner_name，再传递同一文本变量对象。
+
+四版三个完整对象的装载字节、重定位及真实符号边界一致，默认完整 ROM 与各自 baserom 的逐字节及 SHA-1 校验通过。未增加裸地址、专属选项、输出补正或链接后修补。
+
 ## 第 5 类环境精灵的运动与动画引用（2026-11-30）
 
 WorldAmbientKind5 的原虚表继续绑定同一 Update 方法；正文使用已有随机、正余弦和动画资源接口，读取真实 motion、phase、phase_step、height_q16。两个可切换的动画分支通过实际资源句柄更新并共同维护 animation 字段，不增加包装函数或别名。

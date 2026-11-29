@@ -909,285 +909,157 @@ asm_unified(
     "pop {r1}\n"
     "bx r1\n"
     "\n"
-    "thumb_func_start UpdateDialogue__17CalendarSceneCore\n"
-    "UpdateDialogue__17CalendarSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0xc\n"
-    "adds r7, r0, #0\n"
-    "ldr r0, [r7, #0x10]\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x14\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "cmp r0, #6\n"
-    "bls .Lcalendar_2_0052\n"
-    "b .Lcalendar_2_0250\n"
-    ".Lcalendar_2_0052:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lcalendar_2_005c\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_005c: .word .Lcalendar_2_0060\n"
-    ".Lcalendar_2_0060: .word .Lcalendar_2_007c\n"
-    ".word .Lcalendar_2_0250\n"
-    ".word .Lcalendar_2_0250\n"
-    ".word .Lcalendar_2_009e\n"
-    ".word .Lcalendar_2_0250\n"
-    ".word .Lcalendar_2_0250\n"
-    ".word .Lcalendar_2_0250\n"
-    ".Lcalendar_2_007c:\n"
-    "ldr r1, .Lcalendar_2_0094\n"
-    "adds r4, r7, r1\n"
-    "movs r0, #0\n"
-    "ldrsb r0, [r4, r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lcalendar_2_0098\n"
-    "ldr r0, [r7, #0x10]\n"
-    "bl func_08050D68\n"
-    "movs r0, #3\n"
-    "strb r0, [r4]\n"
-    "b .Lcalendar_2_0250\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0094: .word 0x216\n"
-    ".Lcalendar_2_0098:\n"
-    "movs r0, #2\n"
-    "strb r0, [r4]\n"
-    "b .Lcalendar_2_0250\n"
-    ".Lcalendar_2_009e:\n"
-    "ldr r2, .Lcalendar_2_00b8\n"
-    "adds r4, r7, r2\n"
-    "movs r0, #0\n"
-    "ldrsb r0, [r4, r0]\n"
-    "cmp r0, #5\n"
-    "bne .Lcalendar_2_00bc\n"
-    "ldr r0, [r7, #0x10]\n"
-    "bl func_08050D80\n"
-    "movs r0, #1\n"
-    "strb r0, [r4]\n"
-    "b .Lcalendar_2_0250\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_00b8: .word 0x216\n"
-    ".Lcalendar_2_00bc:\n"
-    "cmp r0, #3\n"
-    "beq .Lcalendar_2_00c2\n"
-    "b .Lcalendar_2_0250\n"
-    ".Lcalendar_2_00c2:\n"
-    "movs r0, #5\n"
-    "strb r0, [r4]\n"
-    "movs r1, #0x86\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldrh r0, [r0]\n"
-    "cmp r0, #0x12\n"
-    "bls .Lcalendar_2_00d4\n"
-    "b .Lcalendar_2_0240\n"
-    ".Lcalendar_2_00d4:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lcalendar_2_00e0\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_00e0: .word .Lcalendar_2_00e4\n"
-    ".Lcalendar_2_00e4: .word .Lcalendar_2_0130\n"
-    ".word .Lcalendar_2_013c\n"
-    ".word .Lcalendar_2_0148\n"
-    ".word .Lcalendar_2_0154\n"
-    ".word .Lcalendar_2_0160\n"
-    ".word .Lcalendar_2_016c\n"
-    ".word .Lcalendar_2_0178\n"
-    ".word .Lcalendar_2_0184\n"
-    ".word .Lcalendar_2_0190\n"
-    ".word .Lcalendar_2_019c\n"
-    ".word .Lcalendar_2_01a8\n"
-    ".word .Lcalendar_2_01b4\n"
-    ".word .Lcalendar_2_01c0\n"
-    ".word .Lcalendar_2_01cc\n"
-    ".word .Lcalendar_2_01d8\n"
-    ".word .Lcalendar_2_01e4\n"
-    ".word .Lcalendar_2_01f0\n"
-    ".word .Lcalendar_2_01fc\n"
-    ".word .Lcalendar_2_0228\n"
-    ".Lcalendar_2_0130:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0138\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0138: .word gText_Calendar_Festival_NewYearFestival\n"
-    ".Lcalendar_2_013c:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0144\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0144: .word gText_Calendar_Festival_SpringThanksgiving\n"
-    ".Lcalendar_2_0148:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0150\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0150: .word gText_Calendar_Festival_SpringHorseRace\n"
-    ".Lcalendar_2_0154:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_015c\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_015c: .word gText_Calendar_Festival_CookingFestival\n"
-    ".Lcalendar_2_0160:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0168\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0168: .word gText_Calendar_Festival_BeachDay\n"
-    ".Lcalendar_2_016c:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0174\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0174: .word gText_Calendar_Festival_ChickenFestival\n"
-    ".Lcalendar_2_0178:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0180\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0180: .word gText_Calendar_Festival_CowFestival\n"
-    ".Lcalendar_2_0184:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_018c\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_018c: .word gText_Calendar_Festival_FireworksFestival\n"
-    ".Lcalendar_2_0190:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0198\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0198: .word gText_Calendar_Festival_MusicFestival\n"
-    ".Lcalendar_2_019c:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01a4\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01a4: .word gText_Calendar_Festival_HarvestFestival\n"
-    ".Lcalendar_2_01a8:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01b0\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01b0: .word gText_Calendar_Festival_FullMoonFestival\n"
-    ".Lcalendar_2_01b4:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01bc\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01bc: .word gText_Calendar_Festival_FallHorseRace\n"
-    ".Lcalendar_2_01c0:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01c8\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01c8: .word gText_Calendar_Festival_SheepFestival\n"
-    ".Lcalendar_2_01cc:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01d4\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01d4: .word gText_Calendar_Festival_PumpkinFestival\n"
-    ".Lcalendar_2_01d8:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01e0\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01e0: .word gText_Calendar_Festival_WinterThanksgiving\n"
-    ".Lcalendar_2_01e4:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01ec\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01ec: .word gText_Calendar_Festival_StarryNightFestival\n"
-    ".Lcalendar_2_01f0:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_01f8\n"
-    "b .Lcalendar_2_022c\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_01f8: .word gText_Calendar_Festival_YearEndGathering\n"
-    ".Lcalendar_2_01fc:\n"
-    "ldr r4, [r7, #8]\n"
-    "ldr r0, .Lcalendar_2_0220\n"
-    "adds r4, r4, r0\n"
-    "adds r0, r4, #0\n"
-    "bl GetPartnerCharacterId__C13NpcCollection\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetCharacterName__C13NpcCollectionUi\n"
-    "movs r2, #0x89\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0224\n"
-    "subs r2, #8\n"
-    "b .Lcalendar_2_0230\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0220: .word 0x1cd4\n"
-    ".Lcalendar_2_0224: .word gText_Calendar_Festival_Marriage\n"
-    ".Lcalendar_2_0228:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_023c\n"
-    ".Lcalendar_2_022c:\n"
-    "movs r2, #0x87\n"
-    "lsls r2, r2, #2\n"
-    ".Lcalendar_2_0230:\n"
-    "adds r3, r7, r2\n"
-    "movs r2, #0\n"
-    "bl func_08050DC8\n"
-    "b .Lcalendar_2_0250\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_023c: .word gText_Calendar_Festival_WeddingAnniversary\n"
-    ".Lcalendar_2_0240:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "ldr r1, .Lcalendar_2_0260\n"
-    "movs r2, #0x87\n"
-    "lsls r2, r2, #2\n"
-    "adds r3, r7, r2\n"
-    "movs r2, #0\n"
-    "bl func_08050DC8\n"
-    ".Lcalendar_2_0250:\n"
-    "add sp, #0xc\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lcalendar_2_0260: .word gText_Calendar_Festival_NoPlans\n"
-    "\n"
+);
+
+void CalendarSceneCore::UpdateDialogue()
+{
+    UiStateOwner * window = ui.Get();
+    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(this));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+    HardwareMusicPlayerSlot * music = music_players;
+    switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
+    {
+    case 0:
+        if (dialogue_phase == 0)
+        {
+            func_08050D68(ui.Get());
+            dialogue_phase = 3;
+        }
+        else
+            dialogue_phase = 2;
+        break;
+    case 1:
+    case 2:
+        break;
+    case 3:
+        if (dialogue_phase == 5)
+        {
+            func_08050D80(reinterpret_cast<void * const *>(ui.Get()));
+            dialogue_phase = 1;
+        }
+        else if (dialogue_phase == 3)
+        {
+            dialogue_phase = 5;
+            switch (selected_event)
+            {
+            case 0:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_NewYearFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 1:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_SpringThanksgiving), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 2:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_SpringHorseRace), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 3:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_CookingFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 4:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_BeachDay), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 5:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_ChickenFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 6:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_CowFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 7:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_FireworksFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 8:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_MusicFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 9:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_HarvestFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 10:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_FullMoonFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 11:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_FallHorseRace), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 12:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_SheepFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 13:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_PumpkinFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 14:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_WinterThanksgiving), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 15:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_StarryNightFestival), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 16:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_YearEndGathering), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 17:
+                {
+                    NpcCollection const & npcs = image->npcs;
+                    text_variables.partner_name = npcs.GetCharacterName(npcs.GetPartnerCharacterId());
+                }
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_Marriage), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            case 18:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_WeddingAnniversary), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            default:
+                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                    reinterpret_cast<u32>(gText_Calendar_Festival_NoPlans), 0,
+                    reinterpret_cast<u32>(&text_variables));
+                break;
+            }
+        }
+        break;
+    case 4:
+    case 5:
+    case 6:
+        break;
+    }
+}
+
+asm_unified(
     "thumb_func_start LoadGraphics__17CalendarSceneCore\n"
     "LoadGraphics__17CalendarSceneCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
