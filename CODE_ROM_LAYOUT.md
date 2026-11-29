@@ -1,3 +1,7 @@
+## 铁匠铺工具图标入口（2026-11-29）
+
+BlacksmithShopSceneCore::DrawToolIcon 的四版 832 字节由普通 C++ 生成，原调用、文字池重定位及后继函数边界保持一致。资源句柄、DMA 队列增长和滚动图块行均沿用既有真实类型；原调用方和资源归档符号不变。该函数的原生汇编与对齐随高级化移除，剩余 DrawCatalog、PrepareCraftOrder 等继续保留真实汇编，无填充、固定地址或人为子 section。四版整版匹配，最新数量见[进度](PROGRESS.md)。
+
 ## 铁匠铺资源行入口（2026-11-29）
 
 BlacksmithShopSceneCore::AppendResourceRow 由普通 C++ 自然生成，四版保持原 232 字节跨度及后继函数边界。资源归档、精灵、资源组和列表行使用现有类型；剩余 DrawToolIcon、DrawCatalog、PrepareCraftOrder 及主循环保留真实汇编。未增加填充、固定地址或子 section。四版完整所属对象和默认 ROM 匹配，统计见[进度](PROGRESS.md)。
