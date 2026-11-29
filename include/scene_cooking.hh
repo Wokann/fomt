@@ -106,7 +106,8 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 unk_2B91[15];
     u32 rucksack_capacity;
     u8 selectable_rows[3];
-    u8 selected_slots[9];
+    // One bit per slot: rucksack page 0 and refrigerator pages 1..8.
+    u8 ingredient_slot_masks[9];
     RucksackItem ingredients[8];
     u16 tilemap[32][32];
     i16 phase;
@@ -194,5 +195,8 @@ inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)
 
 
 extern "C" u8 ReadCookingIngredient(CookingSceneCore *, RucksackItem &, i32 page, i32 slot);
+
+extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
+extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
 
 #endif // SCENE_COOKING_HH

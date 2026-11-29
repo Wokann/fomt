@@ -1,3 +1,9 @@
+## 料理同种食材选择入口（2026-11-30）
+
+原func_08096FB4及func_08097114恢复为共同SelectMatchingCookingIngredients与DeselectMatchingCookingIngredients，保留两项真实入口顺序。正常C++生成352和406字节，后一函数按普通函数对齐衔接后继汇编入口，原760字节范围不变。剩余料理主体仍保留有边界的原生汇编；没有新增文件、子section、LDS条目或填充内容。
+
+两份完整对象四版通过，四版默认ROM与各自baserom逐字节及SHA-1匹配，普通待高级化各402；细节见PROGRESS.md。
+
 ## 物品说明及料理食材入口（2026-11-30）
 
 FormatMenuRucksackItemDescription 取代原 func_080CFA38 的240字节汇编。ReadCookingIngredient 取代原 func_08096EE8 的204字节跨度，由202字节 C++ 函数及正常对齐生成。料理原地区大汇编按该真实入口分成前后两段，同位置放置一份共同实现；后继汇编入口沿用既有 thumb_func_start 完成所需函数对齐。没有新的文件、section、LDS条目或填充数组。

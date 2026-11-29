@@ -1,3 +1,9 @@
+## 料理食材位图与已选条目引用（2026-11-30）
+
+SelectMatchingCookingIngredients与DeselectMatchingCookingIngredients通过真实ReadCookingIngredient读取背包／冰箱，使用现有Food、Article的种类和ID判断，按页和列读写ingredient_slot_masks。取消时通过真实ingredients数组清除相同条目，再把对应槽位传给已有ClearMenuGridCellIcon。没有把存档字段当作偏移字节访问，也没有跨成员指针算术或新增地址别名。
+
+原两处地址名入口及本文件全部调用同步为语义符号。四版料理及生命周期完整对象的真实字节、重定位和符号边界保持；编译器仅增加普通函数大小信息及后继原生入口的Thumb映射分类。正常四版默认ROM均与各自baserom逐字节及SHA-1一致，无产物修补或专属选项。
+
 ## 料理局部入口调用及背包说明引用（2026-11-30）
 
 ReadCookingIngredient 直接使用 GameStateSaveImage::farmer.rucksack 与 farm.farm_house.GetFridge()，不再把这些成员当作裸字节偏移。JP 两处 bl .Lauto_080969A4 原来直达同一函数起点，均改为 ReadCookingIngredient；原本的其他调用也使用同一正式符号。对象比较明确保留这两条新增 R_ARM_THM_CALL 记录，核对原分支目的与符号值相同，并逐字节确认其余装载内容没有变化；没有修改实际对象或ROM来掩盖差异。
