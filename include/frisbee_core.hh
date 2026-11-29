@@ -117,7 +117,8 @@ struct FrisbeeCore : HardwareContext {
     u16 background_tilemap[20][32];
     u8 unk_225A[0x22DC - 0x225A];
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD[0x23A0 - 0x22DD];
+    u8 unk_22DD[0x2334 - 0x22DD];
+    u32 interface_sprite_tile_offsets[27];
     FrisbeeTextVariables text_variables;
 };
 
