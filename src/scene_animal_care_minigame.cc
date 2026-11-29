@@ -1,3 +1,4 @@
+#include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "fomt_constants.hh"
@@ -14,6 +15,8 @@ extern "C" void func_080AF814(HarvestSpriteAnimalCareCore *);
 
 // Native implementations in physical ROM order. The owning class layout is
 // partially recovered; the individual methods still retain their instructions.
+extern HarvestSpriteMinigameOrder const gAnimalCareMinigameSpriteOrder;
+
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
@@ -712,7 +715,7 @@ asm_unified(
     "ldr r2, [r2, #0x10]\n"
     "bl _call_via_r2\n"
     "adds r0, r7, #0\n"
-    "bl func_080B09B0\n"
+    "bl ConfigureDifficulty__27HarvestSpriteAnimalCareCore\n"
     "adds r0, r7, #0\n"
     "bl ResetState__27HarvestSpriteAnimalCareCore\n"
     "adds r0, r7, #0\n"
@@ -6200,134 +6203,28 @@ extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
     }
 }
 
-asm_unified(
-    "thumb_func_start func_080B09B0\n"
-    "func_080B09B0:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x1c\n"
-    "adds r2, r0, #0\n"
-    "mov r1, sp\n"
-    "ldr r0, .Lanimal_care_11_003c\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lanimal_care_11_0040\n"
-    "adds r1, r2, r0\n"
-    "movs r3, #0x93\n"
-    "lsls r3, r3, #4\n"
-    "adds r0, r2, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sp\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lanimal_care_11_0044\n"
-    "adds r0, r2, r4\n"
-    "ldrb r1, [r0]\n"
-    "cmp r1, #2\n"
-    "bhi .Lanimal_care_11_004c\n"
-    "ldr r5, .Lanimal_care_11_0048\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0xa\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_003c: .word gUnk_080B09B0IndexValues\n"
-    ".Lanimal_care_11_0040: .word 0x934\n"
-    ".Lanimal_care_11_0044: .word 0x938\n"
-    ".Lanimal_care_11_0048: .word 0x90e\n"
-    ".Lanimal_care_11_004c:\n"
-    "subs r0, r1, #3\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lanimal_care_11_0064\n"
-    "ldr r0, .Lanimal_care_11_0060\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #0xf\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_0060: .word 0x90e\n"
-    ".Lanimal_care_11_0064:\n"
-    "subs r0, r1, #6\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lanimal_care_11_007c\n"
-    "ldr r3, .Lanimal_care_11_0078\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #0x14\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_0078: .word 0x90e\n"
-    ".Lanimal_care_11_007c:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #9\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #1\n"
-    "bhi .Lanimal_care_11_0094\n"
-    "ldr r4, .Lanimal_care_11_0090\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #0x1e\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_0090: .word 0x90e\n"
-    ".Lanimal_care_11_0094:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xb\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lanimal_care_11_00ac\n"
-    "ldr r5, .Lanimal_care_11_00a8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0x23\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_00a8: .word 0x90e\n"
-    ".Lanimal_care_11_00ac:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xe\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lanimal_care_11_00c4\n"
-    "ldr r0, .Lanimal_care_11_00c0\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #0x2d\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_00c0: .word 0x90e\n"
-    ".Lanimal_care_11_00c4:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0x11\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lanimal_care_11_00dc\n"
-    "ldr r3, .Lanimal_care_11_00d8\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #0x37\n"
-    "b .Lanimal_care_11_00e2\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_00d8: .word 0x90e\n"
-    ".Lanimal_care_11_00dc:\n"
-    "ldr r4, .Lanimal_care_11_00ec\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #0x3c\n"
-    ".Lanimal_care_11_00e2:\n"
-    "strb r0, [r1]\n"
-    "add sp, #0x1c\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_11_00ec: .word 0x90e\n"
-    "\n"
-);
+void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
+{
+    HarvestSpriteMinigameOrder order = gAnimalCareMinigameSpriteOrder;
+    unk_934 = order.indices[sprite_variant];
+    if (experience <= 2)
+        unk_90E = 10;
+    else if (experience >= 3 && experience <= 5)
+        unk_90E = 15;
+    else if (experience >= 6 && experience <= 8)
+        unk_90E = 20;
+    else if (experience >= 9 && experience <= 10)
+        unk_90E = 30;
+    else if (experience >= 11 && experience <= 13)
+        unk_90E = 35;
+    else if (experience >= 14 && experience <= 16)
+        unk_90E = 45;
+    else if (experience >= 17 && experience <= 19)
+        unk_90E = 55;
+    else
+        unk_90E = 60;
+}
+
 
 void HarvestSpriteAnimalCareCore::ResetState()
 {
@@ -12548,8 +12445,8 @@ u32 const gUnk_080AE894LayoutValues[10] = {
 
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_1.cc)
 
-u32 const gUnk_080B09B0IndexValues[7] = {
-    4, 0, 1, 6, 3, 2, 5,
+HarvestSpriteMinigameOrder const gAnimalCareMinigameSpriteOrder = {
+    { 4, 0, 1, 6, 3, 2, 5 },
 };
 
 u32 const gUnk_080B0BB8FirstValues[5] = {

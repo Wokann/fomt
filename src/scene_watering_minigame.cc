@@ -1,3 +1,4 @@
+#include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "scene_watering_minigame.hh"
@@ -8,6 +9,8 @@
 #include "hardware_dma.hh"
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
+
+extern HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder;
 
 asm_unified(
     ".text\n"
@@ -657,7 +660,7 @@ asm_unified(
     "ldr r2, [r2, #0x10]\n"
     "bl _call_via_r2\n"
     "adds r0, r7, #0\n"
-    "bl func_080C3B18\n"
+    "bl ConfigureDifficulty__25HarvestSpriteWateringCore\n"
     "adds r0, r7, #0\n"
     "bl ResetState__25HarvestSpriteWateringCore\n"
     "adds r0, r7, #0\n"
@@ -6986,145 +6989,31 @@ asm_unified(
     ".Lwatering_08_0230: .word 0x818\n"
 #endif
     "\n"
-    "thumb_func_start func_080C3B18\n"
-    "func_080C3B18:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x1c\n"
-    "adds r2, r0, #0\n"
-    "mov r1, sp\n"
-    "ldr r0, .Lwatering_09_0040\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lwatering_09_0044\n"
-    "adds r1, r2, r0\n"
-    "movs r3, #0x98\n"
-    "lsls r3, r3, #4\n"
-    "adds r0, r2, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sp\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lwatering_09_0048\n"
-    "adds r0, r2, r4\n"
-    "ldrb r1, [r0]\n"
-    "cmp r1, #2\n"
-    "bhi .Lwatering_09_004c\n"
-    "movs r5, #0x8b\n"
-    "lsls r5, r5, #4\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "b .Lwatering_09_00d4\n"
-    ".align 2, 0\n"
-    ".Lwatering_09_0040: .word gUnk_080C3B18IndexValues\n"
-    ".Lwatering_09_0044: .word 0x984\n"
-    ".Lwatering_09_0048: .word 0x988\n"
-    ".Lwatering_09_004c:\n"
-    "subs r0, r1, #3\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lwatering_09_0060\n"
-    "movs r0, #0x8b\n"
-    "lsls r0, r0, #4\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #1\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_0060:\n"
-    "subs r0, r1, #6\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lwatering_09_0074\n"
-    "movs r3, #0x8b\n"
-    "lsls r3, r3, #4\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #2\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_0074:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #9\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #1\n"
-    "bhi .Lwatering_09_008a\n"
-    "movs r4, #0x8b\n"
-    "lsls r4, r4, #4\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #3\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_008a:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xb\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lwatering_09_00a0\n"
-    "movs r5, #0x8b\n"
-    "lsls r5, r5, #4\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #4\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_00a0:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xe\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lwatering_09_00b6\n"
-    "movs r0, #0x8b\n"
-    "lsls r0, r0, #4\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #5\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_00b6:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0x11\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lwatering_09_00cc\n"
-    "movs r3, #0x8b\n"
-    "lsls r3, r3, #4\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #6\n"
-    "b .Lwatering_09_00d4\n"
-    ".Lwatering_09_00cc:\n"
-    "movs r4, #0x8b\n"
-    "lsls r4, r4, #4\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #7\n"
-    ".Lwatering_09_00d4:\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lwatering_09_00f8\n"
-    "movs r5, #0x8b\n"
-    "lsls r5, r5, #4\n"
-    "adds r0, r2, r5\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r1\n"
-    "ldrb r1, [r0, #1]\n"
-    "lsls r0, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "ldr r3, .Lwatering_09_00fc\n"
-    "adds r1, r2, r3\n"
-    "strb r0, [r1]\n"
-    "add sp, #0x1c\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_09_00f8: .word gUnk_080C3B18Values\n"
-    ".Lwatering_09_00fc: .word 0x97c\n"
-    "\n"
 );
+
+void HarvestSpriteWateringCore::ConfigureDifficulty()
+{
+    HarvestSpriteMinigameOrder order = gWateringMinigameSpriteOrder;
+    unk_984 = order.indices[sprite_variant];
+    if (experience <= 2)
+        unk_8B0 = 0;
+    else if (experience >= 3 && experience <= 5)
+        unk_8B0 = 1;
+    else if (experience >= 6 && experience <= 8)
+        unk_8B0 = 2;
+    else if (experience >= 9 && experience <= 10)
+        unk_8B0 = 3;
+    else if (experience >= 11 && experience <= 13)
+        unk_8B0 = 4;
+    else if (experience >= 14 && experience <= 16)
+        unk_8B0 = 5;
+    else if (experience >= 17 && experience <= 19)
+        unk_8B0 = 6;
+    else
+        unk_8B0 = 7;
+    unk_97C = gWateringMinigameDifficulties[unk_8B0].plant_count * 3;
+}
+
 
 void HarvestSpriteWateringCore::ResetState()
 {
@@ -10492,7 +10381,7 @@ asm_unified(
     ".Lwatering_13_016c: .word 0x8b5\n"
     ".Lwatering_13_0170: .word 0x8bc\n"
     ".Lwatering_13_0174: .word 0x8c4\n"
-    ".Lwatering_13_0178: .word gUnk_080C3B18Values\n"
+    ".Lwatering_13_0178: .word gWateringMinigameDifficulties\n"
     ".Lwatering_13_017c: .word 0x904\n"
     ".Lwatering_13_0180: .word 0x8c8\n"
     ".Lwatering_13_0184: .word 0x8ca\n"
@@ -15728,7 +15617,7 @@ asm_unified(
     ".Lwatering_18_03d4: .word 0x8bc\n"
     ".Lwatering_18_03d8: .word 0x8c4\n"
     ".Lwatering_18_03dc: .word 0x97f\n"
-    ".Lwatering_18_03e0: .word gUnk_080C3B18Values\n"
+    ".Lwatering_18_03e0: .word gWateringMinigameDifficulties\n"
     ".Lwatering_18_03e4: .word 0x89c\n"
     ".Lwatering_18_03e8: .word 0x818\n"
     ".Lwatering_18_03ec:\n"
@@ -16091,17 +15980,21 @@ SceneTransitionOwner HarvestSpriteWateringUiScene::Run()
     return core->Run();
 }
 
-u16 const gUnk_080C3B18Values[8][2] ALIGN(4) = {
-        { 0x033C, 0x0078 }, { 0x043C, 0x0078 },
-        { 0x0532, 0x005A }, { 0x0632, 0x005A },
-        { 0x0728, 0x003C }, { 0x0828, 0x003C },
-        { 0x091E, 0x001E }, { 0x0A1E, 0x001E },
-    };
+WateringMinigameDifficulty const gWateringMinigameDifficulties[8] ALIGN(4) = {
+    { 60,  3, 120 },
+    { 60,  4, 120 },
+    { 50,  5,  90 },
+    { 50,  6,  90 },
+    { 40,  7,  60 },
+    { 40,  8,  60 },
+    { 30,  9,  30 },
+    { 30, 10,  30 },
+};
 
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_1.cc)
 
-u32 const gUnk_080C3B18IndexValues[7] = {
-        4, 0, 1, 6, 3, 2, 5,
+HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder = {
+    { 4, 0, 1, 6, 3, 2, 5 },
 };
 
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)

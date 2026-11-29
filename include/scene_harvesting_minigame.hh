@@ -74,6 +74,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     void TogglePause();
     void UpdateHarvestCompletion();
     void ResetState();
+    void ConfigureDifficulty();
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
@@ -113,7 +114,8 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 unk_5FD;
     u8 harvested_count;
     u8 mistake_count;
-    u8 unk_600[4];
+    u8 unk_600;
+    u8 unk_601[3];
     u32 unk_604;
     u8 unk_608;
     u8 action_active;
@@ -135,7 +137,6 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
 // The UI methods below still have native implementations with these actual ABIs.
 
 extern char const gText_HarvestSpriteHarvesting_Zero[];
-extern u32 const gUnk_080BE954Values[7];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_Yes[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_No[];

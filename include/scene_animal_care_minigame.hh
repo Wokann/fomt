@@ -85,6 +85,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     void RunInstructions();
     void WaitForStart();
     void ResetState();
+    void ConfigureDifficulty();
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
@@ -142,7 +143,8 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 unk_90B;
     u8 unk_90C;
     u8 unk_90D;
-    u8 unk_90E[2];
+    u8 unk_90E;
+    u8 unk_90F;
     u32 unk_910;
     u8 unk_914;               /* +0x914 */
     u8 unk_915[5];            /* +0x915, set to 1 per slot */
@@ -162,7 +164,6 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
 extern u32 const gUnk_080AE894InitialValues[5];
 extern u32 const gUnk_080AE894LayoutValues[10];
 extern char const gText_HarvestSpriteAnimalCare_Zero[];
-extern u32 const gUnk_080B09B0IndexValues[7];
 extern u32 const gUnk_080B0BB8FirstValues[5];
 extern u32 const gUnk_080B0BB8SecondValues[5];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];

@@ -4,6 +4,10 @@
 #include "scene.hh"
 #include "fomt_constants.hh"
 
+struct HarvestSpriteMinigameOrder {
+    u32 indices[7];
+};
+
 struct GameStateSaveImage;
 #pragma interface "scene_minigames_lifetimes.cc"
 

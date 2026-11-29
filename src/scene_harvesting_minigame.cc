@@ -1,3 +1,4 @@
+#include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "scene_harvesting_minigame.hh"
@@ -11,6 +12,8 @@
 #include "hardware_display_state.hh"
 
 extern "C" void func_080BDF40(HarvestSpriteHarvestingCore *);
+
+extern HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder;
 
 asm_unified(
     ".text\n"
@@ -485,7 +488,7 @@ asm_unified(
     "ldr r2, [r2, #0x10]\n"
     "bl _call_via_r2\n"
     "adds r0, r7, #0\n"
-    "bl func_080BE954\n"
+    "bl ConfigureDifficulty__27HarvestSpriteHarvestingCore\n"
     "adds r0, r7, #0\n"
     "bl ResetState__27HarvestSpriteHarvestingCore\n"
     "adds r0, r7, #0\n"
@@ -4966,127 +4969,30 @@ asm_unified(
     ".Lharvesting_08_0228: .word 0x5ac\n"
 #endif
     "\n"
-    "thumb_func_start func_080BE954\n"
-    "func_080BE954:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x1c\n"
-    "adds r2, r0, #0\n"
-    "mov r1, sp\n"
-    "ldr r0, .Lharvesting_09_0040\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldm r0!, {r3, r4, r5}\n"
-    "stm r1!, {r3, r4, r5}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "movs r0, #0xc3\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r2, r0\n"
-    "ldr r3, .Lharvesting_09_0044\n"
-    "adds r0, r2, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sp\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lharvesting_09_0048\n"
-    "adds r0, r2, r4\n"
-    "ldrb r1, [r0]\n"
-    "cmp r1, #2\n"
-    "bhi .Lharvesting_09_004c\n"
-    "movs r5, #0xc0\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #2\n"
-    "b .Lharvesting_09_00d4\n"
-    ".align 2, 0\n"
-    ".Lharvesting_09_0040: .word gUnk_080BE954Values\n"
-    ".Lharvesting_09_0044: .word 0x614\n"
-    ".Lharvesting_09_0048: .word 0x61c\n"
-    ".Lharvesting_09_004c:\n"
-    "subs r0, r1, #3\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lharvesting_09_0060\n"
-    "movs r0, #0xc0\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #3\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_0060:\n"
-    "subs r0, r1, #6\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lharvesting_09_0074\n"
-    "movs r3, #0xc0\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #4\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_0074:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #9\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #1\n"
-    "bhi .Lharvesting_09_008a\n"
-    "movs r4, #0xc0\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #5\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_008a:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xb\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lharvesting_09_00a0\n"
-    "movs r5, #0xc0\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #7\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_00a0:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0xe\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lharvesting_09_00b6\n"
-    "movs r0, #0xc0\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r2, r0\n"
-    "movs r0, #9\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_00b6:\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0x11\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #2\n"
-    "bhi .Lharvesting_09_00cc\n"
-    "movs r3, #0xc0\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r2, r3\n"
-    "movs r0, #0xa\n"
-    "b .Lharvesting_09_00d4\n"
-    ".Lharvesting_09_00cc:\n"
-    "movs r4, #0xc0\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #0xb\n"
-    ".Lharvesting_09_00d4:\n"
-    "strb r0, [r1]\n"
-    "add sp, #0x1c\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    "\n"
 );
+
+void HarvestSpriteHarvestingCore::ConfigureDifficulty()
+{
+    HarvestSpriteMinigameOrder order = gHarvestingMinigameSpriteOrder;
+    unk_618 = order.indices[sprite_variant];
+    if (experience <= 2)
+        unk_600 = 2;
+    else if (experience >= 3 && experience <= 5)
+        unk_600 = 3;
+    else if (experience >= 6 && experience <= 8)
+        unk_600 = 4;
+    else if (experience >= 9 && experience <= 10)
+        unk_600 = 5;
+    else if (experience >= 11 && experience <= 13)
+        unk_600 = 7;
+    else if (experience >= 14 && experience <= 16)
+        unk_600 = 9;
+    else if (experience >= 17 && experience <= 19)
+        unk_600 = 10;
+    else
+        unk_600 = 11;
+}
+
 
 void HarvestSpriteHarvestingCore::ResetState()
 {
@@ -9610,8 +9516,8 @@ SceneTransitionOwner HarvestSpriteHarvestingUiScene::Run()
 
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_1.cc)
 
-u32 const gUnk_080BE954Values[7] = {
-        4, 0, 1, 6, 3, 2, 5,
+HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder = {
+    { 4, 0, 1, 6, 3, 2, 5 },
 };
 
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)

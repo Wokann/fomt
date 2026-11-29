@@ -117,6 +117,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameCellPosition GetCellPosition(u8 index);
     void TogglePause();
     void ResetState();
+    void ConfigureDifficulty();
     void UpdateDirection();
 
     // Four-by-two tile buffers: one timer and the result rows.
@@ -200,9 +201,13 @@ struct HarvestSpriteWateringCore : HardwareContext {
 
 // The UI methods below still have native implementations with these actual ABIs.
 
-extern u16 const gUnk_080C3B18Values[8][2];
+struct WateringMinigameDifficulty {
+    u8 unk_00;
+    u8 plant_count;
+    u16 unk_02;
+};
+extern WateringMinigameDifficulty const gWateringMinigameDifficulties[8];
 extern char const gText_HarvestSpriteWatering_Zero[];
-extern u32 const gUnk_080C3B18IndexValues[7];
 extern char const gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Yes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_No[];
