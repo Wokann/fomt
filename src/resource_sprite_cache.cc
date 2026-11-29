@@ -873,56 +873,40 @@ asm_unified(
     ".L080E2DC0: .word 0xFFFFFC00\n"
     ".L080E2DC4: .word 0xFFFF0FFF\n"
     "\n"
-    "\tthumb_func_start ConstructResourceSpriteRendererStorage\n"
-    "ConstructResourceSpriteRendererStorage: \n"
-    "\tpush {r4, r5, r6, lr}\n"
-    "\tsub sp, #0x10\n"
-    "\tadds r6, r0, #0\n"
-    "\tbl InitializeObjTilePoolOwner\n"
-    "\tadds r4, r6, #4\n"
-    "\tmovs r5, #0\n"
-    "\tstr r5, [r4, #4]\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2DE8\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    ".L080E2DE8:\n"
-    "\tstr r0, [r4, #4]\n"
-    "\tstr r5, [r4, #8]\n"
-    "\tstr r5, [r4, #0xc]\n"
-    "\tstrb r5, [r0]\n"
-    "\tstr r5, [r0, #4]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #8]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #0xc]\n"
-    "\tadds r0, r6, #0\n"
-    "\tadds r0, #0x14\n"
-    "\tbl ConstructObjPalettePoolOwner\n"
-    "\tadds r4, r6, #0\n"
-    "\tadds r4, #0x18\n"
-    "\tstr r5, [r4, #4]\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080E2E18\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    ".L080E2E18:\n"
-    "\tstr r0, [r4, #4]\n"
-    "\tstr r5, [r4, #8]\n"
-    "\tstr r5, [r4, #0xc]\n"
-    "\tstrb r5, [r0]\n"
-    "\tstr r5, [r0, #4]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #8]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #0xc]\n"
-    "\tadds r0, r6, #0\n"
-    "\tadd sp, #0x10\n"
-    "\tpop {r4, r5, r6}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
+
 );
+
+inline ResourceSpriteTileCache::ResourceSpriteTileCache(Allocator const & input)
+    : allocator(NodeAllocator(input)), header(nullptr)
+{
+    ResourceSpriteTileNode * node = static_cast<ResourceSpriteTileNode *>(malloc(sizeof(ResourceSpriteTileNode)));
+    if (node == nullptr)
+        node = static_cast<ResourceSpriteTileNode *>(RetryMemoryAllocation(sizeof(ResourceSpriteTileNode)));
+    header = node;
+    count = 0;
+    unk_0C = 0;
+    node->black = false;
+    node->parent = nullptr;
+    ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->left) = header;
+    ResourceSpriteCacheLink<ResourceSpriteTileNode>(header->right) = header;
+}
+
+inline ResourceSpritePaletteCache::ResourceSpritePaletteCache(Allocator const & input)
+    : allocator(NodeAllocator(input)), header(nullptr)
+{
+    ResourceSpritePaletteNode * node = static_cast<ResourceSpritePaletteNode *>(malloc(sizeof(ResourceSpritePaletteNode)));
+    if (node == nullptr)
+        node = static_cast<ResourceSpritePaletteNode *>(RetryMemoryAllocation(sizeof(ResourceSpritePaletteNode)));
+    header = node;
+    count = 0;
+    unk_0C = 0;
+    node->black = false;
+    node->parent = nullptr;
+    ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->left) = header;
+    ResourceSpriteCacheLink<ResourceSpritePaletteNode>(header->right) = header;
+}
+
+ResourceSpriteRendererStorage::ResourceSpriteRendererStorage()
+    : tiles(), tile_cache(), palettes(), palette_cache()
+{
+}

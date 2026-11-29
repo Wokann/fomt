@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "resource_archive.hh"
 #include "red_black_tree.hh"
+#include "allocation_failure.hh"
 #include "obj_tile_pool.hh"
 #include "obj_palette_pool.hh"
 
@@ -50,17 +51,27 @@ static inline Node *& ResourceSpriteCacheLink(RedBlackTreeNode *& link)
     return reinterpret_cast<Node *&>(link);
 }
 
+template <class T>
+struct ResourceSpriteCacheAllocator {
+    ResourceSpriteCacheAllocator() {}
+    ResourceSpriteCacheAllocator(ResourceSpriteCacheAllocator const &) {}
+    template <class U>
+    ResourceSpriteCacheAllocator(ResourceSpriteCacheAllocator<U> const &) {}
+};
+
 struct ResourceSpriteTileIterator;
 struct ResourceSpritePaletteIterator;
 
-// A separately allocated header node owns the root/first/last links. The
-// two surrounding scalar fields remain unnamed; native setup initializes
-// +0x0C but does not initialize +0x00.
+// Each tree owns its sentinel through a stateless node allocator.
+// The final initialized word still has an unknown role.
 struct ResourceSpriteTileCache {
+    typedef ResourceSpriteCacheAllocator<ResourceSpriteTileStoredEntry> Allocator;
+    typedef ResourceSpriteCacheAllocator<ResourceSpriteTileNode> NodeAllocator;
+    inline ResourceSpriteTileCache(Allocator const & input = Allocator());
     inline ~ResourceSpriteTileCache();
     inline ResourceSpriteTileIterator Begin();
     inline ResourceSpriteTileIterator End();
-    u32 unk_00;
+    NodeAllocator allocator;
     ResourceSpriteTileNode * header;
     u32 count;
     u32 unk_0C;
@@ -69,10 +80,13 @@ struct ResourceSpriteTileCache {
 };
 
 struct ResourceSpritePaletteCache {
+    typedef ResourceSpriteCacheAllocator<ResourceSpritePaletteStoredEntry> Allocator;
+    typedef ResourceSpriteCacheAllocator<ResourceSpritePaletteNode> NodeAllocator;
+    inline ResourceSpritePaletteCache(Allocator const & input = Allocator());
     inline ~ResourceSpritePaletteCache();
     inline ResourceSpritePaletteIterator Begin();
     inline ResourceSpritePaletteIterator End();
-    u32 unk_00;
+    NodeAllocator allocator;
     ResourceSpritePaletteNode * header;
     u32 count;
     u32 unk_0C;
