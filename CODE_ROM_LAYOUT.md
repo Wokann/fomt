@@ -1,3 +1,7 @@
+## 铁匠铺结果页的物品与说明入口（2026-11-29）
+
+BlacksmithShopResultSceneCore 的 DrawItems、UpdateDescription 以正常 C++ 生成，保留原 492、304 字节跨度和全部后继内容边界。剩余 DrawTools 及场景主循环仍为真实汇编；原汇编宏和指令状态按实际需要保留，未添加填充、子 section 或链接规则。四版完整对象及默认完整 ROM 匹配，统计见[进度](PROGRESS.md)。
+
 ## 共用矿洞坐标查询（2026-11-29）
 
 TryGetMineCellAtLocation 的两套地区汇编替换为同一份 C++。260 字节原生跨度及所有后继内容位置保持。成功写入四个 u16：锚点图块 x/y、逻辑单元列/行；不改变失败分支的输出内容。通过完整所属对象及四版默认 ROM 对照，统计见[进度](PROGRESS.md)。

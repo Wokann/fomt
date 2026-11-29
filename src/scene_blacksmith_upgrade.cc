@@ -1,6 +1,8 @@
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_blacksmith_upgrade.hh"
+#include "game_state.hh"
+#include "game_menu_panels.hh"
 
 asm_unified(
     ".text\n"
@@ -121,398 +123,117 @@ asm_unified(
     ".Lblacksmith_upgrade_2_00c4: .word gUnk_086678A0\n"
 #endif
     "\n"
-    "thumb_func_start DrawItems__29BlacksmithShopResultSceneCoreUi\n"
-    "DrawItems__29BlacksmithShopResultSceneCoreUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r5, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "movs r6, #0\n"
-    "cmp r6, r7\n"
-    "bhs .Lblacksmith_upgrade_3_008a\n"
-    ".Lblacksmith_upgrade_3_000e:\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r5, r1\n"
-    "ldr r0, [r0]\n"
-    "adds r1, r6, #0\n"
-    "bl GetItemAt__8RucksackUi\n"
-    "ldr r0, [r0]\n"
-    "str r0, [sp, #4]\n"
-    "add r0, sp, #4\n"
-    "bl IsEmpty__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_3_0084\n"
-    "movs r4, #0\n"
-    "add r0, sp, #4\n"
-    "bl GetKind__C12RucksackItem\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_003e\n"
-    "cmp r0, #1\n"
-    "beq .Lblacksmith_upgrade_3_0050\n"
-    "b .Lblacksmith_upgrade_3_0064\n"
-    ".Lblacksmith_upgrade_3_003e:\n"
-    "add r4, sp, #8\n"
-    "adds r0, r4, #0\n"
-    "add r1, sp, #4\n"
-    "bl GetFood__C12RucksackItem\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C4Food\n"
-    "b .Lblacksmith_upgrade_3_0060\n"
-    ".Lblacksmith_upgrade_3_0050:\n"
-    "add r0, sp, #4\n"
-    "bl GetArticle__C12RucksackItem\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0xc\n"
-    "strb r1, [r0]\n"
-    "bl GetIconId__C7Article\n"
-    ".Lblacksmith_upgrade_3_0060:\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r4, r0, #0x10\n"
-    ".Lblacksmith_upgrade_3_0064:\n"
-    "add r0, sp, #4\n"
-    "bl IsWrapped__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_0074\n"
-    "movs r4, #0xb0\n"
-    "lsls r4, r4, #1\n"
-    ".Lblacksmith_upgrade_3_0074:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "movs r1, #1\n"
-    "str r1, [sp]\n"
-    "adds r1, r6, #0\n"
-    "ldr r2, .Lblacksmith_upgrade_3_00b4\n"
-    "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
-    ".Lblacksmith_upgrade_3_0084:\n"
-    "adds r6, #1\n"
-    "cmp r6, r7\n"
-    "blo .Lblacksmith_upgrade_3_000e\n"
-    ".Lblacksmith_upgrade_3_008a:\n"
-    "movs r2, #0x80\n"
-    "lsls r2, r2, #1\n"
-    "adds r4, r5, r2\n"
-    "ldr r0, [r4]\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_009e\n"
-    "b .Lblacksmith_upgrade_3_01e0\n"
-    ".Lblacksmith_upgrade_3_009e:\n"
-    "ldr r0, [r4]\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #5\n"
-    "bls .Lblacksmith_upgrade_3_00aa\n"
-    "b .Lblacksmith_upgrade_3_01e0\n"
-    ".Lblacksmith_upgrade_3_00aa:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lblacksmith_upgrade_3_00b8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_upgrade_3_00b4: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_upgrade_3_00b4: .word gUnk_086678A0\n"
-#endif
-    ".Lblacksmith_upgrade_3_00b8: .word .Lblacksmith_upgrade_3_00bc\n"
-    ".Lblacksmith_upgrade_3_00bc: .word .Lblacksmith_upgrade_3_00d4\n"
-    ".word .Lblacksmith_upgrade_3_0110\n"
-    ".word .Lblacksmith_upgrade_3_0150\n"
-    ".word .Lblacksmith_upgrade_3_0184\n"
-    ".word .Lblacksmith_upgrade_3_01d4\n"
-    ".word .Lblacksmith_upgrade_3_01e0\n"
-    ".Lblacksmith_upgrade_3_00d4:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #1\n"
-    "adds r4, r5, r0\n"
-    "ldr r1, [r4]\n"
-    "add r0, sp, #4\n"
-    "bl func_0800F20C\n"
-    "add r0, sp, #4\n"
-    "bl GetIconId__C4Food\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r6, r0, #0x10\n"
-    "ldr r1, [r4]\n"
-    "add r0, sp, #4\n"
-    "bl func_0800F294\n"
-    "add r0, sp, #4\n"
-    "bl IsWrapped__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_0104\n"
-    "movs r6, #0xb0\n"
-    "lsls r6, r6, #1\n"
-    ".Lblacksmith_upgrade_3_0104:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_010c\n"
-    "adds r2, r6, #0\n"
-    "b .Lblacksmith_upgrade_3_01c2\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_upgrade_3_010c: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_upgrade_3_010c: .word gUnk_086678A0\n"
-#endif
-    ".Lblacksmith_upgrade_3_0110:\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "adds r4, r5, r1\n"
-    "ldr r0, [r4]\n"
-    "bl GetArticle__C8HeldItem\n"
-    "adds r1, r0, #0\n"
-    "mov r0, sp\n"
-    "adds r0, #0xd\n"
-    "strb r1, [r0]\n"
-    "bl GetIconId__C7Article\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r6, r0, #0x10\n"
-    "ldr r1, [r4]\n"
-    "add r0, sp, #4\n"
-    "bl func_0800F294\n"
-    "add r0, sp, #4\n"
-    "bl IsWrapped__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_0144\n"
-    "movs r6, #0xb0\n"
-    "lsls r6, r6, #1\n"
-    ".Lblacksmith_upgrade_3_0144:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_014c\n"
-    "adds r2, r6, #0\n"
-    "b .Lblacksmith_upgrade_3_01c2\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_upgrade_3_014c: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_upgrade_3_014c: .word gUnk_086678A0\n"
-#endif
-    ".Lblacksmith_upgrade_3_0150:\n"
-    "ldr r0, [r5, #8]\n"
-    "ldr r2, .Lblacksmith_upgrade_3_0168\n"
-    "adds r0, r0, r2\n"
-    "bl GetGrowthStage__C3Dog\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_3_0174\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_016c\n"
-    "ldr r2, .Lblacksmith_upgrade_3_0170\n"
-    "b .Lblacksmith_upgrade_3_01c2\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_upgrade_3_0168: .word 0x1c70\n"
-    ".Lblacksmith_upgrade_3_016c: .word gActorIndexedResourceArchive\n"
-    ".Lblacksmith_upgrade_3_0170: .word 0x3da\n"
-    ".Lblacksmith_upgrade_3_0174:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_0180\n"
-    "movs r2, #0xdd\n"
-    "lsls r2, r2, #2\n"
-    "b .Lblacksmith_upgrade_3_01c2\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_upgrade_3_0180: .word gActorIndexedResourceArchive\n"
-    ".Lblacksmith_upgrade_3_0184:\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r5, r1\n"
-    "ldr r0, [r0]\n"
-    "bl GetHeldChickenSlot\n"
-    "adds r1, r0, #0\n"
-    "ldr r0, [r5, #8]\n"
-    "movs r2, #0x82\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r0, r2\n"
-    "bl GetChicken__4CoopUi\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_3_01e0\n"
-    "bl GetGrowthStage__C7Chicken\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_3_01bc\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_01b4\n"
-    "ldr r2, .Lblacksmith_upgrade_3_01b8\n"
-    "b .Lblacksmith_upgrade_3_01c2\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_upgrade_3_01b4: .word gActorIndexedResourceArchive\n"
-    ".Lblacksmith_upgrade_3_01b8: .word 0x73d\n"
-    ".Lblacksmith_upgrade_3_01bc:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_01cc\n"
-    "ldr r2, .Lblacksmith_upgrade_3_01d0\n"
-    ".Lblacksmith_upgrade_3_01c2:\n"
-    "movs r3, #1\n"
-    "bl func_080CCE58\n"
-    "b .Lblacksmith_upgrade_3_01e0\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_upgrade_3_01cc: .word gActorIndexedResourceArchive\n"
-    ".Lblacksmith_upgrade_3_01d0: .word 0x734\n"
-    ".Lblacksmith_upgrade_3_01d4:\n"
-    "ldr r0, [r5, #0x7c]\n"
-    "ldr r1, .Lblacksmith_upgrade_3_01e8\n"
-    "movs r2, #0x35\n"
-    "movs r3, #1\n"
-    "bl func_080CCE58\n"
-    ".Lblacksmith_upgrade_3_01e0:\n"
-    "add sp, #0x10\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_upgrade_3_01e8: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_upgrade_3_01e8: .word gUnk_086678A0\n"
-#endif
-    "\n"
-    "thumb_func_start UpdateDescription__29BlacksmithShopResultSceneCorei\n"
-    "UpdateDescription__29BlacksmithShopResultSceneCorei:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0xc\n"
-    "adds r6, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "adds r5, r6, #0\n"
-    "adds r5, #0x98\n"
-    "mov r1, r8\n"
-    "strb r1, [r5]\n"
-    "cmp r7, #0\n"
-    "beq .Lblacksmith_upgrade_4_004e\n"
-    "cmp r7, #9\n"
-    "beq .Lblacksmith_upgrade_4_0074\n"
-    "cmp r7, #8\n"
-    "bgt .Lblacksmith_upgrade_4_00c2\n"
-    "movs r0, #0x82\n"
-    "lsls r0, r0, #1\n"
-    "adds r0, r0, r6\n"
-    "mov sb, r0\n"
-    "ldr r4, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #0\n"
-    "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetToolAt__8RucksackUi\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_4_00fa\n"
-    "b .Lblacksmith_upgrade_4_0092\n"
-    ".Lblacksmith_upgrade_4_004e:\n"
-    "adds r4, r6, #0\n"
-    "adds r4, #0xfc\n"
-    "ldr r0, [r4]\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_4_00fa\n"
-    "ldr r0, [r4]\n"
-    "bl GetTool__C9ToolStack\n"
-    "add r2, sp, #8\n"
-    "strb r0, [r2]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "movs r3, #1\n"
-    "bl FormatMenuToolDescription\n"
-    "b .Lblacksmith_upgrade_4_00f8\n"
-    ".Lblacksmith_upgrade_4_0074:\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "adds r4, r6, r1\n"
-    "ldr r0, [r4]\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_4_00fa\n"
-    "ldr r2, [r4]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "bl FormatMenuHeldItemDescription\n"
-    "b .Lblacksmith_upgrade_4_00f8\n"
-    ".Lblacksmith_upgrade_4_0092:\n"
-    "adds r5, r6, #0\n"
-    "adds r5, #0x98\n"
-    "mov r0, sb\n"
-    "ldr r4, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #0\n"
-    "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetToolAt__8RucksackUi\n"
-    "bl GetTool__C9ToolStack\n"
-    "mov r2, sp\n"
-    "adds r2, #9\n"
-    "strb r0, [r2]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "movs r3, #0\n"
-    "bl FormatMenuToolDescription\n"
-    "b .Lblacksmith_upgrade_4_00f8\n"
-    ".Lblacksmith_upgrade_4_00c2:\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r6, r1\n"
-    "ldr r4, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #0\n"
-    "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetItemAt__8RucksackUi\n"
-    "ldr r0, [r0]\n"
-    "str r0, [sp]\n"
-    "mov r0, sp\n"
-    "bl IsEmpty__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_upgrade_4_00fa\n"
-    "ldr r2, [sp]\n"
-    "str r2, [sp, #4]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_080CFA38\n"
-    ".Lblacksmith_upgrade_4_00f8:\n"
-    "mov r8, r0\n"
-    ".Lblacksmith_upgrade_4_00fa:\n"
-    "mov r0, r8\n"
-    "cmp r0, #0\n"
-    "beq .Lblacksmith_upgrade_4_0110\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x80\n"
-    "mov r1, r8\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl func_08050DC8\n"
-    "b .Lblacksmith_upgrade_4_011e\n"
-    ".Lblacksmith_upgrade_4_0110:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x80\n"
-    "ldr r1, .Lblacksmith_upgrade_4_012c\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl func_08050DC8\n"
-    ".Lblacksmith_upgrade_4_011e:\n"
-    "add sp, #0xc\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_upgrade_4_012c: .word gText_BlacksmithUpgrade_EmptyDescription\n"
-    "\n"
 );
+
+void BlacksmithShopResultSceneCore::DrawItems(u32 count)
+{
+    for (u32 slot = 0; slot < count; ++slot) {
+        RucksackItem item = rucksack->GetItemAt(slot);
+        if (!item.IsEmpty()) {
+            u16 icon = 0;
+            switch (item.GetKind()) {
+            case RucksackItem::KIND_FOOD:
+                icon = item.GetFood().GetIconId();
+                break;
+            case RucksackItem::KIND_ARTICLE:
+                icon = item.GetArticle().GetIconId();
+                break;
+            }
+            if (item.IsWrapped())
+                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+#if defined(REGION_JP)
+            func_080CC728(right_panel.value, slot, gUnk_083ED9FC, icon, 1);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+            func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, 1);
+#endif
+        }
+    }
+    if (IsHeldItemEmpty(held_item))
+        return;
+    switch (held_item->GetKind()) {
+    case HeldItem::KIND_FOOD: {
+        u16 icon = func_0800F20C(held_item).GetIconId();
+        if (func_0800F294(held_item).IsWrapped())
+            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+#if defined(REGION_JP)
+        func_080CCE58(right_panel.value, gUnk_083ED9FC, icon, 1);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        func_080CCE58(right_panel.value, gUnk_086678A0, icon, 1);
+#endif
+        break;
+    }
+    case HeldItem::KIND_ARTICLE: {
+        u16 icon = held_item->GetArticle().GetIconId();
+        if (func_0800F294(held_item).IsWrapped())
+            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+#if defined(REGION_JP)
+        func_080CCE58(right_panel.value, gUnk_083ED9FC, icon, 1);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        func_080CCE58(right_panel.value, gUnk_086678A0, icon, 1);
+#endif
+        break;
+    }
+    case HeldItem::KIND_DOG:
+        if (save->dog.GetGrowthStage() == Dog::STAGE_0)
+            func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+        else
+            func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+        break;
+    case HeldItem::KIND_CHICKEN: {
+        u32 slot = GetHeldChickenSlot(held_item);
+        Chicken * chicken = save->farm.coop.GetChicken(slot);
+        if (chicken) {
+            if (chicken->GetGrowthStage() == Chicken::STAGE_0)
+                func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+            else
+                func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
+        }
+        break;
+    }
+    case HeldItem::KIND_BASKET:
+#if defined(REGION_JP)
+        func_080CCE58(right_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        func_080CCE58(right_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
+#endif
+        break;
+    case HeldItem::KIND_ACTOR_GRAPHIC:
+        break;
+    }
+}
+
+
+void BlacksmithShopResultSceneCore::UpdateDescription(i32 selection)
+{
+    char const * text = nullptr;
+    item_description[0] = '\0';
+    switch (selection) {
+    case 0:
+        if (!held_tool->IsEmpty())
+            text = FormatMenuToolDescription(this, item_description, held_tool->GetTool(), 1);
+        break;
+    case 9:
+        if (!IsHeldItemEmpty(held_item))
+            text = FormatMenuHeldItemDescription(this, item_description, held_item);
+        break;
+    default:
+        if (selection <= 8) {
+            if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty())
+                text = FormatMenuToolDescription(this, item_description,
+                    rucksack->GetToolAt(GetItemIndex(selection, 0)).GetTool(), 0);
+        } else {
+            RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
+            if (!item.IsEmpty())
+                text = func_080CFA38(this, item_description, item);
+        }
+        break;
+    }
+    if (text)
+        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+    else
+        func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            reinterpret_cast<u32>(gText_BlacksmithUpgrade_EmptyDescription), 0, 0);
+}
 
 bool BlacksmithShopResultSceneCore::IsCursedTool(Tool tool) const
 {
