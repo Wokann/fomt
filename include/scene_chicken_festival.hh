@@ -89,7 +89,13 @@ struct ChickenFestivalSlot {
     u8 unk_2F;                    /* +0x2F */
     u8 unk_30;                    /* +0x30 */
     u8 unk_31;                    /* +0x31 */
-    char name[14];                /* +0x32 */
+    char name[13];                /* +0x32 */
+    u8 effect_active;             /* +0x3F */
+};
+
+struct PACKED ChickenFestivalResponseThresholds {
+    u8 high_affection;
+    u8 low_affection;
 };
 
 struct ChickenFestivalMinigameCore;
@@ -199,11 +205,21 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u8 unk_B58;
     u8 unk_B59;
     u8 unk_B5A;                /* +0xB5A */
-    u8 unk_B5B[0xB78 - 0xB5B]; /* +0xB5B */
+    u8 unk_B5B;                 /* +0xB5B */
+    u8 cone_radii[2];            /* +0xB5C */
+    u8 unk_B5E[0xB6A - 0xB5E];  /* +0xB5E */
+    ChickenFestivalResponseThresholds response_thresholds[4]; /* +0xB6A */
+    u16 cone_half_angles[2];      /* +0xB72 */
+    u8 unk_B76[2];               /* +0xB76 */
 };
 
 
 
+
+extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore *);
+extern "C" void func_080B9428(ChickenFestivalMinigameCore *);
+
+extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore *);
 
 extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot *);
 
