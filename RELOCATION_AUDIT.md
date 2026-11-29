@@ -1,3 +1,9 @@
+## 玩家体力、疲劳及调色板状态引用（2026-11-30）
+
+玩家虚表原JP func_08024DFC／海外func_08025068统一引用实际ChangeStaminaAndFatigue方法。正文通过save_image->scripted_npc_control、farmer的既有查询／增减接口和实际PlayerSpriteController::palette_refresh_requested访问数据；状态阈值保存在原+0xC3的condition_action，不使用裸偏移或新增别名入口。
+
+四版player_actor与player_actor_lifetimes完整对象的装载字节、重定位及实际入口边界一致；四版默认完整ROM均与各自baserom逐字节及SHA-1一致。没有编译器修改、链接后修补、可选模式、资源或存档布局变化。
+
 ## 料理对话、选择及文本变量调用（2026-11-30）
 
 UpdateCookingDialogue通过core->ui读取实际选择，使用已有选择／文本显示及UI标志接口，按原对话编号关联对应文本与core->text_variables。保留日版分开的两条“维持原状”和海外复用文本，以及“不足食材时继续”的既有地区差异。原生调用者直接引用共同函数，无新增别名或包装入口。

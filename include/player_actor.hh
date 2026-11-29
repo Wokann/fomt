@@ -42,6 +42,16 @@ enum PlayerToolActionKind {
     PLAYER_TOOL_ACTION_NONE = 15,
 };
 
+enum PlayerConditionAction {
+    PLAYER_CONDITION_STAMINA_HALF = 36,
+    PLAYER_CONDITION_STAMINA_FIFTH = 37,
+    PLAYER_CONDITION_STAMINA_TWENTIETH = 38,
+    PLAYER_CONDITION_STAMINA_EMPTY = 39,
+    PLAYER_CONDITION_FATIGUE_HALF = 40,
+    PLAYER_CONDITION_FATIGUE_HIGH = 41,
+    PLAYER_CONDITION_FATIGUE_MAX = 42,
+};
+
 // Q16 offsets, planar velocity and vertical motion of the held graphic.
 // The native renderer accepts state 1; retain the full stored state byte.
 struct PlayerHeldGraphic
@@ -181,7 +191,7 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_C0;
     u8 unk_C1;
     u8 update_suspended;
-    u8 unk_C3;
+    u8 condition_action;
     u8 unk_C4;
     u8 unk_C5;
 
