@@ -2584,356 +2584,126 @@ asm_unified(
     ".Lchicken_festival_1680: .word 0x889\n"
     ".Lchicken_festival_1684: .word 0xb14\n"
     "\n"
-    "thumb_func_start func_080B5318\n"
-    "func_080B5318:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, .Lchicken_festival_16ac\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #6\n"
-    "bls .Lchicken_festival_1698\n"
-    "b .Lchicken_festival_1934\n"
-    ".Lchicken_festival_1698:\n"
-    "subs r0, #1\n"
-    "cmp r0, #5\n"
-    "bls .Lchicken_festival_16a0\n"
-    "b .Lchicken_festival_192a\n"
-    ".Lchicken_festival_16a0:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lchicken_festival_16b0\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_16ac: .word 0xb3c\n"
-    ".Lchicken_festival_16b0: .word .Lchicken_festival_16b4\n"
-    ".Lchicken_festival_16b4:\n"
-    ".word .Lchicken_festival_16cc\n"
-    ".word .Lchicken_festival_16e4\n"
-    ".word .Lchicken_festival_171c\n"
-    ".word .Lchicken_festival_17b0\n"
-    ".word .Lchicken_festival_181a\n"
-    ".word .Lchicken_festival_18d4\n"
-    ".Lchicken_festival_16cc:\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lchicken_festival_16e0\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_1928\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_16e0: .word 0xb44\n"
-    ".Lchicken_festival_16e4:\n"
-    "movs r1, #0\n"
-    "str r1, [r4, #0x6c]\n"
-    "movs r0, #2\n"
-    "str r0, [r4, #0x74]\n"
-    "ldr r2, .Lchicken_festival_1714\n"
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "adds r2, #9\n"
-    "adds r0, r4, r2\n"
-    "str r1, [r0]\n"
-    "ldr r1, .Lchicken_festival_1718\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xcc\n"
-    "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
-    "b .Lchicken_festival_192a\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_1714: .word 0xb3b\n"
-    ".Lchicken_festival_1718: .word 0x70c\n"
-    ".Lchicken_festival_171c:\n"
-    "ldr r2, .Lchicken_festival_1768\n"
-    "adds r5, r4, r2\n"
-    "ldrb r6, [r5]\n"
-    "cmp r6, #1\n"
-    "bne .Lchicken_festival_1744\n"
-    "ldr r1, .Lchicken_festival_176c\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xa6\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "movs r2, #0x92\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r4, r2\n"
-    "ldr r0, [r0]\n"
-    "movs r1, #2\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xeb\n"
-    "strb r6, [r0]\n"
-    ".Lchicken_festival_1744:\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #0x3b\n"
-    "bhi .Lchicken_festival_1770\n"
-    "movs r0, #0xb4\n"
-    "lsls r0, r0, #4\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x88\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r0, #5\n"
-    "str r0, [r4, #0x6c]\n"
-    "adds r1, #0x24\n"
-    "movs r0, #3\n"
-    "b .Lchicken_festival_1928\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_1768: .word 0xb3b\n"
-    ".Lchicken_festival_176c: .word 0x70c\n"
-    ".Lchicken_festival_1770:\n"
-    "cmp r0, #0xb3\n"
-    "bhi .Lchicken_festival_179c\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "str r0, [r4, #0x6c]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xac\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lchicken_festival_1798\n"
-    "adds r0, r4, r1\n"
-    "ldrh r0, [r0]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xcf\n"
-    "strb r0, [r1]\n"
-    "subs r1, #0x1b\n"
-    "movs r0, #2\n"
-    "b .Lchicken_festival_1928\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_1798: .word 0xb64\n"
-    ".Lchicken_festival_179c:\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xeb\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "str r0, [r4, #0x6c]\n"
-    "subs r1, #0x3f\n"
-    "str r0, [r1]\n"
-    "movs r0, #0xb4\n"
-    "strb r0, [r5]\n"
-    "b .Lchicken_festival_192a\n"
-    ".Lchicken_festival_17b0:\n"
-    "ldr r2, .Lchicken_festival_17fc\n"
-    "adds r0, r4, r2\n"
-    "movs r1, #0xcc\n"
-    "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
-    "ldr r1, .Lchicken_festival_1800\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "strb r1, [r0]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xac\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xb4\n"
-    "movs r5, #1\n"
-    "str r5, [r0]\n"
-    "movs r0, #3\n"
-    "str r0, [r4, #0x74]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x8a\n"
-    "ldrh r1, [r0]\n"
-    "adds r0, #2\n"
-    "ldrh r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_080B9464\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x84\n"
-    "str r1, [r0]\n"
-    "cmp r1, #0\n"
-    "ble .Lchicken_festival_1804\n"
-    "str r5, [r4, #0x6c]\n"
-    "b .Lchicken_festival_192a\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_17fc: .word 0x70c\n"
-    ".Lchicken_festival_1800: .word 0xb3b\n"
-    ".Lchicken_festival_1804:\n"
-    "cmp r1, #0\n"
-    "beq .Lchicken_festival_180a\n"
-    "b .Lchicken_festival_192a\n"
-    ".Lchicken_festival_180a:\n"
-    "str r1, [r4, #0x6c]\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r4, r2\n"
-    "ldr r0, [r0]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "b .Lchicken_festival_192a\n"
-    ".Lchicken_festival_181a:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xac\n"
-    "movs r7, #2\n"
-    "str r7, [r0]\n"
-    "adds r0, #8\n"
-    "movs r6, #1\n"
-    "str r6, [r0]\n"
-    "ldr r0, .Lchicken_festival_185c\n"
-    "adds r5, r4, r0\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #1\n"
-    "bne .Lchicken_festival_183c\n"
-    "ldr r1, .Lchicken_festival_1860\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xa6\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".Lchicken_festival_183c:\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #0x3b\n"
-    "bhi .Lchicken_festival_1864\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r4, r2\n"
-    "str r7, [r0]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x88\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r0, #5\n"
-    "str r0, [r4, #0x6c]\n"
-    "b .Lchicken_festival_1878\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_185c: .word 0xb3b\n"
-    ".Lchicken_festival_1860: .word 0x70c\n"
-    ".Lchicken_festival_1864:\n"
-    "cmp r0, #0xb3\n"
-    "bhi .Lchicken_festival_1874\n"
-    "str r6, [r4, #0x6c]\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r4, r1\n"
-    "str r6, [r0]\n"
-    "b .Lchicken_festival_1878\n"
-    ".Lchicken_festival_1874:\n"
-    "movs r0, #0xb4\n"
-    "strb r0, [r5]\n"
-    ".Lchicken_festival_1878:\n"
-    "adds r6, r4, #0\n"
-    "adds r6, #0x84\n"
-    "ldr r0, [r6]\n"
-    "cmp r0, #0\n"
-    "blt .Lchicken_festival_192a\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x8a\n"
-    "ldrh r1, [r0]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0x8c\n"
-    "ldrh r2, [r5]\n"
-    "adds r0, r4, #0\n"
-    "bl func_080B9464\n"
-    "str r0, [r6]\n"
-    "cmp r0, #0\n"
-    "bge .Lchicken_festival_192a\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r4, r2\n"
-    "ldr r0, [r0]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "ldr r0, .Lchicken_festival_18d0\n"
-    "adds r1, r4, r0\n"
-    "movs r2, #0\n"
-    "movs r0, #0xb4\n"
-    "strb r0, [r1]\n"
-    "str r2, [r4, #0x6c]\n"
-    "ldrh r0, [r5]\n"
-    "lsrs r0, r0, #0xb\n"
-    "cmp r0, #9\n"
-    "bhi .Lchicken_festival_18c2\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x95\n"
-    "movs r0, #2\n"
-    "strb r0, [r1]\n"
-    ".Lchicken_festival_18c2:\n"
-    "movs r1, #0xc0\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r1, #0\n"
-    "ldrh r2, [r5]\n"
-    "adds r0, r0, r2\n"
-    "strh r0, [r5]\n"
-    "b .Lchicken_festival_192a\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_18d0: .word 0xb3b\n"
-    ".Lchicken_festival_18d4:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "ldr r2, .Lchicken_festival_193c\n"
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x95\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r3, #0\n"
-    "movs r0, #0xb4\n"
-    "adds r0, r0, r4\n"
-    "mov ip, r0\n"
-    "movs r7, #2\n"
-    "movs r6, #0xf0\n"
-    "lsls r6, r6, #7\n"
-    "movs r2, #0xe8\n"
-    "lsls r2, r2, #6\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x8a\n"
-    "subs r1, #0x29\n"
-    "movs r5, #0xc0\n"
-    "lsls r5, r5, #5\n"
-    ".Lchicken_festival_1906:\n"
-    "str r7, [r1]\n"
-    "strh r6, [r0]\n"
-    "strh r2, [r0, #2]\n"
-    "adds r2, r2, r5\n"
-    "adds r0, #0x40\n"
-    "adds r1, #0x40\n"
-    "adds r3, #1\n"
-    "cmp r3, #1\n"
-    "bls .Lchicken_festival_1906\n"
-    "movs r0, #0\n"
-    "movs r1, #2\n"
-    "str r1, [r4, #0x74]\n"
-    "mov r1, ip\n"
-    "str r0, [r1]\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r4, r2\n"
-    ".Lchicken_festival_1928:\n"
-    "str r0, [r1]\n"
-    ".Lchicken_festival_192a:\n"
-    "ldr r0, .Lchicken_festival_193c\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    ".Lchicken_festival_1934:\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_193c: .word 0xb3b\n"
-    "\n"
+);
+
+extern "C" i32 func_080B9464(void *, u32, u32);
+
+extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore * core)
+{
+    if (core->unk_B3B[1] > 6)
+        return;
+    switch (core->unk_B3B[1])
+    {
+    case 1:
+        core->unk_B40[0] = 0;
+        core->unk_B40[1] = 1;
+        break;
+    case 2:
+        core->slots[0].state = 0;
+        core->slots[0].direction = 2;
+        core->unk_B3B[0] = 0;
+        core->slots[0].unk_1C = 0;
+        core->unk_B40[0] = 1;
+        core->unk_B40[1] = 1;
+        core->music_players[2].StartIfChangedOrPaused(204);
+        break;
+    case 3:
+        if (core->unk_B3B[0] == 1)
+        {
+            core->music_players[2].Start(166);
+            ResolveIndexedResourceHandle(core->handles_91C[1].value, 2);
+            core->slots[1].effect_active = 1;
+        }
+        if (core->unk_B3B[0] <= 59)
+        {
+            core->unk_B40[0] = 2;
+            ++core->slots[0].unk_1C;
+            core->slots[0].state = 5;
+            core->slots[1].state = 3;
+        }
+        else if (core->unk_B3B[0] <= 179)
+        {
+            core->unk_B40[0] = 1;
+            core->slots[0].state = 1;
+            core->slots[1].state = 1;
+            core->slots[1].movement_step = core->unk_B64;
+            core->slots[1].direction = 2;
+        }
+        else
+        {
+            core->slots[1].effect_active = 0;
+            core->slots[0].state = 0;
+            core->slots[1].state = 0;
+            core->unk_B3B[0] = 180;
+        }
+        break;
+    case 4:
+        core->music_players[2].StartIfChangedOrPaused(204);
+        core->unk_B3B[0] = 0;
+        core->slots[0].unk_1C = 0;
+        core->slots[1].state = 2;
+        core->slots[1].direction = 1;
+        core->slots[0].direction = 3;
+        core->slots[0].unk_18 = func_080B9464(core, core->slots[0].y_q8, core->slots[0].x_q8);
+        if (static_cast<i32>(core->slots[0].unk_18) > 0)
+            core->slots[0].state = 1;
+        else if (core->slots[0].unk_18 == 0)
+        {
+            core->slots[0].state = 0;
+            core->ui_state.Get()->EnableResume();
+        }
+        break;
+    case 5:
+        core->slots[1].state = 2;
+        core->slots[1].direction = 1;
+        if (core->unk_B3B[0] == 1)
+            core->music_players[2].Start(166);
+        if (core->unk_B3B[0] <= 59)
+        {
+            core->unk_B40[0] = 2;
+            ++core->slots[0].unk_1C;
+            core->slots[0].state = 5;
+        }
+        else if (core->unk_B3B[0] <= 179)
+        {
+            core->slots[0].state = 1;
+            core->unk_B40[0] = 1;
+        }
+        else
+            core->unk_B3B[0] = 180;
+        if (static_cast<i32>(core->slots[0].unk_18) >= 0)
+        {
+            core->slots[0].unk_18 = func_080B9464(core, core->slots[0].y_q8, core->slots[0].x_q8);
+            if (static_cast<i32>(core->slots[0].unk_18) < 0)
+            {
+                core->ui_state.Get()->EnableResume();
+                core->unk_B3B[0] = 180;
+                core->slots[0].state = 0;
+                if (core->slots[0].x_q8 >> 11 <= 9)
+                    core->slots[0].unk_29 = 2;
+                core->slots[0].x_q8 += 768;
+            }
+        }
+        break;
+    case 6:
+        core->slots[0].unk_1C = 0;
+        core->unk_B3B[0] = 0;
+        core->slots[0].unk_29 = 1;
+        for (u32 index = 0; index < 2; ++index)
+        {
+            core->slots[index].state = 2;
+            core->slots[index].y_q8 = 120 << 8;
+            core->slots[index].x_q8 = (index * 24 + 58) << 8;
+        }
+        core->slots[0].direction = 2;
+        core->slots[1].direction = 0;
+        core->unk_B40[0] = 0;
+        break;
+    }
+    ++core->unk_B3B[0];
+}
+
+asm_unified(
     "thumb_func_start func_080B55D0\n"
     "func_080B55D0:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -12049,8 +11819,6 @@ extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
     }
 }
 
-extern "C" void func_080B5318(ChickenFestivalMinigameCore *);
-
 extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core, i32 timer)
 {
     i32 previous_state = core->ui_state.Get()->GetState();
@@ -12175,7 +11943,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         }
         break;
     }
-    func_080B5318(core);
+    UpdateChickenFestivalInstructionDemo(core);
     return timer;
 }
 

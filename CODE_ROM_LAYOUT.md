@@ -1,3 +1,9 @@
+## 斗鸡操作说明演示的函数范围（2026-11-30）
+
+scene_chicken_festival 中原 func_080B5318 的 696 字节恢复为普通 C++ UpdateChickenFestivalInstructionDemo。两参赛槽位、音乐第 2 槽、演示计数和窗口恢复均使用既有成员，位置重置通过真实槽位索引计算坐标。
+
+移除原生函数汇编，对话调用同步使用语义名，不增加 section、固定地址、填充或输出补正。四版三个完整对象和默认完整 ROM 均匹配原版；普通待高级化各 385，完整统计见 PROGRESS.md。
+
 ## 斗鸡说明对话的原生函数边界（2026-11-30）
 
 scene_chicken_festival 中原 func_080BA2C4 的 688 字节恢复为普通 C++ UpdateChickenFestivalDialogue。说明窗口状态机、二选一与开场计时仍使用既有对象和字段；原生调用改用语义名，原区域文本引用不变。

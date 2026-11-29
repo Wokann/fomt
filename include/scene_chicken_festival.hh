@@ -74,7 +74,7 @@ struct ChickenFestivalSlot {
     u32 cached_direction;         /* +0x0C */
     u32 action_choice;            /* +0x10 */
     u32 flags;                    /* +0x14 */
-    u32 unk_18;                   /* +0x18, signed countdown */
+    u32 unk_18;                   /* +0x18, signed ring-boundary result */
     u8 unk_1C;                    /* +0x1C */
     u8 unk_1D;                    /* +0x1D */
     u16 y_q8;                     /* +0x1E, Q8.8 position */
