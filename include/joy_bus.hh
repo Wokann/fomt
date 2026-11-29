@@ -75,6 +75,8 @@ void ConfigureJoyBusRegisters(u32 reset_serial, u32 set_status_flags);
 // Native transport entry points used by the protocol adapter.
 void func_080D0444(u32 local_code, u32 remote_code);
 void func_080D0454(u32 mode);
+void QueueJoyBusSend(void const * buffer, u32 size);
+void QueueJoyBusReceive(void * buffer, u32 size);
 void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
 void func_080D0644(u32 value, u32 mode);
 u32 func_080D0678(void);

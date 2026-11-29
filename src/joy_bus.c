@@ -96,7 +96,6 @@ void UpdateJoyBusCommunication(void)
     }
 }
 
-#if defined(REGION_JP)
 
 
 void func_080D0444(u32 a, u32 b)
@@ -120,229 +119,49 @@ void func_080D0454(u32 mode)
     EnqueueJoyBusCommand(&command);
 }
 
-asm_unified(
-    ".L080D0490:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6}\n"
-    "    sub sp, #0x20\n"
-    "    mov sb, r0\n"
-    "    adds r6, r1, #0\n"
-    "    ldr r0, .L080D04F0\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [r0]\n"
-    "    movs r4, #2\n"
-    "    str r4, [r1, #0x14]\n"
-    "    movs r0, #4\n"
-    "    str r0, [sp]\n"
-    "    adds r1, #0x24\n"
-    "    str r1, [sp, #0x10]\n"
-    "    str r4, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    movs r5, #0\n"
-    "    strh r5, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    str r4, [sp]\n"
-    "    mov r1, sb\n"
-    "    str r1, [sp, #0x10]\n"
-    "    adds r6, #1\n"
-    "    lsrs r6, r6, #1\n"
-    "    str r6, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    strh r5, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1]\n"
-    "    str r5, [r0, #0x1c]\n"
-    "    str r6, [r0, #0x20]\n"
-    "    movs r1, #0xc2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    str r5, [r0]\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L080D04F0: .word gJoyBusContext\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6}\n"
-    "    sub sp, #0x20\n"
-    "    mov sb, r0\n"
-    "    adds r5, r1, #0\n"
-    "    ldr r0, .L080D0554\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [r0]\n"
-    "    movs r6, #3\n"
-    "    str r6, [r1, #0x14]\n"
-    "    movs r0, #4\n"
-    "    str r0, [sp]\n"
-    "    adds r1, #0x24\n"
-    "    str r1, [sp, #0x10]\n"
-    "    movs r0, #2\n"
-    "    str r0, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    movs r4, #0\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    str r6, [sp]\n"
-    "    mov r1, sb\n"
-    "    str r1, [sp, #0x10]\n"
-    "    adds r5, #1\n"
-    "    lsrs r5, r5, #1\n"
-    "    str r5, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1]\n"
-    "    str r4, [r0, #0x1c]\n"
-    "    str r5, [r0, #0x20]\n"
-    "    movs r1, #0xc2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    str r4, [r0]\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".L080D0554: .word gJoyBusContext\n"
-    "\n"
-);
-
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-
-
-void func_080D0444(u32 a, u32 b)
-{
-    gJoyBusContext->local_code = a;
-    gJoyBusContext->remote_code = b;
-}
-
-void func_080D0454(u32 mode)
+void QueueJoyBusSend(void const * buffer, u32 size)
 {
     JoyBusCommand command;
-
-    gJoyBusContext->unk_14 = 1;
-    command.kind = 1;
-    EnqueueJoyBusCommand(&command);
-
-    command.kind = 3;
+    gJoyBusContext->unk_14 = 2;
+    command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
+    command.kind = 2;
+    command.buffer = buffer;
+    size += 1;
+    size >>= 1;
+    command.halfword_count = size;
+    command.checksum = 0;
+    EnqueueJoyBusCommand(&command);
+    gJoyBusContext->unk_1C = 0;
+    gJoyBusContext->unk_20 = size;
+    gJoyBusContext->unk_184 = 0;
 }
 
-asm_unified(
-    ".L080D0490:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6}\n"
-    "    sub sp, #0x20\n"
-    "    mov sb, r0\n"
-    "    adds r6, r1, #0\n"
-    "    ldr r0, .L080D04F0\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [r0]\n"
-    "    movs r4, #2\n"
-    "    str r4, [r1, #0x14]\n"
-    "    movs r0, #4\n"
-    "    str r0, [sp]\n"
-    "    adds r1, #0x24\n"
-    "    str r1, [sp, #0x10]\n"
-    "    str r4, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    movs r5, #0\n"
-    "    strh r5, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    str r4, [sp]\n"
-    "    mov r1, sb\n"
-    "    str r1, [sp, #0x10]\n"
-    "    adds r6, #1\n"
-    "    lsrs r6, r6, #1\n"
-    "    str r6, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    strh r5, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1]\n"
-    "    str r5, [r0, #0x1c]\n"
-    "    str r6, [r0, #0x20]\n"
-    "    movs r1, #0xc2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    str r5, [r0]\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L080D04F0: .word gJoyBusContext\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6}\n"
-    "    sub sp, #0x20\n"
-    "    mov sb, r0\n"
-    "    adds r5, r1, #0\n"
-    "    ldr r0, .L080D0554\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [r0]\n"
-    "    movs r6, #3\n"
-    "    str r6, [r1, #0x14]\n"
-    "    movs r0, #4\n"
-    "    str r0, [sp]\n"
-    "    adds r1, #0x24\n"
-    "    str r1, [sp, #0x10]\n"
-    "    movs r0, #2\n"
-    "    str r0, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    movs r4, #0\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    str r6, [sp]\n"
-    "    mov r1, sb\n"
-    "    str r1, [sp, #0x10]\n"
-    "    adds r5, #1\n"
-    "    lsrs r5, r5, #1\n"
-    "    str r5, [sp, #0x18]\n"
-    "    mov r0, sp\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "\tbl EnqueueJoyBusCommand\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1]\n"
-    "    str r4, [r0, #0x1c]\n"
-    "    str r5, [r0, #0x20]\n"
-    "    movs r1, #0xc2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    str r4, [r0]\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".L080D0554: .word gJoyBusContext\n"
-    "\n"
-);
+void QueueJoyBusReceive(void * buffer, u32 size)
+{
+    JoyBusCommand command;
+    gJoyBusContext->unk_14 = 3;
+    command.kind = 4;
+    command.buffer = &gJoyBusContext->unk_24;
+    command.halfword_count = 2;
+    command.checksum = 0;
+    EnqueueJoyBusCommand(&command);
+    command.kind = 3;
+    command.buffer = buffer;
+    size += 1;
+    size >>= 1;
+    command.halfword_count = size;
+    command.checksum = 0;
+    EnqueueJoyBusCommand(&command);
+    gJoyBusContext->unk_1C = 0;
+    gJoyBusContext->unk_20 = size;
+    gJoyBusContext->unk_184 = 0;
+}
 
-#endif
+
 
 void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     void * incoming, u32 incoming_size)

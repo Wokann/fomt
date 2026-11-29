@@ -1,3 +1,9 @@
+## JoyBus 单向发送／接收命令引用（2026-11-30）
+
+QueueJoyBusSend／QueueJoyBusReceive 使用既有上下文、控制字、调用者缓冲区及 EnqueueJoyBusCommand，保留真实两命令顺序、半字数量和校验和。它们对应既有两个匿名独立例程，不是为匹配创造的新函数；目前未发现入向调用，本阶段也没有新增调用或别名。
+
+四版五个相关完整对象的装载字节、重定位和原有符号边界一致，两个新函数符号分别覆盖已记录的原 100 字节范围；四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。没有固定引用、链接后修补或工具链修改。
+
 ## JoyBus 更新、中断计数器及超时引用（2026-11-30）
 
 JoyBusLinkProtocol::UpdateTransport 继续直接调用 UpdateJoyBusCommunication，既有队列、寄存器重设及同步结束入口保持符号引用。更新函数与实际中断通过 register_retry_ticks／command_timeout_ticks 共享计数，原访问宽度和读取顺序由 volatile 成员自然生成；没有添加地址别名或包装入口。收发端的 checksum 与独立的命令 +0x08 进度相区分。
