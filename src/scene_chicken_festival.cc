@@ -5,6 +5,8 @@
 #include "hardware_display_state.hh"
 #include "scene_chicken_festival.hh"
 #include "random.hh"
+#include "hardware_dma.hh"
+#include "gbaio.h"
 
 extern "C" {
 void func_080BA1F4(void *);
@@ -9385,95 +9387,32 @@ asm_unified(
     ".Lchicken_festival_4b2c: .word 0xb2d\n"
     ".Lchicken_festival_4b30: .word 0xb3a\n"
     "\n"
-    "thumb_func_start PrepareRoundDisplay__27ChickenFestivalMinigameCore\n"
-    "PrepareRoundDisplay__27ChickenFestivalMinigameCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0xc\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #5\n"
-    "adds r2, r3, #0\n"
-    "strh r2, [r1]\n"
-    "movs r7, #0\n"
-    "strh r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r2, sp, #0xc\n"
-    "ldr r3, .Lchicken_festival_4bec\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xa]\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r2, sp, #0xc\n"
-    "ldr r3, .Lchicken_festival_4bf0\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xc]\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r2, sp, #0xc\n"
-    "ldr r3, .Lchicken_festival_4bf4\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xe]\n"
-    "ldr r1, .Lchicken_festival_4bf8\n"
-    "movs r0, #0\n"
-    "movs r2, #0x20\n"
-    "bl FillHardwareDma3\n"
-    "movs r1, #0xe3\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "mov sl, r0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "mov r8, r0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "str r5, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r7, [sp, #8]\n"
-    "mov r0, sl\n"
-    "mov r1, sb\n"
-    "mov r2, r8\n"
-    "adds r3, r6, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xdd\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r4, #0x9d\n"
-    "strb r0, [r4]\n"
-    "add sp, #0x10\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4bec: .word 0x1f45\n"
-    ".Lchicken_festival_4bf0: .word 0x1e43\n"
-    ".Lchicken_festival_4bf4: .word 0x1d46\n"
-    ".Lchicken_festival_4bf8: .word 0x600bfe0\n"
-    "\n"
+);
+
+void ChickenFestivalMinigameCore::PrepareRoundDisplay()
+{
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON
+        | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(1,
+        BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(2,
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(3,
+        BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    UiStateOwner * window = ui_state.Get();
+    HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+    window->Update(input, sprites, display, commands, interrupts, nullptr);
+    slots[1].unk_31 = 1;
+    slots[0].unk_31 = 1;
+}
+
+asm_unified(
     "thumb_func_start UpdateUnkPhase3__27ChickenFestivalMinigameCore\n"
     "UpdateUnkPhase3__27ChickenFestivalMinigameCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
