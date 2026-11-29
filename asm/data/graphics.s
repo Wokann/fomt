@@ -9043,60 +9043,60 @@ gUnk_084DB100:
 .LgUnk_084DB100_entries:
     .hword 0, 0
 .LgUnk_084DB100_entries_end:
-    .global gUnk_084DB1DC
-gUnk_084DB1DC:
+    .global gTownMapNonWinterBaseTilemap
+gTownMapNonWinterBaseTilemap:
     .incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
-    .global gUnk_084DB4E8
-gUnk_084DB4E8:
+    .global gTownMapNonWinterOverlayTilemap
+gTownMapNonWinterOverlayTilemap:
     .incbin "graphics/ui/seasonal_background/shared/bg_29.tilemap"
-    .global gUnk_084DB7F4
-gUnk_084DB7F4:
+    .global gTownMapNonWinterTiles
+gTownMapNonWinterTiles:
     .incbin "graphics/ui/seasonal_background/shared/nonwinter_tiles.4bpp.lz"
-    .global gUnk_084DDA8C
-gUnk_084DDA8C:
+    .global gTownMapNonWinterPalette
+gTownMapNonWinterPalette:
     .incbin "graphics/ui/seasonal_background/shared/nonwinter_palette_banks.gbapal"
-    .global gUnk_084DDB4C
-gUnk_084DDB4C:
+    .global gTownMapMountainCottageTilemap
+gTownMapMountainCottageTilemap:
     .hword 0x51BC, 0x51BD, 0x51BE, 0x51DC, 0x51DD, 0x51DE
-    .global gUnk_084DDB58
-gUnk_084DDB58:
+    .global gTownMapFallTilemapPatch
+gTownMapFallTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x622B, 0x622C, 0x122D, 0x622E, 0x622F
     .hword 0x6230, 0x6231, 0x6232, 0x6233, 0x6234, 0x6235, 0x6236, 0x0000
-    .global gUnk_084DDB78
-gUnk_084DDB78:
+    .global gTownMapSummerTilemapPatch
+gTownMapSummerTilemapPatch:
     .hword 0x21B6, 0x21B7, 0x21B8, 0x21D6, 0x21D7, 0x21D8
-    .global gUnk_084DDB84
-gUnk_084DDB84:
+    .global gTownMapSpringTilemapPatch
+gTownMapSpringTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x607F, 0x60DE, 0x103E, 0x603F, 0x609E
     .hword 0x609F, 0x60FE, 0x605E, 0x605F, 0x60BE, 0x60BF, 0x611E, 0x0000
-    .global gUnk_084DDBA4
-gUnk_084DDBA4:
+    .global gTownMapSeasideCottageTilemap
+gTownMapSeasideCottageTilemap:
     .hword 0x51EE, 0x51EF, 0x51F0, 0x51F1, 0x51F2, 0x51F3, 0x51F4, 0x51F5
     .hword 0x51F6, 0x0000
-    .global gUnk_084DDBB8
-gUnk_084DDBB8:
+    .global gTownMapTownCottageTilemap
+gTownMapTownCottageTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
-    .global gUnk_084DDBC0
-gUnk_084DDBC0:
+    .global gTownMapWinterBaseTilemap
+gTownMapWinterBaseTilemap:
     .incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
-    .global gUnk_084DDECC
-gUnk_084DDECC:
+    .global gTownMapWinterOverlayTilemap
+gTownMapWinterOverlayTilemap:
     .incbin "graphics/ui/seasonal_background/winter/winter_bg_29.tilemap"
-    .global gUnk_084DE1D8
-gUnk_084DE1D8:
+    .global gTownMapWinterTiles
+gTownMapWinterTiles:
     .incbin "graphics/ui/seasonal_background/winter/winter_tiles.4bpp.lz"
-    .global gUnk_084E0304
-gUnk_084E0304:
+    .global gTownMapWinterPalette
+gTownMapWinterPalette:
     .incbin "graphics/ui/seasonal_background/winter/winter_palette_banks.gbapal"
-    .global gUnk_084E03C4
-gUnk_084E03C4:
+    .global gTownMapMountainCottageWinterTilemap
+gTownMapMountainCottageWinterTilemap:
     .hword 0x505E, 0x505F, 0x509E, 0x507E, 0x507F, 0x50BE
-    .global gUnk_084E03D0
-gUnk_084E03D0:
+    .global gTownMapSeasideCottageWinterTilemap
+gTownMapSeasideCottageWinterTilemap:
     .hword 0x51B6, 0x51B7, 0x51B8, 0x51B9, 0x51BA, 0x51BB, 0x51BC, 0x51BD
     .hword 0x51BE, 0x0000
-    .global gUnk_084E03E4
-gUnk_084E03E4:
+    .global gTownMapTownCottageWinterTilemap
+gTownMapTownCottageWinterTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
 
     .global gMapClockStatusGlyphTiles
@@ -18226,60 +18226,60 @@ gUnk_08755154:
 .LgUnk_08755154_entries:
     .hword 0, 0
 .LgUnk_08755154_entries_end:
-	.global gUnk_08755230
-gUnk_08755230:
+	.global gTownMapNonWinterBaseTilemap
+gTownMapNonWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
-	.global gUnk_0875553C
-gUnk_0875553C:
+	.global gTownMapNonWinterOverlayTilemap
+gTownMapNonWinterOverlayTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_29.tilemap"
-	.global gUnk_08755848
-gUnk_08755848:
+	.global gTownMapNonWinterTiles
+gTownMapNonWinterTiles:
 	.incbin "graphics/ui/seasonal_background/shared/nonwinter_tiles.4bpp.lz"
-	.global gUnk_08757AE0
-gUnk_08757AE0:
+	.global gTownMapNonWinterPalette
+gTownMapNonWinterPalette:
 	.incbin "graphics/ui/seasonal_background/shared/nonwinter_palette_banks.gbapal"
-	.global gUnk_08757BA0
-gUnk_08757BA0:
+	.global gTownMapMountainCottageTilemap
+gTownMapMountainCottageTilemap:
     .hword 0x51BC, 0x51BD, 0x51BE, 0x51DC, 0x51DD, 0x51DE
-	.global gUnk_08757BAC
-gUnk_08757BAC:
+	.global gTownMapFallTilemapPatch
+gTownMapFallTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x622B, 0x622C, 0x122D, 0x622E, 0x622F
     .hword 0x6230, 0x6231, 0x6232, 0x6233, 0x6234, 0x6235, 0x6236, 0x0000
-	.global gUnk_08757BCC
-gUnk_08757BCC:
+	.global gTownMapSummerTilemapPatch
+gTownMapSummerTilemapPatch:
     .hword 0x21B6, 0x21B7, 0x21B8, 0x21D6, 0x21D7, 0x21D8
-	.global gUnk_08757BD8
-gUnk_08757BD8:
+	.global gTownMapSpringTilemapPatch
+gTownMapSpringTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x607F, 0x60DE, 0x103E, 0x603F, 0x609E
     .hword 0x609F, 0x60FE, 0x605E, 0x605F, 0x60BE, 0x60BF, 0x611E, 0x0000
-	.global gUnk_08757BF8
-gUnk_08757BF8:
+	.global gTownMapSeasideCottageTilemap
+gTownMapSeasideCottageTilemap:
     .hword 0x51EE, 0x51EF, 0x51F0, 0x51F1, 0x51F2, 0x51F3, 0x51F4, 0x51F5
     .hword 0x51F6, 0x0000
-	.global gUnk_08757C0C
-gUnk_08757C0C:
+	.global gTownMapTownCottageTilemap
+gTownMapTownCottageTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
-	.global gUnk_08757C14
-gUnk_08757C14:
+	.global gTownMapWinterBaseTilemap
+gTownMapWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
-	.global gUnk_08757F20
-gUnk_08757F20:
+	.global gTownMapWinterOverlayTilemap
+gTownMapWinterOverlayTilemap:
 	.incbin "graphics/ui/seasonal_background/winter/winter_bg_29.tilemap"
-	.global gUnk_0875822C
-gUnk_0875822C:
+	.global gTownMapWinterTiles
+gTownMapWinterTiles:
 	.incbin "graphics/ui/seasonal_background/winter/winter_tiles.4bpp.lz"
-	.global gUnk_0875A358
-gUnk_0875A358:
+	.global gTownMapWinterPalette
+gTownMapWinterPalette:
 	.incbin "graphics/ui/seasonal_background/winter/winter_palette_banks.gbapal"
-	.global gUnk_0875A418
-gUnk_0875A418:
+	.global gTownMapMountainCottageWinterTilemap
+gTownMapMountainCottageWinterTilemap:
     .hword 0x505E, 0x505F, 0x509E, 0x507E, 0x507F, 0x50BE
-	.global gUnk_0875A424
-gUnk_0875A424:
+	.global gTownMapSeasideCottageWinterTilemap
+gTownMapSeasideCottageWinterTilemap:
     .hword 0x51B6, 0x51B7, 0x51B8, 0x51B9, 0x51BA, 0x51BB, 0x51BC, 0x51BD
     .hword 0x51BE, 0x0000
-	.global gUnk_0875A438
-gUnk_0875A438:
+	.global gTownMapTownCottageWinterTilemap
+gTownMapTownCottageWinterTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
 	.global gMapClockStatusGlyphTiles
 gMapClockStatusGlyphTiles:
@@ -27731,76 +27731,76 @@ gUnk_08755154:
 .LgUnk_08755154_entries:
     .hword 0, 0
 .LgUnk_08755154_entries_end:
-	.global gUnk_08755230
-gUnk_08755230:
+	.global gTownMapNonWinterBaseTilemap
+gTownMapNonWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
 
-	.global gUnk_0875553C
-gUnk_0875553C:
+	.global gTownMapNonWinterOverlayTilemap
+gTownMapNonWinterOverlayTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_29.tilemap"
 
-	.global gUnk_08755848
-gUnk_08755848:
+	.global gTownMapNonWinterTiles
+gTownMapNonWinterTiles:
 	.incbin "graphics/ui/seasonal_background/shared/nonwinter_tiles.4bpp.lz"
 
-	.global gUnk_08757AE0
-gUnk_08757AE0:
+	.global gTownMapNonWinterPalette
+gTownMapNonWinterPalette:
 	.incbin "graphics/ui/seasonal_background/shared/nonwinter_palette_banks.gbapal"
 
-	.global gUnk_08757BA0
-gUnk_08757BA0:
+	.global gTownMapMountainCottageTilemap
+gTownMapMountainCottageTilemap:
     .hword 0x51BC, 0x51BD, 0x51BE, 0x51DC, 0x51DD, 0x51DE
 
-	.global gUnk_08757BAC
-gUnk_08757BAC:
+	.global gTownMapFallTilemapPatch
+gTownMapFallTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x622B, 0x622C, 0x122D, 0x622E, 0x622F
     .hword 0x6230, 0x6231, 0x6232, 0x6233, 0x6234, 0x6235, 0x6236, 0x0000
 
-	.global gUnk_08757BCC
-gUnk_08757BCC:
+	.global gTownMapSummerTilemapPatch
+gTownMapSummerTilemapPatch:
     .hword 0x21B6, 0x21B7, 0x21B8, 0x21D6, 0x21D7, 0x21D8
 
-	.global gUnk_08757BD8
-gUnk_08757BD8:
+	.global gTownMapSpringTilemapPatch
+gTownMapSpringTilemapPatch:
     .hword 0x101E, 0x101F, 0x107E, 0x607F, 0x60DE, 0x103E, 0x603F, 0x609E
     .hword 0x609F, 0x60FE, 0x605E, 0x605F, 0x60BE, 0x60BF, 0x611E, 0x0000
 
-	.global gUnk_08757BF8
-gUnk_08757BF8:
+	.global gTownMapSeasideCottageTilemap
+gTownMapSeasideCottageTilemap:
     .hword 0x51EE, 0x51EF, 0x51F0, 0x51F1, 0x51F2, 0x51F3, 0x51F4, 0x51F5
     .hword 0x51F6, 0x0000
 
-	.global gUnk_08757C0C
-gUnk_08757C0C:
+	.global gTownMapTownCottageTilemap
+gTownMapTownCottageTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
 
-	.global gUnk_08757C14
-gUnk_08757C14:
+	.global gTownMapWinterBaseTilemap
+gTownMapWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
 
-	.global gUnk_08757F20
-gUnk_08757F20:
+	.global gTownMapWinterOverlayTilemap
+gTownMapWinterOverlayTilemap:
 	.incbin "graphics/ui/seasonal_background/winter/winter_bg_29.tilemap"
 
-	.global gUnk_0875822C
-gUnk_0875822C:
+	.global gTownMapWinterTiles
+gTownMapWinterTiles:
 	.incbin "graphics/ui/seasonal_background/winter/winter_tiles.4bpp.lz"
 
-	.global gUnk_0875A358
-gUnk_0875A358:
+	.global gTownMapWinterPalette
+gTownMapWinterPalette:
 	.incbin "graphics/ui/seasonal_background/winter/winter_palette_banks.gbapal"
 
-	.global gUnk_0875A418
-gUnk_0875A418:
+	.global gTownMapMountainCottageWinterTilemap
+gTownMapMountainCottageWinterTilemap:
     .hword 0x505E, 0x505F, 0x509E, 0x507E, 0x507F, 0x50BE
 
-	.global gUnk_0875A424
-gUnk_0875A424:
+	.global gTownMapSeasideCottageWinterTilemap
+gTownMapSeasideCottageWinterTilemap:
     .hword 0x51B6, 0x51B7, 0x51B8, 0x51B9, 0x51BA, 0x51BB, 0x51BC, 0x51BD
     .hword 0x51BE, 0x0000
 
-	.global gUnk_0875A438
-gUnk_0875A438:
+	.global gTownMapTownCottageWinterTilemap
+gTownMapTownCottageWinterTilemap:
     .hword 0x41B0, 0x41B1, 0x41D0, 0x41D1
 
 	.global gMapClockStatusGlyphTiles

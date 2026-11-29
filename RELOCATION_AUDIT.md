@@ -1,3 +1,7 @@
+## 镇地图的季节与建筑资源绑定（2026-11-29）
+
+有效季节通过已有日历接口读取，冬季与非冬季分别绑定现有压缩图块、六组调色板及 BG 30／29 图块地图。季节局部块和山间／镇上／海边别墅块保持原坐标、宽高及 GetFlag0／1／2 的拥有判定。共同符号直接命名原资源，不建立地址别名或额外资源副本。完整代码和资源对象的装载内容、重定位及实际边界四版一致，各自 baserom 默认整版的逐字节和 SHA-1 比较通过。
+
 ## 农场状态页类与所有权引用（2026-11-29）
 
 页面编号绑定现有 FarmStatusOverviewPage、FarmStatusChickenPage、FarmStatusCowPage、FarmStatusSheepPage、FarmStatusHarvestSpritesPage、FarmStatusEarningsPage、FarmStatusToolsPage 构造，保留 save 与菜单参数，使用既有 ScrollMenuPageOwner 及 SetScrollMenuPage。分派、构造、删除、所有权转移和后继边界四版一致；五份完整关联对象及各自 baserom 默认整版的逐字节和 SHA-1 比较通过。
