@@ -1,3 +1,9 @@
+## 料理光标资源与参数引用（2026-11-30）
+
+RenderCookingCursor通过实际sprites[4].resource更新并取得当前IndexedResourceGroupResult，复制其parameters后替换真实坐标、图块、调色板、优先级和mosaic字段。沿用现有nullable sprite range的Data／Count语义和硬件缓冲入口，资源未通过裸字节偏移或硬编码ROM地址读取。
+
+原地址名及全部调用同步为语义符号；原生中出现的对象复制由普通C++资源返回及赋值自然生成，没有源代码自复制、产物修补或特殊编译选项。四版料理及生命周期完整对象真实字节、重定位及入口边界一致，默认完整ROM均与各自baserom逐字节及SHA-1一致。
+
 ## 料理食材位图与已选条目引用（2026-11-30）
 
 SelectMatchingCookingIngredients与DeselectMatchingCookingIngredients通过真实ReadCookingIngredient读取背包／冰箱，使用现有Food、Article的种类和ID判断，按页和列读写ingredient_slot_masks。取消时通过真实ingredients数组清除相同条目，再把对应槽位传给已有ClearMenuGridCellIcon。没有把存档字段当作偏移字节访问，也没有跨成员指针算术或新增地址别名。

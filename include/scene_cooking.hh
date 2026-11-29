@@ -199,4 +199,6 @@ extern "C" u8 ReadCookingIngredient(CookingSceneCore *, RucksackItem &, i32 page
 extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
 extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore *, RucksackItem const &);
 
+extern "C" void RenderCookingCursor(CookingSceneCore *);
+
 #endif // SCENE_COOKING_HH

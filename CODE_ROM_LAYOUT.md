@@ -1,3 +1,9 @@
+## 料理选择光标入口（2026-11-30）
+
+RenderCookingCursor取代原func_0809A3E0的244字节，四版地区汇编末尾分别移除该入口，在原物理顺序位置由一份共同C++实现生成。使用已有资源组和精灵参数类型，没有新文件、section、LDS或填充。网格及其余料理汇编保持原边界。
+
+四版完整对象和默认ROM通过各自原版对照，普通待高级化各401；详见PROGRESS.md。
+
 ## 料理同种食材选择入口（2026-11-30）
 
 原func_08096FB4及func_08097114恢复为共同SelectMatchingCookingIngredients与DeselectMatchingCookingIngredients，保留两项真实入口顺序。正常C++生成352和406字节，后一函数按普通函数对齐衔接后继汇编入口，原760字节范围不变。剩余料理主体仍保留有边界的原生汇编；没有新增文件、子section、LDS条目或填充内容。
