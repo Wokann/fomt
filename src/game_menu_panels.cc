@@ -72,44 +72,10 @@ void ClearMenuItemIcon(GameMenuItemIcon * icon)
     icon->palette = nullptr;
 }
 
-asm_unified(
-    "thumb_func_start __13GameMenuPanelP18HardwareLinkedList\n"
-    "__13GameMenuPanelP18HardwareLinkedList:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #8\n"
-    "adds r5, r0, #0\n"
-    "movs r0, #0x84\n"
-    "lsls r0, r0, #2\n"
-    "adds r2, r5, r0\n"
-    "ldr r0, .Lmenu_1_13_0038\n"
-    "str r0, [r2]\n"
-    "adds r4, r5, #0\n"
-    "stm r4!, {r1}\n"
-    "movs r0, #0\n"
-    "str r0, [r4, #4]\n"
-    "movs r0, #0xc\n"
-    "bl malloc\n"
-    "cmp r0, #0\n"
-    "bne .Lmenu_1_13_0028\n"
-    "movs r0, #0xc\n"
-    "bl RetryMemoryAllocation\n"
-    ".Lmenu_1_13_0028:\n"
-    "str r0, [r0]\n"
-    "str r0, [r0, #4]\n"
-    "str r0, [r4, #4]\n"
-    "adds r0, r5, #0\n"
-    "add sp, #8\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-#if defined(REGION_JP)
-    ".Lmenu_1_13_0038: .word __vt_13GameMenuPanel\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lmenu_1_13_0038: .word __vt_13GameMenuPanel\n"
-#endif
-    "\n"
-);
+GameMenuPanel::GameMenuPanel(HardwareLinkedList * list)
+    : link_list(list), commands()
+{
+}
 
 GameMenuPanel::~GameMenuPanel()
 {

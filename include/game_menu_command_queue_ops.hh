@@ -5,6 +5,18 @@
 #include "allocation_failure.hh"
 #include <memory>
 
+inline GameSceneMenuCommandQueue::GameSceneMenuCommandQueue(
+    Allocator const & input)
+    : allocation(NodeAllocator(input))
+{
+    GameSceneMenuCommandNode * head = static_cast<GameSceneMenuCommandNode *>(malloc(sizeof(GameSceneMenuCommandNode)));
+    if (head == nullptr)
+        head = static_cast<GameSceneMenuCommandNode *>(RetryMemoryAllocation(sizeof(GameSceneMenuCommandNode)));
+    head->next = head;
+    head->previous = head;
+    allocation.sentinel = head;
+}
+
 inline GameSceneMenuCommandIterator GameSceneMenuCommandQueue::Insert(GameSceneMenuCommandIterator position,
     HardwareLinkBase * const & command)
 {

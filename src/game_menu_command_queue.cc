@@ -2,14 +2,14 @@
 
 void GameSceneMenuCommandQueue::ClearNodes()
 {
-    GameSceneMenuCommandNode * node = sentinel->next;
-    while (node != sentinel) {
+    GameSceneMenuCommandNode * node = allocation.sentinel->next;
+    while (node != allocation.sentinel) {
         GameSceneMenuCommandNode * old = node;
         node = node->next;
         if (old != nullptr)
             free(old);
     }
-    GameSceneMenuCommandNode * head = sentinel;
+    GameSceneMenuCommandNode * head = allocation.sentinel;
     head->next = head;
     head->previous = head;
 }

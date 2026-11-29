@@ -3399,7 +3399,7 @@ asm_unified(
     "movs r0, #0xc8\n"
     "bl __builtin_new\n"
     "adds r1, r7, #0\n"
-    "bl func_080CE2FC\n"
+    "bl ConstructMenuTilemapData\n"
     "adds r4, r7, #0\n"
     "adds r4, #0x94\n"
     "adds r5, r0, #0\n"

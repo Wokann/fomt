@@ -70,9 +70,7 @@ public:
     MenuGridPosition GetCursorPosition(i32) const;
     i32 GetItemIndex(i32, i32) const;
 };
-// Native menu tilemap command storage. Construction remains in assembly;
-// only the verified layout and command/resource cleanup are recovered here.
-// Do not allocate these views or assign meaning to untouched words.
+// The menu owns its tilemap resources and the queued hardware commands.
 struct GameSceneMenuTilemapData {
     GameSceneMenuCorePrefix * core;
     ObjTileCollectionEntry unk_04;
@@ -83,9 +81,9 @@ struct GameSceneMenuTilemapData {
     GameSceneMenuResourceState second;
     u32 unk_BC;
     GameSceneMenuCommandQueue commands;
+    explicit GameSceneMenuTilemapData(GameSceneMenuCorePrefix * owner)
+        asm("ConstructMenuTilemapData");
     ~GameSceneMenuTilemapData();
-private:
-    GameSceneMenuTilemapData();
 };
 
 extern "C" void QueueMenuTilemapRect(GameSceneMenuTilemapData *, u16 * destination,

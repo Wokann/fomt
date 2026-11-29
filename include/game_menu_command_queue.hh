@@ -26,9 +26,23 @@ struct GameSceneMenuCommandIterator {
     }
     HardwareLinkBase * operator*() const { return current->command; }
 };
+template <class T>
+struct GameSceneMenuCommandAllocator {
+    GameSceneMenuCommandAllocator() {}
+    GameSceneMenuCommandAllocator(GameSceneMenuCommandAllocator const &) {}
+    template <class U>
+    GameSceneMenuCommandAllocator(GameSceneMenuCommandAllocator<U> const &) {}
+};
+
 struct GameSceneMenuCommandQueue {
-    u32 unk_00;
-    GameSceneMenuCommandNode * sentinel;
+    typedef GameSceneMenuCommandAllocator<HardwareLinkBase *> Allocator;
+    typedef GameSceneMenuCommandAllocator<GameSceneMenuCommandNode> NodeAllocator;
+    struct Allocation : NodeAllocator {
+        GameSceneMenuCommandNode * sentinel;
+        Allocation(NodeAllocator const & input) : NodeAllocator(input), sentinel(nullptr) {}
+    };
+
+    Allocation allocation;
     void ClearNodes();
     GameSceneMenuCommandIterator Erase(GameSceneMenuCommandIterator position)
     {
@@ -45,19 +59,19 @@ struct GameSceneMenuCommandQueue {
     ~GameSceneMenuCommandQueue()
     {
         ClearNodes();
-        if (sentinel != nullptr)
-            free(sentinel);
+        if (allocation.sentinel != nullptr)
+            free(allocation.sentinel);
     }
     GameSceneMenuCommandIterator Begin() const
     {
-        return GameSceneMenuCommandIterator(sentinel->next);
+        return GameSceneMenuCommandIterator(allocation.sentinel->next);
     }
     GameSceneMenuCommandIterator End() const
     {
-        return GameSceneMenuCommandIterator(sentinel);
+        return GameSceneMenuCommandIterator(allocation.sentinel);
     }
-private:
-    GameSceneMenuCommandQueue();
+    inline GameSceneMenuCommandQueue(
+        Allocator const & allocator = Allocator());
 };
 
 #endif // GAME_MENU_COMMAND_QUEUE_HH

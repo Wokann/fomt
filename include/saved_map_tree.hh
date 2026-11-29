@@ -34,16 +34,26 @@ struct SavedMapTreeNode : RedBlackTreeNode {
     SavedMapTreeStoredEntry entry;
 };
 
-inline SavedMapTreeNode *& SavedMapTreeLink(RedBlackTreeNode *& link)
-{
-    return reinterpret_cast<SavedMapTreeNode *&>(link);
-}
+template <class T>
+struct SavedMapTreeAllocator {
+    SavedMapTreeAllocator() {}
+    SavedMapTreeAllocator(SavedMapTreeAllocator const &) {}
+    template <class U>
+    SavedMapTreeAllocator(SavedMapTreeAllocator<U> const &) {}
+};
 
-struct SavedMapTreeState {
-    u8 unk_00[4];
-    SavedMapTreeNode * header;
+struct SavedMapTreeAllocation : SavedMapTreeAllocator<SavedMapTreeNode> {
+    RedBlackTreeNode * header;
+    SavedMapTreeAllocation(SavedMapTreeAllocator<SavedMapTreeNode> const & input)
+        : SavedMapTreeAllocator<SavedMapTreeNode>(input), header(nullptr) {}
+};
+
+struct SavedMapTreeState : SavedMapTreeAllocation {
+    typedef SavedMapTreeAllocator<SavedMapTreeStoredEntry> Allocator;
+    typedef SavedMapTreeAllocator<SavedMapTreeNode> NodeAllocator;
     u32 node_count;
     u32 unk_0C;
+    inline SavedMapTreeState(Allocator const & allocator = Allocator());
 };
 
 struct SavedMapTree {
