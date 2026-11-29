@@ -1,3 +1,20 @@
+## JoyBus 中断和缓冲区传输队列（2026-11-30）
+
+四版共同恢复两个普通 C 入口：HandleJoyBusInterrupt（原 func_080D0704，55 条指令、136 字节）及 QueueJoyBusTransfer（原 func_080D0558，61 条、132 字节）。串口中断保留 JOYCNT 快照、接收／发送／复位顺序、命令结果及原计数复位；传输队列保留三条命令顺序和字节数向上取整为半字数量的过程，不修改通信协议。
+
+从实际命令生产者和接收／发送处理确认 JoyBusCommand 的 buffer、halfword_count 与 transferred_halfwords 成员，替换既有生产者把指针和半字进度塞进 u32 数组的写法；记录仍为原 32 字节布局。GameCube 场景中断注册及协议适配器直接绑定语义函数名。清理两个已无作用的独立 .text 汇编块，剩余汇编入口及必要对齐保留。
+
+四版 joy_bus、scene_gamecube_link、scene_gamecube_link_lifetimes、gamecube_link_scene、game_scene 完整对象的装载字节、重定位与实际符号边界均匹配。原 Makefile 执行 make -j16 jp us eu de，版本间不 clean；四版完整默认 ROM 均与各自 baserom 逐字节及 SHA-1 一致。普通待高级化 398→396，各新增 268 字节 C 函数。
+
+| 版本 | 函数／独立例程 | C | C++ | 汇编 | 底层排除 | 普通待高级化 | C/C++ 函数字节 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| JP | 3,965 | 112 | 3,366 | 487 | 91 | 396 | 350,050 |
+| US | 3,974 | 112 | 3,375 | 487 | 91 | 396 | 351,674 |
+| EU | 3,974 | 112 | 3,375 | 487 | 91 | 396 | 351,752 |
+| DE | 3,974 | 112 | 3,375 | 487 | 91 | 396 | 351,784 |
+
+完整高级化文件仍 JP 217／海外各 218，含普通汇编文件仍各 114；函数总数、91 个必要汇编排除项及纯字节整函数候选 0 不变。
+
 ## 玩家体力、疲劳与状态动作（2026-11-30）
 
 四版共同恢复PlayerActor::ChangeStaminaAndFatigue，原JP func_08024DFC／海外func_08025068的170条指令。正常C++生成402字节函数和后续2字节自然对齐，原跨度404字节。通过已有GameStateSaveImage、Farmer和PlayerSpriteController成员执行更新，不改变恢复、惩罚或状态动作机制。

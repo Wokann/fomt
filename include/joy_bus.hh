@@ -12,7 +12,12 @@ struct JoyBusCommand {
     u32 kind;
     u32 unk_04;
     u32 unk_08;
-    u32 unk_0C[5];
+    u32 unk_0C;
+    void const * buffer;
+    u32 unk_14;
+    u32 halfword_count;
+    u16 transferred_halfwords;
+    u16 unk_1E;
 };
 
 // Verified SDK view through +0x184, not a declaration of the enclosing scene.
@@ -69,13 +74,15 @@ void ConfigureJoyBusRegisters(u32 reset_serial, u32 set_status_flags);
 // Native transport entry points used by the protocol adapter.
 void func_080D0444(u32 local_code, u32 remote_code);
 void func_080D0454(u32 mode);
-void func_080D0558(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
+void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
 void func_080D0644(u32 value, u32 mode);
 u32 func_080D0678(void);
 void func_080D06A8(void);
 u32 func_080D06B4(void);
 u32 func_080D06D0(void);
-void func_080D0704(void);
+void HandleJoyBusInterrupt(void);
+u32 func_080D078C(u32 const * received);
+u32 func_080D091C(void);
 
 EXTERN_C_END
 

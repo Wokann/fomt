@@ -1,3 +1,9 @@
+## JoyBus 中断和传输命令（2026-11-30）
+
+原 func_080D0558 与 func_080D0704 分别由共同 C 函数 QueueJoyBusTransfer（132 字节）及 HandleJoyBusInterrupt（136 字节）生成。保留实际原生入口顺序、32 字节 JoyBusCommand 布局和尚未高级化的接收／发送处理；新增真实成员只解释原有字段，不增加存储。
+
+没有新增文件、section、LDS 条目、填充、固定地址或工具链处理。四版五个相关完整对象及各自默认完整 ROM 均匹配 baserom；普通待高级化各 396，详见 PROGRESS.md。
+
 ## 玩家体力／疲劳虚入口（2026-11-30）
 
 PlayerActor::ChangeStaminaAndFatigue在原JP08024DFC／海外08025068位置由共同C++生成402字节，接原有2字节自然对齐。该入口在既有玩家虚表+0x64，表项统一到实际C++方法名；其余虚表与原生函数保持原布局。condition_action仍占原+0xC3的一个字节，七个阈值动作只新增语义枚举。

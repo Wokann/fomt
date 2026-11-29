@@ -40,7 +40,7 @@ void GameCubeLinkUiCore::Run()
     func_08050D5C(&ui);
     ui.ShowPortrait(0x38);
     func_08050E68(reinterpret_cast<void * const *>(&ui), save->npcs.GetCharacterName(CHARACTER_HARVEST_GODDESS));
-    ExchangeInterruptHandler(7, func_080D0704);
+    ExchangeInterruptHandler(7, HandleJoyBusInterrupt);
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(reinterpret_cast<void * const *>(this)),

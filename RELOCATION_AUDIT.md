@@ -1,3 +1,9 @@
+## JoyBus 中断注册与缓冲区引用（2026-11-30）
+
+GameCube 场景的第 7 号中断处理直接引用 HandleJoyBusInterrupt，JoyBusLinkProtocol::ExchangeBuffers 直接调用 QueueJoyBusTransfer。正文使用既有硬件寄存器定义、JoyBusContext 及已确认的 JoyBusCommand 成员；接收值在实际 u32 局部量中取址后传递给原处理函数。缓冲区指针、半字总数和传输进度以真实字段表示，队列复制布局和全局上下文重新读取顺序不变。
+
+四版五个相关完整对象的装载字节、重定位及实际符号边界一致；make -j16 jp us eu de 后，各完整默认 ROM 均与各自 baserom 逐字节及 SHA-1 一致。无编译器修改、专属选项、链接后修补或可选模式变化。
+
 ## 玩家体力、疲劳及调色板状态引用（2026-11-30）
 
 玩家虚表原JP func_08024DFC／海外func_08025068统一引用实际ChangeStaminaAndFatigue方法。正文通过save_image->scripted_npc_control、farmer的既有查询／增减接口和实际PlayerSpriteController::palette_refresh_requested访问数据；状态阈值保存在原+0xC3的condition_action，不使用裸偏移或新增别名入口。

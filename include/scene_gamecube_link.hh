@@ -462,7 +462,7 @@ inline void JoyBusLinkProtocol::BeginHandshake() { func_080D0454(0); }
 inline void JoyBusLinkProtocol::ExchangeBuffers(void const * outgoing, u32 outgoing_size,
     void * incoming, u32 incoming_size)
 {
-    func_080D0558(outgoing, outgoing_size, incoming, incoming_size);
+    QueueJoyBusTransfer(outgoing, outgoing_size, incoming, incoming_size);
 }
 
 inline void JoyBusLinkProtocol::ExchangeWord(u32 value, u8 mode)
