@@ -48,7 +48,7 @@ struct ScrollBufferUploadCommand : HardwareLinkBase {
     u32 second_bytes;
 };
 
-// The constructor and position update retain their named native bodies.
+// CPU-side tilemap rows and their queued display upload.
 struct ScrollState {
     ScrollState(u32 count, HardwareLinkedList * commands,
         HardwareDisplayState * display, u8 * destination);

@@ -1,3 +1,7 @@
+## 滚动缓冲区到显示状态及行上传的引用（2026-11-29）
+
+SetScrollPosition通过ScrollState读取显示影子、缓冲区位置和上下边界；实际u16偏移值写入已有HardwareDisplayState接口或REG_BG1VOFS，行区间交给UploadScrollBufferRows。没有裸偏移、手写虚表或新的运行时包装。四版完整scroll_state和相邻scroll_menu对象的装载内容、重定位及实际符号边界保持，原Makefile构建的四版默认ROM分别与baserom逐字节及SHA-1一致。普通待高级化各465，总数及排除项未变。
+
 ## NPC路径和时钟驱动的日程切换（2026-11-29）
 
 查询沿NPC的schedule_info、当前日程／路径索引和GameObject::GetClock实际虚接口读取路径、时刻及计时状态；不引入裸偏移或新的运行时包装。默认四版完整npc_entity对象的装载内容、重定位和实际入口边界保持，末尾对齐由编译器正常生成。原Makefile完整构建的四版默认ROM分别与baserom逐字节及SHA-1一致，普通待高级化四版各466，总数及排除项未变。
