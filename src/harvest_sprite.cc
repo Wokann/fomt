@@ -167,7 +167,7 @@ void HarvestSprite::method_0809E7F0(HarvestSpriteWorkStateData const & data)
     work_state = 4;
 }
 
-void HarvestSprite::method_0809E7FC(void const *)
+void HarvestSprite::SetReturningHomeState(void const *)
 {
     work_state = 5;
 }

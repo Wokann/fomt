@@ -4602,11 +4602,11 @@ void CowActor::Update(EntityUpdateContext const & context)
         if (map == MAP_BARN && direction == FACING_DOWN) {
             Vec2 const & inside = Barn::method_0800CE58();
             if (AnimalActorDistance(inside.y, y - 8) < 8) {
-                Vec2 const & outside = Farm::smethod_08009ADC();
+                Vec2 const & outside = Farm::GetBarnExitPosition();
                 AEntity::SetLocation(MAP_FARM, outside.x, outside.y + 16);
             }
         } else if (map == MAP_FARM && direction == FACING_UP) {
-            Vec2 const & outside = Farm::smethod_08009ADC();
+            Vec2 const & outside = Farm::GetBarnExitPosition();
             if (abs(outside.x - x) < 16 && AnimalActorDistance(outside.y, y + 8) < 8) {
                 Vec2 const & inside = Barn::method_0800CE58();
                 AEntity::SetLocation(MAP_BARN, inside.x, inside.y - 32);
@@ -5045,11 +5045,11 @@ void SheepActor::Update(EntityUpdateContext const & context)
         if (map == MAP_BARN && direction == FACING_DOWN) {
             Vec2 const & inside = Barn::method_0800CE58();
             if (AnimalActorDistance(inside.y, y - 8) < 8) {
-                Vec2 const & outside = Farm::smethod_08009ADC();
+                Vec2 const & outside = Farm::GetBarnExitPosition();
                 AEntity::SetLocation(MAP_FARM, outside.x, outside.y + 16);
             }
         } else if (map == MAP_FARM && direction == FACING_UP) {
-            Vec2 const & outside = Farm::smethod_08009ADC();
+            Vec2 const & outside = Farm::GetBarnExitPosition();
             if (abs(outside.x - x) < 16 && AnimalActorDistance(outside.y, y + 8) < 8) {
                 Vec2 const & inside = Barn::method_0800CE58();
                 AEntity::SetLocation(MAP_BARN, inside.x, inside.y - 32);

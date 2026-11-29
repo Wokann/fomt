@@ -1,3 +1,7 @@
+## 小精灵返家坐标与工作状态（2026-11-29）
+
+返家逻辑通过 GameTime 位域读取时刻，利用 Farm::GetBarnExitPosition／GetCoopExitPosition 按值返回 Vec2，经 AEntity::SetLocation 转到牧场，再清除共享工作目标。按值局部对象对应原隐藏返回缓冲区生命周期，不绑定产生额外复制的临时引用。工作状态 5 设置器保留原不读载荷的 PCv 接口；原地址名改为 TryStartHarvestSpriteReturnHome 与 SetReturningHomeState，实际入口、声明和调用同步，无别名或包装层。五份完整对象的装载内容、重定位与符号边界四版一致；四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。
+
 ## 小精灵目标与动画调用（2026-11-29）
 
 目标分配通过真实 AEntity::GetLocation 返回普通 Location，并在调用选择器时绑定其临时对象；避免误选 AActorEntity 同名方法后复制带朝向位置。选择器返回八字节工作目标，仍按小精灵槽号登记共享预约，并仅设置原工作状态记录的帧数字段。行为切换调用已有动画、朝向及效果接口；既有动画查询符号统一为 GetHarvestSpriteBehaviorAnimation，声明、C++ 与原生调用同步，不保留地址别名。两份完整相关对象四版的装载内容、重定位及符号边界一致，四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。

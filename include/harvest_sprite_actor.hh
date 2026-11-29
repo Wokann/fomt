@@ -66,6 +66,7 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
     i32 facing, i32 speed);
 extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state);
 extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state);
+extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state);
 
 // Look up this sprite's animation for the selected behavior.
 extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * state, u32 behavior);

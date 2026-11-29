@@ -8,12 +8,12 @@ Farm::Farm(char const * name)
 }
 
 
-Vec2 Farm::smethod_08009ADC()
+Vec2 Farm::GetBarnExitPosition()
 {
     return Vec2(0x1F8, 0x84);
 }
 
-Vec2 Farm::smethod_08009AE8()
+Vec2 Farm::GetCoopExitPosition()
 {
     return Vec2(0x8F, 0x20C);
 }

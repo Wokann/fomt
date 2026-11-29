@@ -28,8 +28,8 @@ struct Farm
     Farm(char const * name);
     Farm(Farm const & other);
 
-    static Vec2 smethod_08009ADC();
-    static Vec2 smethod_08009AE8();
+    static Vec2 GetBarnExitPosition();
+    static Vec2 GetCoopExitPosition();
 
     char const * GetName() const;
     u32 GetUnk10() const;

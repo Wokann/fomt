@@ -78,7 +78,7 @@ struct HarvestSprite : public Npc
     void SetWorkMovementState(HarvestSpriteWorkStateData const & data);
     void SetWorkTargetState(HarvestSpriteWorkStateData const & data);
     void method_0809E7F0(HarvestSpriteWorkStateData const & data);
-    void method_0809E7FC(void const * unk_data);
+    void SetReturningHomeState(void const * unk_data);
 
     /* +14 */ u8 task_exp[3];
     /* +17 */ u8 minigame_exp[3];
