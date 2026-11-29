@@ -726,7 +726,7 @@ asm_unified(
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00e0:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C5648\n"
+    "bl FinishRound__25HarvestSpriteWateringCore\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00e8:\n"
     "adds r0, r7, #0\n"
@@ -7020,33 +7020,33 @@ void HarvestSpriteWateringCore::ResetState()
     motion_state = 2;
     direction_changed = 1;
     unk_8C5 = 0;
-    unk_89C = 0;
+    phase = 0;
     animations_paused = 0;
     unk_8A0 = 0;
     unk_8A8 = 0;
     unk_8AC = 0;
     input_enabled = 1;
-    unk_969 = 0;
+    watering_order_broken = 0;
     succeeded = 0;
     unk_96B = 0;
     unk_96C = 1;
     unk_96D = 0;
-    unk_970 = 0;
-    unk_96F = 0;
+    ordered_watering_count = 0;
+    watering_attempt_count = 0;
     unk_96E = 0;
-    unk_978 = 0;
+    mistake_count = 0;
     unk_97A = 0;
     unk_979 = 0;
     unk_8B4 = 120;
     unk_8B5 = 152;
-    unk_8B7 = 0;
-    unk_8B6 = 0;
+    cursor_row = 0;
+    cursor_column = 0;
     unk_8B9 = 0;
     unk_8B8 = 0;
     unk_97B = 25;
     unk_97E = 0;
     unk_97D = 0;
-    unk_97F = 0;
+    watered_count = 0;
 }
 
 asm_unified(
@@ -10547,8 +10547,8 @@ asm_unified(
     ".Lwatering_13_02c8: .word 0x544\n"
     ".Lwatering_13_02cc: .word 0x89c\n"
     "\n"
-    "thumb_func_start func_080C5648\n"
-    "func_080C5648:\n"
+    "thumb_func_start FinishRound__25HarvestSpriteWateringCore\n"
+    "FinishRound__25HarvestSpriteWateringCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "adds r5, r0, #0\n"
     "movs r7, #0\n"
@@ -11062,7 +11062,7 @@ asm_unified(
     ".Lwatering_15_02fc: .word 0x8a4\n"
     ".Lwatering_15_0300:\n"
     "adds r0, r6, #0\n"
-    "bl func_080C7BF0\n"
+    "bl HandleWateringInput__25HarvestSpriteWateringCore\n"
     "adds r0, r6, #0\n"
     "bl UpdateDirection__25HarvestSpriteWateringCore\n"
     "adds r0, r6, #0\n"
@@ -15713,205 +15713,59 @@ WateringMinigameCellPosition HarvestSpriteWateringCore::GetCellPosition(u8 index
     return position;
 }
 
-asm_unified(
-    "thumb_func_start func_080C7BF0\n"
-    "func_080C7BF0:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "adds r4, r0, #0\n"
-    "bl GetHardwareHeldKeys\n"
-    "movs r1, #1\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-    "bne .Lwatering_22_0018\n"
-    "b .Lwatering_22_0170\n"
-    ".Lwatering_22_0018:\n"
-    "ldr r1, .Lwatering_22_0094\n"
-    "adds r0, r4, r1\n"
-    "ldr r1, [r0]\n"
-    "cmp r1, #3\n"
-    "ble .Lwatering_22_0024\n"
-    "b .Lwatering_22_0170\n"
-    ".Lwatering_22_0024:\n"
-    "ldr r2, .Lwatering_22_0098\n"
-    "adds r0, r4, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_22_0030\n"
-    "b .Lwatering_22_0170\n"
-    ".Lwatering_22_0030:\n"
-    "subs r2, #0xa8\n"
-    "adds r0, r4, r2\n"
-    "str r1, [r0]\n"
-    "ldr r0, .Lwatering_22_009c\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .Lwatering_22_00a0\n"
-    "adds r2, r4, r1\n"
-    "adds r1, #1\n"
-    "adds r0, r4, r1\n"
-    "ldrb r1, [r0]\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "ldrb r2, [r2]\n"
-    "adds r2, r2, r0\n"
-    "mov sb, r2\n"
-    "movs r2, #0\n"
-    "mov r8, r2\n"
-    "ldr r0, .Lwatering_22_00a4\n"
-    "adds r2, r4, r0\n"
-    "ldr r1, .Lwatering_22_0094\n"
-    "adds r7, r4, r1\n"
-    "subs r0, #0xb4\n"
-    "adds r0, r0, r4\n"
-    "mov ip, r0\n"
-    "movs r6, #1\n"
-    "adds r1, #0xd\n"
-    "adds r5, r4, r1\n"
-    "ldr r0, .Lwatering_22_00a8\n"
-    "adds r1, r4, r0\n"
-    "adds r0, #0xa1\n"
-    "adds r3, r4, r0\n"
-    ".Lwatering_22_0074:\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_22_00ac\n"
-    "ldrb r0, [r2]\n"
-    "adds r0, #1\n"
-    "strb r0, [r2]\n"
-    "movs r0, #9\n"
-    "str r0, [r7]\n"
-    "mov r1, ip\n"
-    "strb r6, [r1]\n"
-    "strb r6, [r3]\n"
-    "movs r2, #0x82\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r4, r2\n"
-    "b .Lwatering_22_00ce\n"
-    ".align 2, 0\n"
-    ".Lwatering_22_0094: .word 0x8bc\n"
-    ".Lwatering_22_0098: .word 0x968\n"
-    ".Lwatering_22_009c: .word 0x96f\n"
-    ".Lwatering_22_00a0: .word 0x8b6\n"
-    ".Lwatering_22_00a4: .word 0x978\n"
-    ".Lwatering_22_00a8: .word 0x8c8\n"
-    ".Lwatering_22_00ac:\n"
-    "ldrb r0, [r1, #2]\n"
-    "cmp r0, sb\n"
-    "bne .Lwatering_22_0130\n"
-    "ldrb r0, [r1, #1]\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_22_00d6\n"
-    "movs r0, #9\n"
-    "str r0, [r7]\n"
-    "mov r0, ip\n"
-    "strb r6, [r0]\n"
-    "ldrb r0, [r2]\n"
-    "adds r0, #1\n"
-    "strb r0, [r2]\n"
-    "strb r6, [r3]\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r4, r1\n"
-    ".Lwatering_22_00ce:\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lwatering_22_013e\n"
-    ".Lwatering_22_00d6:\n"
-    "strb r6, [r5]\n"
-    "ldr r2, .Lwatering_22_00f8\n"
-    "adds r0, r4, r2\n"
-    "ldrb r0, [r0]\n"
-    "subs r0, #1\n"
-    "cmp r8, r0\n"
-    "bne .Lwatering_22_00fc\n"
-    "ldrb r0, [r3]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_22_00fc\n"
-    "movs r0, #0x97\n"
-    "lsls r0, r0, #4\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lwatering_22_00fe\n"
-    ".align 2, 0\n"
-    ".Lwatering_22_00f8: .word 0x96f\n"
-    ".Lwatering_22_00fc:\n"
-    "strb r6, [r3]\n"
-    ".Lwatering_22_00fe:\n"
-    "movs r0, #8\n"
-    "str r0, [r7]\n"
-    "mov r1, ip\n"
-    "strb r6, [r1]\n"
-    "movs r2, #0x82\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r4, r2\n"
-    "movs r1, #0xbc\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r1, .Lwatering_22_0128\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xbe\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r2, .Lwatering_22_012c\n"
-    "adds r1, r4, r2\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lwatering_22_013e\n"
-    ".align 2, 0\n"
-    ".Lwatering_22_0128: .word 0x818\n"
-    ".Lwatering_22_012c: .word 0x97f\n"
-    ".Lwatering_22_0130:\n"
-    "adds r5, #4\n"
-    "adds r1, #4\n"
-    "movs r0, #1\n"
-    "add r8, r0\n"
-    "mov r0, r8\n"
-    "cmp r0, #0xe\n"
-    "ble .Lwatering_22_0074\n"
-    ".Lwatering_22_013e:\n"
-    "mov r1, r8\n"
-    "cmp r1, #0xf\n"
-    "bne .Lwatering_22_0170\n"
-    "ldr r2, .Lwatering_22_017c\n"
-    "adds r1, r4, r2\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r0, .Lwatering_22_0180\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #9\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lwatering_22_0184\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "subs r2, #0xf\n"
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".Lwatering_22_0170:\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lwatering_22_017c: .word 0x978\n"
-    ".Lwatering_22_0180: .word 0x8bc\n"
-    ".Lwatering_22_0184: .word 0x8c4\n"
-    "\n"
-);
+void HarvestSpriteWateringCore::HandleWateringInput()
+{
+    if ((GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON) == 0)
+        return;
+    if (motion_state > 3)
+        return;
+    if (input_enabled == 0)
+        return;
+
+    watering_motion_state = motion_state;
+    ++watering_attempt_count;
+    u32 cell = cursor_column + cursor_row * GRID_WIDTH;
+    i32 i;
+    for (i = 0; i < NUM_PLANT_SLOTS; ++i) {
+        if (plants[i].end_of_list != 0) {
+            ++mistake_count;
+            motion_state = MOTION_WATER_MISS;
+            direction_changed = 1;
+            watering_order_broken = 1;
+            music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            break;
+        }
+        if (plants[i].cell_index == cell) {
+            if (plants[i].watered != 0) {
+                motion_state = MOTION_WATER_MISS;
+                direction_changed = 1;
+                ++mistake_count;
+                watering_order_broken = 1;
+                music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            } else {
+                plants[i].watered = 1;
+                if (i == watering_attempt_count - 1 && watering_order_broken == 0)
+                    ++ordered_watering_count;
+                else
+                    watering_order_broken = 1;
+                motion_state = MOTION_WATER;
+                direction_changed = 1;
+                music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
+                music_player_2.Start(AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+                ++watered_count;
+            }
+            break;
+        }
+    }
+    if (i == NUM_PLANT_SLOTS) {
+        ++mistake_count;
+        motion_state = MOTION_WATER_MISS;
+        direction_changed = 1;
+        watering_order_broken = 1;
+        music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+    }
+}
+
 
 void HarvestSpriteWateringCore::TogglePause()
 {

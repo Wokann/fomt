@@ -101,12 +101,26 @@ struct HarvestSpriteWateringUiScene : AScene {
     HarvestSpriteWateringCore * core;
 };
 
+struct WateringMinigamePlant {
+    u8 end_of_list;
+    u8 watered;
+    u8 cell_index;
+    u8 unk_03;
+};
+
 struct HarvestSpriteWateringCore : HardwareContext {
+    enum {
+        GRID_WIDTH = 5,
+        NUM_PLANT_SLOTS = 15,
+    };
+
     enum MotionState {
         MOTION_LEFT = 4,
         MOTION_RIGHT = 5,
         MOTION_UP = 6,
         MOTION_DOWN = 7,
+        MOTION_WATER = 8,
+        MOTION_WATER_MISS = 9,
     };
 
     ~HarvestSpriteWateringCore();
@@ -119,6 +133,8 @@ struct HarvestSpriteWateringCore : HardwareContext {
     void ResetState();
     void ConfigureDifficulty();
     void UpdateDirection();
+    void HandleWateringInput();
+    void FinishRound();
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
@@ -157,7 +173,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     HardwareSoundVSyncCommand sound_vsync;
     HardwareSoundMainCommand sound_main;
     WateringMinigameTileHandles tiles;
-    u32 unk_89C;
+    u32 phase;
     u32 unk_8A0;
     u32 animations_paused;
     u32 unk_8A8;
@@ -165,35 +181,37 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u32 unk_8B0;
     u8 unk_8B4;
     u8 unk_8B5;
-    u8 unk_8B6;
-    u8 unk_8B7;
+    u8 cursor_column;
+    u8 cursor_row;
     u8 unk_8B8;
     u8 unk_8B9;
     u8 unk_8BA[2];
     i32 motion_state;
-    u32 unk_8C0;
+    u32 watering_motion_state;
     u8 direction_changed;
     u8 unk_8C5;
-    u8 unk_8C6[0x968 - 0x8C6];
+    u8 unk_8C6[2];
+    WateringMinigamePlant plants[NUM_PLANT_SLOTS];
+    u8 unk_904[0x968 - 0x904];
     u8 input_enabled;
-    u8 unk_969;
+    u8 watering_order_broken;
     bool succeeded;
     u8 unk_96B;
     u8 unk_96C;
     u8 unk_96D;
     u8 unk_96E;
-    u8 unk_96F;
-    u8 unk_970;
+    u8 watering_attempt_count;
+    u8 ordered_watering_count;
     u8 unk_971[3];
     u32 unk_974;
-    u8 unk_978;
+    u8 mistake_count;
     u8 unk_979;
     u8 unk_97A;
     u8 unk_97B;
     u8 unk_97C;
     u8 unk_97D;
     u8 unk_97E;
-    u8 unk_97F;
+    u8 watered_count;
     u32 sprite_variant;
     u32 unk_984;
     u8 experience;
