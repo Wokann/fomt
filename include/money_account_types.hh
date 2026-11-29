@@ -147,7 +147,7 @@ struct MoneyAccount {
     MoneyAccountMaximumRecord maximum_FC;
 
     u32 GetBalance() const { return balance; }
-    bool HasLessThan(u32 const & amount) const { return GetBalance() < amount; }
+    bool HasLessThan(u32 const & amount) const { return amount > GetBalance(); }
     void Add(u32 const & amount);
     bool Subtract(u32 const & amount);
 };

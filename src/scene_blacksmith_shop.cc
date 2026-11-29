@@ -3,6 +3,9 @@
 #include "prelude.h"
 #include <new>
 #include "scene_blacksmith_shop.hh"
+#include "game_state_types.hh"
+#include "farm.hh"
+#include "shop_ui.hh"
 #include "item.hh"
 #include "game_menu_panels.hh"
 #include "hardware_dma_queue.hh"
@@ -625,184 +628,49 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     "\n"
-    "thumb_func_start PrepareCraftOrder__23BlacksmithShopSceneCoreUiUi\n"
-    "PrepareCraftOrder__23BlacksmithShopSceneCoreUiUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #4\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "ldr r0, [r4, #8]\n"
-    "ldr r1, .Lblacksmith_5_0090\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r5, #0\n"
-    "bl GetFirstSlotWithArticle__C8RucksackUi\n"
-    "movs r1, #1\n"
-    "rsbs r1, r1, #0\n"
-    "cmp r0, r1\n"
-    "bne .Lblacksmith_5_006c\n"
-    "ldr r0, [r4, #8]\n"
-    "ldr r7, .Lblacksmith_5_0094\n"
-    "adds r0, r0, r7\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lblacksmith_5_0066\n"
-    "ldr r0, [r4, #8]\n"
-    "adds r1, r7, #0\n"
-    "adds r0, r0, r1\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #1\n"
-    "bne .Lblacksmith_5_0066\n"
-    "ldr r0, [r4, #8]\n"
-    "adds r0, r0, r7\n"
-    "bl GetArticle__C8HeldItem\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetId__C7Article\n"
-    "movs r1, #0\n"
-    "cmp r0, r5\n"
-    "bne .Lblacksmith_5_005e\n"
-    "movs r1, #1\n"
-    ".Lblacksmith_5_005e:\n"
-    "cmp r1, #0\n"
-    "beq .Lblacksmith_5_0066\n"
-    "movs r0, #1\n"
-    "mov r8, r0\n"
-    ".Lblacksmith_5_0066:\n"
-    "mov r1, r8\n"
-    "cmp r1, #0\n"
-    "beq .Lblacksmith_5_0134\n"
-    ".Lblacksmith_5_006c:\n"
-    "ldr r0, [r4, #8]\n"
-    "ldr r1, .Lblacksmith_5_0098\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "movs r1, #0\n"
-    "cmp r6, r0\n"
-    "bls .Lblacksmith_5_007c\n"
-    "movs r1, #1\n"
-    ".Lblacksmith_5_007c:\n"
-    "cmp r1, #0\n"
-    "beq .Lblacksmith_5_00c4\n"
-    "cmp r5, #0x17\n"
-    "bne .Lblacksmith_5_00a0\n"
-    "ldr r1, .Lblacksmith_5_009c\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lblacksmith_5_00a8\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_0090: .word 0x1c38\n"
-    ".Lblacksmith_5_0094: .word 0x1c2c\n"
-    ".Lblacksmith_5_0098: .word 0x1aa8\n"
-    ".Lblacksmith_5_009c: .word gText_Blacksmith_InsufficientGoldAdamantite\n"
-    ".Lblacksmith_5_00a0:\n"
-    "ldr r1, .Lblacksmith_5_00bc\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lblacksmith_5_00a8:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xa8\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r0, .Lblacksmith_5_00c0\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #3\n"
-    "b .Lblacksmith_5_0162\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_00bc: .word gText_Blacksmith_InsufficientGoldOrichalc\n"
-    ".Lblacksmith_5_00c0: .word 0x6a4\n"
-    ".Lblacksmith_5_00c4:\n"
-    "ldr r1, .Lblacksmith_5_00e8\n"
-    "adds r0, r4, r1\n"
-    "str r5, [r0]\n"
-    "cmp r5, #0x17\n"
-    "bne .Lblacksmith_5_00f8\n"
-    "ldr r0, .Lblacksmith_5_00ec\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #5\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lblacksmith_5_00f0\n"
-    "adds r0, r4, r1\n"
-    "str r6, [r0]\n"
-    "ldr r1, .Lblacksmith_5_00f4\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lblacksmith_5_010e\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_00e8: .word 0x48dc\n"
-    ".Lblacksmith_5_00ec: .word 0x48e4\n"
-    ".Lblacksmith_5_00f0: .word 0x48e0\n"
-    ".Lblacksmith_5_00f4: .word gText_Blacksmith_MakerFiveDays\n"
-    ".Lblacksmith_5_00f8:\n"
-    "ldr r0, .Lblacksmith_5_0124\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lblacksmith_5_0128\n"
-    "adds r0, r4, r1\n"
-    "str r6, [r0]\n"
-    "ldr r1, .Lblacksmith_5_012c\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lblacksmith_5_010e:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xa9\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r0, .Lblacksmith_5_0130\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #5\n"
-    "b .Lblacksmith_5_0162\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_0124: .word 0x48e4\n"
-    ".Lblacksmith_5_0128: .word 0x48e0\n"
-    ".Lblacksmith_5_012c: .word gText_Blacksmith_MakerOneDay\n"
-    ".Lblacksmith_5_0130: .word 0x6a4\n"
-    ".Lblacksmith_5_0134:\n"
-    "cmp r5, #0x17\n"
-    "bne .Lblacksmith_5_0148\n"
-    "ldr r1, .Lblacksmith_5_0144\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lblacksmith_5_0150\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_0144: .word gText_Blacksmith_InsufficientOreAdamantite\n"
-    ".Lblacksmith_5_0148:\n"
-    "ldr r1, .Lblacksmith_5_0170\n"
-    "adds r0, r4, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lblacksmith_5_0150:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #0xa8\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r0, .Lblacksmith_5_0174\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #2\n"
-    ".Lblacksmith_5_0162:\n"
-    "str r0, [r1]\n"
-    "add sp, #4\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lblacksmith_5_0170: .word gText_Blacksmith_InsufficientOreOrichalc\n"
-    ".Lblacksmith_5_0174: .word 0x6a4\n"
-    "\n"
 );
 
-extern "C" void SetShopDescriptionText(ShopScreenCore * core, char const * text);
+void BlacksmithShopSceneCore::PrepareCraftOrder(u32 ore, u32 price)
+{
+    bool held_ore = false;
+    if (save->farmer.rucksack.GetFirstSlotWithArticle(ore) == u32(-1)) {
+        if (!IsHeldItemEmpty(&save->farmer.held_item)
+            && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+            && save->farmer.held_item.GetArticle().GetId() == ore)
+            held_ore = true;
+        if (!held_ore)
+            goto missing_ore;
+    }
+    if (save->money_account.HasLessThan(price)) {
+        if (ore == ITEM_ARTICLE_ADAMANTITE)
+            SetShopMessageText(this, gText_Blacksmith_InsufficientGoldAdamantite);
+        else
+            SetShopMessageText(this, gText_Blacksmith_InsufficientGoldOrichalc);
+        dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+        phase = 3;
+    } else {
+        ore_id = ore;
+        if (ore == ITEM_ARTICLE_ADAMANTITE) {
+            work_days = 5;
+            order_price = price;
+            SetShopMessageText(this, gText_Blacksmith_MakerFiveDays);
+        } else {
+            work_days = 1;
+            order_price = price;
+            SetShopMessageText(this, gText_Blacksmith_MakerOneDay);
+        }
+        dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
+        phase = 5;
+    }
+    return;
+missing_ore:
+    if (ore == ITEM_ARTICLE_ADAMANTITE)
+        SetShopMessageText(this, gText_Blacksmith_InsufficientOreAdamantite);
+    else
+        SetShopMessageText(this, gText_Blacksmith_InsufficientOreOrichalc);
+    dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+    phase = 2;
+}
 
 void BlacksmithShopSceneCore::UpdateDescription(u32 selection)
 {
@@ -823,8 +691,6 @@ void BlacksmithShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-#include "game_state_types.hh"
-#include "farm.hh"
 
 bool BlacksmithShopSceneCore::IsToolUnowned(u32 tool_id) const
 {
