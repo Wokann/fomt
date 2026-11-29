@@ -16,8 +16,6 @@ struct CookingRecipeEvaluation
     u16 utensil_mask;
     u8 unk_08[12];
 
-    CookingRecipeEvaluation() : recipe_id(0) {}
-
     Food ToFood() const
     {
         if (recipe_id != 0) {

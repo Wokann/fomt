@@ -1,3 +1,9 @@
+## 料理执行的材料、持物及结果引用（2026-11-30）
+
+ExecuteCookingRecipe通过真实ingredients数组、SelectMatchingCookingIngredients、farmer.rucksack及farm.farm_house.GetFridge()定位并消耗材料；Food／Article经现有持物接口写入farmer.held_item。求值结果及后续原生处理函数使用明确的CookingRecipeRecord／CookingRecipeEvaluation引用契约；调用实际入口，不增加别名或包装函数。
+
+结果记录的空标记初始化留在GetLearnedFoodRecipe，普通输出调用不再产生不存在的提前清零。已有函数和资源保持原字节；四版四份完整对象的真实字节、重定位及入口边界一致，默认完整ROM均通过各自baserom逐字节及SHA-1校验，无固定地址或链接后修补。
+
 ## 料理光标资源与参数引用（2026-11-30）
 
 RenderCookingCursor通过实际sprites[4].resource更新并取得当前IndexedResourceGroupResult，复制其parameters后替换真实坐标、图块、调色板、优先级和mosaic字段。沿用现有nullable sprite range的Data／Count语义和硬件缓冲入口，资源未通过裸字节偏移或硬编码ROM地址读取。

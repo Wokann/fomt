@@ -109,6 +109,7 @@ u32 CookingRecipeInventory::CountLearnedFoodRecipes() const
 CookingRecipeEvaluation CookingRecipeInventory::GetLearnedFoodRecipe(u32 ordinal) const
 {
     CookingRecipeEvaluation result;
+    result.recipe_id = 0;
     u32 found = 0;
     for (int index = 0; index < record_count; ++index) {
         if (records[index].recipe_id <= ITEM_FOOD_NONE && records[index].learned) {

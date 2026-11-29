@@ -201,4 +201,8 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore *, RucksackI
 
 extern "C" void RenderCookingCursor(CookingSceneCore *);
 
+extern "C" u16 func_080977A0(CookingSceneCore const *, CookingRecipeRecord const &, CookingRecipeEvaluation &);
+extern "C" i16 func_08097800(CookingSceneCore *, CookingRecipeEvaluation const &);
+extern "C" i16 ExecuteCookingRecipe(CookingSceneCore *);
+
 #endif // SCENE_COOKING_HH
