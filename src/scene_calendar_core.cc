@@ -2451,161 +2451,36 @@ void CalendarSceneCore::DrawNumber(i32 x, i32 y, i32 value, i32 width, i32 palet
     }
 }
 
-asm_unified(
-    "thumb_func_start DrawGlyph__17CalendarSceneCoreiiii\n"
-    "DrawGlyph__17CalendarSceneCoreiiii:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0x5c\n"
-    "adds r7, r0, #0\n"
-    "mov r8, r1\n"
-    "mov sb, r2\n"
-    "adds r5, r3, #0\n"
-    "mov r1, sp\n"
-    "movs r2, #0\n"
-    "movs r0, #0\n"
-    "strh r0, [r1]\n"
-    "strh r0, [r1, #2]\n"
-    "strh r0, [r1, #4]\n"
-    "strh r0, [r1, #6]\n"
-    "strh r0, [r1, #8]\n"
-    "str r0, [sp, #0xc]\n"
-    "strb r2, [r1, #0x10]\n"
-    "strb r2, [r1, #0x11]\n"
-    "str r0, [sp, #0x14]\n"
-    "strb r2, [r1, #0x18]\n"
-    "add r6, sp, #0x1c\n"
-    "str r0, [sp, #0x1c]\n"
-    "strh r0, [r6, #4]\n"
-    "add r1, sp, #0x24\n"
-    "str r0, [sp, #0x24]\n"
-    "strh r0, [r1, #4]\n"
-    "add r1, sp, #0x2c\n"
-    "str r0, [sp, #0x2c]\n"
-    "strh r0, [r1, #4]\n"
-    "add r1, sp, #0x34\n"
-    "str r0, [sp, #0x34]\n"
-    "strh r0, [r1, #4]\n"
-    "adds r4, r7, #0\n"
-    "adds r4, #0xb0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [r4]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xb4\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0x3c\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0x3c\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "adds r0, r6, #0\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "mov r1, sp\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc4\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "mov r0, sp\n"
-    "mov r3, r8\n"
-    "strh r3, [r0]\n"
-    "mov r4, sb\n"
-    "strh r4, [r0, #2]\n"
-    "movs r1, #0xba\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjTileIndex\n"
-    "mov r2, sp\n"
-    "lsls r5, r5, #1\n"
-    "movs r3, #0xa0\n"
-    "lsls r3, r3, #1\n"
-    "adds r1, r7, r3\n"
-    "adds r1, r1, r5\n"
-    "ldrh r1, [r1]\n"
-    "adds r1, r1, r0\n"
-    "strh r1, [r2, #6]\n"
-    "ldr r4, [sp, #0x78]\n"
-    "cmp r4, #1\n"
-    "beq .Lcalendar_7_00de\n"
-    "cmp r4, #1\n"
-    "bgt .Lcalendar_7_00ce\n"
-    "cmp r4, #0\n"
-    "beq .Lcalendar_7_00d6\n"
-    "b .Lcalendar_7_00f6\n"
-    ".Lcalendar_7_00ce:\n"
-    "ldr r0, [sp, #0x78]\n"
-    "cmp r0, #2\n"
-    "beq .Lcalendar_7_00e6\n"
-    "b .Lcalendar_7_00f6\n"
-    ".Lcalendar_7_00d6:\n"
-    "movs r1, #0xbe\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    "b .Lcalendar_7_00ec\n"
-    ".Lcalendar_7_00de:\n"
-    "movs r2, #0xc2\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r7, r2\n"
-    "b .Lcalendar_7_00ec\n"
-    ".Lcalendar_7_00e6:\n"
-    "movs r3, #0xc6\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r7, r3\n"
-    ".Lcalendar_7_00ec:\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjPaletteBank\n"
-    "mov r1, sp\n"
-    "strh r0, [r1, #4]\n"
-    ".Lcalendar_7_00f6:\n"
-    "mov r1, sp\n"
-    "movs r2, #1\n"
-    "movs r0, #1\n"
-    "strh r0, [r1, #8]\n"
-    "mov r0, sp\n"
-    "strb r2, [r0, #0x18]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r3, r0, #0\n"
-    "ldr r0, [sp, #0x1c]\n"
-    "adds r1, r0, #0\n"
-    "movs r2, #0\n"
-    "cmp r1, #0\n"
-    "beq .Lcalendar_7_0116\n"
-    "ldrh r2, [r6, #4]\n"
-    ".Lcalendar_7_0116:\n"
-    "adds r0, r3, #0\n"
-    "mov r3, sp\n"
-    "bl DrawIndexedResourceSprites\n"
-    "add sp, #0x5c\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    "\n"
-);
+void CalendarSceneCore::DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette)
+{
+    IndexedResourceSpriteParameters parameters;
+    IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
+    IndexedResourceHandle & handle = glyph_sprite.resource;
+    ResolveIndexedResourceHandle(&handle, glyph);
+    group = handle.GetGroupData();
+    parameters = glyph_sprite.parameters;
+    parameters.x = x;
+    parameters.y = y;
+    u32 first_tile = glyph_tiles.GetTileIndex();
+    parameters.tile_offset = glyph_tile_offsets[glyph] + first_tile;
+    switch (palette) {
+    case 0:
+        parameters.palette_offset = weekday_palette.GetIndex();
+        break;
+    case 1:
+        parameters.palette_offset = sunday_palette.GetIndex();
+        break;
+    case 2:
+        parameters.palette_offset = saturday_palette.GetIndex();
+        break;
+    }
+    parameters.priority = 1;
+    parameters.mosaic = 1;
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+        group.sprites.Data(), group.sprites.Count(), &parameters);
+}
+
+
 
 #include FOMT_TEXT_INCLUDE(scene_calendar_core_1.cc)
 

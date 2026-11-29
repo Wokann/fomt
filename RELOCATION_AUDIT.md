@@ -1,3 +1,7 @@
+## 日历字形资源与 OAM 范围（2026-11-29）
+
+DrawGlyph 从 glyph_sprite.resource 的解析结果取得 OAM 范围，按 glyph_tile_offsets 和实际保留图块句柄组成图块偏移。三类已定义调色板选择通过现有句柄查询；其他值不覆盖复制来的调色板。OAM 数量只在范围指针非空时读取，沿用 DrawIndexedResourceSprites 提交。事件标记类型的按字节访问约定与原生读取一致，不改变记录长度或核心布局。四版三个完整所属／依赖对象及各自默认 baserom 整版逐字节、SHA-1 均匹配，未改工具链或链接规则。
+
 ## 铁匠铺图标上传与滚动图块引用（2026-11-29）
 
 DrawToolIcon 按版本选择原资源归档，通过既有 Tool::GetIconId 和 IndexedResourceHandle 解析图块、调色板；两个描述符均由正常 DMA 队列插入接口组织，保留队列增长、分配和元素生命周期。最终图块地址来自 ScrollStateOwner 的实际 rows 成员及调用方传入的坐标，保留原 VRAM 图块与调色板布局。四版完整所属对象的装载字节、重定位和实际符号边界匹配；默认完整 ROM 均通过各自 baserom 逐字节与 SHA-1。没有修改工具链或链接布局。
