@@ -1270,82 +1270,21 @@ GameSceneMenuSelectionCore::GameSceneMenuSelectionCore(GameStateSaveImage * imag
 {
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start func_080CE1C4\n"
-    "func_080CE1C4:\n"
-    ".align 2, 0\n"
-    "push {lr}\n"
-    "sub sp, #4\n"
-    "mov r0, sp\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C4Tool\n"
-    "subs r0, #5\n"
-    "cmp r0, #0x28\n"
-    "bhi .Lmenu_7_0_00c8\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lmenu_7_0_001c\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lmenu_7_0_001c: .word .Lmenu_7_0_0020\n"
-    ".Lmenu_7_0_0020:\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c8\n"
-    ".word .Lmenu_7_0_00c4\n"
-    ".Lmenu_7_0_00c4:\n"
-    "movs r0, #1\n"
-    "b .Lmenu_7_0_00ca\n"
-    ".Lmenu_7_0_00c8:\n"
-    "movs r0, #0\n"
-    ".Lmenu_7_0_00ca:\n"
-    "add sp, #4\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    "\n"
-);
+bool GameSceneMenuSelectionCore::IsCursedTool(Tool tool) const
+{
+    switch (tool.GetId()) {
+    case ITEM_TOOL_SICKLE_CURSED:
+    case ITEM_TOOL_HOE_CURSED:
+    case ITEM_TOOL_AXE_CURSED:
+    case ITEM_TOOL_HAMMER_CURSED:
+    case ITEM_TOOL_WATERING_CAN_CURSED:
+    case ITEM_TOOL_FISHING_ROD_CURSED:
+        return true;
+    default:
+        return false;
+    }
+}
+
 
 extern "C" void func_080CD620(GameSceneMenuCorePrefix * self);
 
