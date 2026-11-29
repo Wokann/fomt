@@ -188,43 +188,6 @@ asm_unified(
     "    pop\t{r4, r5, r6, r7}\n"
     "    pop\t{r1}\n"
     "    bx\tr1\n"
-    "    .align 2, 0\n"
-    "    .global IsNpcScheduleDateListed\n"
-    "    .thumb_func\n"
-    "IsNpcScheduleDateListed:\n"
-    "    push\t{r4, lr}\n"
-    "    sub\tsp, #8\n"
-    "    lsls\tr2, r0, #4\n"
-    "    subs\tr2, r2, r0\n"
-    "    lsls\tr2, r2, #1\n"
-    "    subs\tr2, #1\n"
-    "    adds\tr2, r2, r1\n"
-    "    str\tr2, [sp, #4]\n"
-    "    ldr r0, .Ljp_0803D2F8\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr4, #14\n"
-    "    movs\tr1, #0\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r4, #0\n"
-    "    add\tr2, sp, #4\n"
-    "    movs\tr3, #0\n"
-    "    bl FindLowerBoundUnsignedByte\n"
-    "    adds\tr1, r0, #0\n"
-    "    movs\tr2, #0\n"
-    "    cmp\tr1, r4\n"
-    "    beq .Ljp_0803D2EE\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    bcc .Ljp_0803D2EE\n"
-    "    movs\tr2, #1\n"
-    ".Ljp_0803D2EE:\n"
-    "    adds\tr0, r2, #0\n"
-    "    add\tsp, #8\n"
-    "    pop\t{r4}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".Ljp_0803D2F8: .word gUnk_080F1A66\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 #if defined(REGION_EU)
     "    .align 2, 0\n"
@@ -376,43 +339,6 @@ asm_unified(
     "    pop\t{r4, r5, r6, r7}\n"
     "    pop\t{r1}\n"
     "    bx\tr1\n"
-    "    .align 2, 0\n"
-    "    .global IsNpcScheduleDateListed\n"
-    "    .thumb_func\n"
-    "IsNpcScheduleDateListed:\n"
-    "    push\t{r4, lr}\n"
-    "    sub\tsp, #8\n"
-    "    lsls\tr2, r0, #4\n"
-    "    subs\tr2, r2, r0\n"
-    "    lsls\tr2, r2, #1\n"
-    "    subs\tr2, #1\n"
-    "    adds\tr2, r2, r1\n"
-    "    str\tr2, [sp, #4]\n"
-    "    ldr r0, .Leu_0803D698\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr4, #14\n"
-    "    movs\tr1, #0\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r4, #0\n"
-    "    add\tr2, sp, #4\n"
-    "    movs\tr3, #0\n"
-    "    bl FindLowerBoundUnsignedByte\n"
-    "    adds\tr1, r0, #0\n"
-    "    movs\tr2, #0\n"
-    "    cmp\tr1, r4\n"
-    "    beq .Leu_0803D68E\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    bcc .Leu_0803D68E\n"
-    "    movs\tr2, #1\n"
-    ".Leu_0803D68E:\n"
-    "    adds\tr0, r2, #0\n"
-    "    add\tsp, #8\n"
-    "    pop\t{r4}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".Leu_0803D698: .word gUnk_080F1A66\n"
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_DE)
 #if defined(REGION_DE)
     "    .align 2, 0\n"
@@ -564,43 +490,6 @@ asm_unified(
     "    pop\t{r4, r5, r6, r7}\n"
     "    pop\t{r1}\n"
     "    bx\tr1\n"
-    "    .align 2, 0\n"
-    "    .global IsNpcScheduleDateListed\n"
-    "    .thumb_func\n"
-    "IsNpcScheduleDateListed:\n"
-    "    push\t{r4, lr}\n"
-    "    sub\tsp, #8\n"
-    "    lsls\tr2, r0, #4\n"
-    "    subs\tr2, r2, r0\n"
-    "    lsls\tr2, r2, #1\n"
-    "    subs\tr2, #1\n"
-    "    adds\tr2, r2, r1\n"
-    "    str\tr2, [sp, #4]\n"
-    "    ldr r0, .Lde_0803D57C\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr4, #14\n"
-    "    movs\tr1, #0\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r4, #0\n"
-    "    add\tr2, sp, #4\n"
-    "    movs\tr3, #0\n"
-    "    bl FindLowerBoundUnsignedByte\n"
-    "    adds\tr1, r0, #0\n"
-    "    movs\tr2, #0\n"
-    "    cmp\tr1, r4\n"
-    "    beq .Lde_0803D572\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    bcc .Lde_0803D572\n"
-    "    movs\tr2, #1\n"
-    ".Lde_0803D572:\n"
-    "    adds\tr0, r2, #0\n"
-    "    add\tsp, #8\n"
-    "    pop\t{r4}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".Lde_0803D57C: .word gUnk_080F1A66\n"
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     "    .align 2, 0\n"
     "    .global DecodeGameDayDate\n"
@@ -751,47 +640,40 @@ asm_unified(
     "    pop\t{r4, r5, r6, r7}\n"
     "    pop\t{r1}\n"
     "    bx\tr1\n"
-    "    .align 2, 0\n"
-    "    .global IsNpcScheduleDateListed\n"
-    "    .thumb_func\n"
-    "IsNpcScheduleDateListed:\n"
-    "    push\t{r4, lr}\n"
-    "    sub\tsp, #8\n"
-    "    lsls\tr2, r0, #4\n"
-    "    subs\tr2, r2, r0\n"
-    "    lsls\tr2, r2, #1\n"
-    "    subs\tr2, #1\n"
-    "    adds\tr2, r2, r1\n"
-    "    str\tr2, [sp, #4]\n"
-    "    ldr r0, .Lus_0803D684\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr4, #14\n"
-    "    movs\tr1, #0\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r4, #0\n"
-    "    add\tr2, sp, #4\n"
-    "    movs\tr3, #0\n"
-    "    bl FindLowerBoundUnsignedByte\n"
-    "    adds\tr1, r0, #0\n"
-    "    movs\tr2, #0\n"
-    "    cmp\tr1, r4\n"
-    "    beq .Lus_0803D67A\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    bcc .Lus_0803D67A\n"
-    "    movs\tr2, #1\n"
-    ".Lus_0803D67A:\n"
-    "    adds\tr0, r2, #0\n"
-    "    add\tsp, #8\n"
-    "    pop\t{r4}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".Lus_0803D684: .word gUnk_080F1A66\n"
 #endif
 #endif
 #endif
 );
+
+
+u8 const gNpcFestivalScheduleDates[] ALIGN(1) = {
+    DATE_NEW_YEAR_FESTIVAL,
+    DATE_SPRING_HORSE_RACE,
+    DATE_COOKING_FESTIVAL,
+    DATE_BEACH_DAY,
+    DATE_CHICKEN_FESTIVAL,
+    DATE_COW_FESTIVAL,
+    DATE_FIREWORKS_FESTIVAL,
+    DATE_MUSIC_FESTIVAL,
+    DATE_HARVEST_FESTIVAL,
+    DATE_FULL_MOON_FESTIVAL,
+    DATE_FALL_HORSE_RACE,
+    DATE_SHEEP_FESTIVAL,
+    DATE_STARRY_NIGHT_FESTIVAL,
+    DATE_YEAR_END_GATHERING,
+};
+
+extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day)
+{
+    // The caller supplies a one-based day.
+    u32 key = season * 30 - 1;
+    key += day;
+    u8 const * first = gNpcFestivalScheduleDates;
+    u8 const * end = first;
+    end += ARRAY_COUNT(gNpcFestivalScheduleDates);
+    u8 const * found = std::lower_bound(first, end, key, UnsignedByteLess());
+    return found != end && !(key < *found);
+}
 
 
 void Npc::InitializeSchedule(ScheduleInfo const & info, void const * context)
@@ -857,9 +739,3 @@ void NpcCollection::InitializeSchedules(GameStateSaveImage const & state)
         current_child->InitializeSchedule(gChildScheduleData.descriptor, &state);
     }
 }
-
-
-u8 const gUnk_080F1A66[] ALIGN(1) = {
-    0x00, 0x11, 0x15, 0x1E, 0x24, 0x31, 0x35,
-    0x3E, 0x44, 0x48, 0x4D, 0x50, 0x71, 0x77,
-};

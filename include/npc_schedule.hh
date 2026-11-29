@@ -3,7 +3,8 @@
 
 #include "prelude.h"
 
-extern u8 const gUnk_080F1A66[];
+// Sorted zero-based annual dates that select special NPC schedules.
+extern u8 const gNpcFestivalScheduleDates[];
 
 
 struct PathPointA
