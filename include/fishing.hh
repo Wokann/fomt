@@ -11,9 +11,10 @@ struct GameTime;
 struct GameStateSaveImage;
 
 struct FishingAttemptParameters {
-    u16 bite_delay_frames;
-    u16 reaction_window_frames;
-    u32 area;
+    // Native assignments update the two halves of one word.
+    u32 bite_delay_frames : 16;
+    u32 reaction_window_frames : 16;
+    i32 area;
 };
 
 // The default text has one definition in the fishing implementation.
@@ -53,7 +54,7 @@ EXTERN_C_END
 
 extern u32 const gFishingCatchArticleIds[];
 extern u16 const gFishingBiteDelaySeconds[][4];
-extern u8 const gFishingCatchCategoryWeights[][5];
+extern i8 const gFishingCatchCategoryWeights[][5];
 extern FishingCatchConfiguration const gFishingCatchConfigurations[];
 
 
