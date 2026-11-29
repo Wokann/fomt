@@ -22447,21 +22447,6 @@ asm_unified(
     "    .align 2, 0\n"
     ".Ljp_0802B678: .word 0x00000281\n"
     ".Ljp_0802B67C: .word 0x0000FFFF\n"
-    "    .global CreateWorldPlayerEntity\n"
-    "    .thumb_func\n"
-    "CreateWorldPlayerEntity:\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r4, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    movs r0, #0xc8\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r4, #0\n"
-    "    adds r2, r5, #0\n"
-    "    bl ConstructPlayerActor\n"
-    "    pop {r4, r5}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
     "\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".text\n"
@@ -23044,23 +23029,14 @@ asm_unified(
     "    .align 2, 0\n"
     ".L802B8E4: .word 0x00000281\n"
     ".L802B8E8: .word 0x0000FFFF\n"
-    "    thumb_func_start CreateWorldPlayerEntity\n"
-    "CreateWorldPlayerEntity: @ 0x0802B8EC\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r4, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    movs r0, #0xc8\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r4, #0\n"
-    "    adds r2, r5, #0\n"
-    "    bl ConstructPlayerActor\n"
-    "    pop {r4, r5}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
     "\n"
 #endif
 );
+
+extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject * world, GameStateSaveImage * save)
+{
+    return new PlayerActor(world, save);
+}
 
 PlayerActorBase::PlayerActorBase(GameObject * world, GameStateSaveImage * save)
     : AActorEntity(world, save->farmer.GetLocation(), 2, 0x192)

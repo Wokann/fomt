@@ -6,8 +6,8 @@
 
 // Verified player actor interface and payload through the update-state byte.
 // Native construction and action bodies are retained as assembly in player_actor.cc.
-// The concrete payload below remains partial: never allocate it or infer
-// its native size. The untouched +0x30 word has unknown declaration ownership.
+// Native allocation and initialization include the trailing bytes through +0xC5.
+// The untouched +0x30 word still has unknown declaration ownership.
 // The player owns this native catch record; this interface only borrows it.
 struct RucksackItem;
 struct Article;
@@ -62,6 +62,7 @@ struct PlayerHeldGraphic
 // Address-only declaration of the native ABI table; calls use PlayerActorBase.
 
 struct PlayerActor : PlayerActorBase {
+    PlayerActor(GameObject * world, GameStateSaveImage * save) asm("ConstructPlayerActor");
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
     virtual void vfunc_10();
@@ -175,6 +176,8 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_C1;
     u8 update_suspended;
     u8 unk_C3;
+    u8 unk_C4;
+    u8 unk_C5;
 
 private:
     PlayerActor();
