@@ -21,6 +21,7 @@ extern char const * const gStaffCreditsLines[];
 #include "hardware_input.hh"
 #include "hardware_sound.hh"
 #include "font_draw.hh"
+#include "new_game_ui.hh"
 #include "smart_ptr.hh"
 #pragma interface "staff_credits.hh"
 
@@ -39,9 +40,7 @@ struct StaffCreditsCore : HardwareContext {
     SceneTransitionOwner Run();
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
-    u32 unk_10;
-    // The renderer clears 28 x 2 4bpp tiles (eight words per tile).
-    u32 text_tiles[28 * 2 * 8];
+    NewGameTextTileBuffer<28> text_buffer;
     i16 unk_714;
     u16 unk_716;
     u16 unk_718;

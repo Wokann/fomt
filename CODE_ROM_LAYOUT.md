@@ -1,3 +1,9 @@
+## 职员表绘制边界与文本缓冲区（2026-11-30）
+
+DrawStaffCreditsText保留原548字节范围，逐行居中复制、文字结束条件、循环图块地址和DMA队列插入由普通C++生成。核心原有未知前缀及图块数组归入已有NewGameTextTileBuffer<28>，布局和构造不变；移除原绘制汇编，不移动其他入口或职员表资源。
+
+四版各6个完整对象及各自baserom默认ROM逐字节／SHA-1通过，无编译器、预处理器、LDS、专属section或输出补正。普通待高级化各357；原生ClearStaffCreditsText等未匹配范围继续保留汇编，不将局部改善计入完成。
+
 ## 小精灵小游戏倒计时函数及局部字符资源（2026-11-30）
 
 UpdateAnimalCareCountdown、UpdateHarvestingCountdown、UpdateWateringCountdown分别取代原func_080B0708、func_080BE728、func_080C38E4。三个原范围均保留，JP为568、564、572字节，海外为556、556、564字节。其余函数、原常量表、图块和文本数据位置保持不变。
