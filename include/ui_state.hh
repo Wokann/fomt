@@ -68,6 +68,14 @@ u32 func_08050E98(FirstFieldUiOwner &, u32 flag_mask);
 u32 func_08050EBC(FirstFieldUiOwner &, u32 flag_mask);
 EXTERN_C_END
 
+// Eight returned parameter bytes; their individual roles are still unknown.
+struct UiStateByteParameters {
+    u8 * Begin() { return bytes; }
+    u8 * End() { return bytes + ARRAY_COUNT(bytes); }
+    u8 & operator[](u32 index) { return bytes[index]; }
+    u8 bytes[8];
+};
+
 struct UiStatePayload;
 
 struct UiStateOwner

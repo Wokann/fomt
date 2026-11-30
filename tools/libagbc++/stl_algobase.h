@@ -348,6 +348,19 @@ inline void fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __value) 
     *__first = __value;
 }
 
+// Byte ranges can be filled directly without changing the element value.
+inline void fill(unsigned char* first, unsigned char* last, const unsigned char& value) {
+  memset(first, value, last - first);
+}
+
+inline void fill(signed char* first, signed char* last, const signed char& value) {
+  memset(first, static_cast<unsigned char>(value), last - first);
+}
+
+inline void fill(char* first, char* last, const char& value) {
+  memset(first, static_cast<unsigned char>(value), last - first);
+}
+
 template <class _OutputIter, class _Size, class _Tp>
 _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value) {
   for ( ; __n > 0; --__n, ++__first)

@@ -10,6 +10,7 @@
 #include "resource_handle.hh"
 #include "gbasvc.h"
 #include <string.h>
+#include <algorithm>
 #include <new>
 
 inline UiDmaTransferCommand::UiDmaTransferCommand(UiDmaTransferQueue & value) : queue(&value)
@@ -3815,106 +3816,29 @@ void UiStatePayload::HideHeartIndicator()
     heart_indicator_visible = 0;
 }
 
+extern "C" UiStateByteParameters func_08050C70()
+{
+    UiStateByteParameters result;
+    std::fill(result.Begin(), result.End(), static_cast<u8>(0));
+    result[2] = 1;
+    result[3] = 21;
+    result[7] = 1;
+    return result;
+}
+
 asm_unified(
-    ".text\n"
-#if defined(REGION_JP)
-    "\n"
-    "    .global func_08050C70\n"
-    "    .thumb_func\n"
-    "func_08050C70: @ 0x080509FC\n"
-    "    push {r4, lr}\n"
-    "    sub sp, #0xc\n"
-    "    adds r4, r0, #0\n"
-    "    add r2, sp, #8\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r2]\n"
-    "    mov r0, sp\n"
-    "    subs r2, r2, r0\n"
-    "    movs r1, #0\n"
-    "    bl memset\n"
-    "    mov r0, sp\n"
-    "    adds r0, #2\n"
-    "    movs r2, #1\n"
-    "    strb r2, [r0]\n"
-    "    mov r1, sp\n"
-    "    adds r1, #3\n"
-    "    movs r0, #0x15\n"
-    "    strb r0, [r1]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #7\n"
-    "    strb r2, [r0]\n"
-    "    adds r1, r4, #0\n"
-    "    mov r0, sp\n"
-    "    ldmia r0!, {r2, r3}\n"
-    "    stmia r1!, {r2, r3}\n"
-    "    adds r0, r4, #0\n"
-    "    add sp, #0xc\n"
-    "    pop {r4}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    "\n"
-    "    .global func_08050CB0\n"
-    "    .thumb_func\n"
-    "func_08050CB0: @ 0x08050A3C\n"
-    "    movs r1, #3\n"
-    "    ldr r0, .Ljp_08050A48\n"
-    "    ands r2, r0\n"
-    "    orrs r2, r1\n"
-    "    adds r0, r2, #0\n"
-    "    bx lr\n"
-    "    .align 2, 0\n"
-    ".Ljp_08050A48: .word 0xFFFFFF00\n"
-    "\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\n"
-    "\tthumb_func_start func_08050C70\n"
-    "func_08050C70: @ 0x08050C70\n"
-    "\tpush {r4, lr}\n"
-    "\tsub sp, #0xc\n"
-    "\tadds r4, r0, #0\n"
-    "\tadd r2, sp, #8\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r2]\n"
-    "\tmov r0, sp\n"
-    "\tsubs r2, r2, r0\n"
-    "\tmovs r1, #0\n"
-    "\tbl memset\n"
-    "\tmov r0, sp\n"
-    "\tadds r0, #2\n"
-    "\tmovs r2, #1\n"
-    "\tstrb r2, [r0]\n"
-    "\tmov r1, sp\n"
-    "\tadds r1, #3\n"
-    "\tmovs r0, #0x15\n"
-    "\tstrb r0, [r1]\n"
-    "\tmov r0, sp\n"
-    "\tadds r0, #7\n"
-    "\tstrb r2, [r0]\n"
-    "\tadds r1, r4, #0\n"
-    "\tmov r0, sp\n"
-    "\tldmia r0!, {r2, r3}\n"
-    "\tstmia r1!, {r2, r3}\n"
-    "\tadds r0, r4, #0\n"
-    "\tadd sp, #0xc\n"
-    "\tpop {r4}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
-    "\tthumb_func_start func_08050CB0\n"
-    "func_08050CB0: @ 0x08050CB0\n"
-    "\tmovs r1, #3\n"
-    "\tldr r0, .L08050CBC\n"
-    "\tands r2, r0\n"
-    "\torrs r2, r1\n"
-    "\tadds r0, r2, #0\n"
-    "\tbx lr\n"
-    "\t.align 2, 0\n"
-    ".L08050CBC: .word 0xFFFFFF00\n"
-    "\n"
-#endif
+    "thumb_func_start func_08050CB0\n"
+    "func_08050CB0:\n"
+    "movs r1, #3\n"
+    "ldr r0, .Lui_parameter_mask\n"
+    "ands r2, r0\n"
+    "orrs r2, r1\n"
+    "adds r0, r2, #0\n"
+    "bx lr\n"
+    ".align 2, 0\n"
+    ".Lui_parameter_mask: .word 0xFFFFFF00\n"
 );
+
 
 UiStateOwner::UiStateOwner(u32 arg_1, u32 arg_2, u32 arg_3, u32 arg_4,
     ObjTileCollection const & shared, ObjPaletteCollection const & resources)
