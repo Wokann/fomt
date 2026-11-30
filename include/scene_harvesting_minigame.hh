@@ -15,21 +15,30 @@ struct HarvestSpriteHarvestingSetup {
     u8 experience;
 };
 
-// Each sprite owns a resolved resource handle and its drawing parameters.
-// The four ranges borrow archive payload; only the first two pointers are freed.
-struct HarvestingMinigameSprite {
-    IndexedResourceHandle * handle;
-    IndexedResourceSpriteParameters * parameters;
-    IndexedResourceGroupResult group;
+struct HarvestingMinigameHandleOwner {
+    HarvestingMinigameHandleOwner() : value(nullptr) {}
+    ~HarvestingMinigameHandleOwner() { delete value; }
+    IndexedResourceHandle * operator->() const { return value; }
+    IndexedResourceHandle * value;
+};
 
-    ~HarvestingMinigameSprite()
-    {
-        delete parameters;
-        delete handle;
-    }
+struct HarvestingMinigameParametersOwner {
+    HarvestingMinigameParametersOwner() : value(nullptr) {}
+    ~HarvestingMinigameParametersOwner() { delete value; }
+    IndexedResourceSpriteParameters * value;
+};
+
+// The two owners release their allocations; the group only borrows archive data.
+struct HarvestingMinigameSprite {
+    HarvestingMinigameSprite()
+        : group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0) {}
+    HarvestingMinigameHandleOwner handle;
+    HarvestingMinigameParametersOwner parameters;
+    IndexedResourceGroupResult group;
 };
 
 struct HarvestingMinigameArchiveOwner {
+    explicit HarvestingMinigameArchiveOwner(IndexedResourceArchive * input) : value(input) {}
     IndexedResourceArchive * value;
     ~HarvestingMinigameArchiveOwner() { delete value; }
 };
@@ -50,9 +59,8 @@ struct HarvestingMinigameTileHandles {
 };
 
 #pragma interface "scene_harvesting_minigame.hh"
-// The native constructor calls HardwareContext, stores this class's vptr at
-// +4, and owns the resources declared below. Unrecovered RAM fields remain
-// explicit unknown storage. Owned members reproduce the native cleanup order.
+// The core owns its UI, archives and sprite allocations. Unrecovered fields
+// keep their physical names; member order follows the native cleanup.
 struct HarvestSpriteHarvestingCore;
 
 struct HarvestSpriteHarvestingUiScene : AScene {
@@ -99,7 +107,10 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HarvestingMinigameSprite sprite_500;
     HarvestingMinigameSprite sprite_528;
     HarvestingMinigameSprite sprite_550;
-    HardwareMusicPlayerSlot music_players[4];
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_2;
+    HardwareMusicPlayerSlot music_player_3;
     HardwareSoundVSyncCommand sound_vsync;
     HardwareSoundMainCommand sound_main;
     u32 phase;
@@ -158,6 +169,24 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
 extern u16 const gUnk_080C09D8Values[11];
 extern u16 const gUnk_080C0B58Values[7];
 
+
+extern u8 const gUnk_0873DE44[];
+extern u8 const gActorIndexedResourceArchive[];
+#if defined(REGION_JP)
+extern u8 const gUnk_084C4718[];
+extern u8 const gUnk_083ED9FC[];
+extern u8 const gUnk_084C6708[];
+extern u8 const gUnk_084A3678[];
+extern u8 const gUnk_084B1FCC[];
+extern u8 const gUnk_084C3840[];
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+extern u8 const gUnk_0873E5B0[];
+extern u8 const gUnk_086678A0[];
+extern u8 const gUnk_087405A0[];
+extern u8 const gUnk_0871D51C[];
+extern u8 const gUnk_0872BE64[];
+extern u8 const gUnk_0873D6D8[];
+#endif
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
 extern u8 const gUiScene080BCFACLayer0TilemapLz[];
