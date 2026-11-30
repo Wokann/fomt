@@ -8,6 +8,7 @@ u16 const gFarmingTutorialScriptIds[] ALIGN(2) = {
 };
 
 #include "farming_tutorial.hh"
+#include "game_scene_actions.hh"
 
 void FarmingTutorialScene::Push(i32 value)
 {

@@ -1,5 +1,6 @@
 #include "farming_tutorial_transition.hh"
 #include "farming_tutorial.hh"
+#include "game_scene_actions.hh"
 
 void * operator new(unsigned long);
 

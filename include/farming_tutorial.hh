@@ -5,7 +5,7 @@
 #include "hardware_context.hh"
 #include "script_engine.hh"
 #include "game_scene.hh"
-#include "game_scene_actions.hh"
+#include "game_scene_state.hh"
 #include "farming_tutorial_world.hh"
 #include "farming_tutorial_script.hh"
 
@@ -17,11 +17,11 @@ struct FarmingTutorialSceneBase : AScene {
 
 struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScriptEngine {
     FarmingTutorialScene(SceneTransitionOwner next, MaryFarmingTutorialKind value);
+    virtual ~FarmingTutorialScene();
     virtual SceneTransitionOwner Run();
     // The member ABI receives the complete scene. Its native virtual entry
     // in farming_tutorial.cc includes the AScriptEngine subobject adjustment.
-    // That file owns this scene's native callbacks, destructors and tables;
-    // keep them imported here until their C++ emission unit is recovered.
+    // That file retains the native callbacks and tables until they are recovered.
     virtual int OnCall(int id);
     void Push(i32 value);
 

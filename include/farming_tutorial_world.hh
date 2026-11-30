@@ -5,45 +5,12 @@
 #include "world_runtime.hh"
 #include "entity_actor.hh"
 #include "farming_tutorial_map.hh"
+#include "smart_ptr.hh"
 
 struct FarmingTutorialWorldBase;
 
-// The native factory and tutorial runner transfer a one-pointer owner.
-// The transfer caches the pointer while clearing the source slot; cleanup
-// dispatches through the tutorial world's own common virtual interface.
-struct FarmingTutorialWorldOwnerTransfer {
-    FarmingTutorialWorldBase * & source;
-    FarmingTutorialWorldBase * value;
-
-    FarmingTutorialWorldOwnerTransfer(FarmingTutorialWorldBase * & slot,
-        FarmingTutorialWorldBase * world) : source(slot), value(world) {}
-    FarmingTutorialWorldBase * release() const
-    {
-        source = nullptr;
-        return value;
-    }
-};
-
-struct FarmingTutorialWorldOwner {
-    FarmingTutorialWorldBase * value;
-
-    FarmingTutorialWorldBase * release()
-    {
-        FarmingTutorialWorldBase * world = value;
-        value = nullptr;
-        return world;
-    }
-    explicit FarmingTutorialWorldOwner(FarmingTutorialWorldBase * world = nullptr) : value(world) {}
-    FarmingTutorialWorldOwner(FarmingTutorialWorldOwner & other) : value(other.release()) {}
-    FarmingTutorialWorldOwner(FarmingTutorialWorldOwnerTransfer other) : value(other.release()) {}
-    ~FarmingTutorialWorldOwner();
-    FarmingTutorialWorldOwner & operator=(FarmingTutorialWorldOwner & other);
-    FarmingTutorialWorldOwner & operator=(FarmingTutorialWorldOwnerTransfer other);
-    operator FarmingTutorialWorldOwnerTransfer()
-    {
-        return FarmingTutorialWorldOwnerTransfer(value, value);
-    }
-};
+// The factory and scene retain one nullable tutorial-world owner.
+typedef SmartPtr<FarmingTutorialWorldBase> FarmingTutorialWorldOwner;
 
 #pragma interface "farming_tutorial_world.hh"
 
