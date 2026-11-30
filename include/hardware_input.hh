@@ -31,6 +31,12 @@ struct HardwareKeySnapshot {
         return mask;
     }
 
+    // Filter the low-byte buttons; shoulder keys occupy the next byte.
+    u8 MaskedLowByte(u32 mask) const
+    {
+        return value & mask;
+    }
+
     u8 Byte(u32 index) const
     {
         return reinterpret_cast<u8 const *>(&value)[index];

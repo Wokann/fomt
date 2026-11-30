@@ -2,6 +2,7 @@
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "scene_watering_minigame.hh"
+#include "hardware_input.hh"
 // The UI scene allocates its concrete minigame core.
 #include <new>
 #include "gbaio.h"
@@ -6919,14 +6920,14 @@ void HarvestSpriteWateringCore::ResetState()
     watering_attempt_count = 0;
     unk_96E = 0;
     mistake_count = 0;
-    unk_97A = 0;
-    unk_979 = 0;
-    unk_8B4 = 120;
-    unk_8B5 = 152;
+    miss_frame = 0;
+    watering_frame = 0;
+    sprite_x = 120;
+    sprite_y = 152;
     cursor_row = 0;
     cursor_column = 0;
-    unk_8B9 = 0;
-    unk_8B8 = 0;
+    cell_offset_y = 0;
+    cell_offset_x = 0;
     unk_97B = 25;
     unk_97E = 0;
     unk_97D = 0;
@@ -10950,7 +10951,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "bl UpdateDirection__25HarvestSpriteWateringCore\n"
     "adds r0, r6, #0\n"
-    "bl func_080C76D4\n"
+    "bl UpdateMotion__25HarvestSpriteWateringCore\n"
     "adds r0, r6, #0\n"
     "bl TogglePause__25HarvestSpriteWateringCore\n"
     "ldr r5, [sp, #0x30]\n"
@@ -14997,579 +14998,150 @@ asm_unified(
     ".align 2, 0\n"
     ".Lwatering_17_1644: .word 0x89c\n"
     "\n"
-    "thumb_func_start func_080C76D4\n"
-    "func_080C76D4:\n"
-    "push {r4, r5, r6, lr}\n"
-    "adds r5, r0, #0\n"
-    "bl GetHardwareHeldKeys\n"
-    "adds r6, r0, #0\n"
-    "ldr r1, .Lwatering_18_0024\n"
-    "adds r0, r5, r1\n"
-    "ldr r0, [r0]\n"
-    "subs r0, #4\n"
-    "cmp r0, #5\n"
-    "bls .Lwatering_18_0018\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0018:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lwatering_18_0028\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_0024: .word 0x8bc\n"
-    ".Lwatering_18_0028: .word .Lwatering_18_002c\n"
-#if defined(REGION_JP)
-    ".Lwatering_18_002c: .word .Lwatering_18_0044\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_18_002c:\n"
-    ".word .Lwatering_18_0044\n"
-#endif
-    ".word .Lwatering_18_00f0\n"
-    ".word .Lwatering_18_0170\n"
-    ".word .Lwatering_18_0218\n"
-    ".word .Lwatering_18_02bc\n"
-    ".word .Lwatering_18_03ec\n"
-    ".Lwatering_18_0044:\n"
-    "ldr r4, .Lwatering_18_0094\n"
-    "adds r2, r5, r4\n"
-    "ldrb r0, [r2]\n"
-    "adds r1, r0, #0\n"
-    "cmp r1, #0x58\n"
-    "bls .Lwatering_18_00d0\n"
-    "subs r0, #2\n"
-    "strb r0, [r2]\n"
-    "ldr r0, .Lwatering_18_0098\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #2\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "asrs r2, r0, #0x18\n"
-    "movs r0, #0x10\n"
-    "rsbs r0, r0, #0\n"
-    "cmp r2, r0\n"
-    "bne .Lwatering_18_00a4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r2, .Lwatering_18_009c\n"
-    "adds r1, r5, r2\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x20\n"
-    "ands r0, r6\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r1, r0, #0x18\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_18_0086\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0086:\n"
-    "adds r4, #8\n"
-    "adds r0, r5, r4\n"
-    "str r1, [r0]\n"
-    "ldr r0, .Lwatering_18_00a0\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_0094: .word 0x8b4\n"
-    ".Lwatering_18_0098: .word 0x8b8\n"
-    ".Lwatering_18_009c: .word 0x8b6\n"
-    ".Lwatering_18_00a0: .word 0x8c4\n"
-    ".Lwatering_18_00a4:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_18_00aa\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_00aa:\n"
-    "movs r0, #0x20\n"
-    "ands r0, r6\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r1, r0, #0x18\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_18_00b8\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_00b8:\n"
-    "ldr r2, .Lwatering_18_00c8\n"
-    "adds r0, r5, r2\n"
-    "str r1, [r0]\n"
-    "ldr r4, .Lwatering_18_00cc\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_00c8: .word 0x8bc\n"
-    ".Lwatering_18_00cc: .word 0x8c4\n"
-    ".Lwatering_18_00d0:\n"
-    "cmp r1, #0x58\n"
-    "beq .Lwatering_18_00d6\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_00d6:\n"
-    "ldr r0, .Lwatering_18_00e8\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "ldr r2, .Lwatering_18_00ec\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_00e8: .word 0x8bc\n"
-    ".Lwatering_18_00ec: .word 0x8c4\n"
-    ".Lwatering_18_00f0:\n"
-    "ldr r4, .Lwatering_18_0134\n"
-    "adds r2, r5, r4\n"
-    "ldrb r0, [r2]\n"
-    "adds r1, r0, #0\n"
-    "cmp r1, #0x97\n"
-    "bhi .Lwatering_18_0152\n"
-    "adds r0, #2\n"
-    "strb r0, [r2]\n"
-    "ldr r0, .Lwatering_18_0138\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #2\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "asrs r2, r0, #0x18\n"
-    "cmp r2, #0x10\n"
-    "bne .Lwatering_18_0140\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "adds r4, #2\n"
-    "adds r1, r5, r4\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r0, r6, #0\n"
-    "ands r0, r2\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_012c\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_012c:\n"
-    "ldr r1, .Lwatering_18_013c\n"
-    "adds r0, r5, r1\n"
-    "b .Lwatering_18_015c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_0134: .word 0x8b4\n"
-    ".Lwatering_18_0138: .word 0x8b8\n"
-    ".Lwatering_18_013c: .word 0x8bc\n"
-    ".Lwatering_18_0140:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_18_0146\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0146:\n"
-    "movs r0, #0x10\n"
-    "ands r0, r6\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_0150\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0150:\n"
-    "b .Lwatering_18_0158\n"
-    ".Lwatering_18_0152:\n"
-    "cmp r1, #0x98\n"
-    "beq .Lwatering_18_0158\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0158:\n"
-    "ldr r4, .Lwatering_18_0168\n"
-    "adds r0, r5, r4\n"
-    ".Lwatering_18_015c:\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "ldr r2, .Lwatering_18_016c\n"
-    "adds r0, r5, r2\n"
-    "strb r1, [r0]\n"
-    "b .Lwatering_18_043e\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_0168: .word 0x8bc\n"
-    ".Lwatering_18_016c: .word 0x8c4\n"
-    ".Lwatering_18_0170:\n"
-    "ldr r4, .Lwatering_18_01c0\n"
-    "adds r2, r5, r4\n"
-    "ldrb r0, [r2]\n"
-    "adds r1, r0, #0\n"
-    "cmp r1, #0x31\n"
-    "bls .Lwatering_18_01f8\n"
-    "subs r0, #2\n"
-    "strb r0, [r2]\n"
-    "ldr r0, .Lwatering_18_01c4\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #2\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "asrs r2, r0, #0x18\n"
-    "movs r0, #0x10\n"
-    "rsbs r0, r0, #0\n"
-    "cmp r2, r0\n"
-    "bne .Lwatering_18_01d0\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r2, .Lwatering_18_01c8\n"
-    "adds r1, r5, r2\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x40\n"
-    "ands r0, r6\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_01ae\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_01ae:\n"
-    "adds r4, #7\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lwatering_18_01cc\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_01c0: .word 0x8b5\n"
-    ".Lwatering_18_01c4: .word 0x8b9\n"
-    ".Lwatering_18_01c8: .word 0x8b7\n"
-    ".Lwatering_18_01cc: .word 0x8c4\n"
-    ".Lwatering_18_01d0:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_18_01d6\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_01d6:\n"
-    "movs r0, #0x40\n"
-    "ands r0, r6\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_01e0\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_01e0:\n"
-    "ldr r2, .Lwatering_18_01f0\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lwatering_18_01f4\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_01f0: .word 0x8bc\n"
-    ".Lwatering_18_01f4: .word 0x8c4\n"
-    ".Lwatering_18_01f8:\n"
-    "cmp r1, #0x31\n"
-    "beq .Lwatering_18_01fe\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_01fe:\n"
-    "ldr r0, .Lwatering_18_0210\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r2, .Lwatering_18_0214\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_0210: .word 0x8bc\n"
-    ".Lwatering_18_0214: .word 0x8c4\n"
-    ".Lwatering_18_0218:\n"
-    "ldr r4, .Lwatering_18_0264\n"
-    "adds r2, r5, r4\n"
-    "ldrb r0, [r2]\n"
-    "adds r1, r0, #0\n"
-    "cmp r1, #0x70\n"
-    "bhi .Lwatering_18_029c\n"
-    "adds r0, #2\n"
-    "strb r0, [r2]\n"
-    "ldr r0, .Lwatering_18_0268\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #2\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "asrs r0, r0, #0x18\n"
-    "cmp r0, #0x10\n"
-    "bne .Lwatering_18_0274\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r2, .Lwatering_18_026c\n"
-    "adds r1, r5, r2\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x80\n"
-    "ands r0, r6\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_0252\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0252:\n"
-    "adds r4, #7\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lwatering_18_0270\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_0264: .word 0x8b5\n"
-    ".Lwatering_18_0268: .word 0x8b9\n"
-    ".Lwatering_18_026c: .word 0x8b7\n"
-    ".Lwatering_18_0270: .word 0x8c4\n"
-    ".Lwatering_18_0274:\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_027a\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_027a:\n"
-    "movs r0, #0x80\n"
-    "ands r0, r6\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_0284\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_0284:\n"
-    "ldr r2, .Lwatering_18_0294\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lwatering_18_0298\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_0294: .word 0x8bc\n"
-    ".Lwatering_18_0298: .word 0x8c4\n"
-    ".Lwatering_18_029c:\n"
-    "cmp r1, #0x71\n"
-    "beq .Lwatering_18_02a2\n"
-    "b .Lwatering_18_043e\n"
-    ".Lwatering_18_02a2:\n"
-    "ldr r0, .Lwatering_18_02b4\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "ldr r2, .Lwatering_18_02b8\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #1\n"
-    "b .Lwatering_18_043c\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_02b4: .word 0x8bc\n"
-    ".Lwatering_18_02b8: .word 0x8c4\n"
-    ".Lwatering_18_02bc:\n"
-    "ldr r4, .Lwatering_18_02ec\n"
-    "adds r2, r5, r4\n"
-    "ldr r1, .Lwatering_18_02f0\n"
-    "adds r0, r5, r1\n"
-    "ldrb r1, [r0]\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "ldrb r2, [r2]\n"
-    "adds r1, r0, r2\n"
-    "ldr r2, .Lwatering_18_02f4\n"
-    "adds r0, r5, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_18_02fc\n"
-    "adds r4, #0xf\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r0, .Lwatering_18_02f8\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #0xa\n"
-    "strb r0, [r1]\n"
-    "b .Lwatering_18_033a\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_02ec: .word 0x8b6\n"
-    ".Lwatering_18_02f0: .word 0x8b7\n"
-    ".Lwatering_18_02f4: .word 0x979\n"
-    ".Lwatering_18_02f8: .word 0x8b5\n"
-    ".Lwatering_18_02fc:\n"
-    "cmp r0, #0x14\n"
-    "bne .Lwatering_18_0314\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r5, r0\n"
-    "ldr r1, .Lwatering_18_0310\n"
-    "adds r0, r0, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "b .Lwatering_18_033a\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_0310: .word 0x904\n"
-    ".Lwatering_18_0314:\n"
-    "cmp r0, #0x32\n"
-    "bne .Lwatering_18_033a\n"
-    "ldr r2, .Lwatering_18_03c0\n"
-    "adds r0, r5, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_18_033a\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r5, r0\n"
-    "ldr r4, .Lwatering_18_03c4\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #0x6c\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".Lwatering_18_033a:\n"
-    "ldr r4, .Lwatering_18_03c8\n"
-    "adds r2, r5, r4\n"
-    "ldrb r0, [r2]\n"
-    "adds r0, #1\n"
-    "movs r3, #0\n"
-    "strb r0, [r2]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x3c\n"
-    "bne .Lwatering_18_043e\n"
-    "ldr r0, .Lwatering_18_03cc\n"
-    "adds r1, r5, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #0xa\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .Lwatering_18_03d0\n"
-    "adds r0, r5, r1\n"
-    "strb r3, [r0]\n"
-    "strb r3, [r2]\n"
-    "ldr r2, .Lwatering_18_03d4\n"
-    "adds r1, r5, r2\n"
-    "subs r4, #0xb9\n"
-    "adds r0, r5, r4\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lwatering_18_03d8\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_0382\n"
-    "adds r2, #0xac\n"
-    "adds r0, r5, r2\n"
-    "strb r3, [r0]\n"
-    ".Lwatering_18_0382:\n"
-    "ldr r4, .Lwatering_18_03dc\n"
-    "adds r2, r5, r4\n"
-    "ldr r1, .Lwatering_18_03e0\n"
-    "subs r4, #0xcf\n"
-    "adds r0, r5, r4\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r1\n"
-    "ldrb r1, [r2]\n"
-    "ldrb r0, [r0, #1]\n"
-    "cmp r1, r0\n"
-    "bne .Lwatering_18_043e\n"
-    "strb r3, [r2]\n"
-    "ldr r0, .Lwatering_18_03e4\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #5\n"
-    "str r0, [r1]\n"
-    "movs r1, #0x81\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "bl SetTempo__23HardwareMusicPlayerSlotUs\n"
-    "ldr r2, .Lwatering_18_03e8\n"
-    "adds r0, r5, r2\n"
-    "movs r1, #0xbb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lwatering_18_043e\n"
-    ".align 2, 0\n"
-    ".Lwatering_18_03c0: .word 0x969\n"
-    ".Lwatering_18_03c4: .word 0x905\n"
-    ".Lwatering_18_03c8: .word 0x979\n"
-    ".Lwatering_18_03cc: .word 0x8b5\n"
-    ".Lwatering_18_03d0: .word 0x8c5\n"
-    ".Lwatering_18_03d4: .word 0x8bc\n"
-    ".Lwatering_18_03d8: .word 0x8c4\n"
-    ".Lwatering_18_03dc: .word 0x97f\n"
-    ".Lwatering_18_03e0: .word gWateringMinigameDifficulties\n"
-    ".Lwatering_18_03e4: .word 0x89c\n"
-    ".Lwatering_18_03e8: .word 0x818\n"
-    ".Lwatering_18_03ec:\n"
-    "ldr r4, .Lwatering_18_0458\n"
-    "adds r1, r5, r4\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x3c\n"
-    "bne .Lwatering_18_043e\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r0, .Lwatering_18_045c\n"
-    "adds r1, r5, r0\n"
-    "movs r2, #0x8c\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r5, r2\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "subs r4, #0xb6\n"
-    "adds r0, r5, r4\n"
-    "movs r4, #1\n"
-    "strb r4, [r0]\n"
-    "movs r0, #0xe5\n"
-    "lsls r0, r0, #3\n"
-    "adds r2, r5, r0\n"
-    "ldr r1, [r2]\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #1\n"
-    "strh r0, [r1, #0x10]\n"
-    "ldr r0, [r2]\n"
-    "movs r1, #6\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "adds r0, r6, #0\n"
-    "ands r0, r4\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_18_043e\n"
-    "ldr r2, .Lwatering_18_0460\n"
-    "adds r1, r5, r2\n"
-    "movs r0, #0\n"
-    ".Lwatering_18_043c:\n"
-    "strb r0, [r1]\n"
-    ".Lwatering_18_043e:\n"
-    "ldr r4, .Lwatering_18_0460\n"
-    "adds r1, r5, r4\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_18_0452\n"
-    "movs r0, #1\n"
-    "ands r6, r0\n"
-    "cmp r6, #0\n"
-    "bne .Lwatering_18_0452\n"
-    "strb r0, [r1]\n"
-    ".Lwatering_18_0452:\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_18_0458: .word 0x97a\n"
-    ".Lwatering_18_045c: .word 0x8bc\n"
-    ".Lwatering_18_0460: .word 0x968\n"
-    "\n"
 );
+
+void HarvestSpriteWateringCore::UpdateMotion()
+{
+    HardwareKeySnapshot keys;
+    keys.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
+    switch (motion_state) {
+    case MOTION_LEFT:
+        if (sprite_x > 88) {
+            sprite_x -= 2;
+            i8 offset = (cell_offset_x -= 2);
+            if (offset == -16) {
+                cell_offset_x = 0;
+                --cursor_column;
+                if (keys.MaskedLowByte(DPAD_LEFT) == 0) {
+                    motion_state = 0;
+                    direction_changed = 1;
+                }
+            } else if (offset == 0) {
+                if (keys.MaskedLowByte(DPAD_LEFT) == 0) {
+                    motion_state = 0;
+                    direction_changed = 1;
+                }
+            }
+        } else if (sprite_x == 88) {
+            motion_state = 0;
+            direction_changed = 1;
+        }
+        break;
+    case MOTION_RIGHT:
+        if (sprite_x < 152) {
+            sprite_x += 2;
+            i8 offset = (cell_offset_x += 2);
+            if (offset == 16) {
+                cell_offset_x = 0;
+                ++cursor_column;
+                if (keys.MaskedLowByte(DPAD_RIGHT) == 0) {
+                    motion_state = 1;
+                    direction_changed = 1;
+                }
+            } else if (offset == 0) {
+                if (keys.MaskedLowByte(DPAD_RIGHT) == 0) {
+                    motion_state = 1;
+                    direction_changed = 1;
+                }
+            }
+        } else if (sprite_x == 152) {
+            motion_state = 1;
+            direction_changed = 1;
+        }
+        break;
+    case MOTION_UP:
+        if (sprite_y > 49) {
+            sprite_y -= 2;
+            i8 offset = (cell_offset_y -= 2);
+            if (offset == -16) {
+                cell_offset_y = 0;
+                --cursor_row;
+                if (keys.MaskedLowByte(DPAD_UP) == 0) {
+                    motion_state = 2;
+                    direction_changed = 1;
+                }
+            } else if (offset == 0) {
+                if (keys.MaskedLowByte(DPAD_UP) == 0) {
+                    motion_state = 2;
+                    direction_changed = 1;
+                }
+            }
+        } else if (sprite_y == 49) {
+            motion_state = 2;
+            direction_changed = 1;
+        }
+        break;
+    case MOTION_DOWN:
+        if (sprite_y < 113) {
+            sprite_y += 2;
+            i8 offset = (cell_offset_y += 2);
+            if (offset == 16) {
+                cell_offset_y = 0;
+                ++cursor_row;
+                if (keys.MaskedLowByte(DPAD_DOWN) == 0) {
+                    motion_state = 3;
+                    direction_changed = 1;
+                }
+            } else if (offset == 0) {
+                if (keys.MaskedLowByte(DPAD_DOWN) == 0) {
+                    motion_state = 3;
+                    direction_changed = 1;
+                }
+            }
+        } else if (sprite_y == 113) {
+            motion_state = 3;
+            direction_changed = 1;
+        }
+        break;
+    case MOTION_WATER: {
+        u32 cell = cursor_column + cursor_row * GRID_WIDTH;
+        if (watering_frame == 0) {
+            unk_8C5 = 1;
+            sprite_y -= 10;
+        } else if (watering_frame == 20) {
+            cell_animations[cell].watered = 1;
+        } else if (watering_frame == 50) {
+            if (watering_order_broken == 0) {
+                cell_animations[cell].sparkling = 1;
+                music_player_4.Start(AUDIO_SFX_THROW_ITEM);
+            }
+        }
+        if (++watering_frame == 60) {
+            sprite_y += 10;
+            unk_8C5 = 0;
+            watering_frame = 0;
+            motion_state = watering_motion_state;
+            direction_changed = 1;
+            if (keys.value & A_BUTTON)
+                input_enabled = 0;
+            if (watered_count == gWateringMinigameDifficulties[unk_8B0].plant_count) {
+                watered_count = 0;
+                phase = 5;
+                music_player_0.SetTempo(256);
+                music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
+            }
+        }
+        break;
+    }
+    case MOTION_WATER_MISS:
+        if (++miss_frame == 60) {
+            miss_frame = 0;
+            motion_state = watering_motion_state;
+            direction_changed = 1;
+            sprite_728.handle->SetScrollDelta(256);
+            ResolveIndexedResourceHandle(sprite_728.handle, 6);
+            if (keys.value & A_BUTTON)
+                input_enabled = 0;
+        }
+        break;
+    }
+    if (input_enabled)
+        return;
+    if (keys.value & A_BUTTON)
+        return;
+    input_enabled = 1;
+}
+
 
 extern "C" u16 func_080C7B38(HarvestSpriteWateringCore * core)
 {

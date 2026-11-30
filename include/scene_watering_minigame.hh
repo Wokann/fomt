@@ -108,6 +108,13 @@ struct WateringMinigamePlant {
     u8 unk_03;
 };
 
+// Each of the 25 cells keeps separate watered/sparkle animation flags.
+struct WateringMinigameCellAnimationState {
+    u8 watered;
+    u8 sparkling;
+    u8 unk_02[2];
+};
+
 struct HarvestSpriteWateringCore : HardwareContext {
     enum {
         GRID_WIDTH = 5,
@@ -134,6 +141,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     void ConfigureDifficulty();
     void UpdateDirection();
     void HandleWateringInput();
+    void UpdateMotion();
     void FinishRound();
 
     // Four-by-two tile buffers: one timer and the result rows.
@@ -179,12 +187,12 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u32 unk_8A8;
     u32 unk_8AC;
     u32 unk_8B0;
-    u8 unk_8B4;
-    u8 unk_8B5;
+    u8 sprite_x;
+    u8 sprite_y;
     u8 cursor_column;
     u8 cursor_row;
-    u8 unk_8B8;
-    u8 unk_8B9;
+    i8 cell_offset_x;
+    i8 cell_offset_y;
     u8 unk_8BA[2];
     i32 motion_state;
     u32 watering_motion_state;
@@ -192,7 +200,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 unk_8C5;
     u8 unk_8C6[2];
     WateringMinigamePlant plants[NUM_PLANT_SLOTS];
-    u8 unk_904[0x968 - 0x904];
+    WateringMinigameCellAnimationState cell_animations[GRID_WIDTH * GRID_WIDTH];
     u8 input_enabled;
     u8 watering_order_broken;
     bool succeeded;
@@ -205,8 +213,8 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 unk_971[3];
     u32 unk_974;
     u8 mistake_count;
-    u8 unk_979;
-    u8 unk_97A;
+    u8 watering_frame;
+    u8 miss_frame;
     u8 unk_97B;
     u8 unk_97C;
     u8 unk_97D;
