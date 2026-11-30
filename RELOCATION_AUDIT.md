@@ -1,3 +1,9 @@
+## 飞盘排行榜箭头的资源借用与上传（2026-11-30）
+
+UpdateArrows 从真实 sprite_040／sprite_074 句柄取得资源组，复制各自OAM参数，按原scroll_y条件更新动画。图块、调色板和DMA队列均通过已有类型和正常符号调用；QueueObjTileTransfer 保留图块索引、偏移和字节数的传递，随后才形成显存目的地址。
+
+四版完整核心与生命周期对象的装载内容、重定位及真实符号边界相同；原Makefile默认完整ROM均与各自baserom逐字节及SHA-1一致。没有共享接口、编译器、预处理器、LDS或编译选项修改，不扩大为全ROM动态闭合结论。
+
 ## 教学地图的图块源和 DMA 队列（2026-11-30）
 
 FarmingTutorialMap::LoadTiles 使用原两个图块源符号和既有 QueueHardwareDmaTransfer，源地址正常参与重定位；固定的是 GBA 显存图块位置与原传输长度，没有 ROM 裸地址或新增替代数据。描述符在入队时复制，队列仍按已有正常类型执行扩容与释放。
