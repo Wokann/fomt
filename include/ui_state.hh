@@ -76,6 +76,12 @@ struct UiStateByteParameters {
     u8 bytes[8];
 };
 
+// One returned byte; its role is still unknown.
+struct UiStateByteValue {
+    explicit UiStateByteValue(u8 input) : value(input) {}
+    u8 value;
+};
+
 struct UiStatePayload;
 
 struct UiStateOwner

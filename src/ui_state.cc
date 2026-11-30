@@ -3826,18 +3826,10 @@ extern "C" UiStateByteParameters func_08050C70()
     return result;
 }
 
-asm_unified(
-    "thumb_func_start func_08050CB0\n"
-    "func_08050CB0:\n"
-    "movs r1, #3\n"
-    "ldr r0, .Lui_parameter_mask\n"
-    "ands r2, r0\n"
-    "orrs r2, r1\n"
-    "adds r0, r2, #0\n"
-    "bx lr\n"
-    ".align 2, 0\n"
-    ".Lui_parameter_mask: .word 0xFFFFFF00\n"
-);
+extern "C" UiStateByteValue func_08050CB0()
+{
+    return UiStateByteValue(3);
+}
 
 
 UiStateOwner::UiStateOwner(u32 arg_1, u32 arg_2, u32 arg_3, u32 arg_4,
