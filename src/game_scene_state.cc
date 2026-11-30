@@ -11559,7 +11559,7 @@ asm_unified(
 
 GameSceneState::~GameSceneState()
 {
-    ::operator delete(unk_F0);
+    delete memorial_text;
 }
 
 #include FOMT_TEXT_INCLUDE(game_scene_state_2.cc)

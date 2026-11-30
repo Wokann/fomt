@@ -210,7 +210,7 @@ struct GameSceneState {
     u16 screen_flash_color;
     u8 screen_flash_strength;
     u8 screen_flash_frame;
-    void * unk_F0;
+    FixedStr<899> * memorial_text;
     virtual ~GameSceneState();
 };
 
@@ -223,7 +223,7 @@ inline GameSceneState::GameSceneState(GameScene * owner, GameStateSaveImage * im
 {
     unk_E8 = 0;
     screen_flash_active = 0;
-    unk_F0 = nullptr;
+    memorial_text = nullptr;
 }
 
 
