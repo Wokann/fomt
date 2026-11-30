@@ -1,3 +1,9 @@
+## 飞盘力度条地图与 DMA 调用（2026-11-30）
+
+FrisbeeCore::UpdatePowerGauge 通过已有 background_tilemap[20][32] 写入第 2、3 列，根据剩余行号更新 power_gauge_endpoint_y，再将 sizeof(background_tilemap) 字节送至 BG 屏幕块 30。沿用 HardwareDmaQueue 与普通描述符接口，所有已存在调用和队列增长路径保持原版实参与顺序。
+
+四版完整 frisbee_core 对象的装载字节、重定位与真实符号边界均一致；四版默认完整 ROM 与各自 baserom 逐字节及 SHA-1 一致。未变更编译器、预处理器、LDS、选项或资源位置，不将本次函数匹配等同于全 ROM 动态引用闭合。
+
 ## 浇水格状态与输入快照的调用（2026-11-30）
 
 HarvestSpriteWateringCore::UpdateMotion 借用实际输入字，低字节方向通过 HardwareKeySnapshot::MaskedLowByte 查询；该接口只返回选中的低八位，肩键仍位于下一字节。使用既有格坐标、资源句柄及播放器，按真实时点更新格动画和完成状态，所有调用保持原版参数与顺序。
