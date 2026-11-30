@@ -140,28 +140,3 @@ SceneOwner FarmStatusScreenTransition::CreateScene()
 {
     return SceneOwner(new FarmStatusScreenScene(continuation, save, unk_0C));
 }
-
-asm_unified(
-    ".text\n"
-    "thumb_func_start _._26FarmStatusScreenTransition\n"
-    "_._26FarmStatusScreenTransition:\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r4, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    ldr r1, [r4, #4]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lscalar_7_0\n"
-    "    ldr r0, [r1, #0]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Lscalar_7_0:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r5, #0\n"
-    "    bl _._15SceneTransition\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-);

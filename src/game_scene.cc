@@ -1,4 +1,5 @@
 #include "game_scene.hh"
+#include "status_screen_transitions_construction.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
 #include "obj_palette_collection.hh"
 #include "scene_menu_transitions.hh"

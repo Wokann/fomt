@@ -8,12 +8,10 @@ struct GameStateSaveImage;
 #pragma interface "status_screen_transitions.hh"
 
 // The three factories and their tables occupy consecutive native ranges.
-// Constructors remain inline in callers; agbcp emits tables in reverse declaration order.
+// Construction definitions stay with callers; tables follow reverse declaration order.
 struct FarmStatusScreenTransition : SceneTransition
 {
-    FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument)
-        : continuation(next), save(image), unk_0C(argument) {}
-    virtual ~FarmStatusScreenTransition();
+    inline FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument);
     virtual SceneOwner CreateScene();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -22,8 +20,7 @@ struct FarmStatusScreenTransition : SceneTransition
 
 struct RecordsScreenTransition : SceneTransition
 {
-    RecordsScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image)
-        : continuation(next), save(image) {}
+    inline RecordsScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual ~RecordsScreenTransition();
     virtual SceneOwner CreateScene();
     SceneTransitionOwner continuation;
@@ -32,8 +29,7 @@ struct RecordsScreenTransition : SceneTransition
 
 struct FarmMapScreenTransition : SceneTransition
 {
-    FarmMapScreenTransition(GameStateSaveImage * image, SceneTransitionOwner next)
-        : save(image), continuation(next) {}
+    inline FarmMapScreenTransition(GameStateSaveImage * image, SceneTransitionOwner next);
     virtual ~FarmMapScreenTransition();
     virtual SceneOwner CreateScene();
     GameStateSaveImage * save;
