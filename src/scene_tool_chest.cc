@@ -135,9 +135,9 @@ void ToolChestSceneCore::DrawToolChestPage(u32 page)
             u16 icon = save->farmer.GetUpgradedTool(tool).GetIconId();
             GameMenuSpritePanel * panel = right_panel.value;
 #if defined(REGION_JP)
-            func_080CC728(panel, slot, gUnk_083ED9FC, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(panel, slot, gUnk_083ED9FC, icon, stack.GetAmount());
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CC728(panel, slot, gUnk_086678A0, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(panel, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
             ClearSpriteMenuCellIcon(right_panel.value, slot);
@@ -879,7 +879,7 @@ asm_unified(
     "adds r1, r5, #0x0\n"
     "ldr r2, .Ltool_chest_7_0650\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Ltool_chest_7_0628:\n"
     "mov r4, sl\n"
     "ldr r0, [r4]\n"
@@ -948,7 +948,7 @@ asm_unified(
     "adds r0, r6, #0x0\n"
     "adds r1, r5, #0x0\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Ltool_chest_7_06be:\n"
     "mov r3, sl\n"
     "ldr r0, [r3]\n"
@@ -2024,7 +2024,7 @@ asm_unified(
     "adds r1, r4, #0x0\n"
     "adds r2, r5, #0x0\n"
     "adds r3, r6, #0x0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "b .Ltool_chest_8_112c\n"
     ".Ltool_chest_8_0972:\n"
     "adds r1, r7, #0x0\n"
@@ -2590,7 +2590,7 @@ asm_unified(
     "adds r1, r5, #0x0\n"
     ".Ltool_chest_8_0e7c:\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Ltool_chest_8_112c\n"
     ".align 2, 0\n"
     ".Ltool_chest_8_0e84: .word 0x1bd8\n"
@@ -2650,7 +2650,7 @@ asm_unified(
     "adds r0, r6, #0x0\n"
     "adds r1, r5, #0x0\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "ldr r4, [sp, #0x70]\n"
     "ldr r0, [r4]\n"
     "adds r0, #0xbc\n"
@@ -2850,7 +2850,7 @@ asm_unified(
     "adds r1, r5, #0x0\n"
     "mov r2, sb\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "ldr r4, [sp, #0x70]\n"
     "ldr r0, [r4]\n"
     "adds r0, #0xbc\n"
@@ -2886,7 +2886,7 @@ asm_unified(
     "adds r1, r5, #0x0\n"
     "mov r2, sb\n"
     "adds r3, r4, #0x0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Ltool_chest_8_112c:\n"
     "add r3, sp, #0x4c\n"
     "ldrb r0, [r3]\n"

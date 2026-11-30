@@ -447,7 +447,7 @@ asm_unified(
     "ldr r1, [sp, #8]\n"
     "ldr r2, [sp, #0xc]\n"
     "movs r3, #1\n"
-    "bl func_080CD14C\n"
+    "bl SetSpriteMenuHeaderIconFromData\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -530,7 +530,7 @@ asm_unified(
     "ldr r1, [sp, #8]\n"
     "ldr r2, [sp, #0xc]\n"
     "movs r3, #1\n"
-    "bl func_080CD14C\n"
+    "bl SetSpriteMenuHeaderIconFromData\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -542,7 +542,7 @@ asm_unified(
     "movs r0, #1\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "add r0, sp, #0x1c\n"
     "movs r3, #0x80\n"
     "lsls r3, r3, #1\n"
@@ -594,7 +594,7 @@ asm_unified(
     "movs r0, #1\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "add r0, sp, #0x1c\n"
     "movs r1, #0x80\n"
     "lsls r1, r1, #1\n"
@@ -1518,7 +1518,7 @@ asm_unified(
     "ldr r0, [sp, #0x38]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1576,7 +1576,7 @@ asm_unified(
     "ldr r0, [sp, #0x38]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "b .Lrucksack_1_08de\n"
     ".Lrucksack_1_0876:\n"
     "ldr r4, [r5]\n"
@@ -1610,7 +1610,7 @@ asm_unified(
     "ldr r0, [sp, #0x38]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     "ldr r4, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1622,7 +1622,7 @@ asm_unified(
     "ldr r0, [sp, #0x38]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CCA40\n"
+    "bl SetSpriteMenuCellIconFromData\n"
     ".Lrucksack_1_08de:\n"
     "add r1, sp, #0x38\n"
     "ldrb r0, [r1]\n"
@@ -1860,9 +1860,9 @@ void RucksackMenuCore::DrawItems(u32 count)
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-            func_080CC728(right_panel.value, slot, gUnk_083ED9FC, icon, 1);
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, 1);
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_086678A0, icon, 1);
 #endif
         }
     }
@@ -1874,9 +1874,9 @@ void RucksackMenuCore::DrawItems(u32 count)
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-        func_080CCE58(right_panel.value, gUnk_083ED9FC, icon, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CCE58(right_panel.value, gUnk_086678A0, icon, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
 #endif
         break;
     }
@@ -1885,34 +1885,34 @@ void RucksackMenuCore::DrawItems(u32 count)
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-        func_080CCE58(right_panel.value, gUnk_083ED9FC, icon, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CCE58(right_panel.value, gUnk_086678A0, icon, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
 #endif
         break;
     }
     case HeldItem::KIND_DOG:
         if (save->dog.GetGrowthStage() == Dog::STAGE_0)
-            func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
         else
-            func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
         break;
     case HeldItem::KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
             if (chicken->GetGrowthStage() == Chicken::STAGE_0)
-                func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+                SetSpriteMenuHeaderIconFromArchive(right_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
             else
-                func_080CCE58(right_panel.value, gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
+                SetSpriteMenuHeaderIconFromArchive(right_panel.value, gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }
         break;
     }
     case HeldItem::KIND_BASKET:
 #if defined(REGION_JP)
-        func_080CCE58(right_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CCE58(right_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
 #endif
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:

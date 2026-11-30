@@ -1,3 +1,9 @@
+## 精灵面板的实际句柄与坐标转换（2026-11-30）
+
+两项数据更新使用既有ObjTileCollectionEntry／ObjPaletteCollectionEntry接口取得目标范围，通过原有QueueHardwareDmaTransfer上传图块和调色板，再使用GetSpriteMenuTilePosition返回的右侧坐标绘制数量行。沿用已有的真实坐标值接口，未增加临时所有者或强制栈存储。
+
+四版各十个完整所属／关联对象的装载内容、真实符号边界和重定位精确；四个入口的语义改名同步到全部调用。默认完整ROM与各自baserom逐字节/SHA-1一致。未改动编译器、预处理器、编译选项、LDS或资源，不据本批宣称全ROM动态化完成。
+
 ## 菜单图标借用与DMA提交接口（2026-11-30）
 
 三项菜单图标更新使用既有实际图标记录与坐标表；图块／调色板来源和DMA队列先按原调用关系借用，再通过现有QueueHardwareDmaTransfer生成描述符并入队。单元格图块字节范围与后续tilemap索引分别按各自单位计算，不通过无意义的缓存或寄存器占位维持生命周期。

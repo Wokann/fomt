@@ -123,9 +123,13 @@ void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel *);
 extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gUnk_083ED9FC[];
 extern u8 const gUnk_086678A0[];
-void func_080CC728(GameMenuSpritePanel *, u32 index, u8 const * archive,
+void SetSpriteMenuCellIconFromArchive(GameMenuSpritePanel *, u32 index, u8 const * archive,
     u16 icon, u32 quantity);
-void func_080CCE58(GameMenuSpritePanel *, u8 const * archive,
+void SetSpriteMenuCellIconFromData(GameMenuSpritePanel *, u32 index, IndexedResourceTileUnit const *,
+    IndexedResourcePaletteBank const *, u32 quantity);
+void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel *, IndexedResourceTileUnit const *,
+    IndexedResourcePaletteBank const *, u32 quantity);
+void SetSpriteMenuHeaderIconFromArchive(GameMenuSpritePanel *, u8 const * archive,
     u16 icon, u32 quantity);
 void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel *, u32 index, u8 const * archive,
     u16 icon, u32 quantity);

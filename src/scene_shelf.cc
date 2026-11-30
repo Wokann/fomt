@@ -107,9 +107,9 @@ void ShelfSceneCore::DrawShelfPage(u32 page)
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetArticle().GetIconId();
 #if defined(REGION_JP)
-            func_080CC728(right_panel.value, slot, gUnk_083ED9FC, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_083ED9FC, icon, stack.GetAmount());
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
             ClearSpriteMenuCellIcon(right_panel.value, slot);
@@ -602,7 +602,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_7_04e0\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -696,7 +696,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_7_04e0\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -1497,7 +1497,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -1817,7 +1817,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -1979,7 +1979,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2093,7 +2093,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "adds r1, r5, #0\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2147,7 +2147,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "adds r1, r5, #0\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0d0c\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2343,7 +2343,7 @@ asm_unified(
     "adds r1, r5, #0\n"
     "mov r2, sb\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "ldr r1, [sp, #0x50]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -2376,7 +2376,7 @@ asm_unified(
     "adds r1, r5, #0\n"
     "mov r2, sb\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lshelf_8_0e76:\n"
     "add r3, sp, #0x40\n"
     "ldrb r0, [r3]\n"
@@ -2791,7 +2791,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     ".Lshelf_9_0384:\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lshelf_9_0388:\n"
     "adds r7, #0x90\n"
     "str r7, [sp, #0x20]\n"
@@ -2981,7 +2981,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_9_06d2\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -3105,7 +3105,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_9_06d2\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -3176,7 +3176,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lshelf_9_06d2:\n"
     "ldr r2, [sp, #0x20]\n"
     "ldr r0, [r2]\n"

@@ -107,9 +107,9 @@ void RefrigeratorSceneCore::DrawFridgePage(u32 page)
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetFood().GetIconId();
 #if defined(REGION_JP)
-            func_080CC728(right_panel.value, slot, gUnk_083ED9FC, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_083ED9FC, icon, stack.GetAmount());
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CC728(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         } else {
             ClearSpriteMenuCellIcon(right_panel.value, slot);
@@ -621,7 +621,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_7_0504\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -722,7 +722,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_7_0504\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -1940,7 +1940,7 @@ asm_unified(
     ".Lrefrigerator_8_0a32:\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_8_0f20\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2127,7 +2127,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_8_0f20\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2233,7 +2233,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "adds r1, r5, #0\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_8_0f20\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -2283,7 +2283,7 @@ asm_unified(
     "mov r0, r8\n"
     "adds r1, r6, #0\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "ldr r1, [sp, #0x50]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -2478,7 +2478,7 @@ asm_unified(
     "adds r1, r5, #0\n"
     "mov r2, sl\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "ldr r2, [sp, #0x50]\n"
     "ldr r0, [r2]\n"
     "bl func_080CF054\n"
@@ -2509,7 +2509,7 @@ asm_unified(
     "adds r1, r5, #0\n"
     "mov r2, sl\n"
     "adds r3, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lrefrigerator_8_0f20:\n"
     "add r4, sp, #0x30\n"
     "ldrb r0, [r4]\n"
@@ -2991,7 +2991,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     ".Lrefrigerator_9_0408:\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lrefrigerator_9_040c:\n"
     "adds r7, #0x90\n"
     "str r7, [sp, #0x34]\n"
@@ -3154,7 +3154,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_9_0800\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -3223,7 +3223,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_9_0800\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -3375,7 +3375,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lrefrigerator_9_0800\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
@@ -3459,7 +3459,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CC728\n"
+    "bl SetSpriteMenuCellIconFromArchive\n"
     ".Lrefrigerator_9_0800:\n"
     "ldr r1, [sp, #0x34]\n"
     "ldr r0, [r1]\n"
