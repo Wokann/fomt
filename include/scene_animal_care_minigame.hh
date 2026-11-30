@@ -8,6 +8,7 @@
 #include "hardware_sound.hh"
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
+#include "new_game_ui.hh"
 
 struct HarvestSpriteAnimalCareSetup {
     HarvestSpriteAnimalCareSetup() : sprite_variant(2), experience(18) {}
@@ -89,7 +90,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
-    UnkUiSelectionTileBuffer timer_tiles;
+    NewGameTextTileBuffer<4> timer_tiles;
     UnkUiSelectionTileBuffer result_tiles[3];
     GameSceneTalkWindowOwner ui_state;
     AnimalCareMinigameArchiveOwner archive_41C;
@@ -140,7 +141,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 unk_8FB;               /* +0x8FB */
     u16 unk_8FC[5];           /* +0x8FC, zeroed per slot */
     u8 counters[5];           /* +0x906, counts up to 0x3C */
-    u8 unk_90B;
+    u8 seconds_remaining;
     u8 unk_90C;
     u8 unk_90D;
     u8 unk_90E;
@@ -163,7 +164,6 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
 
 extern u32 const gUnk_080AE894InitialValues[5];
 extern u32 const gUnk_080AE894LayoutValues[10];
-extern char const gText_HarvestSpriteAnimalCare_Zero[];
 extern u32 const gUnk_080B0BB8FirstValues[5];
 extern u32 const gUnk_080B0BB8SecondValues[5];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];
@@ -186,6 +186,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5];
 extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[4];
 
+extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core);
 extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core);
 extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core);

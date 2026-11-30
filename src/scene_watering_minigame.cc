@@ -8,6 +8,8 @@
 #include "gbaio.h"
 #include "compression.hh"
 #include "hardware_dma.hh"
+#include "decimal_text.hh"
+#include "hardware_dma_queue.hh"
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
 
@@ -6316,565 +6318,63 @@ asm_unified(
     ".Lwatering_07_0b88: .word 0x61c\n"
     ".Lwatering_07_0b8c: .word 0x904\n"
     "\n"
-    "thumb_func_start func_080C38E4\n"
-    "func_080C38E4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-#if defined(REGION_JP)
-    "sub sp, #0x44\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "sub sp, #0x40\n"
-#endif
-    "mov sb, r0\n"
-    "cmp r1, #0x3c\n"
-    "beq .Lwatering_08_0014\n"
-#if defined(REGION_JP)
-    "b .Lwatering_08_021a\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lwatering_08_0212\n"
-#endif
-    ".Lwatering_08_0014:\n"
-#if defined(REGION_JP)
-    "ldr r5, .Lwatering_08_00a8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r5, .Lwatering_08_00a0\n"
-#endif
-    "add r5, sb\n"
-    "ldrb r0, [r5]\n"
-    "subs r0, #1\n"
-    "movs r1, #0\n"
-    "mov sl, r1\n"
-    "strb r0, [r5]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #9\n"
-    "bne .Lwatering_08_0038\n"
-    "movs r0, #0x81\n"
-    "lsls r0, r0, #4\n"
-    "add r0, sb\n"
-    "movs r1, #0xc0\n"
-    "lsls r1, r1, #1\n"
-    "bl SetTempo__23HardwareMusicPlayerSlotUs\n"
-    ".Lwatering_08_0038:\n"
-    "ldrb r0, [r5]\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
-#endif
-    "ldrb r0, [r5]\n"
-    "cmp r0, #9\n"
-#if defined(REGION_JP)
-    "bhi .Lwatering_08_0068\n"
-    "add r0, sp, #0x14\n"
-    "ldr r1, .Lwatering_08_00ac\n"
-    "movs r2, #3\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bhi .Lwatering_08_005e\n"
-    "add r0, sp, #0x10\n"
-    "ldr r1, .Lwatering_08_00a4\n"
-    "movs r2, #2\n"
-#endif
-    "bl memcpy\n"
-    "add r1, sp, #0xc\n"
-    "adds r0, r1, #0\n"
-    "ldrb r0, [r0]\n"
-#if defined(REGION_JP)
-    "strb r0, [r1, #2]\n"
-    "adds r0, r1, #0\n"
-    "ldrb r0, [r0, #1]\n"
-    "strb r0, [r1, #3]\n"
-    "movs r0, #0x82\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x4f\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-    "strb r0, [r1, #1]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_0068:\n"
-    "add r0, sp, #0x28\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "movs r0, #0x30\n"
-    "strb r0, [r1]\n"
-    ".Lwatering_08_005e:\n"
-    "add r0, sp, #0x24\n"
-#endif
-    "movs r6, #4\n"
-    "movs r7, #2\n"
-    "strh r6, [r0]\n"
-    "strh r7, [r0, #2]\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x28]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x24]\n"
-#endif
-    "mov r4, sb\n"
-    "adds r4, #0xc\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0\n"
-    "bl Clear2DGfxBuffer\n"
-    "ldrb r0, [r5]\n"
-    "mov r8, r4\n"
-    "cmp r0, #9\n"
-#if defined(REGION_JP)
-    "bls .Lwatering_08_00b0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lwatering_08_00a8\n"
-#endif
-    "movs r1, #1\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x2c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x28\n"
-#endif
-    "strh r6, [r0]\n"
-    "strh r7, [r0, #2]\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x2c]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x28]\n"
-#endif
-    "add r2, sp, #0xc\n"
-    "str r2, [sp]\n"
-    "mov r3, sl\n"
-    "str r3, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r1, r8\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl DrawStringTo2DGfxBufferExt\n"
-#if defined(REGION_JP)
-    "b .Lwatering_08_00ce\n"
-    ".Lwatering_08_00a8: .word 0x97b\n"
-    ".Lwatering_08_00ac: .word gText_HarvestSpriteWatering_Zero\n"
-    ".Lwatering_08_00b0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lwatering_08_00c6\n"
-    ".align 2, 0\n"
-    ".Lwatering_08_00a0: .word 0x97b\n"
-    ".Lwatering_08_00a4: .word gText_HarvestSpriteWatering_Zero\n"
-    ".Lwatering_08_00a8:\n"
-#endif
-    "movs r1, #3\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x30\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x2c\n"
-#endif
-    "strh r6, [r0]\n"
-    "strh r7, [r0, #2]\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x30]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x2c]\n"
-#endif
-    "add r4, sp, #0xc\n"
-    "str r4, [sp]\n"
-    "mov r6, sl\n"
-    "str r6, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r1, r8\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl DrawStringTo2DGfxBufferExt\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_00ce:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_00c6:\n"
-#endif
-    "mov r0, sb\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lwatering_08_011c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lwatering_08_0114\n"
-#endif
-    "add r0, sb\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjTileIndex\n"
-    "adds r2, r0, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "adds r5, r4, #0\n"
-    "lsls r2, r2, #5\n"
-#if defined(REGION_JP)
-    "ldr r7, .Lwatering_08_0120\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r7, .Lwatering_08_0118\n"
-#endif
-    "adds r2, r2, r7\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x18\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x14\n"
-#endif
-    "mov r1, r8\n"
-    "bl __21DmaTransferDescriptorPCvPvUi\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x18\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x14\n"
-#endif
-    "mov r8, r0\n"
-    "ldr r1, [r5, #4]\n"
-    "ldr r0, [r5, #0xc]\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_0124\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_011c\n"
-#endif
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_0112\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_010a\n"
-#endif
-    "adds r0, r1, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_0112:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_010a:\n"
-#endif
-    "ldr r0, [r5, #4]\n"
-    "adds r0, #0x10\n"
-    "str r0, [r5, #4]\n"
-#if defined(REGION_JP)
-    "b .Lwatering_08_01ea\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lwatering_08_01e2\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_011c: .word 0x83c\n"
-    ".Lwatering_08_0120: .word 0x6010000\n"
-    ".Lwatering_08_0124:\n"
-    "str r1, [sp, #0x3c]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0114: .word 0x83c\n"
-    ".Lwatering_08_0118: .word OBJ_VRAM0\n"
-    ".Lwatering_08_011c:\n"
-    "str r1, [sp, #0x38]\n"
-#endif
-    "movs r0, #1\n"
-#if defined(REGION_JP)
-    "str r0, [sp, #0x38]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r0, [sp, #0x34]\n"
-#endif
-    "ldr r0, [r5]\n"
-    "adds r6, r1, #0\n"
-    "subs r0, r6, r0\n"
-    "asrs r4, r0, #4\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x34]\n"
-    "add r1, sp, #0x38\n"
-    "add r0, sp, #0x34\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x30]\n"
-    "add r1, sp, #0x34\n"
-    "add r0, sp, #0x30\n"
-#endif
-    "cmp r4, #1\n"
-#if defined(REGION_JP)
-    "bhs .Lwatering_08_013e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bhs .Lwatering_08_0136\n"
-#endif
-    "adds r0, r1, #0\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_013e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0136:\n"
-#endif
-    "ldr r0, [r0]\n"
-    "adds r0, r4, r0\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_015c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_0154\n"
-#endif
-    "lsls r4, r0, #4\n"
-    "adds r0, r4, #0\n"
-    "bl malloc\n"
-    "mov sl, r4\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_08_0160\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lwatering_08_0158\n"
-#endif
-    "mov r0, sl\n"
-    "bl RetryMemoryAllocation\n"
-#if defined(REGION_JP)
-    "b .Lwatering_08_0160\n"
-    ".Lwatering_08_015c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lwatering_08_0158\n"
-    ".Lwatering_08_0154:\n"
-#endif
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_0160:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0158:\n"
-#endif
-    "adds r4, r0, #0\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x40]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x3c]\n"
-#endif
-    "ldr r2, [r5]\n"
-    "adds r3, r4, #0\n"
-#if defined(REGION_JP)
-    "ldr r7, [sp, #0x3c]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r7, [sp, #0x38]\n"
-#endif
-    "cmp r2, r7\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_0188\n"
-    ".Lwatering_08_016e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_0180\n"
-    ".Lwatering_08_0166:\n"
-#endif
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_017e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_0176\n"
-#endif
-    "adds r0, r3, #0\n"
-    "adds r1, r2, #0\n"
-    "ldm r1!, {r4, r6, r7}\n"
-    "stm r0!, {r4, r6, r7}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_017e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0176:\n"
-#endif
-    "adds r2, #0x10\n"
-    "adds r3, #0x10\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x3c]\n"
-    "cmp r2, r0\n"
-    "bne .Lwatering_08_016e\n"
-    ".Lwatering_08_0188:\n"
-    "adds r4, r3, #0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-    "ldr r0, [sp, #0x38]\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "cmp r2, r0\n"
-    "bne .Lwatering_08_0166\n"
-    ".Lwatering_08_0180:\n"
-    "adds r4, r3, #0\n"
-    "ldr r0, [sp, #0x34]\n"
-#endif
-    "cmp r0, #1\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_08_01a4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lwatering_08_019c\n"
-#endif
-    "cmp r4, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_01a0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_0198\n"
-#endif
-    "adds r0, r4, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r2, r3, r6}\n"
-    "stm r0!, {r2, r3, r6}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_01a0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0198:\n"
-#endif
-    "adds r4, #0x10\n"
-#if defined(REGION_JP)
-    "b .Lwatering_08_01c6\n"
-    ".Lwatering_08_01a4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lwatering_08_01be\n"
-    ".Lwatering_08_019c:\n"
-#endif
-    "adds r3, r0, #0\n"
-    "adds r2, r4, #0\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_01c4\n"
-    ".Lwatering_08_01ac:\n"
-    "cmp r2, #0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-    "beq .Lwatering_08_01bc\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_01a4:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_08_01b4\n"
-#endif
-    "adds r0, r2, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r4, r6, r7}\n"
-    "stm r0!, {r4, r6, r7}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_01bc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_01b4:\n"
-#endif
-    "subs r3, #1\n"
-    "adds r2, #0x10\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_08_01ac\n"
-    ".Lwatering_08_01c4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lwatering_08_01a4\n"
-    ".Lwatering_08_01bc:\n"
-#endif
-    "adds r4, r2, #0\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_01c6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_01be:\n"
-#endif
-    "ldr r2, [r5, #4]\n"
-    "ldr r0, [r5]\n"
-    "adds r1, r0, #0\n"
-    "cmp r0, r2\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_01d6\n"
-    ".Lwatering_08_01d0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_01ce\n"
-    ".Lwatering_08_01c8:\n"
-#endif
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_08_01d0\n"
-    ".Lwatering_08_01d6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lwatering_08_01c8\n"
-    ".Lwatering_08_01ce:\n"
-#endif
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lwatering_08_01de\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lwatering_08_01d6\n"
-#endif
-    "bl free\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_01de:\n"
-    "ldr r0, [sp, #0x40]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_01d6:\n"
-    "ldr r0, [sp, #0x3c]\n"
-#endif
-    "add r0, sl\n"
-#if defined(REGION_JP)
-    "ldr r7, [sp, #0x40]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r7, [sp, #0x3c]\n"
-#endif
-    "str r7, [r5]\n"
-    "str r4, [r5, #4]\n"
-    "str r0, [r5, #0xc]\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_01ea:\n"
-    "ldr r0, .Lwatering_08_022c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_01e2:\n"
-    "ldr r0, .Lwatering_08_0224\n"
-#endif
-    "add r0, sb\n"
-    "ldrb r1, [r0]\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_08_021a\n"
-    "ldr r0, .Lwatering_08_0230\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lwatering_08_0212\n"
-    "ldr r0, .Lwatering_08_0228\n"
-#endif
-    "add r0, sb\n"
-    "strb r1, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lwatering_08_0234\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, .Lwatering_08_022c\n"
-#endif
-    "add r1, sb\n"
-    "movs r0, #5\n"
-    "str r0, [r1]\n"
-    "movs r0, #0x81\n"
-    "lsls r0, r0, #4\n"
-    "add r0, sb\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "bl SetTempo__23HardwareMusicPlayerSlotUs\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lwatering_08_0238\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lwatering_08_0230\n"
-#endif
-    "add r0, sb\n"
-    "movs r1, #0xbb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_021a:\n"
-    "add sp, #0x44\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0212:\n"
-    "add sp, #0x40\n"
-#endif
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwatering_08_022c: .word 0x97b\n"
-    ".Lwatering_08_0230: .word 0x97f\n"
-    ".Lwatering_08_0234: .word 0x89c\n"
-    ".Lwatering_08_0238: .word 0x818\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_08_0224: .word 0x97b\n"
-    ".Lwatering_08_0228: .word 0x97f\n"
-    ".Lwatering_08_022c: .word 0x89c\n"
-    ".Lwatering_08_0230: .word 0x818\n"
-#endif
-    "\n"
 );
+
+WateringMinigameDifficulty const gWateringMinigameDifficulties[8] ALIGN(4) = {
+    { 60,  3, 120 },
+    { 60,  4, 120 },
+    { 50,  5,  90 },
+    { 50,  6,  90 },
+    { 40,  7,  60 },
+    { 40,  8,  60 },
+    { 30,  9,  30 },
+    { 30, 10,  30 },
+};
+
+extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 frame)
+{
+    if (frame == 60) {
+        --core->seconds_remaining;
+        if (core->seconds_remaining == 9)
+            core->music_player_0.SetTempo(384);
+#if defined(REGION_JP)
+        char text[7]; // Three full-width digits and a terminator cover every u8 value.
+        FormatFullWidthDecimal(core->seconds_remaining, text, 0);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        char text[4];
+        FormatSignedDecimal(core->seconds_remaining, text, 0);
+#endif
+        if (core->seconds_remaining <= 9) {
+#if defined(REGION_JP)
+            char const zero[] = "０";
+            text[2] = text[0];
+            text[3] = text[1];
+            text[0] = zero[0];
+            text[1] = zero[1];
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+            char const zero[] = "0";
+            text[1] = text[0];
+            text[0] = zero[0];
+#endif
+        }
+        core->timer_tiles.Clear();
+        if (core->seconds_remaining > 9) {
+            core->timer_tiles.DrawStringExt(0, 0, text, 0, 1);
+        } else {
+            core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
+        }
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.unk_00.GetTileIndex() * TILE_SIZE_4BPP),
+            core->timer_tiles.TileBytes());
+        if (core->seconds_remaining == 0) {
+            core->watered_count = 0;
+            core->phase = 5;
+            core->music_player_0.SetTempo(256);
+            core->music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
+        }
+    }
+}
+
 
 void HarvestSpriteWateringCore::ConfigureDifficulty()
 {
@@ -6928,7 +6428,7 @@ void HarvestSpriteWateringCore::ResetState()
     cursor_column = 0;
     cell_offset_y = 0;
     cell_offset_x = 0;
-    unk_97B = 25;
+    seconds_remaining = 25;
     unk_97E = 0;
     unk_97D = 0;
     watered_count = 0;
@@ -10959,7 +10459,7 @@ asm_unified(
     "str r5, [sp, #0x30]\n"
     "adds r0, r6, #0\n"
     "adds r1, r5, #0\n"
-    "bl func_080C38E4\n"
+    "bl UpdateWateringCountdown\n"
     "cmp r5, #0x3c\n"
     "bne .Lwatering_15_0336\n"
     "movs r7, #0\n"
@@ -15244,9 +14744,6 @@ void HarvestSpriteWateringCore::TogglePause()
     }
 }
 
-asm_unified(
-);
-
 void HarvestSpriteWateringCore::UpdateDirection()
 {
     u32 keys = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
@@ -15290,18 +14787,7 @@ SceneTransitionOwner HarvestSpriteWateringUiScene::Run()
     return core->Run();
 }
 
-WateringMinigameDifficulty const gWateringMinigameDifficulties[8] ALIGN(4) = {
-    { 60,  3, 120 },
-    { 60,  4, 120 },
-    { 50,  5,  90 },
-    { 50,  6,  90 },
-    { 40,  7,  60 },
-    { 40,  8,  60 },
-    { 30,  9,  30 },
-    { 30, 10,  30 },
-};
 
-#include FOMT_TEXT_INCLUDE(scene_watering_minigame_1.cc)
 
 HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder = {
     { 4, 0, 1, 6, 3, 2, 5 },

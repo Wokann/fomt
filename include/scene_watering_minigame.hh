@@ -8,6 +8,7 @@
 #include "hardware_sound.hh"
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
+#include "new_game_ui.hh"
 
 struct WateringMinigameCellPosition {
     u8 x;
@@ -146,7 +147,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
-    UnkUiSelectionTileBuffer timer_tiles;
+    NewGameTextTileBuffer<4> timer_tiles;
     UnkUiSelectionTileBuffer result_tiles[4];
     GameSceneTalkWindowOwner ui_state;
     WateringMinigameArchiveOwner archive_520;
@@ -215,7 +216,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 mistake_count;
     u8 watering_frame;
     u8 miss_frame;
-    u8 unk_97B;
+    u8 seconds_remaining;
     u8 unk_97C;
     u8 unk_97D;
     u8 unk_97E;
@@ -233,7 +234,7 @@ struct WateringMinigameDifficulty {
     u16 unk_02;
 };
 extern WateringMinigameDifficulty const gWateringMinigameDifficulties[8];
-extern char const gText_HarvestSpriteWatering_Zero[];
+extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 frame);
 extern char const gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Yes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_No[];

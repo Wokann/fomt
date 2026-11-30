@@ -8,6 +8,7 @@
 #include "hardware_sound.hh"
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
+#include "new_game_ui.hh"
 
 struct HarvestSpriteHarvestingSetup {
     HarvestSpriteHarvestingSetup() : sprite_variant(4), experience(18) {}
@@ -87,7 +88,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
-    UnkUiSelectionTileBuffer timer_tiles;
+    NewGameTextTileBuffer<4> timer_tiles;
     UnkUiSelectionTileBuffer result_tiles[3];
     GameSceneTalkWindowOwner ui_state;
     HarvestingMinigameArchiveOwner archive_41C;
@@ -123,7 +124,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 press_count;
     u8 press_interval_frames;
     u8 idle_input_frames;
-    u8 unk_5FD;
+    u8 seconds_remaining;
     u8 harvested_count;
     u8 mistake_count;
     u8 unk_600;
@@ -148,7 +149,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
 
 // The UI methods below still have native implementations with these actual ABIs.
 
-extern char const gText_HarvestSpriteHarvesting_Zero[];
+extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i32 frame);
 extern char const gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_Yes[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_No[];
