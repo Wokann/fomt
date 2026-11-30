@@ -1910,7 +1910,6 @@ bool PlayerActor::ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
     return false;
 }
 
-#if defined(REGION_JP)
 u32 PlayerActor::FindUnblockedTerrainStepX(MapTerrainView const & map, Box const & bounds,
     i32 step, u32 max_steps)
 {
@@ -1937,125 +1936,37 @@ u32 PlayerActor::FindUnblockedTerrainStepY(MapTerrainView const & map, Box const
     return count;
 }
 
+extern "C" bool CanPlayerLeapFromFarmField(PlayerActor const *,
+    MapTerrainView const & terrain, i32 direction, Box const & bounds)
+{
+    Box field(272, 176, Farm::FIELD_WIDTH * 16, Farm::FIELD_HEIGHT * 16, 1);
+    if (((field.x1 - bounds.x2) & (bounds.x1 - field.x2)
+        & (field.y1 - bounds.y2) & (bounds.y1 - field.y2)) < 0) {
+        switch (direction) {
+        case FACING_DOWN:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(0, bounds.y2 - bounds.y1 + 16)))
+                return true;
+            break;
+        case FACING_UP:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(0, -(bounds.y2 - bounds.y1 + 16))))
+                return true;
+            break;
+        case FACING_LEFT:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(-(bounds.x2 - bounds.x1 + 16), 0)))
+                return true;
+            break;
+        case FACING_RIGHT:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(bounds.x2 - bounds.x1 + 16, 0)))
+                return true;
+            break;
+        }
+    }
+    return false;
+}
+
+#if defined(REGION_JP)
 asm_unified(
-    "    .global func_08025028\n"
-    "    .thumb_func\n"
-    "func_08025028: @ 0x08025294\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    sub sp, #0x28\n"
-    "    mov ip, r1\n"
-    "    adds r7, r2, #0\n"
-    "    mov r4, sp\n"
-    "    movs r1, #0x88\n"
-    "    lsls r1, r1, #1\n"
-    "    subs r2, r1, #1\n"
-    "    mov r0, sp\n"
-    "    strh r2, [r0]\n"
-    "    movs r2, #0xaf\n"
-    "    strh r2, [r4, #2]\n"
-    "    ldr r0, .Ljp_08025084 @ =0x000002B1\n"
-    "    adds r1, r1, r0\n"
-    "    strh r1, [r4, #4]\n"
-    "    subs r0, #0x70\n"
-    "    strh r0, [r4, #6]\n"
-    "    mov r0, sp\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    movs r6, #4\n"
-    "    ldrsh r5, [r3, r6]\n"
-    "    subs r0, r0, r5\n"
-    "    movs r1, #0\n"
-    "    ldrsh r4, [r3, r1]\n"
-    "    ldr r6, .Ljp_08025088 @ =0xFFFFFC3F\n"
-    "    adds r1, r4, r6\n"
-    "    ands r0, r1\n"
-    "    movs r1, #6\n"
-    "    ldrsh r6, [r3, r1]\n"
-    "    subs r2, r2, r6\n"
-    "    ands r0, r2\n"
-    "    movs r2, #2\n"
-    "    ldrsh r3, [r3, r2]\n"
-    "    ldr r2, .Ljp_0802508C @ =0xFFFFFDBF\n"
-    "    adds r1, r3, r2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_080250F4\n"
-    "    cmp r7, #1\n"
-    "    beq .Ljp_080250AE\n"
-    "    cmp r7, #1\n"
-    "    bgt .Ljp_08025090\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_0802509A\n"
-    "    b .Ljp_080250F4\n"
     "    .align 2, 0\n"
-    ".Ljp_08025084: .word 0x000002B1\n"
-    ".Ljp_08025088: .word 0xFFFFFC3F\n"
-    ".Ljp_0802508C: .word 0xFFFFFDBF\n"
-    ".Ljp_08025090:\n"
-    "    cmp r7, #2\n"
-    "    beq .Ljp_080250C4\n"
-    "    cmp r7, #3\n"
-    "    beq .Ljp_080250CE\n"
-    "    b .Ljp_080250F4\n"
-    ".Ljp_0802509A:\n"
-    "    subs r2, r6, r3\n"
-    "    adds r2, #0x10\n"
-    "    add r1, sp, #8\n"
-    "    strh r4, [r1]\n"
-    "    adds r0, r2, r3\n"
-    "    strh r0, [r1, #2]\n"
-    "    strh r5, [r1, #4]\n"
-    "    adds r2, r2, r6\n"
-    "    strh r2, [r1, #6]\n"
-    "    b .Ljp_080250E0\n"
-    ".Ljp_080250AE:\n"
-    "    subs r0, r6, r3\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    strh r4, [r1]\n"
-    "    adds r2, r0, r3\n"
-    "    strh r2, [r1, #2]\n"
-    "    strh r5, [r1, #4]\n"
-    "    adds r0, r0, r6\n"
-    "    strh r0, [r1, #6]\n"
-    "    b .Ljp_080250E0\n"
-    ".Ljp_080250C4:\n"
-    "    subs r0, r5, r4\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    add r1, sp, #0x18\n"
-    "    b .Ljp_080250D4\n"
-    ".Ljp_080250CE:\n"
-    "    subs r0, r5, r4\n"
-    "    adds r0, #0x10\n"
-    "    add r1, sp, #0x20\n"
-    ".Ljp_080250D4:\n"
-    "    adds r2, r0, r4\n"
-    "    strh r2, [r1]\n"
-    "    strh r3, [r1, #2]\n"
-    "    adds r0, r0, r5\n"
-    "    strh r0, [r1, #4]\n"
-    "    strh r6, [r1, #6]\n"
-    ".Ljp_080250E0:\n"
-    "    mov r0, ip\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080250F4\n"
-    "    movs r0, #1\n"
-    "    b .Ljp_080250F6\n"
-    ".Ljp_080250F4:\n"
-    "    movs r0, #0\n"
-    ".Ljp_080250F6:\n"
-    "    add sp, #0x28\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    "\n"
     "    .global func_08025100\n"
     "    .thumb_func\n"
     "func_08025100: @ 0x0802536C\n"
@@ -2468,7 +2379,7 @@ asm_unified(
     "    mov r1, sl\n"
     "    mov r2, r8\n"
     "    adds r3, r6, #0\n"
-    "    bl func_08025028\n"
+    "    bl CanPlayerLeapFromFarmField\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    beq .Ljp_080254FC\n"
@@ -2653,150 +2564,8 @@ asm_unified(
     "\n"
 );
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-u32 PlayerActor::FindUnblockedTerrainStepX(MapTerrainView const & map, Box const & bounds,
-    i32 step, u32 max_steps)
-{
-    Box moved = bounds;
-    u32 count;
-    for (count = 1; count <= max_steps; ++count) {
-        MoveTerrainProbeBoxX(moved, step);
-        if (!IsMapTerrainBoxBlocked(map, moved))
-            break;
-    }
-    return count;
-}
-
-u32 PlayerActor::FindUnblockedTerrainStepY(MapTerrainView const & map, Box const & bounds,
-    i32 step, u32 max_steps)
-{
-    Box moved = bounds;
-    u32 count;
-    for (count = 1; count <= max_steps; ++count) {
-        MoveTerrainProbeBoxY(moved, step);
-        if (!IsMapTerrainBoxBlocked(map, moved))
-            break;
-    }
-    return count;
-}
-
 asm_unified(
-    "    thumb_func_start func_08025294\n"
-    "func_08025294: @ 0x08025294\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    sub sp, #0x28\n"
-    "    mov ip, r1\n"
-    "    adds r7, r2, #0\n"
-    "    mov r4, sp\n"
-    "    movs r1, #0x88\n"
-    "    lsls r1, r1, #1\n"
-    "    subs r2, r1, #1\n"
-    "    mov r0, sp\n"
-    "    strh r2, [r0]\n"
-    "    movs r2, #0xaf\n"
-    "    strh r2, [r4, #2]\n"
-    "    ldr r0, .L080252F0 @ =0x000002B1\n"
-    "    adds r1, r1, r0\n"
-    "    strh r1, [r4, #4]\n"
-    "    subs r0, #0x70\n"
-    "    strh r0, [r4, #6]\n"
-    "    mov r0, sp\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    movs r6, #4\n"
-    "    ldrsh r5, [r3, r6]\n"
-    "    subs r0, r0, r5\n"
-    "    movs r1, #0\n"
-    "    ldrsh r4, [r3, r1]\n"
-    "    ldr r6, .L080252F4 @ =0xFFFFFC3F\n"
-    "    adds r1, r4, r6\n"
-    "    ands r0, r1\n"
-    "    movs r1, #6\n"
-    "    ldrsh r6, [r3, r1]\n"
-    "    subs r2, r2, r6\n"
-    "    ands r0, r2\n"
-    "    movs r2, #2\n"
-    "    ldrsh r3, [r3, r2]\n"
-    "    ldr r2, .L080252F8 @ =0xFFFFFDBF\n"
-    "    adds r1, r3, r2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .L08025360\n"
-    "    cmp r7, #1\n"
-    "    beq .L0802531A\n"
-    "    cmp r7, #1\n"
-    "    bgt .L080252FC\n"
-    "    cmp r7, #0\n"
-    "    beq .L08025306\n"
-    "    b .L08025360\n"
     "    .align 2, 0\n"
-    ".L080252F0: .word 0x000002B1\n"
-    ".L080252F4: .word 0xFFFFFC3F\n"
-    ".L080252F8: .word 0xFFFFFDBF\n"
-    ".L080252FC:\n"
-    "    cmp r7, #2\n"
-    "    beq .L08025330\n"
-    "    cmp r7, #3\n"
-    "    beq .L0802533A\n"
-    "    b .L08025360\n"
-    ".L08025306:\n"
-    "    subs r2, r6, r3\n"
-    "    adds r2, #0x10\n"
-    "    add r1, sp, #8\n"
-    "    strh r4, [r1]\n"
-    "    adds r0, r2, r3\n"
-    "    strh r0, [r1, #2]\n"
-    "    strh r5, [r1, #4]\n"
-    "    adds r2, r2, r6\n"
-    "    strh r2, [r1, #6]\n"
-    "    b .L0802534C\n"
-    ".L0802531A:\n"
-    "    subs r0, r6, r3\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    strh r4, [r1]\n"
-    "    adds r2, r0, r3\n"
-    "    strh r2, [r1, #2]\n"
-    "    strh r5, [r1, #4]\n"
-    "    adds r0, r0, r6\n"
-    "    strh r0, [r1, #6]\n"
-    "    b .L0802534C\n"
-    ".L08025330:\n"
-    "    subs r0, r5, r4\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    add r1, sp, #0x18\n"
-    "    b .L08025340\n"
-    ".L0802533A:\n"
-    "    subs r0, r5, r4\n"
-    "    adds r0, #0x10\n"
-    "    add r1, sp, #0x20\n"
-    ".L08025340:\n"
-    "    adds r2, r0, r4\n"
-    "    strh r2, [r1]\n"
-    "    strh r3, [r1, #2]\n"
-    "    adds r0, r0, r5\n"
-    "    strh r0, [r1, #4]\n"
-    "    strh r6, [r1, #6]\n"
-    ".L0802534C:\n"
-    "    mov r0, ip\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L08025360\n"
-    "    movs r0, #1\n"
-    "    b .L08025362\n"
-    ".L08025360:\n"
-    "    movs r0, #0\n"
-    ".L08025362:\n"
-    "    add sp, #0x28\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    "\n"
     "    thumb_func_start func_0802536C\n"
     "func_0802536C: @ 0x0802536C\n"
     "    push {r4, r5, r6, r7, lr}\n"
@@ -3208,7 +2977,7 @@ asm_unified(
     "    mov r1, sl\n"
     "    mov r2, r8\n"
     "    adds r3, r6, #0\n"
-    "    bl func_08025294\n"
+    "    bl CanPlayerLeapFromFarmField\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    beq .L08025768\n"

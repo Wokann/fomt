@@ -27,6 +27,15 @@ struct Box
         y2 = y + h - h / 2;
     }
 
+    // An origin and extent, expanded by the same margin on all four edges.
+    Box(u32 x, u32 y, u32 width, u32 height, u32 margin)
+    {
+        x1 = x - margin;
+        y1 = y - margin;
+        x2 = x + width + margin;
+        y2 = y + height + margin;
+    }
+
     Box(u32 x1, u32 y1, u32 x2, u32 y2, i32 x_off, i32 y_off)
         : x1(x_off + x1), y1(y_off + y1), x2(x_off + x2), y2(y_off + y2)
     {
