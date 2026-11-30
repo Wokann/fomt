@@ -123,9 +123,19 @@ struct FrisbeeCore : HardwareContext {
     u8 unk_558[0x1D5A - 0x558];
     // Loaded by the background initializer and copied to BG screen block30.
     u16 background_tilemap[20][32];
-    u8 unk_225A[0x22DC - 0x225A];
+    u8 unk_225A[0x22C4 - 0x225A];
+    i16 best_distance;
+    i16 last_distance;
+    i16 first_throw_distance;
+    i16 second_throw_distance;
+    u8 visible_distance_flags;
+    u8 distance_flash_mask;
+    u8 distance_flash_timer;
+    u8 unk_22CF[0x22DC - 0x22CF];
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD[0x2334 - 0x22DD];
+    u8 unk_22DD[0x2324 - 0x22DD];
+    bool contest;
+    u8 unk_2325[0x2334 - 0x2325];
     u32 interface_sprite_tile_offsets[27];
     FrisbeeTextVariables text_variables;
 };

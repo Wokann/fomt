@@ -7661,7 +7661,7 @@ asm_unified(
     "    bl DrawIndexedResourceSprites\n"
     "    .Lauto_080561D2:\n"
     "    adds r0, r6, #0\n"
-    "    bl func_08057B84\n"
+    "    bl DrawFrisbeeDistanceInterface\n"
     "    movs r0, #0xb6\n"
     "    lsls r0, r0, #2\n"
     "    adds r4, r6, r0\n"
@@ -10662,150 +10662,45 @@ asm_unified(
     ".Lraw_code_0803EE94_9924_4: .word 0xFFFFF3FF\n"
     ".Lraw_code_0803EE94_9924_8: .word 0xFFFFFCFF\n"
     ".Lraw_code_0803EE94_9924_12: .word 0xFFFFEFFF\n"
-    "    .global func_08057B84\n"
-    "    .thumb_func\n"
-    "func_08057B84:\n"
-    "    push {r4, r5, lr}\n"
-    "    sub sp, #4\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r1, .Lraw_code_0803EE94_9979_0\n"
-    "    adds r0, r4, r1\n"
-    "    movs r1, #0\n"
-    "    ldrsh r3, [r0, r1]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #8\n"
-    "    movs r2, #0xc\n"
-    "    bl .Lauto_08057A40\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x40\n"
-    "    movs r2, #0x14\n"
-    "    movs r3, #0xb\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    ldr r1, .Lraw_code_0803EE94_9979_4\n"
-    "    adds r0, r4, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lauto_08057990\n"
-    "    subs r1, #0x58\n"
-    "    adds r0, r4, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r5, #1\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_08057A04\n"
-    "    adds r0, r4, #0\n"
+);
+
+EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index);
+EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 compact);
+
+EC void DrawFrisbeeDistanceInterface(FrisbeeCore * core)
+{
+    DrawFrisbeeDistance(core, 8, 12, core->best_distance, false);
+    DrawFrisbeeInterfaceSprite(core, 64, 20, 11);
+    if (!core->contest) {
+        if (core->visible_distance_flags & 1) {
 #if defined(REGION_DE)
-    "    movs r1, #0x9e\n"
+            DrawFrisbeeInterfaceSprite(core, 158, 16, 26);
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "    movs r1, #0xa0\n"
+            DrawFrisbeeInterfaceSprite(core, 160, 16, 26);
 #endif
-    "    movs r2, #0x10\n"
-    "    movs r3, #0x1a\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    ldr r1, .Lraw_code_0803EE94_9979_8\n"
-    "    adds r0, r4, r1\n"
-    "    movs r1, #0\n"
-    "    ldrsh r3, [r0, r1]\n"
-    "    str r5, [sp]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xc0\n"
-    "    movs r2, #0x10\n"
-    "    bl .Lauto_08057A40\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xe0\n"
-    "    movs r2, #0x10\n"
-    "    movs r3, #0x17\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    b .Lauto_08057A04\n"
-    ".Lraw_code_0803EE94_9979_0: .word 0x000022C4\n"
-    ".Lraw_code_0803EE94_9979_4: .word 0x00002324\n"
-    ".Lraw_code_0803EE94_9979_8: .word 0x000022C6\n"
-    "    .Lauto_08057990:\n"
-    "    ldr r0, .Lraw_code_0803EE94_10057_2\n"
-    "    adds r5, r4, r0\n"
-    "    ldrb r1, [r5]\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_080579CC\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xa0\n"
-    "    movs r2, #8\n"
-    "    movs r3, #0x18\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    ldr r1, .Lraw_code_0803EE94_10057_6\n"
-    "    adds r0, r4, r1\n"
-    "    movs r1, #0\n"
-    "    ldrsh r3, [r0, r1]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xc0\n"
-    "    movs r2, #8\n"
-    "    bl .Lauto_08057A40\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xe0\n"
-    "    movs r2, #8\n"
-    "    movs r3, #0x17\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    .Lauto_080579CC:\n"
-    "    ldrb r1, [r5]\n"
-    "    movs r0, #4\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_08057A04\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xa0\n"
-    "    movs r2, #0x18\n"
-    "    movs r3, #0x19\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    ldr r1, .Lraw_code_0803EE94_10057_10\n"
-    "    adds r0, r4, r1\n"
-    "    movs r1, #0\n"
-    "    ldrsh r3, [r0, r1]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xc0\n"
-    "    movs r2, #0x16\n"
-    "    bl .Lauto_08057A40\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xe0\n"
-    "    movs r2, #0x16\n"
-    "    movs r3, #0x17\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    .Lauto_08057A04:\n"
-    "    ldr r1, .Lraw_code_0803EE94_10057_14\n"
-    "    adds r0, r4, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    adds r1, #1\n"
-    "    strb r1, [r0]\n"
-    "    movs r0, #0xf\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0\n"
-    "    bne .Lauto_08057A26\n"
-    "    ldr r0, .Lraw_code_0803EE94_10057_2\n"
-    "    adds r2, r4, r0\n"
-    "    adds r0, #1\n"
-    "    adds r1, r4, r0\n"
-    "    ldrb r0, [r2]\n"
-    "    ldrb r1, [r1]\n"
-    "    eors r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    .Lauto_08057A26:\n"
-    "    add sp, #4\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_10057_2: .word 0x000022CC\n"
-    ".Lraw_code_0803EE94_10057_6: .word 0x000022C8\n"
-    ".Lraw_code_0803EE94_10057_10: .word 0x000022CA\n"
-    ".Lraw_code_0803EE94_10057_14: .word 0x000022CE\n"
-    "    .Lauto_08057A40:\n"
+            DrawFrisbeeDistance(core, 192, 16, core->last_distance, true);
+            DrawFrisbeeInterfaceSprite(core, 224, 16, 23);
+        }
+    } else {
+        if (core->visible_distance_flags & 2) {
+            DrawFrisbeeInterfaceSprite(core, 160, 8, 24);
+            DrawFrisbeeDistance(core, 192, 8, core->first_throw_distance, true);
+            DrawFrisbeeInterfaceSprite(core, 224, 8, 23);
+        }
+        if (core->visible_distance_flags & 4) {
+            DrawFrisbeeInterfaceSprite(core, 160, 24, 25);
+            DrawFrisbeeDistance(core, 192, 22, core->second_throw_distance, true);
+            DrawFrisbeeInterfaceSprite(core, 224, 22, 23);
+        }
+    }
+    ++core->distance_flash_timer;
+    if ((core->distance_flash_timer & 15) == 0)
+        core->visible_distance_flags ^= core->distance_flash_mask;
+}
+
+asm_unified(
+    "    thumb_func_start DrawFrisbeeDistance\n"
+    "DrawFrisbeeDistance:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
