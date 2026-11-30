@@ -18,10 +18,8 @@ struct ALIGN(4) MenuGridPosition {
     u8 x;
     u8 y;
 };
-extern MenuGridPosition const gMenuGridHeaderPosition;
-extern MenuGridPosition const gMenuGridCellPositions[8];
-extern MenuGridPosition const gMenuGridHeaderTilePosition;
-extern MenuGridPosition const gMenuGridCellTilePositions[];
+extern MenuGridPosition const gMenuGridPositions[9];
+extern MenuGridPosition const gMenuGridTilePositions[9];
 // Shared native panel base. It owns queued drawing commands and a 16-tile
 // glyph buffer; the virtual pointer follows the buffer at +0x210.
 #pragma interface "game_menu_lifetimes.hh"

@@ -393,12 +393,12 @@ GameMenuTilemapPanel::~GameMenuTilemapPanel()
 #include "game_menu_panels.hh"
 extern "C" void func_080CD994(MenuGridPosition * out)
 {
-    *out = gMenuGridHeaderTilePosition;
+    *out = gMenuGridTilePositions[0];
 }
 
 extern "C" void func_080CD9A0(MenuGridPosition * out, u32 unused, u32 index)
 {
-    *out = gMenuGridCellTilePositions[index];
+    *out = (&gMenuGridTilePositions[1])[index];
 }
 
 GameSceneMenuCursorData::GameSceneMenuCursorData(GameSceneMenuCorePrefix * owner, u32 input)

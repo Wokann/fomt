@@ -421,8 +421,8 @@ asm_unified(
     ".Lmenu_1_19_014c: .word 0x600f800\n"
     ".Lmenu_1_19_0150: .word 0x30003\n"
     ".Lmenu_1_19_0154: .word 0x3ff03ff\n"
-    ".Lmenu_1_19_0158: .word gMenuGridHeaderTilePosition\n"
-    ".Lmenu_1_19_015c: .word gMenuGridCellTilePositions\n"
+    ".Lmenu_1_19_0158: .word gMenuGridTilePositions\n"
+    ".Lmenu_1_19_015c: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_1_19_0160: .word 0x6000b00\n"
     ".Lmenu_1_19_0164:\n"
     "str r1, [sp, #0x30]\n"
@@ -1020,7 +1020,7 @@ asm_unified(
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".align 2, 0\n"
 #endif
-    ".Lmenu_1_22_0328: .word gMenuGridCellTilePositions\n"
+    ".Lmenu_1_22_0328: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_1_22_032c: .word 0x600f000\n"
     ".Lmenu_1_22_0330: .word 0x600f080\n"
     ".Lmenu_1_22_0334: .word 0x600f082\n"
@@ -1044,7 +1044,7 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
             reinterpret_cast<void *>(BG_PLTT + (index + 3) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
 
-    MenuGridPosition position = gMenuGridCellTilePositions[index];
+    MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
         0x34 + index * 4, 2, 2, index + 3, 32);
@@ -1062,7 +1062,7 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
 extern "C" void SetMenuGridCellQuantity(GameMenuTilemapPanel * panel, u32 index, u32 quantity)
 {
     SetMenuItemIconQuantity(&panel->state.icons[index], quantity);
-    MenuGridPosition position = gMenuGridCellTilePositions[index];
+    MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -1075,7 +1075,7 @@ extern "C" void SetMenuGridCellQuantity(GameMenuTilemapPanel * panel, u32 index,
 extern "C" void SetMenuGridHeaderQuantity(GameMenuTilemapPanel * panel, u32 quantity)
 {
     SetMenuItemIconQuantity(&panel->state.header_icon, quantity);
-    MenuGridPosition position = gMenuGridHeaderTilePosition;
+    MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -1088,7 +1088,7 @@ extern "C" void SetMenuGridHeaderQuantity(GameMenuTilemapPanel * panel, u32 quan
 extern "C" void ClearMenuGridCellIcon(GameMenuTilemapPanel * panel, u32 index)
 {
     ClearMenuItemIcon(&panel->state.icons[index]);
-    MenuGridPosition position = gMenuGridCellTilePositions[index];
+    MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
         0x54, 2, 2, 0, 32);
@@ -1114,7 +1114,7 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
             reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
 
-    MenuGridPosition position = gMenuGridHeaderTilePosition;
+    MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
         0x30, 2, 2, 2, 32);
@@ -1146,7 +1146,7 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
             reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
 
-    MenuGridPosition position = gMenuGridHeaderTilePosition;
+    MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
         0x30, 2, 2, 2, 32);
@@ -1163,7 +1163,7 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
 extern "C" void ClearMenuGridHeaderIcon(GameMenuTilemapPanel * panel)
 {
     ClearMenuItemIcon(&panel->state.header_icon);
-    MenuGridPosition position = gMenuGridHeaderTilePosition;
+    MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
         0x54, 2, 2, 0, 32);
@@ -1175,12 +1175,12 @@ extern "C" void ClearMenuGridHeaderIcon(GameMenuTilemapPanel * panel)
 
 MenuGridPosition GetMenuGridLeftCellPosition(GameMenuPanel const *, i32 index)
 {
-    return gMenuGridCellPositions[index];
+    return (&gMenuGridPositions[1])[index];
 }
 
 MenuGridPosition GetMenuGridLeftHeaderPosition(GameMenuPanel const *)
 {
-    return gMenuGridHeaderPosition;
+    return gMenuGridPositions[0];
 }
 
 void GameMenuTilemapPanel::PruneCompletedCommands()
@@ -1589,10 +1589,10 @@ asm_unified(
     ".Lmenu_2_2_0168: .word 0x600f822\n"
     ".Lmenu_2_2_016c: .word 0x30003\n"
     ".Lmenu_2_2_0170: .word 0x3ff03ff\n"
-    ".Lmenu_2_2_0174: .word gMenuGridHeaderTilePosition\n"
+    ".Lmenu_2_2_0174: .word gMenuGridTilePositions\n"
     ".Lmenu_2_2_0178: .word 0xffffff00\n"
     ".Lmenu_2_2_017c: .word 0x600f800\n"
-    ".Lmenu_2_2_0180: .word gMenuGridCellTilePositions\n"
+    ".Lmenu_2_2_0180: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_2_2_0184: .word 0x6000d00\n"
     ".Lmenu_2_2_0188:\n"
     "str r1, [sp, #0x30]\n"
@@ -1920,9 +1920,9 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     ".align 2, 0\n"
-    ".Lmenu_2_3_0174: .word gMenuGridCellTilePositions\n"
+    ".Lmenu_2_3_0174: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_2_3_0178: .word 0xffffff00\n"
-    ".Lmenu_2_3_017c: .word gMenuGridHeaderTilePosition\n"
+    ".Lmenu_2_3_017c: .word gMenuGridTilePositions\n"
     "\n"
 );
 
@@ -2039,7 +2039,7 @@ asm_unified(
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".align 2, 0\n"
 #endif
-    ".Lmenu_2_6_00c4: .word gMenuGridCellTilePositions\n"
+    ".Lmenu_2_6_00c4: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_2_6_00c8: .word 0xffffff00\n"
 #if defined(REGION_JP)
     ".Lmenu_2_6_00cc: .word 0x6010000\n"
@@ -2377,7 +2377,7 @@ extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 i
     SetMenuItemIconData(&panel->state.icons[index], tiles, palette, quantity);
     u32 tile_index = panel->item_tiles[index].GetTileIndex();
     u32 palette_bank = panel->item_palettes[index].GetIndex();
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridCellTilePositions[index]);
+    MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     {
         IndexedResourceTileUnit const * source = tiles;
         HardwareDmaQueue * queue = panel->state.dma_queue;
@@ -2405,7 +2405,7 @@ extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 i
 extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index, u32 quantity)
 {
     SetMenuItemIconQuantity(&panel->state.icons[index], quantity);
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridCellTilePositions[index]);
+    MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -2418,7 +2418,7 @@ extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index
 extern "C" void ClearSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
 {
     ClearMenuItemIcon(&panel->state.icons[index]);
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridCellTilePositions[index]);
+    MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -2831,7 +2831,7 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     ".align 2, 0\n"
-    ".Lmenu_2_10_02e4: .word gMenuGridHeaderTilePosition\n"
+    ".Lmenu_2_10_02e4: .word gMenuGridTilePositions\n"
     ".Lmenu_2_10_02e8: .word 0xffffff00\n"
     ".Lmenu_2_10_02ec: .word 0x600f080\n"
     ".Lmenu_2_10_02f0: .word 0x600f082\n"
@@ -2856,7 +2856,7 @@ extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(OBJ_PLTT + palette_bank * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridHeaderTilePosition);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -2870,7 +2870,7 @@ extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
 extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 quantity)
 {
     SetMenuItemIconQuantity(&panel->state.header_icon, quantity);
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridHeaderTilePosition);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -2883,7 +2883,7 @@ extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 qua
 extern "C" void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
 {
     ClearMenuItemIcon(&panel->state.header_icon);
-    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridHeaderTilePosition);
+    MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
@@ -2893,30 +2893,30 @@ extern "C" void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
 
 MenuGridPosition GetMenuGridRightCellPosition(GameMenuPanel const *, i32 index)
 {
-    MenuGridPosition position = gMenuGridCellPositions[index];
+    MenuGridPosition position = (&gMenuGridPositions[1])[index];
     position.x += 120;
     return position;
 }
 
 MenuGridPosition GetMenuGridRightHeaderPosition(GameMenuPanel const *)
 {
-    MenuGridPosition position = gMenuGridHeaderPosition;
+    MenuGridPosition position = gMenuGridPositions[0];
     position.x += 120;
     return position;
 }
 
-MenuGridPosition const gMenuGridHeaderPosition = { 16, 16 };
-
-MenuGridPosition const gMenuGridCellPositions[8] = {
+// Pixel coordinates: header, then cells 1..8 in selection order.
+MenuGridPosition const gMenuGridPositions[9] = {
+    { 16, 16 },
     { 16, 48 }, { 40, 48 }, { 64, 48 }, { 88, 48 },
     { 16, 80 }, { 40, 80 }, { 64, 80 }, { 88, 80 },
 };
 
 // Native text drawers copy one word, then read x/y as separate bytes to
 // address a tilemap at y * 64 + x * 2. The aligned type supplies tail padding.
-MenuGridPosition const gMenuGridHeaderTilePosition = { 2, 1 };
-
-MenuGridPosition const gMenuGridCellTilePositions[] = {
+// Tile coordinates use the same header/cell selection order.
+MenuGridPosition const gMenuGridTilePositions[9] = {
+    { 2, 1 },
     { 2, 5 }, { 5, 5 }, { 8, 5 }, { 11, 5 },
     { 2, 9 }, { 5, 9 }, { 8, 9 }, { 11, 9 },
 };
