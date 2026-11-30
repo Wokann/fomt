@@ -103,6 +103,7 @@ struct PlayerActor : PlayerActorBase {
     void PickUpChicken(u8 slot);
     void PickUpBasket();
     void PickUpActorGraphic(u16 graphic_index);
+    void PickUpRucksackItem(RucksackItem const & item, bool wrapped);
     void CycleRucksackWhileHolding(bool front);
     void CycleRucksackWhileEmptyHanded(bool front);
     void StoreHeldItemInRucksack();

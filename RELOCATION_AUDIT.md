@@ -1,3 +1,9 @@
+## 拾起物品的记录、手持状态和音效调用（2026-11-30）
+
+PlayerActor::PickUpRucksackItem 通过真实 save_image->farm.shipping_bin 判断并登记可出货物品，按原值传递 RucksackItem，再对 farmer->held_item 执行可选包装和图形刷新。方向位置及拾起音效沿用已有接口；未添加裸偏移、包装对象或人工生命周期。旧地区地址名的所有直接调用改为共同成员符号。
+
+四版 player_actor 和 player_actor_lifetimes 完整对象的装载字节、重定位及真实符号边界一致；原 Makefile 四版默认 ROM 均与各自 baserom 完整逐字节及 SHA-1 一致。未变更共享实现、工具链、预处理器、LDS 或编译选项；本函数匹配不等同于全 ROM 动态引用闭合。
+
 ## 飞盘距离显示与本地调用符号化（2026-11-30）
 
 DrawFrisbeeDistanceInterface 通过真实 FrisbeeCore 字段选择三组距离及闪烁标志，调用正常符号 DrawFrisbeeDistance 和已有 DrawFrisbeeInterfaceSprite；保留原练习／比赛路径及 DE 原生布局。
