@@ -38,11 +38,13 @@ struct FarmStatusEntries {
         for (; first != last; ++first)
             first->~T();
     }
+    inline void PushBack(T const & value);
     u32 count;
     u32 storage[Capacity * sizeof(T) / sizeof(u32)];
 };
 
 struct FarmStatusPageEntry {
+    FarmStatusPageEntry() : page(0), scroll_position(0) {}
     u32 page;
     i16 scroll_position;
 };
@@ -84,6 +86,7 @@ struct FarmStatusScreenCore : ScrollMenu {
     FarmStatusScreenCore(GameStateSaveImage * image, u8 argument);
     virtual void ChangePage(i32 direction);
     void SelectPage(u32 page);
+    GameStateSaveImage * GetSave() const;
     GameStateSaveImage * save;
     FarmStatusEntries<FarmStatusPageEntry, 7> pages;
     u32 selected_page;
