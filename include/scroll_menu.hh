@@ -126,8 +126,8 @@ void UpdateScrollMenu(ScrollMenu * menu);
 void RunScrollMenu(ScrollMenu * menu);
 void ClearScrollMenuPage(ScrollMenu * menu);
 void SetScrollMenuPage(ScrollMenu * menu, ScrollMenuPageOwner page);
-void SetScrollMenuPosition(ScrollMenu * context, i16 scroll_position);
-i16 GetScrollMenuPosition(ScrollMenu const * context);
+void SetScrollMenuPosition(ScrollMenu * context, i32 scroll_position);
+i32 GetScrollMenuPosition(ScrollMenu const * context);
 
 EXTERN_C_END
 

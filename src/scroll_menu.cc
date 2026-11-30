@@ -3362,12 +3362,12 @@ void SetScrollMenuPage(ScrollMenu * menu, ScrollMenuPageOwner page)
     menu->page = page;
 }
 
-void SetScrollMenuPosition(ScrollMenu * context, i16 scroll_position)
+void SetScrollMenuPosition(ScrollMenu * context, i32 scroll_position)
 {
     context->page->scroll_position = scroll_position;
 }
 
-i16 GetScrollMenuPosition(ScrollMenu const * context)
+i32 GetScrollMenuPosition(ScrollMenu const * context)
 {
     return context->page->scroll_position;
 }
