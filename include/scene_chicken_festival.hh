@@ -233,6 +233,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore *, u8 in
 extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore *);
 
 extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot *);
+extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCore *, u8 index);
 
 extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
     u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,

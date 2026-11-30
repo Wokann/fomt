@@ -1,3 +1,9 @@
+## 斗鸡参赛者槽位与动作更新（2026-11-30）
+
+UpdateChickenFestivalParticipantAction 直接通过现有 slots[index] 成员访问动作、计时、方向、移动步长和效果字段，通过另一参赛者索引复制方向；停顿结束调用现有 music_players[3]。未知字段继续保留已有标识，未用裸偏移或新对象绕过真实槽位布局。
+
+四版核心及生命周期完整对象的装载字节、重定位和真实符号边界匹配；原Makefile默认完整ROM与各自baserom逐字节及SHA-1一致。没有编译器、预处理器、LDS或编译选项修改，不扩大为全ROM动态闭合结论。
+
 ## 飞盘排行榜箭头的资源借用与上传（2026-11-30）
 
 UpdateArrows 从真实 sprite_040／sprite_074 句柄取得资源组，复制各自OAM参数，按原scroll_y条件更新动画。图块、调色板和DMA队列均通过已有类型和正常符号调用；QueueObjTileTransfer 保留图块索引、偏移和字节数的传递，随后才形成显存目的地址。
