@@ -7,6 +7,10 @@
 #include "held_item.hh"
 #include "ui_state.hh"
 #include "game_menu_panels.hh"
+#include "hardware_blend_owner.hh"
+#include "hardware_input.hh"
+
+extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
 
 void * operator new(unsigned long);
 void operator delete(void *);
@@ -1953,560 +1957,146 @@ void RucksackMenuCore::UpdateDescription(i32 selection)
             reinterpret_cast<u32>(gText_HomeStorage_EmptyDescription), 0, 0);
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start Run__16RucksackMenuCore\n"
-    "Run__16RucksackMenuCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x10\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl func_080CE294\n"
-    "movs r1, #0x82\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl GetSize__C8Rucksack\n"
-    "mov r8, r0\n"
-    "movs r0, #0xa7\n"
-    "lsls r0, r0, #2\n"
-    "bl __builtin_new\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, .Lrucksack_7_0234\n"
-    "str r0, [sp]\n"
-    "add r4, sp, #4\n"
-    "movs r0, #1\n"
-    "strb r0, [r4]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "mov r3, r8\n"
-    "bl __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x78\n"
-    "adds r5, r0, #0\n"
-    "ldr r1, [r7, #0x78]\n"
-    "mov sb, r4\n"
-    "cmp r5, r1\n"
-    "beq .Lrucksack_7_0078\n"
-    "cmp r1, #0\n"
-    "beq .Lrucksack_7_0078\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lrucksack_7_0078:\n"
-    "str r5, [r6]\n"
-    "ldr r0, [r7, #0x78]\n"
-    "bl func_080CB090\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "bl DrawTools__16RucksackMenuCoreUi\n"
-    "movs r0, #0xcb\n"
-    "lsls r0, r0, #2\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, .Lrucksack_7_0238\n"
-    "str r0, [sp]\n"
-    "movs r0, #1\n"
-    "mov r1, sb\n"
-    "strb r0, [r1]\n"
-    "adds r0, r5, #0\n"
-    "adds r1, r4, #0\n"
-    "mov r3, r8\n"
-    "bl __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r5, r7, #0\n"
-    "adds r5, #0x7c\n"
-    "adds r4, r0, #0\n"
-    "ldr r1, [r7, #0x7c]\n"
-    "cmp r4, r1\n"
-    "beq .Lrucksack_7_00d8\n"
-    "cmp r1, #0\n"
-    "beq .Lrucksack_7_00d8\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lrucksack_7_00d8:\n"
-    "str r4, [r5]\n"
-    "ldr r0, [r7, #0x7c]\n"
-    "bl func_080CC310\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "bl DrawItems__16RucksackMenuCoreUi\n"
-    "movs r0, #0x8c\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #1\n"
-    "bl __23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x8c\n"
-    "mov sb, r0\n"
-    "ldr r5, [r6]\n"
-    "mov r8, r6\n"
-    "cmp sb, r5\n"
-    "beq .Lrucksack_7_0138\n"
-    "cmp r5, #0\n"
-    "beq .Lrucksack_7_0138\n"
-    "ldr r0, .Lrucksack_7_023c\n"
-    "str r0, [r5, #0x24]\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0x1c\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #8\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "adds r0, r5, #0\n"
-    "bl __builtin_delete\n"
-    ".Lrucksack_7_0138:\n"
-    "mov r0, sb\n"
-    "str r0, [r6]\n"
-    "movs r0, #0x88\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "bl __23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x90\n"
-    "mov sl, r0\n"
-    "ldr r5, [r6]\n"
-    "mov sb, r6\n"
-    "cmp sl, r5\n"
-    "beq .Lrucksack_7_018a\n"
-    "cmp r5, #0\n"
-    "beq .Lrucksack_7_018a\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0x74\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #8\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r0, .Lrucksack_7_023c\n"
-    "str r0, [r5, #4]\n"
-    "adds r0, r5, #0\n"
-    "bl __builtin_delete\n"
-    ".Lrucksack_7_018a:\n"
-    "mov r1, sl\n"
-    "str r1, [r6]\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #8\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lrucksack_7_0240\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #0xc]\n"
-    "ldr r1, .Lrucksack_7_0244\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0xc]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-    ".Lrucksack_7_01f0:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "adds r0, r7, #0\n"
-    "bl Update__26GameSceneMenuSelectionCore\n"
-    "ldr r3, [sp, #0xc]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lrucksack_7_01f0\n"
-    "mov r1, sl\n"
-    "cmp r1, #0\n"
-    "beq .Lrucksack_7_0216\n"
-    "b .Lrucksack_7_0494\n"
-    ".Lrucksack_7_0216:\n"
-    "mov r4, r8\n"
-    "ldr r0, [r4]\n"
-    "ldr r6, [r0, #4]\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #1\n"
-    "adds r5, r7, r2\n"
-    "ldr r0, [r5]\n"
-    "cmp r0, #1\n"
-    "bne .Lrucksack_7_022a\n"
-    "b .Lrucksack_7_0446\n"
-    ".Lrucksack_7_022a:\n"
-    "cmp r0, #1\n"
-    "bgt .Lrucksack_7_0248\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_0250\n"
-    "b .Lrucksack_7_01f0\n"
-    ".align 2, 0\n"
-    ".Lrucksack_7_0234: .word gText_HomeStorage_CategoryTools\n"
-    ".Lrucksack_7_0238: .word gText_HomeStorage_CategoryItems\n"
-    ".Lrucksack_7_023c: .word __vt_23IndexedResourceProvider\n"
-    ".Lrucksack_7_0240: .word __vt_19HardwareBlendObject\n"
-    ".Lrucksack_7_0244: .word 0x889\n"
-    ".Lrucksack_7_0248:\n"
-    "cmp r0, #2\n"
-    "bne .Lrucksack_7_024e\n"
-    "b .Lrucksack_7_047a\n"
-    ".Lrucksack_7_024e:\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_0250:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x40\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_0266\n"
-    "ldr r0, [r4]\n"
-    "bl MoveUp__23GameSceneMenuCursorData\n"
-    "b .Lrucksack_7_02d8\n"
-    ".Lrucksack_7_0266:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x80\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_027c\n"
-    "ldr r0, [r4]\n"
-    "bl MoveDown__23GameSceneMenuCursorData\n"
-    "b .Lrucksack_7_02d8\n"
-    ".Lrucksack_7_027c:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x10\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_0292\n"
-    "ldr r0, [r4]\n"
-    "bl func_080CDCD0\n"
-    "b .Lrucksack_7_02d8\n"
-    ".Lrucksack_7_0292:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x20\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_02a8\n"
-    "ldr r0, [r4]\n"
-    "bl MoveLeft__23GameSceneMenuCursorData\n"
-    "b .Lrucksack_7_02d8\n"
-    ".Lrucksack_7_02a8:\n"
-    "movs r4, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #1\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-    "bne .Lrucksack_7_02ca\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #2\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-    "beq .Lrucksack_7_02cc\n"
-    ".Lrucksack_7_02ca:\n"
-    "movs r4, #1\n"
-    ".Lrucksack_7_02cc:\n"
-    "cmp r4, #0\n"
-    "beq .Lrucksack_7_02e4\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "bl SwitchPanel__23GameSceneMenuCursorData\n"
-    ".Lrucksack_7_02d8:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lrucksack_7_0432\n"
-    ".Lrucksack_7_02e4:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #1\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_03be\n"
-    "mov r0, sb\n"
-    "ldr r2, [r0]\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lrucksack_7_0310\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r2, #0\n"
-    "movs r2, #0\n"
-    "bl Show__23GameSceneMenuSpriteDataiUi\n"
-    "b .Lrucksack_7_0432\n"
-    ".Lrucksack_7_0310:\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r4, [r0, #4]\n"
-    "adds r0, r2, #0\n"
-    "bl func_080CF050\n"
-    "cmp r4, r0\n"
-    "bne .Lrucksack_7_034a\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl ExchangeHeldSlot__16RucksackMenuCorei\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_03b2\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lrucksack_7_03a8\n"
-    ".Lrucksack_7_034a:\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r0, [r0, #4]\n"
-    "cmp r0, #8\n"
-    "bgt .Lrucksack_7_036a\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF050\n"
-    "cmp r0, #8\n"
-    "bgt .Lrucksack_7_03b2\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r0, [r0, #4]\n"
-    "cmp r0, #8\n"
-    "ble .Lrucksack_7_0376\n"
-    ".Lrucksack_7_036a:\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF050\n"
-    "cmp r0, #8\n"
-    "ble .Lrucksack_7_03b2\n"
-    ".Lrucksack_7_0376:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2]\n"
-    "ldr r2, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl MoveSlot__16RucksackMenuCoreii\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_03b2\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    ".Lrucksack_7_03a8:\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrucksack_7_0432\n"
-    ".Lrucksack_7_03b2:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lrucksack_7_0432\n"
-    ".Lrucksack_7_03be:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_0418\n"
-    "mov r0, sb\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_03e2\n"
-    "adds r0, r1, #0\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrucksack_7_0432\n"
-    ".Lrucksack_7_03e2:\n"
-    "ldr r2, [sp, #0xc]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lrucksack_7_0432\n"
-    "movs r1, #1\n"
-    "mov sl, r1\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Lrucksack_7_0414\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0xc]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "b .Lrucksack_7_0432\n"
-    ".align 2, 0\n"
-    ".Lrucksack_7_0414: .word 0x889\n"
-    ".Lrucksack_7_0418:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #8\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrucksack_7_0432\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl BeginDiscard__16RucksackMenuCorei\n"
-    ".Lrucksack_7_0432:\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1]\n"
-    "ldr r1, [r0, #4]\n"
-    "cmp r6, r1\n"
-    "bne .Lrucksack_7_043e\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_043e:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_0446:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrucksack_7_0452\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_0452:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x80\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "cmp r0, #1\n"
-    "bne .Lrucksack_7_0468\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl DiscardItem__16RucksackMenuCorei\n"
-    ".Lrucksack_7_0468:\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    "mov r0, sl\n"
-    "str r0, [r5]\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_047a:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrucksack_7_0486\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_0486:\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r6, #0\n"
-    "bl UpdateDescription__16RucksackMenuCorei\n"
-    "mov r1, sl\n"
-    "str r1, [r5]\n"
-    "b .Lrucksack_7_01f0\n"
-    ".Lrucksack_7_0494:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "add sp, #0x10\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-);
+void RucksackMenuCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    func_080CE294(this);
+    u32 count = rucksack->GetSize();
+    left_panel = new GameMenuTilemapPanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        count, gText_HomeStorage_CategoryTools, true);
+    func_080CB090(left_panel.value);
+    DrawTools(count);
+    right_panel = new GameMenuSpritePanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        count, gText_HomeStorage_CategoryItems, true);
+    func_080CC310(right_panel.value);
+    DrawItems(count);
+    cursor = new GameSceneMenuCursorData(this, 1);
+    sprite = new GameSceneMenuSpriteData(this);
+    UpdateDescription(cursor.value->selection);
+    HardwareDisplayRegisterValue display_value;
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    blend.object->blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    bool finished = false;
+    for (;;)
+    {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        Update();
+        if (blend.IsQueued())
+            continue;
+        if (finished)
+            return;
+        i32 previous = cursor.value->selection;
+        switch (static_cast<i32>(phase))
+        {
+        case 0:
+            if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            {
+                cursor.value->MoveUp();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            {
+                cursor.value->MoveDown();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+            {
+                func_080CDCD0(cursor.value);
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+            {
+                cursor.value->MoveLeft();
+                music.Start(0xCB);
+            }
+            else
+            {
+                bool switch_panel = false;
+                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                    switch_panel = true;
+                if (switch_panel)
+                {
+                    cursor.value->SwitchPanel();
+                    music.Start(0xCB);
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                {
+                    if (!sprite.value->unk_84)
+                        sprite.value->Show(cursor.value->selection, 0);
+                    else
+                    {
+                        i32 selection = cursor.value->selection;
+                        if (selection == static_cast<i32>(func_080CF050(sprite.value)))
+                        {
+                            if (ExchangeHeldSlot(cursor.value->selection))
+                            {
+                                UpdateDescription(cursor.value->selection);
+                                music.Start(0xC5);
+                                sprite.value->Hide();
+                            }
+                            else
+                                music.Start(0xC7);
+                        }
+                        else if ((cursor.value->selection <= 8 && static_cast<i32>(func_080CF050(sprite.value)) > 8)
+                            || (cursor.value->selection > 8 && static_cast<i32>(func_080CF050(sprite.value)) <= 8))
+                            music.Start(0xC7);
+                        else
+                        {
+                            if (MoveSlot(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                            {
+                                music.Start(0xC5);
+                                UpdateDescription(cursor.value->selection);
+                                sprite.value->Hide();
+                            }
+                            else
+                                music.Start(0xC7);
+                        }
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                {
+                    if (sprite.value->unk_84)
+                        sprite.value->Hide();
+                    else if (!blend.IsQueued())
+                    {
+                        finished = true;
+                        blend.object->blend.End(0x889, 1, 1);
+                        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON))
+                    BeginDiscard(cursor.value->selection);
+            }
+            if (previous != cursor.value->selection)
+                UpdateDescription(cursor.value->selection);
+            break;
+        case 1:
+            if (unk_88 == 3)
+            {
+                if (ui.GetChoiceResult() == 1)
+                    DiscardItem(cursor.value->selection);
+                UpdateDescription(cursor.value->selection);
+                phase = 0;
+            }
+            break;
+        case 2:
+            if (unk_88 == 3)
+            {
+                UpdateDescription(previous);
+                phase = 0;
+            }
+            break;
+        }
+    }
+}
 
 
 
