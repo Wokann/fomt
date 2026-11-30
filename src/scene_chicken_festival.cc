@@ -2822,7 +2822,7 @@ asm_unified(
     "ldrh r1, [r2]\n"
     "strh r1, [r0, #0x1e]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B5788\n"
+    "bl ResetChickenFestivalParticipants\n"
     "movs r1, #0xe3\n"
     "lsls r1, r1, #3\n"
     "adds r0, r7, r1\n"
@@ -2895,86 +2895,31 @@ asm_unified(
     ".Lchicken_festival_1af0: .word 0x600bfe0\n"
     ".Lchicken_festival_1af4: .word 0x2010\n"
     "\n"
-    "thumb_func_start func_080B5788\n"
-    "func_080B5788:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "adds r4, r0, #0\n"
-    "movs r5, #0\n"
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-    "ldr r1, .Lchicken_festival_1b90\n"
-    "adds r1, r1, r4\n"
-    "mov r8, r1\n"
-    "movs r7, #1\n"
-    "mov ip, r7\n"
-    "adds r2, r4, #0\n"
-    "adds r2, #0x8c\n"
-    "movs r6, #0xe8\n"
-    "lsls r6, r6, #6\n"
-    "adds r3, r4, #0\n"
-    "adds r3, #0x8a\n"
-    "movs r0, #0xf0\n"
-    "lsls r0, r0, #7\n"
-    "mov sb, r0\n"
-    ".Lchicken_festival_1b26:\n"
-    "lsls r1, r5, #6\n"
-    "mov r7, sb\n"
-    "strh r7, [r3]\n"
-    "strh r6, [r2]\n"
-    "mov r7, r8\n"
-    "ldrb r0, [r7]\n"
-    "strb r0, [r2, #3]\n"
-    "mov r0, ip\n"
-    "strb r0, [r2, #0x11]\n"
-    "strb r0, [r2, #9]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x6c\n"
-    "adds r0, r0, r1\n"
-    "movs r7, #2\n"
-    "str r7, [r0]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x70\n"
-    "adds r0, r0, r1\n"
-    "str r7, [r0]\n"
-    "mov r0, sl\n"
-    "strb r0, [r2, #0x1f]\n"
-    "adds r2, #0x40\n"
-    "movs r1, #0xc0\n"
-    "lsls r1, r1, #5\n"
-    "adds r6, r6, r1\n"
-    "adds r3, #0x40\n"
-    "adds r5, #1\n"
-    "cmp r5, #1\n"
-    "ble .Lchicken_festival_1b26\n"
-    "movs r0, #3\n"
-    "str r0, [r4, #0x74]\n"
-    "str r0, [r4, #0x78]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xb4\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "adds r0, #4\n"
-    "str r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0\n"
-    "bl func_080B8DF4\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #1\n"
-    "bl func_080B8DF4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_1b90: .word 0xb5e\n"
-    "\n"
+);
+
+extern "C" void func_080B8DF4(ChickenFestivalMinigameCore *, u8 index);
+
+extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * core)
+{
+    for (i32 i = 0; i < 2; ++i) {
+        core->slots[i].y_q8 = 120 << 8;
+        core->slots[i].x_q8 = (58 + i * 24) << 8;
+        core->slots[i].movement_step = core->default_movement_step;
+        core->slots[i].unk_31 = 1;
+        core->slots[i].unk_29 = 1;
+        core->slots[i].state = 2;
+        core->slots[i].cached_state = 2;
+        core->slots[i].effect_active = 0;
+    }
+    core->slots[0].direction = 3;
+    core->slots[0].cached_direction = 3;
+    core->slots[1].direction = 1;
+    core->slots[1].cached_direction = 1;
+    func_080B8DF4(core, 0);
+    func_080B8DF4(core, 1);
+}
+
+asm_unified(
     "thumb_func_start UpdateUnkPhase0__27ChickenFestivalMinigameCore\n"
     "UpdateUnkPhase0__27ChickenFestivalMinigameCore:\n"
     "push {r4, r5, r6, r7, lr}\n"

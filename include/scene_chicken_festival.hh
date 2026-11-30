@@ -69,7 +69,7 @@ struct ChickenFestivalSlot {
     void Move();
 
     u32 state;                    /* +0x00 */
-    u8 unk_04[4];                 /* +0x04 */
+    u32 cached_state;             /* +0x04 */
     u32 direction;                /* +0x08 */
     u32 cached_direction;         /* +0x0C */
     u32 action_choice;            /* +0x10 */
@@ -234,6 +234,7 @@ extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore *);
 
 extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot *);
 extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCore *, u8 index);
+extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore *);
 
 extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
     u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,
