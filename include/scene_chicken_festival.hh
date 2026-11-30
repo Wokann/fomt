@@ -94,6 +94,8 @@ struct ChickenFestivalSlot {
     u8 effect_active;             /* +0x3F */
 };
 
+extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot *);
+
 struct PACKED ChickenFestivalResponseThresholds {
     u8 high_affection;
     u8 low_affection;

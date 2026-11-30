@@ -13,7 +13,6 @@ void func_080BA1F4(void *);
 void func_080BA1F8(void *);
 void func_080BA1FC(void *);
 void func_080BA200(void *);
-void func_080BA204(ChickenFestivalSlot *);
 }
 
 
@@ -10770,7 +10769,7 @@ void ChickenFestivalMinigameCore::UpdateParticipantSlots()
             func_080BA200(&slots[index]);
             break;
         case 5:
-            func_080BA204(&slots[index]);
+            UpdateChickenFestivalState5Offset(&slots[index]);
             break;
         }
     }
@@ -11424,79 +11423,27 @@ extern "C" void func_080BA200(void * self)
 {
 }
 
-asm_unified(    "thumb_func_start func_080BA204\n"
-    "func_080BA204:\n"
-    "push {lr}\n"
-    "adds r1, r0, #0\n"
-    "ldrb r0, [r1, #0x1c]\n"
-    "cmp r0, #1\n"
-    "bls .Lchicken_festival_65ec\n"
-    "cmp r0, #2\n"
-    "beq .Lchicken_festival_65ec\n"
-    "cmp r0, #9\n"
-    "bne .Lchicken_festival_6594\n"
-    "ldr r2, .Lchicken_festival_6590\n"
-    "adds r0, r2, #0\n"
-    "ldrh r2, [r1, #0x20]\n"
-    "adds r0, r0, r2\n"
-    "b .Lchicken_festival_65ee\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6590: .word 0xfffffcb0\n"
-    ".Lchicken_festival_6594:\n"
-    "cmp r0, #0x13\n"
-    "bne .Lchicken_festival_65a8\n"
-    "ldr r2, .Lchicken_festival_65a4\n"
-    "adds r0, r2, #0\n"
-    "ldrh r2, [r1, #0x20]\n"
-    "adds r0, r0, r2\n"
-    "b .Lchicken_festival_65ee\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_65a4: .word 0xfffffa00\n"
-    ".Lchicken_festival_65a8:\n"
-    "cmp r0, #0x1d\n"
-    "bne .Lchicken_festival_65bc\n"
-    "ldr r2, .Lchicken_festival_65b8\n"
-    "adds r0, r2, #0\n"
-    "ldrh r2, [r1, #0x20]\n"
-    "adds r0, r0, r2\n"
-    "b .Lchicken_festival_65ee\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_65b8: .word 0xfffff800\n"
-    ".Lchicken_festival_65bc:\n"
-    "cmp r0, #0x27\n"
-    "bne .Lchicken_festival_65d0\n"
-    "ldr r2, .Lchicken_festival_65cc\n"
-    "adds r0, r2, #0\n"
-    "ldrh r2, [r1, #0x20]\n"
-    "adds r0, r0, r2\n"
-    "b .Lchicken_festival_65ee\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_65cc: .word 0xfffffa00\n"
-    ".Lchicken_festival_65d0:\n"
-    "cmp r0, #0x31\n"
-    "bne .Lchicken_festival_65e4\n"
-    "ldr r2, .Lchicken_festival_65e0\n"
-    "adds r0, r2, #0\n"
-    "ldrh r2, [r1, #0x20]\n"
-    "adds r0, r0, r2\n"
-    "b .Lchicken_festival_65ee\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_65e0: .word 0xfffffcb0\n"
-    ".Lchicken_festival_65e4:\n"
-    "cmp r0, #0x39\n"
-    "beq .Lchicken_festival_65ec\n"
-    "cmp r0, #0x39\n"
-    "bls .Lchicken_festival_65f0\n"
-    ".Lchicken_festival_65ec:\n"
-    "ldrh r0, [r1, #0x20]\n"
-    ".Lchicken_festival_65ee:\n"
-    "strh r0, [r1, #0x2a]\n"
-    ".Lchicken_festival_65f0:\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    "\n"
-);
-
+extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot * slot)
+{
+    if (slot->unk_1C == 0 || slot->unk_1C == 1)
+        slot->unk_2A = slot->x_q8;
+    else if (slot->unk_1C == 2)
+        slot->unk_2A = slot->x_q8;
+    else if (slot->unk_1C == 9)
+        slot->unk_2A = slot->x_q8 - 0x350;
+    else if (slot->unk_1C == 19)
+        slot->unk_2A = slot->x_q8 - 0x600;
+    else if (slot->unk_1C == 29)
+        slot->unk_2A = slot->x_q8 - 0x800;
+    else if (slot->unk_1C == 39)
+        slot->unk_2A = slot->x_q8 - 0x600;
+    else if (slot->unk_1C == 49)
+        slot->unk_2A = slot->x_q8 - 0x350;
+    else if (slot->unk_1C == 57)
+        slot->unk_2A = slot->x_q8;
+    else if (slot->unk_1C > 57)
+        slot->unk_2A = slot->x_q8;
+}
 
 extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
 {
