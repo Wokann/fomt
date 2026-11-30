@@ -48,7 +48,7 @@ struct PoultryFarmShopSceneCore : ShopScreenCore {
     u32 DrawCatalog();
     u32 DrawChickenSaleList();
     u32 GetChickenAffectionHearts(Animal const * chicken) const;
-    void UpdateDescription();
+    void UpdateDescription(u32 selection);
     u32 GetChickenSalePrice(u32 chicken_index) const;
     i32 Run();
 

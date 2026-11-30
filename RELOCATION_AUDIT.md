@@ -1,3 +1,9 @@
+## 鸡场目录说明与鸡只状态的引用（2026-11-30）
+
+UpdateDescription 从实际 gPoultryShopCatalog 读取完整条目，按模式调用 Article／Tool 或目录说明文本；鸡只分支从既有 coop 槽位读取健康、年龄和售价，通过已有日期减法推算生日并用原格式器输出。所有文本、实例和调用经正常符号链接，未引入裸偏移或替代接口。
+
+四版所属完整对象及 game_scene、shop_scene_tables 消费者的装载字节、重定位和实际符号边界相同；原 Makefile 四版默认完整 ROM 均与各自 baserom 逐字节及 SHA-1 一致。共享日期、字符串和动物实现、工具链及 LDS 均未改动，不将单函数匹配等同于全 ROM 动态引用闭合。
+
 ## 拾起物品的记录、手持状态和音效调用（2026-11-30）
 
 PlayerActor::PickUpRucksackItem 通过真实 save_image->farm.shipping_bin 判断并登记可出货物品，按原值传递 RucksackItem，再对 farmer->held_item 执行可选包装和图形刷新。方向位置及拾起音效沿用已有接口；未添加裸偏移、包装对象或人工生命周期。旧地区地址名的所有直接调用改为共同成员符号。
