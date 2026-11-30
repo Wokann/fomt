@@ -313,6 +313,7 @@ SECTIONS
         src/saved_map_tree_erase.o(.text);
         src/scene_sprite_group.o(.text);
         src/game_object.o(.text);
+        src/animal_actor_tables.o(.text);
         src/animal_actor_lifetimes.o(.text);
         src/player_actor_search.o(.text);
         src/farming_tutorial_player_lifetimes.o(.text);

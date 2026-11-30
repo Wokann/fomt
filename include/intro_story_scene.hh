@@ -45,7 +45,7 @@ struct IntroStoryTextVariables : ScriptTextVariableStore
 #pragma interface "intro_story_scene.hh"
     IntroStoryTextVariables() : player_name(nullptr) {}
 #pragma interface "intro_story_lifetimes.hh"
-    virtual ~IntroStoryTextVariables();
+    virtual ~IntroStoryTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);
 };
 
@@ -65,7 +65,6 @@ struct IntroStoryUiOwner
 struct IntroStorySceneCore : HardwareContext
 {
     explicit IntroStorySceneCore(GameStateSaveImage * saved);
-    virtual ~IntroStorySceneCore();
     GameStateSaveImage * saved;
     u32 unk_0C;
     IntroStoryUiOwner ui_state;

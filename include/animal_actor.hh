@@ -90,7 +90,6 @@ struct DogActor : AnimalActor {
 // The horse selects its sprite profile from its saved growth stage.
 struct HorseSpriteController : EntitySpriteController {
     HorseSpriteController(AActorEntity * entity, u32 growth_stage);
-    virtual ~HorseSpriteController();
     virtual void Draw(EntityDrawContext const & context);
 };
 
