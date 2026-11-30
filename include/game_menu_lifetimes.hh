@@ -152,6 +152,13 @@ struct GameSceneMenuSpriteDataOwner {
 struct GameSceneMenuTilemapDataOwner {
     GameSceneMenuTilemapData * value;
     GameSceneMenuTilemapDataOwner() : value(nullptr) {}
+    GameSceneMenuTilemapDataOwner & operator=(GameSceneMenuTilemapData * input)
+    {
+        if (input != value)
+            delete value;
+        value = input;
+        return *this;
+    }
     ~GameSceneMenuTilemapDataOwner() { delete value; }
 };
 

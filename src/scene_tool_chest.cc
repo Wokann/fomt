@@ -1,6 +1,12 @@
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_tool_chest.hh"
+#include "hardware_blend_owner.hh"
+#include "hardware_input.hh"
+
+extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
+extern "C" u32 func_080CF054(GameSceneMenuSpriteData const *);
+extern "C" void func_080CE598(GameSceneMenuTilemapData *);
 
 extern "C" GameMenuItemIcon * func_080CC70C(GameMenuPanel *, u32);
 
@@ -2928,583 +2934,163 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
     }
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start Run__18ToolChestSceneCore\n"
-    "Run__18ToolChestSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x14\n"
-    "adds r7, r0, #0x0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0x0\n"
-    "bl func_080CE294\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #0x1\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl GetSize__C8Rucksack\n"
-    "mov r8, r0\n"
-    "movs r0, #0xa7\n"
-    "lsls r0, r0, #0x2\n"
-    "bl __builtin_new\n"
-    "adds r6, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r5, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0x0\n"
-    "ldr r0, .Ltool_chest_10_0268\n"
-    "str r0, [sp]\n"
-    "add r4, sp, #0x4\n"
-    "movs r0, #0x1\n"
-    "strb r0, [r4]\n"
-    "adds r0, r6, #0x0\n"
-    "adds r1, r5, #0x0\n"
-    "mov r3, r8\n"
-    "bl __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r6, r7, #0x0\n"
-    "adds r6, #0x78\n"
-    "adds r5, r0, #0x0\n"
-    "ldr r1, [r7, #0x78]\n"
-    "mov sb, r4\n"
-    "cmp r5, r1\n"
-    "beq .Ltool_chest_10_0078\n"
-    "cmp r1, #0x0\n"
-    "beq .Ltool_chest_10_0078\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #0x2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #0x8]\n"
-    "adds r0, r1, #0x0\n"
-    "movs r1, #0x3\n"
-    "bl _call_via_r2\n"
-    ".Ltool_chest_10_0078:\n"
-    "str r5, [r6]\n"
-    "ldr r0, [r7, #0x78]\n"
-    "bl func_080CB090\n"
-    "adds r0, r7, #0x0\n"
-    "mov r1, r8\n"
-    "bl DrawRucksackTools__18ToolChestSceneCoreUi\n"
-    "movs r0, #0xcb\n"
-    "lsls r0, r0, #0x2\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0x0\n"
-    "ldr r0, .Ltool_chest_10_026c\n"
-    "str r0, [sp]\n"
-    "movs r0, #0x0\n"
-    "mov r1, sb\n"
-    "strb r0, [r1]\n"
-    "adds r0, r5, #0x0\n"
-    "adds r1, r4, #0x0\n"
-    "movs r3, #0x8\n"
-    "bl __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r5, r7, #0x0\n"
-    "adds r5, #0x7c\n"
-    "adds r4, r0, #0x0\n"
-    "ldr r1, [r7, #0x7c]\n"
-    "cmp r4, r1\n"
-    "beq .Ltool_chest_10_00d8\n"
-    "cmp r1, #0x0\n"
-    "beq .Ltool_chest_10_00d8\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #0x2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #0x8]\n"
-    "adds r0, r1, #0x0\n"
-    "movs r1, #0x3\n"
-    "bl _call_via_r2\n"
-    ".Ltool_chest_10_00d8:\n"
-    "str r4, [r5]\n"
-    "ldr r0, [r7, #0x7c]\n"
-    "bl func_080CC310\n"
-    "movs r0, #0xc8\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0x0\n"
-    "bl ConstructMenuTilemapData\n"
-    "adds r4, r7, #0x0\n"
-    "adds r4, #0x94\n"
-    "adds r5, r0, #0x0\n"
-    "ldr r0, [r4]\n"
-    "str r4, [sp, #0x10]\n"
-    "cmp r5, r0\n"
-    "beq .Ltool_chest_10_0104\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_0104\n"
-    "movs r1, #0x3\n"
-    "bl _._24GameSceneMenuTilemapData\n"
-    ".Ltool_chest_10_0104:\n"
-    "str r5, [r4]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #0xbc\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r7, #0x0\n"
-    "bl DrawToolChestPage__18ToolChestSceneCoreUi\n"
-    "ldr r2, [sp, #0x10]\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CE598\n"
-    "movs r0, #0x8c\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0x0\n"
-    "movs r2, #0x1\n"
-    "bl __23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi\n"
-    "movs r1, #0x8c\n"
-    "adds r1, r1, r7\n"
-    "mov r8, r1\n"
-    "mov sb, r0\n"
-    "ldr r5, [r1]\n"
-    "mov r6, r8\n"
-    "cmp sb, r5\n"
-    "beq .Ltool_chest_10_016e\n"
-    "cmp r5, #0x0\n"
-    "beq .Ltool_chest_10_016e\n"
-    "ldr r0, .Ltool_chest_10_0270\n"
-    "str r0, [r5, #0x24]\n"
-    "adds r4, r5, #0x0\n"
-    "adds r4, #0x1c\n"
-    "ldr r1, [r4, #0x4]\n"
-    "adds r0, r4, #0x0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0x0\n"
-    "movs r1, #0x2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #0x8\n"
-    "ldr r1, [r4, #0x4]\n"
-    "adds r0, r4, #0x0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0x0\n"
-    "movs r1, #0x2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "adds r0, r5, #0x0\n"
-    "bl __builtin_delete\n"
-    ".Ltool_chest_10_016e:\n"
-    "mov r2, sb\n"
-    "mov r0, r8\n"
-    "str r2, [r0]\n"
-    "movs r0, #0x88\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0x0\n"
-    "bl __23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix\n"
-    "movs r1, #0x90\n"
-    "adds r1, r1, r7\n"
-    "mov r8, r1\n"
-    "mov sl, r0\n"
-    "ldr r5, [r1]\n"
-    "mov sb, r8\n"
-    "cmp sl, r5\n"
-    "beq .Ltool_chest_10_01c4\n"
-    "cmp r5, #0x0\n"
-    "beq .Ltool_chest_10_01c4\n"
-    "adds r4, r5, #0x0\n"
-    "adds r4, #0x74\n"
-    "ldr r1, [r4, #0x4]\n"
-    "adds r0, r4, #0x0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0x0\n"
-    "movs r1, #0x2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #0x8\n"
-    "ldr r1, [r4, #0x4]\n"
-    "adds r0, r4, #0x0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0x0\n"
-    "movs r1, #0x2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r0, .Ltool_chest_10_0270\n"
-    "str r0, [r5, #0x4]\n"
-    "adds r0, r5, #0x0\n"
-    "bl __builtin_delete\n"
-    ".Ltool_chest_10_01c4:\n"
-    "mov r2, sl\n"
-    "mov r0, r8\n"
-    "str r2, [r0]\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateDescription__18ToolChestSceneCorei\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0x8\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0x0\n"
-    "movs r0, #0x0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #0x4]\n"
-    "ldr r0, .Ltool_chest_10_0274\n"
-    "str r0, [r4, #0x8]\n"
-    "adds r5, r4, #0x0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0x0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #0xc]\n"
-    "ldr r1, .Ltool_chest_10_0278\n"
-    "adds r0, r5, #0x0\n"
-    "movs r2, #0x1\n"
-    "movs r3, #0x1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #0x8]\n"
-    "ldr r1, [sp, #0xc]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r1, #0x0\n"
-    "mov r8, r1\n"
-    ".Ltool_chest_10_022a:\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateHardwareInput\n"
-    "adds r0, r7, #0x0\n"
-    "bl Update__26GameSceneMenuSelectionCore\n"
-    "ldr r3, [sp, #0xc]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0x0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0x0\n"
-    "blt .Ltool_chest_10_022a\n"
-    "mov r2, r8\n"
-    "cmp r2, #0x0\n"
-    "beq .Ltool_chest_10_0250\n"
-    "b .Ltool_chest_10_04d8\n"
-    ".Ltool_chest_10_0250:\n"
-    "ldr r0, [r6]\n"
-    "ldr r5, [r0, #0x4]\n"
-    "movs r0, #0x84\n"
-    "lsls r0, r0, #0x1\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_027c\n"
-    "cmp r0, #0x1\n"
-    "bne .Ltool_chest_10_0266\n"
-    "b .Ltool_chest_10_04be\n"
-    ".Ltool_chest_10_0266:\n"
-    "b .Ltool_chest_10_022a\n"
-    ".align 2, 0\n"
-    ".Ltool_chest_10_0268: .word gText_ToolChest_HeaderTools\n"
-    ".Ltool_chest_10_026c: .word gText_ToolChest_Title\n"
-    ".Ltool_chest_10_0270: .word __vt_23IndexedResourceProvider\n"
-    ".Ltool_chest_10_0274: .word __vt_19HardwareBlendObject\n"
-    ".Ltool_chest_10_0278: .word 0x889\n"
-    ".Ltool_chest_10_027c:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x40\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_02a4\n"
-    "ldr r0, [r6]\n"
-    "ldr r0, [r0, #0x4]\n"
-    "cmp r0, #0x9\n"
-    "ble .Ltool_chest_10_029c\n"
-    "cmp r0, #0xd\n"
-    "bgt .Ltool_chest_10_029c\n"
-    "adds r0, r7, #0x0\n"
-    "bl ShowPreviousPage__18ToolChestSceneCore\n"
-    ".Ltool_chest_10_029c:\n"
-    "ldr r0, [r6]\n"
-    "bl MoveUp__23GameSceneMenuCursorData\n"
-    "b .Ltool_chest_10_0322\n"
-    ".Ltool_chest_10_02a4:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x80\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_02c8\n"
-    "ldr r0, [r6]\n"
-    "ldr r0, [r0, #0x4]\n"
-    "cmp r0, #0xd\n"
-    "ble .Ltool_chest_10_02c0\n"
-    "adds r0, r7, #0x0\n"
-    "bl ShowNextPage__18ToolChestSceneCore\n"
-    ".Ltool_chest_10_02c0:\n"
-    "ldr r0, [r6]\n"
-    "bl MoveDown__23GameSceneMenuCursorData\n"
-    "b .Ltool_chest_10_0322\n"
-    ".Ltool_chest_10_02c8:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x10\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_02de\n"
-    "ldr r0, [r6]\n"
-    "bl func_080CDCD0\n"
-    "b .Ltool_chest_10_0322\n"
-    ".Ltool_chest_10_02de:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x20\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_02f4\n"
-    "ldr r0, [r6]\n"
-    "bl MoveLeft__23GameSceneMenuCursorData\n"
-    "b .Ltool_chest_10_0322\n"
-    ".Ltool_chest_10_02f4:\n"
-    "movs r4, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #0x8\n"
-    "movs r1, #0x1\n"
-    "ands r1, r0\n"
-    "cmp r1, #0x0\n"
-    "bne .Ltool_chest_10_0316\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #0x8\n"
-    "movs r1, #0x2\n"
-    "ands r1, r0\n"
-    "cmp r1, #0x0\n"
-    "beq .Ltool_chest_10_0318\n"
-    ".Ltool_chest_10_0316:\n"
-    "movs r4, #0x1\n"
-    ".Ltool_chest_10_0318:\n"
-    "cmp r4, #0x0\n"
-    "beq .Ltool_chest_10_032e\n"
-    "ldr r0, [r6]\n"
-    "bl SwitchPanel__23GameSceneMenuCursorData\n"
-    ".Ltool_chest_10_0322:\n"
-    "adds r0, r7, #0x0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_032e:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #0x1\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_043a\n"
-    "mov r1, sb\n"
-    "ldr r3, [r1]\n"
-    "adds r0, r3, #0x0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0x0\n"
-    "bne .Ltool_chest_10_036c\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "cmp r1, #0x8\n"
-    "bgt .Ltool_chest_10_035c\n"
-    "adds r0, r3, #0x0\n"
-    "movs r2, #0x0\n"
-    "bl Show__23GameSceneMenuSpriteDataiUi\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_035c:\n"
-    "ldr r2, [sp, #0x10]\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #0xbc\n"
-    "ldr r2, [r0]\n"
-    "adds r0, r3, #0x0\n"
-    "bl Show__23GameSceneMenuSpriteDataiUi\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_036c:\n"
-    "ldr r0, [r6]\n"
-    "ldr r4, [r0, #0x4]\n"
-    "adds r0, r3, #0x0\n"
-    "bl func_080CF050\n"
-    "cmp r4, r0\n"
-    "bne .Ltool_chest_10_03f6\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "cmp r0, #0x9\n"
-    "ble .Ltool_chest_10_03d2\n"
-    "ldr r2, [sp, #0x10]\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #0xbc\n"
-    "ldr r4, [r0]\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF054\n"
-    "cmp r4, r0\n"
-    "beq .Ltool_chest_10_03d2\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0x0\n"
-    "ldr r0, [r6]\n"
-    "ldr r2, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl MoveTool__18ToolChestSceneCoreii\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_042e\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateDescription__18ToolChestSceneCorei\n"
-    "adds r0, r7, #0x0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_03d2:\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF050\n"
-    "adds r4, r0, #0x0\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF054\n"
-    "adds r2, r0, #0x0\n"
-    "adds r0, r7, #0x0\n"
-    "adds r1, r4, #0x0\n"
-    "bl ExchangeHeldTool__18ToolChestSceneCoreiUi\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0x0\n"
-    "bne .Ltool_chest_10_0410\n"
-    "b .Ltool_chest_10_042e\n"
-    ".Ltool_chest_10_03f6:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0x0\n"
-    "ldr r0, [r6]\n"
-    "ldr r2, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl MoveTool__18ToolChestSceneCoreii\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_042e\n"
-    ".Ltool_chest_10_0410:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateDescription__18ToolChestSceneCorei\n"
-    "adds r0, r7, #0x0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_042e:\n"
-    "adds r0, r7, #0x0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_043a:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #0x2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_0494\n"
-    "mov r0, sb\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r1, #0x0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_045e\n"
-    "adds r0, r1, #0x0\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".Ltool_chest_10_045e:\n"
-    "ldr r2, [sp, #0xc]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0x0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0x0\n"
-    "blt .Ltool_chest_10_04ac\n"
-    "movs r1, #0x1\n"
-    "mov r8, r1\n"
-    "adds r0, r2, #0x0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Ltool_chest_10_0490\n"
-    "movs r2, #0x1\n"
-    "movs r3, #0x1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #0x8]\n"
-    "ldr r1, [sp, #0xc]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "b .Ltool_chest_10_04ac\n"
-    ".align 2, 0\n"
-    ".Ltool_chest_10_0490: .word 0x889\n"
-    ".Ltool_chest_10_0494:\n"
-    "adds r0, r7, #0x0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #0x8\n"
-    "ands r0, r1\n"
-    "cmp r0, #0x0\n"
-    "beq .Ltool_chest_10_04ac\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "adds r0, r7, #0x0\n"
-    "bl ShowCannotDiscard__18ToolChestSceneCorei\n"
-    ".Ltool_chest_10_04ac:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #0x4]\n"
-    "cmp r5, r1\n"
-    "bne .Ltool_chest_10_04b6\n"
-    "b .Ltool_chest_10_022a\n"
-    ".Ltool_chest_10_04b6:\n"
-    "adds r0, r7, #0x0\n"
-    "bl UpdateDescription__18ToolChestSceneCorei\n"
-    "b .Ltool_chest_10_022a\n"
-    ".Ltool_chest_10_04be:\n"
-    "adds r0, r7, #0x0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0x3\n"
-    "beq .Ltool_chest_10_04ca\n"
-    "b .Ltool_chest_10_022a\n"
-    ".Ltool_chest_10_04ca:\n"
-    "adds r0, r7, #0x0\n"
-    "adds r1, r5, #0x0\n"
-    "bl UpdateDescription__18ToolChestSceneCorei\n"
-    "mov r2, r8\n"
-    "str r2, [r4]\n"
-    "b .Ltool_chest_10_022a\n"
-    ".Ltool_chest_10_04d8:\n"
-    "ldr r0, [r3, #0x8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0x0\n"
-    "movs r1, #0x3\n"
-    "bl _call_via_r2\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-);
+void ToolChestSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    func_080CE294(this);
+    u32 count = rucksack->GetSize();
+    left_panel = new GameMenuTilemapPanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        count, gText_ToolChest_HeaderTools, true);
+    func_080CB090(left_panel.value);
+    DrawRucksackTools(count);
+    right_panel = new GameMenuSpritePanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        8, gText_ToolChest_Title, false);
+    func_080CC310(right_panel.value);
+    tilemap = new GameSceneMenuTilemapData(this);
+    DrawToolChestPage(tilemap.value->unk_BC);
+    func_080CE598(tilemap.value);
+    cursor = new GameSceneMenuCursorData(this, 1);
+    sprite = new GameSceneMenuSpriteData(this);
+    UpdateDescription(cursor.value->selection);
+    HardwareDisplayRegisterValue display_value;
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    blend.object->blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    bool finished = false;
+    for (;;)
+    {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        Update();
+        if (blend.IsQueued())
+            continue;
+        if (finished)
+            return;
+        i32 previous = cursor.value->selection;
+        switch (phase)
+        {
+        case 0:
+            if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            {
+                if (cursor.value->selection > 9)
+                {
+                    if (cursor.value->selection <= 13)
+                        ShowPreviousPage();
+                }
+                cursor.value->MoveUp();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            {
+                if (cursor.value->selection > 13)
+                    ShowNextPage();
+                cursor.value->MoveDown();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+            {
+                func_080CDCD0(cursor.value);
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+            {
+                cursor.value->MoveLeft();
+                music.Start(0xCB);
+            }
+            else
+            {
+                bool switch_panel = false;
+                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                    switch_panel = true;
+                if (switch_panel)
+                {
+                    cursor.value->SwitchPanel();
+                    music.Start(0xCB);
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                {
+                    if (!sprite.value->unk_84)
+                    {
+                        if (cursor.value->selection <= 8)
+                            sprite.value->Show(cursor.value->selection, 0);
+                        else
+                            sprite.value->Show(cursor.value->selection, tilemap.value->unk_BC);
+                    }
+                    else
+                    {
+                        i32 selection = cursor.value->selection;
+                        if (selection == static_cast<i32>(func_080CF050(sprite.value)))
+                        {
+                            if (static_cast<i32>(func_080CF050(sprite.value)) > 9)
+                            {
+                                u32 page = tilemap.value->unk_BC;
+                                if (page != func_080CF054(sprite.value))
+                                {
+                                    if (MoveTool(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                                    {
+                                        UpdateDescription(cursor.value->selection);
+                                        music.Start(0xC5);
+                                        sprite.value->Hide();
+                                    }
+                                    else
+                                        music.Start(0xC7);
+                                    goto update_selection;
+                                }
+                            }
+                            i32 source = static_cast<i32>(func_080CF050(sprite.value));
+                            if (ExchangeHeldTool(source, func_080CF054(sprite.value)))
+                            {
+                                UpdateDescription(cursor.value->selection);
+                                music.Start(0xC5);
+                                sprite.value->Hide();
+                            }
+                            else
+                                music.Start(0xC7);
+                        }
+                        else if (MoveTool(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                        {
+                            UpdateDescription(cursor.value->selection);
+                            music.Start(0xC5);
+                            sprite.value->Hide();
+                        }
+                        else
+                            music.Start(0xC7);
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                {
+                    if (sprite.value->unk_84)
+                        sprite.value->Hide();
+                    else if (!blend.IsQueued())
+                    {
+                        finished = true;
+                        blend.object->blend.End(0x889, 1, 1);
+                        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON))
+                    ShowCannotDiscard(cursor.value->selection);
+            }
+        update_selection:
+            if (previous != cursor.value->selection)
+                UpdateDescription(cursor.value->selection);
+            break;
+        case 1:
+            if (unk_88 == 3)
+            {
+                UpdateDescription(previous);
+                phase = 0;
+            }
+            break;
+        }
+    }
+}
 
 ToolChestScene::ToolChestScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new ToolChestSceneCore(image)), continuation(next)
