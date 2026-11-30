@@ -130,6 +130,12 @@ REGION_COMPARE_TARGETS := $(addprefix compare_,$(REGION_TARGETS))
 REGION_CLEAN_TARGETS := $(addprefix clean_,$(REGION_TARGETS))
 LEGACY_REGION_TARGETS := $(addprefix fomt_,$(REGION_TARGETS))
 
+# Region submakes share generated graphics and host tools. Keep them ordered;
+# each recursive build still uses the requested parallel job count.
+ifneq ($(filter $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS) clean_all,$(MAKECMDGOALS)),)
+.NOTPARALLEL:
+endif
+
 $(REGION_TARGETS):
 	@$(MAKE) REGION=$@ all
 
