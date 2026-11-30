@@ -9231,151 +9231,62 @@ extern "C" u16 func_080C0B58(HarvestSpriteHarvestingCore * core)
     return gUnk_080C0B58Values[core->unk_618];
 }
 
-extern "C" void func_080C0B94(HarvestSpriteHarvestingCore * core);
 extern "C" void func_080C0B70(HarvestSpriteHarvestingCore * core)
 {
     u32 keys = GetHardwarePressedKeys(reinterpret_cast<void * const *>(core));
     core->TogglePause();
     if ((keys & START_BUTTON) == 0)
-        func_080C0B94(core);
+        core->UpdateHarvestInput();
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start func_080C0B94\n"
-    "func_080C0B94:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "adds r2, r0, #0\n"
-    "movs r5, #1\n"
-    "ands r2, r5\n"
-    "cmp r2, #0\n"
-    "bne .Lharvesting_20_0048\n"
-    "ldr r0, .Lharvesting_20_003c\n"
-    "adds r3, r4, r0\n"
-    "ldrb r0, [r3]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_20_00fa\n"
-    "ldr r0, .Lharvesting_20_0040\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x1e\n"
-    "bne .Lharvesting_20_00fa\n"
-    "strb r2, [r3]\n"
-    "ldr r3, .Lharvesting_20_0044\n"
-    "adds r0, r4, r3\n"
-    "strb r5, [r0]\n"
-    "strb r2, [r1]\n"
-    "b .Lharvesting_20_00fa\n"
-    ".align 2, 0\n"
-    ".Lharvesting_20_003c: .word 0x609\n"
-    ".Lharvesting_20_0040: .word 0x5fc\n"
-    ".Lharvesting_20_0044: .word 0x60e\n"
-    ".Lharvesting_20_0048:\n"
-    "ldr r0, .Lharvesting_20_00a8\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bne .Lharvesting_20_0058\n"
-    "ldr r2, .Lharvesting_20_00ac\n"
-    "adds r0, r4, r2\n"
-    "strb r5, [r0]\n"
-    ".Lharvesting_20_0058:\n"
-    "movs r2, #0\n"
-    "strb r5, [r1]\n"
-    "ldr r3, .Lharvesting_20_00b0\n"
-    "adds r0, r4, r3\n"
-    "strb r2, [r0]\n"
-    "ldr r0, .Lharvesting_20_00b4\n"
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #1\n"
-    "bls .Lharvesting_20_00f4\n"
-    "cmp r0, #0x14\n"
-    "bhi .Lharvesting_20_00f4\n"
-    "ldr r1, .Lharvesting_20_00b8\n"
-    "adds r0, r4, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0xc\n"
-    "bhi .Lharvesting_20_00c0\n"
-    "subs r3, #4\n"
-    "adds r1, r4, r3\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r3, #1\n"
-    "adds r0, r4, r3\n"
-    "strb r2, [r0]\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #4\n"
-    "bls .Lharvesting_20_00ec\n"
-    "strb r2, [r1]\n"
-    "ldr r0, .Lharvesting_20_00bc\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bgt .Lharvesting_20_00ec\n"
-    "adds r0, #1\n"
-    "b .Lharvesting_20_00e4\n"
-    ".align 2, 0\n"
-    ".Lharvesting_20_00a8: .word 0x609\n"
-    ".Lharvesting_20_00ac: .word 0x60e\n"
-    ".Lharvesting_20_00b0: .word 0x5fc\n"
-    ".Lharvesting_20_00b4: .word 0x5fa\n"
-    ".Lharvesting_20_00b8: .word 0x5fb\n"
-    ".Lharvesting_20_00bc: .word 0x5ac\n"
-    ".Lharvesting_20_00c0:\n"
-    "ldr r3, .Lharvesting_20_0100\n"
-    "adds r1, r4, r3\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "subs r3, #1\n"
-    "adds r0, r4, r3\n"
-    "strb r2, [r0]\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bls .Lharvesting_20_00ec\n"
-    "strb r2, [r1]\n"
-    "ldr r0, .Lharvesting_20_0104\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0\n"
-    "ble .Lharvesting_20_00ec\n"
-    "subs r0, #1\n"
-    ".Lharvesting_20_00e4:\n"
-    "str r0, [r1]\n"
-    "ldr r1, .Lharvesting_20_0108\n"
-    "adds r0, r4, r1\n"
-    "strb r5, [r0]\n"
-    ".Lharvesting_20_00ec:\n"
-    "ldr r2, .Lharvesting_20_010c\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lharvesting_20_00f4:\n"
-    "adds r0, r4, #0\n"
-    "bl UpdateHarvestCompletion__27HarvestSpriteHarvestingCore\n"
-    ".Lharvesting_20_00fa:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_20_0100: .word 0x5f9\n"
-    ".Lharvesting_20_0104: .word 0x5ac\n"
-    ".Lharvesting_20_0108: .word 0x60e\n"
-    ".Lharvesting_20_010c: .word 0x5fb\n"
-    "\n"
-);
+void HarvestSpriteHarvestingCore::UpdateHarvestInput()
+{
+    u32 keys = GetHardwarePressedKeys(reinterpret_cast<void * const *>(this));
+    if ((keys & A_BUTTON) == 0) {
+        if (action_active != 0) {
+            ++idle_input_frames;
+            if (idle_input_frames == 30) {
+                action_active = 0;
+                animation_dirty = 1;
+                idle_input_frames = 0;
+            }
+        }
+    } else {
+        if (action_active == 0)
+            animation_dirty = 1;
+        action_active = 1;
+        idle_input_frames = 0;
+        ++press_count;
+        if (press_count > 1) {
+            if (press_count <= 20) {
+                if (press_interval_frames <= 12) {
+                    ++rapid_press_count;
+                    slow_press_count = 0;
+                    if (rapid_press_count > 4) {
+                        rapid_press_count = 0;
+                        if (animation_stage <= 2) {
+                            ++animation_stage;
+                            animation_dirty = 1;
+                        }
+                    }
+                } else {
+                    ++slow_press_count;
+                    rapid_press_count = 0;
+                    if (slow_press_count > 2) {
+                        slow_press_count = 0;
+                        if (animation_stage > 0) {
+                            --animation_stage;
+                            animation_dirty = 1;
+                        }
+                    }
+                }
+                press_interval_frames = 0;
+            }
+        }
+        UpdateHarvestCompletion();
+    }
+}
+
 
 void HarvestSpriteHarvestingCore::TogglePause()
 {

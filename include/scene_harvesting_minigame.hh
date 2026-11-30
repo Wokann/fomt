@@ -73,6 +73,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     void WaitForStart();
     void TogglePause();
     void UpdateHarvestCompletion();
+    void UpdateHarvestInput();
     void ResetState();
     void ConfigureDifficulty();
 
