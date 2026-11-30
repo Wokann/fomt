@@ -44,6 +44,8 @@ enum GameMenuItemIconId {
 // A menu icon borrows its archive data. The first word is the quantity
 // displayed as a decimal number when it exceeds one.
 struct GameMenuItemIcon {
+    inline IndexedResourceTileUnit const * GetTiles() const;
+    inline IndexedResourcePaletteBank const * GetPalette() const;
     u32 quantity;
     IndexedResourceTileUnit const * tiles;
     IndexedResourcePaletteBank const * palette;
@@ -125,9 +127,13 @@ void func_080CC728(GameMenuSpritePanel *, u32 index, u8 const * archive,
     u16 icon, u32 quantity);
 void func_080CCE58(GameMenuSpritePanel *, u8 const * archive,
     u16 icon, u32 quantity);
-void func_080CB304(GameMenuTilemapPanel *, u32 index, u8 const * archive,
+void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel *, u32 index, u8 const * archive,
     u16 icon, u32 quantity);
-void func_080CBAF0(GameMenuTilemapPanel *, u8 const * archive,
+void SetMenuGridCellIconFromData(GameMenuTilemapPanel *, u32 index, IndexedResourceTileUnit const *,
+    IndexedResourcePaletteBank const *, u32 quantity);
+void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel *, IndexedResourceTileUnit const *,
+    IndexedResourcePaletteBank const *, u32 quantity);
+void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel *, u8 const * archive,
     u16 icon, u32 quantity);
 void InitializeMenuItemIcon(GameMenuItemIcon *);
 GameMenuItemIcon * InitializeMenuItemIconFromArchive(GameMenuItemIcon *,

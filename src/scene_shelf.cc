@@ -38,9 +38,9 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-            func_080CB304(left_panel.value, slot, gUnk_083ED9FC, icon, 1);
+            SetMenuGridCellIconFromArchive(left_panel.value, slot, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CB304(left_panel.value, slot, gUnk_086678A0, icon, 1);
+            SetMenuGridCellIconFromArchive(left_panel.value, slot, gUnk_086678A0, icon, 1);
 #endif
         }
     }
@@ -53,9 +53,9 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-        func_080CBAF0(left_panel.value, gUnk_083ED9FC, icon, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CBAF0(left_panel.value, gUnk_086678A0, icon, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, 1);
 #endif
         break;
     }
@@ -64,34 +64,34 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
 #if defined(REGION_JP)
-        func_080CBAF0(left_panel.value, gUnk_083ED9FC, icon, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CBAF0(left_panel.value, gUnk_086678A0, icon, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, 1);
 #endif
         break;
     }
     case HeldItem::KIND_DOG:
         if (save->dog.GetGrowthStage() == Dog::STAGE_0)
-            func_080CBAF0(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+            SetMenuGridHeaderIconFromArchive(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
         else
-            func_080CBAF0(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+            SetMenuGridHeaderIconFromArchive(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
         break;
     case HeldItem::KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
             if (chicken->GetGrowthStage() == Chicken::STAGE_0)
-                func_080CBAF0(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+                SetMenuGridHeaderIconFromArchive(left_panel.value, gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
             else
-                func_080CBAF0(left_panel.value, gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
+                SetMenuGridHeaderIconFromArchive(left_panel.value, gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }
         break;
     }
     case HeldItem::KIND_BASKET:
 #if defined(REGION_JP)
-        func_080CBAF0(left_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CBAF0(left_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
 #endif
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:
@@ -214,7 +214,7 @@ asm_unified(
     "ldr r1, [sp, #8]\n"
     "ldr r2, [sp, #0xc]\n"
     "movs r3, #1\n"
-    "bl func_080CBDD4\n"
+    "bl SetMenuGridHeaderIconFromData\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -296,7 +296,7 @@ asm_unified(
     "ldr r1, [sp, #8]\n"
     "ldr r2, [sp, #0xc]\n"
     "movs r3, #1\n"
-    "bl func_080CBDD4\n"
+    "bl SetMenuGridHeaderIconFromData\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -308,7 +308,7 @@ asm_unified(
     "movs r0, #1\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CB63C\n"
+    "bl SetMenuGridCellIconFromData\n"
     "add r0, sp, #0x10\n"
     "mov r4, r8\n"
     "ldr r1, [r4]\n"
@@ -358,7 +358,7 @@ asm_unified(
     "movs r0, #1\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CB63C\n"
+    "bl SetMenuGridCellIconFromData\n"
     "add r0, sp, #0x24\n"
     "mov r2, r8\n"
     "ldr r1, [r2]\n"
@@ -436,7 +436,7 @@ asm_unified(
     "adds r0, r4, #0\n"
     "adds r1, r5, #0\n"
     "movs r3, #1\n"
-    "bl func_080CBAF0\n"
+    "bl SetMenuGridHeaderIconFromArchive\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -574,7 +574,7 @@ asm_unified(
     "adds r0, r4, #0\n"
     "adds r1, r6, #0\n"
     "movs r3, #1\n"
-    "bl func_080CBAF0\n"
+    "bl SetMenuGridHeaderIconFromArchive\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -1068,7 +1068,7 @@ asm_unified(
     "ldr r0, [sp, #0x40]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CB63C\n"
+    "bl SetMenuGridCellIconFromData\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1148,7 +1148,7 @@ asm_unified(
     "ldr r0, [sp, #0x40]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CB63C\n"
+    "bl SetMenuGridCellIconFromData\n"
     ".Lshelf_8_03b2:\n"
     "ldr r4, [r7, #0x78]\n"
     "adds r0, r7, #0\n"
@@ -1161,7 +1161,7 @@ asm_unified(
     "ldr r0, [sp, #0x40]\n"
     "str r0, [sp]\n"
     "adds r0, r4, #0\n"
-    "bl func_080CB63C\n"
+    "bl SetMenuGridCellIconFromData\n"
     "bl .Lshelf_8_0e76\n"
     ".Lshelf_8_03d2:\n"
     "movs r1, #0x80\n"
@@ -1253,7 +1253,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r6, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "mov r1, r8\n"
     "ldr r0, [r1]\n"
     "mov r1, sl\n"
@@ -1480,7 +1480,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "adds r2, r6, #0\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
@@ -1678,7 +1678,7 @@ asm_unified(
     "str r0, [sp]\n"
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "ldr r1, [sp, #0x50]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -1951,7 +1951,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "ldr r1, [sp, #0x58]\n"
     "ldr r0, [r1]\n"
     "bl func_080CF054\n"
@@ -2513,7 +2513,7 @@ asm_unified(
     "adds r0, r4, #0\n"
     "adds r1, r6, #0\n"
     "movs r3, #1\n"
-    "bl func_080CBAF0\n"
+    "bl SetMenuGridHeaderIconFromArchive\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x1c]\n"
@@ -2712,7 +2712,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "ldr r6, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x1c]\n"
@@ -2899,7 +2899,7 @@ asm_unified(
     "adds r0, r4, #0\n"
     "mov r1, r8\n"
     "movs r3, #1\n"
-    "bl func_080CBAF0\n"
+    "bl SetMenuGridHeaderIconFromArchive\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"
@@ -3077,7 +3077,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "adds r1, r4, #0\n"
     "mov r2, r8\n"
-    "bl func_080CB304\n"
+    "bl SetMenuGridCellIconFromArchive\n"
     "adds r0, r7, #0\n"
     "adds r0, #0x94\n"
     "ldr r0, [r0]\n"

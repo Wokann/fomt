@@ -35,9 +35,9 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
 #endif
             u16 icon = tool.GetIconId();
 #if defined(REGION_JP)
-            func_080CB304(left_panel.value, index, gUnk_083ED9FC, icon, stack.GetAmount());
+            SetMenuGridCellIconFromArchive(left_panel.value, index, gUnk_083ED9FC, icon, stack.GetAmount());
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            func_080CB304(left_panel.value, index, gUnk_086678A0, icon, stack.GetAmount());
+            SetMenuGridCellIconFromArchive(left_panel.value, index, gUnk_086678A0, icon, stack.GetAmount());
 #endif
         }
     }
@@ -51,9 +51,9 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
 #endif
         u16 icon = tool.GetIconId();
 #if defined(REGION_JP)
-        func_080CBAF0(left_panel.value, gUnk_083ED9FC, icon, held_tool->GetAmount());
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, held_tool->GetAmount());
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        func_080CBAF0(left_panel.value, gUnk_086678A0, icon, held_tool->GetAmount());
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, held_tool->GetAmount());
 #endif
     }
 }
