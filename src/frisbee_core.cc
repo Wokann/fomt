@@ -1,5 +1,7 @@
 #include "frisbee_core.hh"
 #include "hardware_dma_queue.hh"
+#include "hardware_display_state.hh"
+#include "compression.hh"
 
 // These tables are consumed only by the native Frisbee core below.
 extern u8 const gUnk_080FA246[] ALIGN(1) = {
@@ -854,7 +856,7 @@ asm_unified(
     "    bl __23HardwareBlendControllerP20HardwareDisplayState\n"
     "    str r4, [sp, #4]\n"
     "    adds r0, r5, #0\n"
-    "    bl loc_08054CD0\n"
+    "    bl LoadFrisbeeBackground\n"
     "    adds r0, r5, #0\n"
     "    bl loc_08054FF4\n"
     "    ldr r3, .Lraw_code_0803EE94_5167_0\n"
@@ -5263,158 +5265,40 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r1}\n"
     "    bx r1\n"
-    "    .align 2, 0\n"
-    "    .global loc_08054CD0\n"
-    "    .thumb_func\n"
-    "    loc_08054CD0:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6}\n"
-    "    sub sp, #4\n"
-    "    adds r6, r0, #0\n"
-    "    ldr r1, .Lraw_code_0803EE94_6300_4\n"
-    "    movs r0, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl FillHardwareDma3\n"
-    "    movs r4, #1\n"
-    "    rsbs r4, r4, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_6300_8\n"
-    "    mov sb, r0\n"
-    "    movs r5, #0x80\n"
-    "    lsls r5, r5, #4\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sb\n"
-    "    adds r2, r5, #0\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r1, .Lraw_code_0803EE94_6300_12\n"
-    "    mov r8, r1\n"
-    "    adds r0, r4, #0\n"
-    "    adds r2, r5, #0\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r1, .Lraw_code_0803EE94_6301_0\n"
-    "    adds r0, r4, #0\n"
-    "    adds r2, r5, #0\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r0, .Lraw_code_0803EE94_6301_4\n"
-    "    ldr r2, .Lraw_code_0803EE94_6301_8\n"
-    "    adds r4, r6, r2\n"
-    "    adds r1, r4, #0\n"
-    "    bl Unpack\n"
-    "    movs r2, #0xa0\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sb\n"
-    "    bl CopyHardwareDma3\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0xc0\n"
-    "    bl CopyHardwareDma3\n"
-    "    ldr r0, .Lraw_code_0803EE94_6301_12\n"
-    "    adds r1, r4, #0\n"
-    "    bl Unpack\n"
-    "    ldr r0, .Lraw_code_0803EE94_6302_0\n"
-    "    adds r1, r4, #0\n"
-    "    bl Unpack\n"
-    "    ldr r0, .Lraw_code_0803EE94_6302_4\n"
-    "    movs r1, #0xc0\n"
-    "    lsls r1, r1, #0x13\n"
-    "    bl Unpack\n"
-    "    @ Retail behavior: copy all BG banks, including 352 bytes of the next stream.\n"
-    "    ldr r0, .Lraw_code_0803EE94_6302_8\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #0x13\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #2\n"
-    "    bl CopyHardwareDma3\n"
-    "    ldr r0, .Lraw_code_0803EE94_6302_12\n"
-    "    movs r3, #0xab\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r1, r6, r3\n"
-    "    bl Unpack\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    movs r3, #0xf2\n"
-    "    lsls r3, r3, #5\n"
-    "    adds r2, r3, #0\n"
-    "    strh r2, [r1]\n"
-    "    movs r4, #0\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
-    "    ldr r3, .Lraw_code_0803EE94_6303_0\n"
-    "    adds r1, r3, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0, #0xe]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
-    "    ldr r3, .Lraw_code_0803EE94_6303_4\n"
-    "    adds r1, r3, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0, #0xc]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
-    "    ldr r3, .Lraw_code_0803EE94_6303_8\n"
-    "    adds r1, r3, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0, #0xa]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x14]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x16]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x18]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1a]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1e]\n"
-    "    add sp, #4\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6300_4: .word 0x06007FE0\n"
-    ".Lraw_code_0803EE94_6300_8: .word 0x0600E000\n"
-    ".Lraw_code_0803EE94_6300_12: .word 0x0600E800\n"
-    ".Lraw_code_0803EE94_6301_0: .word 0x0600F000\n"
-    ".Lraw_code_0803EE94_6301_4: .word gFrisbeeBackgroundTilemap\n"
-    ".Lraw_code_0803EE94_6301_8: .word 0x00001D5A\n"
-    ".Lraw_code_0803EE94_6301_12: .word gFrisbeeOverlayTilemap\n"
-    ".Lraw_code_0803EE94_6302_0: .word gFrisbeeOverlayTopTilemap\n"
-    ".Lraw_code_0803EE94_6302_4: .word gBeachBackgroundTiles\n"
-    ".Lraw_code_0803EE94_6302_8: .word gFrisbeeBackgroundPalettes\n"
-    ".Lraw_code_0803EE94_6302_12: .word gFrisbeeBackgroundAnimationTiles\n"
-    ".Lraw_code_0803EE94_6303_0: .word 0x00001C43\n"
-    ".Lraw_code_0803EE94_6303_4: .word 0x00001D42\n"
-    ".Lraw_code_0803EE94_6303_8: .word 0x00001E41\n"
 );
+
+extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
+{
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+    Unpack(gFrisbeeBackgroundTilemap, core->background_tilemap);
+    CopyHardwareDma3(core->background_tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), sizeof(core->background_tilemap));
+    CopyHardwareDma3(core->background_tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), 0xC0);
+    Unpack(gFrisbeeOverlayTilemap, core->background_tilemap);
+    Unpack(gFrisbeeOverlayTopTilemap, core->background_tilemap);
+    Unpack(gBeachBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
+    // Retail copies all BG banks, including 352 bytes beyond this palette.
+    CopyHardwareDma3(gFrisbeeBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    Unpack(gFrisbeeBackgroundAnimationTiles, core->unk_558);
+    void * const * context = reinterpret_cast<void * const *>(core);
+    GetHardwareDisplayState(context)->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    GetHardwareDisplayState(context)->SetBackgroundFlags(3,
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
+    GetHardwareDisplayState(context)->SetBackgroundFlags(2,
+        BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
+    GetHardwareDisplayState(context)->SetBackgroundFlags(1,
+        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    GetHardwareDisplayState(context)->SetHorizontalOffset(1, 0);
+    GetHardwareDisplayState(context)->SetVerticalOffset(1, 0);
+    GetHardwareDisplayState(context)->SetHorizontalOffset(2, 0);
+    GetHardwareDisplayState(context)->SetVerticalOffset(2, 0);
+    GetHardwareDisplayState(context)->SetHorizontalOffset(3, 0);
+    GetHardwareDisplayState(context)->SetVerticalOffset(3, 0);
+}
+
 
 void FrisbeeCore::UpdatePowerGauge(i32 power)
 {

@@ -1,3 +1,9 @@
+## 飞盘背景资源、地图缓冲和显示状态（2026-11-30）
+
+LoadFrisbeeBackground 使用真实资源符号、已有 background_tilemap 和动画缓冲，保持各解压、复制与显示写入的顺序和原长度。原版调色板复制会连带读取下一压缩流的 352 字节，本阶段明确保留该行为，不借高级化改变原版数据读取。全部资源引用由正常重定位绑定。
+
+控制和滚动偏移均沿用 HardwareDisplayState 的现有 u16 参数接口，正常生成四字节参数临时存储；未修改共享类型、编译器、预处理器、LDS 或编译选项。四版核心、场景和生命周期完整对象及各自默认 ROM 均通过真实字节与 SHA-1 验收；本阶段不宣称全 ROM 动态引用已经闭合。
+
 ## 飞盘力度条地图与 DMA 调用（2026-11-30）
 
 FrisbeeCore::UpdatePowerGauge 通过已有 background_tilemap[20][32] 写入第 2、3 列，根据剩余行号更新 power_gauge_endpoint_y，再将 sizeof(background_tilemap) 字节送至 BG 屏幕块 30。沿用 HardwareDmaQueue 与普通描述符接口，所有已存在调用和队列增长路径保持原版实参与顺序。

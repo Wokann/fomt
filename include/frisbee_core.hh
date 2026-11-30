@@ -20,6 +20,14 @@ extern u16 const gUnk_080FA36C[];
 extern u8 const gAnimalFestivalRewardChanceWeights[];
 extern u32 const gAnimalFestivalRewardArticleIds[];
 
+// Compressed background streams and the native palette bank source.
+extern u8 const gFrisbeeBackgroundTilemap[];
+extern u8 const gFrisbeeOverlayTilemap[];
+extern u8 const gFrisbeeOverlayTopTilemap[];
+extern u8 const gBeachBackgroundTiles[];
+extern u16 const gFrisbeeBackgroundPalettes[];
+extern u8 const gFrisbeeBackgroundAnimationTiles[];
+
 // Static UI text used by the Frisbee practice and tournament flow.
 extern char const gText_Frisbee_ExplanationQuestion[];
 extern char const gText_Frisbee_Yes[];
