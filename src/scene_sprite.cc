@@ -7,7 +7,7 @@
 #include "scene_sprite.hh"
 #include "scene_sprite_indexed.hh"
 
-GameSceneSpriteBase::GameSceneSpriteBase(GameObject * source, u32 size_shift,
+GameSceneSpriteBase::GameSceneSpriteBase(GameObjectBase * source, u32 size_shift,
     i32 const * palette_kinds, u32 palette_count)
     : world(source), tiles(size_shift), tile_index(tiles.GetTileIndex()),
       palettes(palette_count)
@@ -17,7 +17,7 @@ GameSceneSpriteBase::GameSceneSpriteBase(GameObject * source, u32 size_shift,
         palettes[index] = source->vfunc_48(*current++);
 }
 
-GameSceneSpriteBase::GameSceneSpriteBase(GameObject * source, u32 size_shift, i32 palette_kind)
+GameSceneSpriteBase::GameSceneSpriteBase(GameObjectBase * source, u32 size_shift, i32 palette_kind)
     : world(source), tiles(size_shift), tile_index(tiles.GetTileIndex()), palettes(1)
 {
     palettes[0] = source->vfunc_48(palette_kind);
@@ -48,7 +48,7 @@ void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & ran
 {
     u32 byte_count = range.data ? range.byte_count : 0;
     if (byte_count != 0) {
-        GameObject * object = world;
+        GameObjectBase * object = world;
         u32 count = byte_count / PLTT_SIZE_4BPP;
         u8 const * current = reinterpret_cast<u8 const *>(range.data);
         for (u32 index = 0; index < count; ++index, current += PLTT_SIZE_4BPP) {
@@ -58,7 +58,7 @@ void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & ran
 }
 
 GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resource,
-    u32 index, GameObject * world, u32 size_shift, i32 const * palette_kinds,
+    u32 index, GameObjectBase * world, u32 size_shift, i32 const * palette_kinds,
     u32 palette_count, bool unk_3D)
     : GameSceneSpriteBase(world, size_shift, palette_kinds, palette_count),
       handle(resource, index, 0x100), unk_3C(1), unk_3D(unk_3D), unk_3E(0)
@@ -66,7 +66,7 @@ GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resourc
 }
 
 GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resource,
-    u32 index, GameObject * world, u32 size_shift, i32 palette_kind, bool unk_3D)
+    u32 index, GameObjectBase * world, u32 size_shift, i32 palette_kind, bool unk_3D)
     : GameSceneSpriteBase(world, size_shift, palette_kind),
       handle(resource, index, 0x100), unk_3C(1), unk_3D(unk_3D), unk_3E(0)
 {
@@ -74,7 +74,7 @@ GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resourc
 
 u32 GameSceneSpriteBase::Submit(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
     u32 priorities, u32 sort_key, IndexedResourceSpriteRange const & range,
-    GameObject * palette_source) const
+    GameObjectBase * palette_source) const
 {
     bool has_handle = tiles.handle != 0;
     if (has_handle) {

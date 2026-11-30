@@ -65,16 +65,16 @@ struct GameSceneSpriteDrawContext {
         : queue(queue), buffer(buffer) {}
 };
 
-// Native base owns OBJ tiles and the palette slots returned by GameObject.
+// Native sprites own OBJ tiles and borrow the common world palette interface.
 struct GameSceneSpriteBase {
-    GameObject * world;
+    GameObjectBase * world;
     ObjTileCollectionEntry tiles;
     u16 tile_index;
     GameScenePaletteIndices palettes;
 
-    GameSceneSpriteBase(GameObject * world, u32 size_shift,
+    GameSceneSpriteBase(GameObjectBase * world, u32 size_shift,
         i32 const * palette_kinds, u32 palette_count);
-    GameSceneSpriteBase(GameObject * world, u32 size_shift, i32 palette_kind);
+    GameSceneSpriteBase(GameObjectBase * world, u32 size_shift, i32 palette_kind);
     GameSceneSpriteBase(GameSceneSpriteBase const & other);
     virtual ~GameSceneSpriteBase();
 
@@ -82,7 +82,7 @@ struct GameSceneSpriteBase {
     void UploadPalettes(IndexedResourcePaletteRange const & range, u8 unk);
 
     u32 Submit(WorldSpriteDrawBuffer * buffer, i32 x, i32 y, u32 priorities,
-        u32 sort_key, IndexedResourceSpriteRange const & range, GameObject * palette_source) const;
+        u32 sort_key, IndexedResourceSpriteRange const & range, GameObjectBase * palette_source) const;
 };
 
 EXTERN_C
@@ -100,7 +100,7 @@ EXTERN_C_END
 
 static inline u32 SubmitGameSceneSprite(GameSceneSpriteBase const * sprite,
     WorldSpriteDrawBuffer * buffer, i32 x, i32 y, u32 priorities, u32 sort_key,
-    IndexedResourceSpriteRange const & range, GameObject * palette_source)
+    IndexedResourceSpriteRange const & range, GameObjectBase * palette_source)
 {
     bool has_handle = sprite->tiles.HasHandle();
     if (has_handle) {

@@ -7,10 +7,10 @@
 
 struct GameSceneIndexedSprite : GameSceneSpriteBase {
     GameSceneIndexedSprite(IndexedResourceProvider * resource, u32 index,
-        GameObject * world, u32 size_shift, i32 const * palette_kinds,
+        GameObjectBase * world, u32 size_shift, i32 const * palette_kinds,
         u32 palette_count, bool unk_3D);
     GameSceneIndexedSprite(IndexedResourceProvider * resource, u32 index,
-        GameObject * world, u32 size_shift, i32 palette_kind, bool unk_3D);
+        GameObjectBase * world, u32 size_shift, i32 palette_kind, bool unk_3D);
 
     IndexedResourceHandle handle;
     u8 unk_3C;
