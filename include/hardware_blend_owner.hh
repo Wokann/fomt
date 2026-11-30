@@ -15,6 +15,16 @@ struct HardwareBlendOwner {
             delete object;
     }
 
+    void Begin(i16 step, u32 mode, u32 mosaic) const
+    {
+        object->blend.Begin(step, mode, mosaic);
+    }
+
+    void End(i16 step, u32 mode, u32 mosaic) const
+    {
+        object->blend.End(step, mode, mosaic);
+    }
+
     bool IsQueued() const { return object->previous_slot != nullptr; }
 };
 

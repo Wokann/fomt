@@ -1,6 +1,12 @@
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_refrigerator.hh"
+#include "hardware_blend_owner.hh"
+#include "hardware_input.hh"
+
+extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
+extern "C" u32 func_080CF054(GameSceneMenuSpriteData const *);
+extern "C" void func_080CE598(GameSceneMenuTilemapData *);
 
 asm_unified(
     ".text\n"
@@ -3569,695 +3575,195 @@ void RefrigeratorSceneCore::DiscardItem(i32 selection)
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__21RefrigeratorSceneCore\n"
-    "Run__21RefrigeratorSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x1c\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl func_080CE294\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl GetSize__C8Rucksack\n"
-    "mov r8, r0\n"
-    "movs r0, #0xa7\n"
-    "lsls r0, r0, #2\n"
-    "bl __builtin_new\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, .Lrefrigerator_12_026c\n"
-    "str r0, [sp]\n"
-    "add r4, sp, #4\n"
-    "movs r0, #1\n"
-    "strb r0, [r4]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "mov r3, r8\n"
-    "bl __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x78\n"
-    "adds r5, r0, #0\n"
-    "ldr r1, [r7, #0x78]\n"
-    "mov sb, r4\n"
-    "cmp r5, r1\n"
-    "beq .Lrefrigerator_12_0078\n"
-    "cmp r1, #0\n"
-    "beq .Lrefrigerator_12_0078\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lrefrigerator_12_0078:\n"
-    "str r5, [r6]\n"
-    "ldr r0, [r7, #0x78]\n"
-    "bl func_080CB090\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "bl DrawRucksackItems__21RefrigeratorSceneCoreUi\n"
-    "movs r0, #0xcb\n"
-    "lsls r0, r0, #2\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, .Lrefrigerator_12_0270\n"
-    "str r0, [sp]\n"
-    "movs r0, #0\n"
-    "mov r1, sb\n"
-    "strb r0, [r1]\n"
-    "adds r0, r5, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r3, #8\n"
-    "bl __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "adds r5, r7, #0\n"
-    "adds r5, #0x7c\n"
-    "adds r4, r0, #0\n"
-    "ldr r1, [r7, #0x7c]\n"
-    "cmp r4, r1\n"
-    "beq .Lrefrigerator_12_00d8\n"
-    "cmp r1, #0\n"
-    "beq .Lrefrigerator_12_00d8\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r1, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lrefrigerator_12_00d8:\n"
-    "str r4, [r5]\n"
-    "ldr r0, [r7, #0x7c]\n"
-    "bl func_080CC310\n"
-    "movs r0, #0xc8\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "bl ConstructMenuTilemapData\n"
-    "adds r4, r7, #0\n"
-    "adds r4, #0x94\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r4]\n"
-    "str r4, [sp, #0x18]\n"
-    "cmp r5, r0\n"
-    "beq .Lrefrigerator_12_0104\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_0104\n"
-    "movs r1, #3\n"
-    "bl _._24GameSceneMenuTilemapData\n"
-    ".Lrefrigerator_12_0104:\n"
-    "str r5, [r4]\n"
-    "ldr r1, [sp, #0x18]\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #0xbc\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl DrawFridgePage__21RefrigeratorSceneCoreUi\n"
-    "ldr r2, [sp, #0x18]\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CE598\n"
-    "movs r0, #0x8c\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #1\n"
-    "bl __23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi\n"
-    "movs r1, #0x8c\n"
-    "adds r1, r1, r7\n"
-    "mov r8, r1\n"
-    "mov sb, r0\n"
-    "ldr r5, [r1]\n"
-    "mov r6, r8\n"
-    "cmp sb, r5\n"
-    "beq .Lrefrigerator_12_016e\n"
-    "cmp r5, #0\n"
-    "beq .Lrefrigerator_12_016e\n"
-    "ldr r0, .Lrefrigerator_12_0274\n"
-    "str r0, [r5, #0x24]\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0x1c\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #8\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "adds r0, r5, #0\n"
-    "bl __builtin_delete\n"
-    ".Lrefrigerator_12_016e:\n"
-    "mov r2, sb\n"
-    "mov r0, r8\n"
-    "str r2, [r0]\n"
-    "movs r0, #0x88\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "bl __23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix\n"
-    "movs r1, #0x90\n"
-    "adds r1, r1, r7\n"
-    "mov r8, r1\n"
-    "mov sl, r0\n"
-    "ldr r5, [r1]\n"
-    "mov sb, r8\n"
-    "cmp sl, r5\n"
-    "beq .Lrefrigerator_12_01c4\n"
-    "cmp r5, #0\n"
-    "beq .Lrefrigerator_12_01c4\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0x74\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "subs r4, #8\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r0, .Lrefrigerator_12_0274\n"
-    "str r0, [r5, #4]\n"
-    "adds r0, r5, #0\n"
-    "bl __builtin_delete\n"
-    ".Lrefrigerator_12_01c4:\n"
-    "mov r2, sl\n"
-    "mov r0, r8\n"
-    "str r2, [r0]\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0x10\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lrefrigerator_12_0278\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #0x14]\n"
-    "ldr r1, .Lrefrigerator_12_027c\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0x14]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    ".Lrefrigerator_12_022a:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "adds r0, r7, #0\n"
-    "bl Update__26GameSceneMenuSelectionCore\n"
-    "ldr r3, [sp, #0x14]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lrefrigerator_12_022a\n"
-    "mov r2, r8\n"
-    "cmp r2, #0\n"
-    "beq .Lrefrigerator_12_0250\n"
-    "b .Lrefrigerator_12_05c0\n"
-    ".Lrefrigerator_12_0250:\n"
-    "ldr r0, [r6]\n"
-    "ldr r5, [r0, #4]\n"
-    "movs r1, #0x84\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bhi .Lrefrigerator_12_022a\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lrefrigerator_12_0280\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lrefrigerator_12_026c: .word gText_Fridge_Items\n"
-    ".Lrefrigerator_12_0270: .word gText_Fridge_Title\n"
-    ".Lrefrigerator_12_0274: .word __vt_23IndexedResourceProvider\n"
-    ".Lrefrigerator_12_0278: .word __vt_19HardwareBlendObject\n"
-    ".Lrefrigerator_12_027c: .word 0x889\n"
-    ".Lrefrigerator_12_0280: .word .Lrefrigerator_12_0284\n"
-    ".Lrefrigerator_12_0284: .word .Lrefrigerator_12_0298\n"
-    ".word .Lrefrigerator_12_04f6\n"
-    ".word .Lrefrigerator_12_052c\n"
-    ".word .Lrefrigerator_12_056a\n"
-    ".word .Lrefrigerator_12_059e\n"
-    ".Lrefrigerator_12_0298:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x40\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_02c0\n"
-    "ldr r0, [r6]\n"
-    "ldr r0, [r0, #4]\n"
-    "cmp r0, #9\n"
-    "ble .Lrefrigerator_12_02b8\n"
-    "cmp r0, #0xd\n"
-    "bgt .Lrefrigerator_12_02b8\n"
-    "adds r0, r7, #0\n"
-    "bl ShowPreviousPage__21RefrigeratorSceneCore\n"
-    ".Lrefrigerator_12_02b8:\n"
-    "ldr r0, [r6]\n"
-    "bl MoveUp__23GameSceneMenuCursorData\n"
-    "b .Lrefrigerator_12_033e\n"
-    ".Lrefrigerator_12_02c0:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x80\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_02e4\n"
-    "ldr r0, [r6]\n"
-    "ldr r0, [r0, #4]\n"
-    "cmp r0, #0xd\n"
-    "ble .Lrefrigerator_12_02dc\n"
-    "adds r0, r7, #0\n"
-    "bl ShowNextPage__21RefrigeratorSceneCore\n"
-    ".Lrefrigerator_12_02dc:\n"
-    "ldr r0, [r6]\n"
-    "bl MoveDown__23GameSceneMenuCursorData\n"
-    "b .Lrefrigerator_12_033e\n"
-    ".Lrefrigerator_12_02e4:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x10\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_02fa\n"
-    "ldr r0, [r6]\n"
-    "bl func_080CDCD0\n"
-    "b .Lrefrigerator_12_033e\n"
-    ".Lrefrigerator_12_02fa:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x20\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_0310\n"
-    "ldr r0, [r6]\n"
-    "bl MoveLeft__23GameSceneMenuCursorData\n"
-    "b .Lrefrigerator_12_033e\n"
-    ".Lrefrigerator_12_0310:\n"
-    "movs r4, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #1\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-    "bne .Lrefrigerator_12_0332\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #2\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-    "beq .Lrefrigerator_12_0334\n"
-    ".Lrefrigerator_12_0332:\n"
-    "movs r4, #1\n"
-    ".Lrefrigerator_12_0334:\n"
-    "cmp r4, #0\n"
-    "beq .Lrefrigerator_12_034a\n"
-    "ldr r0, [r6]\n"
-    "bl SwitchPanel__23GameSceneMenuCursorData\n"
-    ".Lrefrigerator_12_033e:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_034a:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #1\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .Lrefrigerator_12_035a\n"
-    "b .Lrefrigerator_12_0472\n"
-    ".Lrefrigerator_12_035a:\n"
-    "mov r2, sb\n"
-    "ldr r3, [r2]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lrefrigerator_12_038a\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "cmp r1, #8\n"
-    "bgt .Lrefrigerator_12_037a\n"
-    "adds r0, r3, #0\n"
-    "movs r2, #0\n"
-    "bl Show__23GameSceneMenuSpriteDataiUi\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_037a:\n"
-    "ldr r2, [sp, #0x18]\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #0xbc\n"
-    "ldr r2, [r0]\n"
-    "adds r0, r3, #0\n"
-    "bl Show__23GameSceneMenuSpriteDataiUi\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_038a:\n"
-    "ldr r0, [r6]\n"
-    "ldr r4, [r0, #4]\n"
-    "adds r0, r3, #0\n"
-    "bl func_080CF050\n"
-    "cmp r4, r0\n"
-    "bne .Lrefrigerator_12_0422\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "cmp r0, #9\n"
-    "ble .Lrefrigerator_12_03da\n"
-    "ldr r2, [sp, #0x18]\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #0xbc\n"
-    "ldr r4, [r0]\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF054\n"
-    "cmp r4, r0\n"
-    "beq .Lrefrigerator_12_03da\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0\n"
-    "ldr r0, [r6]\n"
-    "ldr r2, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl MoveItem__21RefrigeratorSceneCoreii\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lrefrigerator_12_03fc\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r7, r2\n"
-    "b .Lrefrigerator_12_0460\n"
-    ".Lrefrigerator_12_03da:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "adds r4, r0, #0\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl func_080CF054\n"
-    "adds r2, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r4, #0\n"
-    "bl ExchangeHeldItem__21RefrigeratorSceneCoreiUi\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_041a\n"
-    ".Lrefrigerator_12_03fc:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_041a:\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r7, r2\n"
-    "b .Lrefrigerator_12_0460\n"
-    ".Lrefrigerator_12_0422:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0\n"
-    "ldr r0, [r6]\n"
-    "ldr r2, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl MoveItem__21RefrigeratorSceneCoreii\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_045a\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc5\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_045a:\n"
-    "movs r1, #0x84\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r7, r1\n"
-    ".Lrefrigerator_12_0460:\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .Lrefrigerator_12_04e4\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_0472:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_04cc\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0x84\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_0496\n"
-    "adds r0, r1, #0\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".Lrefrigerator_12_0496:\n"
-    "ldr r2, [sp, #0x14]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lrefrigerator_12_04e4\n"
-    "movs r0, #1\n"
-    "mov r8, r0\n"
-    "ldr r1, .Lrefrigerator_12_04c8\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0x14]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "b .Lrefrigerator_12_04e4\n"
-    ".align 2, 0\n"
-    ".Lrefrigerator_12_04c8: .word 0x889\n"
-    ".Lrefrigerator_12_04cc:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #8\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lrefrigerator_12_04e4\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl BeginDiscard__21RefrigeratorSceneCorei\n"
-    ".Lrefrigerator_12_04e4:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "cmp r5, r1\n"
-    "bne .Lrefrigerator_12_04ee\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_04ee:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_04f6:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrefrigerator_12_0502\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_0502:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x80\n"
-    "ldr r1, .Lrefrigerator_12_0524\n"
-    "ldr r2, .Lrefrigerator_12_0528\n"
-    "movs r3, #0\n"
-    "str r3, [sp]\n"
-    "str r3, [sp, #4]\n"
-    "str r3, [sp, #8]\n"
-    "str r3, [sp, #0xc]\n"
-    "bl func_08050E0C\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".align 2, 0\n"
-    ".Lrefrigerator_12_0524: .word gText_Fridge_Yes\n"
-    ".Lrefrigerator_12_0528: .word gText_Fridge_No\n"
-    ".Lrefrigerator_12_052c:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrefrigerator_12_0538\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_0538:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x80\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "cmp r0, #1\n"
-    "beq .Lrefrigerator_12_054a\n"
-    "cmp r0, #2\n"
-    "beq .Lrefrigerator_12_0560\n"
-    "b .Lrefrigerator_12_05aa\n"
-    ".Lrefrigerator_12_054a:\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "bl func_080CF050\n"
-    "adds r1, r0, #0\n"
-    "ldr r0, [r6]\n"
-    "ldr r2, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl ConfirmWrappedItemMove__21RefrigeratorSceneCoreii\n"
-    "b .Lrefrigerator_12_05aa\n"
-    ".Lrefrigerator_12_0560:\n"
-    "mov r2, sb\n"
-    "ldr r0, [r2]\n"
-    "bl Hide__23GameSceneMenuSpriteData\n"
-    "b .Lrefrigerator_12_05aa\n"
-    ".Lrefrigerator_12_056a:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrefrigerator_12_0576\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_0576:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x80\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "cmp r0, #1\n"
-    "bne .Lrefrigerator_12_058c\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl DiscardItem__21RefrigeratorSceneCorei\n"
-    ".Lrefrigerator_12_058c:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "movs r2, #0x84\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r7, r2\n"
-    "b .Lrefrigerator_12_05ba\n"
-    ".Lrefrigerator_12_059e:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lrefrigerator_12_05aa\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_05aa:\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0, #4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__21RefrigeratorSceneCorei\n"
-    "movs r0, #0x84\n"
-    "lsls r0, r0, #1\n"
-    "adds r1, r7, r0\n"
-    ".Lrefrigerator_12_05ba:\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "b .Lrefrigerator_12_022a\n"
-    ".Lrefrigerator_12_05c0:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "add sp, #0x1c\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-);
+void RefrigeratorSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    func_080CE294(this);
+    u32 count = rucksack->GetSize();
+    left_panel = new GameMenuTilemapPanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        count, gText_Fridge_Items, true);
+    func_080CB090(left_panel.value);
+    DrawRucksackItems(count);
+    right_panel = new GameMenuSpritePanel(
+        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        8, gText_Fridge_Title, false);
+    func_080CC310(right_panel.value);
+    tilemap = new GameSceneMenuTilemapData(this);
+    DrawFridgePage(tilemap.value->unk_BC);
+    func_080CE598(tilemap.value);
+    cursor = new GameSceneMenuCursorData(this, 1);
+    sprite = new GameSceneMenuSpriteData(this);
+    UpdateDescription(cursor.value->selection);
+    HardwareDisplayRegisterValue display_value;
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    bool finished = false;
+    for (;;)
+    {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        Update();
+        if (blend.IsQueued())
+            continue;
+        if (finished)
+            return;
+        i32 previous = cursor.value->selection;
+        switch (phase)
+        {
+        case 0:
+            if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            {
+                if (cursor.value->selection > 9)
+                {
+                    if (cursor.value->selection <= 13)
+                        ShowPreviousPage();
+                }
+                cursor.value->MoveUp();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            {
+                if (cursor.value->selection > 13)
+                    ShowNextPage();
+                cursor.value->MoveDown();
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+            {
+                func_080CDCD0(cursor.value);
+                music.Start(0xCB);
+            }
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+            {
+                cursor.value->MoveLeft();
+                music.Start(0xCB);
+            }
+            else
+            {
+                bool switch_panel = false;
+                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                    switch_panel = true;
+                if (switch_panel)
+                {
+                    cursor.value->SwitchPanel();
+                    music.Start(0xCB);
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                {
+                    if (!sprite.value->unk_84)
+                    {
+                        if (cursor.value->selection <= 8)
+                            sprite.value->Show(cursor.value->selection, 0);
+                        else
+                            sprite.value->Show(cursor.value->selection, tilemap.value->unk_BC);
+                    }
+                    else
+                    {
+                        i32 selection = cursor.value->selection;
+                        if (selection == static_cast<i32>(func_080CF050(sprite.value)))
+                        {
+                            if (static_cast<i32>(func_080CF050(sprite.value)) > 9)
+                            {
+                                u32 page = tilemap.value->unk_BC;
+                                if (page != func_080CF054(sprite.value))
+                                {
+                                    if (MoveItem(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                                    {
+                                        UpdateDescription(cursor.value->selection);
+                                        music.Start(0xC5);
+                                        sprite.value->Hide();
+                                    }
+                                    else if (phase != 1)
+                                        music.Start(0xC7);
+                                    goto update_selection;
+                                }
+                            }
+                            i32 source = static_cast<i32>(func_080CF050(sprite.value));
+                            if (ExchangeHeldItem(source, func_080CF054(sprite.value)))
+                            {
+                                UpdateDescription(cursor.value->selection);
+                                music.Start(0xC5);
+                                sprite.value->Hide();
+                            }
+                            else if (phase != 1)
+                                music.Start(0xC7);
+                        }
+                        else if (MoveItem(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                        {
+                            UpdateDescription(cursor.value->selection);
+                            music.Start(0xC5);
+                            sprite.value->Hide();
+                        }
+                        else if (phase != 1)
+                            music.Start(0xC7);
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                {
+                    if (sprite.value->unk_84)
+                        sprite.value->Hide();
+                    else if (!blend.IsQueued())
+                    {
+                        finished = true;
+                        blend.End(0x889, 1, 1);
+                        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                    }
+                }
+                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON))
+                    BeginDiscard(cursor.value->selection);
+            }
+        update_selection:
+            if (previous != cursor.value->selection)
+                UpdateDescription(cursor.value->selection);
+            break;
+        case 1:
+            if (unk_88 == 3)
+            {
+                func_08050E0C(&ui, gText_Fridge_Yes, gText_Fridge_No, nullptr, nullptr, nullptr, nullptr, nullptr);
+                phase = 2;
+            }
+            break;
+        case 2:
+            if (unk_88 == 3)
+            {
+                switch (ui.GetChoiceResult())
+                {
+                case 1:
+                    ConfirmWrappedItemMove(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection);
+                    break;
+                case 2:
+                    sprite.value->Hide();
+                    break;
+                }
+                UpdateDescription(cursor.value->selection);
+                phase = 0;
+            }
+            break;
+        case 3:
+            if (unk_88 == 3)
+            {
+                if (ui.GetChoiceResult() == 1)
+                    DiscardItem(cursor.value->selection);
+                UpdateDescription(cursor.value->selection);
+                phase = 0;
+            }
+            break;
+        case 4:
+            if (unk_88 == 3)
+            {
+                UpdateDescription(cursor.value->selection);
+                phase = 0;
+            }
+            break;
+        }
+    }
+}
 
 RefrigeratorScene::RefrigeratorScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new RefrigeratorSceneCore(image)), continuation(next)
