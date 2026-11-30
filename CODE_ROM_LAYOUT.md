@@ -1,3 +1,9 @@
+## 小精灵控制器的析构边界（2026-12-01）
+
+HarvestSpriteController析构的64字节范围由真实成员和继承关系自然生成，删除原25条指令、文字池及汇编包装。生命周期单元保留原pragma implementation和公共头，恢复普通隐式函数发射；没有额外入口、链接子section或输出补齐。
+
+四版各3完整对象及正常默认完整ROM通过各自baserom逐字节／SHA-1。全量入口与别名保持，新增1个匹配C++函数，普通待高级化各348。
+
 ## 状态切换的声明、构造和隐式清理（2026-12-01）
 
 FarmStatusScreenTransition不再显式声明及用汇编实现析构；现有SceneTransitionOwner成员和SceneTransition基类自然产生原38字节清理，后接正常2字节对齐。三份切换构造的原定义移至status_screen_transitions_construction.hh，由实际游戏场景调用方包含；清理实现仅使用公共声明。移除实现单元旧的inline发射抑制后，不需要手写虚表或析构标志，也不会额外产生构造副本。

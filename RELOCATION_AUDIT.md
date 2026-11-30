@@ -1,3 +1,9 @@
+## 小精灵控制器的真实成员清理（2026-12-01）
+
+HarvestSpriteController无需用户定义析构：resource_sprite和EntitySpriteController既有成员、基类关系产生原有清理链。旧inline发射抑制曾使该隐式入口缺失，本次仅移除此旧覆盖，并保留原有-fno-weak；没有手写虚表、析构标志、强制发射调用或工具链补正。
+
+四版的生命周期实现及两个实际消费者共各3完整对象均通过装载字节、符号和重定位核对，全部函数地址不变。原Makefile完整默认构建均与各自baserom逐字节／SHA-1一致；此处完成一个析构入口，不扩大为整个ROM动态引用闭合的结论。
+
 ## 农场状态切换的隐式析构发射（2026-12-01）
 
 现有-fno-implement-inlines同时抑制了需要输出的隐式析构。该实现恢复默认inline发射规则，构造定义则保留给游戏场景调用方，避免在生命周期实现单元重复输出。实际continuation及基类类型完成清理，入口仍为_._26FarmStatusScreenTransition；没有引入替代入口、链接子节或产物修补。

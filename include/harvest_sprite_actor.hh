@@ -10,7 +10,6 @@
 // Its drawing path reads signed world coordinates and a frame countdown.
 struct HarvestSpriteController : EntitySpriteController {
     HarvestSpriteController(AActorEntity * entity);
-    virtual ~HarvestSpriteController();
     virtual void Update();
     virtual void Draw(EntityDrawContext const & context);
 
