@@ -60,6 +60,7 @@ struct GameStateSaveImage;
 #include "obj_tile_collection.hh"
 #include "obj_palette_pool.hh"
 #include "ui_state.hh"
+#include "new_game_ui.hh"
 
 
 template <typename T, u32 Capacity>
@@ -147,11 +148,29 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalSelectionCursor cursor;
     u32 unk_130;
     UiStateOwner ui;
+    u32 unk_138;
 #if defined(REGION_JP)
-    u8 unk_138[0x3920 - 0x138];
+    NewGameTextTileBuffer<6> healthy_label;
+    NewGameTextTileBuffer<6> unhappy_label;
+    NewGameTextTileBuffer<6> sick_label;
+    NewGameTextTileBuffer<2> spring_label;
+    NewGameTextTileBuffer<2> summer_label;
+    NewGameTextTileBuffer<2> autumn_label;
+    NewGameTextTileBuffer<2> winter_label;
+    NewGameTextTileBuffer<2> age_label;
+    NewGameTextTileBuffer<2> day_label;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    u8 unk_138[0x3EA0 - 0x138];
+    NewGameTextTileBuffer<8> healthy_label;
+    NewGameTextTileBuffer<8> unhappy_label;
+    NewGameTextTileBuffer<8> sick_label;
+    NewGameTextTileBuffer<2> age_label;
+    NewGameTextTileBuffer<2> day_label;
+    NewGameTextTileBuffer<6> spring_label;
+    NewGameTextTileBuffer<6> summer_label;
+    NewGameTextTileBuffer<6> autumn_label;
+    NewGameTextTileBuffer<6> winter_label;
 #endif
+    NewGameTextTileBuffer<12> name_tiles[16];
     FestivalSelectionRecords<FestivalSelectionRow16, 16> rows_3EA0;
     FestivalSelectionRecords<FestivalSelectionRow12, 16> rows_3FA4;
     u32 unk_4068_count;
