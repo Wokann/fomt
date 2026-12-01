@@ -1,3 +1,4 @@
+#pragma implementation "farming_tutorial_scene_base.hh"
 #include "farming_tutorial.hh"
 
 // Native scene callbacks, adjustment entries and ABI tables remain together.
@@ -4970,13 +4971,6 @@ FarmingTutorialScene::~FarmingTutorialScene()
 }
 
 asm_unified(
-    "thumb_func_start _._24FarmingTutorialSceneBase\n"
-    "_._24FarmingTutorialSceneBase:\n"
-    "push {lr}\n"
-    "bl _._6AScene\n"
-    "pop {r0}\n"
-    "bx r0\n"
-
     ".section .rodata\n"
     ".align 2, 0\n"
     ".global __vt_20FarmingTutorialScene.15HardwareContext\n"
@@ -4999,11 +4993,5 @@ asm_unified(
     ".word 0x00000000\n"
     ".word _._20FarmingTutorialScene\n"
     ".word Run__20FarmingTutorialScene\n"
-    ".align 2, 0\n"
-    ".global __vt_24FarmingTutorialSceneBase\n"
-    "__vt_24FarmingTutorialSceneBase:\n"
-    ".word 0x00000000\n"
-    ".word 0x00000000\n"
-    ".word _._24FarmingTutorialSceneBase\n"
-    ".word __pure_virtual\n"
+
 );

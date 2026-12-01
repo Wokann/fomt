@@ -1,6 +1,6 @@
 #ifndef FARMING_TUTORIAL_HH
 #define FARMING_TUTORIAL_HH
-#include "scene.hh"
+#include "farming_tutorial_scene_base.hh"
 
 #include "hardware_context.hh"
 #include "script_engine.hh"
@@ -10,10 +10,6 @@
 #include "farming_tutorial_script.hh"
 
 #pragma interface "farming_tutorial.hh"
-
-// The constructor installs this abstract scene table before either subsystem.
-struct FarmingTutorialSceneBase : AScene {
-};
 
 struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScriptEngine {
     FarmingTutorialScene(SceneTransitionOwner next, MaryFarmingTutorialKind value);
