@@ -28,7 +28,10 @@ enum
 /* svc 00 */ void SoftReset(u32 reset_flags);
 // svc 01 */ void RegisterRamReset(u32 reset_flags);
 // svc 02 */ void Halt(void);
-// svc 03 */ void Stop(void);
+/* svc 03 */ static inline void Stop(void)
+{
+    asm volatile("swi 0x03" : : : "r0", "r1", "r2", "r3", "memory");
+}
 /* svc 04 */ void IntrWait(bool wait_next, fu16 intr_flags);
 // svc 05 */ void VBlankIntrWait(void);
 // svc 06 */ i32  Div(i32 lhs, i32 rhs);
@@ -51,7 +54,12 @@ enum
 // svc 16 */ void Diff8bitUnFilterWram(void const * src, void * dst);
 // svc 17 */ void Diff8bitUnFilterVram(void const * src, void * dst);
 // svc 18 */ void Diff16bitUnFilter(void const * src, void * dst);
-// svc 19 */ void SoundBiasReset(void);
+// BIOS SoundBias receives its reset flag in r0.
+/* svc 19 */ static inline void SoundBiasReset(void)
+{
+    register u32 value asm("r0") = 0;
+    asm volatile("swi 0x19" : "+r" (value) : : "r1", "r2", "r3", "memory");
+}
 // svc 19 */ void SoundBiasSet(void);
 // ...
 

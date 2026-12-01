@@ -75,34 +75,15 @@ void HandleSoftResetKeyInterrupt(void)
     }
 }
 
-asm_unified(
-    ".pushsection .iwram, \"ax\", %progbits\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    "thumb_func_start HandleGamePakInterrupt\n"
-    "HandleGamePakInterrupt:\n"
-    "    push {lr}\n"
-    "    ldr r1, .LGamePakInterruptIme\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    ldr r0, .LGamePakInterruptIe\n"
-    "    movs r2, #0\n"
-    "    strh r2, [r0]\n"
-    "    movs r1, #(REG_DISPCNT >> 19)\n"
-    "    lsls r1, r1, #19\n"
-    "    movs r0, #DISPCNT_FORCED_BLANK\n"
-    "    strh r0, [r1]\n"
-    "    ldr r0, .LGamePakInterruptSound\n"
-    "    strb r2, [r0]\n"
-    "    movs r0, #0\n"
-    "    svc #SVC_SOUNDBIAS\n"
-    "    .LGamePakInterruptStop:\n"
-    "    svc #SVC_STOP\n"
-    "    b .LGamePakInterruptStop\n"
-    "    .align 2, 0\n"
-    ".LGamePakInterruptIme: .word REG_IME\n"
-    ".LGamePakInterruptIe: .word REG_IE\n"
-    ".LGamePakInterruptSound: .word REG_SOUNDCNT_X\n"
-    ".popsection\n"
-    ".thumb\n"
-);
+void HandleGamePakInterrupt(void) __attribute__((section(".iwram")));
+
+void HandleGamePakInterrupt(void)
+{
+    *reinterpret_cast<volatile u8 *>(&REG_IME) = 0;
+    REG_IE = 0;
+    REG_DISPCNT = DISPCNT_FORCED_BLANK;
+    REG_NR52 = 0;
+    SoundBiasReset();
+    while (true)
+        Stop();
+}
