@@ -114,6 +114,9 @@ struct GameMenuSpritePanel : GameMenuPanel {
     void SetCellQuantity(u32 index, u32 quantity) asm("SetSpriteMenuCellQuantity");
     void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetSpriteMenuCellIconFromData");
+    void SetHeaderIcon(IndexedResourceTileUnit const * tiles,
+        IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetSpriteMenuHeaderIconFromData");
+    void ClearHeaderIcon() asm("ClearSpriteMenuHeaderIcon");
     GameMenuPanelState state;
     ObjTileCollectionEntry header_tiles;
     ObjPaletteCollectionEntry header_palette;
