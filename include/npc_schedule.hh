@@ -57,7 +57,7 @@ struct ScheduleInfo
 // Comparators used by the native five-argument STL upper-bound instances.
 struct NpcScheduleTimeCompare
 {
-    bool operator()(u32 const & minute, ScheduleEntry const & entry)
+    bool operator()(u32 minute, ScheduleEntry const & entry)
     {
         return minute < entry.time;
     }
@@ -65,7 +65,7 @@ struct NpcScheduleTimeCompare
 
 struct NpcPathTimeCompare
 {
-    bool operator()(u32 const & minute, PathPointA const & point)
+    bool operator()(u32 minute, PathPointA const & point)
     {
         return minute < point.instant;
     }
