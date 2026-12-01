@@ -16,17 +16,17 @@ StaffCreditsCore::StaffCreditsCore()
 {
     text_buffer.Clear();
 #if defined(REGION_JP)
-    unk_714 = -96;
+    picture_scroll_y = static_cast<u16>(-96);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    unk_714 = 256;
+    picture_scroll_y = 256;
 #endif
-    unk_716 = 0;
-    unk_718 = 0;
-    unk_71C = 0;
-    unk_720 = 0;
-    unk_724 = 0;
-    unk_728 = true;
-    unk_72A = 0;
+    text_scroll_y = 0;
+    previous_text_row_y = 0;
+    text_row_index = 0;
+    phase_counter = 0;
+    picture_scroll_q16 = 0;
+    has_more_credit_rows = true;
+    phase = 0;
     lines = gStaffCreditsLines;
 }
 
@@ -549,59 +549,6 @@ asm_unified(
     ".Ljp_08077530: .word 0x00003DEF\n"
     ".Ljp_08077534: .word 0x00002060\n"
     ".Ljp_08077538: .word 0x00000804\n"
-    "    .global ClearStaffCreditsText\n"
-    "    .thumb_func\n"
-    "ClearStaffCreditsText: @ 0x0807753C\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    sub sp, #4\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r1, .Ljp_0807759C\n"
-    "    movs r2, #0xe0\n"
-    "    lsls r2, r2, #4\n"
-    "    movs r0, #0\n"
-    "    bl FillHardwareDma3\n"
-    "    mov r5, sp\n"
-    "    movs r0, #0x1c\n"
-    "    mov sb, r0\n"
-    "    movs r0, #2\n"
-    "    mov r8, r0\n"
-    "    adds r4, #0x14\n"
-    "    ldr r7, .Ljp_080775A0\n"
-    "    movs r6, #8\n"
-    ".Ljp_08077564:\n"
-    "    mov r0, sb\n"
-    "    strh r0, [r5]\n"
-    "    mov r0, r8\n"
-    "    strh r0, [r5, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0\n"
-    "    bl Clear2DGfxBuffer\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r7, #0\n"
-    "    movs r2, #0xe0\n"
-    "    lsls r2, r2, #3\n"
-    "    bl CopyHardwareDma3\n"
-    "    movs r0, #0xe0\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r7, r7, r0\n"
-    "    subs r6, #1\n"
-    "    cmp r6, #0\n"
-    "    bge .Ljp_08077564\n"
-    "    add sp, #4\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_0807759C: .word 0x06000C00\n"
-    ".Ljp_080775A0: .word 0x06001A00\n"
-    "\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     "    .align 2, 0\n"
     "\n"
@@ -1199,85 +1146,84 @@ asm_unified(
     ".L080779AC: .word 0x00002060\n"
     ".L080779B0: .word 0x00000804\n"
     "\n"
-    "\tthumb_func_start ClearStaffCreditsText\n"
-    "ClearStaffCreditsText: @ 0x080779B4\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sb\n"
-    "\tmov r6, r8\n"
-    "\tpush {r6, r7}\n"
-    "\tsub sp, #4\n"
-    "\tadds r4, r0, #0\n"
-    "\tldr r1, .L08077A14 @ =0x06000C00\n"
-    "\tmovs r2, #0xe0\n"
-    "\tlsls r2, r2, #4\n"
-    "\tmovs r0, #0\n"
-    "\tbl FillHardwareDma3\n"
-    "\tmov r5, sp\n"
-    "\tmovs r0, #0x1c\n"
-    "\tmov sb, r0\n"
-    "\tmovs r0, #2\n"
-    "\tmov r8, r0\n"
-    "\tadds r4, #0x14\n"
-    "\tldr r7, .L08077A18 @ =0x06001A00\n"
-    "\tmovs r6, #8\n"
-    ".L080779DC:\n"
-    "\tmov r0, sb\n"
-    "\tstrh r0, [r5]\n"
-    "\tmov r0, r8\n"
-    "\tstrh r0, [r5, #2]\n"
-    "\tldr r0, [sp]\n"
-    "\tadds r1, r4, #0\n"
-    "\tmovs r2, #0\n"
-    "\tbl Clear2DGfxBuffer\n"
-    "\tadds r0, r4, #0\n"
-    "\tadds r1, r7, #0\n"
-    "\tmovs r2, #0xe0\n"
-    "\tlsls r2, r2, #3\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tmovs r0, #0xe0\n"
-    "\tlsls r0, r0, #3\n"
-    "\tadds r7, r7, r0\n"
-    "\tsubs r6, #1\n"
-    "\tcmp r6, #0\n"
-    "\tbge .L080779DC\n"
-    "\tadd sp, #4\n"
-    "\tpop {r3, r4}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".L08077A14: .word 0x06000C00\n"
-    ".L08077A18: .word 0x06001A00\n"
-    "\n"
 #endif
+    "thumb_func_start ClearStaffCreditsText\n"
+    "ClearStaffCreditsText:\n"
+    "    push {r4, r5, r6, r7, lr}\n"
+    "    mov r7, sb\n"
+    "    mov r6, r8\n"
+    "    push {r6, r7}\n"
+    "    sub sp, #4\n"
+    "    adds r4, r0, #0\n"
+    "    ldr r1, .Lcredits_clear_screen_base\n"
+    "    movs r2, #0xe0\n"
+    "    lsls r2, r2, #4\n"
+    "    movs r0, #0\n"
+    "    bl FillHardwareDma3\n"
+    "    mov r5, sp\n"
+    "    movs r0, #0x1c\n"
+    "    mov sb, r0\n"
+    "    movs r0, #2\n"
+    "    mov r8, r0\n"
+    "    adds r4, #0x14\n"
+    "    ldr r7, .Lcredits_clear_text_base\n"
+    "    movs r6, #8\n"
+    ".Lcredits_clear_row:\n"
+    "    mov r0, sb\n"
+    "    strh r0, [r5]\n"
+    "    mov r0, r8\n"
+    "    strh r0, [r5, #2]\n"
+    "    ldr r0, [sp]\n"
+    "    adds r1, r4, #0\n"
+    "    movs r2, #0\n"
+    "    bl Clear2DGfxBuffer\n"
+    "    adds r0, r4, #0\n"
+    "    adds r1, r7, #0\n"
+    "    movs r2, #0xe0\n"
+    "    lsls r2, r2, #3\n"
+    "    bl CopyHardwareDma3\n"
+    "    movs r0, #0xe0\n"
+    "    lsls r0, r0, #3\n"
+    "    adds r7, r7, r0\n"
+    "    subs r6, #1\n"
+    "    cmp r6, #0\n"
+    "    bge .Lcredits_clear_row\n"
+    "    add sp, #4\n"
+    "    pop {r3, r4}\n"
+    "    mov r8, r3\n"
+    "    mov sb, r4\n"
+    "    pop {r4, r5, r6, r7}\n"
+    "    pop {r0}\n"
+    "    bx r0\n"
+    "    .align 2, 0\n"
+    ".Lcredits_clear_screen_base: .word 0x06000C00\n"
+    ".Lcredits_clear_text_base: .word 0x06001A00\n"
 );
 
 extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
 {
-    u32 tile_row = (core->unk_71C + 11) & 15;
+    u32 tile_row = (core->text_row_index + 11) & 15;
     u8 centered[33];
     core->text_buffer.Clear();
-    if (core->unk_728) {
-        if (core->lines[core->unk_71C]) {
+    if (core->has_more_credit_rows) {
+        if (core->lines[core->text_row_index]) {
             for (i32 i = 0; i < 31; ++i)
                 centered[i] = ' ';
             centered[32] = 0;
             i32 length = 0;
-            while (core->lines[core->unk_71C][length])
+            while (core->lines[core->text_row_index][length])
                 ++length;
             if (length > 0) {
                 i32 start = (28 - length) >> 1;
                 for (i32 i = 0; i < length; ++i)
-                    centered[start + i] = core->lines[core->unk_71C][i];
+                    centered[start + i] = core->lines[core->text_row_index][i];
             }
             core->text_buffer.DrawStringExt(0, 0, reinterpret_cast<char const *>(centered), 0, 1);
         } else {
-            core->unk_728 = false;
+            core->has_more_credit_rows = false;
         }
     }
-    ++core->unk_71C;
+    ++core->text_row_index;
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
         core->text_buffer.TileData(),
         reinterpret_cast<void *>(VRAM + 0xC00 + tile_row * sizeof(core->text_buffer.tiles)),

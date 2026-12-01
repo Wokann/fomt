@@ -41,14 +41,14 @@ struct StaffCreditsCore : HardwareContext {
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
     NewGameTextTileBuffer<28> text_buffer;
-    i16 unk_714;
-    u16 unk_716;
-    u16 unk_718;
-    u32 unk_71C;
-    u32 unk_720;
-    u32 unk_724;
-    bool unk_728;
-    u16 unk_72A;
+    u16 picture_scroll_y;
+    u16 text_scroll_y;
+    u16 previous_text_row_y;
+    i32 text_row_index;
+    i32 phase_counter;
+    i32 picture_scroll_q16;
+    bool has_more_credit_rows;
+    i16 phase;
     char const * const * lines;
 };
 
