@@ -2,6 +2,10 @@
 #include "calendar.hh"
 #include "game_state.hh"
 #include "hardware_blend.hh"
+#include "compression.hh"
+#include "allocation_failure.hh"
+#include "unknown_inlines.hh"
+#include "utility/container_algorithms.hh"
 #include "hardware_display_state.hh"
 
 void * operator new(unsigned long);
@@ -43,206 +47,78 @@ asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
     ".include \"asm/gba.inc\"\n"
-#if defined(REGION_JP)
-    "\n"
-    "    .align 2, 0\n"
-    "\t.global LoadTilemap__17FarmMapScreenCoreUiPCUc\n"
-    "\t.thumb_func\n"
-    "LoadTilemap__17FarmMapScreenCoreUiPCUc:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, r8\n"
-    "\tpush {r7}\n"
-    "\tsub sp, #0x18\n"
-    "\tmov r8, r1\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_0806E876\n"
-    "\tmov r6, sp\n"
-    "\tmovs r4, #0\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r4, [sp, #4]\n"
-    "\tadd r0, sp, #8\n"
-    "\tstr r4, [r0, #4]\n"
-    "\tmovs r0, #0xb0\n"
-    "\tlsls r0, r0, #5\n"
-    "\tbl malloc\n"
-    "\tadds r1, r0, #0\n"
-    "\tcmp r1, #0\n"
-    "\tbne .Ljp_0806E800\n"
-    "\tmovs r0, #0xb0\n"
-    "\tlsls r0, r0, #5\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r1, r0, #0\n"
-    ".Ljp_0806E800:\n"
-    "\tstr r1, [sp]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tmovs r2, #0xb0\n"
-    "\tlsls r2, r2, #5\n"
-    "\tadds r0, r1, r2\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tadd r0, sp, #0x14\n"
-    "\tstrh r4, [r0]\n"
-    "\tadds r3, r0, #0\n"
-    "\tmovs r2, #0xb0\n"
-    "\tlsls r2, r2, #4\n"
-    ".Ljp_0806E816:\n"
-    "\tldrh r0, [r3]\n"
-    "\tstrh r0, [r1]\n"
-    "\tsubs r2, #1\n"
-    "\tadds r1, #2\n"
-    "\tcmp r2, #0\n"
-    "\tbne .Ljp_0806E816\n"
-    "\tstr r1, [r6, #4]\n"
-    "\tldr r1, [sp]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl Unpack\n"
-    "\tldr r3, [sp]\n"
-    "\tmovs r1, #0\n"
-    "\tmov ip, r3\n"
-    "\tmovs r7, #0x1f\n"
-    ".Ljp_0806E834:\n"
-    "\tmovs r2, #0\n"
-    "\tlsrs r0, r1, #5\n"
-    "\tadds r6, r1, #1\n"
-    "\tlsls r5, r0, #1\n"
-    "\tands r1, r7\n"
-    "\tlsls r0, r1, #6\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #0x13\n"
-    "\tadds r4, r0, r1\n"
-    ".Ljp_0806E846:\n"
-    "\tlsrs r0, r2, #5\n"
-    "\tadds r0, r5, r0\n"
-    "\tadd r0, r8\n"
-    "\tlsls r0, r0, #0xb\n"
-    "\tadds r0, r0, r4\n"
-    "\tadds r1, r2, #0\n"
-    "\tands r1, r7\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrh r1, [r3]\n"
-    "\tstrh r1, [r0]\n"
-    "\tadds r3, #2\n"
-    "\tadds r2, #1\n"
-    "\tcmp r2, #0x3f\n"
-    "\tbls .Ljp_0806E846\n"
-    "\tadds r1, r6, #0\n"
-    "\tcmp r1, #0x2b\n"
-    "\tbls .Ljp_0806E834\n"
-    "\tmov r2, ip\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .Ljp_0806E876\n"
-    "\tmov r0, ip\n"
-    "\tbl free\n"
-    ".Ljp_0806E876:\n"
-    "\tadd sp, #0x18\n"
-    "\tpop {r3}\n"
-    "\tmov r8, r3\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\n"
-    "    .align 2, 0\n"
-    "\tthumb_func_start LoadTilemap__17FarmMapScreenCoreUiPCUc\n"
-    "LoadTilemap__17FarmMapScreenCoreUiPCUc: @ 0x0806EB70\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, r8\n"
-    "\tpush {r7}\n"
-    "\tsub sp, #0x18\n"
-    "\tmov r8, r1\n"
-    "\tadds r5, r2, #0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L0806EC1A\n"
-    "\tmov r6, sp\n"
-    "\tmovs r4, #0\n"
-    "\tstr r4, [sp]\n"
-    "\tstr r4, [sp, #4]\n"
-    "\tadd r0, sp, #8\n"
-    "\tstr r4, [r0, #4]\n"
-    "\tmovs r0, #0xb0\n"
-    "\tlsls r0, r0, #5\n"
-    "\tbl malloc\n"
-    "\tadds r1, r0, #0\n"
-    "\tcmp r1, #0\n"
-    "\tbne .L0806EBA4\n"
-    "\tmovs r0, #0xb0\n"
-    "\tlsls r0, r0, #5\n"
-    "\tbl RetryMemoryAllocation\n"
-    "\tadds r1, r0, #0\n"
-    ".L0806EBA4:\n"
-    "\tstr r1, [sp]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tmovs r2, #0xb0\n"
-    "\tlsls r2, r2, #5\n"
-    "\tadds r0, r1, r2\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tadd r0, sp, #0x14\n"
-    "\tstrh r4, [r0]\n"
-    "\tadds r3, r0, #0\n"
-    "\tmovs r2, #0xb0\n"
-    "\tlsls r2, r2, #4\n"
-    ".L0806EBBA:\n"
-    "\tldrh r0, [r3]\n"
-    "\tstrh r0, [r1]\n"
-    "\tsubs r2, #1\n"
-    "\tadds r1, #2\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L0806EBBA\n"
-    "\tstr r1, [r6, #4]\n"
-    "\tldr r1, [sp]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl Unpack\n"
-    "\tldr r3, [sp]\n"
-    "\tmovs r1, #0\n"
-    "\tmov ip, r3\n"
-    "\tmovs r7, #0x1f\n"
-    ".L0806EBD8:\n"
-    "\tmovs r2, #0\n"
-    "\tlsrs r0, r1, #5\n"
-    "\tadds r6, r1, #1\n"
-    "\tlsls r5, r0, #1\n"
-    "\tands r1, r7\n"
-    "\tlsls r0, r1, #6\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #0x13\n"
-    "\tadds r4, r0, r1\n"
-    ".L0806EBEA:\n"
-    "\tlsrs r0, r2, #5\n"
-    "\tadds r0, r5, r0\n"
-    "\tadd r0, r8\n"
-    "\tlsls r0, r0, #0xb\n"
-    "\tadds r0, r0, r4\n"
-    "\tadds r1, r2, #0\n"
-    "\tands r1, r7\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrh r1, [r3]\n"
-    "\tstrh r1, [r0]\n"
-    "\tadds r3, #2\n"
-    "\tadds r2, #1\n"
-    "\tcmp r2, #0x3f\n"
-    "\tbls .L0806EBEA\n"
-    "\tadds r1, r6, #0\n"
-    "\tcmp r1, #0x2b\n"
-    "\tbls .L0806EBD8\n"
-    "\tmov r2, ip\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L0806EC1A\n"
-    "\tmov r0, ip\n"
-    "\tbl free\n"
-    ".L0806EC1A:\n"
-    "\tadd sp, #0x18\n"
-    "\tpop {r3}\n"
-    "\tmov r8, r3\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    "\n"
-#endif
 );
+
+struct FarmMapTilemapAllocator {
+    FarmMapTilemapAllocator() {}
+    FarmMapTilemapAllocator(FarmMapTilemapAllocator const &) {}
+    u16 * Allocate(u32 count) const
+    {
+        if (count == 0)
+            return nullptr;
+        void * storage = malloc(count * sizeof(u16));
+        if (storage == nullptr)
+            storage = RetryMemoryAllocation(count * sizeof(u16));
+        return static_cast<u16 *>(storage);
+    }
+    void Deallocate(u16 * storage) const { free(storage); }
+};
+
+struct FarmMapTilemapAllocation : FarmMapTilemapAllocator {
+    explicit FarmMapTilemapAllocation(FarmMapTilemapAllocator const & value)
+        : FarmMapTilemapAllocator(value), end(nullptr) {}
+    u16 * end;
+};
+
+struct FarmMapTilemapStorage {
+    FarmMapTilemapStorage(u32 count, FarmMapTilemapAllocator const & allocator)
+        : first(nullptr), last(nullptr), allocation(allocator)
+    {
+        first = allocation.Allocate(count);
+        last = first;
+        allocation.end = reinterpret_cast<u16 *>(
+            reinterpret_cast<uptr>(first) + count * sizeof(u16));
+    }
+    ~FarmMapTilemapStorage()
+    {
+        if (first != nullptr)
+            allocation.Deallocate(first);
+    }
+    u16 * first;
+    u16 * last;
+    FarmMapTilemapAllocation allocation;
+};
+
+struct FarmMapTilemapBuffer : FarmMapTilemapStorage {
+    explicit inline FarmMapTilemapBuffer(u32 count);
+    ~FarmMapTilemapBuffer() { destroy_ptrs(first, last); }
+private:
+    inline void Initialize(u32 count, u16 const & value = u16());
+};
+
+inline void FarmMapTilemapBuffer::Initialize(u32 count, u16 const & value)
+{
+    last = fill_n_inl(first, count, value);
+}
+
+inline FarmMapTilemapBuffer::FarmMapTilemapBuffer(u32 count)
+    : FarmMapTilemapStorage(count, FarmMapTilemapAllocator())
+{
+    Initialize(count);
+}
+
+void FarmMapScreenCore::LoadTilemap(u32 screen_block, u8 const * compressed_tilemap)
+{
+    if (compressed_tilemap != nullptr) {
+        FarmMapTilemapBuffer tilemap(64 * 44);
+        Unpack(compressed_tilemap, tilemap.first);
+        u16 const * source = tilemap.first;
+        for (u32 y = 0; y < 44; ++y) {
+            for (u32 x = 0; x < 64; ++x)
+                *GetFarmMapTilemapEntry(screen_block, x, y) = *source++;
+        }
+    }
+}
 
 void FarmMapScreenCore::CopyTilemapRect(u32 screen_block, u32 x, u32 y,
     u32 width, u32 height, u16 const * tilemap)
