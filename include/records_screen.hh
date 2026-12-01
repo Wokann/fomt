@@ -109,18 +109,29 @@ struct ShippingRecordsPage : RecordsScreenPage {
     u8 shipped_count_suffix_tiles[2 * 2 * 32];
 };
 
-// These regional RAM extents come from the actual page allocations. The
-// remaining per-label tile buffers have not yet been assigned field names.
+// The native constructor draws and uploads these seven independent buffers.
+// Each has the same untouched word prefix as the base page's text buffers.
 struct FishingRecordsPage : RecordsScreenPage {
     FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
+
+    NewGameTextTileBuffer<4> name_heading;
 #if defined(REGION_JP)
-    u8 unk_4278[0x4994 - 0x4278];
-#elif defined(REGION_DE)
-    u8 unk_4278[0x4D14 - 0x4278];
+    NewGameTextTileBuffer<10> maximum_size_heading;
+    NewGameTextTileBuffer<4> results_heading;
+    NewGameTextTileBuffer<2> fish_unit;
 #elif defined(REGION_US) || defined(REGION_EU)
-    u8 unk_4278[0x4B94 - 0x4278];
+    NewGameTextTileBuffer<12> maximum_size_heading;
+    NewGameTextTileBuffer<8> results_heading;
+    NewGameTextTileBuffer<4> fish_unit;
+#elif defined(REGION_DE)
+    NewGameTextTileBuffer<14> maximum_size_heading;
+    NewGameTextTileBuffer<10> results_heading;
+    NewGameTextTileBuffer<6> fish_unit;
 #endif
+    NewGameTextTileBuffer<2> meter_unit;
+    NewGameTextTileBuffer<4> centimeter_unit;
+    NewGameTextTileBuffer<2> count_suffix;
 };
 
 struct OtherRecordsPage : RecordsScreenPage {
