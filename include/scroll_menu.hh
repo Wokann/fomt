@@ -96,6 +96,8 @@ typedef SmartPtr<ScrollMenuPage> ScrollMenuPageOwner;
 
 struct ScrollMenuSprite
 {
+    inline ScrollMenuSprite(IndexedResourceProvider * provider, u32 index, i16 x, i16 y);
+
     i16 x;
     i16 y;
     IndexedResourceHandle handle;

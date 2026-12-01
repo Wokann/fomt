@@ -70,6 +70,13 @@ struct NewGameTextTileBuffer {
             x, y, reinterpret_cast<u8 const *>(text), background, foreground);
     }
 
+    void DrawCharacter(i32 x, i32 y, i32 character)
+    {
+        UnkUiSelectionDimensions size(Width, Height);
+        DrawCharacterGlyphTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
+            x, y, character);
+    }
+
     void DrawCharacterExt(i32 x, i32 y, i32 character, i32 background, i32 foreground)
     {
         UnkUiSelectionDimensions size(Width, Height);
