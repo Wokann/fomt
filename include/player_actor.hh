@@ -5,7 +5,7 @@
 #include "fishing.hh"
 
 // Verified player actor interface and payload through the update-state byte.
-// Native construction and action bodies are retained as assembly in player_actor.cc.
+// Unrecovered action bodies are retained as assembly in player_actor.cc.
 // Native allocation and initialization include the trailing bytes through +0xC5.
 // The untouched +0x30 word still has unknown declaration ownership.
 // The player owns this native catch record; this interface only borrows it.
@@ -64,6 +64,10 @@ struct PlayerHeldGraphic
     i32 y_velocity;
     i32 height;
     i32 vertical_velocity;
+
+    PlayerHeldGraphic()
+        : state(0), shadow_visible(0), x_offset(0), y_offset(0),
+          x_velocity(0), y_velocity(0), height(0), vertical_velocity(0) {}
 
     void SetPosition(i32 x, i32 y, i32 z)
     {
@@ -166,13 +170,17 @@ struct PlayerActor : PlayerActorBase {
     u8 tool_charge_level;
     u8 tool_charge_count;
     u8 tool_charge_frames;
-    u8 unk_43[0x60 - 0x43];
+    u8 unk_43;
+    u16 unk_44;
+    u8 unk_46[0x60 - 0x46];
     FishingCatchResult caught_fish;
     u8 unk_78;
     u8 unk_79;
     bool holding_tool;
     u16 unk_7C;
-    u8 unk_7E[0x0A];
+    u8 unk_7E[2];
+    i32 action_move_speed_q16;
+    u8 unk_84[4];
     PlayerHeldGraphic held_graphic;
     u8 unk_A4;
     u8 unk_A5;
@@ -182,7 +190,9 @@ struct PlayerActor : PlayerActorBase {
     bool presented_item_wrapped;
     u8 interacting_animal_index;
     u8 selected_animal_entity_id;
-    u8 unk_B3[0xC0 - 0xB3];
+    u8 unk_B3;
+    u8 unk_B4;
+    u8 unk_B5[0xC0 - 0xB5];
     u8 unk_C0;
     u8 unk_C1;
     u8 update_suspended;

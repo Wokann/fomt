@@ -22,8 +22,8 @@ extern char const gText_Fishing_NoCatch[];
 
 struct FishingCatchResult {
     // The native selector constructs this empty result before choosing a catch.
-    FishingCatchResult()
-        : name(gText_Fishing_NoCatch),
+    explicit FishingCatchResult(char const * empty_name = gText_Fishing_NoCatch)
+        : name(empty_name),
           size(0), item(), power_berry(false), king_fish(false),
           king_fish_record(FISHING_RECORD_COUNT), new_size_record(false) {}
 
