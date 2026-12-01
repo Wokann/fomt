@@ -17,6 +17,7 @@ struct GameSceneWorld;
 struct EntityAuxiliarySprites;
 struct WorldSpriteEffects;
 struct GameSceneIndexedSprite;
+struct GameObjectBase;
 
 // The native palette cache has 22 resource records and 13 retained banks.
 // Keep the remaining record bytes and flags opaque until their users are recovered.
@@ -90,11 +91,13 @@ struct WorldItemLandingGraphic {
 
     void Reset(IndexedResourceProvider * resource, u32 index,
         GameObject * world, Vec2 const & position);
+    inline u32 Reset(IndexedResourceProvider * resource, u32 index,
+        GameObjectBase * world, Vec2 const & position, bool timed);
     bool HasSprite() const { return sprite.Get() != nullptr; }
 
     SmartPtr<GameSceneIndexedSprite> sprite;
     Vec2 position;
-    u8 timed;
+    bool timed;
     u8 remaining_frames;
     u8 flicker_phase;
 };

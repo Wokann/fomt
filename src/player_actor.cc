@@ -20776,7 +20776,7 @@ void FarmingTutorialPlayer::UpdateAction()
             Location location(GetMap(), x, y);
             // Tutorial entities use the tutorial world's extended operations.
             FarmingTutorialWorldBase * world = reinterpret_cast<FarmingTutorialWorldBase *>(game_object);
-            world->vfunc_BC(location, held_graphic_id);
+            world->ShowItemLanding(location, held_graphic_id);
             graphic.visible = 0;
             holding_item = false;
         }
