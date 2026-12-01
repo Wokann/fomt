@@ -66,8 +66,7 @@ struct PlayerSpriteSlots {
     void Push(PlayerSpriteSlot const & slot);
 };
 
-// Only complete lifetime interfaces belong to this implementation unit.
-// The partial PlayerActor interface retains its existing native ABI table.
+// Character and sprite controller lifetimes share this implementation unit.
 #pragma interface "player_actor_lifetimes.hh"
 // The native ordinary-player base adds 29 pure virtual operations to AActorEntity.
 // Its constructor restores the saved actor location. Unknown byte flags retain
@@ -143,8 +142,5 @@ struct PlayerSpriteController : EntitySpriteController {
 };
 
 
-
-typedef void (*PlayerActorVTableEntry)();
-extern "C" PlayerActorVTableEntry const gPlayerActorVTable[];
 
 #endif // PLAYER_ACTOR_LIFETIMES_HH

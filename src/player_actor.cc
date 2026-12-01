@@ -710,139 +710,41 @@ asm_unified(
     "    pop {r1}\n"
     "    bx r1\n"
     "    .align 2, 0\n"
-    ".Lplayer_construct_12: .word gPlayerActorVTable\n"
+    ".Lplayer_construct_12: .word __vt_11PlayerActor\n"
     ".Lplayer_construct_13: .word 0x00001BD8\n"
     ".Lplayer_construct_14: .word gText_NotAvailable\n"
     ".Lplayer_construct_15: .word 0x0000FFFF\n"
-    "    thumb_func_start DestroyPlayerActor\n"
-    "DestroyPlayerActor:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    sub sp, #0xc\n"
-    "    adds r5, r0, #0\n"
-    "    adds r7, r1, #0\n"
-    "    ldr r0, .Lplayer_destroy_17\n"
-    "    str r0, [r5, #0x14]\n"
-    "    ldr r4, [r5, #0x38]\n"
-    "    mov r0, sp\n"
-    "    adds r1, r5, #0\n"
-    "    bl GetLocation__C12AActorEntity\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    bl func_0800EB34\n"
-    "    ldr r0, [r5, #0x38]\n"
-    "    adds r6, r0, #0\n"
-    "    adds r6, #0x54\n"
-    "    adds r0, r6, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Lplayer_destroy_18\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #5\n"
-    "    bhi .Lplayer_destroy_18\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lplayer_destroy_19\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lplayer_destroy_17: .word gPlayerActorVTable\n"
-    ".Lplayer_destroy_19: .word .Lplayer_destroy_20\n"
-    ".Lplayer_destroy_20:\n"
-    "    .word .Lplayer_destroy_18\n"
-    "    .word .Lplayer_destroy_21\n"
-    "    .word .Lplayer_destroy_22\n"
-    "    .word .Lplayer_destroy_23\n"
-    "    .word .Lplayer_destroy_24\n"
-    "    .word .Lplayer_destroy_18\n"
-    ".Lplayer_destroy_21:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    adds r1, r0, #0\n"
-    "    add r0, sp, #8\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C7Article\n"
-    "    cmp r0, #0x35\n"
-    "    bne .Lplayer_destroy_18\n"
-    "    ldr r4, [r5, #0x34]\n"
-    "    ldr r0, .Lplayer_destroy_25\n"
-    "    adds r4, r4, r0\n"
-    "    mov r0, sp\n"
-    "    adds r1, r5, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    movs r2, #6\n"
-    "    bl memcpy\n"
-    "    b .Lplayer_destroy_18\n"
-    "    .align 2, 0\n"
-    ".Lplayer_destroy_25: .word 0x00001CCC\n"
-    ".Lplayer_destroy_22:\n"
-    "    ldr r4, [r5, #0x34]\n"
-    "    ldr r0, .Lplayer_destroy_26\n"
-    "    adds r4, r4, r0\n"
-    "    b .Lplayer_destroy_27\n"
-    "    .align 2, 0\n"
-    ".Lplayer_destroy_26: .word 0x00001C70\n"
-    ".Lplayer_destroy_23:\n"
-    "    ldr r4, [r5, #0x34]\n"
-    "    movs r0, #0x82\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHeldChickenSlot\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetChicken__4CoopUi\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .Lplayer_destroy_18\n"
-    ".Lplayer_destroy_27:\n"
-    "    mov r0, sp\n"
-    "    adds r1, r5, #0\n"
-    "    bl GetLocation__C12AActorEntity\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    bl SetLocation__5ActorRC13ActorLocation\n"
-    "    b .Lplayer_destroy_18\n"
-    ".Lplayer_destroy_24:\n"
-    "    ldr r4, [r5, #0x34]\n"
-    "    movs r0, #0xe5\n"
-    "    lsls r0, r0, #5\n"
-    "    adds r4, r4, r0\n"
-    "    mov r0, sp\n"
-    "    adds r1, r5, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    bl SetLocation__9MoreItemsRC8Location\n"
-    ".Lplayer_destroy_18:\n"
-    "    ldr r0, .Lplayer_destroy_28\n"
-    "    str r0, [r5, #0x14]\n"
-    "    ldr r1, [r5, #0x10]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lplayer_destroy_29\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Lplayer_destroy_29:\n"
-    "    movs r0, #1\n"
-    "    ands r0, r7\n"
-    "    cmp r0, #0\n"
-    "    beq .Lplayer_destroy_30\n"
-    "    adds r0, r5, #0\n"
-    "    bl __builtin_delete\n"
-    ".Lplayer_destroy_30:\n"
-    "    add sp, #0xc\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lplayer_destroy_28: .word __vt_7AEntity\n"
 );
+
+PlayerActor::~PlayerActor()
+{
+    func_0800EB34(*farmer, GetLocation());
+
+    HeldItem const & held = farmer->held_item;
+    if (!IsHeldItemEmpty(&held)) {
+        switch (held.GetKind()) {
+        case HeldItem::KIND_FOOD:
+        case HeldItem::KIND_ACTOR_GRAPHIC:
+            break;
+        case HeldItem::KIND_ARTICLE:
+            if (held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
+                save_image->ball_location = AEntity::GetLocation();
+            break;
+        case HeldItem::KIND_DOG:
+            save_image->dog.SetLocation(GetLocation());
+            break;
+        case HeldItem::KIND_CHICKEN: {
+            Chicken * chicken = save_image->farm.coop.GetChicken(GetHeldChickenSlot(&held));
+            if (chicken != nullptr)
+                chicken->SetLocation(GetLocation());
+            break;
+        }
+        case HeldItem::KIND_BASKET:
+            save_image->more_items.SetLocation(AEntity::GetLocation());
+            break;
+        }
+    }
+}
 
 EntityVisualController * PlayerActor::CreateVisualController()
 {
@@ -933,9 +835,9 @@ static inline void MoveTerrainProbeBoxY(Box & box, i32 step)
 asm_unified(
     "    .align 2, 0\n"
     "\n"
-    "    .global func_08024A64\n"
+    "    .global Update__11PlayerActorRC19EntityUpdateContext\n"
     "    .thumb_func\n"
-    "func_08024A64:\n"
+    "Update__11PlayerActorRC19EntityUpdateContext:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -1383,8 +1285,8 @@ asm_unified(
 asm_unified(
     "    .align 2, 0\n"
     "\n"
-    "    thumb_func_start func_08024CD0\n"
-    "func_08024CD0: @ 0x08024CD0\n"
+    "    thumb_func_start Update__11PlayerActorRC19EntityUpdateContext\n"
+    "Update__11PlayerActorRC19EntityUpdateContext: @ 0x08024CD0\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -3533,9 +3435,9 @@ Product PlayerActor::GetHeldProduct() const
 #if defined(REGION_JP)
 asm_unified(
     "    .align 2, 0\n"
-    "    .global func_080260E0\n"
+    "    .global ObtainMysticBerry__11PlayerActor\n"
     "    .thumb_func\n"
-    "func_080260E0: @ 0x080260E0\n"
+    "ObtainMysticBerry__11PlayerActor: @ 0x080260E0\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -4136,9 +4038,9 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r0}\n"
     "    bx r0\n"
-    "    .global func_080265C4\n"
+    "    .global ObtainPowerBerry__11PlayerActor\n"
     "    .thumb_func\n"
-    "func_080265C4: @ 0x080265C4\n"
+    "ObtainPowerBerry__11PlayerActor: @ 0x080265C4\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -4739,9 +4641,9 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r0}\n"
     "    bx r0\n"
-    "    .global func_08026AA8\n"
+    "    .global BeginHoldingActorGraphic__11PlayerActorUs\n"
     "    .thumb_func\n"
-    "func_08026AA8: @ 0x08026AA8\n"
+    "BeginHoldingActorGraphic__11PlayerActorUs: @ 0x08026AA8\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -6585,9 +6487,9 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r0}\n"
     "    bx r0\n"
-    "    .global func_08027990\n"
+    "    .global TryShipHeldItem__11PlayerActor\n"
     "    .thumb_func\n"
-    "func_08027990: @ 0x08027990\n"
+    "TryShipHeldItem__11PlayerActor: @ 0x08027990\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -7853,9 +7755,9 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r1}\n"
     "    bx r1\n"
-    "    .global func_080283D8\n"
+    "    .global ThrowHeldItem__11PlayerActor\n"
     "    .thumb_func\n"
-    "func_080283D8: @ 0x080283D8\n"
+    "ThrowHeldItem__11PlayerActor: @ 0x080283D8\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -8484,9 +8386,9 @@ asm_unified(
     "    pop {r0}\n"
     "    bx r0\n"
     "    .align 2, 0\n"
-    "    .global func_080288E4\n"
+    "    .global UseHeldItem__11PlayerActor\n"
     "    .thumb_func\n"
-    "func_080288E4: @ 0x080288E4\n"
+    "UseHeldItem__11PlayerActor: @ 0x080288E4\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -9135,8 +9037,8 @@ asm_unified(
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 asm_unified(
     "    .align 2, 0\n"
-    "    thumb_func_start func_0802634C\n"
-    "func_0802634C: @ 0x0802634C\n"
+    "    thumb_func_start ObtainMysticBerry__11PlayerActor\n"
+    "ObtainMysticBerry__11PlayerActor: @ 0x0802634C\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -9738,8 +9640,8 @@ asm_unified(
     "    pop {r0}\n"
     "    bx r0\n"
     "\n"
-    "    thumb_func_start func_08026830\n"
-    "func_08026830: @ 0x08026830\n"
+    "    thumb_func_start ObtainPowerBerry__11PlayerActor\n"
+    "ObtainPowerBerry__11PlayerActor: @ 0x08026830\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -10341,8 +10243,8 @@ asm_unified(
     "    pop {r0}\n"
     "    bx r0\n"
     "\n"
-    "    thumb_func_start func_08026D14\n"
-    "func_08026D14: @ 0x08026D14\n"
+    "    thumb_func_start BeginHoldingActorGraphic__11PlayerActorUs\n"
+    "BeginHoldingActorGraphic__11PlayerActorUs: @ 0x08026D14\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -12187,8 +12089,8 @@ asm_unified(
     "    pop {r0}\n"
     "    bx r0\n"
     "\n"
-    "    thumb_func_start func_08027BFC\n"
-    "func_08027BFC: @ 0x08027BFC\n"
+    "    thumb_func_start TryShipHeldItem__11PlayerActor\n"
+    "TryShipHeldItem__11PlayerActor: @ 0x08027BFC\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -13455,8 +13357,8 @@ asm_unified(
     "    pop {r1}\n"
     "    bx r1\n"
     "\n"
-    "    thumb_func_start func_08028644\n"
-    "func_08028644: @ 0x08028644\n"
+    "    thumb_func_start ThrowHeldItem__11PlayerActor\n"
+    "ThrowHeldItem__11PlayerActor: @ 0x08028644\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -14086,8 +13988,8 @@ asm_unified(
     "    bx r0\n"
     "    .align 2, 0\n"
     "\n"
-    "    thumb_func_start func_08028B50\n"
-    "func_08028B50: @ 0x08028B50\n"
+    "    thumb_func_start UseHeldItem__11PlayerActor\n"
+    "UseHeldItem__11PlayerActor: @ 0x08028B50\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
@@ -19713,6 +19615,15 @@ PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
         slots.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), player->GetGameObject()));
     next_slot = 0;
+}
+
+inline bool PlayerActor::IsHoldingActorGraphic() const
+{
+    u8 const & state = held_graphic.state;
+    bool holding = false;
+    if (state == 1)
+        holding = true;
+    return holding;
 }
 
 void PlayerSpriteController::Update()

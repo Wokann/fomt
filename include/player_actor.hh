@@ -74,10 +74,11 @@ struct PlayerHeldGraphic
 };
 
 #pragma interface "player_actor.hh"
-// Address-only declaration of the native ABI table; calls use PlayerActorBase.
 
 struct PlayerActor : PlayerActorBase {
     PlayerActor(GameObject * world, GameStateSaveImage * save) asm("ConstructPlayerActor");
+    virtual ~PlayerActor() asm("DestroyPlayerActor");
+    virtual void Update(EntityUpdateContext const & context);
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
     virtual void vfunc_10();
@@ -128,9 +129,9 @@ struct PlayerActor : PlayerActorBase {
         MaryFatigueDelta fatigue_delta);
     /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id);
     // Paired player hooks prepare and restore direct script animation control.
-    /* vt+6C */ virtual void PrepareForScriptedAnimation();
-    /* vt+70 */ virtual void RestoreAfterScriptedAnimation();
-    /* vt+74 */ virtual void ShowHoldingTool(MaryItemToolId tool_id);
+    /* vt+6C */ virtual void PrepareForScriptedAnimation() asm("PlayerPrepareForScriptedAnimation");
+    /* vt+70 */ virtual void RestoreAfterScriptedAnimation() asm("PlayerRestoreAfterScriptedAnimation");
+    /* vt+74 */ virtual void ShowHoldingTool(MaryItemToolId tool_id) asm("PlayerShowHoldingTool");
     /* vt+78 */ virtual MaryAnimalSlotIndex GetInteractingAnimalIndex();
     /* vt+7C */ virtual void ObtainMysticBerry();
     /* vt+80 */ virtual void ObtainPowerBerry();
@@ -156,14 +157,7 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_30[4];
     GameStateSaveImage * save_image;
     Farmer * farmer;
-    bool IsHoldingActorGraphic() const
-    {
-        u8 const & state = held_graphic.state;
-        bool holding = false;
-        if (state == 1)
-            holding = true;
-        return holding;
-    }
+    inline bool IsHoldingActorGraphic() const;
 
     u8 action_state;
     u8 unk_3D;
