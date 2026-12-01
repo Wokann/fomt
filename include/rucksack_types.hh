@@ -4,7 +4,7 @@
 #include "prelude.h"
 
 #include "rucksack_item.hh"
-#include <iterator>
+#include "utility/reverse_iterator.hh"
 
 struct Rucksack
 {
@@ -21,8 +21,8 @@ struct Rucksack
         typedef value_type const & const_reference;
         typedef size_t size_type;
         typedef ptrdiff_t difference_type;
-        typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
-        typedef std::reverse_iterator<iterator> reverse_iterator;
+        typedef ReverseIterator<const_iterator> const_reverse_iterator;
+        typedef ReverseIterator<iterator> reverse_iterator;
 
         Slots() : m_size(0) {}
         inline Slots(Slots const & other);

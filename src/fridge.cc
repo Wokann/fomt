@@ -1,6 +1,6 @@
 #include "furniture.hh"
 
-#include <iterator>
+#include "utility/reverse_iterator.hh"
 #include <algorithm>
 
 Fridge::Fridge() {}
@@ -75,12 +75,12 @@ u32 Fridge::GetFirstFreeSlot() const
 
 u32 Fridge::GetLastFreeSlot() const
 {
-    typedef std::reverse_iterator<FoodStack const *> It;
+    typedef ReverseIterator<FoodStack const *> It;
 
     u32 idx = CAPACITY - 1;
 
-    It dummy_a, end(contents);
-    It dummy_b, it(contents + CAPACITY);
+    It end(contents);
+    It it(contents + CAPACITY);
 
     for (; it != end; ++it, --idx)
     {

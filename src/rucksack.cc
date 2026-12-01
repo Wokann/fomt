@@ -76,10 +76,8 @@ u32 Rucksack::GetLastFreeItemSlot() const
 
     u32 idx = items.size() - 1;
 
-    // TODO: those are probably not dummies but rather space for the begin() and end() iterators that got copied
-
-    It dummy_a, end = items.rend();
-    It dummy_b, it = items.rbegin();
+    It end = items.rend();
+    It it = items.rbegin();
 
     for (; it != end; ++it, --idx)
     {
@@ -211,10 +209,8 @@ u32 Rucksack::GetLastFreeToolSlot() const
 
     int idx = tools.size() - 1;
 
-    // TODO: those are probably not dummies but rather space for the begin() and end() iterators that got copied
-
-    It dummy_a, end = tools.rend();
-    It dummy_b, it = tools.rbegin();
+    It end = tools.rend();
+    It it = tools.rbegin();
 
     for (; it != end; ++it, --idx)
     {

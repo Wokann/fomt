@@ -1,6 +1,6 @@
 #include "furniture.hh"
 
-#include <iterator>
+#include "utility/reverse_iterator.hh"
 #include <algorithm>
 
 Shelf::Shelf() {}
@@ -75,12 +75,12 @@ u32 Shelf::GetFirstFreeSlot() const
 
 u32 Shelf::GetLastFreeSlot() const
 {
-    typedef std::reverse_iterator<ArticleStack const *> It;
+    typedef ReverseIterator<ArticleStack const *> It;
 
     u32 idx = CAPACITY - 1;
 
-    It dummy_a, end(contents);
-    It dummy_b, it(contents + CAPACITY);
+    It end(contents);
+    It it(contents + CAPACITY);
 
     for (; it != end; ++it, --idx)
     {
