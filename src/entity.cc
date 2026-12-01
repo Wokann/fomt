@@ -1,6 +1,6 @@
 #include "entity.hh"
 
-AEntity::AEntity(GameObject * game_object, Location const & location)
+AEntity::AEntity(GameObjectBase * game_object, Location const & location)
     : game_object(game_object), location_map(location.map), normal_update_suspended(false), x_q16(location.x << 16), y_q16(location.y << 16)
 {
 }

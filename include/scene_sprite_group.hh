@@ -11,7 +11,7 @@
 // the pending flag; invisible submissions leave it pending.
 struct GameSceneGroupSprite : GameSceneSpriteBase {
     inline GameSceneGroupSprite(IndexedResourceProvider * resource, u32 index,
-        GameObject * world, u32 size_shift, i32 palette_kind);
+        GameObjectBase * world, u32 size_shift, i32 palette_kind);
 
     IndexedResourceGroupResult group;
     u8 upload_pending;
@@ -30,7 +30,7 @@ private:
 #pragma interface "scene_sprite.hh"
 
 inline GameSceneGroupSprite::GameSceneGroupSprite(IndexedResourceProvider * resource,
-    u32 index, GameObject * world, u32 size_shift, i32 palette_kind)
+    u32 index, GameObjectBase * world, u32 size_shift, i32 palette_kind)
     : GameSceneSpriteBase(world, size_shift, palette_kind),
       group(ResolveIndexedResourceGroup(resource, index)), upload_pending(1)
 {

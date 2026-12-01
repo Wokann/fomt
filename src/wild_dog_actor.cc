@@ -112,7 +112,7 @@ static inline void SelectNextWildDogState(WildDogActor * actor)
     Unk_Actor_0809BFE8 * saved = actor->saved_model;
     u32 target = 100;
     if (func_0809C060(*saved) != 0)
-        target = FindNearestWildDogTarget(actor->GetGameObject(), actor->GetMap(),
+        target = FindNearestWildDogTarget(GetGameWorld(*actor), actor->GetMap(),
             actor->GetQ16X() >> 16, actor->GetQ16Y() >> 16);
     else
         actor->RequestSound(0xAA);
@@ -141,7 +141,7 @@ void WildDogState2::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     Unk_Actor_0809BFE8 * saved = actor->saved_model;
     WildDogChaseState & state = saved->chase;
-    GameObject * world = actor->GetGameObject();
+    GameObject * world = GetGameWorld(*actor);
     u32 attempts = state.attempts_remaining;
     u32 remaining = state.frames_remaining;
     if (remaining != 0) {
@@ -194,7 +194,7 @@ void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
         --remaining;
     if (remaining == 0) {
         if (state.attacking != 0) {
-            GameObject * world = actor->GetGameObject();
+            GameObject * world = GetGameWorld(*actor);
             u32 map = actor->GetMap();
             i32 x = actor->GetQ16X() >> 16;
             i32 y = actor->GetQ16Y() >> 16;
@@ -227,7 +227,7 @@ u32 WildDogState3::GetMotion(WildDogActor const * actor) const
 void WildDogState4::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     AnimalReactionPayload & state = actor->saved_model->reaction;
-    GameObject & world = *actor->GetGameObject();
+    GameObject & world = *GetGameWorld(*actor);
     u32 remaining = state.bits.frames_remaining;
     if (remaining != 0)
         --remaining;
@@ -300,7 +300,7 @@ void WildDogActor::PauseMovement(u32 frames)
 
 void WildDogActor::Update(EntityUpdateContext const & context)
 {
-    GameObject * world = GetGameObject();
+    GameObject * world = GetGameWorld(*this);
     if (context.minute_advanced && GetMap() != MAP_FARM) {
         GameStateClock const * clock = world->GetClock();
         if (clock->calendar.time.clock_hour == 20 && clock->calendar.time.clock_minute == 0

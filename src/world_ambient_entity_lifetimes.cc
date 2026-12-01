@@ -187,7 +187,7 @@ inline WorldAmbientSpriteController::WorldAmbientSpriteController(
     WorldAmbientEntity * owner, GameStateActorRecord * saved)
     : EntityVisualController(owner), sprites()
 {
-    GameObject * world = owner->GetGameObject();
+    GameObject * world = GetGameWorld(*owner);
     for (u32 i = 0; i < WorldAmbientSpriteOwners::CAPACITY; ++i) {
         GameStateActorRecord & record = saved[i];
         switch (record.kind) {
@@ -235,7 +235,7 @@ inline WorldAmbientSpriteController::WorldAmbientSpriteController(
 inline WorldAmbientSpriteController::WorldAmbientSpriteController(WorldAmbientEntity * owner)
     : EntityVisualController(owner), sprites()
 {
-    GameObject * world = owner->GetGameObject();
+    GameObject * world = GetGameWorld(*owner);
     u32 hour = world->GetClock()->calendar.time.clock_hour;
     u8 nighttime = hour - 6 > 11;
     PopulateWorldAmbientSprites(this, world,

@@ -6411,7 +6411,7 @@ extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state
     entry += index;
     if (entry->kind != HARVEST_SPRITE_TARGET_NONE)
         return false;
-    GameObject * world = state->game_object;
+    GameObject * world = GetGameWorld(*state);
     HarvestSpriteWorkTarget target = SelectHarvestSpriteWorkTarget(state->farm,
         world, state->AEntity::GetLocation(),
         state->harvest_sprite->GetCurrentTask(), state->entries);
@@ -7280,7 +7280,7 @@ extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state)
     if (state->unk_41) {
         assigned = false;
     } else {
-        GameObject * world = state->game_object;
+        GameObject * world = GetGameWorld(*state);
         HarvestSpriteWorkTarget target = SelectHarvestSpriteWorkTarget(
             state->farm, world, state->AEntity::GetLocation(),
             state->harvest_sprite->GetCurrentTask(), state->entries);
@@ -10252,7 +10252,7 @@ asm_unified(
 
 extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state)
 {
-    GameTime const & time = state->game_object->GetClock()->calendar.time;
+    GameTime const & time = GetGameWorld(*state)->GetClock()->calendar.time;
     u32 hour = time.clock_hour;
     bool returning;
     if (hour <= 5 || (hour - 6) * 60 + time.clock_minute >= 15 * 60 + 1 + state->entry_index) {

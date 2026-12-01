@@ -28,7 +28,7 @@ extern "C" EntityEventScrollingSpriteType const gEntityEventScrollingSpriteTypes
     { 2, 5, 240, 0, 0 },
 };
 
-CoopEggEntity::CoopEggEntity(GameObject * world, Location const & location)
+CoopEggEntity::CoopEggEntity(GameObjectBase * world, Location const & location)
     : AEntity(world, location)
 {
 }
@@ -1730,7 +1730,7 @@ asm_unified(
 
 extern "C" void CreateControllerNewYearSunriseEffect(EntityEventEffectController & controller)
 {
-    controller.sunrise = new NewYearSunriseEffectState(controller.entity->GetGameObject());
+    controller.sunrise = new NewYearSunriseEffectState(GetGameWorld(*controller.entity));
 }
 
 extern "C" void PlayControllerNewYearSunriseEffect(EntityEventEffectController & controller)

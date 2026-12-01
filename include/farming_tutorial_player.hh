@@ -74,7 +74,7 @@ struct FarmingTutorialPlayerSpriteController : EntitySpriteController {
 };
 
 struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
-    FarmingTutorialPlayer(GameObject * world);
+    FarmingTutorialPlayer(FarmingTutorialWorldBase * world);
 
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
@@ -100,7 +100,7 @@ struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
 };
 
 EXTERN_C
-FarmingTutorialPlayer * CreateFarmingTutorialPlayer(GameObject * world);
+FarmingTutorialPlayer * CreateFarmingTutorialPlayer(FarmingTutorialWorldBase * world);
 EXTERN_C_END
 
 

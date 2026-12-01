@@ -67,7 +67,7 @@ struct EntitySpriteController : EntityVisualController {
 
 struct AActorEntity : public AEntity
 {
-    AActorEntity(GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 arg_3);
+    AActorEntity(GameObjectBase * game_object, ActorLocation const & location, u32 arg_2, u32 arg_3);
     virtual ~AActorEntity() {}
 
     virtual Box GetBox() const;

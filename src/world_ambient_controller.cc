@@ -13,7 +13,7 @@ inline WorldAmbientSpriteController::SpriteOwner * WorldAmbientSpriteController:
 
 void WorldAmbientSpriteController::Draw(EntityDrawContext const & context)
 {
-    GameObject * world = entity->GetGameObject();
+    GameObject * world = GetGameWorld(*entity);
     WorldSpriteDrawBuffer * buffer = context.buffer;
     HardwareDmaQueue * queue = context.queue;
     SpriteOwner * first = Data();

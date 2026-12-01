@@ -2,6 +2,8 @@
 #include <iterator>
 #include "hardware_dma_queue.hh"
 #include "farming_tutorial_world.hh"
+#include "farming_tutorial_player.hh"
+#include "world_prop_entities.hh"
 #include "scene_sprite_indexed.hh"
 #include "world_sprite_effects.hh"
 #include "entity_auxiliary_sprites.hh"
@@ -1047,159 +1049,46 @@ void FarmingTutorialWorld::ChangeMap(Location const & location)
     }
 }
 
-asm_unified(
-    "thumb_func_start vfunc_38__20FarmingTutorialWorldUi\n"
-    "vfunc_38__20FarmingTutorialWorldUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0x14\n"
-    "adds r7, r0, #0\n"
-    "mov sb, r1\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "mov r2, sb\n"
-    "lsls r0, r2, #2\n"
-    "adds r4, r1, r0\n"
-    "ldr r1, [r4]\n"
-    "cmp r1, #0\n"
-    "beq .Lfarming_tutorial_world_0ade\n"
-    "ldr r0, [r1, #0x14]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    ".Lfarming_tutorial_world_0ade:\n"
-    "movs r5, #0\n"
-    "mov r0, sb\n"
-    "subs r0, #0x5e\n"
-    "cmp r0, #5\n"
-    "bhi .Lfarming_tutorial_world_0bbe\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lfarming_tutorial_world_0af4\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0af4: .word .Lfarming_tutorial_world_0af8\n"
-    ".Lfarming_tutorial_world_0af8:\n"
-    ".word .Lfarming_tutorial_world_0b10\n"
-    ".word .Lfarming_tutorial_world_0b18\n"
-    ".word .Lfarming_tutorial_world_0b18\n"
-    ".word .Lfarming_tutorial_world_0b18\n"
-    ".word .Lfarming_tutorial_world_0b80\n"
-    ".word .Lfarming_tutorial_world_0b80\n"
-    ".Lfarming_tutorial_world_0b10:\n"
-    "adds r0, r7, #0\n"
-    "bl CreateFarmingTutorialPlayer\n"
-    "b .Lfarming_tutorial_world_0bbc\n"
-    ".Lfarming_tutorial_world_0b18:\n"
-    "movs r0, #0x30\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "add r1, sp, #0xc\n"
-    "movs r4, #0x8d\n"
-    "lsls r4, r4, #2\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "ldrh r2, [r1]\n"
-    "ldr r3, .Lfarming_tutorial_world_0b78\n"
-    "adds r0, r3, #0\n"
-    "ands r0, r2\n"
-    "orrs r0, r4\n"
-    "strh r0, [r1]\n"
-    "movs r6, #0\n"
-    "ldrb r4, [r1, #1]\n"
-    "movs r2, #3\n"
-    "adds r0, r2, #0\n"
-    "ands r0, r4\n"
-    "strb r0, [r1, #1]\n"
-    "ldrh r4, [r1, #2]\n"
-    "adds r0, r3, #0\n"
-    "ands r0, r4\n"
-    "strh r0, [r1, #2]\n"
-    "ldrb r0, [r1, #3]\n"
-    "ands r2, r0\n"
-    "strb r2, [r1, #3]\n"
-    "ldrh r0, [r1, #4]\n"
-    "ands r3, r0\n"
-    "strh r3, [r1, #4]\n"
-    "add r4, sp, #4\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "strb r6, [r4, #6]\n"
-    "mov r2, r8\n"
-    "str r2, [sp]\n"
-    "adds r0, r5, #0\n"
-    "adds r1, r7, #0\n"
-    "add r2, sp, #4\n"
-    "movs r3, #2\n"
-    "bl __12AActorEntityP10GameObjectRC13ActorLocationUiUi\n"
-    "ldr r0, .Lfarming_tutorial_world_0b7c\n"
-    "str r0, [r5, #0x14]\n"
-    "b .Lfarming_tutorial_world_0bbe\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0b78: .word 0xfffffc00\n"
-    ".Lfarming_tutorial_world_0b7c: .word __vt_20FarmingTutorialActor\n"
-    ".Lfarming_tutorial_world_0b80:\n"
-    "movs r0, #0x18\n"
-    "bl __builtin_new\n"
-    "add r2, sp, #4\n"
-    "movs r5, #0x8d\n"
-    "lsls r5, r5, #2\n"
-    "ldrh r3, [r2]\n"
-    "ldr r4, .Lfarming_tutorial_world_0be8\n"
-    "adds r1, r4, #0\n"
-    "ands r1, r3\n"
-    "orrs r1, r5\n"
-    "strh r1, [r2]\n"
-    "ldrb r5, [r2, #1]\n"
-    "movs r3, #3\n"
-    "adds r1, r3, #0\n"
-    "ands r1, r5\n"
-    "strb r1, [r2, #1]\n"
-    "ldrh r5, [r2, #2]\n"
-    "adds r1, r4, #0\n"
-    "ands r1, r5\n"
-    "strh r1, [r2, #2]\n"
-    "ldrb r1, [r2, #3]\n"
-    "ands r3, r1\n"
-    "strb r3, [r2, #3]\n"
-    "ldrh r1, [r2, #4]\n"
-    "ands r4, r1\n"
-    "strh r4, [r2, #4]\n"
-    "adds r1, r7, #0\n"
-    "bl __13CoopEggEntityP10GameObjectRC8Location\n"
-    ".Lfarming_tutorial_world_0bbc:\n"
-    "adds r5, r0, #0\n"
-    ".Lfarming_tutorial_world_0bbe:\n"
-    "cmp r5, #0\n"
-    "beq .Lfarming_tutorial_world_0bd8\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #8\n"
-    "mov r2, sb\n"
-    "lsls r1, r2, #2\n"
-    "adds r0, r0, r1\n"
-    "str r5, [r0]\n"
-    "ldr r0, [r5, #0x14]\n"
-    "ldr r1, [r0, #0x10]\n"
-    "adds r0, r5, #0\n"
-    "bl _call_via_r1\n"
-    ".Lfarming_tutorial_world_0bd8:\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0be8: .word 0xfffffc00\n"
-);
+inline FarmingTutorialActor::FarmingTutorialActor(FarmingTutorialWorldBase * world)
+    : AActorEntity(world, ActorLocation(Location(MAP_NONE, 0, 0), FACING_DOWN), 2, 0)
+{
+}
+
+void FarmingTutorialWorld::vfunc_38(u32 entity_id)
+{
+    enum {
+        ENTITY_TUTORIAL_EGG_SLOT_1 = 98,
+        ENTITY_TUTORIAL_EGG_SLOT_2 = 99,
+    };
+    AEntity ** entry = data.entities;
+    std::advance(entry, entity_id);
+    if (*entry != nullptr) {
+        delete *entry;
+        *entry = nullptr;
+    }
+
+    AEntity * entity = nullptr;
+    switch (entity_id) {
+    case ENTITY_TUTORIAL_PLAYER:
+        entity = CreateFarmingTutorialPlayer(this);
+        break;
+    case ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_1:
+    case ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_2:
+    case ENTITY_TUTORIAL_YOUNG_ANIMAL:
+        entity = new FarmingTutorialActor(this);
+        break;
+    case ENTITY_TUTORIAL_EGG_SLOT_1:
+    case ENTITY_TUTORIAL_EGG_SLOT_2:
+        entity = new CoopEggEntity(this, Location(MAP_NONE, 0, 0));
+        break;
+    }
+    if (entity) {
+        AEntity ** entry = data.entities;
+        std::advance(entry, entity_id);
+        *entry = entity;
+        entity->vfunc_10();
+    }
+}
 
 u32 FarmingTutorialWorld::vfunc_48(i32 kind)
 {

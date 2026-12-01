@@ -3569,7 +3569,7 @@ void DogActor::DropBall()
         i32 y = GetQ16Y();
         i32 distance = 8;
         u32 map = GetMap();
-        GameObject * world = game_object;
+        GameObject * world = GetGameWorld(*this);
         if (map != world->vfunc_14() && map != MAP_FARM)
             distance = 0;
         MapTerrainView const & terrain = world->GetMapTerrain(map);
@@ -3744,7 +3744,7 @@ static inline bool IsOutdoorAnimalMap(i32 map)
 
 void HorseActor::Update(EntityUpdateContext const & context)
 {
-    GameObject & world = *game_object;
+    GameObject & world = *GetGameWorld(*this);
     if (!rider_mounted) {
         Horse * saved = horse;
         Horse::GrowthStage growth = saved->GetGrowthStage();
@@ -4172,7 +4172,7 @@ void ChickenActor::UpdateWhileSuspended(EntityUpdateContext const & context)
 void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
 {
     Chicken * saved = livestock;
-    GameObject & world = *game_object;
+    GameObject & world = *GetGameWorld(*this);
     u32 map = GetMap();
     if (map == MAP_FARM && context.minute_advanced) {
         u32 previous = saved->GetCurrentOutdoorMinutes();
@@ -4285,7 +4285,7 @@ void ChickenActor::SetBehavior(u32 behavior, u32 direction)
         i32 effect = -1;
         u32 sleeping_behavior = livestock->GetGrowthStage() == Chicken::STAGE_0 ? 0 : 3;
         if (behavior == sleeping_behavior) {
-            u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+            u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
             if (hour < 6 || hour > 20)
                 effect = 8;
         }
@@ -4422,7 +4422,7 @@ EntityVisualController * ChickenActor::CreateVisualController()
         GetChickenAuxRenderProfile(growth), GetChickenEffectOffsetKind(growth), 0, false);
     u32 sleeping_behavior = livestock->GetGrowthStage() == Chicken::STAGE_0 ? 0 : 3;
     if (last_behavior == sleeping_behavior) {
-        u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+        u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
         if (hour < 6 || hour > 20) {
             StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
         }
@@ -4457,7 +4457,7 @@ void CowActor::PauseMovement(u32 frames)
 
 void CowActor::Update(EntityUpdateContext const & context)
 {
-    GameObject & world = *game_object;
+    GameObject & world = *GetGameWorld(*this);
     Cow * saved = livestock;
     u32 map = GetMap();
     if (map == MAP_FARM && context.minute_advanced) {
@@ -4900,7 +4900,7 @@ void SheepActor::PauseMovement(u32 frames)
 
 void SheepActor::Update(EntityUpdateContext const & context)
 {
-    GameObject & world = *game_object;
+    GameObject & world = *GetGameWorld(*this);
     Sheep * saved = livestock;
     u32 map = GetMap();
     if (map == MAP_FARM && context.minute_advanced) {

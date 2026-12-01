@@ -38,7 +38,7 @@ struct AEntity;
 
 struct AEntity
 {
-    AEntity(GameObject * game_object, Location const & location);
+    AEntity(GameObjectBase * game_object, Location const & location);
 
     /* vt+08 */ virtual ~AEntity() {}
     /* vt+0C */ virtual Box GetBox() const;
@@ -63,9 +63,9 @@ struct AEntity
     void SetLocation(Location const & location) { SetLocation(location.map, location.x, location.y); }
     u32 GetMap() const { return location_map; }
     void PutOutOfTown() { SetMap(MAP_NONE); }
-    GameObject * GetGameObject() const { return game_object; }
+    GameObjectBase * GetGameObject() const { return game_object; }
 
-    /* +00 */ GameObject * game_object;
+    /* +00 */ GameObjectBase * game_object;
     /* +04 */ u16 location_map;
     /* +06 */ bool normal_update_suspended;
     /* +08 */ i32 x_q16;
@@ -74,5 +74,11 @@ struct AEntity
     /* +14 */ // vtable
 };
 
+
+// Persistent actors can use the additional world operations.
+static inline GameObject * GetGameWorld(AEntity const & entity)
+{
+    return static_cast<GameObject *>(entity.GetGameObject());
+}
 
 #endif // ENTITY_HH

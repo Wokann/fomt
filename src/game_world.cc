@@ -5741,7 +5741,7 @@ asm_unified(
     "    bl __builtin_new\n"
     "    adds r1, r6, #0\n"
     "    adds r2, r4, #0\n"
-    "    bl __13CoopEggEntityP10GameObjectRC8Location\n"
+    "    bl __13CoopEggEntityP14GameObjectBaseRC8Location\n"
     "    bl .LuseCreatedEntity\n"
     "    .align 2, 0\n"
     ".L0801ACC4: .word 0x00001038\n"

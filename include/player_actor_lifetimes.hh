@@ -110,12 +110,14 @@ struct PlayerActorBase : AActorEntity {
 };
 
 
+struct FarmingTutorialWorldBase;
+
 #pragma interface "player_actor_lifetimes.hh"
 
 // The tutorial script VM addresses these five operations on entity 94.
 // Its ordinary player counterpart has a different, larger virtual interface.
 struct FarmingTutorialPlayerBase : AActorEntity {
-    FarmingTutorialPlayerBase(GameObject * world);
+    FarmingTutorialPlayerBase(FarmingTutorialWorldBase * world);
 
     /* vt+3C */ virtual bool IsActionActive() const = 0;
     /* vt+40 */ virtual void ShowHoldingTool(MaryItemToolId tool_id) = 0;

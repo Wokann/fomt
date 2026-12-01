@@ -39,7 +39,7 @@ extern "C" u32 GetActorAnimationDuration(IndexedResourceProvider * resource, u32
     return duration;
 }
 
-AActorEntity::AActorEntity(GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 anim_id)
+AActorEntity::AActorEntity(GameObjectBase * game_object, ActorLocation const & location, u32 arg_2, u32 anim_id)
     : AEntity(game_object, location), x_speed_q16(0), y_speed_q16(0), facing(location.facing), unk_21(arg_2)
 {
     SetAnim(anim_id);
@@ -92,7 +92,7 @@ void AActorEntity::ApplyWorldMovement()
     if (x_speed_q16 == 0 && y_speed_q16 == 0)
         return;
 
-    GameObject * go = game_object;
+    GameObjectBase * go = game_object;
 
     fu16 map = location_map;
 
@@ -305,7 +305,7 @@ void EntitySpriteController::Update()
 void EntitySpriteController::Draw(EntityDrawContext const & context)
 {
     AActorEntity * actor = static_cast<AActorEntity *>(entity);
-    GameObject * world = actor->GetGameObject();
+    GameObjectBase * world = actor->GetGameObject();
     i32 x = (actor->GetQ16X() >> 16) - context.camera_x;
     i32 y = (actor->GetQ16Y() >> 16) - context.camera_y;
     u32 sort_key = 0x8000 - (actor->GetQ16Y() >> 16);

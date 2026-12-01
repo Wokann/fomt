@@ -3892,7 +3892,7 @@ EC bool IsNpcScheduleTransitionDue(ANpcEntity & self)
                     ScheduleEntry const * entry = &schedule->time_entries[self.unk_3D];
                     PathInfo const * path = entry->path;
                     if (path != nullptr) {
-                        GameTime const & time = self.game_object->GetClock()->calendar.time;
+                        GameTime const & time = GetGameWorld(self)->GetClock()->calendar.time;
                         i32 hour = time.clock_hour - 6;
                         if (hour < 0)
                             hour += 24;
@@ -4009,7 +4009,7 @@ EC void RefreshPopuriNpcAnimations(ANpcEntity & self)
         } else {
             Child const * child = npcs.GetChild();
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
-                if (IsChildScheduleOutsideFarmhouse(game, self.game_object->GetClock()->calendar.time)) {
+                if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_POPURI_WITH_NEWBORN;
                     walk = ANIMATION_ID_0587;
                 }
@@ -4180,7 +4180,7 @@ EC void RefreshMaryNpcAnimations(ANpcEntity & self)
         } else {
             Child const * child = npcs.GetChild();
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
-                if (IsChildScheduleOutsideFarmhouse(game, self.game_object->GetClock()->calendar.time)) {
+                if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_MARY_WITH_NEWBORN;
                     walk = ANIMATION_ID_2099;
                 }
@@ -4319,7 +4319,7 @@ EC void RefreshKarenNpcAnimations(ANpcEntity & self)
         } else {
             Child const * child = npcs.GetChild();
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
-                if (IsChildScheduleOutsideFarmhouse(game, self.game_object->GetClock()->calendar.time)) {
+                if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_KAREN_WITH_NEWBORN;
                     walk = ANIMATION_ID_1713;
                 }
@@ -4378,7 +4378,7 @@ EC void RefreshElliNpcAnimations(ANpcEntity & self)
         } else {
             Child const * child = npcs.GetChild();
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
-                if (IsChildScheduleOutsideFarmhouse(game, self.game_object->GetClock()->calendar.time)) {
+                if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_ELLI_WITH_NEWBORN;
                     walk = ANIMATION_ID_2200;
                 }
@@ -4504,7 +4504,7 @@ EC void RefreshAnnNpcAnimations(ANpcEntity & self)
         } else {
             Child const * child = npcs.GetChild();
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
-                if (IsChildScheduleOutsideFarmhouse(game, self.game_object->GetClock()->calendar.time)) {
+                if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_ANN_WITH_NEWBORN;
                     walk = ANIMATION_ID_1998;
                 }
@@ -4606,7 +4606,7 @@ void ZackNpcActor::Update(EntityUpdateContext const & context)
         i32 x = GetQ16X() >> 16;
         i32 y = GetQ16Y() >> 16;
         if (x == 244 && y == 171)
-            game_object->vfunc_114();
+            GetGameWorld(*this)->vfunc_114();
     }
 }
 
@@ -4620,7 +4620,7 @@ void ZackNpcActor::UpdateSchedule(i32 refresh_kind)
         i32 x = GetQ16X() >> 16;
         i32 y = GetQ16Y() >> 16;
         if (x == 244 && y == 171)
-            game_object->vfunc_114();
+            GetGameWorld(*this)->vfunc_114();
     }
 }
 

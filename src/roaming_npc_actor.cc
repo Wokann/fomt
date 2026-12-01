@@ -187,7 +187,7 @@ void RoamingNpcActor::ClearAvoidanceBox()
 
 void RoamingNpcActor::Update(EntityUpdateContext const & context)
 {
-    GameObject * world = game_object;
+    GameObject * world = GetGameWorld(*this);
     u32 map = GetMap();
     if (world->vfunc_14() == map) {
         MapTerrainView const & terrain = world->GetMapTerrain(map);
@@ -268,7 +268,7 @@ static inline u32 SelectRoamingBehaviorDuration(ActorBehaviorTiming const & timi
 
 u32 SouthTownRoamingNpc1::SelectNextBehavior()
 {
-    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
@@ -293,7 +293,7 @@ EntityVisualController * SouthTownRoamingNpc1::CreateVisualController()
 
 void SouthTownRoamingNpc1::ResetLocation()
 {
-    GameStateClock const & clock = *game_object->GetClock();
+    GameStateClock const & clock = *GetGameWorld(*this)->GetClock();
     u32 hour = clock.calendar.time.clock_hour;
     if (hour - 6 <= 9) {
         GameWeekday weekday = clock.calendar.GetWeekday();
@@ -328,7 +328,7 @@ i32 SouthTownRoamingNpc1::GetBehaviorSpeed(u32 behavior) const
 
 u32 SouthTownRoamingNpc2::SelectNextBehavior()
 {
-    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
@@ -353,7 +353,7 @@ EntityVisualController * SouthTownRoamingNpc2::CreateVisualController()
 
 void SouthTownRoamingNpc2::ResetLocation()
 {
-    GameStateClock const & clock = *game_object->GetClock();
+    GameStateClock const & clock = *GetGameWorld(*this)->GetClock();
     u32 hour = clock.calendar.time.clock_hour;
     if (hour - 6 <= 9) {
         GameWeekday weekday = clock.calendar.GetWeekday();
@@ -388,7 +388,7 @@ i32 SouthTownRoamingNpc2::GetBehaviorSpeed(u32 behavior) const
 
 u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
 {
-    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;

@@ -66,8 +66,7 @@ struct FarmingTutorialWorldBase : GameObjectBase {
 
 // Tutorial livestock use the ordinary actor state and a dedicated visual setup.
 struct FarmingTutorialActor : AActorEntity {
-    // Construction is still inlined in FarmingTutorialWorld::vfunc_38.
-    explicit FarmingTutorialActor(GameObject * game_object);
+    explicit FarmingTutorialActor(FarmingTutorialWorldBase * world);
 
     virtual EntityVisualController * CreateVisualController()
     {

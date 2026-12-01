@@ -2967,7 +2967,7 @@ void PlayerActor::CycleRucksackWhileHolding(bool front)
     if (cycles != 0) {
         action_state = 0x13;
         HideHeldGraphic();
-        FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
 }
 
@@ -2981,7 +2981,7 @@ void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
     if (cycles != 0) {
         RefreshHeldItemGraphic();
         action_state = 0x14;
-        FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
 }
 
@@ -2995,7 +2995,7 @@ void PlayerActor::StoreHeldItemInRucksack()
             ::ClearHeldItem(&farmer->held_item);
             action_state = 0x12;
             HideHeldGraphic();
-            FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+            FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         } else {
             action_state = 4;
         }
@@ -3025,7 +3025,7 @@ bool PlayerActor::IsSelectedToolCursed() const
 void PlayerActor::CycleSelectedTool(bool front)
 {
     if (IsSelectedToolCursed()) {
-        FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_INCORRECT_ANSWER);
+        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_INCORRECT_ANSWER);
         action_state = 0;
     } else {
         u32 cycles;
@@ -3037,7 +3037,7 @@ void PlayerActor::CycleSelectedTool(bool front)
             action_state = 0x15;
             unk_3D = 20;
             ShowSelectedToolGraphic();
-            FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
+            FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
         }
     }
 }
@@ -3105,7 +3105,7 @@ extern "C" void GivePlayerMineItem(PlayerActor * player, u32 item_code)
         break;
     case MINE_ITEM_TELEPORT_STONE:
         GivePlayerTool(player, Tool(ITEM_TOOL_TELEPORT_STONE));
-        FindActorSoundPlayer(player->game_object->GetSongPlayerPool())->Start(AUDIO_SFX_ITEM_OBTAINED);
+        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_ITEM_OBTAINED);
         break;
     case MINE_ITEM_MONEY:
         GivePlayerMoney(player, rand() % 16 + 5);
@@ -3204,7 +3204,7 @@ void PlayerActor::PickUpDog()
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpChicken(u8 slot)
@@ -3226,7 +3226,7 @@ void PlayerActor::PickUpChicken(u8 slot)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpBasket()
@@ -3248,7 +3248,7 @@ void PlayerActor::PickUpBasket()
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpActorGraphic(u16 graphic_index)
@@ -3270,7 +3270,7 @@ void PlayerActor::PickUpActorGraphic(u16 graphic_index)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
@@ -3306,7 +3306,7 @@ void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 
@@ -19378,27 +19378,27 @@ void UpdatePlayerPedometer(PlayerActor const & player)
     if (previous != player.farmer->GetStepCount()) {
         switch (player.farmer->GetStepCount()) {
         case 10000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0822_AchievementEvent_Pedometer_10000Steps, 0), 1);
             break;
         case 100000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0823_AchievementEvent_Pedometer_100000Steps, 0), 1);
             break;
         case 1000000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0824_AchievementEvent_Pedometer_1000000Steps, 0), 1);
             break;
         case 10000000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0825_AchievementEvent_Pedometer_10000000Steps, 0), 1);
             break;
         case 100000000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0826_AchievementEvent_Pedometer_100000000Steps, 0), 1);
             break;
         case 1000000000:
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0827_AchievementEvent_Pedometer_1000000000Steps, 0), 1);
             break;
         }
@@ -19422,7 +19422,7 @@ static inline FieldRenderTileAttributes const * GetTerrainTile(
 
 bool IsActorTerrainBlocked(AActorEntity const & actor)
 {
-    GameObject * world = actor.game_object;
+    GameObject * world = GetGameWorld(actor);
     u32 map = actor.location_map;
     MapTerrainView const & terrain = world->GetMapTerrain(map);
     Box box_value = UnkMapBox(actor.GetBox());
@@ -19453,14 +19453,14 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
         && player.save_image->event_state.harvest_goddess_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
-        player.game_object->QueueScript(GameSceneScriptRequest(
+        GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
             EventScript_0816_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
     }
     if (player.save_image->mine_floor.CountKappaJewels() == 9
         && player.save_image->event_state.kappa_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
-        player.game_object->QueueScript(GameSceneScriptRequest(
+        GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
             EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange, 0), 0);
     }
     if (player.save_image->event_state.achievement_collected_every_spring_mine_item_state == ACHIEVEMENT_EVENT_NOT_REACHED) {
@@ -19476,7 +19476,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->mine_floor.HasFoundLithograph()
             && player.save_image->mine_floor.CountHarvestGoddessJewels()
             && player.save_image->mine_floor.HasFoundTeleportStone()) {
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0845_AchievementEvent_SpringMine_CollectedEveryItem, 0), 0);
         }
     }
@@ -19492,7 +19492,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->cursed_tools.HaveFoundAllTools()
             && player.save_image->mine_floor.HasFoundLakeMinePowerBerry()
             && player.save_image->mine_floor.CountKappaJewels()) {
-            player.game_object->QueueScript(GameSceneScriptRequest(
+            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
                 EventScript_0846_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
         }
     }
@@ -19505,7 +19505,7 @@ PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
       slots(), palette_refresh_requested(0)
 {
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
-        slots.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), player->GetGameObject()));
+        slots.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), GetGameWorld(*player)));
     next_slot = 0;
 }
 
@@ -20710,12 +20710,12 @@ PlayerActorBase::PlayerActorBase(GameObject * world, GameStateSaveImage * save)
 {
 }
 
-FarmingTutorialPlayerBase::FarmingTutorialPlayerBase(GameObject * world)
+FarmingTutorialPlayerBase::FarmingTutorialPlayerBase(FarmingTutorialWorldBase * world)
     : AActorEntity(world, ActorLocation(Location(MAP_NONE, 0, 0), FACING_DOWN), 2, 0)
 {
 }
 
-FarmingTutorialPlayer::FarmingTutorialPlayer(GameObject * world)
+FarmingTutorialPlayer::FarmingTutorialPlayer(FarmingTutorialWorldBase * world)
     : FarmingTutorialPlayerBase(world), action(0), show_tool_countdown(0),
       graphic(), action_active(false), held_graphic_id(0),
       skip_action_update(false), holding_item(false)
@@ -20775,7 +20775,7 @@ void FarmingTutorialPlayer::UpdateAction()
             }
             Location location(GetMap(), x, y);
             // Tutorial entities use the tutorial world's extended operations.
-            FarmingTutorialWorldBase * world = reinterpret_cast<FarmingTutorialWorldBase *>(game_object);
+            FarmingTutorialWorldBase * world = static_cast<FarmingTutorialWorldBase *>(game_object);
             world->ShowItemLanding(location, held_graphic_id);
             graphic.visible = 0;
             holding_item = false;
@@ -21207,7 +21207,7 @@ asm_unified(
     ".L0802C20C: .word 0x0000FFFF\n"
 );
 
-extern "C" FarmingTutorialPlayer * CreateFarmingTutorialPlayer(GameObject * world)
+extern "C" FarmingTutorialPlayer * CreateFarmingTutorialPlayer(FarmingTutorialWorldBase * world)
 {
     return new FarmingTutorialPlayer(world);
 }
@@ -22697,7 +22697,7 @@ void PlayerActor::BeginToolUse()
     action_state = 0x0A;
     unk_3D = 20;
     ShowSelectedToolGraphic();
-    FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
+    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
     Farmer & owner = *farmer;
     Tool tool = owner.GetUpgradedTool(owner.unk_5C.GetTool());
     if (tool.GetId() == ITEM_TOOL_TELEPORT_STONE)
@@ -22714,7 +22714,7 @@ void PlayerActor::AdvanceToolCharge()
             tool_charge_frames = 0;
             ++tool_charge_level;
             if (tool_charge_level == 5)
-                FindActorSoundPlayer(game_object->GetSongPlayerPool())->Start(AUDIO_SFX_ATTENTION_CHIME);
+                FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_ATTENTION_CHIME);
         }
     }
 }
@@ -22797,7 +22797,7 @@ void PlayerActor::InitializeToolCharge()
         case FACING_RIGHT: x += 16; break;
         }
         u32 map = location_map;
-        GameObject * world = game_object;
+        GameObject * world = GetGameWorld(*this);
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, x >> 3, y >> 3);
         if (tile != nullptr && tile->fields.unk_00_01) {

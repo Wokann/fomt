@@ -107,7 +107,7 @@ struct CoopEggVisualController : EntityVisualController {
 
 struct CoopEggEntity : AEntity {
     // The world passes the Location at the beginning of Coop::Egg.
-    CoopEggEntity(GameObject * world, Location const & location);
+    CoopEggEntity(GameObjectBase * world, Location const & location);
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
 };
