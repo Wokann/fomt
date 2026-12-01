@@ -26,6 +26,7 @@ struct GameMenuTilemapPanelOwner {
         value = input;
         return *this;
     }
+    GameMenuTilemapPanel * operator->() const { return value; }
     ~GameMenuTilemapPanelOwner() { delete value; }
 };
 struct GameMenuSpritePanelOwner {
@@ -38,6 +39,7 @@ struct GameMenuSpritePanelOwner {
         value = input;
         return *this;
     }
+    GameMenuSpritePanel * operator->() const { return value; }
     ~GameMenuSpritePanelOwner() { delete value; }
 };
 

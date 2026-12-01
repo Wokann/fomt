@@ -1,3 +1,4 @@
+#include "game_menu_item_icon_ops.hh"
 #include "game_menu_command_queue_ops.hh"
 #include "game_menu_panels.hh"
 #include "game_menu_lifetimes.hh"
@@ -11,16 +12,6 @@ asm_unified(
     ".include \"asm/macro.inc\"\n"
     ".include \"asm/gba.inc\"\n"
 );
-
-inline IndexedResourceTileUnit const * GameMenuItemIcon::GetTiles() const
-{
-    return tiles;
-}
-
-inline IndexedResourcePaletteBank const * GameMenuItemIcon::GetPalette() const
-{
-    return palette;
-}
 
 static inline MenuGridPosition GetSpriteMenuTilePosition(MenuGridPosition const & source)
 {

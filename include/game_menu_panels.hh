@@ -88,6 +88,18 @@ struct GameMenuTilemapPanel : GameMenuPanel {
         char const * heading, bool show_header);
     virtual ~GameMenuTilemapPanel();
     virtual void PruneCompletedCommands();
+    void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
+        IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetMenuGridCellIconFromData");
+    void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
+        asm("SetMenuGridCellIconFromArchive");
+    void SetHeaderIcon(IndexedResourceTileUnit const * tiles,
+        IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetMenuGridHeaderIconFromData");
+    void SetHeaderIcon(u8 const * archive, u16 icon, u32 quantity) asm("SetMenuGridHeaderIconFromArchive");
+    GameMenuItemIcon * GetCellIcon(u32 index) asm("GetMenuPanelItemIcon");
+    void ClearCellIcon(u32 index) asm("ClearMenuGridCellIcon");
+    void SetCellQuantity(u32 index, u32 quantity) asm("SetMenuGridCellQuantity");
+    void ClearHeaderIcon() asm("ClearMenuGridHeaderIcon");
+    void SetHeaderQuantity(u32 quantity) asm("SetMenuGridHeaderQuantity");
     GameMenuPanelState state;
 };
 
@@ -95,6 +107,13 @@ struct GameMenuSpritePanel : GameMenuPanel {
     virtual ~GameMenuSpritePanel();
     GameMenuSpritePanel(HardwareDmaQueue *, HardwareLinkedList *, u32 count,
         char const * heading, bool show_header);
+    void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
+        asm("SetSpriteMenuCellIconFromArchive");
+    GameMenuItemIcon * GetCellIcon(u32 index) asm("func_080CC70C");
+    void ClearCellIcon(u32 index) asm("ClearSpriteMenuCellIcon");
+    void SetCellQuantity(u32 index, u32 quantity) asm("SetSpriteMenuCellQuantity");
+    void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
+        IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetSpriteMenuCellIconFromData");
     GameMenuPanelState state;
     ObjTileCollectionEntry header_tiles;
     ObjPaletteCollectionEntry header_palette;
