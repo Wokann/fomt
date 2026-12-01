@@ -8152,7 +8152,7 @@ asm_unified(
     "bne .Lchicken_festival_43c6\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
-    "bl func_080B9E1C\n"
+    "bl UpdateChickenFestivalIdleFacing\n"
     ".Lchicken_festival_43c6:\n"
     "adds r1, r7, #0\n"
     "adds r1, #0x91\n"
@@ -11152,129 +11152,55 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     "\n"
-    "thumb_func_start func_080B9E1C\n"
-    "func_080B9E1C:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #4\n"
-    "mov sb, r0\n"
-    "lsls r1, r1, #0x18\n"
-    "lsrs r0, r1, #0x18\n"
-    "str r0, [sp]\n"
-    "movs r2, #0x80\n"
-    "lsls r2, r2, #0x11\n"
-    "adds r1, r1, r2\n"
-    "lsrs r1, r1, #0x18\n"
-    "mov r8, r1\n"
-    "cmp r1, #1\n"
-    "bls .Lchicken_festival_61b2\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    ".Lchicken_festival_61b2:\n"
-    "ldr r1, [sp]\n"
-    "lsls r4, r1, #6\n"
-    "mov r5, sb\n"
-    "adds r5, #0x74\n"
-    "adds r0, r5, r4\n"
-    "ldr r6, [r0]\n"
-    "bl rand\n"
-    "ldr r2, .Lchicken_festival_6200\n"
-    "mov sl, r2\n"
-    "ands r0, r2\n"
-    "lsrs r0, r0, #8\n"
-    "mov r2, sb\n"
-    "adds r1, r2, r4\n"
-    "adds r1, #0x8e\n"
-    "adds r7, r4, #0\n"
-    "ldrb r1, [r1]\n"
-    "cmp r0, r1\n"
-    "bhs .Lchicken_festival_6256\n"
-    "bl rand\n"
-    "mov r1, sl\n"
-    "ands r0, r1\n"
-    "lsrs r4, r0, #0xf\n"
-    "mov r0, sb\n"
-    "ldr r1, [sp]\n"
-    "mov r2, r8\n"
-    "bl GetRelativeTargetDirection__C27ChickenFestivalMinigameCoreUcUc\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #7\n"
-    "bhi .Lchicken_festival_6256\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lchicken_festival_6204\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_6200: .word 0xffff\n"
-    ".Lchicken_festival_6204: .word .Lchicken_festival_6208\n"
-    ".Lchicken_festival_6208:\n"
-    ".word .Lchicken_festival_6228\n"
-    ".word .Lchicken_festival_6238\n"
-    ".word .Lchicken_festival_6244\n"
-    ".word .Lchicken_festival_6250\n"
-    ".word .Lchicken_festival_622e\n"
-    ".word .Lchicken_festival_6234\n"
-    ".word .Lchicken_festival_6240\n"
-    ".word .Lchicken_festival_624c\n"
-    ".Lchicken_festival_6228:\n"
-    "adds r0, r5, r7\n"
-    "ldr r6, [r0]\n"
-    "b .Lchicken_festival_6256\n"
-    ".Lchicken_festival_622e:\n"
-    "cmp r4, #0\n"
-    "ble .Lchicken_festival_6256\n"
-    "b .Lchicken_festival_6238\n"
-    ".Lchicken_festival_6234:\n"
-    "cmp r4, #0\n"
-    "ble .Lchicken_festival_6244\n"
-    ".Lchicken_festival_6238:\n"
-    "adds r0, r5, r7\n"
-    "ldr r0, [r0]\n"
-    "adds r6, r0, #1\n"
-    "b .Lchicken_festival_6256\n"
-    ".Lchicken_festival_6240:\n"
-    "cmp r4, #0\n"
-    "bgt .Lchicken_festival_6250\n"
-    ".Lchicken_festival_6244:\n"
-    "adds r0, r5, r7\n"
-    "ldr r0, [r0]\n"
-    "adds r6, r0, #2\n"
-    "b .Lchicken_festival_6256\n"
-    ".Lchicken_festival_624c:\n"
-    "cmp r4, #0\n"
-    "ble .Lchicken_festival_6256\n"
-    ".Lchicken_festival_6250:\n"
-    "adds r0, r5, r7\n"
-    "ldr r0, [r0]\n"
-    "adds r6, r0, #3\n"
-    ".Lchicken_festival_6256:\n"
-    "cmp r6, #3\n"
-    "ble .Lchicken_festival_625c\n"
-    "subs r6, #4\n"
-    ".Lchicken_festival_625c:\n"
-    "adds r0, r5, r7\n"
-    "str r6, [r0]\n"
-    "mov r0, sb\n"
-    "adds r0, #0x6c\n"
-    "adds r0, r0, r7\n"
-    "movs r1, #0\n"
-    "str r1, [r0]\n"
-    "add sp, #4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    "\n"
 );
+
+extern "C" void UpdateChickenFestivalIdleFacing(ChickenFestivalMinigameCore * core, u8 index)
+{
+    u8 target = index + 1;
+    if (target > 1)
+        target = 0;
+
+    i32 direction = core->slots[index].direction;
+    if (((static_cast<u32>(rand()) & 0xFFFF) >> 8) < core->slots[index].affection) {
+        i32 choice = (static_cast<u32>(rand()) & 0xFFFF) >> 15;
+        switch (core->GetRelativeTargetDirection(index, target)) {
+        case 0:
+            direction = core->slots[index].direction;
+            break;
+        case 4:
+            if (choice <= 0)
+                break;
+        case 1:
+            direction = core->slots[index].direction + 1;
+            break;
+        case 5:
+            if (choice > 0) {
+                direction = core->slots[index].direction + 1;
+                break;
+            }
+        case 2:
+            direction = core->slots[index].direction + 2;
+            break;
+        case 6:
+            if (choice <= 0) {
+                direction = core->slots[index].direction + 2;
+                break;
+            }
+        case 3:
+            direction = core->slots[index].direction + 3;
+            break;
+        case 7:
+            if (choice > 0)
+                direction = core->slots[index].direction + 3;
+            break;
+        }
+    }
+
+    if (direction > ChickenFestivalSlot::DIRECTION_UP)
+        direction -= 4;
+    core->slots[index].direction = direction;
+    core->slots[index].state = 0;
+}
 
 void ChickenFestivalMinigameCore::SetSlotState2(u8 index)
 {
