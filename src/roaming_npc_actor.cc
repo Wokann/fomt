@@ -1,5 +1,6 @@
 
 #pragma implementation "roaming_npc_actor.cc"
+#include "random.hh"
 #include "roaming_npc_actor.hh"
 
 #include <new>
@@ -106,11 +107,6 @@ RoamingNpcActor::~RoamingNpcActor()
 {
     *saved_location = GetLocation();
 }
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-);
 
 void RoamingNpcActor::SetRoamingSpeed(i32 speed)
 {
@@ -255,87 +251,40 @@ Box RoamingNpcActor::GetBox() const
     return Box(-7, -9, 7, 5, x_q16 >> 16, y_q16 >> 16);
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start SelectNextBehavior__20SouthTownRoamingNpc1\n"
-    "SelectNextBehavior__20SouthTownRoamingNpc1:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    adds\tr6, r0, #0\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    movs\tr2, #162\t@ 0xa2\n"
-    "    lsls\tr2, r2, #1\n"
-    "    adds\tr1, r1, r2\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    bl _call_via_r1\n"
-    "    ldrb\tr0, [r0, #10]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    movs\tr1, #0\n"
-    "    subs\tr0, #6\n"
-    "    cmp\tr0, #14\n"
-    "    bls .Lus_080374B8\n"
-    "    movs\tr1, #1\n"
-    ".Lus_080374B8:\n"
-    "    lsls\tr4, r1, #2\n"
-    "    adds\tr4, r4, r1\n"
-    "    lsls\tr4, r4, #2\n"
-    "    ldr r0, .Lus_08037538\n"
-    "    adds\tr4, r4, r0\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr1, #5\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    lsls\tr1, r0, #2\n"
-    "    adds\tr4, r4, r1\n"
-    "    adds\tr7, r0, #0\n"
-    "    movs\tr5, #60\t@ 0x3c\n"
-    "    ldrb\tr0, [r4, #2]\n"
-    "    muls\tr0, r5\n"
-    "    bl RandomBelow\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    muls\tr1, r5\n"
-    "    adds\tr5, r1, r0\n"
-    "    movs\tr0, #4\n"
-    "    bl RandomBelow\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_08037508\n"
-    "    cmp\tr1, #3\n"
-    "    beq .Lus_08037508\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #32\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    bl GetRelativeFacing\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_08037508\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Lus_08037508:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorSpeed__C20SouthTownRoamingNpc1Ui\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetRoamingSpeed__15RoamingNpcActori\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorAnimation__C20SouthTownRoamingNpc1Ui\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrh\tr0, [r6, #34]\t@ 0x22\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_0803752E\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".Lus_0803752E:\n"
-    "    adds\tr0, r5, #0\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-    ".Lus_08037538: .word gUnk_080F1538\n"
-);
+static inline ActorBehaviorTiming const & SelectRoamingBehavior(
+    ActorBehaviorTiming const * table, u32 count, u32 & behavior)
+{
+    u32 index = SelectActorBehaviorTimingIndex(table, count);
+    ActorBehaviorTiming const & timing = table[index];
+    behavior = index;
+    return timing;
+}
+
+static inline u32 SelectRoamingBehaviorDuration(ActorBehaviorTiming const & timing, u32 frames_per_unit)
+{
+    return timing.base_duration * frames_per_unit
+        + RandomBelow(timing.random_duration * frames_per_unit);
+}
+
+u32 SouthTownRoamingNpc1::SelectNextBehavior()
+{
+    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 night = 0;
+    if (hour - 6 > 14)
+        night = 1;
+    ActorBehaviorTiming const * table = gUnk_080F1538 + night * 5;
+    u32 behavior;
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 5, behavior);
+    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 relative = RandomBelow(4);
+    if (relative != 0 && relative != 3) {
+        i32 new_facing = GetRelativeFacing(GetFacing(), relative);
+        SetFacingIfChanged(new_facing);
+    }
+    SetRoamingSpeed(GetBehaviorSpeed(behavior));
+    SetAnimIfChanged(GetBehaviorAnimation(behavior));
+    return duration;
+}
 
 EntityVisualController * SouthTownRoamingNpc1::CreateVisualController()
 {
@@ -361,7 +310,6 @@ void SouthTownRoamingNpc1::ResetLocation()
     PutOutOfTown();
 }
 
-
 u32 SouthTownRoamingNpc1::GetBehaviorAnimation(u32 behavior) const
 {
     return gUnk_080F1560[behavior];
@@ -378,87 +326,25 @@ i32 SouthTownRoamingNpc1::GetBehaviorSpeed(u32 behavior) const
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start SelectNextBehavior__20SouthTownRoamingNpc2\n"
-    "SelectNextBehavior__20SouthTownRoamingNpc2:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    adds\tr6, r0, #0\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    movs\tr2, #162\t@ 0xa2\n"
-    "    lsls\tr2, r2, #1\n"
-    "    adds\tr1, r1, r2\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    bl _call_via_r1\n"
-    "    ldrb\tr0, [r0, #10]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    movs\tr1, #0\n"
-    "    subs\tr0, #6\n"
-    "    cmp\tr0, #14\n"
-    "    bls .Lus_08037660\n"
-    "    movs\tr1, #1\n"
-    ".Lus_08037660:\n"
-    "    lsls\tr4, r1, #3\n"
-    "    subs\tr4, r4, r1\n"
-    "    lsls\tr4, r4, #2\n"
-    "    ldr r0, .Lus_080376E0\n"
-    "    adds\tr4, r4, r0\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr1, #7\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    lsls\tr1, r0, #2\n"
-    "    adds\tr4, r4, r1\n"
-    "    adds\tr7, r0, #0\n"
-    "    movs\tr5, #60\t@ 0x3c\n"
-    "    ldrb\tr0, [r4, #2]\n"
-    "    muls\tr0, r5\n"
-    "    bl RandomBelow\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    muls\tr1, r5\n"
-    "    adds\tr5, r1, r0\n"
-    "    movs\tr0, #4\n"
-    "    bl RandomBelow\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_080376B0\n"
-    "    cmp\tr1, #3\n"
-    "    beq .Lus_080376B0\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #32\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    bl GetRelativeFacing\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_080376B0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Lus_080376B0:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorSpeed__C20SouthTownRoamingNpc2Ui\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetRoamingSpeed__15RoamingNpcActori\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorAnimation__C20SouthTownRoamingNpc2Ui\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrh\tr0, [r6, #34]\t@ 0x22\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_080376D6\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".Lus_080376D6:\n"
-    "    adds\tr0, r5, #0\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-    ".Lus_080376E0: .word gUnk_080F156C\n"
-);
+u32 SouthTownRoamingNpc2::SelectNextBehavior()
+{
+    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 night = 0;
+    if (hour - 6 > 14)
+        night = 1;
+    ActorBehaviorTiming const * table = gUnk_080F156C + night * 7;
+    u32 behavior;
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 7, behavior);
+    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 relative = RandomBelow(4);
+    if (relative != 0 && relative != 3) {
+        i32 new_facing = GetRelativeFacing(GetFacing(), relative);
+        SetFacingIfChanged(new_facing);
+    }
+    SetRoamingSpeed(GetBehaviorSpeed(behavior));
+    SetAnimIfChanged(GetBehaviorAnimation(behavior));
+    return duration;
+}
 
 EntityVisualController * SouthTownRoamingNpc2::CreateVisualController()
 {
@@ -484,7 +370,6 @@ void SouthTownRoamingNpc2::ResetLocation()
     PutOutOfTown();
 }
 
-
 u32 SouthTownRoamingNpc2::GetBehaviorAnimation(u32 behavior) const
 {
     return gUnk_080F15A4[behavior];
@@ -501,85 +386,25 @@ i32 SouthTownRoamingNpc2::GetBehaviorSpeed(u32 behavior) const
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start SelectNextBehavior__25YodelRanchHouseRoamingNpc\n"
-    "SelectNextBehavior__25YodelRanchHouseRoamingNpc:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    adds\tr6, r0, #0\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    movs\tr2, #162\t@ 0xa2\n"
-    "    lsls\tr2, r2, #1\n"
-    "    adds\tr1, r1, r2\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    bl _call_via_r1\n"
-    "    ldrb\tr0, [r0, #10]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    movs\tr4, #0\n"
-    "    subs\tr0, #6\n"
-    "    cmp\tr0, #14\n"
-    "    bls .Lus_0803780C\n"
-    "    movs\tr4, #1\n"
-    ".Lus_0803780C:\n"
-    "    movs\tr0, #52\t@ 0x34\n"
-    "    muls\tr4, r0\n"
-    "    ldr r0, .Lus_08037888\n"
-    "    adds\tr4, r4, r0\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr1, #13\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    lsls\tr1, r0, #2\n"
-    "    adds\tr4, r4, r1\n"
-    "    adds\tr7, r0, #0\n"
-    "    movs\tr5, #60\t@ 0x3c\n"
-    "    ldrb\tr0, [r4, #2]\n"
-    "    muls\tr0, r5\n"
-    "    bl RandomBelow\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    muls\tr1, r5\n"
-    "    adds\tr5, r1, r0\n"
-    "    movs\tr0, #4\n"
-    "    bl RandomBelow\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_0803785A\n"
-    "    cmp\tr1, #3\n"
-    "    beq .Lus_0803785A\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #32\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    bl GetRelativeFacing\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_0803785A\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Lus_0803785A:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorSpeed__C25YodelRanchHouseRoamingNpcUi\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetRoamingSpeed__15RoamingNpcActori\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorAnimation__C25YodelRanchHouseRoamingNpcUi\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrh\tr0, [r6, #34]\t@ 0x22\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_08037880\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".Lus_08037880:\n"
-    "    adds\tr0, r5, #0\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".Lus_08037888: .word gUnk_080F15B4\n"
-);
+u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
+{
+    u32 hour = game_object->GetClock()->calendar.time.clock_hour;
+    u32 night = 0;
+    if (hour - 6 > 14)
+        night = 1;
+    ActorBehaviorTiming const * table = gUnk_080F15B4 + night * 13;
+    u32 behavior;
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 13, behavior);
+    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 relative = RandomBelow(4);
+    if (relative != 0 && relative != 3) {
+        i32 new_facing = GetRelativeFacing(GetFacing(), relative);
+        SetFacingIfChanged(new_facing);
+    }
+    SetRoamingSpeed(GetBehaviorSpeed(behavior));
+    SetAnimIfChanged(GetBehaviorAnimation(behavior));
+    return duration;
+}
 
 EntityVisualController * YodelRanchHouseRoamingNpc::CreateVisualController()
 {
@@ -624,73 +449,26 @@ i32 YodelRanchHouseRoamingNpc::GetBehaviorSpeed(u32 behavior) const
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start SelectNextBehavior__24InnSecondFloorRoamingNpc\n"
-    "SelectNextBehavior__24InnSecondFloorRoamingNpc:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    adds\tr6, r0, #0\n"
-    "    ldr r5, .Lus_080379D4\n"
-    "    adds\tr0, r5, #0\n"
-    "    movs\tr1, #3\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    lsls\tr4, r0, #2\n"
-    "    adds\tr4, r4, r5\n"
-    "    adds\tr7, r0, #0\n"
-    "    movs\tr5, #60\t@ 0x3c\n"
-    "    ldrb\tr0, [r4, #2]\n"
-    "    muls\tr0, r5\n"
-    "    bl RandomBelow\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    muls\tr1, r5\n"
-    "    adds\tr5, r1, r0\n"
-    "    movs\tr0, #4\n"
-    "    bl RandomBelow\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_080379A4\n"
-    "    cmp\tr1, #3\n"
-    "    beq .Lus_080379A4\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #32\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    bl GetRelativeFacing\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_080379A4\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Lus_080379A4:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorSpeed__C24InnSecondFloorRoamingNpcUi\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetRoamingSpeed__15RoamingNpcActori\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl GetBehaviorAnimation__C24InnSecondFloorRoamingNpcUi\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldrh\tr0, [r6, #34]\t@ 0x22\n"
-    "    cmp\tr0, r1\n"
-    "    beq .Lus_080379CA\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".Lus_080379CA:\n"
-    "    adds\tr0, r5, #0\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-    ".Lus_080379D4: .word gUnk_080F1638\n"
-);
+u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
+{
+    ActorBehaviorTiming const * table = gUnk_080F1638;
+    u32 behavior;
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 3, behavior);
+    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 relative = RandomBelow(4);
+    if (relative != 0 && relative != 3) {
+        i32 new_facing = GetRelativeFacing(GetFacing(), relative);
+        SetFacingIfChanged(new_facing);
+    }
+    SetRoamingSpeed(GetBehaviorSpeed(behavior));
+    SetAnimIfChanged(GetBehaviorAnimation(behavior));
+    return duration;
+}
+
 EntityVisualController * InnSecondFloorRoamingNpc::CreateVisualController()
 {
     return new EntitySpriteController(this, 2, 27, 0, 8, 0, false);
 }
-asm_unified(
-);
 
 void InnSecondFloorRoamingNpc::ResetLocation()
 {
@@ -727,7 +505,6 @@ inline SouthTownRoamingNpc1::SouthTownRoamingNpc1(GameObject * game_object,
     SetAvoidanceBox(Box(0, 0, 56, 16, 352, 216));
 }
 
-
 inline SouthTownRoamingNpc2::SouthTownRoamingNpc2(GameObject * game_object,
     ActorLocation * saved_location, u32 index)
     : RoamingNpcActor(game_object, saved_location, ANIMATION_COW_IDLE, 11),
@@ -736,20 +513,17 @@ inline SouthTownRoamingNpc2::SouthTownRoamingNpc2(GameObject * game_object,
     SetAvoidanceBox(Box(0, 0, 328, 8, 920, 288));
 }
 
-
 inline YodelRanchHouseRoamingNpc::YodelRanchHouseRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location)
     : RoamingNpcActor(game_object, saved_location, 0x379, 12)
 {
 }
 
-
 inline InnSecondFloorRoamingNpc::InnSecondFloorRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location)
     : RoamingNpcActor(game_object, saved_location, 0x207, 10)
 {
 }
-
 
 RoamingNpcActor * CreateSouthTownRoamingNpc1(GameObject * game_object,
     ActorLocation * saved_location, u32 index)

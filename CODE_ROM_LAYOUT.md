@@ -1,3 +1,14 @@
+## 游走 NPC 的行为选择入口（2026-12-02）
+
+| 类 | JP | US | EU | DE | 函数字节 |
+| --- | --- | --- | --- | --- | ---: |
+| `SouthTownRoamingNpc1` | 0x08037228 | 0x08037494 | 0x080374A8 | 0x080373A8 | 168 |
+| `SouthTownRoamingNpc2` | 0x080373D0 | 0x0803763C | 0x08037650 | 0x08037550 | 168 |
+| `YodelRanchHouseRoamingNpc` | 0x0803757C | 0x080377E8 | 0x080377FC | 0x080376FC | 164 |
+| `InnSecondFloorRoamingNpc` | 0x080376EC | 0x08037958 | 0x0803796C | 0x0803786C | 128 |
+
+四处入口、计时表位置和虚表引用保持一致。
+
 ## 克里夫日程选择入口（2026-12-02）
 
 `SelectCliffSchedule` 的入口为 JP 0x0803DA5C、US 0x0803DDE8、EU 0x0803DDFC、DE 0x0803DCE0。四版各有 226 字节函数和 2 字节自然对齐。日程表及其他函数地址保持一致。
