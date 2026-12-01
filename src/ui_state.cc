@@ -3965,19 +3965,19 @@ void UiStateOwner::HideHeartIndicator() const
     value->HideHeartIndicator();
 }
 
-EC u32 func_08050E98(FirstFieldUiOwner & object, u32 const flag_mask)
+EC u32 ClearUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
 {
-    FirstFieldUiFlags * const data = object.data;
-    u32 const old_flags = data->low_flags;
-    data->low_flags &= ~flag_mask;
+    UiStatePayload * const data = object.value;
+    u32 const old_flags = data->low_flags.low;
+    data->low_flags.low &= ~flag_mask;
     return old_flags;
 }
 
-EC u32 func_08050EBC(FirstFieldUiOwner & object, u32 const flag_mask)
+EC u32 SetUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
 {
-    FirstFieldUiFlags * const data = object.data;
-    u32 const old_flags = data->low_flags;
-    data->low_flags |= flag_mask;
+    UiStatePayload * const data = object.value;
+    u32 const old_flags = data->low_flags.low;
+    data->low_flags.low |= flag_mask;
     return old_flags;
 }
 

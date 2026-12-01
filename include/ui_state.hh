@@ -51,21 +51,11 @@ struct UiActionState
     UiActionStateFlags flags_01f0;
 };
 
-struct FirstFieldUiFlags
-{
-    u8 unused_00[0x550];
-    unsigned low_flags : 6;
-    unsigned unused_flags : 2;
-};
-
-struct FirstFieldUiOwner
-{
-    FirstFieldUiFlags * data;
-};
+struct UiStateOwner;
 
 EXTERN_C
-u32 func_08050E98(FirstFieldUiOwner &, u32 flag_mask);
-u32 func_08050EBC(FirstFieldUiOwner &, u32 flag_mask);
+u32 ClearUiStateLowFlags(UiStateOwner const &, u32 flag_mask);
+u32 SetUiStateLowFlags(UiStateOwner const &, u32 flag_mask);
 EXTERN_C_END
 
 // Eight returned parameter bytes; their individual roles are still unknown.
@@ -272,8 +262,8 @@ struct UiResourceChangeFlags
 };
 struct UnkUiPayloadLowFlags
 {
-    u8 low : 6;
-    u8 unknown : 2;
+    unsigned low : 6;
+    unsigned unknown : 2;
     UnkUiPayloadLowFlags() : low(0x3F) {}
 };
 // Native member order and ownership are checked against the original complete

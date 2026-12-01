@@ -90,7 +90,7 @@ asm_unified(
     "    str r3, [r1, #4]\n"
     "    ldr r0, [r4, #16]\n"
     "    movs r1, #11\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    ldr r1, .Lscalar_0_3\n"
     "    adds r0, r4, r1\n"
     "    mov r2, r8\n"

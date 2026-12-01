@@ -1,3 +1,9 @@
+## UI标志适配器及真实调用者（2026-12-01）
+
+ClearUiStateLowFlags和SetUiStateLowFlags直接沿UiStateOwner.value访问真实负载，菜单、商店、料理取消对临时FirstFieldUiOwner的强转；intro/new-game中的剩余原生调用同步使用语义符号。两处符号由正常定义和引用重命名，未添加别名、固定地址或输出修补。
+
+四版各9完整对象的装载字节、符号及重定位通过；原make -j16 jp us eu de和完整baserom字节/SHA-1一致。新全量统计的入口和分类除两处名称外不变，新增函数0；其余纯汇编引用尚未据此宣称全ROM动态引用闭合。
+
 ## 脚本上下文的生产者与消费者（2026-12-01）
 
 GameSceneScriptController的两种构造以save.get()建立ScriptEngine存档借用；GameScene构造通过SetScene注册自身，析构先ClearScene再销毁状态。现有物品、动物、恋爱消费者使用同一真实存档成员。四个接口的自然ABI改名同步进入真实调用重定位，没有地址别名或产物修补。

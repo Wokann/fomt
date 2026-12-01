@@ -2580,7 +2580,7 @@ asm_unified(
     "    adds r5, #0x80\n"
     "    adds r0, r5, #0\n"
     "    movs r1, #4\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    adds r0, r5, #0\n"
     "    adds r1, r4, #0\n"
     "    b .Lraw_code_0803EE94_109061_8\n"
@@ -2593,7 +2593,7 @@ asm_unified(
     "    adds r4, #0x80\n"
     "    adds r0, r4, #0\n"
     "    movs r1, #4\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    adds r0, r4, #0\n"
     "    adds r1, r5, #0\n"
     ".Lraw_code_0803EE94_109061_8:\n"
@@ -2874,7 +2874,7 @@ asm_unified(
     "    adds r4, #0x80\n"
     "    adds r0, r4, #0\n"
     "    movs r1, #4\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    adds r0, r4, #0\n"
     "    adds r1, r5, #0\n"
     "    movs r2, #0\n"
@@ -3570,7 +3570,7 @@ asm_unified(
     "    adds r4, #0x80\n"
     "    adds r0, r4, #0\n"
     "    movs r1, #4\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    adds r0, r4, #0\n"
     "    adds r1, r5, #0\n"
     "    movs r2, #0\n"
@@ -6181,7 +6181,7 @@ asm_unified(
     "\tadds r5, #0x80\n"
     "\tadds r0, r5, #0\n"
     "\tmovs r1, #4\n"
-    "\tbl func_08050E98\n"
+    "\tbl ClearUiStateLowFlags\n"
     "\tadds r0, r5, #0\n"
     "\tadds r1, r4, #0\n"
     "\tb .L08095F9E\n"
@@ -6195,7 +6195,7 @@ asm_unified(
     "\tadds r4, #0x80\n"
     "\tadds r0, r4, #0\n"
     "\tmovs r1, #4\n"
-    "\tbl func_08050E98\n"
+    "\tbl ClearUiStateLowFlags\n"
     "\tadds r0, r4, #0\n"
     "\tadds r1, r5, #0\n"
     ".L08095F9E:\n"
@@ -6479,7 +6479,7 @@ asm_unified(
     "\tadds r4, #0x80\n"
     "\tadds r0, r4, #0\n"
     "\tmovs r1, #4\n"
-    "\tbl func_08050E98\n"
+    "\tbl ClearUiStateLowFlags\n"
     "\tadds r0, r4, #0\n"
     "\tadds r1, r5, #0\n"
     "\tmovs r2, #0\n"
@@ -7225,7 +7225,7 @@ asm_unified(
     "\tadds r4, #0x80\n"
     "\tadds r0, r4, #0\n"
     "\tmovs r1, #4\n"
-    "\tbl func_08050E98\n"
+    "\tbl ClearUiStateLowFlags\n"
     "\tadds r0, r4, #0\n"
     "\tadds r1, r5, #0\n"
     "\tmovs r2, #0\n"
@@ -10101,29 +10101,29 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 break;
             case 3: {
                 char const * text = gText_Cooking_ResultFailure;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050EBC(ui, 4);
+                UiStateOwner & ui = core->ui;
+                SetUiStateLowFlags(ui, 4);
                 func_08050DA0(&core->ui, text, &core->text_variables);
                 break;
             }
             case 4: {
                 char const * text = gText_Cooking_ResultSuccessNewRecipe;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050EBC(ui, 4);
+                UiStateOwner & ui = core->ui;
+                SetUiStateLowFlags(ui, 4);
                 func_08050DA0(&core->ui, text, &core->text_variables);
                 break;
             }
             case 5: {
                 char const * text = gText_Cooking_ResultSuccess;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050EBC(ui, 4);
+                UiStateOwner & ui = core->ui;
+                SetUiStateLowFlags(ui, 4);
                 func_08050DA0(&core->ui, text, &core->text_variables);
                 break;
             }
             case 6: {
                 char const * text = gText_Cooking_ResultSuccess;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050EBC(ui, 4);
+                UiStateOwner & ui = core->ui;
+                SetUiStateLowFlags(ui, 4);
                 func_08050DA0(&core->ui, text, &core->text_variables);
                 core->dialogue_phase = 3;
                 core->dialogue_id = 7;
@@ -10131,8 +10131,8 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             }
             case 7: {
                 char const * text = gText_Cooking_ResultComparison;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050EBC(ui, 4);
+                UiStateOwner & ui = core->ui;
+                SetUiStateLowFlags(ui, 4);
                 func_08050DA0(&core->ui, text, &core->text_variables);
                 break;
             }
@@ -10158,8 +10158,8 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 break;
             case 10: {
                 char const * text = gText_Cooking_Recipe_IngredientsRequired;
-                FirstFieldUiOwner & ui = reinterpret_cast<FirstFieldUiOwner &>(core->ui);
-                func_08050E98(ui, 4);
+                UiStateOwner & ui = core->ui;
+                ClearUiStateLowFlags(ui, 4);
                 func_08050DC8(reinterpret_cast<void * const *>(&core->ui),
                     reinterpret_cast<u32>(text), 0, 0);
                 break;

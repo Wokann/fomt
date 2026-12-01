@@ -2,14 +2,14 @@
 
 void SetShopMessageText(ShopScreenCore * core, char const * text)
 {
-    FirstFieldUiOwner & ui = (FirstFieldUiOwner &)core->dialog;
+    UiStateOwner & ui = core->dialog;
 
-    func_08050EBC(ui, 4);
-    func_08050EBC(ui, 8);
-    func_08050EBC(ui, 1);
-    func_08050EBC(ui, 2);
-    func_08050EBC(ui, 0x10);
-    func_08050EBC(ui, 0x20);
+    SetUiStateLowFlags(ui, 4);
+    SetUiStateLowFlags(ui, 8);
+    SetUiStateLowFlags(ui, 1);
+    SetUiStateLowFlags(ui, 2);
+    SetUiStateLowFlags(ui, 0x10);
+    SetUiStateLowFlags(ui, 0x20);
 
     func_08050D8C(reinterpret_cast<void * const *>(&ui), text);
 }
@@ -17,13 +17,13 @@ void SetShopMessageText(ShopScreenCore * core, char const * text)
 #include "ui_state.hh"
 void SetShopDescriptionText(ShopScreenCore * core, char const * text)
 {
-    FirstFieldUiOwner & ui = (FirstFieldUiOwner &)core->dialog;
-    func_08050E98(ui, 4);
-    func_08050E98(ui, 8);
-    func_08050E98(ui, 1);
-    func_08050E98(ui, 2);
-    func_08050E98(ui, 0x10);
-    func_08050E98(ui, 0x20);
+    UiStateOwner & ui = core->dialog;
+    ClearUiStateLowFlags(ui, 4);
+    ClearUiStateLowFlags(ui, 8);
+    ClearUiStateLowFlags(ui, 1);
+    ClearUiStateLowFlags(ui, 2);
+    ClearUiStateLowFlags(ui, 0x10);
+    ClearUiStateLowFlags(ui, 0x20);
     func_08050DC8(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(text), 0, 0);
 }

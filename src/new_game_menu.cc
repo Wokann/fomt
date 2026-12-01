@@ -1679,7 +1679,7 @@ asm_unified(
     "    adds r4, #0x10\n"
     "    adds r0, r4, #0\n"
     "    movs r1, #0x2c\n"
-    "    bl func_08050E98\n"
+    "    bl ClearUiStateLowFlags\n"
     "    adds r0, r4, #0\n"
     "    bl func_08050D68\n"
     "    adds r0, r6, #0\n"

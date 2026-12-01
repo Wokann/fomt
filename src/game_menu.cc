@@ -1293,12 +1293,12 @@ void func_080CE294(GameSceneMenuCorePrefix * self)
 {
     func_080CD620(self);
 
-    FirstFieldUiOwner & ui = (FirstFieldUiOwner &)self->ui;
+    UiStateOwner & ui = self->ui;
 
-    func_08050E98(ui, 1);
-    func_08050E98(ui, 2);
-    func_08050E98(ui, 4);
-    func_08050E98(ui, 8);
+    ClearUiStateLowFlags(ui, 1);
+    ClearUiStateLowFlags(ui, 2);
+    ClearUiStateLowFlags(ui, 4);
+    ClearUiStateLowFlags(ui, 8);
 }
 
 void GameSceneMenuSelectionCore::Update()
