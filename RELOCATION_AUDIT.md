@@ -1,3 +1,7 @@
+## 城镇地图界面更新引用（2026-12-02）
+
+四版 `town_map`、`town_map_lifetimes` 与 `ui_state` 的完整装载内容、符号和重定位均通过比较。界面更新仍调用原输入快照构造、四个硬件访问入口和原 UI 更新入口。四版默认 ROM 逐字节及 SHA-1 一致。
+
 ## 收获精灵游走计时表引用（2026-12-02）
 
 `HarvestSpriteActor::Update` 的计时表引用使用具名的 `gHarvestSpriteWanderTimings`，链接目标保持一致。四版分别比较了收获精灵、控制器生命周期、存档、场景及 NPC 集合共六个完整对象，默认 ROM 逐字节和 SHA-1 校验通过。
