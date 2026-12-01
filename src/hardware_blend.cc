@@ -170,16 +170,6 @@ void HardwareBlendObject::End(i16 step, u32 mode, u32 mosaic)
     EndHardwareBlend(&blend, step, mode, mosaic);
 }
 
-void HardwareBlendObject::Begin(i16 step, u32 mode, u32 mosaic)
-{
-    BeginHardwareBlend(&blend, step, mode, mosaic);
-}
-
-HardwareDisplayState * HardwareBlendObject::SetDisplay(HardwareDisplayState * display)
-{
-    return blend.SetDisplay(display);
-}
-
 asm_unified(
     ".pushsection .iwram, \"ax\", %progbits\n"
     ".include \"asm/macro.inc\"\n"

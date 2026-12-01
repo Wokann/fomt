@@ -9932,98 +9932,37 @@ asm_unified(
     ".Lwatering_13_02c8: .word 0x544\n"
     ".Lwatering_13_02cc: .word 0x89c\n"
     "\n"
-    "thumb_func_start FinishRound__25HarvestSpriteWateringCore\n"
-    "FinishRound__25HarvestSpriteWateringCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r5, r0, #0\n"
-    "movs r7, #0\n"
-    "movs r2, #0\n"
-    "ldr r1, .Lwatering_14_00a8\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #0x18\n"
-    ".Lwatering_14_000e:\n"
-    "strb r2, [r0]\n"
-    "strb r2, [r0, #1]\n"
-    "adds r0, #4\n"
-    "subs r1, #1\n"
-    "cmp r1, #0\n"
-    "bge .Lwatering_14_000e\n"
-    "ldr r3, .Lwatering_14_00ac\n"
-    "adds r1, r5, r3\n"
-    "movs r2, #0\n"
-    "movs r0, #0x78\n"
-    "strb r0, [r1]\n"
-    "ldr r0, .Lwatering_14_00b0\n"
-    "adds r1, r5, r0\n"
-    "movs r0, #0x51\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .Lwatering_14_00b4\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #2\n"
-    "strb r1, [r0]\n"
-    "adds r3, #2\n"
-    "adds r0, r5, r3\n"
-    "strb r1, [r0]\n"
-    "ldr r1, .Lwatering_14_00b8\n"
-    "adds r0, r5, r1\n"
-    "strb r2, [r0]\n"
-    "adds r3, #2\n"
-    "adds r0, r5, r3\n"
-    "strb r2, [r0]\n"
-    "ldr r0, .Lwatering_14_00bc\n"
-    "adds r4, r5, r0\n"
-    "ldr r0, [r4]\n"
-    "subs r1, #0x30\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r5, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "adds r0, r5, #0\n"
-    "bl func_080C2D54\n"
-    "ldr r1, .Lwatering_14_00c0\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #0xbb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r3, .Lwatering_14_00c4\n"
-    "adds r0, r5, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lwatering_14_00a0\n"
-    "adds r4, r5, r3\n"
-    "movs r6, #4\n"
-    ".Lwatering_14_0086:\n"
-    "adds r0, r5, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "cmp r7, #0x78\n"
-    "bne .Lwatering_14_0092\n"
-    "str r6, [r4]\n"
-    ".Lwatering_14_0092:\n"
-    "adds r7, #1\n"
-    "adds r0, r5, #0\n"
-    "bl func_080C2D54\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #3\n"
-    "beq .Lwatering_14_0086\n"
-    ".Lwatering_14_00a0:\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lwatering_14_00a8: .word 0x904\n"
-    ".Lwatering_14_00ac: .word 0x8b4\n"
-    ".Lwatering_14_00b0: .word 0x8b5\n"
-    ".Lwatering_14_00b4: .word 0x8b7\n"
-    ".Lwatering_14_00b8: .word 0x8b9\n"
-    ".Lwatering_14_00bc: .word 0x544\n"
-    ".Lwatering_14_00c0: .word 0x818\n"
-    ".Lwatering_14_00c4: .word 0x89c\n"
-    "\n"
+);
+
+extern "C" void func_080C2D54(HarvestSpriteWateringCore *);
+
+void HarvestSpriteWateringCore::FinishRound()
+{
+    u32 frames = 0;
+    for (i32 i = 0; i < GRID_WIDTH * GRID_WIDTH; ++i) {
+        cell_animations[i].watered = 0;
+        cell_animations[i].sparkling = 0;
+    }
+    sprite_x = 120;
+    sprite_y = 81;
+    cursor_row = 2;
+    cursor_column = 2;
+    cell_offset_y = 0;
+    cell_offset_x = 0;
+    blend.object->Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    func_080C2D54(this);
+    music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
+    while (phase == 3) {
+        UpdateHardwareFrame(this);
+        if (frames == 120)
+            phase = 4;
+        ++frames;
+        func_080C2D54(this);
+    }
+}
+
+asm_unified(
     "thumb_func_start func_080C5710\n"
     "func_080C5710:\n"
     "push {r4, r5, r6, r7, lr}\n"

@@ -104,7 +104,15 @@ inline HardwareBlendObject::HardwareBlendObject(HardwareDisplayState * display)
 {
 }
 
-// Restore ordinary inline emission for the following owner and its callers.
+inline HardwareDisplayState * HardwareBlendObject::SetDisplay(HardwareDisplayState * display)
+{
+    return blend.SetDisplay(display);
+}
+
+inline void HardwareBlendObject::Begin(i16 step, u32 mode, u32 mosaic)
+{
+    BeginHardwareBlend(&blend, step, mode, mosaic);
+}
 
 #endif
 
