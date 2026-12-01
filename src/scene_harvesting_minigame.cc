@@ -12,7 +12,7 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 
-extern "C" void func_080BDF40(HarvestSpriteHarvestingCore *);
+extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore *);
 
 extern HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder;
 
@@ -159,7 +159,7 @@ asm_unified(
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00d8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080BF348\n"
+    "bl RunHarvestingMinigameRound\n"
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00e0:\n"
     "adds r0, r7, #0\n"
@@ -236,7 +236,7 @@ asm_unified(
     "adds r3, r5, #0\n"
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "adds r0, r7, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "ldr r1, .Lharvesting_02_01d0\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -2880,8 +2880,8 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     "\n"
-    "thumb_func_start func_080BDF40\n"
-    "func_080BDF40:\n"
+    "thumb_func_start DrawHarvestingMinigameFrame\n"
+    "DrawHarvestingMinigameFrame:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -4026,13 +4026,13 @@ void HarvestSpriteHarvestingCore::ResetState()
     seconds_remaining = 60;
     harvested_count = 0;
     mistake_count = 0;
-    unk_608 = 0x85;
+    result_sprite_x = 0x85;
     action_active = 0;
     harvest_succeeded = 0;
     unk_60B = 0;
     animation_dirty = 1;
     unk_60C = 0;
-    unk_60D = 1;
+    show_result_sprite = 1;
     force_idle_animation = 0;
     succeeded = 0;
 }
@@ -4231,7 +4231,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "ldr r2, .Lharvesting_11_01e0\n"
     "adds r0, r7, r2\n"
     "ldr r0, [r0]\n"
@@ -4793,7 +4793,7 @@ asm_unified(
     "str r3, [sp, #0x14]\n"
     ".Lharvesting_11_05f2:\n"
     "adds r0, r7, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     ".Lharvesting_11_05f8:\n"
     "movs r1, #0xb4\n"
     "lsls r1, r1, #3\n"
@@ -4971,7 +4971,7 @@ asm_unified(
     "adds r3, r6, #0\n"
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "adds r0, r7, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "movs r3, #0xb4\n"
     "lsls r3, r3, #3\n"
     "adds r0, r7, r3\n"
@@ -5155,7 +5155,7 @@ asm_unified(
     ".Lharvesting_12_01dc:\n"
 #endif
     "adds r0, r7, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "movs r1, #0xb4\n"
     "lsls r1, r1, #3\n"
     "adds r0, r7, r1\n"
@@ -5191,19 +5191,19 @@ void HarvestSpriteHarvestingCore::WaitForStart()
     i32 frames = 0;
     GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    func_080BDF40(this);
+    DrawHarvestingMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
     while (phase == 2) {
         UpdateHardwareFrame(this);
-        func_080BDF40(this);
+        DrawHarvestingMinigameFrame(this);
         if (++frames > 120)
             phase = 3;
     }
 }
 
 asm_unified(
-    "thumb_func_start func_080BF348\n"
-    "func_080BF348:\n"
+    "thumb_func_start RunHarvestingMinigameRound\n"
+    "RunHarvestingMinigameRound:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -5622,7 +5622,7 @@ asm_unified(
     "b .Lharvesting_14_03e8\n"
     ".Lharvesting_14_030c:\n"
     "adds r0, r5, #0\n"
-    "bl func_080C0B70\n"
+    "bl HandleHarvestingRoundInput\n"
     "ldr r6, .Lharvesting_14_034c\n"
     "adds r1, r5, r6\n"
     "ldrb r0, [r1]\n"
@@ -5730,7 +5730,7 @@ asm_unified(
     "str r7, [r0]\n"
     ".Lharvesting_14_03e8:\n"
     "adds r0, r5, #0\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "movs r3, #0xb4\n"
     "lsls r3, r3, #3\n"
     "adds r0, r5, r3\n"
@@ -7302,7 +7302,7 @@ asm_unified(
     "movs r1, #0xcd\n"
     "bl SetVolume__23HardwareMusicPlayerSlotUsUs\n"
     "mov r0, sl\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     "movs r0, #0\n"
     "str r0, [sp, #0xd4]\n"
     "movs r1, #0\n"
@@ -8099,7 +8099,7 @@ asm_unified(
     "str r0, [r1]\n"
     ".Lharvesting_15_1186:\n"
     "mov r0, sl\n"
-    "bl func_080BDF40\n"
+    "bl DrawHarvestingMinigameFrame\n"
     ".Lharvesting_15_118c:\n"
     "movs r0, #0xb4\n"
     "lsls r0, r0, #3\n"
@@ -8339,7 +8339,7 @@ extern "C" u16 func_080C0B58(HarvestSpriteHarvestingCore * core)
     return gUnk_080C0B58Values[core->unk_618];
 }
 
-extern "C" void func_080C0B70(HarvestSpriteHarvestingCore * core)
+extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore * core)
 {
     u32 keys = GetHardwarePressedKeys(reinterpret_cast<void * const *>(core));
     core->TogglePause();

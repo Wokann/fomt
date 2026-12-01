@@ -130,12 +130,12 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 unk_600;
     u8 unk_601[3];
     u32 unk_604;
-    u8 unk_608;
+    u8 result_sprite_x;
     u8 action_active;
     u8 harvest_succeeded;
     u8 unk_60B;
     u8 unk_60C;
-    u8 unk_60D;
+    u8 show_result_sprite;
     u8 animation_dirty;
     u8 force_idle_animation;
     bool succeeded;
