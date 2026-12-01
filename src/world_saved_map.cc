@@ -35,25 +35,6 @@ EC void UpdateSavedMapTileAnimationTimers(GameSceneSavedMap * map)
     }
 }
 
-static inline bool AdvanceMapAnimationFrame(MapTilePatchAnimationState & state, u32 count)
-{
-    return ++state.frame == count;
-}
-
-static inline void QueueMapAnimationFrame(MapTilePatchAnimationState & state,
-    GameSceneWorldMap * map, FarmHouseTilePatchAnimationDescriptor const & animation,
-    HardwareDmaQueue & queue)
-{
-    if (state.update_pending) {
-        state.update_pending = false;
-        QueueMapTilePatch(map, animation.patch, state.frame, queue);
-        MapTilePatchFrameHeader const * frames =
-            reinterpret_cast<MapTilePatchFrameHeader const *>(animation.patch.frame_data);
-        if (AdvanceMapAnimationFrame(state, frames->frame_count))
-            state.frame = 0;
-    }
-}
-
 EC void DrawSavedWorldMap(GameSceneSavedMap * map, HardwareDmaQueue & queue,
     HardwareDisplayState & display, HardwareLinkedList & commands)
 {

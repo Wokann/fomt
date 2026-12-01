@@ -91,7 +91,6 @@ struct GameSceneWorldMap {
     u32 movement_frames;
     virtual ~GameSceneWorldMap();
     virtual void Update();
-    // Draw retains its native body for now.
     virtual void Draw(HardwareDmaQueue & queue, HardwareDisplayState & display, HardwareLinkedList & commands);
     virtual void RefreshAppearance(i32 period, u32 first_weight, u32 second_weight);
     virtual u32 SelectMapData();
@@ -165,6 +164,25 @@ void RefreshMineCellTiles(GameSceneWorldMap * map, u32 tile_x, u32 tile_y,
     u32 cell_type, u16 const * tilemap);
 
 EXTERN_C_END
+
+static inline bool AdvanceMapAnimationFrame(MapTilePatchAnimationState & state, u32 count)
+{
+    return ++state.frame == count;
+}
+
+static inline void QueueMapAnimationFrame(MapTilePatchAnimationState & state,
+    GameSceneWorldMap * map, FarmHouseTilePatchAnimationDescriptor const & animation,
+    HardwareDmaQueue & queue)
+{
+    if (state.update_pending) {
+        state.update_pending = false;
+        QueueMapTilePatch(map, animation.patch, state.frame, queue);
+        MapTilePatchFrameHeader const * frames =
+            reinterpret_cast<MapTilePatchFrameHeader const *>(animation.patch.frame_data);
+        if (AdvanceMapAnimationFrame(state, frames->frame_count))
+            state.frame = 0;
+    }
+}
 
 inline void MapTilePatchAnimationState::Tick(FarmHouseTilePatchAnimationDescriptor const & animation)
 {

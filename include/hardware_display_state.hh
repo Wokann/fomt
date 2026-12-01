@@ -2,6 +2,7 @@
 #define HARDWARE_DISPLAY_STATE_HH
 
 #include "prelude.h"
+#include "gbaio.h"
 
 #ifdef __cplusplus
 // Display writes are halfword-sized even though this compiler rounds a
@@ -139,6 +140,16 @@ struct HardwareDisplayState {
 #endif
 };
 #ifdef __cplusplus
+// Physical display-register tables select the corresponding CPU shadow field.
+inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
+    volatile u16 const * address, u16 input)
+{
+    u32 offset = reinterpret_cast<u32>(address) - REG_BASE;
+    u16 & destination = *reinterpret_cast<u16 *>(reinterpret_cast<u8 *>(&display) + offset);
+    u16 const & value = input;
+    destination = value;
+}
+
 inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
     u16 HardwareDisplayState::* field, u16 input)
 {
