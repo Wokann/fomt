@@ -1,127 +1,38 @@
 #include "npc_schedule_cliff.hh"
 #include "game_state.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    thumb_func_start SelectCliffSchedule\n"
-    "SelectCliffSchedule:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, r8\n"
-    "    push\t{r7}\n"
-    "    sub\tsp, #4\n"
-    "    adds\tr5, r0, #0\n"
-    "    ldr r1, .Ljp_0803DABC\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #25\n"
-    "    cmp\tr0, #0\n"
-    "    blt .Ljp_0803DAB6\n"
-    "    mov\tr4, sp\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr1, #16\n"
-    "    mov\tr0, sp\n"
-    "    bl DecodeGameDayDate\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr6, [r0, #0]\n"
-    "    ldrb\tr7, [r4, #1]\n"
-    "    ldrb\tr0, [r4, #2]\n"
-    "    mov\tr8, r0\n"
-    "    ldrb\tr4, [r4, #3]\n"
-    "    ldr r1, .Ljp_0803DAC0\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #26\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    cmp\tr0, #2\n"
-    "    beq .Ljp_0803DAB6\n"
-    "    subs\tr1, #12\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    cmp\tr0, #0\n"
-    "    blt .Ljp_0803DAC4\n"
-    "    cmp\tr6, #1\n"
-    "    bhi .Ljp_0803DAB6\n"
-    "    cmp\tr6, #1\n"
-    "    bne .Ljp_0803DAC4\n"
-    "    cmp\tr7, #3\n"
-    "    bne .Ljp_0803DAC4\n"
-    "    mov\tr0, r8\n"
-    "    cmp\tr0, #28\n"
-    "    bls .Ljp_0803DAC4\n"
-    ".Ljp_0803DAB6:\n"
-    "    movs\tr0, #0\n"
-    "    b .Ljp_0803DB32\n"
-    "    .align 2, 0\n"
-    ".Ljp_0803DABC: .word 0x000021CA\n"
-    ".Ljp_0803DAC0: .word 0x00002181\n"
-    ".Ljp_0803DAC4:\n"
-    "    ldr r1, .Ljp_0803DAD8\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    cmp\tr0, #1\n"
-    "    bne .Ljp_0803DADC\n"
-    "    movs\tr0, #5\n"
-    "    b .Ljp_0803DB32\n"
-    "    .align 2, 0\n"
-    ".Ljp_0803DAD8: .word 0x00002181\n"
-    ".Ljp_0803DADC:\n"
-    "    adds\tr0, r7, #0\n"
-    "    mov\tr1, r8\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_0803DAEE\n"
-    "    movs\tr0, #4\n"
-    "    b .Ljp_0803DB32\n"
-    ".Ljp_0803DAEE:\n"
-    "    cmp\tr6, #1\n"
-    "    bne .Ljp_0803DB10\n"
-    "    cmp\tr7, #2\n"
-    "    bne .Ljp_0803DB10\n"
-    "    mov\tr0, r8\n"
-    "    cmp\tr0, #15\n"
-    "    bne .Ljp_0803DB10\n"
-    "    ldr r1, .Ljp_0803DB0C\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Ljp_0803DB10\n"
-    ".Ljp_0803DB08:\n"
-    "    movs\tr0, #2\n"
-    "    b .Ljp_0803DB32\n"
-    ".Ljp_0803DB0C: .word 0x00002175\n"
-    ".Ljp_0803DB10:\n"
-    "    ldr r1, .Ljp_0803DB2C\n"
-    "    adds\tr0, r5, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    movs\tr1, #194\t@ 0xc2\n"
-    "    lsls\tr1, r1, #11\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #130\t@ 0x82\n"
-    "    lsls\tr1, r1, #11\n"
-    "    cmp\tr0, r1\n"
-    "    bne .Ljp_0803DB30\n"
-    "    cmp\tr4, #6\n"
-    "    bne .Ljp_0803DB08\n"
-    "    movs\tr0, #3\n"
-    "    b .Ljp_0803DB32\n"
-    ".Ljp_0803DB2C: .word 0x00002174\n"
-    ".Ljp_0803DB30:\n"
-    "    movs\tr0, #1\n"
-    ".Ljp_0803DB32:\n"
-    "    add\tsp, #4\n"
-    "    pop\t{r3}\n"
-    "    mov\tr8, r3\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-);
+extern "C" u32 SelectCliffSchedule(void const * context)
+{
+    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+        return 0;
+
+    GameDayDate date;
+    DecodeGameDayDate(&date, &save.clock.calendar);
+    u8 year = date.year;
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
+    if (save.event_state.cliff_leaves_mineral_town_event_state == 2
+        || (!save.event_state.told_cliff_about_grape_harvest_job
+            && (year > 1 || (year == 1 && season == SEASON_WINTER && day > DAY_28))))
+        return 0;
+    if (save.event_state.cliff_collapse_followup_event_state == 1)
+        return 5;
+    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        return 4;
+    if (year == 1 && season == SEASON_FALL && day == DAY_15
+        && save.event_state.told_cliff_about_grape_harvest_job)
+        return 2;
+    if (static_cast<u32>(save.event_state.told_cliff_about_grape_harvest_job) == 1
+        && save.event_state.cliff_permanent_winery_job_event_state == 2) {
+        if (weekday == DAY_OF_WEEK_SATURDAY)
+            return 3;
+        return 2;
+    }
+    return 1;
+}
+
 
 // Recovered schedule data at US ROM 0x080F2AF8 (JP 0x080F2354).
 // The two regional payloads differ only in relocated function/data pointers.
