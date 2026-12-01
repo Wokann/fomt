@@ -138,13 +138,72 @@ struct OtherRecordsPage : RecordsScreenPage {
     OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
     void DrawAnimalLifetime(u32 days, u32 row);
+    NewGameTextTileBuffer<26> mini_game_heading;
 #if defined(REGION_JP)
-    u8 unk_4278[0x816C - 0x4278];
-#elif defined(REGION_DE)
-    u8 unk_4278[0x8FEC - 0x4278];
+    NewGameTextTileBuffer<4> harvest_label;
+    NewGameTextTileBuffer<8> animal_care_label;
+    NewGameTextTileBuffer<6> watering_label;
+    NewGameTextTileBuffer<10> frisbee_label;
 #elif defined(REGION_US) || defined(REGION_EU)
-    u8 unk_4278[0x8E6C - 0x4278];
+    NewGameTextTileBuffer<8> harvest_label;
+    NewGameTextTileBuffer<16> animal_care_label;
+    NewGameTextTileBuffer<8> watering_label;
+    NewGameTextTileBuffer<8> frisbee_label;
+#elif defined(REGION_DE)
+    NewGameTextTileBuffer<8> harvest_label;
+    NewGameTextTileBuffer<16> animal_care_label;
+    NewGameTextTileBuffer<12> watering_label;
+    NewGameTextTileBuffer<8> frisbee_label;
 #endif
+    NewGameTextTileBuffer<2> count_suffix;
+    NewGameTextTileBuffer<2> meter_unit;
+    NewGameTextTileBuffer<4> centimeter_unit;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<2> seconds_unit;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    NewGameTextTileBuffer<4> seconds_unit;
+#endif
+    NewGameTextTileBuffer<26> income_expenses_heading;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<8> highest_amount_label;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    NewGameTextTileBuffer<14> highest_amount_label;
+#endif
+    NewGameTextTileBuffer<8> income_label;
+#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    NewGameTextTileBuffer<8> expense_label;
+#elif defined(REGION_DE)
+    NewGameTextTileBuffer<10> expense_label;
+#endif
+    NewGameTextTileBuffer<2> gold_unit;
+    NewGameTextTileBuffer<26> longest_lived_animal_heading;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<2> chicken_label;
+    NewGameTextTileBuffer<2> cow_label;
+    NewGameTextTileBuffer<2> sheep_label;
+    NewGameTextTileBuffer<2> year_unit;
+    NewGameTextTileBuffer<4> month_unit;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    NewGameTextTileBuffer<8> chicken_label;
+    NewGameTextTileBuffer<4> cow_label;
+    NewGameTextTileBuffer<6> sheep_label;
+    NewGameTextTileBuffer<6> year_unit;
+    NewGameTextTileBuffer<2> month_unit;
+#endif
+    NewGameTextTileBuffer<2> day_unit;
+    NewGameTextTileBuffer<26> mine_depth_heading;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<4> below_ground_label;
+    NewGameTextTileBuffer<2> floor_unit;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    NewGameTextTileBuffer<4> mine_depth_padding;
+    NewGameTextTileBuffer<20> below_ground_label;
+#endif
+    NewGameTextTileBuffer<24> moles_heading;
+    NewGameTextTileBuffer<2> mole_count_suffix;
+    NewGameTextTileBuffer<12> chicken_name;
+    NewGameTextTileBuffer<12> cow_name;
+    NewGameTextTileBuffer<12> sheep_name;
 };
 
 

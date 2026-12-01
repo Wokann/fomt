@@ -1,3 +1,41 @@
+## 其他记录页文字图形的RAM边界（2026-12-01）
+
+OtherRecordsPage在基类末端0x00004278后按顺序存储29块图形缓冲，均为两行4bpp。每块从一个原代码不初始化的word前缀开始，图块数据位于成员+4。固定标签26块，动物名字3块；宽度和上传字节逐项对应，完整大小为JP0x0000816C、US/EU0x00008E6C、DE0x00008FEC。
+
+| 原字段角色 | JP成员偏移 | US/EU成员偏移 | DE成员偏移 |
+| --- | ---: | ---: | ---: |
+| mini_game_heading | 0x00004278 | 0x00004278 | 0x00004278 |
+| harvest_label | 0x000048FC | 0x000048FC | 0x000048FC |
+| animal_care_label | 0x00004A00 | 0x00004B00 | 0x00004B00 |
+| watering_label | 0x00004C04 | 0x00004F04 | 0x00004F04 |
+| frisbee_label | 0x00004D88 | 0x00005108 | 0x00005208 |
+| count_suffix | 0x0000500C | 0x0000530C | 0x0000540C |
+| meter_unit | 0x00005090 | 0x00005390 | 0x00005490 |
+| centimeter_unit | 0x00005114 | 0x00005414 | 0x00005514 |
+| seconds_unit | 0x00005218 | 0x00005518 | 0x00005618 |
+| income_expenses_heading | 0x0000529C | 0x0000561C | 0x0000571C |
+| highest_amount_label | 0x00005920 | 0x00005CA0 | 0x00005DA0 |
+| income_label | 0x00005B24 | 0x00006024 | 0x00006124 |
+| expense_label | 0x00005D28 | 0x00006228 | 0x00006328 |
+| gold_unit | 0x00005F2C | 0x0000642C | 0x000065AC |
+| longest_lived_animal_heading | 0x00005FB0 | 0x000064B0 | 0x00006630 |
+| chicken_label | 0x00006634 | 0x00006B34 | 0x00006CB4 |
+| cow_label | 0x000066B8 | 0x00006D38 | 0x00006EB8 |
+| sheep_label | 0x0000673C | 0x00006E3C | 0x00006FBC |
+| year_unit | 0x000067C0 | 0x00006FC0 | 0x00007140 |
+| month_unit | 0x00006844 | 0x00007144 | 0x000072C4 |
+| day_unit | 0x00006948 | 0x000071C8 | 0x00007348 |
+| mine_depth_heading | 0x000069CC | 0x0000724C | 0x000073CC |
+| JP below_ground_label / 海外 mine_depth_padding | 0x00007050 | 0x000078D0 | 0x00007A50 |
+| JP floor_unit / 海外 below_ground_label | 0x00007154 | 0x000079D4 | 0x00007B54 |
+| moles_heading | 0x000071D8 | 0x00007ED8 | 0x00008058 |
+| mole_count_suffix | 0x000077DC | 0x000084DC | 0x0000865C |
+| chicken_name | 0x00007860 | 0x00008560 | 0x000086E0 |
+| cow_name | 0x00007B64 | 0x00008864 | 0x000089E4 |
+| sheep_name | 0x00007E68 | 0x00008B68 | 0x00008CE8 |
+
+海外MineDepthPadding在物理顺序上对应JP的BelowGround缓冲，海外BelowGround对应JP的FloorUnit缓冲，文本和宽度不同，保持真实角色。成员恢复没有移动任何ROM资源。原构造仍为汇编并使用原成员位移，后续必须由完整匹配构造改为成员访问，不能将本次类型还原视为所有动态引用已闭合。
+
 ## 钓鱼记录页七块RAM文字图形的边界（2026-12-01）
 
 原未知尾部并非一个无结构字节数组。七块缓冲均从未触碰的word前缀开始，图块数据从成员地址+4开始；列宽按原文字绘制实参，行高均为2。生成汇编中的实际成员位置如下，已与原构造的图块数据指针核对：
