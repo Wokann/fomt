@@ -191,7 +191,7 @@ asm_unified(
     "    adds r0, r5, #0\n"
     "    bl LoadFrisbeeBackground\n"
     "    adds r0, r5, #0\n"
-    "    bl loc_08054FF4\n"
+    "    bl InitializeFrisbeeInterfaceResources\n"
     "    ldr r3, .Lraw_code_0803EE94_5167_0\n"
     "    adds r1, r5, r3\n"
     "    ldr r0, .Lraw_code_0803EE94_5167_4\n"
@@ -4659,9 +4659,9 @@ void FrisbeeCore::UpdatePowerGauge(i32 power)
 
 asm_unified(
     "    .align 2, 0\n"
-    "    .global loc_08054FF4\n"
+    "    .global InitializeFrisbeeInterfaceResources\n"
     "    .thumb_func\n"
-    "    loc_08054FF4:\n"
+    "    InitializeFrisbeeInterfaceResources:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"

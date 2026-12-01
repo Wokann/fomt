@@ -86,6 +86,12 @@ struct FrisbeePalettePairTiles {
 
 #pragma interface "frisbee.hh"
 
+// Sixteen contest sprites: horizontal course position and resource-variant index.
+struct FrisbeeContestMarker {
+    i16 position;
+    u16 kind;
+};
+
 // Owned resources are released in reverse construction order. The remaining
 // unknown RAM contains native game state, not invented padding or ROM data.
 struct FrisbeeCore : HardwareContext {
@@ -161,7 +167,9 @@ struct FrisbeeCore : HardwareContext {
     u8 distance_flash_timer;
     u8 unk_22CF[0x22DC - 0x22CF];
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD[0x2321 - 0x22DD];
+    u8 unk_22DD[3];
+    FrisbeeContestMarker contest_markers[16];
+    u8 unk_2320;
     u8 unk_2321;
     u8 unk_2322[2];
     bool contest;

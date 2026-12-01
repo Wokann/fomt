@@ -1,3 +1,9 @@
+## 飞盘界面初始化入口及比赛精灵记录（2026-12-01）
+
+原loc_08054FF4按实际职责命名为InitializeFrisbeeInterfaceResources，真实调用及定义同步改名，原入口与机器码不变。原初始化写入与绘制读取相互印证FrisbeeContestMarker的横坐标/资源种类，无ROM地址别名、工具链修改、链接补正或产物修补。
+
+四版各3完整对象的装载字节、符号及重定位一致，完整默认ROM与各自baserom逐字节/SHA-1一致。新全量统计除语义符号名外不变；新增函数0。原汇编仍有固定成员位移和记录数，本批不能算作这些引用的动态化完成。
+
 ## UI标志适配器及真实调用者（2026-12-01）
 
 ClearUiStateLowFlags和SetUiStateLowFlags直接沿UiStateOwner.value访问真实负载，菜单、商店、料理取消对临时FirstFieldUiOwner的强转；intro/new-game中的剩余原生调用同步使用语义符号。两处符号由正常定义和引用重命名，未添加别名、固定地址或输出修补。
