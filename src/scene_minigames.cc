@@ -27,7 +27,7 @@ asm_unified(
     "\tmovs r1, #0x82\n"
     "\tlsls r1, r1, #3\n"
     "\tadds r0, r0, r1\n"
-    "\tbl GetUnkEnt__C4Coop\n"
+    "\tbl GetContestAnimalIndex__C4Coop\n"
     "\tadds r1, r0, #0\n"
     "\tmovs r0, #1\n"
     "\trsbs r0, r0, #0\n"

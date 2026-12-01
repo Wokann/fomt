@@ -5232,7 +5232,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
 
     Barn const & barn = save->farm.barn;
     u32 capacity = barn.GetCapacity();
-    i32 selected = barn.method_0800D058();
+    i32 selected = barn.GetContestAnimalIndex();
     for (u32 index = 0; index < capacity; ++index) {
         if (selected >= 0 && index == static_cast<u32>(selected))
             continue;
@@ -5248,7 +5248,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
 
     Coop const & coop = save->farm.coop;
     capacity = coop.GetCapacity();
-    selected = coop.GetUnkEnt();
+    selected = coop.GetContestAnimalIndex();
     for (u32 index = 0; index < capacity; ++index) {
         if (selected < 0 || index != static_cast<u32>(selected)) {
             Chicken const * chicken = coop.GetChicken(index);
@@ -5924,7 +5924,7 @@ asm_unified(
     "    bl GetCapacity__C4Barn\n"
     "    str r0, [sp, #56]\n"
     "    mov r0, r8\n"
-    "    bl method_0800D058__C4Barn\n"
+    "    bl GetContestAnimalIndex__C4Barn\n"
     "    mov r9, r0\n"
     "    movs r5, #0\n"
     "    ldr r4, [sp, #56]\n"
@@ -6003,7 +6003,7 @@ asm_unified(
     "    bl GetCapacity__C4Coop\n"
     "    str r0, [sp, #64]\n"
     "    ldr r0, [sp, #60]\n"
-    "    bl GetUnkEnt__C4Coop\n"
+    "    bl GetContestAnimalIndex__C4Coop\n"
     "    str r0, [sp, #68]\n"
     "    movs r3, #0\n"
     "    mov r8, r3\n"

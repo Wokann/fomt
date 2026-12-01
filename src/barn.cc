@@ -13,7 +13,7 @@ Barn::Barn()
       unk_1_4(false),
       stall_bushels(0),
       pregnancy_stall_bushels(0),
-      unk_3_7(false),
+      has_contest_animal(false),
       unk_cow_age(0),
       unk_sheep_age(0)
 {
@@ -152,10 +152,10 @@ u32 Barn::CountBarnAnimals() const
     return result;
 }
 
-int Barn::method_0800D058() const
+int Barn::GetContestAnimalIndex() const
 {
-    if (unk_3_7)
-        return unk_4_0;
+    if (has_contest_animal)
+        return contest_animal_index;
 
     return -1;
 }
@@ -473,7 +473,7 @@ void Barn::DayUpdate()
 
         BarnAnimal * barn_animal = cow == nullptr ? sheep : cow;
 
-        if (unk_3_7 && i == unk_4_0)
+        if (has_contest_animal && i == contest_animal_index)
         {
             barn_animal->SetFed();
         }
@@ -497,7 +497,7 @@ void Barn::DayUpdate()
     }
 }
 
-void Barn::method_0800D80C(u32 ent_idx)
+void Barn::SetContestAnimalIndex(u32 ent_idx)
 {
     u32 capacity = GetCapacity();
 
@@ -506,14 +506,14 @@ void Barn::method_0800D80C(u32 ent_idx)
 
     if (!ent[ent_idx].IsEmpty())
     {
-        unk_3_7 = true;
-        unk_4_0 = ent_idx;
+        has_contest_animal = true;
+        contest_animal_index = ent_idx;
     }
 }
 
-void Barn::method_0800D858()
+void Barn::ClearContestAnimalIndex()
 {
-    unk_3_7 = false;
+    has_contest_animal = false;
 }
 
 asm(".align 2, 0");

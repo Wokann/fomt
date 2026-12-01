@@ -6168,11 +6168,11 @@ void GameScene::SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex
         break;
     case ANIMAL_KIND_COW:
     case ANIMAL_KIND_SHEEP:
-        current->save->farm.barn.method_0800D80C(animal_index);
+        current->save->farm.barn.SetContestAnimalIndex(animal_index);
         current->game_object.value->RemoveEntity(ENTITY_BARN_ANIMAL_SLOT_1 + static_cast<u32>(animal_index));
         break;
     case ANIMAL_KIND_CHICKEN:
-        current->save->farm.coop.method_0800CB7C(animal_index);
+        current->save->farm.coop.SetContestAnimalIndex(animal_index);
         current->game_object.value->RemoveEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + static_cast<u32>(animal_index));
         break;
     }
@@ -6260,7 +6260,7 @@ asm_unified(
     "    movs r1, #0xbe\n"
     "    lsls r1, r1, #3\n"
     "    adds r0, r0, r1\n"
-    "    bl method_0800D058__C4Barn\n"
+    "    bl GetContestAnimalIndex__C4Barn\n"
     "    adds r7, r0, #0\n"
     "    movs r0, #1\n"
     "    rsbs r0, r0, #0\n"
@@ -6273,7 +6273,7 @@ asm_unified(
     "    movs r1, #0xbe\n"
     "    lsls r1, r1, #3\n"
     "    adds r0, r0, r1\n"
-    "    bl method_0800D858__4Barn\n"
+    "    bl ClearContestAnimalIndex__4Barn\n"
     "    adds r5, r7, #0\n"
     "    adds r5, #0x36\n"
     "    adds r4, #0x1c\n"
@@ -6331,7 +6331,7 @@ asm_unified(
     "    movs r1, #0x82\n"
     "    lsls r1, r1, #3\n"
     "    adds r0, r0, r1\n"
-    "    bl GetUnkEnt__C4Coop\n"
+    "    bl GetContestAnimalIndex__C4Coop\n"
     "    adds r7, r0, #0\n"
     "    movs r0, #1\n"
     "    rsbs r0, r0, #0\n"
@@ -6342,7 +6342,7 @@ asm_unified(
     "    movs r1, #0x82\n"
     "    lsls r1, r1, #3\n"
     "    adds r0, r0, r1\n"
-    "    bl method_0800CBC0__4Coop\n"
+    "    bl ClearContestAnimalIndex__4Coop\n"
     "    adds r5, r7, #0\n"
     "    adds r5, #0x2e\n"
     "    adds r4, #0x1c\n"
@@ -6466,10 +6466,10 @@ MaryAnimalSlotIndex GameScene::GetContestAnimalIndex(MaryAnimalKind animal_kind)
         break;
     case ANIMAL_KIND_COW:
     case ANIMAL_KIND_SHEEP:
-        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.barn.method_0800D058());
+        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.barn.GetContestAnimalIndex());
         break;
     case ANIMAL_KIND_CHICKEN:
-        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.coop.GetUnkEnt());
+        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.coop.GetContestAnimalIndex());
         break;
     }
     return result;

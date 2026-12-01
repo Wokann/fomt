@@ -67,7 +67,7 @@ struct Barn
     u32 CountSheeps() const;
     bool HasSheep() const { return CountSheeps() != 0; }
     u32 CountBarnAnimals() const;
-    int method_0800D058() const;
+    int GetContestAnimalIndex() const;
     Vec2 method_0800D074(u32 ent_idx) const;
     Vec2 method_0800D0C0(u32 pregnancy_stall_idx) const;
     int GetFreePregnancyStall() const;
@@ -95,8 +95,8 @@ struct Barn
     void Remove(u32 ent_idx);
     void RemoveAndRememberUnk(u32 ent_idx);
     void DayUpdate();
-    void method_0800D80C(u32 ent_idx);
-    void method_0800D858();
+    void SetContestAnimalIndex(u32 ent_idx);
+    void ClearContestAnimalIndex();
     void MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 ent_idx);
     int AttemptBirth(u32 pregnancy_stall_idx);
 
@@ -106,8 +106,8 @@ struct Barn
     /* +01 */ bool unk_1_4 : 1;
     /* +01 */ u32 stall_bushels : MAX_CAPACITY;
     /* +03 */ u32 pregnancy_stall_bushels : MAX_PREGNANCY_STALL_CAPACITY;
-    /* +03 */ bool unk_3_7 : 1;
-    /* +04 */ u32 unk_4_0 : 4;
+    /* +03 */ bool has_contest_animal : 1;
+    /* +04 */ u32 contest_animal_index : 4;
     /* +04 */ u32 unk_cow_age : 10;
     /* +05 */ u32 unk_sheep_age : 10;
     /* +07 */ i8 pregnancy_stall_ent_idx[MAX_PREGNANCY_STALL_CAPACITY];

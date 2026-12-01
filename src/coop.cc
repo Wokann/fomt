@@ -6,7 +6,7 @@
 #include <algorithm>
 
 Coop::Coop()
-    : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), unk_002_4(false), unk_003_0(0)
+    : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), has_contest_animal(false), unk_003_0(0)
 {
 }
 
@@ -106,10 +106,10 @@ Coop::Egg const * Coop::GetEgg(u32 ent_idx) const
     return nullptr;
 }
 
-int Coop::GetUnkEnt() const
+int Coop::GetContestAnimalIndex() const
 {
-    if (unk_002_4)
-        return unk_002_5;
+    if (has_contest_animal)
+        return contest_animal_index;
 
     return -1;
 }
@@ -267,7 +267,7 @@ void Coop::DayUpdate()
         if (chicken == nullptr)
             continue;
 
-        if ((unk_002_4 && i == unk_002_5))
+        if ((has_contest_animal && i == contest_animal_index))
         {
             goto l_chicken_set_fed;
         }
@@ -304,7 +304,7 @@ void Coop::DayUpdate()
     }
 }
 
-void Coop::method_0800CB7C(u32 ent_idx)
+void Coop::SetContestAnimalIndex(u32 ent_idx)
 {
     u32 capacity = GetCapacity();
 
@@ -313,14 +313,14 @@ void Coop::method_0800CB7C(u32 ent_idx)
 
     if (!ent[ent_idx].IsFree())
     {
-        unk_002_4 = true;
-        unk_002_5 = ent_idx;
+        has_contest_animal = true;
+        contest_animal_index = ent_idx;
     }
 }
 
-void Coop::method_0800CBC0()
+void Coop::ClearContestAnimalIndex()
 {
-    unk_002_4 = false;
+    has_contest_animal = false;
 }
 
 int Coop::AttemptHatch(u32 incubator_idx)

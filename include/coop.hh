@@ -85,7 +85,7 @@ struct Coop
     u32 GetIncubatorCapacity() const;
     bool IsIncubatorOccupied(u32 incubator_idx) const;
     Egg const * GetEgg(u32 ent_idx) const;
-    int GetUnkEnt() const;
+    int GetContestAnimalIndex() const;
     Vec2 method_0800C6F0(u32 ent_idx) const;
     bool ShouldHatch(u32 incubator_idx) SHOULD_BE(const);
     Vec2 method_0800C748(u32 incubator_idx) const;
@@ -104,16 +104,16 @@ struct Coop
     void BeginIncubation(u32 incubator_idx);
     void method_0800C9B8(u32 ent_idx);
     void DayUpdate();
-    void method_0800CB7C(u32 ent_idx);
-    void method_0800CBC0();
+    void SetContestAnimalIndex(u32 ent_idx);
+    void ClearContestAnimalIndex();
     int AttemptHatch(u32 incubator_idx);
 
     /* +000 */ u8 upgrade_level : 1;
     /* +000 */ u32 stored_bushel_count : 10;
     /* +001 */ bool unk_001_3 : 1;           // unk
     /* +001 */ u32 unk_001_4 : MAX_CAPACITY; // feed
-    /* +002 */ bool unk_002_4 : 1;
-    /* +002 */ u32 unk_002_5 : 3;
+    /* +002 */ bool has_contest_animal : 1;
+    /* +002 */ u32 contest_animal_index : 3;
     /* +003 */ u32 unk_003_0 : 10; // unk chicken age
     /* +008 */ FixedStr<12> unk_chicken_name;
     /* +018 */ Ent ent[MAX_CAPACITY];
