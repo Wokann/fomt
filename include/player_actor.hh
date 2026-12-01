@@ -171,13 +171,13 @@ struct PlayerActor : PlayerActorBase {
     u8 tool_charge_count;
     u8 tool_charge_frames;
     u8 unk_43;
-    u16 unk_44;
+    u16 tool_action_animation;
     u8 unk_46[0x60 - 0x46];
     FishingCatchResult caught_fish;
     u8 unk_78;
     u8 unk_79;
     bool holding_tool;
-    u16 unk_7C;
+    u16 tool_icon_override;
     u8 unk_7E[2];
     i32 action_move_speed_q16;
     u8 unk_84[4];
@@ -190,8 +190,8 @@ struct PlayerActor : PlayerActorBase {
     bool presented_item_wrapped;
     u8 interacting_animal_index;
     u8 selected_animal_entity_id;
-    u8 unk_B3;
-    u8 unk_B4;
+    u8 animal_push_timeout;
+    u8 animal_push_duration;
     u8 unk_B5[0xC0 - 0xB5];
     u8 unk_C0;
     u8 unk_C1;

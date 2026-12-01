@@ -595,12 +595,13 @@ enum { NO_SELECTED_ANIMAL = 100 };
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
       action_state(0), unk_3D(0), unk_3E(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
-      tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), unk_44(0),
+      tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), unk_78(0), unk_79(0), holding_tool(false),
-      unk_7C(0xFFFF), action_move_speed_q16(0), held_graphic(),
+      tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
       unk_A4(1), unk_A6(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
-      selected_animal_entity_id(NO_SELECTED_ANIMAL), unk_B3(0), unk_B4(0), unk_C0(0), unk_C1(0),
+      selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
+      unk_C0(0), unk_C1(0),
       update_suspended(false), condition_action(0), unk_C4(0), unk_C5(0)
 {
     PlayerActorConstructionHook(this);
@@ -19522,8 +19523,8 @@ void PlayerSpriteController::Update()
     EntitySpriteController::Update();
     PlayerActor * player = static_cast<PlayerActor *>(entity);
     u8 frame_changed = GetFrameChangeFlag();
-    if (player->unk_7C != 0xFFFF && frame_changed == 0)
-        player->unk_7C = 0xFFFF;
+    if (player->tool_icon_override != 0xFFFF && frame_changed == 0)
+        player->tool_icon_override = 0xFFFF;
     if (player->IsHoldingActorGraphic())
         held_actor_sprite.UpdateAnimation();
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
