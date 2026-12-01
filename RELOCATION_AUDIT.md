@@ -1,3 +1,7 @@
+## 玩家手持图标引用（2026-12-02）
+
+四版 `player_actor` 与 `player_actor_lifetimes` 的完整装载内容、符号和重定位均通过比较。资源提供者的虚调用及现有手持精灵句柄引用保持一致。四版默认 ROM 逐字节及 SHA-1 一致。
+
 ## 城镇地图热点更新引用（2026-12-02）
 
 四版 `town_map`、`town_map_lifetimes`、`town_map_selection` 与 `resource_sprite_renderer` 的完整装载内容、符号和重定位均通过比较。热点表、文字、原地图入口与图像组借用的引用保持一致。四版默认 ROM 逐字节及 SHA-1 一致。

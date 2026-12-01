@@ -18409,105 +18409,26 @@ void PlayerActor::EatFood(Food const & food)
     SetAnim(ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
 }
 
-#if defined(REGION_JP)
-asm_unified(
-    "    .text\n"
-    "    .align 2, 0\n"
-    "    .global SetHeldGraphic__11PlayerActorUii\n"
-    "    .thumb_func\n"
-    "SetHeldGraphic__11PlayerActorUii: @ 0x0802A254\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r3, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    adds r1, #0x88\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    cmp r2, #1\n"
-    "    beq .Ljp_0802A26A\n"
-    "    cmp r2, #0\n"
-    "    bne .Ljp_0802A26C\n"
-    ".Ljp_0802A26A:\n"
-    "    strb r2, [r1, #1]\n"
-    ".Ljp_0802A26C:\n"
-    "    ldr r4, [r3, #0x10]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_0802A29C\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r1, [r1, #0x64]\n"
-    "    bl _call_via_r1\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0xb4\n"
-    "    adds r2, r5, #0\n"
-    "    bl InitializeIndexedResourceHandle\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0xc8\n"
-    "    movs r2, #0\n"
-    "    movs r1, #1\n"
-    "    strb r1, [r0]\n"
-    "    adds r0, #2\n"
-    "    strb r2, [r0]\n"
-    "    adds r0, #1\n"
-    "    strb r1, [r0]\n"
-    ".Ljp_0802A29C:\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-asm_unified(
-    "    .text\n"
-    "    .align 2, 0\n"
-    "    thumb_func_start SetHeldGraphic__11PlayerActorUii\n"
-    "SetHeldGraphic__11PlayerActorUii: @ 0x0802A4C0\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r3, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    adds r1, #0x88\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    cmp r2, #1\n"
-    "    beq .L0802A4D6\n"
-    "    cmp r2, #0\n"
-    "    bne .L0802A4D8\n"
-    ".L0802A4D6:\n"
-    "    strb r2, [r1, #1]\n"
-    ".L0802A4D8:\n"
-    "    ldr r4, [r3, #0x10]\n"
-    "    cmp r4, #0\n"
-    "    beq .L0802A508\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r1, [r1, #0x64]\n"
-    "    bl _call_via_r1\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0xb4\n"
-    "    adds r2, r5, #0\n"
-    "    bl InitializeIndexedResourceHandle\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0xc8\n"
-    "    movs r2, #0\n"
-    "    movs r1, #1\n"
-    "    strb r1, [r0]\n"
-    "    adds r0, #2\n"
-    "    strb r2, [r0]\n"
-    "    adds r0, #1\n"
-    "    strb r1, [r0]\n"
-    ".L0802A508:\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    "\n"
-);
-#endif
+void PlayerActor::SetHeldGraphic(u32 resource_index, i32 shadow)
+{
+    PlayerHeldGraphic * graphic = &held_graphic;
+    graphic->state = 1;
+    if (shadow == 1)
+        goto set_shadow;
+    if (shadow != 0)
+        goto update_sprite;
+
+set_shadow:
+    graphic->shadow_visible = shadow;
+
+update_sprite:
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != nullptr)
+    {
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->vfunc_64(), resource_index);
+    }
+}
 
 void PlayerActor::ShowSelectedToolGraphic()
 {
