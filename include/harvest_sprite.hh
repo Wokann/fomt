@@ -39,11 +39,13 @@ bool HasHarvestSpriteWorkTarget(HarvestSpriteWorkTarget const * targets, Harvest
 void SetHarvestSpriteWorkTarget(HarvestSpriteWorkTarget * targets, u32 slot, HarvestSpriteWorkTarget const & value);
 void ClearHarvestSpriteWorkTarget(HarvestSpriteWorkTarget * targets, u32 slot);
 
-struct HarvestSpriteWorkStateData
+// The movement state updates its timer by halfword and its behavior and
+// target-attempt countdown by byte. State changes copy the whole word.
+struct ALIGN(4) HarvestSpriteWorkStateData
 {
-    u32 frames_remaining : 16;
-    u32 unknown_02 : 8;
-    u32 unknown_03 : 8;
+    u16 frames_remaining;
+    u8 wander_behavior;
+    u8 wander_cycles_until_target;
 };
 
 struct HarvestSprite : public Npc

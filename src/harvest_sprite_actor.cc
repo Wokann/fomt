@@ -10,8 +10,12 @@
 #include "utility/vec2.hh"
 
 #include FOMT_TEXT_INCLUDE(harvest_sprite_actor.cc)
-extern "C" u32 const gUnk_080F143C[] ALIGN(1) = {
-    0x00030114, 0x00030132, 0x00030314, 0x0003030A, 0x00000000,
+extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {
+    { 20, 1, 3, 0 },
+    { 50, 1, 3, 0 },
+    { 20, 3, 3, 0 },
+    { 10, 3, 3, 0 },
+    {  0, 0, 0, 0 },
 };
 
 // This contiguous ROM block is kept in physical order.  The entries whose
@@ -6332,7 +6336,7 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
         behavior = 4;
         break;
     case 2:
-        behavior = harvest_sprite->work_state_data.unknown_02;
+        behavior = harvest_sprite->work_state_data.wander_behavior;
         break;
     case 0: {
         ActorLocation location;
@@ -6623,7 +6627,7 @@ asm_unified(
     "    cmp r4, #2\n"
     "    beq .LharvestSpriteUpdate_186\n"
     "    b .LharvestSpriteUpdate_1D6\n"
-    ".LharvestSpriteUpdate_17C: .word gUnk_080F143C\n"
+    ".LharvestSpriteUpdate_17C: .word gHarvestSpriteWanderTimings\n"
     ".LharvestSpriteUpdate_180:\n"
     "    cmp r4, #37\n"
     "    beq .LharvestSpriteUpdate_1A4\n"
@@ -7302,10 +7306,10 @@ extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state)
         return;
     HarvestSpriteWorkStateData data;
     data.frames_remaining = RandomBelow(180);
-    data.unknown_02 = 0;
+    data.wander_behavior = 0;
     u32 experience = state->harvest_sprite->GetTaskExp(
         state->harvest_sprite->GetCurrentTask());
-    data.unknown_03 = (RandomBelow(256 - experience) >> 6) + 2;
+    data.wander_cycles_until_target = (RandomBelow(256 - experience) >> 6) + 2;
     state->harvest_sprite->SetWorkMovementState(data);
     SetHarvestSpriteBehavior(state, 0, state->GetFacing(), 0);
 }

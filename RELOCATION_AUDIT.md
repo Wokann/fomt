@@ -1,3 +1,7 @@
+## 收获精灵游走计时表引用（2026-12-02）
+
+`HarvestSpriteActor::Update` 的计时表引用使用具名的 `gHarvestSpriteWanderTimings`，链接目标保持一致。四版分别比较了收获精灵、控制器生命周期、存档、场景及 NPC 集合共六个完整对象，默认 ROM 逐字节和 SHA-1 校验通过。
+
 ## 游走 NPC 的行为选择引用（2026-12-02）
 
 四版 `roaming_npc_actor`、`animal_actor` 与 `actor_movement` 的装载内容、符号和重定位均通过比较。四处选择仍使用原虚表入口与共用的加权选择器。四版默认 ROM 逐字节和 SHA-1 一致。

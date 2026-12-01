@@ -89,7 +89,7 @@ extern "C" void SetSelectedEntityUiResource(HarvestSpriteActor * state,
     u32 first_value, u32 second_value);
 
 
-extern "C" u32 const gUnk_080F143C[];
+extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5];
 extern "C" u16 const gEntityUiAnimationLookupTable[];
 extern "C" u8 const gUnk_080F1496[];
 extern "C" u32 const gUnk_080F149C[];
