@@ -51,6 +51,7 @@ struct GameStateSaveImage;
 // owns the 16-bit item ID; the returned substitution is limited to 31 bytes.
 #pragma interface "frisbee.hh"
 struct FrisbeeTextVariables : ScriptTextVariableStore {
+    inline FrisbeeTextVariables();
     virtual ~FrisbeeTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);
     u16 article_id;
@@ -59,6 +60,7 @@ struct FrisbeeTextVariables : ScriptTextVariableStore {
 // Eleven sprite records have a 0x38-byte stride. The word at +0x30 is not
 // initialized by the constructor; its meaning is still unknown.
 struct FrisbeeSpriteState {
+    inline FrisbeeSpriteState(IndexedResourceProvider * provider, u32 index);
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
     u32 unk_30;
@@ -66,13 +68,20 @@ struct FrisbeeSpriteState {
 };
 
 struct FrisbeeSpriteTiles {
+    inline FrisbeeSpriteTiles();
     ObjTileCollectionEntry tiles;
     ObjPaletteCollectionEntry palette;
 };
 
+// Each bank starts empty; the paired owner allocates them after construction.
+struct FrisbeePaletteSlot : ObjPaletteCollectionEntry {
+    inline FrisbeePaletteSlot();
+};
+
 struct FrisbeePalettePairTiles {
+    inline FrisbeePalettePairTiles();
     ObjTileCollectionEntry tiles;
-    ObjPaletteCollectionEntry palettes[2];
+    FrisbeePaletteSlot palettes[2];
 };
 
 #pragma interface "frisbee.hh"
@@ -87,7 +96,9 @@ struct FrisbeeCore : HardwareContext {
     GameStateSaveImage * save;
     u32 unk_00C;
     SmartPtr<UiStateOwner> ui_state;
-    HardwareMusicPlayerSlot music_players[3];
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_2;
     IndexedResourceArchive actor_archive;
     IndexedResourceArchive unk_archive_050;
     IndexedResourceArchive unk_archive_080;
@@ -98,7 +109,17 @@ struct FrisbeeCore : HardwareContext {
     IndexedResourceArchive unk_archive_170;
     IndexedResourceArchive unk_archive_1A0;
     IndexedResourceArchive unk_archive_1D0;
-    FrisbeeSpriteState sprites[11];
+    FrisbeeSpriteState sprite_200;
+    FrisbeeSpriteState sprite_238;
+    FrisbeeSpriteState sprite_270;
+    FrisbeeSpriteState sprite_2A8;
+    FrisbeeSpriteState sprite_2E0;
+    FrisbeeSpriteState sprite_318;
+    FrisbeeSpriteState sprite_350;
+    FrisbeeSpriteState sprite_388;
+    FrisbeeSpriteState sprite_3C0;
+    FrisbeeSpriteState sprite_3F8;
+    FrisbeeSpriteState sprite_430;
     ObjTileCollectionEntry tiles_468;
     ObjPaletteCollectionEntry palette_470;
     ObjTileCollectionEntry tiles_478;
@@ -120,10 +141,17 @@ struct FrisbeeCore : HardwareContext {
     ObjPaletteCollectionEntry palette_4F8;
     FrisbeeSpriteTiles sprite_tiles[4];
     FrisbeePalettePairTiles palette_pair_tiles;
-    u8 unk_558[0x1D5A - 0x558];
+    u8 unk_558[0x1D58 - 0x558];
+    u8 unk_1D58;
+    u8 unk_1D59;
     // Loaded by the background initializer and copied to BG screen block30.
     u16 background_tilemap[20][32];
-    u8 unk_225A[0x22C4 - 0x225A];
+    u8 unk_225A[2];
+    u32 unk_225C;
+    u32 unk_2260;
+    u16 dog_gauge_limit;
+    u16 dog_affection;
+    u8 unk_2268[0x22C4 - 0x2268];
     i16 best_distance;
     i16 last_distance;
     i16 first_throw_distance;
@@ -133,9 +161,15 @@ struct FrisbeeCore : HardwareContext {
     u8 distance_flash_timer;
     u8 unk_22CF[0x22DC - 0x22CF];
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD[0x2324 - 0x22DD];
+    u8 unk_22DD[0x2321 - 0x22DD];
+    u8 unk_2321;
+    u8 unk_2322[2];
     bool contest;
-    u8 unk_2325[0x2334 - 0x2325];
+    u8 unk_2325;
+    u8 dog_unknown;
+    u8 unk_2327[5];
+    u16 unk_232C;
+    u8 unk_232E[6];
     u32 interface_sprite_tile_offsets[27];
     FrisbeeTextVariables text_variables;
 };
