@@ -147,7 +147,7 @@ asm_unified(
     ".word .Lharvesting_02_00e0\n"
     ".Lharvesting_02_00c0:\n"
     "adds r0, r7, #0\n"
-    "bl func_080BEAD4\n"
+    "bl RunHarvestingMinigameInstructions\n"
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00c8:\n"
     "adds r0, r7, #0\n"
@@ -4037,782 +4037,235 @@ void HarvestSpriteHarvestingCore::ResetState()
     succeeded = 0;
 }
 
+extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * core);
+
+extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * core)
+{
+    i32 page = 0;
+    i32 frame = 0;
+    core->unk_611 = 0;
+    core->unk_612 = 0;
+    i32 rested = 0;
+    u16 result_x_q8 = 133 << 8;
+
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
+
+    UiStateOwner * window = core->ui_state.Get();
+    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareMusicPlayerSlot * music = &core->music_player_1;
+    window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+
+    window = core->ui_state.Get();
+    window->ShowPortrait(GetHarvestingInstructionPortrait(core));
+
+    while (core->phase == 0) {
+        UpdateHardwareFrame(core);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+
+        i32 previous_state = core->ui_state.Get()->GetState();
+        UiStateOwner * window = core->ui_state.Get();
+        HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+        switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
+        case 0:
+            if (page == 8) {
+                core->phase = 1;
+            } else {
+                func_08050D5C(core->ui_state.Get());
+                if (page == 5) {
+                    if (!core->blend.IsQueued()) {
+                        core->blend.End(0x889, 1, 1);
+                        GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(core->blend.object);
+                    }
+                    while (core->blend.IsQueued()) {
+                        UpdateHardwareFrame(core);
+                        DrawHarvestingMinigameFrame(core);
+                    }
+                    HardwareBlendObject * fade = core->blend.object;
+                    i16 step = 0x889;
+                    fade->Begin(step, 1, 1);
+                    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(core->blend.object);
+                }
+            }
+            break;
+        case 3:
+            switch (previous_state) {
+            default:
+                func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+                break;
+            case 1:
+                switch (page) {
+                case 0:
+                    func_08050E30(core->ui_state.Get(),
+                        gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion,
+                        gText_HarvestSpriteMiniGame_Harvest_Yes,
+                        gText_HarvestSpriteMiniGame_Harvest_No, nullptr, nullptr, nullptr);
+                    break;
+                case 1:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                        gText_HarvestSpriteMiniGame_Harvest_Introduction);
+                    ++page;
+                    break;
+                case 2:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                        gText_HarvestSpriteMiniGame_Harvest_Instructions);
+                    ++page;
+                    break;
+                case 3:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                        gText_HarvestSpriteMiniGame_Harvest_FatigueWarning);
+                    frame = 0;
+                    ++page;
+                    break;
+                case 4:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                        gText_HarvestSpriteMiniGame_Harvest_RestInstructions);
+                    core->ui_state.Get()->DisableResume();
+                    frame = 0;
+                    ++page;
+                    core->unk_611 = 0;
+                    break;
+                case 5:
+                    func_08050E30(core->ui_state.Get(),
+                        gText_HarvestSpriteMiniGame_Harvest_UnderstandQuestion,
+                        gText_HarvestSpriteMiniGame_Harvest_UnderstandYes,
+                        gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain, nullptr, nullptr, nullptr);
+                    core->unk_612 = 0;
+                    core->animation_stage = 0;
+                    core->action_active = 0;
+                    core->animation_dirty = 1;
+                    ++page;
+                    frame = 0;
+                    break;
+                case 7:
+                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                        gText_HarvestSpriteMiniGame_Harvest_Start);
+                    ++page;
+                    frame = 0;
+                    break;
+                }
+                break;
+            case 4:
+            case 5:
+                break;
+            case 6:
+                switch (core->ui_state.Get()->GetChoiceResult()) {
+                case 1:
+                    if (page == 0)
+                        page = 1;
+                    else if (page == 6)
+                        page = 7;
+                    break;
+                case 2:
+                    if (page == 0)
+                        page = 7;
+                    else if (page == 6) {
+                        page = 1;
+                        rested = 0;
+                    }
+                    break;
+                }
+                break;
+            }
+            break;
+        case 4:
+            if (previous_state == 5 && !rested && page == 4)
+                core->ui_state.Get()->DisableResume();
+            break;
+        case 1:
+        case 2:
+        case 5:
+        case 6:
+            break;
+        }
+
+        switch (page - 1) {
+        case 2:
+            if (frame == 0) {
+                core->action_active = 1;
+                core->animation_dirty = 1;
+                frame = 1;
+            }
+            core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+            break;
+        case 3:
+            if (!core->unk_611)
+                core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+            if (frame == 30) {
+                core->animation_stage = 1;
+                core->animation_dirty = 1;
+            } else if (frame == 60) {
+                core->animation_stage = 2;
+                core->animation_dirty = 1;
+            } else if (frame == 90) {
+                core->animation_stage = 3;
+                core->animation_dirty = 1;
+            } else if (frame == 120) {
+                core->unk_611 = 1;
+                core->animation_dirty = 1;
+                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            } else if (frame >= 121 && frame < 150) {
+                result_x_q8 += 32;
+                core->result_sprite_x = result_x_q8 >> 8;
+            } else if (frame == 150) {
+                result_x_q8 = 133 << 8;
+                core->result_sprite_x = 133;
+                core->unk_611 = 0;
+                core->animation_stage = 0;
+                core->animation_dirty = 1;
+                frame = 0;
+                rested = 1;
+                core->ui_state.Get()->EnableResume();
+            }
+            ++frame;
+            break;
+        case 4:
+            if (!core->unk_612)
+                core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+            if (frame == 0) {
+                core->unk_612 = 0;
+                core->animation_stage = 0;
+                core->animation_dirty = 1;
+            } else if (frame == 30) {
+                core->animation_stage = 1;
+                core->animation_dirty = 1;
+            } else if (frame == 60) {
+                core->animation_stage = 2;
+                core->animation_dirty = 1;
+            } else if (frame == 90) {
+                core->animation_stage = 3;
+                core->animation_dirty = 1;
+            } else if (frame == 120) {
+                core->animation_stage = 2;
+                core->animation_dirty = 1;
+            } else if (frame == 150) {
+                core->animation_stage = 1;
+                core->animation_dirty = 1;
+            } else if (frame == 180) {
+                core->unk_612 = 1;
+                core->animation_dirty = 1;
+                core->music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
+            } else if (frame == 210) {
+                core->ui_state.Get()->EnableResume();
+                frame = -1;
+            }
+            ++frame;
+            break;
+        }
+        DrawHarvestingMinigameFrame(core);
+    }
+}
+
 asm_unified(
-    "thumb_func_start func_080BEAD4\n"
-    "func_080BEAD4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x24\n"
-    "adds r7, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x10]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0x14]\n"
-    "ldr r2, .Lharvesting_11_00a4\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    "ldr r1, .Lharvesting_11_00a8\n"
-    "adds r0, r7, r1\n"
-    "mov r2, sp\n"
-    "ldrb r2, [r2, #0x14]\n"
-    "strb r2, [r0]\n"
-    "movs r3, #0\n"
-    "str r3, [sp, #0x18]\n"
-    "movs r0, #0x85\n"
-    "lsls r0, r0, #8\n"
-    "str r0, [sp, #0x1c]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r2, sp, #0xc\n"
-    "movs r3, #0xba\n"
-    "lsls r3, r3, #5\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x83\n"
-    "lsls r0, r0, #3\n"
-    "adds r0, r0, r7\n"
-    "mov r8, r0\n"
-    "ldr r1, [r0]\n"
-    "mov sl, r1\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "str r0, [sp, #0x20]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "ldr r2, .Lharvesting_11_00ac\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sl\n"
-    "mov r1, sb\n"
-    "ldr r2, [sp, #0x20]\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "mov r3, r8\n"
-    "ldr r4, [r3]\n"
-    "adds r0, r7, #0\n"
-    "bl func_080C0B58\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "adds r0, r4, #0\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "b .Lharvesting_11_05f8\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_00a4: .word 0x611\n"
-    ".Lharvesting_11_00a8: .word 0x612\n"
-    ".Lharvesting_11_00ac: .word 0x57c\n"
-    ".Lharvesting_11_00b0:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "movs r2, #0x83\n"
-    "lsls r2, r2, #3\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "bl GetState__C12UiStateOwner\n"
-    "adds r6, r0, #0\n"
-    "ldr r4, [r4]\n"
-    "mov sb, r4\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "mov sl, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "ldr r3, .Lharvesting_11_011c\n"
-    "adds r1, r7, r3\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "mov r2, sl\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "cmp r0, #6\n"
-    "bls .Lharvesting_11_0110\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0110:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lharvesting_11_0120\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_011c: .word 0x57c\n"
-    ".Lharvesting_11_0120: .word .Lharvesting_11_0124\n"
-#if defined(REGION_JP)
-    ".Lharvesting_11_0124: .word .Lharvesting_11_0140\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lharvesting_11_0124:\n"
-    ".word .Lharvesting_11_0140\n"
-#endif
-    ".word .Lharvesting_11_03d2\n"
-    ".word .Lharvesting_11_03d2\n"
-    ".word .Lharvesting_11_01e8\n"
-    ".word .Lharvesting_11_03b6\n"
-    ".word .Lharvesting_11_03d2\n"
-    ".word .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0140:\n"
-    "ldr r0, [sp, #0x10]\n"
-    "cmp r0, #8\n"
-    "bne .Lharvesting_11_0152\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0152:\n"
-    "movs r3, #0x83\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "bl func_08050D5C\n"
-    "ldr r0, [sp, #0x10]\n"
-    "cmp r0, #5\n"
-    "beq .Lharvesting_11_0166\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0166:\n"
-    "ldr r1, .Lharvesting_11_0198\n"
-    "adds r4, r7, r1\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lharvesting_11_0194\n"
-    "ldr r1, .Lharvesting_11_019c\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lharvesting_11_0194:\n"
-    "ldr r0, [r4]\n"
-    "b .Lharvesting_11_01b2\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0198: .word 0x43c\n"
-    ".Lharvesting_11_019c: .word 0x889\n"
-    ".Lharvesting_11_01a0:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl DrawHarvestingMinigameFrame\n"
-    "ldr r2, .Lharvesting_11_01e0\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    ".Lharvesting_11_01b2:\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "blt .Lharvesting_11_01a0\n"
-    "ldr r3, .Lharvesting_11_01e0\n"
-    "adds r4, r7, r3\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lharvesting_11_01e4\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "b .Lharvesting_11_03d2\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_01e0: .word 0x43c\n"
-    ".Lharvesting_11_01e4: .word 0x889\n"
-    ".Lharvesting_11_01e8:\n"
-    "cmp r6, #5\n"
-    "bgt .Lharvesting_11_01f8\n"
-    "cmp r6, #4\n"
-    "blt .Lharvesting_11_01f2\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_01f2:\n"
-    "cmp r6, #1\n"
-    "beq .Lharvesting_11_020c\n"
-    "b .Lharvesting_11_01fe\n"
-    ".Lharvesting_11_01f8:\n"
-    "cmp r6, #6\n"
-    "bne .Lharvesting_11_01fe\n"
-    "b .Lharvesting_11_036c\n"
-    ".Lharvesting_11_01fe:\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl func_08050D74\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_020c:\n"
-    "ldr r2, [sp, #0x10]\n"
-    "cmp r2, #7\n"
-    "bls .Lharvesting_11_0214\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0214:\n"
-    "lsls r0, r2, #2\n"
-    "ldr r1, .Lharvesting_11_0220\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0220: .word .Lharvesting_11_0224\n"
-#if defined(REGION_JP)
-    ".Lharvesting_11_0224: .word .Lharvesting_11_0244\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lharvesting_11_0224:\n"
-    ".word .Lharvesting_11_0244\n"
-#endif
-    ".word .Lharvesting_11_026c\n"
-    ".word .Lharvesting_11_0288\n"
-    ".word .Lharvesting_11_02a4\n"
-    ".word .Lharvesting_11_02c4\n"
-    ".word .Lharvesting_11_02f4\n"
-    ".word .Lharvesting_11_03d2\n"
-    ".word .Lharvesting_11_034c\n"
-    ".Lharvesting_11_0244:\n"
-    "movs r3, #0x83\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_0260\n"
-    "ldr r2, .Lharvesting_11_0264\n"
-    "ldr r3, .Lharvesting_11_0268\n"
-    "movs r4, #0\n"
-    "str r4, [sp]\n"
-    "str r4, [sp, #4]\n"
-    "str r4, [sp, #8]\n"
-    "bl func_08050E30\n"
-    "b .Lharvesting_11_03d2\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0260: .word gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion\n"
-    ".Lharvesting_11_0264: .word gText_HarvestSpriteMiniGame_Harvest_Yes\n"
-    ".Lharvesting_11_0268: .word gText_HarvestSpriteMiniGame_Harvest_No\n"
-    ".Lharvesting_11_026c:\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_0284\n"
-    "bl func_08050D8C\n"
-    "ldr r2, [sp, #0x10]\n"
-    "adds r2, #1\n"
-    "str r2, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0284: .word gText_HarvestSpriteMiniGame_Harvest_Introduction\n"
-    ".Lharvesting_11_0288:\n"
-    "movs r3, #0x83\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_02a0\n"
-    "bl func_08050D8C\n"
-    "ldr r0, [sp, #0x10]\n"
-    "adds r0, #1\n"
-    "str r0, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_02a0: .word gText_HarvestSpriteMiniGame_Harvest_Instructions\n"
-    ".Lharvesting_11_02a4:\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_02c0\n"
-    "bl func_08050D8C\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #0x14]\n"
-    "ldr r3, [sp, #0x10]\n"
-    "adds r3, #1\n"
-    "str r3, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_02c0: .word gText_HarvestSpriteMiniGame_Harvest_FatigueWarning\n"
-    ".Lharvesting_11_02c4:\n"
-    "movs r0, #0x83\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lharvesting_11_02ec\n"
-    "bl func_08050D8C\n"
-    "ldr r0, [r4]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0x14]\n"
-    "ldr r2, [sp, #0x10]\n"
-    "adds r2, #1\n"
-    "str r2, [sp, #0x10]\n"
-    "ldr r3, .Lharvesting_11_02f0\n"
-    "adds r0, r7, r3\n"
-    "strb r1, [r0]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_02ec: .word gText_HarvestSpriteMiniGame_Harvest_RestInstructions\n"
-    ".Lharvesting_11_02f0: .word 0x611\n"
-    ".Lharvesting_11_02f4:\n"
-    "movs r2, #0x83\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_0334\n"
-    "ldr r2, .Lharvesting_11_0338\n"
-    "ldr r3, .Lharvesting_11_033c\n"
-    "movs r4, #0\n"
-    "str r4, [sp]\n"
-    "str r4, [sp, #4]\n"
-    "str r4, [sp, #8]\n"
-    "bl func_08050E30\n"
-    "ldr r3, .Lharvesting_11_0340\n"
-    "adds r0, r7, r3\n"
-    "strb r4, [r0]\n"
-    "ldr r1, .Lharvesting_11_0344\n"
-    "adds r0, r7, r1\n"
-    "str r4, [r0]\n"
-    "ldr r2, .Lharvesting_11_0348\n"
-    "adds r0, r7, r2\n"
-    "strb r4, [r0]\n"
-    "subs r3, #4\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [sp, #0x10]\n"
-    "adds r0, #1\n"
-    "str r0, [sp, #0x10]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0x14]\n"
-    "b .Lharvesting_11_03d2\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0334: .word gText_HarvestSpriteMiniGame_Harvest_UnderstandQuestion\n"
-    ".Lharvesting_11_0338: .word gText_HarvestSpriteMiniGame_Harvest_UnderstandYes\n"
-    ".Lharvesting_11_033c: .word gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain\n"
-    ".Lharvesting_11_0340: .word 0x612\n"
-    ".Lharvesting_11_0344: .word 0x5ac\n"
-    ".Lharvesting_11_0348: .word 0x609\n"
-    ".Lharvesting_11_034c:\n"
-    "movs r2, #0x83\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, .Lharvesting_11_0368\n"
-    "bl func_08050D8C\n"
-    "ldr r3, [sp, #0x10]\n"
-    "adds r3, #1\n"
-    "str r3, [sp, #0x10]\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x14]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0368: .word gText_HarvestSpriteMiniGame_Harvest_Start\n"
-    ".Lharvesting_11_036c:\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "cmp r0, #1\n"
-    "beq .Lharvesting_11_0382\n"
-    "cmp r0, #2\n"
-    "beq .Lharvesting_11_039a\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_0382:\n"
-    "ldr r2, [sp, #0x10]\n"
-    "cmp r2, #0\n"
-    "bne .Lharvesting_11_038e\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_038e:\n"
-    "ldr r0, [sp, #0x10]\n"
-    "cmp r0, #6\n"
-    "bne .Lharvesting_11_03d2\n"
-    "movs r1, #7\n"
-    "str r1, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_039a:\n"
-    "ldr r2, [sp, #0x10]\n"
-    "cmp r2, #0\n"
-    "bne .Lharvesting_11_03a6\n"
-    "movs r3, #7\n"
-    "str r3, [sp, #0x10]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_03a6:\n"
-    "ldr r0, [sp, #0x10]\n"
-    "cmp r0, #6\n"
-    "bne .Lharvesting_11_03d2\n"
-    "movs r1, #1\n"
-    "str r1, [sp, #0x10]\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #0x18]\n"
-    "b .Lharvesting_11_03d2\n"
-    ".Lharvesting_11_03b6:\n"
-    "cmp r6, #5\n"
-    "bne .Lharvesting_11_03d2\n"
-    "ldr r3, [sp, #0x18]\n"
-    "cmp r3, #0\n"
-    "bne .Lharvesting_11_03d2\n"
-    "ldr r0, [sp, #0x10]\n"
-    "cmp r0, #4\n"
-    "bne .Lharvesting_11_03d2\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    ".Lharvesting_11_03d2:\n"
-    "ldr r4, [sp, #0x10]\n"
-    "subs r4, #1\n"
-    "cmp r4, #3\n"
-    "beq .Lharvesting_11_041c\n"
-    "cmp r4, #3\n"
-    "bgt .Lharvesting_11_03e4\n"
-    "cmp r4, #2\n"
-    "beq .Lharvesting_11_03ec\n"
-    "b .Lharvesting_11_05f2\n"
-    ".Lharvesting_11_03e4:\n"
-    "cmp r4, #4\n"
-    "bne .Lharvesting_11_03ea\n"
-    "b .Lharvesting_11_0518\n"
-    ".Lharvesting_11_03ea:\n"
-    "b .Lharvesting_11_05f2\n"
-    ".Lharvesting_11_03ec:\n"
-    "ldr r2, [sp, #0x14]\n"
-    "cmp r2, #0\n"
-    "bne .Lharvesting_11_0404\n"
-    "ldr r3, .Lharvesting_11_0414\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "ldr r2, .Lharvesting_11_0418\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #0x14]\n"
-    ".Lharvesting_11_0404:\n"
-    "movs r1, #0xb0\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0xbd\n"
-    "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
-    "b .Lharvesting_11_05f2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0414: .word 0x609\n"
-    ".Lharvesting_11_0418: .word 0x60e\n"
-    ".Lharvesting_11_041c:\n"
-    "ldr r2, .Lharvesting_11_0448\n"
-    "adds r5, r7, r2\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #0\n"
-    "bne .Lharvesting_11_0432\n"
-    "movs r3, #0xb0\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0xbd\n"
-    "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
-    ".Lharvesting_11_0432:\n"
-    "ldr r0, [sp, #0x14]\n"
-    "cmp r0, #0x1e\n"
-    "bne .Lharvesting_11_0454\n"
-    "ldr r1, .Lharvesting_11_044c\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "ldr r2, .Lharvesting_11_0450\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    "b .Lharvesting_11_0506\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0448: .word 0x611\n"
-    ".Lharvesting_11_044c: .word 0x5ac\n"
-    ".Lharvesting_11_0450: .word 0x60e\n"
-    ".Lharvesting_11_0454:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x3c\n"
-    "bne .Lharvesting_11_0468\n"
-    "ldr r0, .Lharvesting_11_0464\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "b .Lharvesting_11_0474\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0464: .word 0x5ac\n"
-    ".Lharvesting_11_0468:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x5a\n"
-    "bne .Lharvesting_11_0488\n"
-    "ldr r1, .Lharvesting_11_0480\n"
-    "adds r0, r7, r1\n"
-    "str r4, [r0]\n"
-    ".Lharvesting_11_0474:\n"
-    "ldr r2, .Lharvesting_11_0484\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lharvesting_11_0506\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0480: .word 0x5ac\n"
-    ".Lharvesting_11_0484: .word 0x60e\n"
-    ".Lharvesting_11_0488:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x78\n"
-    "bne .Lharvesting_11_04ac\n"
-    "movs r0, #1\n"
-    "strb r0, [r5]\n"
-    "ldr r2, .Lharvesting_11_04a8\n"
-    "adds r1, r7, r2\n"
-    "strb r0, [r1]\n"
-    "movs r3, #0xb0\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lharvesting_11_0506\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_04a8: .word 0x60e\n"
-    ".Lharvesting_11_04ac:\n"
-    "ldr r0, [sp, #0x14]\n"
-    "subs r0, #0x79\n"
-    "cmp r0, #0x1c\n"
-    "bhi .Lharvesting_11_04ca\n"
-    "ldr r0, [sp, #0x1c]\n"
-    "adds r0, #0x20\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "str r1, [sp, #0x1c]\n"
-    "lsrs r0, r0, #0x18\n"
-    "movs r2, #0xc1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "strb r0, [r1]\n"
-    "b .Lharvesting_11_0506\n"
-    ".Lharvesting_11_04ca:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x96\n"
-    "bne .Lharvesting_11_0506\n"
-    "movs r0, #0x85\n"
-    "lsls r0, r0, #8\n"
-    "str r0, [sp, #0x1c]\n"
-    "movs r2, #0xc1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "movs r2, #0\n"
-    "movs r0, #0x85\n"
-    "strb r0, [r1]\n"
-    "strb r2, [r5]\n"
-    "ldr r3, .Lharvesting_11_0510\n"
-    "adds r0, r7, r3\n"
-    "str r2, [r0]\n"
-    "ldr r0, .Lharvesting_11_0514\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0x14]\n"
-    "movs r2, #1\n"
-    "str r2, [sp, #0x18]\n"
-    "movs r3, #0x83\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    ".Lharvesting_11_0506:\n"
-    "ldr r0, [sp, #0x14]\n"
-    "adds r0, #1\n"
-    "str r0, [sp, #0x14]\n"
-    "b .Lharvesting_11_05f2\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_0510: .word 0x5ac\n"
-    ".Lharvesting_11_0514: .word 0x60e\n"
-    ".Lharvesting_11_0518:\n"
-    "ldr r1, .Lharvesting_11_0544\n"
-    "adds r4, r7, r1\n"
-    "ldrb r0, [r4]\n"
-    "cmp r0, #0\n"
-    "bne .Lharvesting_11_052e\n"
-    "movs r2, #0xb0\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "movs r1, #0xbd\n"
-    "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
-    ".Lharvesting_11_052e:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0\n"
-    "bne .Lharvesting_11_0550\n"
-    "strb r3, [r4]\n"
-    "ldr r1, .Lharvesting_11_0548\n"
-    "adds r0, r7, r1\n"
-    "ldr r2, [sp, #0x14]\n"
-    "str r2, [r0]\n"
-    "ldr r3, .Lharvesting_11_054c\n"
-    "adds r1, r7, r3\n"
-    "b .Lharvesting_11_0582\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0544: .word 0x612\n"
-    ".Lharvesting_11_0548: .word 0x5ac\n"
-    ".Lharvesting_11_054c: .word 0x60e\n"
-    ".Lharvesting_11_0550:\n"
-    "ldr r0, [sp, #0x14]\n"
-    "cmp r0, #0x1e\n"
-    "beq .Lharvesting_11_0596\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x3c\n"
-    "beq .Lharvesting_11_0576\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x5a\n"
-    "bne .Lharvesting_11_0570\n"
-    "ldr r0, .Lharvesting_11_056c\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #3\n"
-    "b .Lharvesting_11_057c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_056c: .word 0x5ac\n"
-    ".Lharvesting_11_0570:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x78\n"
-    "bne .Lharvesting_11_0590\n"
-    ".Lharvesting_11_0576:\n"
-    "ldr r0, .Lharvesting_11_0588\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #2\n"
-    ".Lharvesting_11_057c:\n"
-    "str r0, [r1]\n"
-    "ldr r2, .Lharvesting_11_058c\n"
-    "adds r1, r7, r2\n"
-    ".Lharvesting_11_0582:\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lharvesting_11_05ec\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lharvesting_11_0588: .word 0x5ac\n"
-    ".Lharvesting_11_058c: .word 0x60e\n"
-    ".Lharvesting_11_0590:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0x96\n"
-    "bne .Lharvesting_11_05b0\n"
-    ".Lharvesting_11_0596:\n"
-    "ldr r1, .Lharvesting_11_05a8\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "ldr r2, .Lharvesting_11_05ac\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    "b .Lharvesting_11_05ec\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_05a8: .word 0x5ac\n"
-    ".Lharvesting_11_05ac: .word 0x60e\n"
-    ".Lharvesting_11_05b0:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "cmp r3, #0xb4\n"
-    "bne .Lharvesting_11_05d4\n"
-    "movs r0, #1\n"
-    "strb r0, [r4]\n"
-    "ldr r2, .Lharvesting_11_05d0\n"
-    "adds r1, r7, r2\n"
-    "strb r0, [r1]\n"
-    "movs r3, #0xb0\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0xbc\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lharvesting_11_05ec\n"
-    ".align 2, 0\n"
-    ".Lharvesting_11_05d0: .word 0x60e\n"
-    ".Lharvesting_11_05d4:\n"
-    "ldr r0, [sp, #0x14]\n"
-    "cmp r0, #0xd2\n"
-    "bne .Lharvesting_11_05ec\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "movs r2, #1\n"
-    "rsbs r2, r2, #0\n"
-    "str r2, [sp, #0x14]\n"
-    ".Lharvesting_11_05ec:\n"
-    "ldr r3, [sp, #0x14]\n"
-    "adds r3, #1\n"
-    "str r3, [sp, #0x14]\n"
-    ".Lharvesting_11_05f2:\n"
-    "adds r0, r7, #0\n"
-    "bl DrawHarvestingMinigameFrame\n"
-    ".Lharvesting_11_05f8:\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lharvesting_11_0606\n"
-    "b .Lharvesting_11_00b0\n"
-    ".Lharvesting_11_0606:\n"
-    "add sp, #0x24\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    "\n"
     "thumb_func_start func_080BF0EC\n"
     "func_080BF0EC:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -8334,7 +7787,7 @@ asm_unified(
     "\n"
 );
 
-extern "C" u16 func_080C0B58(HarvestSpriteHarvestingCore * core)
+extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * core)
 {
     return gUnk_080C0B58Values[core->unk_618];
 }
