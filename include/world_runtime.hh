@@ -20,26 +20,27 @@ struct GameSceneIndexedSprite;
 struct GameObjectBase;
 
 // The native palette cache has 22 resource records and 13 retained banks.
-// Keep the remaining record bytes and flags opaque until their users are recovered.
 struct GameScenePaletteResource {
     GameScenePaletteResource()
-        : palette_slot(-1), claimed(0), unk_82(0), unk_83(1) {}
+        : palette_slot(-1), claimed(0), palette_dirty(false), apply_environment_tint(1) {}
 
-    u8 unk_00[0x80];
+    IndexedResourcePaletteBank base_palette;
+    IndexedResourcePaletteBank transition_palettes[2];
+    IndexedResourcePaletteBank blended_palette;
     i8 palette_slot : 8;
     u8 claimed; // Dynamic resource ID ownership, independent of hardware banks.
-    u8 unk_82;
-    u8 unk_83;
+    bool palette_dirty;
+    u8 apply_environment_tint;
 };
 
 struct GameScenePaletteSlot {
     GameScenePaletteSlot()
-        : palette_bank(allocation.GetIndex()), resource_index(-1), unk_0A(0) {}
+        : palette_bank(allocation.GetIndex()), resource_index(-1), uploaded(false) {}
 
     ObjPaletteCollectionEntry allocation;
     u8 palette_bank;
     i8 resource_index;
-    u8 unk_0A;
+    bool uploaded;
     u8 unk_0B;
 };
 

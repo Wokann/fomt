@@ -1424,13 +1424,13 @@ i32 FarmingTutorialWorld::GetMapPixelWidth(u32 map_id)
     return GetMapData(SelectMapDataId(map_id, 1, 0, 0, 0))->width * 8;
 }
 
-void FarmingTutorialWorld::SetSpritePaletteColors(u8 const * colors, u32 index, u8 value)
+void FarmingTutorialWorld::SetSpritePaletteColors(u8 const * colors, u32 index, u8 apply_environment_tint)
 {
     GameScenePaletteResource * resource = data.palette_cache.resources;
     resource += index;
-    memcpy(resource->unk_00, colors, 0x20);
-    resource->unk_82 = 1;
-    resource->unk_83 = value;
+    memcpy(resource->base_palette.colors, colors, sizeof(resource->base_palette.colors));
+    resource->palette_dirty = true;
+    resource->apply_environment_tint = apply_environment_tint;
 }
 
 i32 FarmingTutorialWorld::GetSpritePaletteBank(u32 index)
