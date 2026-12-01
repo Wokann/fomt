@@ -14,39 +14,42 @@ struct ScrollBufferRow {
     u16 & operator[](u32 column) { return tiles[column]; }
 };
 
-struct ScrollBufferRows {
+struct ScrollBufferRowAllocator {
+    ScrollBufferRowAllocator() {}
+    ScrollBufferRowAllocator(ScrollBufferRowAllocator const &) {}
+    inline ScrollBufferRow * Allocate(u32 count) const;
+    void Deallocate(ScrollBufferRow * memory) const { free(memory); }
+};
+
+struct ScrollBufferRowAllocation : ScrollBufferRowAllocator {
+    ScrollBufferRow * end;
+    explicit ScrollBufferRowAllocation(ScrollBufferRowAllocator const & value)
+        : ScrollBufferRowAllocator(value), end(nullptr) {}
+};
+
+// Allocate first; construct the live rows only after storage is available.
+struct ScrollBufferRowStorage {
+    inline ScrollBufferRowStorage(u32 count, ScrollBufferRowAllocator const & allocator);
     ScrollBufferRow * first;
     ScrollBufferRow * last;
-    // Native construction leaves this legacy container word untouched.
-    u32 unk_08;
-    ScrollBufferRow * capacity_end;
+    ScrollBufferRowAllocation allocation;
+    ~ScrollBufferRowStorage()
+    {
+        if (first != nullptr) allocation.Deallocate(first);
+    }
+};
 
+struct ScrollBufferRows : ScrollBufferRowStorage {
+    explicit inline ScrollBufferRows(u32 count);
     ScrollBufferRow * Begin() { return first; }
     ScrollBufferRow & operator[](u32 index) { return *(Begin() + index); }
-    ~ScrollBufferRows()
-    {
-        destroy_ptrs(first, last);
-        if (first != nullptr) free(first);
-    }
+    ~ScrollBufferRows() { destroy_ptrs(first, last); }
 private:
+    inline void InitializeRows(u32 count, ScrollBufferRow const & value = ScrollBufferRow());
     ScrollBufferRows();
 };
 
-struct ScrollBufferUploadCommand : HardwareLinkBase {
-    ScrollBufferUploadCommand();
-    virtual ~ScrollBufferUploadCommand();
-    virtual bool Run();
-
-    void SetTransfers(void const * first, void * target, u32 bytes,
-        void const * second, void * other_target, u32 other_bytes);
-
-    void const * first_source;
-    void * first_destination;
-    u32 first_bytes;
-    void const * second_source;
-    void * second_destination;
-    u32 second_bytes;
-};
+#include "scroll_buffer_upload.hh"
 
 // CPU-side tilemap rows and their queued display upload.
 struct ScrollState {

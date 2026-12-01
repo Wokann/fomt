@@ -1,3 +1,9 @@
+## 滚动行的分配、生命周期和上传引用（2026-12-01）
+
+ScrollState先按count和sizeof(ScrollBufferRow)分配存储，按正常placement构造产生有效行范围，再将该范围及真实目标缓冲交给已有上传命令。存储析构负责释放，行容器析构负责销毁有效对象；不存在原ROM地址或独立修补路径。
+
+四版各6完整对象的装载字节、符号和真实重定位一致，原Makefile默认完整ROM与各自baserom逐字节及SHA-1一致。普通new与placement new消费者同时通过；未改LDS、编译选项、编译器或预处理器。本批完成一项构造的高级化，不据此宣称全ROM动态引用已经闭合。
+
 ## 环境精灵拥有范围的正常C++引用（2026-12-01）
 
 控制器从实际WorldAmbientSpriteOwners::Data/End构造反向迭代器，销毁SmartPtr时通过实际WorldAmbientSprite虚表释放对象；然后由普通派生析构完成基类和按标志删除。标准iterator基类只有类型定义，没有游戏地址、占位数据或专用匹配规则。

@@ -20,6 +20,7 @@
 #include "prelude.h"
 #include <type_traits.h>
 #include <string.h>
+#include <placement_new.h>
 
 // STLport's pair has an explicit same-type copy constructor. Keep the
 // pointer-copy result independent of the bundled SGI container library.
@@ -153,6 +154,21 @@ Iterator find_ptrs(Iterator begin, Iterator last, Value const & value)
     default:
         return last;
     }
+}
+
+template<class T, class Value>
+inline void construct_ptr_inl(T * destination, Value const & value)
+{
+    new (destination) T(value);
+}
+
+template<class T, class Size, class Value>
+inline T * uninitialized_fill_n_ptrs(T * first, Size count, Value const & value)
+{
+    T * current = first;
+    for (; count > 0; --count, ++current)
+        construct_ptr_inl(current, value);
+    return current;
 }
 
 #endif // CONTAINER_ALGORITHMS_HH

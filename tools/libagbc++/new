@@ -46,13 +46,7 @@ void *operator new[] (size_t, const nothrow_t&) __GCC_THROW(__GCC_nothing);
 void operator delete (void *, const nothrow_t&) __GCC_THROW(__GCC_nothing);
 void operator delete[] (void *, const nothrow_t&) __GCC_THROW(__GCC_nothing);
 
-// default placement versions of operator new
-inline void *operator new(size_t, void *place) __GCC_THROW(__GCC_nothing) {
-  return place;
-}
-inline void *operator new[](size_t, void *place) __GCC_THROW(__GCC_nothing) {
-  return place;
-}
+#include <placement_new.h>
 
 } // extern "C++"
 
