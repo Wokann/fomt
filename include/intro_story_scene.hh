@@ -49,25 +49,13 @@ struct IntroStoryTextVariables : ScriptTextVariableStore
     virtual UiTextSubstitution Lookup(u32 code);
 };
 
-
-
-#pragma interface "intro_story_scene.hh"
-
-// The flashback owns this dialog until its embedded variable context is gone.
-struct IntroStoryUiOwner
-{
-    UiStateOwner * value;
-    explicit inline IntroStoryUiOwner(u32 const & flags);
-    ~IntroStoryUiOwner() { delete value; }
-};
-
 #pragma interface "intro_story_lifetimes.hh"
 struct IntroStorySceneCore : HardwareContext
 {
     explicit IntroStorySceneCore(GameStateSaveImage * saved);
     GameStateSaveImage * saved;
     u32 unk_0C;
-    IntroStoryUiOwner ui_state;
+    GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_2;
