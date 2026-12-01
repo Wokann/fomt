@@ -1,3 +1,7 @@
+## 城镇地图热点更新引用（2026-12-02）
+
+四版 `town_map`、`town_map_lifetimes`、`town_map_selection` 与 `resource_sprite_renderer` 的完整装载内容、符号和重定位均通过比较。热点表、文字、原地图入口与图像组借用的引用保持一致。四版默认 ROM 逐字节及 SHA-1 一致。
+
 ## 城镇地图界面更新引用（2026-12-02）
 
 四版 `town_map`、`town_map_lifetimes` 与 `ui_state` 的完整装载内容、符号和重定位均通过比较。界面更新仍调用原输入快照构造、四个硬件访问入口和原 UI 更新入口。四版默认 ROM 逐字节及 SHA-1 一致。

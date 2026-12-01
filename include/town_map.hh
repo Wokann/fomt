@@ -282,11 +282,11 @@ struct TownMapUiCore : HardwareContext {
     IndexedResourceHandle cursor;
     i32 cursor_x;
     i32 cursor_y;
-    u32 current_hotspot;
+    i32 current_hotspot;
     // Appends are capped at 127 bytes, leaving the C string terminator.
     char farm_description[128];
     char farm_label[128];
-    u32 unk_198;
+    char const * description_text;
     IndexedResourceArchive marker_archive;
     TownMapMarkers markers;
     TownMapMarkerCounts marker_counts;
