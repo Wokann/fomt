@@ -157,7 +157,7 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
     state = core;
     GameSceneScriptController * controller =
         gCurrentGameSceneScriptController;
-    controller->script_engine.SetUnk(this);
+    controller->script_engine.SetScene(this);
 }
 
 
@@ -172,7 +172,7 @@ GameScene::GameScene(GameStateSaveImage * image)
     state = core;
     GameSceneScriptController * controller =
         gCurrentGameSceneScriptController;
-    controller->script_engine.SetUnk(this);
+    controller->script_engine.SetScene(this);
 }
 #endif
 
@@ -180,7 +180,7 @@ GameScene::~GameScene()
 {
     GameSceneScriptController * controller =
         gCurrentGameSceneScriptController;
-    controller->script_engine.ClearUnk();
+    controller->script_engine.ClearScene();
     delete state;
 }
 

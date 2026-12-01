@@ -1,17 +1,17 @@
 #include "script_engine.hh"
 #include "config.h"
 
-ScriptEngine::ScriptEngine(void * arg_r1)
+ScriptEngine::ScriptEngine(GameStateSaveImage * image)
 {
-    unk_350 = arg_r1;
-    unk_354 = nullptr;
+    save = image;
+    scene = nullptr;
     event_context = 0;
 }
 
-ScriptEngine::ScriptEngine(void * arg_r1, void * arg_r2)
+ScriptEngine::ScriptEngine(GameStateSaveImage * image, GameScene * current_scene)
 {
-    unk_350 = arg_r1;
-    unk_354 = arg_r2;
+    save = image;
+    scene = current_scene;
     event_context = 0;
 }
 
@@ -21,14 +21,14 @@ void ScriptEngine::LoadById(int id, int context_value)
     event_context = context_value;
 }
 
-void ScriptEngine::SetUnk(void * unk)
+void ScriptEngine::SetScene(GameScene * current_scene)
 {
-    unk_354 = unk;
+    scene = current_scene;
 }
 
-void ScriptEngine::ClearUnk()
+void ScriptEngine::ClearScene()
 {
-    unk_354 = nullptr;
+    scene = nullptr;
 }
 
 void ScriptEngine::Push(i32 value)
@@ -11419,7 +11419,7 @@ asm_unified(
 
 extern "C" u32 GetScriptDaysSinceFinalRomanceEvent(ScriptEngine * engine, u32 character_id, bool rival)
 {
-    Bachelorette * candidate = static_cast<GameStateSaveImage *>(engine->unk_350)->npcs.GetBachelorette(character_id);
+    Bachelorette * candidate = engine->save->npcs.GetBachelorette(character_id);
     if (candidate == nullptr)
         return 0;
     if (!rival)
@@ -11435,9 +11435,9 @@ extern "C" u32 GetScriptDaysSinceFinalRomanceEvent(ScriptEngine * engine, u32 ch
 extern "C" u32 GetScriptRomanceEventProgress(ScriptEngine * engine, u16 event_id,
     u32 character_id, u32 required_count, bool rival)
 {
-    if (static_cast<GameStateSaveImage *>(engine->unk_350)->event_state.IsActiveRomanceEvent(event_id))
+    if (engine->save->event_state.IsActiveRomanceEvent(event_id))
         return 1;
-    Bachelorette * candidate = static_cast<GameStateSaveImage *>(engine->unk_350)->npcs.GetBachelorette(character_id);
+    Bachelorette * candidate = engine->save->npcs.GetBachelorette(character_id);
     if (candidate == nullptr)
         return 0;
     u32 count = !rival ? candidate->GetPlayerEventCount() : candidate->GetRivalEventCount();
@@ -28066,7 +28066,7 @@ extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id);
 bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
 {
     ToolStack & stack =
-        static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.unk_5C;
+        engine->save->farmer.unk_5C;
 
     if (stack.IsEmpty())
         return true;
@@ -28074,11 +28074,11 @@ bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
     if (stack.GetTool().GetId() == tool_id && stack.GetAmount() != 0x63)
         return true;
 
-    if (static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.rucksack
+    if (engine->save->farmer.rucksack
             .GetAvailableSpaceForTool(tool_id) != 0)
         return true;
 
-    if (static_cast<GameStateSaveImage *>(engine->unk_350)->farm.farm_house
+    if (engine->save->farm.farm_house
             .tool_chest.GetAvailableSpaceFor(tool_id) != 0)
         return true;
 
@@ -28087,11 +28087,11 @@ bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
 
 EC bool CanStoreScriptFood(ScriptEngine * engine, u32 food_id)
 {
-    if (IsHeldItemEmpty(&static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.held_item))
+    if (IsHeldItemEmpty(&engine->save->farmer.held_item))
         return true;
-    if (static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.rucksack.GetEmptyItemSlotCount() != 0)
+    if (engine->save->farmer.rucksack.GetEmptyItemSlotCount() != 0)
         return true;
-    Fridge * fridge = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.farm_house.GetFridge();
+    Fridge * fridge = engine->save->farm.farm_house.GetFridge();
     if (fridge != nullptr && fridge->GetAvailableSpaceFor(food_id) != 0)
         return true;
     return false;
@@ -28099,11 +28099,11 @@ EC bool CanStoreScriptFood(ScriptEngine * engine, u32 food_id)
 
 EC bool CanStoreScriptArticle(ScriptEngine * engine, u32 article_id)
 {
-    if (IsHeldItemEmpty(&static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.held_item))
+    if (IsHeldItemEmpty(&engine->save->farmer.held_item))
         return true;
-    if (static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.rucksack.GetEmptyItemSlotCount() != 0)
+    if (engine->save->farmer.rucksack.GetEmptyItemSlotCount() != 0)
         return true;
-    Shelf * shelf = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.farm_house.GetShelf();
+    Shelf * shelf = engine->save->farm.farm_house.GetShelf();
     if (shelf != nullptr && shelf->GetAvailableSpaceFor(article_id) != 0)
         return true;
     return false;
@@ -28111,17 +28111,17 @@ EC bool CanStoreScriptArticle(ScriptEngine * engine, u32 article_id)
 
 EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
 {
-    HeldItem const & held = static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.held_item;
+    HeldItem const & held = engine->save->farmer.held_item;
     if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_ARTICLE) {
         Article article = held.GetArticle();
         bool matches = article.GetId() == article_id;
         if (matches)
             return true;
     }
-    u32 slot = static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.rucksack.GetFirstSlotWithArticle(article_id);
+    u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithArticle(article_id);
     if (slot != static_cast<u32>(-1))
         return true;
-    Shelf * shelf = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.farm_house.GetShelf();
+    Shelf * shelf = engine->save->farm.farm_house.GetShelf();
     if (shelf != nullptr && shelf->GetFirstSlotWith(article_id) != slot)
         return true;
     return false;
@@ -28129,17 +28129,17 @@ EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
 
 EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
 {
-    HeldItem const & held = static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.held_item;
+    HeldItem const & held = engine->save->farmer.held_item;
     if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_FOOD) {
         Food food = func_0800F20C(&held);
         bool matches = food.GetId() == food_id;
         if (matches)
             return true;
     }
-    u32 slot = static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.rucksack.GetFirstSlotWithFood(food_id);
+    u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithFood(food_id);
     if (slot != static_cast<u32>(-1))
         return true;
-    Fridge * fridge = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.farm_house.GetFridge();
+    Fridge * fridge = engine->save->farm.farm_house.GetFridge();
     if (fridge != nullptr && fridge->GetFirstSlotWith(food_id) != slot)
         return true;
     return false;
@@ -28147,18 +28147,18 @@ EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
 
 EC bool HasScriptTool(ScriptEngine * engine, u32 tool_id)
 {
-    ToolStack const & stack = static_cast<GameStateSaveImage *>(engine->unk_350)->farmer.unk_5C;
+    ToolStack const & stack = engine->save->farmer.unk_5C;
     if (!stack.IsEmpty()) {
         Tool tool = stack.GetTool();
         bool matches = tool.GetId() == tool_id;
         if (matches)
             return true;
     }
-    void * const & saved_state = engine->unk_350;
-    u32 slot = static_cast<GameStateSaveImage *>(saved_state)->farmer.rucksack.GetFirstSlotWithTool(tool_id);
+    GameStateSaveImage * const & saved_state = engine->save;
+    u32 slot = saved_state->farmer.rucksack.GetFirstSlotWithTool(tool_id);
     if (slot != static_cast<u32>(-1))
         return true;
-    if (static_cast<GameStateSaveImage *>(saved_state)->farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != slot)
+    if (saved_state->farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != slot)
         return true;
     return false;
 }
@@ -28168,22 +28168,22 @@ EC Animal * GetScriptAnimal(ScriptEngine * engine, MaryAnimalKind kind, i32 inde
     Animal * animal = nullptr;
     switch (kind) {
     case ANIMAL_KIND_HORSE:
-        animal = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.GetHorse();
+        animal = engine->save->farm.GetHorse();
         break;
     case ANIMAL_KIND_COW:
-        if (index < static_cast<i32>(static_cast<GameStateSaveImage *>(engine->unk_350)->farm.barn.GetCapacity()))
-            animal = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.barn.GetCow(index);
+        if (index < static_cast<i32>(engine->save->farm.barn.GetCapacity()))
+            animal = engine->save->farm.barn.GetCow(index);
         break;
     case ANIMAL_KIND_SHEEP:
-        if (index < static_cast<i32>(static_cast<GameStateSaveImage *>(engine->unk_350)->farm.barn.GetCapacity()))
-            animal = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.barn.GetSheep(index);
+        if (index < static_cast<i32>(engine->save->farm.barn.GetCapacity()))
+            animal = engine->save->farm.barn.GetSheep(index);
         break;
     case ANIMAL_KIND_CHICKEN:
-        if (index < static_cast<i32>(static_cast<GameStateSaveImage *>(engine->unk_350)->farm.coop.GetCapacity()))
-            animal = static_cast<GameStateSaveImage *>(engine->unk_350)->farm.coop.GetChicken(index);
+        if (index < static_cast<i32>(engine->save->farm.coop.GetCapacity()))
+            animal = engine->save->farm.coop.GetChicken(index);
         break;
     case ANIMAL_KIND_DOG:
-        animal = &static_cast<GameStateSaveImage *>(engine->unk_350)->dog;
+        animal = &engine->save->dog;
         break;
     }
     return animal;
