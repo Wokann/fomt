@@ -45,15 +45,12 @@ asm_unified(
     "    .word ClearHeldItem__11PlayerActor\n"
 #endif
     "    .word EatFood__11PlayerActorRC4Food\n"
-#if defined(REGION_JP)
-    "    .word func_08028E68\n"
-    "    .word func_080292EC\n"
+    "    .word SetHeldItem__11PlayerActorRC12RucksackItemb\n"
+    "    .word GiveBasket__11PlayerActor\n"
     "    .word ChangeStaminaAndFatigue__11PlayerActorii\n"
+#if defined(REGION_JP)
     "    .word func_08026AA8\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "    .word func_080290D4\n"
-    "    .word func_08029558\n"
-    "    .word ChangeStaminaAndFatigue__11PlayerActorii\n"
     "    .word func_08026D14\n"
 #endif
     "    .word PlayerPrepareForScriptedAnimation\n"
