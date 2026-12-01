@@ -6,6 +6,7 @@
 #include "resource_handle.hh"
 #include "smart_ptr.hh"
 #include "scroll_state.hh"
+#include "new_game_ui.hh"
 
 struct ScrollMenu;
 
@@ -26,6 +27,22 @@ struct ScrollMenuTransferRow
     u32 size;
 };
 
+struct ScrollMenuRowAllocator
+{
+    ScrollMenuRowAllocator() {}
+    ScrollMenuRowAllocator(ScrollMenuRowAllocator const &) {}
+};
+
+template <class Row>
+struct ScrollMenuRowAllocation
+{
+    ScrollMenuRowAllocator allocator;
+    Row * end;
+
+    ScrollMenuRowAllocation(ScrollMenuRowAllocator const & value)
+        : allocator(value), end(nullptr) {}
+};
+
 struct ScrollMenuSpriteRows
 {
     void PushBack(ScrollMenuSpriteRow const & value);
@@ -40,6 +57,9 @@ private:
     void Grow(ScrollMenuSpriteRow * old_end, u32 count, ScrollMenuSpriteRow const & value);
 
 public:
+    ScrollMenuSpriteRows(ScrollMenuRowAllocator const & allocator = ScrollMenuRowAllocator())
+        : first(nullptr), last(nullptr), allocation(allocator) {}
+
     ~ScrollMenuSpriteRows()
     {
         destroy_ptrs(first, last);
@@ -49,12 +69,14 @@ public:
 
     ScrollMenuSpriteRow * first;
     ScrollMenuSpriteRow * last;
-    u32 unk_08;
-    ScrollMenuSpriteRow * capacity_end;
+    ScrollMenuRowAllocation<ScrollMenuSpriteRow> allocation;
 };
 
 struct ScrollMenuTransferRows
 {
+    ScrollMenuTransferRows(ScrollMenuRowAllocator const & allocator = ScrollMenuRowAllocator())
+        : first(nullptr), last(nullptr), allocation(allocator) {}
+
     ~ScrollMenuTransferRows()
     {
         destroy_ptrs(first, last);
@@ -64,8 +86,7 @@ struct ScrollMenuTransferRows
 
     ScrollMenuTransferRow * first;
     ScrollMenuTransferRow * last;
-    u32 unk_08;
-    ScrollMenuTransferRow * capacity_end;
+    ScrollMenuRowAllocation<ScrollMenuTransferRow> allocation;
 };
 
 #pragma interface "scroll_menu.hh"
@@ -82,9 +103,7 @@ struct ScrollMenuPage
 
     ScrollMenu * menu;
     ScrollStateOwner scroll;
-    u32 unk_08;
-    // The title occupies 22 columns by two rows of 4bpp tiles.
-    u8 title_tiles[22 * 2 * 32];
+    NewGameTextTileBuffer<22> title;
     u32 context; // Borrowed caller context; the base page only stores the word.
     i16 scroll_position;
     ScrollMenuSpriteRows sprites;

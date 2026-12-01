@@ -68,6 +68,8 @@ struct ScrollState {
 
 // UI containers own the CPU scroll state, including its rows and upload command.
 struct ScrollStateOwner {
+    ScrollStateOwner() {}
+    explicit ScrollStateOwner(ScrollState * state) : value(state) {}
     ScrollState * value;
     ~ScrollStateOwner() { delete value; }
 };

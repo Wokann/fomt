@@ -60,12 +60,12 @@ inline void ScrollMenuSpriteRows::Grow(ScrollMenuSpriteRow * old_end, u32 count,
         new_size * sizeof(ScrollMenuSpriteRow) + reinterpret_cast<uptr>(replacement));
     first = replacement;
     last = current;
-    capacity_end = new_capacity_end;
+    allocation.end = new_capacity_end;
 }
 
 inline void ScrollMenuSpriteRows::PushBack(ScrollMenuSpriteRow const & value)
 {
-    if (last != capacity_end) {
+    if (last != allocation.end) {
         std::construct(last, value);
         ++last;
     } else {
