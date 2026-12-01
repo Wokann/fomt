@@ -3,6 +3,7 @@
 #include "prelude.h"
 #include "map_terrain.hh"
 #include "entity_actor.hh"
+#include "game_scene_records.hh"
 #include "entity_auxiliary_sprites.hh"
 
 #include <stdlib.h>
@@ -374,7 +375,7 @@ extern "C" u32 func_08032900(u32 kind, u32 x, i32 y)
 
 // All six native methods are shared by JP, US, EU and DE.
 
-ScriptVisualEffectActor::ScriptVisualEffectActor(GameObject * world, ScriptVisualEffectRecord * record)
+ScriptVisualEffectActor::ScriptVisualEffectActor(GameObject * world, GameSceneControllerActorRecord * record)
     : AActorEntity(world, record->location, 2, record->animation)
 {
     this->record = record;
@@ -392,12 +393,12 @@ EntityVisualController * ScriptVisualEffectActor::CreateVisualController()
 }
 u32 ScriptVisualEffectActor::vfunc_34()
 {
-    return record->script_id;
+    return record->event_script;
 }
 
 void ScriptVisualEffectActor::SetEventScript(MaryScriptId script_id)
 {
-    record->script_id = script_id;
+    record->event_script = script_id;
 }
 
 Box ScriptVisualEffectActor::GetBox() const

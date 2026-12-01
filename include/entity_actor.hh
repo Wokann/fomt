@@ -124,16 +124,10 @@ struct DefaultEntitySpriteController : EntitySpriteController {
     DefaultEntitySpriteController(AActorEntity * entity);
 };
 
-// The world factory indexes four records at runtime state +0x524, one for
-// each ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0..3. These are not saved NPC slots.
-struct ScriptVisualEffectRecord {
-    ActorLocation location;
-    u16 animation;
-    u16 script_id; // A MaryScriptId stored in the native 16-bit field.
-};
+struct GameSceneControllerActorRecord;
 
 struct ScriptVisualEffectActor : AActorEntity {
-    ScriptVisualEffectActor(GameObject * world, ScriptVisualEffectRecord * record);
+    ScriptVisualEffectActor(GameObject * world, GameSceneControllerActorRecord * record);
     virtual ~ScriptVisualEffectActor();
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
@@ -141,7 +135,7 @@ struct ScriptVisualEffectActor : AActorEntity {
     virtual void SetEventScript(MaryScriptId script_id);
 
     // Destruction writes the current location and base animation back here.
-    ScriptVisualEffectRecord * record;
+    GameSceneControllerActorRecord * record;
 };
 
 

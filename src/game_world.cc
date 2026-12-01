@@ -6517,7 +6517,7 @@ asm_unified(
     "    adds r4, r4, r1\n"
     "    adds r1, r6, #0\n"
     "    adds r2, r4, #0\n"
-    "    bl __23ScriptVisualEffectActorP10GameObjectP24ScriptVisualEffectRecord\n"
+    "    bl __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord\n"
     "    b .LuseCreatedEntity\n"
     "    .align 2, 0\n"
     ".L0801B3B4: .word gCurrentGameSceneScriptController\n"
