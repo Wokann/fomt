@@ -3459,7 +3459,7 @@ asm_unified(
     "adds r0, r5, r6\n"
     "ldr r4, [r0]\n"
     "adds r0, r5, #0\n"
-    "bl func_080C09D8\n"
+    "bl SelectHarvestingSpriteAnimation\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -3480,7 +3480,7 @@ asm_unified(
     "adds r0, r5, r1\n"
     "ldr r4, [r0]\n"
     "adds r0, r5, #0\n"
-    "bl func_080C09D8\n"
+    "bl SelectHarvestingSpriteAnimation\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -4043,8 +4043,8 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 {
     i32 page = 0;
     i32 frame = 0;
-    core->unk_611 = 0;
-    core->unk_612 = 0;
+    core->instruction_fatigue_animation = 0;
+    core->instruction_success_animation = 0;
     i32 rested = 0;
     u16 result_x_q8 = 133 << 8;
 
@@ -4132,14 +4132,14 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     core->ui_state.Get()->DisableResume();
                     frame = 0;
                     ++page;
-                    core->unk_611 = 0;
+                    core->instruction_fatigue_animation = 0;
                     break;
                 case 5:
                     func_08050E30(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandQuestion,
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandYes,
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain, nullptr, nullptr, nullptr);
-                    core->unk_612 = 0;
+                    core->instruction_success_animation = 0;
                     core->animation_stage = 0;
                     core->action_active = 0;
                     core->animation_dirty = 1;
@@ -4198,7 +4198,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
             break;
         case 3:
-            if (!core->unk_611)
+            if (!core->instruction_fatigue_animation)
                 core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
             if (frame == 30) {
                 core->animation_stage = 1;
@@ -4210,7 +4210,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 core->animation_stage = 3;
                 core->animation_dirty = 1;
             } else if (frame == 120) {
-                core->unk_611 = 1;
+                core->instruction_fatigue_animation = 1;
                 core->animation_dirty = 1;
                 core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
             } else if (frame >= 121 && frame < 150) {
@@ -4219,7 +4219,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             } else if (frame == 150) {
                 result_x_q8 = 133 << 8;
                 core->result_sprite_x = 133;
-                core->unk_611 = 0;
+                core->instruction_fatigue_animation = 0;
                 core->animation_stage = 0;
                 core->animation_dirty = 1;
                 frame = 0;
@@ -4229,10 +4229,10 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             ++frame;
             break;
         case 4:
-            if (!core->unk_612)
+            if (!core->instruction_success_animation)
                 core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
             if (frame == 0) {
-                core->unk_612 = 0;
+                core->instruction_success_animation = 0;
                 core->animation_stage = 0;
                 core->animation_dirty = 1;
             } else if (frame == 30) {
@@ -4251,7 +4251,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 core->animation_stage = 1;
                 core->animation_dirty = 1;
             } else if (frame == 180) {
-                core->unk_612 = 1;
+                core->instruction_success_animation = 1;
                 core->animation_dirty = 1;
                 core->music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
             } else if (frame == 210) {
@@ -7600,8 +7600,8 @@ void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
 }
 
 asm_unified(
-    "thumb_func_start func_080C09D8\n"
-    "func_080C09D8:\n"
+    "thumb_func_start SelectHarvestingSpriteAnimation\n"
+    "SelectHarvestingSpriteAnimation:\n"
     "push {r4, lr}\n"
     "adds r4, r0, #0\n"
     "movs r1, #0xb4\n"
@@ -7622,7 +7622,7 @@ asm_unified(
     "adds r0, r0, r2\n"
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
-    ".Lharvesting_17_0028: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_0028: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_002c: .word 0x614\n"
     ".Lharvesting_17_0030:\n"
     "ldr r1, .Lharvesting_17_004c\n"
@@ -7641,7 +7641,7 @@ asm_unified(
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
     ".Lharvesting_17_004c: .word 0x612\n"
-    ".Lharvesting_17_0050: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_0050: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_0054: .word 0x614\n"
     ".Lharvesting_17_0058:\n"
     "ldr r1, .Lharvesting_17_0074\n"
@@ -7660,7 +7660,7 @@ asm_unified(
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
     ".Lharvesting_17_0074: .word 0x611\n"
-    ".Lharvesting_17_0078: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_0078: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_007c: .word 0x614\n"
     ".Lharvesting_17_0080:\n"
     "ldr r2, .Lharvesting_17_009c\n"
@@ -7677,7 +7677,7 @@ asm_unified(
     "adds r1, r1, r2\n"
     "b .Lharvesting_17_015e\n"
     ".align 2, 0\n"
-    ".Lharvesting_17_009c: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_009c: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_00a0: .word 0x609\n"
     ".Lharvesting_17_00a4: .word 0x5ac\n"
     ".Lharvesting_17_00a8:\n"
@@ -7699,7 +7699,7 @@ asm_unified(
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
     ".Lharvesting_17_00c8: .word 0x5a4\n"
-    ".Lharvesting_17_00cc: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_00cc: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_00d0: .word 0x614\n"
     ".Lharvesting_17_00d4:\n"
     "ldr r2, .Lharvesting_17_00f0\n"
@@ -7716,7 +7716,7 @@ asm_unified(
     "adds r1, r1, r2\n"
     "b .Lharvesting_17_015e\n"
     ".align 2, 0\n"
-    ".Lharvesting_17_00f0: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_00f0: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_00f4: .word 0x609\n"
     ".Lharvesting_17_00f8:\n"
     "ldr r3, .Lharvesting_17_0118\n"
@@ -7737,7 +7737,7 @@ asm_unified(
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
     ".Lharvesting_17_0118: .word 0x60f\n"
-    ".Lharvesting_17_011c: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_011c: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_0120: .word 0x614\n"
     ".Lharvesting_17_0124:\n"
     "ldr r2, .Lharvesting_17_0140\n"
@@ -7756,7 +7756,7 @@ asm_unified(
     "b .Lharvesting_17_016c\n"
     ".align 2, 0\n"
     ".Lharvesting_17_0140: .word 0x60a\n"
-    ".Lharvesting_17_0144: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_0144: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_0148: .word 0x614\n"
     ".Lharvesting_17_014c:\n"
     "bl rand\n"
@@ -7782,7 +7782,7 @@ asm_unified(
     "pop {r1}\n"
     "bx r1\n"
     ".align 2, 0\n"
-    ".Lharvesting_17_0178: .word gUnk_080C09D8Values\n"
+    ".Lharvesting_17_0178: .word gHarvestingSpriteAnimationOffsets\n"
     ".Lharvesting_17_017c: .word 0x614\n"
     "\n"
 );
@@ -7905,9 +7905,11 @@ HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder = {
 
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
 
+// The first three entries select the success and alternate result animations.
+// The remaining entries are two rows of four action stages.
 // JP begins this native halfword lookup at a byte-aligned address.  Preserve
 // that physical layout explicitly; the US native code is the decoded caller.
-u16 const gUnk_080C09D8Values[11] ALIGN(1) = {
+u16 const gHarvestingSpriteAnimationOffsets[11] ALIGN(1) = {
         0x03FE, 0x0402, 0x0406, 0x03F6, 0x040A, 0x040E,
         0x0412, 0x03FA, 0x0416, 0x041A, 0x041E,
     };
