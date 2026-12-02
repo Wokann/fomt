@@ -20,123 +20,123 @@ CookingRecipeInventoryMaskEntry const gCookingRecipeInventoryMaskEntries[] = {
 // The list contains 117 native definitions followed by this all-zero sentinel.
 // EvaluateCookingRecipe and CookingRecipeInventory both stop when recipe_id is zero.
 CookingRecipeDefinition const gCookingRecipeDefinitions[] = {
-    /* 000 */ { 0x0017, 0x0001, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_000_values_08, nullptr, nullptr },
-    /* 001 */ { 0x0018, 0x0002, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_001_values_08, gCookingRecipeDefinitionPayload.recipe_001_entries_0c, nullptr },
-    /* 002 */ { 0x0019, 0x0003, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_002_values_08, gCookingRecipeDefinitionPayload.recipe_002_entries_0c, nullptr },
-    /* 003 */ { 0x001A, 0x0004, -2, 0x0210, gCookingRecipeDefinitionPayload.recipe_003_values_08, gCookingRecipeDefinitionPayload.recipe_003_entries_0c, nullptr },
-    /* 004 */ { 0x001B, 0x0005, -3, 0x0210, gCookingRecipeDefinitionPayload.recipe_004_values_08, gCookingRecipeDefinitionPayload.recipe_004_entries_0c, nullptr },
-    /* 005 */ { 0x001C, 0x0006, -3, 0x0210, gCookingRecipeDefinitionPayload.recipe_005_values_08, gCookingRecipeDefinitionPayload.recipe_005_entries_0c, nullptr },
-    /* 006 */ { 0x001C, 0x0006, -3, 0x0000, gCookingRecipeDefinitionPayload.recipe_006_values_08, gCookingRecipeDefinitionPayload.recipe_005_entries_0c, nullptr },
-    /* 007 */ { 0x0015, 0x0006, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_007_values_08, nullptr, nullptr },
-    /* 008 */ { 0x0022, 0x0007, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_008_values_08, nullptr, nullptr },
-    /* 009 */ { 0x0028, 0x000A, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_009_values_08, nullptr, nullptr },
-    /* 010 */ { 0x004C, 0x0001, -40, 0x0004, gCookingRecipeDefinitionPayload.recipe_010_values_08, nullptr, nullptr },
-    /* 011 */ { 0x0060, 0x0014, -7, 0x0100, gCookingRecipeDefinitionPayload.recipe_011_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_011_entries_10 },
-    /* 012 */ { 0x004D, 0x0014, -5, 0x0001, gCookingRecipeDefinitionPayload.recipe_012_values_08, gCookingRecipeDefinitionPayload.recipe_012_entries_0c, gCookingRecipeDefinitionPayload.recipe_012_entries_10 },
-    /* 013 */ { 0x004E, 0x001E, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_013_values_08, gCookingRecipeDefinitionPayload.recipe_013_entries_0c, gCookingRecipeDefinitionPayload.recipe_013_entries_10 },
-    /* 014 */ { 0x004F, 0x001E, -2, 0x0104, gCookingRecipeDefinitionPayload.recipe_014_values_08, gCookingRecipeDefinitionPayload.recipe_014_entries_0c, gCookingRecipeDefinitionPayload.recipe_014_entries_10 },
-    /* 015 */ { 0x0050, 0x0005, -3, 0x0804, gCookingRecipeDefinitionPayload.recipe_015_values_08, gCookingRecipeDefinitionPayload.recipe_015_entries_0c, gCookingRecipeDefinitionPayload.recipe_015_entries_10 },
-    /* 016 */ { 0x0051, 0x0028, -1, 0x0403, gCookingRecipeDefinitionPayload.recipe_016_values_08, gCookingRecipeDefinitionPayload.recipe_016_entries_0c, gCookingRecipeDefinitionPayload.recipe_016_entries_10 },
-    /* 017 */ { 0x0052, 0x0028, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_017_values_08, gCookingRecipeDefinitionPayload.recipe_017_entries_0c, gCookingRecipeDefinitionPayload.recipe_017_entries_10 },
-    /* 018 */ { 0x0053, 0x0032, -1, 0x0003, gCookingRecipeDefinitionPayload.recipe_018_values_08, gCookingRecipeDefinitionPayload.recipe_018_entries_0c, gCookingRecipeDefinitionPayload.recipe_018_entries_10 },
-    /* 019 */ { 0x0054, 0x0028, -5, 0x0001, gCookingRecipeDefinitionPayload.recipe_019_values_08, gCookingRecipeDefinitionPayload.recipe_019_entries_0c, gCookingRecipeDefinitionPayload.recipe_019_entries_10 },
-    /* 020 */ { 0x0055, 0x0014, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_020_values_08, gCookingRecipeDefinitionPayload.recipe_020_entries_0c, gCookingRecipeDefinitionPayload.recipe_020_entries_10 },
-    /* 021 */ { 0x0058, 0x001E, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_021_values_08, gCookingRecipeDefinitionPayload.recipe_021_entries_0c, gCookingRecipeDefinitionPayload.recipe_021_entries_10 },
-    /* 022 */ { 0x0056, 0x0014, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_022_values_08, gCookingRecipeDefinitionPayload.recipe_022_entries_0c, gCookingRecipeDefinitionPayload.recipe_022_entries_10 },
-    /* 023 */ { 0x0059, 0x001E, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_023_values_08, gCookingRecipeDefinitionPayload.recipe_023_entries_0c, gCookingRecipeDefinitionPayload.recipe_023_entries_10 },
-    /* 024 */ { 0x0057, 0x0032, -30, 0x0008, gCookingRecipeDefinitionPayload.recipe_024_values_08, gCookingRecipeDefinitionPayload.recipe_024_entries_0c, gCookingRecipeDefinitionPayload.recipe_024_entries_10 },
-    /* 025 */ { 0x0057, 0x0032, -30, 0x0008, gCookingRecipeDefinitionPayload.recipe_025_values_08, gCookingRecipeDefinitionPayload.recipe_024_entries_0c, gCookingRecipeDefinitionPayload.recipe_024_entries_10 },
-    /* 026 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_026_values_08, gCookingRecipeDefinitionPayload.recipe_026_entries_0c, gCookingRecipeDefinitionPayload.recipe_026_entries_10 },
-    /* 027 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_027_values_08, gCookingRecipeDefinitionPayload.recipe_026_entries_0c, gCookingRecipeDefinitionPayload.recipe_026_entries_10 },
-    /* 028 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_028_values_08, gCookingRecipeDefinitionPayload.recipe_026_entries_0c, gCookingRecipeDefinitionPayload.recipe_026_entries_10 },
-    /* 029 */ { 0x005E, 0x0014, -4, 0x0201, gCookingRecipeDefinitionPayload.recipe_029_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_029_entries_10 },
-    /* 030 */ { 0x005F, 0x001E, -2, 0x0003, gCookingRecipeDefinitionPayload.recipe_030_values_08, gCookingRecipeDefinitionPayload.recipe_030_entries_0c, gCookingRecipeDefinitionPayload.recipe_030_entries_10 },
-    /* 031 */ { 0x005C, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_031_values_08, gCookingRecipeDefinitionPayload.recipe_031_entries_0c, gCookingRecipeDefinitionPayload.recipe_031_entries_10 },
-    /* 032 */ { 0x005B, 0x001E, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_032_values_08, gCookingRecipeDefinitionPayload.recipe_032_entries_0c, gCookingRecipeDefinitionPayload.recipe_032_entries_10 },
-    /* 033 */ { 0x005D, 0x0014, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_033_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_033_entries_10 },
-    /* 034 */ { 0x0061, 0x0001, 0x0000, 0x0388, gCookingRecipeDefinitionPayload.recipe_034_values_08, nullptr, nullptr },
-    /* 035 */ { 0x0062, 0x001E, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_035_values_08, gCookingRecipeDefinitionPayload.recipe_035_entries_0c, gCookingRecipeDefinitionPayload.recipe_035_entries_10 },
-    /* 036 */ { 0x0063, 0x000A, -2, 0x1020, gCookingRecipeDefinitionPayload.recipe_036_values_08, gCookingRecipeDefinitionPayload.recipe_036_entries_0c, gCookingRecipeDefinitionPayload.recipe_036_entries_10 },
-    /* 037 */ { 0x0064, 0x0007, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_037_values_08, gCookingRecipeDefinitionPayload.recipe_037_entries_0c, gCookingRecipeDefinitionPayload.recipe_037_entries_10 },
-    /* 038 */ { 0x0065, 0x0005, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_038_values_08, gCookingRecipeDefinitionPayload.recipe_038_entries_0c, gCookingRecipeDefinitionPayload.recipe_038_entries_10 },
-    /* 039 */ { 0x0066, 0x0032, -10, 0x00C4, gCookingRecipeDefinitionPayload.recipe_039_values_08, gCookingRecipeDefinitionPayload.recipe_039_entries_0c, gCookingRecipeDefinitionPayload.recipe_039_entries_10 },
-    /* 040 */ { 0x0067, 0x0008, -1, 0x0484, gCookingRecipeDefinitionPayload.recipe_040_values_08, gCookingRecipeDefinitionPayload.recipe_040_entries_0c, gCookingRecipeDefinitionPayload.recipe_040_entries_10 },
-    /* 041 */ { 0x0068, 0x001E, -2, 0x0C82, gCookingRecipeDefinitionPayload.recipe_041_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_041_entries_10 },
-    /* 042 */ { 0x0069, 0x0028, -5, 0x00C4, gCookingRecipeDefinitionPayload.recipe_042_values_08, gCookingRecipeDefinitionPayload.recipe_042_entries_0c, nullptr },
-    /* 043 */ { 0x006A, 0x0028, -5, 0x0040, gCookingRecipeDefinitionPayload.recipe_043_values_08, gCookingRecipeDefinitionPayload.recipe_043_entries_0c, gCookingRecipeDefinitionPayload.recipe_043_entries_10 },
-    /* 044 */ { 0x006B, 0x0014, -1, 0x0404, gCookingRecipeDefinitionPayload.recipe_044_values_08, gCookingRecipeDefinitionPayload.recipe_044_entries_0c, gCookingRecipeDefinitionPayload.recipe_044_entries_10 },
-    /* 045 */ { 0x006C, 0x0028, -3, 0x0002, gCookingRecipeDefinitionPayload.recipe_045_values_08, gCookingRecipeDefinitionPayload.recipe_045_entries_0c, gCookingRecipeDefinitionPayload.recipe_045_entries_10 },
-    /* 046 */ { 0x006D, 0x0032, -4, 0x0002, gCookingRecipeDefinitionPayload.recipe_046_values_08, gCookingRecipeDefinitionPayload.recipe_046_entries_0c, gCookingRecipeDefinitionPayload.recipe_046_entries_10 },
-    /* 047 */ { 0x006E, 0x003C, -4, 0x0002, gCookingRecipeDefinitionPayload.recipe_047_values_08, gCookingRecipeDefinitionPayload.recipe_047_entries_0c, gCookingRecipeDefinitionPayload.recipe_047_entries_10 },
-    /* 048 */ { 0x006F, 0x0014, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_048_values_08, gCookingRecipeDefinitionPayload.recipe_048_entries_0c, gCookingRecipeDefinitionPayload.recipe_048_entries_10 },
-    /* 049 */ { 0x0095, 0x001E, -8, 0x00C4, gCookingRecipeDefinitionPayload.recipe_049_values_08, gCookingRecipeDefinitionPayload.recipe_049_entries_0c, gCookingRecipeDefinitionPayload.recipe_049_entries_10 },
-    /* 050 */ { 0x0070, 0x0014, -10, 0x0004, gCookingRecipeDefinitionPayload.recipe_050_values_08, gCookingRecipeDefinitionPayload.recipe_050_entries_0c, gCookingRecipeDefinitionPayload.recipe_050_entries_10 },
-    /* 051 */ { 0x0071, 0x0001, 0x0000, 0x0008, gCookingRecipeDefinitionPayload.recipe_051_values_08, gCookingRecipeDefinitionPayload.recipe_051_entries_0c, gCookingRecipeDefinitionPayload.recipe_051_entries_10 },
-    /* 052 */ { 0x0072, 0x0032, -5, 0x00D4, gCookingRecipeDefinitionPayload.recipe_052_values_08, gCookingRecipeDefinitionPayload.recipe_052_entries_0c, gCookingRecipeDefinitionPayload.recipe_052_entries_10 },
-    /* 053 */ { 0x0073, 0x0028, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_053_values_08, gCookingRecipeDefinitionPayload.recipe_053_entries_0c, gCookingRecipeDefinitionPayload.recipe_053_entries_10 },
-    /* 054 */ { 0x0074, 0x0032, -8, 0x00E5, gCookingRecipeDefinitionPayload.recipe_054_values_08, gCookingRecipeDefinitionPayload.recipe_054_entries_0c, nullptr },
-    /* 055 */ { 0x0075, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_055_values_08, gCookingRecipeDefinitionPayload.recipe_055_entries_0c, gCookingRecipeDefinitionPayload.recipe_055_entries_10 },
-    /* 056 */ { 0x0076, 0x0008, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_056_values_08, gCookingRecipeDefinitionPayload.recipe_056_entries_0c, gCookingRecipeDefinitionPayload.recipe_056_entries_10 },
-    /* 057 */ { 0x0078, 0x001E, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_057_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_057_entries_10 },
-    /* 058 */ { 0x007E, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_058_values_08, gCookingRecipeDefinitionPayload.recipe_058_entries_0c, gCookingRecipeDefinitionPayload.recipe_058_entries_10 },
-    /* 059 */ { 0x003F, 0x0005, -5, 0x0008, gCookingRecipeDefinitionPayload.recipe_059_values_08, gCookingRecipeDefinitionPayload.recipe_059_entries_0c, gCookingRecipeDefinitionPayload.recipe_059_entries_10 },
-    /* 060 */ { 0x0077, 0x001E, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_060_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_060_entries_10 },
-    /* 061 */ { 0x0079, 0x003C, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_061_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_061_entries_10 },
-    /* 062 */ { 0x007A, 0x0028, -1, 0x0200, gCookingRecipeDefinitionPayload.recipe_062_values_08, gCookingRecipeDefinitionPayload.recipe_062_entries_0c, gCookingRecipeDefinitionPayload.recipe_062_entries_10 },
-    /* 063 */ { 0x007B, 0x0028, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_063_values_08, gCookingRecipeDefinitionPayload.recipe_063_entries_0c, gCookingRecipeDefinitionPayload.recipe_063_entries_10 },
-    /* 064 */ { 0x007C, 0x0028, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_064_values_08, gCookingRecipeDefinitionPayload.recipe_064_entries_0c, nullptr },
-    /* 065 */ { 0x007D, 0x001E, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_065_values_08, gCookingRecipeDefinitionPayload.recipe_065_entries_0c, nullptr },
-    /* 066 */ { 0x007F, 0x001E, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_066_values_08, gCookingRecipeDefinitionPayload.recipe_066_entries_0c, gCookingRecipeDefinitionPayload.recipe_066_entries_10 },
-    /* 067 */ { 0x0093, 0x0007, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_067_values_08, gCookingRecipeDefinitionPayload.recipe_067_entries_0c, gCookingRecipeDefinitionPayload.recipe_067_entries_10 },
-    /* 068 */ { 0x0094, 0x001E, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_068_values_08, gCookingRecipeDefinitionPayload.recipe_068_entries_0c, gCookingRecipeDefinitionPayload.recipe_068_entries_10 },
-    /* 069 */ { 0x0080, 0x001E, -3, 0x0001, gCookingRecipeDefinitionPayload.recipe_069_values_08, gCookingRecipeDefinitionPayload.recipe_069_entries_0c, gCookingRecipeDefinitionPayload.recipe_069_entries_10 },
-    /* 070 */ { 0x0081, 0x001E, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_070_values_08, gCookingRecipeDefinitionPayload.recipe_070_entries_0c, gCookingRecipeDefinitionPayload.recipe_070_entries_10 },
-    /* 071 */ { 0x0082, 0x0032, -1, 0x0201, gCookingRecipeDefinitionPayload.recipe_071_values_08, gCookingRecipeDefinitionPayload.recipe_071_entries_0c, gCookingRecipeDefinitionPayload.recipe_071_entries_10 },
-    /* 072 */ { 0x0083, 0x0028, -1, 0x0060, gCookingRecipeDefinitionPayload.recipe_072_values_08, gCookingRecipeDefinitionPayload.recipe_072_entries_0c, gCookingRecipeDefinitionPayload.recipe_072_entries_10 },
-    /* 073 */ { 0x0084, 0x0028, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_073_values_08, gCookingRecipeDefinitionPayload.recipe_073_entries_0c, gCookingRecipeDefinitionPayload.recipe_073_entries_10 },
-    /* 074 */ { 0x0085, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_074_values_08, gCookingRecipeDefinitionPayload.recipe_074_entries_0c, gCookingRecipeDefinitionPayload.recipe_074_entries_10 },
-    /* 075 */ { 0x0085, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_075_values_08, gCookingRecipeDefinitionPayload.recipe_074_entries_0c, gCookingRecipeDefinitionPayload.recipe_074_entries_10 },
-    /* 076 */ { 0x0086, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_076_values_08, gCookingRecipeDefinitionPayload.recipe_076_entries_0c, gCookingRecipeDefinitionPayload.recipe_076_entries_10 },
-    /* 077 */ { 0x0086, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_077_values_08, gCookingRecipeDefinitionPayload.recipe_076_entries_0c, gCookingRecipeDefinitionPayload.recipe_076_entries_10 },
-    /* 078 */ { 0x0087, 0x003C, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_078_values_08, gCookingRecipeDefinitionPayload.recipe_078_entries_0c, gCookingRecipeDefinitionPayload.recipe_078_entries_10 },
-    /* 079 */ { 0x0088, 0x0028, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_079_values_08, gCookingRecipeDefinitionPayload.recipe_079_entries_0c, gCookingRecipeDefinitionPayload.recipe_079_entries_10 },
-    /* 080 */ { 0x0089, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_080_values_08, gCookingRecipeDefinitionPayload.recipe_080_entries_0c, gCookingRecipeDefinitionPayload.recipe_080_entries_10 },
-    /* 081 */ { 0x0089, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_081_values_08, gCookingRecipeDefinitionPayload.recipe_080_entries_0c, gCookingRecipeDefinitionPayload.recipe_080_entries_10 },
-    /* 082 */ { 0x008A, 0x003C, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_082_values_08, gCookingRecipeDefinitionPayload.recipe_082_entries_0c, gCookingRecipeDefinitionPayload.recipe_082_entries_10 },
-    /* 083 */ { 0x008B, 0x000F, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_083_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_083_entries_10 },
-    /* 084 */ { 0x008E, 0x0014, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_084_values_08, gCookingRecipeDefinitionPayload.recipe_084_entries_0c, gCookingRecipeDefinitionPayload.recipe_084_entries_10 },
-    /* 085 */ { 0x0096, 0x0028, -1, 0x0485, gCookingRecipeDefinitionPayload.recipe_085_values_08, gCookingRecipeDefinitionPayload.recipe_085_entries_0c, nullptr },
-    /* 086 */ { 0x0097, 0x0028, -3, 0x0080, gCookingRecipeDefinitionPayload.recipe_086_values_08, nullptr, nullptr },
-    /* 087 */ { 0x0099, 0x000A, -2, 0x1000, gCookingRecipeDefinitionPayload.recipe_087_values_08, gCookingRecipeDefinitionPayload.recipe_087_entries_0c, gCookingRecipeDefinitionPayload.recipe_087_entries_10 },
-    /* 088 */ { 0x00A4, 0x0005, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_088_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_088_entries_10 },
-    /* 089 */ { 0x00A7, 0x0005, -3, 0x0104, gCookingRecipeDefinitionPayload.recipe_089_values_08, gCookingRecipeDefinitionPayload.recipe_089_entries_0c, nullptr },
-    /* 090 */ { 0x00A5, 0x001E, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_090_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_090_entries_10 },
-    /* 091 */ { 0x00A6, 0x0014, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_091_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_091_entries_10 },
-    /* 092 */ { 0x00AA, 0x0008, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_092_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_092_entries_10 },
-    /* 093 */ { 0x00AB, 0x0014, -2, 0x0103, gCookingRecipeDefinitionPayload.recipe_093_values_08, nullptr, gCookingRecipeDefinitionPayload.recipe_093_entries_10 },
-    /* 094 */ { 0x00A9, 0x0005, -1, 0x0108, gCookingRecipeDefinitionPayload.recipe_094_values_08, nullptr, nullptr },
-    /* 095 */ { 0x008C, 0x000F, -5, 0x00E0, gCookingRecipeDefinitionPayload.recipe_095_values_08, gCookingRecipeDefinitionPayload.recipe_095_entries_0c, nullptr },
-    /* 096 */ { 0x008D, 0x001E, -5, 0x00E0, gCookingRecipeDefinitionPayload.recipe_096_values_08, gCookingRecipeDefinitionPayload.recipe_096_entries_0c, gCookingRecipeDefinitionPayload.recipe_096_entries_10 },
-    /* 097 */ { 0x008D, 0x001E, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_097_values_08, gCookingRecipeDefinitionPayload.recipe_096_entries_0c, gCookingRecipeDefinitionPayload.recipe_096_entries_10 },
-    /* 098 */ { 0x008F, 0x001E, -20, 0x0094, gCookingRecipeDefinitionPayload.recipe_098_values_08, gCookingRecipeDefinitionPayload.recipe_098_entries_0c, gCookingRecipeDefinitionPayload.recipe_098_entries_10 },
-    /* 099 */ { 0x0090, 0x0028, -8, 0x00D0, gCookingRecipeDefinitionPayload.recipe_099_values_08, gCookingRecipeDefinitionPayload.recipe_099_entries_0c, gCookingRecipeDefinitionPayload.recipe_099_entries_10 },
-    /* 100 */ { 0x0091, 0x0046, -8, 0x00D0, gCookingRecipeDefinitionPayload.recipe_100_values_08, gCookingRecipeDefinitionPayload.recipe_100_entries_0c, gCookingRecipeDefinitionPayload.recipe_100_entries_10 },
-    /* 101 */ { 0x00A8, 0x0014, -3, 0x0002, gCookingRecipeDefinitionPayload.recipe_101_values_08, gCookingRecipeDefinitionPayload.recipe_101_entries_0c, gCookingRecipeDefinitionPayload.recipe_101_entries_10 },
-    /* 102 */ { 0x0092, 0x0032, -50, 0x0004, gCookingRecipeDefinitionPayload.recipe_102_values_08, gCookingRecipeDefinitionPayload.recipe_102_entries_0c, gCookingRecipeDefinitionPayload.recipe_102_entries_10 },
-    /* 103 */ { 0x0048, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_103_values_08, nullptr, nullptr },
-    /* 104 */ { 0x0049, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_104_values_08, nullptr, nullptr },
-    /* 105 */ { 0x004A, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_105_values_08, nullptr, nullptr },
-    /* 106 */ { 0x003A, 0x0032, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_106_values_08, nullptr, nullptr },
-    /* 107 */ { 0x003B, 0x0064, -1, 0x0008, gCookingRecipeDefinitionPayload.recipe_107_values_08, nullptr, nullptr },
-    /* 108 */ { 0x003C, 0x0000, -20, 0x0004, gCookingRecipeDefinitionPayload.recipe_108_values_08, nullptr, nullptr },
-    /* 109 */ { 0x003D, 0x0000, -50, 0x0008, gCookingRecipeDefinitionPayload.recipe_109_values_08, nullptr, nullptr },
-    /* 110 */ { 0x0047, 0x0002, -3, 0x0003, gCookingRecipeDefinitionPayload.recipe_110_values_08, nullptr, nullptr },
-    /* 111 */ { 0x009A, 0x0064, -50, 0x0FC7, gCookingRecipeDefinitionPayload.recipe_111_values_08, gCookingRecipeDefinitionPayload.recipe_111_entries_0c, nullptr },
-    /* 112 */ { 0x009A, 0x0064, -50, 0x0FC7, gCookingRecipeDefinitionPayload.recipe_112_values_08, gCookingRecipeDefinitionPayload.recipe_111_entries_0c, nullptr },
-    /* 113 */ { 0x00D4, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_113_values_08, nullptr, nullptr },
-    /* 114 */ { 0x00D5, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_114_values_08, nullptr, nullptr },
-    /* 115 */ { 0x00D6, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_115_values_08, nullptr, nullptr },
-    /* 116 */ { 0x00D7, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_116_values_08, nullptr, nullptr },
+    /* 000 */ { 0x0017, 0x0001, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_000_required_ingredients, nullptr, nullptr },
+    /* 001 */ { 0x0018, 0x0002, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_001_required_ingredients, gCookingRecipeDefinitionPayload.recipe_001_optional_ingredients, nullptr },
+    /* 002 */ { 0x0019, 0x0003, -1, 0x0210, gCookingRecipeDefinitionPayload.recipe_002_required_ingredients, gCookingRecipeDefinitionPayload.recipe_002_optional_ingredients, nullptr },
+    /* 003 */ { 0x001A, 0x0004, -2, 0x0210, gCookingRecipeDefinitionPayload.recipe_003_required_ingredients, gCookingRecipeDefinitionPayload.recipe_003_optional_ingredients, nullptr },
+    /* 004 */ { 0x001B, 0x0005, -3, 0x0210, gCookingRecipeDefinitionPayload.recipe_004_required_ingredients, gCookingRecipeDefinitionPayload.recipe_004_optional_ingredients, nullptr },
+    /* 005 */ { 0x001C, 0x0006, -3, 0x0210, gCookingRecipeDefinitionPayload.recipe_005_required_ingredients, gCookingRecipeDefinitionPayload.recipe_005_optional_ingredients, nullptr },
+    /* 006 */ { 0x001C, 0x0006, -3, 0x0000, gCookingRecipeDefinitionPayload.recipe_006_required_ingredients, gCookingRecipeDefinitionPayload.recipe_005_optional_ingredients, nullptr },
+    /* 007 */ { 0x0015, 0x0006, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_007_required_ingredients, nullptr, nullptr },
+    /* 008 */ { 0x0022, 0x0007, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_008_required_ingredients, nullptr, nullptr },
+    /* 009 */ { 0x0028, 0x000A, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_009_required_ingredients, nullptr, nullptr },
+    /* 010 */ { 0x004C, 0x0001, -40, 0x0004, gCookingRecipeDefinitionPayload.recipe_010_required_ingredients, nullptr, nullptr },
+    /* 011 */ { 0x0060, 0x0014, -7, 0x0100, gCookingRecipeDefinitionPayload.recipe_011_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_011_optional_utensils },
+    /* 012 */ { 0x004D, 0x0014, -5, 0x0001, gCookingRecipeDefinitionPayload.recipe_012_required_ingredients, gCookingRecipeDefinitionPayload.recipe_012_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_012_optional_utensils },
+    /* 013 */ { 0x004E, 0x001E, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_013_required_ingredients, gCookingRecipeDefinitionPayload.recipe_013_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_013_optional_utensils },
+    /* 014 */ { 0x004F, 0x001E, -2, 0x0104, gCookingRecipeDefinitionPayload.recipe_014_required_ingredients, gCookingRecipeDefinitionPayload.recipe_014_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_014_optional_utensils },
+    /* 015 */ { 0x0050, 0x0005, -3, 0x0804, gCookingRecipeDefinitionPayload.recipe_015_required_ingredients, gCookingRecipeDefinitionPayload.recipe_015_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_015_optional_utensils },
+    /* 016 */ { 0x0051, 0x0028, -1, 0x0403, gCookingRecipeDefinitionPayload.recipe_016_required_ingredients, gCookingRecipeDefinitionPayload.recipe_016_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_016_optional_utensils },
+    /* 017 */ { 0x0052, 0x0028, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_017_required_ingredients, gCookingRecipeDefinitionPayload.recipe_017_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_017_optional_utensils },
+    /* 018 */ { 0x0053, 0x0032, -1, 0x0003, gCookingRecipeDefinitionPayload.recipe_018_required_ingredients, gCookingRecipeDefinitionPayload.recipe_018_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_018_optional_utensils },
+    /* 019 */ { 0x0054, 0x0028, -5, 0x0001, gCookingRecipeDefinitionPayload.recipe_019_required_ingredients, gCookingRecipeDefinitionPayload.recipe_019_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_019_optional_utensils },
+    /* 020 */ { 0x0055, 0x0014, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_020_required_ingredients, gCookingRecipeDefinitionPayload.recipe_020_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_020_optional_utensils },
+    /* 021 */ { 0x0058, 0x001E, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_021_required_ingredients, gCookingRecipeDefinitionPayload.recipe_021_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_021_optional_utensils },
+    /* 022 */ { 0x0056, 0x0014, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_022_required_ingredients, gCookingRecipeDefinitionPayload.recipe_022_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_022_optional_utensils },
+    /* 023 */ { 0x0059, 0x001E, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_023_required_ingredients, gCookingRecipeDefinitionPayload.recipe_023_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_023_optional_utensils },
+    /* 024 */ { 0x0057, 0x0032, -30, 0x0008, gCookingRecipeDefinitionPayload.recipe_024_required_ingredients, gCookingRecipeDefinitionPayload.recipe_024_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_024_optional_utensils },
+    /* 025 */ { 0x0057, 0x0032, -30, 0x0008, gCookingRecipeDefinitionPayload.recipe_025_required_ingredients, gCookingRecipeDefinitionPayload.recipe_024_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_024_optional_utensils },
+    /* 026 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_026_required_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_utensils },
+    /* 027 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_027_required_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_utensils },
+    /* 028 */ { 0x005A, 0x003C, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_028_required_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_026_optional_utensils },
+    /* 029 */ { 0x005E, 0x0014, -4, 0x0201, gCookingRecipeDefinitionPayload.recipe_029_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_029_optional_utensils },
+    /* 030 */ { 0x005F, 0x001E, -2, 0x0003, gCookingRecipeDefinitionPayload.recipe_030_required_ingredients, gCookingRecipeDefinitionPayload.recipe_030_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_030_optional_utensils },
+    /* 031 */ { 0x005C, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_031_required_ingredients, gCookingRecipeDefinitionPayload.recipe_031_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_031_optional_utensils },
+    /* 032 */ { 0x005B, 0x001E, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_032_required_ingredients, gCookingRecipeDefinitionPayload.recipe_032_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_032_optional_utensils },
+    /* 033 */ { 0x005D, 0x0014, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_033_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_033_optional_utensils },
+    /* 034 */ { 0x0061, 0x0001, 0x0000, 0x0388, gCookingRecipeDefinitionPayload.recipe_034_required_ingredients, nullptr, nullptr },
+    /* 035 */ { 0x0062, 0x001E, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_035_required_ingredients, gCookingRecipeDefinitionPayload.recipe_035_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_035_optional_utensils },
+    /* 036 */ { 0x0063, 0x000A, -2, 0x1020, gCookingRecipeDefinitionPayload.recipe_036_required_ingredients, gCookingRecipeDefinitionPayload.recipe_036_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_036_optional_utensils },
+    /* 037 */ { 0x0064, 0x0007, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_037_required_ingredients, gCookingRecipeDefinitionPayload.recipe_037_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_037_optional_utensils },
+    /* 038 */ { 0x0065, 0x0005, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_038_required_ingredients, gCookingRecipeDefinitionPayload.recipe_038_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_038_optional_utensils },
+    /* 039 */ { 0x0066, 0x0032, -10, 0x00C4, gCookingRecipeDefinitionPayload.recipe_039_required_ingredients, gCookingRecipeDefinitionPayload.recipe_039_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_039_optional_utensils },
+    /* 040 */ { 0x0067, 0x0008, -1, 0x0484, gCookingRecipeDefinitionPayload.recipe_040_required_ingredients, gCookingRecipeDefinitionPayload.recipe_040_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_040_optional_utensils },
+    /* 041 */ { 0x0068, 0x001E, -2, 0x0C82, gCookingRecipeDefinitionPayload.recipe_041_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_041_optional_utensils },
+    /* 042 */ { 0x0069, 0x0028, -5, 0x00C4, gCookingRecipeDefinitionPayload.recipe_042_required_ingredients, gCookingRecipeDefinitionPayload.recipe_042_optional_ingredients, nullptr },
+    /* 043 */ { 0x006A, 0x0028, -5, 0x0040, gCookingRecipeDefinitionPayload.recipe_043_required_ingredients, gCookingRecipeDefinitionPayload.recipe_043_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_043_optional_utensils },
+    /* 044 */ { 0x006B, 0x0014, -1, 0x0404, gCookingRecipeDefinitionPayload.recipe_044_required_ingredients, gCookingRecipeDefinitionPayload.recipe_044_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_044_optional_utensils },
+    /* 045 */ { 0x006C, 0x0028, -3, 0x0002, gCookingRecipeDefinitionPayload.recipe_045_required_ingredients, gCookingRecipeDefinitionPayload.recipe_045_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_045_optional_utensils },
+    /* 046 */ { 0x006D, 0x0032, -4, 0x0002, gCookingRecipeDefinitionPayload.recipe_046_required_ingredients, gCookingRecipeDefinitionPayload.recipe_046_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_046_optional_utensils },
+    /* 047 */ { 0x006E, 0x003C, -4, 0x0002, gCookingRecipeDefinitionPayload.recipe_047_required_ingredients, gCookingRecipeDefinitionPayload.recipe_047_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_047_optional_utensils },
+    /* 048 */ { 0x006F, 0x0014, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_048_required_ingredients, gCookingRecipeDefinitionPayload.recipe_048_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_048_optional_utensils },
+    /* 049 */ { 0x0095, 0x001E, -8, 0x00C4, gCookingRecipeDefinitionPayload.recipe_049_required_ingredients, gCookingRecipeDefinitionPayload.recipe_049_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_049_optional_utensils },
+    /* 050 */ { 0x0070, 0x0014, -10, 0x0004, gCookingRecipeDefinitionPayload.recipe_050_required_ingredients, gCookingRecipeDefinitionPayload.recipe_050_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_050_optional_utensils },
+    /* 051 */ { 0x0071, 0x0001, 0x0000, 0x0008, gCookingRecipeDefinitionPayload.recipe_051_required_ingredients, gCookingRecipeDefinitionPayload.recipe_051_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_051_optional_utensils },
+    /* 052 */ { 0x0072, 0x0032, -5, 0x00D4, gCookingRecipeDefinitionPayload.recipe_052_required_ingredients, gCookingRecipeDefinitionPayload.recipe_052_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_052_optional_utensils },
+    /* 053 */ { 0x0073, 0x0028, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_053_required_ingredients, gCookingRecipeDefinitionPayload.recipe_053_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_053_optional_utensils },
+    /* 054 */ { 0x0074, 0x0032, -8, 0x00E5, gCookingRecipeDefinitionPayload.recipe_054_required_ingredients, gCookingRecipeDefinitionPayload.recipe_054_optional_ingredients, nullptr },
+    /* 055 */ { 0x0075, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_055_required_ingredients, gCookingRecipeDefinitionPayload.recipe_055_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_055_optional_utensils },
+    /* 056 */ { 0x0076, 0x0008, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_056_required_ingredients, gCookingRecipeDefinitionPayload.recipe_056_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_056_optional_utensils },
+    /* 057 */ { 0x0078, 0x001E, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_057_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_057_optional_utensils },
+    /* 058 */ { 0x007E, 0x0005, -5, 0x0084, gCookingRecipeDefinitionPayload.recipe_058_required_ingredients, gCookingRecipeDefinitionPayload.recipe_058_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_058_optional_utensils },
+    /* 059 */ { 0x003F, 0x0005, -5, 0x0008, gCookingRecipeDefinitionPayload.recipe_059_required_ingredients, gCookingRecipeDefinitionPayload.recipe_059_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_059_optional_utensils },
+    /* 060 */ { 0x0077, 0x001E, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_060_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_060_optional_utensils },
+    /* 061 */ { 0x0079, 0x003C, -1, 0x0000, gCookingRecipeDefinitionPayload.recipe_061_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_061_optional_utensils },
+    /* 062 */ { 0x007A, 0x0028, -1, 0x0200, gCookingRecipeDefinitionPayload.recipe_062_required_ingredients, gCookingRecipeDefinitionPayload.recipe_062_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_062_optional_utensils },
+    /* 063 */ { 0x007B, 0x0028, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_063_required_ingredients, gCookingRecipeDefinitionPayload.recipe_063_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_063_optional_utensils },
+    /* 064 */ { 0x007C, 0x0028, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_064_required_ingredients, gCookingRecipeDefinitionPayload.recipe_064_optional_ingredients, nullptr },
+    /* 065 */ { 0x007D, 0x001E, -4, 0x0000, gCookingRecipeDefinitionPayload.recipe_065_required_ingredients, gCookingRecipeDefinitionPayload.recipe_065_optional_ingredients, nullptr },
+    /* 066 */ { 0x007F, 0x001E, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_066_required_ingredients, gCookingRecipeDefinitionPayload.recipe_066_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_066_optional_utensils },
+    /* 067 */ { 0x0093, 0x0007, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_067_required_ingredients, gCookingRecipeDefinitionPayload.recipe_067_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_067_optional_utensils },
+    /* 068 */ { 0x0094, 0x001E, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_068_required_ingredients, gCookingRecipeDefinitionPayload.recipe_068_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_068_optional_utensils },
+    /* 069 */ { 0x0080, 0x001E, -3, 0x0001, gCookingRecipeDefinitionPayload.recipe_069_required_ingredients, gCookingRecipeDefinitionPayload.recipe_069_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_069_optional_utensils },
+    /* 070 */ { 0x0081, 0x001E, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_070_required_ingredients, gCookingRecipeDefinitionPayload.recipe_070_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_070_optional_utensils },
+    /* 071 */ { 0x0082, 0x0032, -1, 0x0201, gCookingRecipeDefinitionPayload.recipe_071_required_ingredients, gCookingRecipeDefinitionPayload.recipe_071_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_071_optional_utensils },
+    /* 072 */ { 0x0083, 0x0028, -1, 0x0060, gCookingRecipeDefinitionPayload.recipe_072_required_ingredients, gCookingRecipeDefinitionPayload.recipe_072_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_072_optional_utensils },
+    /* 073 */ { 0x0084, 0x0028, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_073_required_ingredients, gCookingRecipeDefinitionPayload.recipe_073_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_073_optional_utensils },
+    /* 074 */ { 0x0085, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_074_required_ingredients, gCookingRecipeDefinitionPayload.recipe_074_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_074_optional_utensils },
+    /* 075 */ { 0x0085, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_075_required_ingredients, gCookingRecipeDefinitionPayload.recipe_074_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_074_optional_utensils },
+    /* 076 */ { 0x0086, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_076_required_ingredients, gCookingRecipeDefinitionPayload.recipe_076_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_076_optional_utensils },
+    /* 077 */ { 0x0086, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_077_required_ingredients, gCookingRecipeDefinitionPayload.recipe_076_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_076_optional_utensils },
+    /* 078 */ { 0x0087, 0x003C, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_078_required_ingredients, gCookingRecipeDefinitionPayload.recipe_078_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_078_optional_utensils },
+    /* 079 */ { 0x0088, 0x0028, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_079_required_ingredients, gCookingRecipeDefinitionPayload.recipe_079_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_079_optional_utensils },
+    /* 080 */ { 0x0089, 0x003C, -3, 0x0025, gCookingRecipeDefinitionPayload.recipe_080_required_ingredients, gCookingRecipeDefinitionPayload.recipe_080_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_080_optional_utensils },
+    /* 081 */ { 0x0089, 0x003C, -3, 0x0004, gCookingRecipeDefinitionPayload.recipe_081_required_ingredients, gCookingRecipeDefinitionPayload.recipe_080_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_080_optional_utensils },
+    /* 082 */ { 0x008A, 0x003C, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_082_required_ingredients, gCookingRecipeDefinitionPayload.recipe_082_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_082_optional_utensils },
+    /* 083 */ { 0x008B, 0x000F, -2, 0x0004, gCookingRecipeDefinitionPayload.recipe_083_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_083_optional_utensils },
+    /* 084 */ { 0x008E, 0x0014, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_084_required_ingredients, gCookingRecipeDefinitionPayload.recipe_084_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_084_optional_utensils },
+    /* 085 */ { 0x0096, 0x0028, -1, 0x0485, gCookingRecipeDefinitionPayload.recipe_085_required_ingredients, gCookingRecipeDefinitionPayload.recipe_085_optional_ingredients, nullptr },
+    /* 086 */ { 0x0097, 0x0028, -3, 0x0080, gCookingRecipeDefinitionPayload.recipe_086_required_ingredients, nullptr, nullptr },
+    /* 087 */ { 0x0099, 0x000A, -2, 0x1000, gCookingRecipeDefinitionPayload.recipe_087_required_ingredients, gCookingRecipeDefinitionPayload.recipe_087_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_087_optional_utensils },
+    /* 088 */ { 0x00A4, 0x0005, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_088_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_088_optional_utensils },
+    /* 089 */ { 0x00A7, 0x0005, -3, 0x0104, gCookingRecipeDefinitionPayload.recipe_089_required_ingredients, gCookingRecipeDefinitionPayload.recipe_089_optional_ingredients, nullptr },
+    /* 090 */ { 0x00A5, 0x001E, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_090_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_090_optional_utensils },
+    /* 091 */ { 0x00A6, 0x0014, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_091_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_091_optional_utensils },
+    /* 092 */ { 0x00AA, 0x0008, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_092_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_092_optional_utensils },
+    /* 093 */ { 0x00AB, 0x0014, -2, 0x0103, gCookingRecipeDefinitionPayload.recipe_093_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_093_optional_utensils },
+    /* 094 */ { 0x00A9, 0x0005, -1, 0x0108, gCookingRecipeDefinitionPayload.recipe_094_required_ingredients, nullptr, nullptr },
+    /* 095 */ { 0x008C, 0x000F, -5, 0x00E0, gCookingRecipeDefinitionPayload.recipe_095_required_ingredients, gCookingRecipeDefinitionPayload.recipe_095_optional_ingredients, nullptr },
+    /* 096 */ { 0x008D, 0x001E, -5, 0x00E0, gCookingRecipeDefinitionPayload.recipe_096_required_ingredients, gCookingRecipeDefinitionPayload.recipe_096_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_096_optional_utensils },
+    /* 097 */ { 0x008D, 0x001E, -5, 0x0000, gCookingRecipeDefinitionPayload.recipe_097_required_ingredients, gCookingRecipeDefinitionPayload.recipe_096_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_096_optional_utensils },
+    /* 098 */ { 0x008F, 0x001E, -20, 0x0094, gCookingRecipeDefinitionPayload.recipe_098_required_ingredients, gCookingRecipeDefinitionPayload.recipe_098_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_098_optional_utensils },
+    /* 099 */ { 0x0090, 0x0028, -8, 0x00D0, gCookingRecipeDefinitionPayload.recipe_099_required_ingredients, gCookingRecipeDefinitionPayload.recipe_099_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_099_optional_utensils },
+    /* 100 */ { 0x0091, 0x0046, -8, 0x00D0, gCookingRecipeDefinitionPayload.recipe_100_required_ingredients, gCookingRecipeDefinitionPayload.recipe_100_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_100_optional_utensils },
+    /* 101 */ { 0x00A8, 0x0014, -3, 0x0002, gCookingRecipeDefinitionPayload.recipe_101_required_ingredients, gCookingRecipeDefinitionPayload.recipe_101_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_101_optional_utensils },
+    /* 102 */ { 0x0092, 0x0032, -50, 0x0004, gCookingRecipeDefinitionPayload.recipe_102_required_ingredients, gCookingRecipeDefinitionPayload.recipe_102_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_102_optional_utensils },
+    /* 103 */ { 0x0048, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_103_required_ingredients, nullptr, nullptr },
+    /* 104 */ { 0x0049, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_104_required_ingredients, nullptr, nullptr },
+    /* 105 */ { 0x004A, 0x0002, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_105_required_ingredients, nullptr, nullptr },
+    /* 106 */ { 0x003A, 0x0032, -1, 0x0004, gCookingRecipeDefinitionPayload.recipe_106_required_ingredients, nullptr, nullptr },
+    /* 107 */ { 0x003B, 0x0064, -1, 0x0008, gCookingRecipeDefinitionPayload.recipe_107_required_ingredients, nullptr, nullptr },
+    /* 108 */ { 0x003C, 0x0000, -20, 0x0004, gCookingRecipeDefinitionPayload.recipe_108_required_ingredients, nullptr, nullptr },
+    /* 109 */ { 0x003D, 0x0000, -50, 0x0008, gCookingRecipeDefinitionPayload.recipe_109_required_ingredients, nullptr, nullptr },
+    /* 110 */ { 0x0047, 0x0002, -3, 0x0003, gCookingRecipeDefinitionPayload.recipe_110_required_ingredients, nullptr, nullptr },
+    /* 111 */ { 0x009A, 0x0064, -50, 0x0FC7, gCookingRecipeDefinitionPayload.recipe_111_required_ingredients, gCookingRecipeDefinitionPayload.recipe_111_optional_ingredients, nullptr },
+    /* 112 */ { 0x009A, 0x0064, -50, 0x0FC7, gCookingRecipeDefinitionPayload.recipe_112_required_ingredients, gCookingRecipeDefinitionPayload.recipe_111_optional_ingredients, nullptr },
+    /* 113 */ { 0x00D4, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_113_required_ingredients, nullptr, nullptr },
+    /* 114 */ { 0x00D5, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_114_required_ingredients, nullptr, nullptr },
+    /* 115 */ { 0x00D6, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_115_required_ingredients, nullptr, nullptr },
+    /* 116 */ { 0x00D7, 0x0000, 0x0000, 0x0000, gCookingRecipeDefinitionPayload.recipe_116_required_ingredients, nullptr, nullptr },
     {},
 };
 
@@ -2362,7 +2362,6 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
-#if defined(REGION_JP)
     "    .align 2, 0\n"
     "\n"
     "    .global EvaluateCookingRecipe\n"
@@ -2376,7 +2375,7 @@ asm_unified(
     "    sub sp, #0x30\n"
     "    str r0, [sp, #0x24]\n"
     "    str r1, [sp, #0x28]\n"
-    "    ldr r0, .Ljp_0809A050 @ =gCookingRecipeDefinitions\n"
+    "    ldr r0, .LRecipeDefinitions @ =gCookingRecipeDefinitions\n"
     "    mov r8, r0\n"
     "    add r1, sp, #0x10\n"
     "    movs r0, #0\n"
@@ -2436,7 +2435,7 @@ asm_unified(
     "    lsrs r0, r0, #0x1f\n"
     "    mov ip, r0\n"
     ".Ljp_0809A044:\n"
-    "    ldr r0, .Ljp_0809A054 @ =0x0000FFBD\n"
+    "    ldr r0, .LKeepNonAlternativeUtensils @ =0x0000FFBD\n"
     "    ands r4, r0\n"
     ".Ljp_0809A048:\n"
     "    movs r3, #0\n"
@@ -2444,8 +2443,8 @@ asm_unified(
     "    adds r1, r5, #0\n"
     "    b .Ljp_0809A05A\n"
     "    .align 2, 0\n"
-    ".Ljp_0809A050: .word gCookingRecipeDefinitions\n"
-    ".Ljp_0809A054: .word 0x0000FFBD\n"
+    ".LRecipeDefinitions: .word gCookingRecipeDefinitions\n"
+    ".LKeepNonAlternativeUtensils: .word 0x0000FFBD\n"
     ".Ljp_0809A058:\n"
     "    adds r3, #1\n"
     ".Ljp_0809A05A:\n"
@@ -2810,452 +2809,4 @@ asm_unified(
     "    bx r1\n"
     "    .align 2, 0\n"
     "\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "    .align 2, 0\n"
-    "\n"
-    "\tthumb_func_start EvaluateCookingRecipe\n"
-    "EvaluateCookingRecipe: @ 0x0809A58C\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x30\n"
-    "\tstr r0, [sp, #0x24]\n"
-    "\tstr r1, [sp, #0x28]\n"
-    "\tldr r0, .L0809A618 @ =gCookingRecipeDefinitions\n"
-    "\tmov r8, r0\n"
-    "\tadd r1, sp, #0x10\n"
-    "\tmovs r0, #0\n"
-    "\tstrh r0, [r1]\n"
-    "\tldr r2, [sp, #0x28]\n"
-    "\tldrh r0, [r2, #0x12]\n"
-    "\tlsls r0, r0, #0x14\n"
-    "\tlsrs r0, r0, #0x14\n"
-    "\tstrh r0, [r1, #6]\n"
-    "\tmov r3, r8\n"
-    "\tldrh r0, [r3]\n"
-    "\tmov sl, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L0809A5BC\n"
-    "\tb .L0809A88C\n"
-    ".L0809A5BC:\n"
-    "\tadds r2, #2\n"
-    "\tstr r2, [sp, #0x2c]\n"
-    ".L0809A5C0:\n"
-    "\tmovs r0, #0\n"
-    "\tmov r4, sl\n"
-    "\tstrh r0, [r4, #2]\n"
-    "\tstrh r0, [r4, #4]\n"
-    "\tldr r1, [sp, #0x28]\n"
-    "\tldrh r0, [r1, #0x12]\n"
-    "\tlsls r0, r0, #0x14\n"
-    "\tlsrs r4, r0, #0x14\n"
-    "\tldr r2, [sp, #0x2c]\n"
-    "\tmov r1, sp\n"
-    "\tmovs r3, #7\n"
-    ".L0809A5D6:\n"
-    "\tldrh r0, [r2]\n"
-    "\tstrh r0, [r1]\n"
-    "\tadds r2, #2\n"
-    "\tadds r1, #2\n"
-    "\tsubs r3, #1\n"
-    "\tcmp r3, #0\n"
-    "\tbge .L0809A5D6\n"
-    "\tmovs r2, #0\n"
-    "\tmov ip, r2\n"
-    "\tmov r3, r8\n"
-    "\tldrh r1, [r3, #6]\n"
-    "\tmovs r0, #0x80\n"
-    "\tlsls r0, r0, #5\n"
-    "\tands r0, r1\n"
-    "\tadds r5, r1, #0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A610\n"
-    "\tmovs r2, #0x42\n"
-    "\tands r2, r4\n"
-    "\tcmp r2, #2\n"
-    "\tbeq .L0809A60C\n"
-    "\tmovs r1, #0x40\n"
-    "\teors r1, r2\n"
-    "\trsbs r0, r1, #0\n"
-    "\torrs r0, r1\n"
-    "\tlsrs r0, r0, #0x1f\n"
-    "\tmov ip, r0\n"
-    ".L0809A60C:\n"
-    "\tldr r0, .L0809A61C @ =0x0000FFBD\n"
-    "\tands r4, r0\n"
-    ".L0809A610:\n"
-    "\tmovs r3, #0\n"
-    "\tmovs r6, #1\n"
-    "\tadds r1, r5, #0\n"
-    "\tb .L0809A622\n"
-    "\t.align 2, 0\n"
-    ".L0809A618: .word gCookingRecipeDefinitions\n"
-    ".L0809A61C: .word 0x0000FFBD\n"
-    ".L0809A620:\n"
-    "\tadds r3, #1\n"
-    ".L0809A622:\n"
-    "\tcmp r3, #0xb\n"
-    "\tbgt .L0809A640\n"
-    "\tadds r2, r6, #0\n"
-    "\tlsls r2, r3\n"
-    "\tands r2, r1\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L0809A620\n"
-    "\tadds r0, r4, #0\n"
-    "\tands r0, r2\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A63C\n"
-    "\teors r4, r2\n"
-    "\tb .L0809A620\n"
-    ".L0809A63C:\n"
-    "\tmovs r0, #1\n"
-    "\tmov ip, r0\n"
-    ".L0809A640:\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .L0809A684\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1, #0x10]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A67C\n"
-    "\tadds r2, r0, #0\n"
-    "\tldrh r1, [r2]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .L0809A67C\n"
-    "\tmov r3, sl\n"
-    ".L0809A656:\n"
-    "\tadds r0, r4, #0\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A674\n"
-    "\teors r4, r1\n"
-    "\tmovs r0, #2\n"
-    "\tldrsb r0, [r2, r0]\n"
-    "\tldrh r1, [r3, #2]\n"
-    "\tadds r1, r1, r0\n"
-    "\tstrh r1, [r3, #2]\n"
-    "\tmovs r0, #3\n"
-    "\tldrsb r0, [r2, r0]\n"
-    "\tldrh r1, [r3, #4]\n"
-    "\tadds r0, r0, r1\n"
-    "\tstrh r0, [r3, #4]\n"
-    ".L0809A674:\n"
-    "\tadds r2, #4\n"
-    "\tldrh r1, [r2]\n"
-    "\tcmp r1, #0\n"
-    "\tbne .L0809A656\n"
-    ".L0809A67C:\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .L0809A684\n"
-    "\tmovs r2, #1\n"
-    "\tmov ip, r2\n"
-    ".L0809A684:\n"
-    "\tmov r3, r8\n"
-    "\tldr r4, [r3, #8]\n"
-    "\tldrh r0, [r4]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L0809A690\n"
-    "\tb .L0809A7DC\n"
-    ".L0809A690:\n"
-    "\tmov r7, sp\n"
-    "\tmovs r0, #0x80\n"
-    "\tlsls r0, r0, #8\n"
-    "\tmov sb, r0\n"
-    ".L0809A698:\n"
-    "\tldr r6, .L0809A6B0 @ =0x0000FFFF\n"
-    "\tldrh r1, [r4]\n"
-    "\tldr r0, .L0809A6B4 @ =0x00000201\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .L0809A6F2\n"
-    "\tcmp r1, r0\n"
-    "\tbgt .L0809A6B8\n"
-    "\tsubs r0, #1\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .L0809A6CC\n"
-    "\tb .L0809A76C\n"
-    "\t.align 2, 0\n"
-    ".L0809A6B0: .word 0x0000FFFF\n"
-    ".L0809A6B4: .word 0x00000201\n"
-    ".L0809A6B8:\n"
-    "\tldr r0, .L0809A6C8 @ =0x00000202\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .L0809A718\n"
-    "\tadds r0, #1\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .L0809A73E\n"
-    "\tb .L0809A76C\n"
-    "\t.align 2, 0\n"
-    ".L0809A6C8: .word 0x00000202\n"
-    ".L0809A6CC:\n"
-    "\tmovs r1, #0\n"
-    "\tldrh r0, [r7]\n"
-    "\tsubs r0, #0x10\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbls .L0809A74C\n"
-    ".L0809A6DA:\n"
-    "\tadds r1, #1\n"
-    "\tcmp r1, #7\n"
-    "\tbgt .L0809A7AC\n"
-    "\tlsls r0, r1, #1\n"
-    "\tadd r0, sp\n"
-    "\tldrh r0, [r0]\n"
-    "\tsubs r0, #0x10\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbhi .L0809A6DA\n"
-    "\tb .L0809A766\n"
-    ".L0809A6F2:\n"
-    "\tmovs r1, #0\n"
-    "\tldrh r0, [r7]\n"
-    "\tsubs r0, #0x1d\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbls .L0809A74C\n"
-    ".L0809A700:\n"
-    "\tadds r1, #1\n"
-    "\tcmp r1, #7\n"
-    "\tbgt .L0809A7AC\n"
-    "\tlsls r0, r1, #1\n"
-    "\tadd r0, sp\n"
-    "\tldrh r0, [r0]\n"
-    "\tsubs r0, #0x1d\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbhi .L0809A700\n"
-    "\tb .L0809A766\n"
-    ".L0809A718:\n"
-    "\tmovs r1, #0\n"
-    "\tldrh r0, [r7]\n"
-    "\tsubs r0, #0x23\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbls .L0809A74C\n"
-    ".L0809A726:\n"
-    "\tadds r1, #1\n"
-    "\tcmp r1, #7\n"
-    "\tbgt .L0809A7AC\n"
-    "\tlsls r0, r1, #1\n"
-    "\tadd r0, sp\n"
-    "\tldrh r0, [r0]\n"
-    "\tsubs r0, #0x23\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbhi .L0809A726\n"
-    "\tb .L0809A766\n"
-    ".L0809A73E:\n"
-    "\tmovs r1, #0\n"
-    "\tldrh r0, [r7]\n"
-    "\tsubs r0, #0x17\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbhi .L0809A750\n"
-    ".L0809A74C:\n"
-    "\tmovs r6, #0\n"
-    "\tb .L0809A7AC\n"
-    ".L0809A750:\n"
-    "\tadds r1, #1\n"
-    "\tcmp r1, #7\n"
-    "\tbgt .L0809A7AC\n"
-    "\tlsls r0, r1, #1\n"
-    "\tadd r0, sp\n"
-    "\tldrh r0, [r0]\n"
-    "\tsubs r0, #0x17\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tcmp r0, #5\n"
-    "\tbhi .L0809A750\n"
-    ".L0809A766:\n"
-    "\tlsls r0, r1, #0x10\n"
-    "\tlsrs r6, r0, #0x10\n"
-    "\tb .L0809A7AC\n"
-    ".L0809A76C:\n"
-    "\tmovs r2, #0\n"
-    "\tldrh r1, [r4]\n"
-    "\tldr r3, .L0809A7A0 @ =0x00000FFF\n"
-    "\tands r3, r1\n"
-    "\tmov r0, sb\n"
-    "\tands r0, r1\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r5, r0, #0x10\n"
-    "\tmov r1, sp\n"
-    ".L0809A77E:\n"
-    "\tldrh r0, [r1]\n"
-    "\tcmp r0, r3\n"
-    "\tbne .L0809A7A4\n"
-    "\tlsls r0, r2, #0x10\n"
-    "\tlsrs r6, r0, #0x10\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .L0809A7AC\n"
-    "\tmovs r2, #0x80\n"
-    "\tlsls r2, r2, #8\n"
-    ".L0809A790:\n"
-    "\tadds r4, #2\n"
-    "\tldrh r1, [r4]\n"
-    "\tadds r0, r2, #0\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L0809A790\n"
-    "\tb .L0809A7AC\n"
-    "\t.align 2, 0\n"
-    ".L0809A7A0: .word 0x00000FFF\n"
-    ".L0809A7A4:\n"
-    "\tadds r1, #2\n"
-    "\tadds r2, #1\n"
-    "\tcmp r2, #7\n"
-    "\tble .L0809A77E\n"
-    ".L0809A7AC:\n"
-    "\tlsls r0, r6, #0x10\n"
-    "\tasrs r0, r0, #0x10\n"
-    "\tmovs r1, #1\n"
-    "\trsbs r1, r1, #0\n"
-    "\tcmp r0, r1\n"
-    "\tbne .L0809A7C8\n"
-    "\tldrh r1, [r4]\n"
-    "\tmov r0, sb\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L0809A7D2\n"
-    "\tmovs r2, #1\n"
-    "\tmov ip, r2\n"
-    "\tb .L0809A7DC\n"
-    ".L0809A7C8:\n"
-    "\tlsls r0, r0, #1\n"
-    "\tmov r3, sp\n"
-    "\tadds r1, r3, r0\n"
-    "\tmovs r0, #0\n"
-    "\tstrh r0, [r1]\n"
-    ".L0809A7D2:\n"
-    "\tadds r4, #2\n"
-    "\tldrh r0, [r4]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A7DC\n"
-    "\tb .L0809A698\n"
-    ".L0809A7DC:\n"
-    "\tmovs r2, #0\n"
-    "\tmov r1, sp\n"
-    "\tmovs r3, #7\n"
-    ".L0809A7E2:\n"
-    "\tldrh r0, [r1]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A7F2\n"
-    "\tlsls r0, r2, #0x10\n"
-    "\tmovs r4, #0x80\n"
-    "\tlsls r4, r4, #9\n"
-    "\tadds r0, r0, r4\n"
-    "\tlsrs r2, r0, #0x10\n"
-    ".L0809A7F2:\n"
-    "\tadds r1, #2\n"
-    "\tsubs r3, #1\n"
-    "\tcmp r3, #0\n"
-    "\tbge .L0809A7E2\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L0809A848\n"
-    "\tmov r1, r8\n"
-    "\tldr r0, [r1, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A848\n"
-    "\tadds r2, r0, #0\n"
-    "\tldrh r0, [r2]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A848\n"
-    "\tmov r3, sl\n"
-    "\tmovs r7, #0\n"
-    ".L0809A812:\n"
-    "\tmovs r4, #0\n"
-    "\tadds r6, r2, #4\n"
-    "\tldrh r5, [r2]\n"
-    "\tmov r1, sp\n"
-    ".L0809A81A:\n"
-    "\tldrh r0, [r1]\n"
-    "\tcmp r0, r5\n"
-    "\tbne .L0809A838\n"
-    "\tstrh r7, [r1]\n"
-    "\tmovs r0, #2\n"
-    "\tldrsb r0, [r2, r0]\n"
-    "\tldrh r1, [r3, #2]\n"
-    "\tadds r1, r1, r0\n"
-    "\tstrh r1, [r3, #2]\n"
-    "\tmovs r0, #3\n"
-    "\tldrsb r0, [r2, r0]\n"
-    "\tldrh r2, [r3, #4]\n"
-    "\tadds r0, r0, r2\n"
-    "\tstrh r0, [r3, #4]\n"
-    "\tb .L0809A840\n"
-    ".L0809A838:\n"
-    "\tadds r1, #2\n"
-    "\tadds r4, #1\n"
-    "\tcmp r4, #7\n"
-    "\tble .L0809A81A\n"
-    ".L0809A840:\n"
-    "\tadds r2, r6, #0\n"
-    "\tldrh r0, [r2]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L0809A812\n"
-    ".L0809A848:\n"
-    "\tmovs r2, #0\n"
-    "\tmov r1, sp\n"
-    "\tmovs r3, #7\n"
-    ".L0809A84E:\n"
-    "\tldrh r0, [r1]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A85E\n"
-    "\tlsls r0, r2, #0x10\n"
-    "\tmovs r4, #0x80\n"
-    "\tlsls r4, r4, #9\n"
-    "\tadds r0, r0, r4\n"
-    "\tlsrs r2, r0, #0x10\n"
-    ".L0809A85E:\n"
-    "\tadds r1, #2\n"
-    "\tsubs r3, #1\n"
-    "\tcmp r3, #0\n"
-    "\tbge .L0809A84E\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L0809A86E\n"
-    "\tmovs r0, #1\n"
-    "\tmov ip, r0\n"
-    ".L0809A86E:\n"
-    "\tmov r1, ip\n"
-    "\tcmp r1, #0\n"
-    "\tbne .L0809A87E\n"
-    "\tmov r2, r8\n"
-    "\tldrh r0, [r2]\n"
-    "\tmov r3, sl\n"
-    "\tstrh r0, [r3]\n"
-    "\tb .L0809A88C\n"
-    ".L0809A87E:\n"
-    "\tmovs r4, #0x14\n"
-    "\tadd r8, r4\n"
-    "\tmov r1, r8\n"
-    "\tldrh r0, [r1]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L0809A88C\n"
-    "\tb .L0809A5C0\n"
-    ".L0809A88C:\n"
-    "\tldr r1, [sp, #0x24]\n"
-    "\tmov r0, sl\n"
-    "\tldm r0!, {r2, r3, r4}\n"
-    "\tstm r1!, {r2, r3, r4}\n"
-    "\tldm r0!, {r2, r3}\n"
-    "\tstm r1!, {r2, r3}\n"
-    "\tldr r0, [sp, #0x24]\n"
-    "\tadd sp, #0x30\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
-#endif
 );
