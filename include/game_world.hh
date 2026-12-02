@@ -143,7 +143,7 @@ struct GameSceneWorld : GameObject {
     virtual bool IsTimePaused() const asm("IsWorldTimePaused");
     virtual void ChangeMap(Location const & location, bool unk);
     virtual void RefreshMapTimeOfDayPalette() asm("RefreshWorldMapTimeOfDayPalette");
-    virtual void vfunc_BC(GameTime const & time) asm("func_0801EAA0");
+    virtual void AdvanceClockTo(GameTime const & time) asm("AdvanceWorldClockTo");
     virtual u32 DigFarmSoil(Location const & location);
     virtual bool UseHammerAtLocation(Location const & location, u32 level);
     virtual bool DigMineSoil(Location const & location, u32 & item_code);
@@ -184,7 +184,7 @@ struct GameSceneWorld : GameObject {
     virtual GameSceneSongPlayerPool & GetSongPlayerPool();
     virtual void LightFireplaceAtLocation(MaryMapId map);
     virtual void SetVaseArticleId(MaryItemArticleId article);
-    virtual u32 vfunc_158(Location const & location, RucksackItem const & item) asm("func_0801EE00");
+    virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item) asm("ShowWorldItemLanding");
     virtual void ShipProduct(Product const & product);
     virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x, MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id) asm("CreateWorldEventIcon");
     virtual void RemoveEventIcon(MaryEventIconSlot slot) asm("RemoveWorldEventIcon");

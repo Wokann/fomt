@@ -95,7 +95,7 @@ struct GameObject : GameObjectBase
     virtual void ChangeMap(Location const & location, bool unk) = 0;
     virtual void RefreshMapTimeOfDayPalette() = 0;
     // Script SetGameTime forwards a borrowed packed time at this slot.
-    virtual void vfunc_BC(GameTime const & time) = 0;
+    virtual void AdvanceClockTo(GameTime const & time) = 0;
     virtual u32 DigFarmSoil(Location const & location) = 0;
     virtual bool UseHammerAtLocation(Location const & location, u32 level) = 0;
     virtual bool DigMineSoil(Location const & location, u32 & item_code) = 0;
@@ -136,7 +136,7 @@ struct GameObject : GameObjectBase
     virtual GameSceneSongPlayerPool & GetSongPlayerPool() = 0;
     virtual void LightFireplaceAtLocation(MaryMapId map) = 0;
     virtual void SetVaseArticleId(MaryItemArticleId article) = 0;
-    virtual u32 vfunc_158(Location const & location, RucksackItem const & item) = 0;
+    virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item) = 0;
     virtual void ShipProduct(Product const & product) = 0;
     virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
         MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id) = 0;

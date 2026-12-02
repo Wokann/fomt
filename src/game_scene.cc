@@ -1244,7 +1244,7 @@ static inline bool IsSceneClockColonVisible(GameSceneState * current)
 void GameScene::SetGameTime(GameTime const & time)
 {
     GameSceneState * current = state;
-    current->game_object.value->vfunc_BC(time);
+    current->game_object.value->AdvanceClockTo(time);
     if (current->time_window.value != nullptr)
     {
         MapClockStatusHudWidget * clock = current->time_window.value;
