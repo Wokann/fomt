@@ -30,108 +30,31 @@ ToolChestSceneCore::~ToolChestSceneCore()
 {
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start DrawRucksackTools__18ToolChestSceneCoreUi\n"
-    "DrawRucksackTools__18ToolChestSceneCoreUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #0xc\n"
-    "adds r5, r0, #0x0\n"
-    "mov r8, r1\n"
-    "movs r7, #0x0\n"
-    "cmp r1, #0x0\n"
-    "beq .Ltool_chest_2_0072\n"
-    ".Ltool_chest_2_0012:\n"
-    "movs r1, #0x80\n"
-    "lsls r1, r1, #0x1\n"
-    "adds r0, r5, r1\n"
-    "ldr r0, [r0]\n"
-    "adds r1, r7, #0x0\n"
-    "bl GetToolAt__8RucksackUi\n"
-    "adds r1, r0, #0x0\n"
-    "add r0, sp, #0x4\n"
-    "movs r2, #0x2\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x4\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0x0\n"
-    "bne .Ltool_chest_2_006c\n"
-    "add r0, sp, #0x4\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0x0\n"
-    "ldr r0, [r5, #0x8]\n"
-    "ldr r2, .Ltool_chest_2_00c8\n"
-    "adds r0, r0, r2\n"
-    "bl GetUpgradedTool__C6FarmerG4Tool\n"
-    "adds r1, r0, #0x0\n"
-    "add r0, sp, #0x8\n"
-    "strb r1, [r0]\n"
-    "bl GetIconId__C4Tool\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r6, r0, #0x10\n"
-    "ldr r4, [r5, #0x78]\n"
-    "add r0, sp, #0x4\n"
-    "bl GetAmount__C9ToolStack\n"
-    "str r0, [sp]\n"
-    "adds r0, r4, #0x0\n"
-    "adds r1, r7, #0x0\n"
-    "ldr r2, .Ltool_chest_2_00cc\n"
-    "adds r3, r6, #0x0\n"
-    "bl SetMenuGridCellIconFromArchive\n"
-    ".Ltool_chest_2_006c:\n"
-    "adds r7, #0x1\n"
-    "cmp r7, r8\n"
-    "blo .Ltool_chest_2_0012\n"
-    ".Ltool_chest_2_0072:\n"
-    "adds r7, r5, #0x0\n"
-    "adds r7, #0xfc\n"
-    "ldr r0, [r7]\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0x0\n"
-    "bne .Ltool_chest_2_00ba\n"
-    "ldr r0, [r7]\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0x0\n"
-    "ldr r0, [r5, #0x8]\n"
-    "ldr r2, .Ltool_chest_2_00c8\n"
-    "adds r0, r0, r2\n"
-    "bl GetUpgradedTool__C6FarmerG4Tool\n"
-    "adds r1, r0, #0x0\n"
-    "mov r0, sp\n"
-    "adds r0, #0x9\n"
-    "strb r1, [r0]\n"
-    "bl GetIconId__C4Tool\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r6, r0, #0x10\n"
-    "ldr r4, [r5, #0x78]\n"
-    "ldr r5, .Ltool_chest_2_00cc\n"
-    "ldr r0, [r7]\n"
-    "bl GetAmount__C9ToolStack\n"
-    "adds r3, r0, #0x0\n"
-    "adds r0, r4, #0x0\n"
-    "adds r1, r5, #0x0\n"
-    "adds r2, r6, #0x0\n"
-    "bl SetMenuGridHeaderIconFromArchive\n"
-    ".Ltool_chest_2_00ba:\n"
-    "add sp, #0xc\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Ltool_chest_2_00c8: .word 0x1bd8\n"
+void ToolChestSceneCore::DrawRucksackTools(u32 count)
+{
 #if defined(REGION_JP)
-    ".Ltool_chest_2_00cc: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ltool_chest_2_00cc: .word gUnk_086678A0\n"
+    u8 const * const archive = gUnk_083ED9FC;
+#else
+    u8 const * const archive = gUnk_086678A0;
 #endif
-    "\n"
-);
+    u16 icon;
+    u32 slot = 0;
+    if (count != 0) {
+        do {
+            ToolStack stack = rucksack->GetToolAt(slot);
+            if (!stack.IsEmpty()) {
+                Tool tool = stack.GetTool();
+                icon = save->farmer.GetUpgradedTool(tool).GetIconId();
+                left_panel->SetCellIcon(slot, archive, icon, stack.GetAmount());
+            }
+        } while (++slot < count);
+    }
+    if (!held_tool->IsEmpty()) {
+        Tool tool = held_tool->GetTool();
+        icon = save->farmer.GetUpgradedTool(tool).GetIconId();
+        left_panel->SetHeaderIcon(archive, icon, held_tool->GetAmount());
+    }
+}
 
 void ToolChestSceneCore::DrawToolChestPage(u32 page)
 {
