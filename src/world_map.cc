@@ -379,12 +379,12 @@ EC void ApplyMapTilePatch(GameSceneWorldMap * map,
             }
         }
     }
-    if (patch.lookup_indices != nullptr && patch.lookup_values != nullptr) {
+    if (patch.terrain_indices != nullptr && patch.terrain_attributes != nullptr) {
         for (u32 row = 0; row < height; ++row) {
-            u8 const * source = static_cast<u8 const *>(patch.lookup_indices) + row * width;
+            u8 const * source = patch.terrain_indices + row * width;
             FieldRenderTileAttributes * destination = map->tile_attributes + x + (y + row) * map_width;
             for (u32 column = 0; column < width; ++column) {
-                *destination++ = static_cast<FieldRenderTileAttributes const *>(patch.lookup_values)[*source++];
+                *destination++ = patch.terrain_attributes[*source++];
             }
         }
     }

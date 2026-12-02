@@ -135,98 +135,98 @@ FieldRenderRectDescriptor const gFarmHouseLevel0Patch = {
     0x08, 0x0D,
     { gUnk_FieldRenderResource_000, gUnk_FieldRenderResource_001, nullptr },
     gUnk_FieldRenderResource_002,
-    gUnk_FieldRenderResource_003,
+    gUnk_FieldRenderResource_003[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel0WinterPatch = {
     0x08, 0x0C,
     { gUnk_FieldRenderResource_004, gUnk_FieldRenderResource_005, nullptr },
     gUnk_FieldRenderResource_002,
-    gUnk_FieldRenderResource_003,
+    gUnk_FieldRenderResource_003[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel1Patch = {
     0x10, 0x0D,
     { gUnk_FieldRenderResource_006, gUnk_FieldRenderResource_007, nullptr },
     gUnk_FieldRenderResource_008,
-    gUnk_FieldRenderResource_009,
+    gUnk_FieldRenderResource_009[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel1WinterPatch = {
     0x10, 0x0C,
     { gUnk_FieldRenderResource_010, gUnk_FieldRenderResource_011, nullptr },
     gUnk_FieldRenderResource_008,
-    gUnk_FieldRenderResource_009,
+    gUnk_FieldRenderResource_009[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel2Patch = {
     0x18, 0x0D,
     { gUnk_FieldRenderResource_012, gUnk_FieldRenderResource_013, nullptr },
     gUnk_FieldRenderResource_014,
-    gUnk_FieldRenderResource_015,
+    gUnk_FieldRenderResource_015[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel2WinterPatch = {
     0x18, 0x0D,
     { gUnk_FieldRenderResource_016, gUnk_FieldRenderResource_017, nullptr },
     gUnk_FieldRenderResource_014,
-    gUnk_FieldRenderResource_015,
+    gUnk_FieldRenderResource_015[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel0Patch = {
     0x0C, 0x0E,
     { gUnk_FieldRenderResource_018, gUnk_FieldRenderResource_019, nullptr },
     gUnk_FieldRenderResource_020,
-    gUnk_FieldRenderResource_021,
+    gUnk_FieldRenderResource_021[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel0WinterPatch = {
     0x0C, 0x0D,
     { gUnk_FieldRenderResource_022, gUnk_FieldRenderResource_023, nullptr },
     gUnk_FieldRenderResource_020,
-    gUnk_FieldRenderResource_021,
+    gUnk_FieldRenderResource_021[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel1Patch = {
     0x16, 0x0E,
     { gUnk_FieldRenderResource_024, gUnk_FieldRenderResource_025, nullptr },
     gUnk_FieldRenderResource_026,
-    gUnk_FieldRenderResource_027,
+    gUnk_FieldRenderResource_027[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel1WinterPatch = {
     0x16, 0x0D,
     { gUnk_FieldRenderResource_028, gUnk_FieldRenderResource_029, nullptr },
     gUnk_FieldRenderResource_026,
-    gUnk_FieldRenderResource_027,
+    gUnk_FieldRenderResource_027[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel0Patch = {
     0x09, 0x0E,
     { gUnk_FieldRenderResource_030, gUnk_FieldRenderResource_031, gUnk_FieldRenderResource_032 },
     gUnk_FieldRenderResource_033,
-    gUnk_FieldRenderResource_034,
+    gUnk_FieldRenderResource_034[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel0WinterPatch = {
     0x09, 0x0D,
     { gUnk_FieldRenderResource_035, gUnk_FieldRenderResource_036, gUnk_FieldRenderResource_037 },
     gUnk_FieldRenderResource_033,
-    gUnk_FieldRenderResource_034,
+    gUnk_FieldRenderResource_034[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel1Patch = {
     0x11, 0x0E,
     { gUnk_FieldRenderResource_038, gUnk_FieldRenderResource_039, gUnk_FieldRenderResource_040 },
     gUnk_FieldRenderResource_041,
-    gUnk_FieldRenderResource_042,
+    gUnk_FieldRenderResource_042[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel1WinterPatch = {
     0x11, 0x0D,
     { gUnk_FieldRenderResource_043, gUnk_FieldRenderResource_044, gUnk_FieldRenderResource_045 },
     gUnk_FieldRenderResource_041,
-    gUnk_FieldRenderResource_042,
+    gUnk_FieldRenderResource_042[0],
 };
 
 // Remaining patch records retain their relative array order.
@@ -235,73 +235,73 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         0x04, 0x06,
         { nullptr, gUnk_FieldRenderResource_046, gUnk_FieldRenderResource_047 },
         gUnk_FieldRenderResource_048,
-        gUnk_FieldRenderResource_049,
+        gUnk_FieldRenderResource_049[0],
     },
     /* 0x01 */ {
         0x04, 0x06,
         { nullptr, gUnk_FieldRenderResource_050, gUnk_FieldRenderResource_051 },
         gUnk_FieldRenderResource_052,
-        gUnk_FieldRenderResource_053,
+        gUnk_FieldRenderResource_053[0],
     },
     /* 0x02 */ {
         0x04, 0x06,
         { gUnk_FieldRenderResource_054, gUnk_FieldRenderResource_055, nullptr },
         gUnk_FieldRenderResource_056,
-        gUnk_FieldRenderResource_057,
+        gUnk_FieldRenderResource_057[0],
     },
     /* 0x03 */ {
         0x04, 0x06,
         { gUnk_FieldRenderResource_058, gUnk_FieldRenderResource_059, nullptr },
         gUnk_FieldRenderResource_060,
-        gUnk_FieldRenderResource_061,
+        gUnk_FieldRenderResource_061[0],
     },
     /* 0x04 */ {
         0x04, 0x07,
         { gUnk_FieldRenderResource_062, gUnk_FieldRenderResource_063, nullptr },
         gUnk_FieldRenderResource_064,
-        gUnk_FieldRenderResource_065,
+        gUnk_FieldRenderResource_065[0],
     },
     /* 0x05 */ {
         0x04, 0x07,
         { gUnk_FieldRenderResource_066, gUnk_FieldRenderResource_067, nullptr },
         gUnk_FieldRenderResource_068,
-        gUnk_FieldRenderResource_069,
+        gUnk_FieldRenderResource_069[0],
     },
     /* 0x06 */ {
         0x04, 0x03,
         { nullptr, gUnk_FieldRenderResource_070, gUnk_FieldRenderResource_071 },
         gUnk_FieldRenderResource_072,
-        gUnk_FieldRenderResource_073,
+        gUnk_FieldRenderResource_073[0],
     },
     /* 0x07 */ {
         0x04, 0x03,
         { nullptr, gUnk_FieldRenderResource_074, gUnk_FieldRenderResource_075 },
         gUnk_FieldRenderResource_076,
-        gUnk_FieldRenderResource_077,
+        gUnk_FieldRenderResource_077[0],
     },
     /* 0x08 */ {
         0x04, 0x03,
         { nullptr, gUnk_FieldRenderResource_078, gUnk_FieldRenderResource_079 },
         gUnk_FieldRenderResource_080,
-        gUnk_FieldRenderResource_081,
+        gUnk_FieldRenderResource_081[0],
     },
     /* 0x09 */ {
         0x0A, 0x0F,
         { gUnk_FieldRenderResource_082, gUnk_FieldRenderResource_083, nullptr },
         gUnk_FieldRenderResource_084,
-        gUnk_FieldRenderResource_085,
+        gUnk_FieldRenderResource_085[0],
     },
     /* 0x0A */ {
         0x06, 0x08,
         { nullptr, gUnk_FieldRenderResource_086, nullptr },
         gUnk_FieldRenderResource_087,
-        gUnk_FieldRenderResource_088,
+        gUnk_FieldRenderResource_088[0],
     },
     /* 0x0B */ {
         0x06, 0x08,
         { nullptr, gUnk_FieldRenderResource_089, nullptr },
         gUnk_FieldRenderResource_090,
-        gUnk_FieldRenderResource_091,
+        gUnk_FieldRenderResource_091[0],
     },
     /* 0x0C */ {
         0x0C, 0x0A,
@@ -313,19 +313,19 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         0x02, 0x03,
         { nullptr, gUnk_FieldRenderResource_093, nullptr },
         gUnk_FieldRenderResource_094,
-        gUnk_FieldRenderResource_095,
+        gUnk_FieldRenderResource_095[0],
     },
     /* 0x0E */ {
         0x03, 0x04,
         { gUnk_FieldRenderResource_096, nullptr, nullptr },
         gUnk_FieldRenderResource_097,
-        gUnk_FieldRenderResource_098,
+        gUnk_FieldRenderResource_098[0],
     },
     /* 0x0F */ {
         0x03, 0x06,
         { nullptr, gUnk_FieldRenderResource_099, nullptr },
         gUnk_FieldRenderResource_100,
-        gUnk_FieldRenderResource_101,
+        gUnk_FieldRenderResource_101[0],
     },
     /* 0x10 */ {
         0x03, 0x05,
@@ -337,25 +337,25 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_103, nullptr },
         gUnk_FieldRenderResource_104,
-        gUnk_FieldRenderResource_105,
+        gUnk_FieldRenderResource_105[0],
     },
     /* 0x12 */ {
         0x03, 0x05,
         { gUnk_FieldRenderResource_106, gUnk_FieldRenderResource_107, nullptr },
         gUnk_FieldRenderResource_108,
-        gUnk_FieldRenderResource_109,
+        gUnk_FieldRenderResource_109[0],
     },
     /* 0x13 */ {
         0x03, 0x05,
         { gUnk_FieldRenderResource_110, gUnk_FieldRenderResource_111, nullptr },
         gUnk_FieldRenderResource_112,
-        gUnk_FieldRenderResource_113,
+        gUnk_FieldRenderResource_113[0],
     },
     /* 0x14 */ {
         0x03, 0x05,
         { gUnk_FieldRenderResource_114, gUnk_FieldRenderResource_115, nullptr },
         gUnk_FieldRenderResource_116,
-        gUnk_FieldRenderResource_117,
+        gUnk_FieldRenderResource_117[0],
     },
     /* 0x15 */ {
         0x02, 0x02,
@@ -373,241 +373,241 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         0x2A, 0x28,
         { nullptr, nullptr, nullptr },
         gUnk_FieldRenderResource_120,
-        gUnk_FieldRenderResource_121,
+        gUnk_FieldRenderResource_121[0],
     },
     /* 0x18 */ {
         0x0E, 0x10,
         { gUnk_FieldRenderResource_122, gUnk_FieldRenderResource_123, nullptr },
         gUnk_FieldRenderResource_124,
-        gUnk_FieldRenderResource_125,
+        gUnk_FieldRenderResource_125[0],
     },
     /* 0x19 */ {
         0x0E, 0x10,
         { gUnk_FieldRenderResource_126, gUnk_FieldRenderResource_127, nullptr },
         gUnk_FieldRenderResource_124,
-        gUnk_FieldRenderResource_125,
+        gUnk_FieldRenderResource_125[0],
     },
     /* 0x1A */ {
         0x11, 0x14,
         { gUnk_FieldRenderResource_128, gUnk_FieldRenderResource_129, nullptr },
         gUnk_FieldRenderResource_130,
-        gUnk_FieldRenderResource_131,
+        gUnk_FieldRenderResource_131[0],
     },
     /* 0x1B */ {
         0x11, 0x14,
         { gUnk_FieldRenderResource_132, gUnk_FieldRenderResource_133, nullptr },
         gUnk_FieldRenderResource_130,
-        gUnk_FieldRenderResource_131,
+        gUnk_FieldRenderResource_131[0],
     },
     /* 0x1C */ {
         0x16, 0x24,
         { gUnk_FieldRenderResource_134, gUnk_FieldRenderResource_135, gUnk_FieldRenderResource_136 },
         gUnk_FieldRenderResource_137,
-        gUnk_FieldRenderResource_138,
+        gUnk_FieldRenderResource_138[0],
     },
     /* 0x1D */ {
         0x06, 0x04,
         { gUnk_FieldRenderResource_139, gUnk_FieldRenderResource_140, nullptr },
         gUnk_FieldRenderResource_141,
-        gUnk_FieldRenderResource_142,
+        gUnk_FieldRenderResource_142[0],
     },
     /* 0x1E */ {
         0x11, 0x0F,
         { gUnk_FieldRenderResource_143, gUnk_FieldRenderResource_144, gUnk_FieldRenderResource_145 },
         gUnk_FieldRenderResource_146,
-        gUnk_FieldRenderResource_147,
+        gUnk_FieldRenderResource_147[0],
     },
     /* 0x1F */ {
         0x11, 0x0F,
         { gUnk_FieldRenderResource_148, gUnk_FieldRenderResource_149, gUnk_FieldRenderResource_150 },
         gUnk_FieldRenderResource_146,
-        gUnk_FieldRenderResource_147,
+        gUnk_FieldRenderResource_147[0],
     },
     /* 0x20 */ {
         0x02, 0x03,
         { nullptr, gUnk_FieldRenderResource_151, nullptr },
         gUnk_FieldRenderResource_152,
-        gUnk_FieldRenderResource_153,
+        gUnk_FieldRenderResource_153[0],
     },
     /* 0x21 */ {
         0x02, 0x03,
         { nullptr, gUnk_FieldRenderResource_154, nullptr },
         gUnk_FieldRenderResource_155,
-        gUnk_FieldRenderResource_156,
+        gUnk_FieldRenderResource_156[0],
     },
     /* 0x22 */ {
         0x02, 0x03,
         { nullptr, gUnk_FieldRenderResource_157, nullptr },
         gFieldRenderBlockedTileAttributes,
-        gFieldRenderBlockedPatchIndices,
+        gFieldRenderBlockedPatchIndices[0],
     },
     /* 0x23 */ {
         0x09, 0x05,
         { nullptr, gUnk_FieldRenderResource_160, nullptr },
         gUnk_FieldRenderResource_161,
-        gUnk_FieldRenderResource_162,
+        gUnk_FieldRenderResource_162[0],
     },
     /* 0x24 */ {
         0x09, 0x05,
         { nullptr, gUnk_FieldRenderResource_163, nullptr },
         gUnk_FieldRenderResource_164,
-        gUnk_FieldRenderResource_165,
+        gUnk_FieldRenderResource_165[0],
     },
     /* 0x25 */ {
         0x09, 0x05,
         { nullptr, gUnk_FieldRenderResource_166, nullptr },
         gUnk_FieldRenderResource_167,
-        gUnk_FieldRenderResource_168,
+        gUnk_FieldRenderResource_168[0],
     },
     /* 0x26 */ {
         0x03, 0x04,
         { gUnk_FieldRenderResource_169, gUnk_FieldRenderResource_170, nullptr },
         gUnk_FieldRenderResource_171,
-        gUnk_FieldRenderResource_172,
+        gUnk_FieldRenderResource_172[0],
     },
     /* 0x27 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_173, nullptr },
         gUnk_FieldRenderResource_174,
-        gUnk_FieldRenderResource_175,
+        gUnk_FieldRenderResource_175[0],
     },
     /* 0x28 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_176, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x29 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_179, nullptr },
         gUnk_FieldRenderResource_180,
-        gUnk_FieldRenderResource_181,
+        gUnk_FieldRenderResource_181[0],
     },
     /* 0x2A */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_182, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x2B */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_183, nullptr },
         gUnk_FieldRenderResource_184,
-        gUnk_FieldRenderResource_185,
+        gUnk_FieldRenderResource_185[0],
     },
     /* 0x2C */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_186, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x2D */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_187, nullptr },
         gUnk_FieldRenderResource_188,
-        gUnk_FieldRenderResource_189,
+        gUnk_FieldRenderResource_189[0],
     },
     /* 0x2E */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_190, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x2F */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_191, nullptr },
         gUnk_FieldRenderResource_192,
-        gUnk_FieldRenderResource_193,
+        gUnk_FieldRenderResource_193[0],
     },
     /* 0x30 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_194, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x31 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_195, nullptr },
         gUnk_FieldRenderResource_196,
-        gUnk_FieldRenderResource_197,
+        gUnk_FieldRenderResource_197[0],
     },
     /* 0x32 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_198, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x33 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_199, nullptr },
         gUnk_FieldRenderResource_200,
-        gUnk_FieldRenderResource_201,
+        gUnk_FieldRenderResource_201[0],
     },
     /* 0x34 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_202, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x35 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_203, nullptr },
         gUnk_FieldRenderResource_204,
-        gUnk_FieldRenderResource_205,
+        gUnk_FieldRenderResource_205[0],
     },
     /* 0x36 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_206, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x37 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_207, nullptr },
         gUnk_FieldRenderResource_208,
-        gUnk_FieldRenderResource_209,
+        gUnk_FieldRenderResource_209[0],
     },
     /* 0x38 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_210, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x39 */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_211, nullptr },
         gUnk_FieldRenderResource_212,
-        gUnk_FieldRenderResource_213,
+        gUnk_FieldRenderResource_213[0],
     },
     /* 0x3A */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_214, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x3B */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_215, nullptr },
         gUnk_FieldRenderResource_216,
-        gUnk_FieldRenderResource_217,
+        gUnk_FieldRenderResource_217[0],
     },
     /* 0x3C */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_218, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x3D */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_219, nullptr },
         gUnk_FieldRenderResource_220,
-        gUnk_FieldRenderResource_221,
+        gUnk_FieldRenderResource_221[0],
     },
     /* 0x3E */ {
         0x03, 0x05,
         { nullptr, gUnk_FieldRenderResource_222, nullptr },
         gFieldRenderClearTileAttributes,
-        gFieldRenderClearPatchIndices,
+        gFieldRenderClearPatchIndices[0],
     },
     /* 0x3F */ {
         0x04, 0x04,

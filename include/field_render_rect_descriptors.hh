@@ -3,16 +3,16 @@
 
 #include "map_data.hh"
 
+union FieldRenderTileAttributes;
+
 struct FieldRenderRectDescriptor
 {
     u8 width;
     u8 height;
     void const * source_buffers[3];
-    void const * lookup_values;
-    void const * lookup_indices;
+    FieldRenderTileAttributes const * terrain_attributes;
+    u8 const * terrain_indices;
 };
-
-// Native terrain patching consumes these two pointer fields directly.
 
 struct FieldRenderPatchPlacement
 {
