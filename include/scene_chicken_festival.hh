@@ -36,6 +36,7 @@ struct ChickenFestivalResourceHandleOwner {
 
 struct ChickenFestivalSpriteParametersOwner {
     IndexedResourceSpriteParameters * value;
+    IndexedResourceSpriteParameters * Get() const { return value; }
     ~ChickenFestivalSpriteParametersOwner() { delete value; }
 };
 
@@ -132,19 +133,9 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     void UpdateUnkPhase0();
     void UpdateUnkPhase1();
     void UpdateUnkPhase2();
-    void UpdateUnkPhase3();
+    void UpdateRoundResult();
 
-    u32 unk_008;               /* +0x008, direction selector */
-    u8 unk_00C[0x10 - 0x00C];  /* +0x00C */
-    u32 unk_010;               /* +0x10, behaviour result */
-    u8 unk_014[0x1E - 0x14];   /* +0x14 */
-    u16 unk_1E;                /* +0x1E, vertical position */
-    u16 unk_20;                /* +0x20, horizontal position */
-    u8 unk_22;                 /* +0x22, selection bucket */
-    u8 unk_23;                 /* +0x23, step */
-    u8 unk_24[0x2F - 0x24];    /* +0x24 */
-    u8 unk_2F;                 /* +0x2F, table selector */
-    u8 unk_30[0x6C - 0x30];    /* +0x30 */
+    FixedStr<99> winner_message;
     ChickenFestivalSlot slots[2];
     // Each participant's twelve name bytes are drawn in three four-byte parts.
     NewGameTextTileBuffer<4> name_tiles[2][3];

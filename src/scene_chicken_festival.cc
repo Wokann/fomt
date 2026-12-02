@@ -9,6 +9,10 @@
 #include "gbaio.h"
 
 extern "C" {
+void func_080BC288(ChickenFestivalMinigameCore *, ObjPaletteCollectionEntry);
+void func_080B8EBC(ChickenFestivalMinigameCore *, u8, u32);
+void func_080BAC9C(ChickenFestivalMinigameCore *, u32);
+void func_080BB8EC(ChickenFestivalMinigameCore *, u32);
 void func_080BA1F4(void *);
 void func_080BA1F8(void *);
 void func_080BA1FC(void *);
@@ -988,7 +992,7 @@ SceneTransitionOwner ChickenFestivalMinigameCore::Run()
         case 1: UpdateUnkPhase1(); break;
         case 2: UpdateUnkPhase2(); break;
         case 0: UpdateUnkPhase0(); break;
-        case 3: UpdateUnkPhase3(); break;
+        case 3: UpdateRoundResult(); break;
         }
     }
     while (blend.IsQueued())
@@ -9126,613 +9130,140 @@ void ChickenFestivalMinigameCore::PrepareRoundDisplay()
     slots[0].unk_31 = 1;
 }
 
-asm_unified(
-    "thumb_func_start UpdateUnkPhase3__27ChickenFestivalMinigameCore\n"
-    "UpdateUnkPhase3__27ChickenFestivalMinigameCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x68\n"
-    "adds r7, r0, #0\n"
-    "movs r0, #0xe3\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r7, r0\n"
-    "movs r5, #0\n"
-    "ldr r0, [r4]\n"
-    "cmp r5, r0\n"
-    "beq .Lchicken_festival_4c22\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_4c22\n"
-    "movs r1, #3\n"
-    "bl _._12UiStateOwner\n"
-    ".Lchicken_festival_4c22:\n"
-    "str r5, [r4]\n"
-    "movs r0, #4\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "add r0, sp, #0xc\n"
-    "bl __17ObjTileCollection\n"
-    "add r4, sp, #0x10\n"
-    "adds r0, r4, #0\n"
-    "bl __20ObjPaletteCollection\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "add r1, sp, #0xc\n"
-    "str r1, [sp, #4]\n"
-    "str r4, [sp, #8]\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #0\n"
-    "movs r2, #0xf\n"
-    "movs r3, #0\n"
-    "bl __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection\n"
-    "movs r2, #0xe3\n"
-    "lsls r2, r2, #3\n"
-    "adds r6, r7, r2\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r6]\n"
-    "cmp r5, r0\n"
-    "beq .Lchicken_festival_4c68\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_4c68\n"
-    "movs r1, #3\n"
-    "bl _._12UiStateOwner\n"
-    ".Lchicken_festival_4c68:\n"
-    "str r5, [r6]\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._20ObjPaletteCollection\n"
-    "add r0, sp, #0xc\n"
-    "movs r1, #2\n"
-    "bl _._17ObjTileCollection\n"
-    "movs r3, #0xe3\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "movs r1, #0\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "add r0, sp, #0xc\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    "str r0, [sp, #0x10]\n"
-    "add r5, sp, #0x14\n"
-    "adds r0, r5, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r1, sb\n"
-    "str r1, [r5, #4]\n"
-    "add r6, sp, #0x1c\n"
-    "adds r0, r6, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r2, sb\n"
-    "str r2, [r6, #4]\n"
-    "add r4, sp, #0x24\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r3, sb\n"
-    "str r3, [r4, #4]\n"
-    "add r4, sp, #0x2c\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r0, sb\n"
-    "str r0, [r4, #4]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "add r0, sp, #0xc\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0xc\n"
-    "movs r1, #3\n"
-    "bl AllocateObjTileHandle\n"
-    "adds r1, r0, #0\n"
-    "str r1, [sp, #0x10]\n"
-    "add r0, sp, #0xc\n"
-    "bl GetObjTileIndex\n"
-    "str r0, [sp, #0x44]\n"
-    "ldr r1, [sp, #0x18]\n"
-    "adds r0, r5, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #7\n"
-    "bl AllocateObjTileHandle\n"
-    "adds r1, r0, #0\n"
-    "str r1, [sp, #0x18]\n"
-    "adds r0, r5, #0\n"
-    "bl GetObjTileIndex\n"
-    "str r0, [sp, #0x48]\n"
-    "ldr r1, [sp, #0x20]\n"
-    "adds r0, r6, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #5\n"
-    "bl AllocateObjTileHandle\n"
-    "str r0, [sp, #0x20]\n"
-    "add r0, sp, #0x34\n"
-    "bl ConstructObjPalettePoolOwner\n"
-    "add r0, sp, #0x34\n"
-    "bl AllocateObjPaletteHandle\n"
-    "str r0, [sp, #0x38]\n"
-    "mov r1, sb\n"
-    "strb r1, [r7, #8]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xc4\n"
-    "ldr r1, [r0]\n"
-    "adds r2, r7, #0\n"
-    "adds r2, #8\n"
-    "str r2, [sp, #0x64]\n"
-    "str r0, [sp, #0x60]\n"
-    "cmp r1, #0\n"
-    "bge .Lchicken_festival_4d3c\n"
-    "movs r3, #0x9e\n"
-    "adds r3, r3, r7\n"
-    "mov r8, r3\n"
-    "adds r0, r2, #0\n"
-    "b .Lchicken_festival_4d44\n"
-    ".Lchicken_festival_4d3c:\n"
-    "movs r3, #0xde\n"
-    "adds r3, r3, r7\n"
-    "mov r8, r3\n"
-    "ldr r0, [sp, #0x64]\n"
-    ".Lchicken_festival_4d44:\n"
-    "bl strlen\n"
-    "ldr r1, [sp, #0x64]\n"
-    "adds r6, r1, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lchicken_festival_4d72\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lchicken_festival_4d62\n"
-    "adds r4, r5, #0\n"
-    ".Lchicken_festival_4d62:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "mov r2, sb\n"
-    "strb r2, [r0]\n"
-    ".Lchicken_festival_4d72:\n"
-    "movs r3, #0xb5\n"
-    "str r3, [sp, #0x4c]\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x50]\n"
-    "adds r0, r7, #0\n"
-    "bl PrepareRoundDisplay__27ChickenFestivalMinigameCore\n"
-    "add r0, sp, #0x3c\n"
-    "bl ConstructObjPalettePoolOwner\n"
-    "ldr r1, [sp, #0x38]\n"
-    "add r0, sp, #0x3c\n"
-    "bl RetainObjPaletteHandle\n"
-    "str r0, [sp, #0x40]\n"
-    "add r1, sp, #0x3c\n"
-    "adds r0, r7, #0\n"
-    "bl func_080BC288\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #0\n"
-    "ldr r2, [sp, #0x44]\n"
-    "bl func_080B8EBC\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #1\n"
-    "ldr r2, [sp, #0x44]\n"
-    "bl func_080B8EBC\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, [sp, #0x48]\n"
-    "bl func_080BAC9C\n"
-    "movs r1, #0xe2\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0xb4\n"
-    "bl StartOrContinue__23HardwareMusicPlayerSlotUs\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #0x54]\n"
-    "ldr r3, .Lchicken_festival_4e5c\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lchicken_festival_4dd0\n"
-    "b .Lchicken_festival_50a0\n"
-    ".Lchicken_festival_4dd0:\n"
-    "movs r0, #0xe3\n"
-    "lsls r0, r0, #3\n"
-    "adds r0, r0, r7\n"
-    "mov sl, r0\n"
-    "movs r1, #0xf4\n"
-    "lsls r1, r1, #3\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #0x5c]\n"
-    ".Lchicken_festival_4de0:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2]\n"
-    "bl GetState__C12UiStateOwner\n"
-    "str r0, [sp, #0x58]\n"
-    "mov r3, sl\n"
-    "ldr r3, [r3]\n"
-    "mov sb, r3\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "ldr r3, [sp, #0x54]\n"
-    "cmp r3, #0\n"
-    "beq .Lchicken_festival_4e60\n"
-    "ldr r1, [sp, #0x5c]\n"
-    "ldr r0, [r1]\n"
-    "ldr r1, [r0]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "lsrs r1, r0, #0x1f\n"
-    "cmp r1, #0\n"
-    "beq .Lchicken_festival_4e52\n"
-    "b .Lchicken_festival_4f98\n"
-    ".Lchicken_festival_4e52:\n"
-    "ldr r2, .Lchicken_festival_4e5c\n"
-    "adds r0, r7, r2\n"
-    "str r1, [r0]\n"
-    "b .Lchicken_festival_4f98\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4e5c: .word 0xb14\n"
-    ".Lchicken_festival_4e60:\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_4e6a\n"
-    "cmp r0, #3\n"
-    "beq .Lchicken_festival_4eee\n"
-    "b .Lchicken_festival_4f98\n"
-    ".Lchicken_festival_4e6a:\n"
-    "ldr r3, [sp, #0x50]\n"
-    "cmp r3, #1\n"
-    "ble .Lchicken_festival_4ee4\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0x54]\n"
-    "ldr r1, [sp, #0x5c]\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Lchicken_festival_4eb0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0x5c]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "ldr r1, [sp, #0x60]\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bge .Lchicken_festival_4ed4\n"
-    "ldr r2, .Lchicken_festival_4eb4\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #1\n"
-    "bgt .Lchicken_festival_4eb8\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    "b .Lchicken_festival_4f98\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4eb0: .word 0x889\n"
-    ".Lchicken_festival_4eb4: .word 0xb18\n"
-    ".Lchicken_festival_4eb8:\n"
-    "ldr r3, .Lchicken_festival_4ed0\n"
-    "adds r0, r7, r3\n"
-    "add r1, sp, #0x54\n"
-    "ldrb r1, [r1]\n"
-    "strb r1, [r0]\n"
-    "movs r2, #0xb3\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r7, r2\n"
-    "add r3, sp, #0x54\n"
-    "ldrb r3, [r3]\n"
-    "strb r3, [r0]\n"
-    "b .Lchicken_festival_4f98\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4ed0: .word 0xb32\n"
-    ".Lchicken_festival_4ed4:\n"
-    "ldr r1, .Lchicken_festival_4ee0\n"
-    "adds r0, r7, r1\n"
-    "add r2, sp, #0x54\n"
-    "ldrb r2, [r2]\n"
-    "strb r2, [r0]\n"
-    "b .Lchicken_festival_4f98\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4ee0: .word 0xb32\n"
-    ".Lchicken_festival_4ee4:\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3]\n"
-    "bl func_08050D5C\n"
-    "b .Lchicken_festival_4f98\n"
-    ".Lchicken_festival_4eee:\n"
-    "ldr r0, [sp, #0x58]\n"
-    "cmp r0, #1\n"
-    "beq .Lchicken_festival_4efe\n"
-    "mov r1, sl\n"
-    "ldr r0, [r1]\n"
-    "bl func_08050D74\n"
-    "b .Lchicken_festival_4f98\n"
-    ".Lchicken_festival_4efe:\n"
-    "ldr r2, [sp, #0x50]\n"
-    "cmp r2, #0\n"
-    "beq .Lchicken_festival_4f0a\n"
-    "cmp r2, #1\n"
-    "beq .Lchicken_festival_4f20\n"
-    "b .Lchicken_festival_4f98\n"
-    ".Lchicken_festival_4f0a:\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3]\n"
-    "ldr r1, .Lchicken_festival_4f1c\n"
-    "bl func_08050D8C\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0x50]\n"
-    "b .Lchicken_festival_4f98\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4f1c: .word gText_HarvestSpriteMiniGame_ChickenFestival_Stop\n"
-    ".Lchicken_festival_4f20:\n"
-    "movs r1, #0xe2\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "bl Stop__23HardwareMusicPlayerSlot\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r7, r2\n"
-    "ldr r3, [sp, #0x54]\n"
-    "str r3, [r0]\n"
-    "ldr r1, .Lchicken_festival_4fd0\n"
-    "adds r0, r7, r1\n"
-    "ldr r2, [sp, #0x50]\n"
-    "str r2, [r0]\n"
-    "movs r3, #0xb5\n"
-    "lsls r3, r3, #4\n"
-    "adds r0, r7, r3\n"
-    "ldr r1, [sp, #0x54]\n"
-    "str r1, [r0]\n"
-    "ldr r2, .Lchicken_festival_4fd4\n"
-    "mov r8, r2\n"
-    "ldr r0, [sp, #0x64]\n"
-    "bl strlen\n"
-    "ldr r3, [sp, #0x64]\n"
-    "adds r6, r3, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lchicken_festival_4f7c\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lchicken_festival_4f6a\n"
-    "adds r4, r5, #0\n"
-    ".Lchicken_festival_4f6a:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "add r1, sp, #0x54\n"
-    "ldrb r1, [r1]\n"
-    "strb r1, [r0]\n"
-    ".Lchicken_festival_4f7c:\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [sp, #0x64]\n"
-    "bl func_08050D8C\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x4c]\n"
-    "ldr r1, [sp, #0x50]\n"
-    "adds r1, #1\n"
-    "str r1, [sp, #0x50]\n"
-    ".Lchicken_festival_4f98:\n"
-    "ldr r2, [sp, #0x4c]\n"
-    "cmp r2, #0xb3\n"
-    "bgt .Lchicken_festival_4fa2\n"
-    "adds r2, #1\n"
-    "str r2, [sp, #0x4c]\n"
-    ".Lchicken_festival_4fa2:\n"
-    "ldr r3, [sp, #0x4c]\n"
-    "cmp r3, #0xb4\n"
-    "bne .Lchicken_festival_4fb0\n"
-    "mov r1, sl\n"
-    "ldr r0, [r1]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    ".Lchicken_festival_4fb0:\n"
-    "movs r4, #0\n"
-    "adds r5, r7, #0\n"
-    "adds r5, #0x84\n"
-    ".Lchicken_festival_4fb6:\n"
-    "ldr r0, [r5]\n"
-    "cmp r0, #0\n"
-    "bge .Lchicken_festival_4fd8\n"
-    "movs r1, #1\n"
-    "subs r1, r1, r4\n"
-    "lsls r1, r1, #0x18\n"
-    "lsrs r1, r1, #0x18\n"
-    "adds r0, r7, #0\n"
-    "ldr r2, [sp, #0x44]\n"
-    "bl func_080B8EBC\n"
-    "b .Lchicken_festival_4fe4\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4fd0: .word 0xb44\n"
-    ".Lchicken_festival_4fd4: .word gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix\n"
-    ".Lchicken_festival_4fd8:\n"
-    "lsls r1, r4, #0x18\n"
-    "lsrs r1, r1, #0x18\n"
-    "adds r0, r7, #0\n"
-    "ldr r2, [sp, #0x44]\n"
-    "bl func_080B8EBC\n"
-    ".Lchicken_festival_4fe4:\n"
-    "adds r4, #1\n"
-    "cmp r4, #1\n"
-    "ble .Lchicken_festival_4fb6\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, [sp, #0x48]\n"
-    "bl func_080BB8EC\n"
-    "movs r2, #0\n"
-    "mov sb, r2\n"
-    "ldr r3, .Lchicken_festival_502c\n"
-    "adds r5, r7, r3\n"
-    "mov r8, r2\n"
-    ".Lchicken_festival_4ffc:\n"
-    "mov r0, sb\n"
-    "cmp r0, #7\n"
-    "bgt .Lchicken_festival_5038\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r4, r0, #0\n"
-    "ldr r1, .Lchicken_festival_5030\n"
-    "adds r3, r7, r1\n"
-    "ldr r0, [r3]\n"
-    "adds r1, r0, #0\n"
-    "movs r2, #0\n"
-    "cmp r1, #0\n"
-    "beq .Lchicken_festival_501a\n"
-    "ldrh r2, [r3, #4]\n"
-    ".Lchicken_festival_501a:\n"
-    "mov r3, r8\n"
-    "adds r0, r3, r7\n"
-    "ldr r3, .Lchicken_festival_5034\n"
-    "adds r0, r0, r3\n"
-    "ldr r3, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl DrawIndexedResourceSprites\n"
-    "b .Lchicken_festival_5084\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_502c: .word 0xfffffe8a\n"
-    ".Lchicken_festival_5030: .word 0xacc\n"
-    ".Lchicken_festival_5034: .word 0xaec\n"
-    ".Lchicken_festival_5038:\n"
-    "mov r1, r8\n"
-    "adds r0, r1, r7\n"
-    "ldr r6, .Lchicken_festival_5110\n"
-    "adds r0, r0, r6\n"
-    "ldr r1, [r0]\n"
-    "ldrh r0, [r5]\n"
-    "lsrs r0, r0, #8\n"
-    "strh r0, [r1]\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r7\n"
-    "adds r0, r0, r6\n"
-    "ldr r1, [r0]\n"
-    "ldrh r0, [r5, #2]\n"
-    "lsrs r0, r0, #8\n"
-    "strh r0, [r1, #2]\n"
-    "adds r0, r2, r7\n"
-    "adds r0, r0, r6\n"
-    "ldr r1, [r0]\n"
-    "ldrb r0, [r5, #0xb]\n"
-    "strh r0, [r1, #8]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r4, r0, #0\n"
-    "ldr r3, .Lchicken_festival_5114\n"
-    "adds r0, r7, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0\n"
-    "cmp r1, #0\n"
-    "beq .Lchicken_festival_5076\n"
-    "ldrh r2, [r0, #4]\n"
-    ".Lchicken_festival_5076:\n"
-    "mov r3, r8\n"
-    "adds r0, r3, r7\n"
-    "adds r0, r0, r6\n"
-    "ldr r3, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl DrawIndexedResourceSprites\n"
-    ".Lchicken_festival_5084:\n"
-    "adds r5, #0x40\n"
-    "movs r0, #4\n"
-    "add r8, r0\n"
-    "movs r1, #1\n"
-    "add sb, r1\n"
-    "mov r2, sb\n"
-    "cmp r2, #9\n"
-    "ble .Lchicken_festival_4ffc\n"
-    "ldr r3, .Lchicken_festival_5118\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lchicken_festival_50a0\n"
-    "b .Lchicken_festival_4de0\n"
-    ".Lchicken_festival_50a0:\n"
-    "ldr r1, [sp, #0x38]\n"
-    "add r0, sp, #0x34\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "add r0, sp, #0x34\n"
-    "movs r1, #2\n"
-    "bl _._19ObjPalettePoolOwner\n"
-    "ldr r1, [sp, #0x30]\n"
-    "add r0, sp, #0x2c\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0x2c\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r1, [sp, #0x28]\n"
-    "add r0, sp, #0x24\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0x24\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r1, [sp, #0x20]\n"
-    "add r0, sp, #0x1c\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0x1c\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r1, [sp, #0x18]\n"
-    "add r0, sp, #0x14\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0x14\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "ldr r1, [sp, #0x10]\n"
-    "add r0, sp, #0xc\n"
-    "bl ReleaseObjTileHandle\n"
-    "add r0, sp, #0xc\n"
-    "movs r1, #2\n"
-    "bl _._16ObjTilePoolOwner\n"
-    "add sp, #0x68\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_5110: .word 0xaec\n"
-    ".Lchicken_festival_5114: .word 0xaa8\n"
-    ".Lchicken_festival_5118: .word 0xb14\n"
-    "\n"
-);
+void ChickenFestivalMinigameCore::UpdateRoundResult()
+{
+    ui_state = nullptr;
+    {
+        void * storage = ::operator new(sizeof(UiStateOwner));
+        ObjTileCollection tiles;
+        ObjPaletteCollection palettes;
+        ui_state = ConstructUiStateOwner(storage, 0, 15, 0, 0, tiles, palettes);
+    }
+    ui_state.Get()->ShowPortrait(0);
+
+    ObjTileCollectionEntry participant_tiles;
+    ObjTileCollectionEntry arena_tiles;
+    ObjTileCollectionEntry result_tiles;
+    ObjTileCollectionEntry reserved_tiles_0;
+    ObjTileCollectionEntry reserved_tiles_1;
+    participant_tiles.Reset(3);
+    u32 participant_tile_index = participant_tiles.GetTileIndex();
+    arena_tiles.Reset(7);
+    u32 arena_tile_index = arena_tiles.GetTileIndex();
+    result_tiles.Reset(5);
+    ObjPaletteCollectionEntry result_palette;
+
+    winner_message[0] = '\0';
+    if (static_cast<i32>(slots[1].unk_18) < 0)
+        winner_message += slots[0].name;
+    else
+        winner_message += slots[1].name;
+
+    enum { WINNER_MESSAGE_DELAY = 180 };
+    i32 resume_timer = WINNER_MESSAGE_DELAY + 1;
+    i32 message_step = 0;
+    PrepareRoundDisplay();
+    func_080BC288(this, result_palette);
+    func_080B8EBC(this, 0, participant_tile_index);
+    func_080B8EBC(this, 1, participant_tile_index);
+    func_080BAC9C(this, arena_tile_index);
+    music_players[3].StartOrContinue(AUDIO_SEQUENCE_180);
+
+    bool fading_out = false;
+    while (phase == 3) {
+        GameSceneTalkWindowOwner & dialogue = ui_state;
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        i32 previous_state = dialogue.Get()->GetState();
+        UiStateOwner const * window = dialogue.Get();
+        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareMusicPlayerSlot * music = &music_players[1];
+        i32 state = window->Update(input, sprites, display, commands, interrupts, music);
+
+        if (fading_out) {
+            if (!blend.IsQueued())
+                phase = 0;
+        } else {
+            switch (state) {
+            case 0:
+                if (message_step >= 2) {
+                    fading_out = true;
+                    blend.End(0x889, 1, 1);
+                    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                    if (static_cast<i32>(slots[1].unk_18) < 0) {
+                        if (round_index < 2) {
+                            ++round_index;
+                        } else {
+                            finished = true;
+                            won = true;
+                        }
+                    } else {
+                        finished = true;
+                    }
+                } else {
+                    func_08050D5C(dialogue.Get());
+                }
+                break;
+            case 3:
+                if (previous_state != 1) {
+                    func_08050D74(reinterpret_cast<void * const *>(dialogue.Get()));
+                } else {
+                    switch (message_step) {
+                    case 0:
+                        func_08050D8C(reinterpret_cast<void * const *>(dialogue.Get()),
+                            gText_HarvestSpriteMiniGame_ChickenFestival_Stop);
+                        message_step = 1;
+                        break;
+                    case 1:
+                        music_players[3].Stop();
+                        unk_B40[0] = 0;
+                        unk_B40[1] = 1;
+                        unk_B50 = 0;
+                        winner_message += gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix;
+                        func_08050D8C(reinterpret_cast<void * const *>(dialogue.Get()), winner_message);
+                        dialogue.Get()->DisableResume();
+                        resume_timer = 0;
+                        ++message_step;
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+
+        if (resume_timer < WINNER_MESSAGE_DELAY)
+            ++resume_timer;
+        if (resume_timer == WINNER_MESSAGE_DELAY)
+            dialogue.Get()->EnableResume();
+
+        for (i32 i = 0; i < 2; ++i) {
+            if (static_cast<i32>(slots[0].unk_18) < 0)
+                func_080B8EBC(this, 1 - i, participant_tile_index);
+            else
+                func_080B8EBC(this, i, participant_tile_index);
+        }
+        func_080BB8EC(this, arena_tile_index);
+        for (i32 i = 0; i < 10; ++i) {
+            if (i < 8) {
+                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+                DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(),
+                    group_ACC.sprites.Count(), parameters_AEC[i].Get());
+            } else {
+                ChickenFestivalSlot const & slot = slots[i - 8];
+                parameters_AEC[i].Get()->x = slot.y_q8 >> 8;
+                parameters_AEC[i].Get()->y = slot.x_q8 >> 8;
+                parameters_AEC[i].Get()->priority = slot.unk_29;
+                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+                DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(),
+                    group_AA8.sprites.Count(), parameters_AEC[i].Get());
+            }
+        }
+    }
+}
 
 extern "C" u16 func_080B8DAC(ChickenFestivalMinigameCore * core, i32 a, i32 b, u8 c)
 {
