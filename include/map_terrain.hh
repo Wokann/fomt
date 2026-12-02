@@ -4,12 +4,12 @@
 #include "prelude.h"
 
 // Rectangle patches copy all four bytes. Bits 2..16 hold the tile script;
-// plot metadata uses bits 17..31. Movement checks the two low flags.
+// plot metadata uses bits 17..31. The low bits mark obstacles and water.
 union FieldRenderTileAttributes
 {
     struct Fields {
-        bool unk_00_00 : 1;
-        bool unk_00_01 : 1;
+        bool blocks_movement : 1;
+        bool water : 1;
         u32 script_id : 15;
         u16 unk_02_01 : 15;
     };
@@ -48,14 +48,14 @@ extern "C" {
 // As in the original, callers supply a valid terrain view and collision box.
 void ClipMapTerrainMovement(MapTerrainView const & map, Box const & box,
     i32 * down, i32 * up, i32 * left, i32 * right);
-// The alternate scan blocks only on bit 0; bit 1 is intentionally ignored.
-void ClipMapTerrainMovementIgnoringFlag1(MapTerrainView const & map, Box const & box,
+// The alternate scan ignores water and stops on solid terrain.
+void ClipMapTerrainMovementIgnoringWater(MapTerrainView const & map, Box const & box,
     i32 * down, i32 * up, i32 * left, i32 * right);
 bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box);
-// Require bit 1 on every tile intersecting the inclusive 12x12-pixel
+// Require water on every tile intersecting the inclusive 12x12-pixel
 // footprint [x-6,x+5] by [y-8,y+3]. Invalid/null views return false.
 // Shared native assembly is retained until the C++ implementation matches.
-bool IsMapTerrainFlag1Footprint(MapTerrainView const & map, i32 x, i32 y);
+bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, i32 y);
 
 
 // Terrain dictionaries and row-major index grids in physical ROM order.

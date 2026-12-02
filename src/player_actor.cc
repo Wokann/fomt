@@ -12911,7 +12911,7 @@ asm_unified(
     "    adds r0, r5, #0\n"
     "    mov r1, sb\n"
     "    mov r2, sl\n"
-    "    bl IsMapTerrainFlag1Footprint\n"
+    "    bl IsMapTerrainFootprintOnWater\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    beq .Ljp_0802A736\n"
@@ -13223,7 +13223,7 @@ asm_unified(
     "    adds r0, r5, #0\n"
     "    mov r1, sb\n"
     "    mov r2, sl\n"
-    "    bl IsMapTerrainFlag1Footprint\n"
+    "    bl IsMapTerrainFootprintOnWater\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    beq .L0802A9A2\n"
@@ -17197,7 +17197,7 @@ void PlayerActor::InitializeToolCharge()
         GameObject * world = GetGameWorld(*this);
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, x >> 3, y >> 3);
-        if (tile != nullptr && tile->fields.unk_00_01) {
+        if (tile != nullptr && tile->fields.water) {
             action_state = 0x1B;
             tool_action_kind = PLAYER_TOOL_ACTION_NONE;
             ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());

@@ -8244,10 +8244,10 @@ EC void RefreshMineCellTiles(GameSceneWorldMap * map, u32 x, u32 y,
     default:
         break;
     }
-    map->tile_attributes[x + y * width].fields.unk_00_00 =
-        map->tile_attributes[x + 1 + y * width].fields.unk_00_00 =
-        map->tile_attributes[x + (y + 1) * width].fields.unk_00_00 =
-        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_00_00 = blocked;
+    map->tile_attributes[x + y * width].fields.blocks_movement =
+        map->tile_attributes[x + 1 + y * width].fields.blocks_movement =
+        map->tile_attributes[x + (y + 1) * width].fields.blocks_movement =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.blocks_movement = blocked;
 }
 
 EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
@@ -8266,10 +8266,10 @@ EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
         memcpy(map->tile_layers[1] + x + (y + 1) * width, render_data->tiles[2], 4);
         map->view_changed = true;
     }
-    map->tile_attributes[x + y * width].fields.unk_00_00 =
-        map->tile_attributes[x + 1 + y * width].fields.unk_00_00 =
-        map->tile_attributes[x + (y + 1) * width].fields.unk_00_00 =
-        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_00_00 = plot->IsTerrainBlocking();
+    map->tile_attributes[x + y * width].fields.blocks_movement =
+        map->tile_attributes[x + 1 + y * width].fields.blocks_movement =
+        map->tile_attributes[x + (y + 1) * width].fields.blocks_movement =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.blocks_movement = plot->IsTerrainBlocking();
     map->tile_attributes[x + y * width].fields.unk_02_01 =
         map->tile_attributes[x + 1 + y * width].fields.unk_02_01 =
         map->tile_attributes[x + (y + 1) * width].fields.unk_02_01 =

@@ -1184,7 +1184,7 @@ inline u32 WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u3
 u32 FarmingTutorialWorld::ShowItemLanding(Location const & location, u16 resource_index)
 {
     MapTerrainView terrain = GetMapTerrain(location.map);
-    bool on_land = !IsMapTerrainFlag1Footprint(terrain, location.x, location.y);
+    bool on_land = !IsMapTerrainFootprintOnWater(terrain, location.x, location.y);
     Vec2 position(location.x, location.y);
     return data.item_landing_graphic.Reset(vfunc_64(), resource_index, this, position, on_land);
 }

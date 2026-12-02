@@ -77,10 +77,10 @@ void FarmingTutorialMap::DrawPlot(i32 x, i32 y, FieldPlot const & plot,
         memcpy(tile_layers[1] + x + (y + 1) * width, render_data->tiles[2], 4);
         view_changed = true;
     }
-    tile_attributes[x + y * width].fields.unk_00_00 =
-        tile_attributes[x + 1 + y * width].fields.unk_00_00 =
-        tile_attributes[x + (y + 1) * width].fields.unk_00_00 =
-        tile_attributes[x + 1 + (y + 1) * width].fields.unk_00_00 = plot.IsTerrainBlocking();
+    tile_attributes[x + y * width].fields.blocks_movement =
+        tile_attributes[x + 1 + y * width].fields.blocks_movement =
+        tile_attributes[x + (y + 1) * width].fields.blocks_movement =
+        tile_attributes[x + 1 + (y + 1) * width].fields.blocks_movement = plot.IsTerrainBlocking();
 }
 
 void FarmingTutorialMap::SetPlot(i32 x, i32 y, FieldPlot const & plot)

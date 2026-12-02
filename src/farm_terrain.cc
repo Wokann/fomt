@@ -92,10 +92,10 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
         for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
             u32 x = column * 2 + 34;
             u32 offset = x + y * width;
-            destination[offset].fields.unk_00_00 =
-                destination[offset + 1].fields.unk_00_00 =
-                destination[offset + width].fields.unk_00_00 =
-                destination[offset + width + 1].fields.unk_00_00 =
+            destination[offset].fields.blocks_movement =
+                destination[offset + 1].fields.blocks_movement =
+                destination[offset + width].fields.blocks_movement =
+                destination[offset + width + 1].fields.blocks_movement =
                     farm.field.PlotAt(column, row).IsTerrainBlocking();
         }
     }

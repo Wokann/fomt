@@ -15,7 +15,7 @@ extern "C" bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & b
             for (i32 x = left; x < right; ++x) {
                 FieldRenderTileAttributes const & tile = attributes[indices != nullptr
                     ? indices[x + y * width] : x + y * width];
-                if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
+                if (tile.fields.blocks_movement || tile.fields.water)
                     return true;
             }
         }
@@ -44,7 +44,7 @@ extern "C" void ClipMapTerrainMovement(MapTerrainView const & map, Box const & b
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
+                    if (tile.fields.blocks_movement || tile.fields.water)
                         goto down_blocked;
                 }
                 distance += 8;
@@ -65,7 +65,7 @@ down_done:
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
+                    if (tile.fields.blocks_movement || tile.fields.water)
                         goto up_blocked;
                 }
                 distance -= 8;
@@ -86,7 +86,7 @@ up_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
+                    if (tile.fields.blocks_movement || tile.fields.water)
                         goto left_blocked;
                 }
                 distance -= 8;
@@ -108,7 +108,7 @@ left_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00 || tile.fields.unk_00_01)
+                    if (tile.fields.blocks_movement || tile.fields.water)
                         goto right_blocked;
                 }
                 distance += 8;
@@ -123,7 +123,7 @@ right_done:
     return;
 }
 
-extern "C" void ClipMapTerrainMovementIgnoringFlag1(MapTerrainView const & map, Box const & box,
+extern "C" void ClipMapTerrainMovementIgnoringWater(MapTerrainView const & map, Box const & box,
     i32 * down, i32 * up, i32 * left, i32 * right)
 {
     i32 first_x = box.x1 >> 3;
@@ -143,7 +143,7 @@ extern "C" void ClipMapTerrainMovementIgnoringFlag1(MapTerrainView const & map, 
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00)
+                    if (tile.fields.blocks_movement)
                         goto down_blocked;
                 }
                 distance += 8;
@@ -164,7 +164,7 @@ down_done:
                 for (i32 x = first_x; x < end_x; ++x) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00)
+                    if (tile.fields.blocks_movement)
                         goto up_blocked;
                 }
                 distance -= 8;
@@ -185,7 +185,7 @@ up_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00)
+                    if (tile.fields.blocks_movement)
                         goto left_blocked;
                 }
                 distance -= 8;
@@ -207,7 +207,7 @@ left_done:
                 for (i32 y = first_y; y < end_y; ++y) {
                     FieldRenderTileAttributes const & tile = attributes[indices != 0
                         ? indices[x + y * width] : x + y * width];
-                    if (tile.fields.unk_00_00)
+                    if (tile.fields.blocks_movement)
                         goto right_blocked;
                 }
                 distance += 8;
@@ -227,12 +227,12 @@ asm_unified(
     ".include \"asm/macro.inc\"\n"
     "    .align 2, 0\n"
     "\n"
-    "    @ All tiles intersecting [x-6,x+5] x [y-8,y+3] must have bit 1.\n"
+    "    @ All tiles intersecting [x-6,x+5] x [y-8,y+3] must be water.\n"
     "    @ The invalid/null-view paths return false. C++ matching is pending.\n"
     "\n"
     "\n"
-    "\tthumb_func_start IsMapTerrainFlag1Footprint\n"
-    "IsMapTerrainFlag1Footprint:\n"
+    "\tthumb_func_start IsMapTerrainFootprintOnWater\n"
+    "IsMapTerrainFootprintOnWater:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -251,72 +251,72 @@ asm_unified(
     "\tadds r1, #5\n"
     "\tasrs r7, r1, #3\n"
     "\tcmp r3, r8\n"
-    "\tbgt .Lflag1_fail\n"
+    "\tbgt .Lwater_footprint_fail\n"
     "\tcmp sl, r7\n"
-    "\tbgt .Lflag1_fail\n"
+    "\tbgt .Lwater_footprint_fail\n"
     "\tldrh r0, [r4, #8]\n"
     "\tmov sb, r0\n"
     "\tcmp r3, #0\n"
-    "\tblt .Lflag1_fail\n"
+    "\tblt .Lwater_footprint_fail\n"
     "\tmov r1, sl\n"
     "\tcmp r1, #0\n"
-    "\tblt .Lflag1_fail\n"
+    "\tblt .Lwater_footprint_fail\n"
     "\tldrh r0, [r4, #0xa]\n"
     "\tcmp r8, r0\n"
-    "\tbhs .Lflag1_fail\n"
+    "\tbhs .Lwater_footprint_fail\n"
     "\tcmp r7, sb\n"
-    "\tbhs .Lflag1_fail\n"
+    "\tbhs .Lwater_footprint_fail\n"
     "\tldr r6, [r4]\n"
     "\tcmp r6, #0\n"
-    "\tbne .Lflag1_scan\n"
-    ".Lflag1_fail:\n"
+    "\tbne .Lwater_footprint_scan\n"
+    ".Lwater_footprint_fail:\n"
     "\tmovs r0, #0\n"
-    "\tb .Lflag1_return\n"
-    ".Lflag1_scan:\n"
+    "\tb .Lwater_footprint_return\n"
+    ".Lwater_footprint_scan:\n"
     "\tldr r4, [r4, #4]\n"
     "\tmov ip, r4\n"
     "\tadds r5, r3, #0\n"
     "\tcmp r5, r8\n"
-    "\tbgt .Lflag1_success\n"
+    "\tbgt .Lwater_footprint_success\n"
     "\tmov r4, sb\n"
     "\tmuls r4, r5, r4\n"
-    ".Lflag1_row:\n"
+    ".Lwater_footprint_row:\n"
     "\tmov r3, sl\n"
     "\tcmp r3, r7\n"
-    "\tbgt .Lflag1_next_row\n"
+    "\tbgt .Lwater_footprint_next_row\n"
     "\tadds r0, r3, r4\n"
     "\tlsls r2, r0, #2\n"
     "\tmov r1, ip\n"
     "\tadds r0, r4, r1\n"
     "\tadds r1, r3, r0\n"
-    ".Lflag1_column:\n"
+    ".Lwater_footprint_column:\n"
     "\tmov r0, ip\n"
     "\tcmp r0, #0\n"
-    "\tbeq .Lflag1_direct\n"
+    "\tbeq .Lwater_footprint_direct\n"
     "\tldrb r0, [r1]\n"
     "\tlsls r0, r0, #2\n"
     "\tadds r0, r6, r0\n"
-    "\tb .Lflag1_test\n"
-    ".Lflag1_direct:\n"
+    "\tb .Lwater_footprint_test\n"
+    ".Lwater_footprint_direct:\n"
     "\tadds r0, r6, r2\n"
-    ".Lflag1_test:\n"
+    ".Lwater_footprint_test:\n"
     "\tldr r0, [r0]\n"
     "\tlsls r0, r0, #0x1e\n"
     "\tcmp r0, #0\n"
-    "\tbge .Lflag1_fail\n"
+    "\tbge .Lwater_footprint_fail\n"
     "\tadds r2, #4\n"
     "\tadds r1, #1\n"
     "\tadds r3, #1\n"
     "\tcmp r3, r7\n"
-    "\tble .Lflag1_column\n"
-    ".Lflag1_next_row:\n"
+    "\tble .Lwater_footprint_column\n"
+    ".Lwater_footprint_next_row:\n"
     "\tadd r4, sb\n"
     "\tadds r5, #1\n"
     "\tcmp r5, r8\n"
-    "\tble .Lflag1_row\n"
-    ".Lflag1_success:\n"
+    "\tble .Lwater_footprint_row\n"
+    ".Lwater_footprint_success:\n"
     "\tmovs r0, #1\n"
-    ".Lflag1_return:\n"
+    ".Lwater_footprint_return:\n"
     "\tpop {r3, r4, r5}\n"
     "\tmov r8, r3\n"
     "\tmov sb, r4\n"
