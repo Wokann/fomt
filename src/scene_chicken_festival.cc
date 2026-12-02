@@ -5,6 +5,7 @@
 #include "hardware_display_state.hh"
 #include "scene_chicken_festival.hh"
 #include "random.hh"
+#include "compression.hh"
 #include "hardware_dma.hh"
 #include "gbaio.h"
 
@@ -23,6 +24,24 @@ void func_080BA200(void *);
 ChickenFestivalEntrant::ChickenFestivalEntrant()
     : name(gText_ChickenFestival_EmptyEntrantName), year(0), affection(0)
 {
+}
+
+extern "C" {
+void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core);
+void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * core);
+extern u8 const gUiScene080B55D0MainTilesLz[];
+extern u8 const gUiLayeredSceneAuxMap0[];
+extern u8 const gUiLayeredSceneAuxMap1[];
+extern u8 const gUiLayeredSceneAuxTiles[];
+#if defined(REGION_JP)
+extern u8 const gUnk_0848339C[];
+extern u8 const gUnk_084832F8[];
+extern u8 const gUnk_084B3714[];
+#else
+extern u8 const gUnk_086FD240[];
+extern u8 const gUnk_086FD19C[];
+extern u8 const gUnk_0872D5AC[];
+#endif
 }
 
 asm_unified(
@@ -1166,7 +1185,7 @@ asm_unified(
     "adds r0, r7, r4\n"
     "strb r5, [r0]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B55D0\n"
+    "bl LoadChickenFestivalGraphics\n"
     "add r0, sp, #0x3c\n"
     "bl ConstructObjPalettePoolOwner\n"
     "ldr r1, [sp, #0x38]\n"
@@ -2706,199 +2725,64 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
     ++core->unk_B3B[0];
 }
 
-asm_unified(
-    "thumb_func_start func_080B55D0\n"
-    "func_080B55D0:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "ldr r4, .Lchicken_festival_1aa8\n"
-    "add sp, r4\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "ldr r0, .Lchicken_festival_1aac\n"
-    "add r1, sp, #0xc\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1ab0\n"
-    "add r0, sp\n"
-    "mov r8, r0\n"
-    "ldr r6, .Lchicken_festival_1ab4\n"
-    "ldr r4, .Lchicken_festival_1ab8\n"
-    "add r4, sp\n"
-    "movs r5, #0x1f\n"
-    ".Lchicken_festival_1968:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x40\n"
-    "bl CopyHardwareDma3\n"
-    "adds r6, #0x40\n"
-    "adds r4, #0x78\n"
-    "subs r5, #1\n"
-    "cmp r5, #0\n"
-    "bge .Lchicken_festival_1968\n"
-    "ldr r0, .Lchicken_festival_1abc\n"
-    "movs r1, #0xc0\n"
-    "lsls r1, r1, #0x13\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1ac0\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0x13\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1ac4\n"
-    "ldr r1, .Lchicken_festival_1ac8\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1acc\n"
-    "ldr r1, .Lchicken_festival_1ad0\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1ad4\n"
-    "ldr r1, .Lchicken_festival_1ad8\n"
-    "bl Unpack\n"
-    "ldr r0, .Lchicken_festival_1adc\n"
-    "ldr r1, .Lchicken_festival_1ae0\n"
-    "movs r2, #0x80\n"
-    "lsls r2, r2, #2\n"
-    "bl CopyHardwareDma3\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "ldr r4, .Lchicken_festival_1ab0\n"
-    "add r4, sp\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #5\n"
-    "adds r1, r2, #0\n"
-    "strh r1, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "ldr r2, .Lchicken_festival_1ae4\n"
-    "adds r1, r2, #0\n"
-    "strh r1, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0xa]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "ldr r2, .Lchicken_festival_1ae8\n"
-    "adds r1, r2, #0\n"
-    "strh r1, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0xc]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "ldr r2, .Lchicken_festival_1aec\n"
-    "adds r1, r2, #0\n"
-    "strh r1, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0xe]\n"
-    "ldr r1, .Lchicken_festival_1af0\n"
-    "movs r0, #0\n"
-    "movs r2, #0x20\n"
-    "bl FillHardwareDma3\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r6, #0xb8\n"
-    "strh r6, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0x14]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r5, #0xe0\n"
-    "strh r5, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0x16]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "strh r6, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0x1c]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "strh r5, [r4]\n"
-    "mov r2, r8\n"
-    "ldrh r1, [r2]\n"
-    "strh r1, [r0, #0x1e]\n"
-    "adds r0, r7, #0\n"
-    "bl ResetChickenFestivalParticipants\n"
-    "movs r1, #0xe3\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "ldr r3, .Lchicken_festival_1af4\n"
-    "add sp, r3\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_1aa8: .word 0xffffdff0\n"
+void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
+{
+    u16 tilemap[4096];
+    EnableHardwareForcedBlank(core);
 #if defined(REGION_JP)
-    ".Lchicken_festival_1aac: .word gUnk_0848339C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_1aac: .word gUnk_086FD240\n"
+    Unpack(gUnk_0848339C, tilemap);
+#else
+    Unpack(gUnk_086FD240, tilemap);
 #endif
-    ".Lchicken_festival_1ab0: .word 0x200c\n"
-    ".Lchicken_festival_1ab4: .word VRAM + 30 * BG_SCREEN_SIZE\n"
-    ".Lchicken_festival_1ab8: .word 0x896\n"
-    ".Lchicken_festival_1abc: .word gUiScene080B55D0MainTilesLz\n"
+    enum {
+        MAP_ROW_TILES = 60,
+        CROP_COLUMN = 13,
+        CROP_ROW = 18,
+        SCREEN_ROW_TILES = 32,
+        SCREEN_ROWS = 32,
+    };
+    u16 * screen = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30));
+    for (i32 row = 0; row < SCREEN_ROWS; ++row) {
+        u16 const * source = tilemap + (CROP_ROW + row) * MAP_ROW_TILES + CROP_COLUMN;
+        CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
+    }
+    Unpack(gUiScene080B55D0MainTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
 #if defined(REGION_JP)
-    ".Lchicken_festival_1ac0: .word gUnk_084832F8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_1ac0: .word gUnk_086FD19C\n"
+    Unpack(gUnk_084832F8, reinterpret_cast<void *>(BG_PLTT));
+#else
+    Unpack(gUnk_086FD19C, reinterpret_cast<void *>(BG_PLTT));
 #endif
-    ".Lchicken_festival_1ac4: .word gUiLayeredSceneAuxMap0\n"
-    ".Lchicken_festival_1ac8: .word VRAM + 29 * BG_SCREEN_SIZE\n"
-    ".Lchicken_festival_1acc: .word gUiLayeredSceneAuxMap1\n"
-    ".Lchicken_festival_1ad0: .word VRAM + 31 * BG_SCREEN_SIZE\n"
-    ".Lchicken_festival_1ad4: .word gUiLayeredSceneAuxTiles\n"
-    ".Lchicken_festival_1ad8: .word VRAM + BG_CHAR_SIZE\n"
+    Unpack(gUiLayeredSceneAuxMap0, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
+    Unpack(gUiLayeredSceneAuxMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
+    Unpack(gUiLayeredSceneAuxTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(1)));
 #if defined(REGION_JP)
-    ".Lchicken_festival_1adc: .word gUnk_084B3714\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_1adc: .word gUnk_0872D5AC\n"
+    CopyHardwareDma3(gUnk_084B3714, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
+#else
+    CopyHardwareDma3(gUnk_0872D5AC, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
 #endif
-    ".Lchicken_festival_1ae0: .word BG_PLTT + 7 * PLTT_SIZE_4BPP\n"
-    ".Lchicken_festival_1ae4: .word (31 << BF_BG_MAP_BASE_OFFSET) | BGCNT_MOSAIC | (1 << BF_BG_GFX_BASE_OFFSET) | BG_PRIO_1\n"
-    ".Lchicken_festival_1ae8: .word (30 << BF_BG_MAP_BASE_OFFSET) | BGCNT_MOSAIC | BG_PRIO_3\n"
-    ".Lchicken_festival_1aec: .word (29 << BF_BG_MAP_BASE_OFFSET) | BGCNT_MOSAIC | (1 << BF_BG_GFX_BASE_OFFSET) | BG_PRIO_2\n"
-    ".Lchicken_festival_1af0: .word 0x600bfe0\n"
-    ".Lchicken_festival_1af4: .word 0x2010\n"
-    "\n"
-);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31) | BGCNT_CHARBASE(1));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+        BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_CHARBASE(1));
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) + 511 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(1, 184);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(1, 224);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 184);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 224);
+    ResetChickenFestivalParticipants(core);
+    UiStateOwner * ui = core->ui_state.value;
+    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareMusicPlayerSlot * music = &core->music_players[1];
+    ui->Update(&hardware->input, sprites, display, commands, interrupts, music);
+}
 
 extern "C" void func_080B8DF4(ChickenFestivalMinigameCore *, u8 index);
 
