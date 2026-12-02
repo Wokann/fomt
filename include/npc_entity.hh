@@ -244,7 +244,8 @@ EXTERN_C
 // Test whether the selected schedule's current path starts outside the farmhouse.
 bool IsChildScheduleOutsideFarmhouse(void const * context, GameTime const & time);
 
-void func_08035380(ANpcEntity & self);
+// Advance the active schedule path, including waiting and collision checks.
+void AdvanceNpcPath(ANpcEntity & self);
 void RefreshCliffNpcAnimations(ANpcEntity & self);
 
 // Replace a configured animation; update the live animation only while it
