@@ -292,11 +292,16 @@ extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Rules[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing[];
-extern u32 const gUnk_080BAC9CValues[16];
+struct ChickenFestivalDecorationPosition {
+    u32 x;
+    u32 y;
+};
+
+extern ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[8];
 extern u16 const gUnk_080BB890FirstValues[5];
 extern u16 const gUnk_080BB890TableValues[4][4];
 extern u16 const gUnk_080BB890LastValues[3];
-extern u32 const gUnk_080BC288Values[16];
+extern ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[8];
 
 
 EXTERN_C

@@ -11803,7 +11803,7 @@ asm_unified(
     "str r0, [r6, #4]\n"
     "b .Lchicken_festival_749e\n"
     ".align 2, 0\n"
-    ".Lchicken_festival_73ac: .word gUnk_080BAC9CValues\n"
+    ".Lchicken_festival_73ac: .word gChickenFestivalArenaDecorationPositions\n"
     ".Lchicken_festival_73b0: .word 0x7b4\n"
     ".Lchicken_festival_73b4: .word 0x77c\n"
     ".Lchicken_festival_73b8: .word 0x73c\n"
@@ -14360,7 +14360,7 @@ asm_unified(
     "str r0, [r6, #4]\n"
     "b .Lchicken_festival_881e\n"
     ".align 2, 0\n"
-    ".Lchicken_festival_8738: .word gUnk_080BC288Values\n"
+    ".Lchicken_festival_8738: .word gChickenFestivalResultDecorationPositions\n"
     ".Lchicken_festival_873c: .word 0x77c\n"
     ".Lchicken_festival_8740: .word 0xaa4\n"
     ".Lchicken_festival_8744: .word 0xac8\n"
@@ -15033,9 +15033,15 @@ u8 const gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[4] = {
 // These tables are read by the native Chicken Festival routines in this module.
 // Their dimensions follow the actual indexed loads; gameplay meanings that
 // remain unproven keep their gUnk names.
-u32 const gUnk_080BAC9CValues[16] = {
-    0x4B, 0x28, 0xC8, 0x72, 0xCD, 0x30, 0x5A, 0x92,
-    0x24, 0x7D, 0x78, 0x16, 0x78, 0x8E, 0x3A, 0x50,
+ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[8] = {
+    {  75,  40 },
+    { 200, 114 },
+    { 205,  48 },
+    {  90, 146 },
+    {  36, 125 },
+    { 120,  22 },
+    { 120, 142 },
+    {  58,  80 },
 };
 
 u16 const gUnk_080BB890FirstValues[5] ALIGN(2) = {
@@ -15051,7 +15057,13 @@ u16 const gUnk_080BB890LastValues[3] ALIGN(2) = {
     0x0216, 0x0222, 0,
 };
 
-u32 const gUnk_080BC288Values[16] = {
-    0x4B, 0x28, 0xC8, 0x72, 0xCD, 0x30, 0x5A, 0x92,
-    0x24, 0x7D, 0x78, 0x16, 0x78, 0x8E, 0x3A, 0x50,
+ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[8] = {
+    {  75,  40 },
+    { 200, 114 },
+    { 205,  48 },
+    {  90, 146 },
+    {  36, 125 },
+    { 120,  22 },
+    { 120, 142 },
+    {  58,  80 },
 };
