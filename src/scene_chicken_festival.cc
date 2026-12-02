@@ -7191,7 +7191,7 @@ asm_unified(
     "str r0, [r2, #0xc]\n"
     ".Lchicken_festival_3dda:\n"
     "adds r0, r7, #0\n"
-    "bl func_080B8578\n"
+    "bl InitializeChickenFestivalRound\n"
     "adds r0, r7, #0\n"
     "bl GetHardwareDmaQueue\n"
     "adds r5, r0, #0\n"
@@ -8643,292 +8643,83 @@ asm_unified(
     ".Lchicken_festival_48e0: .word 0xaa8\n"
     ".Lchicken_festival_48e4: .word 0xb14\n"
     "\n"
-    "thumb_func_start func_080B8578\n"
-    "func_080B8578:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #4\n"
-    "adds r6, r0, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "mov r2, sp\n"
-    "movs r3, #0xf2\n"
-    "lsls r3, r3, #5\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "mov r2, sp\n"
-    "ldr r3, .Lchicken_festival_4a44\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xa]\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "mov r2, sp\n"
-    "ldr r3, .Lchicken_festival_4a48\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xc]\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "mov r2, sp\n"
-    "ldr r3, .Lchicken_festival_4a4c\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0, #0xe]\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "ldr r0, .Lchicken_festival_4a50\n"
-    "adds r0, r0, r6\n"
-    "mov sl, r0\n"
-    "movs r1, #2\n"
-    "mov r8, r1\n"
-    "movs r2, #1\n"
-    "mov ip, r2\n"
-    "ldr r3, .Lchicken_festival_4a54\n"
-    "adds r3, r3, r6\n"
-    "mov sb, r3\n"
-    ".Lchicken_festival_494e:\n"
-    "lsls r2, r5, #6\n"
-    "adds r3, r6, r2\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x98\n"
-    "strb r4, [r0]\n"
-    "subs r0, #0x10\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r0, #0x10\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r1, r3, #0\n"
-    "adds r1, #0x8a\n"
-    "movs r0, #0xf0\n"
-    "lsls r0, r0, #7\n"
-    "strh r0, [r1]\n"
-    "lsls r0, r5, #1\n"
-    "adds r0, r0, r5\n"
-    "lsls r0, r0, #0xb\n"
-    "movs r1, #0xe8\n"
-    "lsls r1, r1, #6\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r3, #0\n"
-    "adds r1, #0x8c\n"
-    "strh r0, [r1]\n"
-    "mov r1, sl\n"
-    "ldrb r0, [r1]\n"
-    "adds r1, r3, #0\n"
-    "adds r1, #0x8f\n"
-    "strb r0, [r1]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x9b\n"
-    "strb r4, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x6c\n"
-    "adds r0, r0, r2\n"
-    "mov r1, r8\n"
-    "str r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x70\n"
-    "adds r0, r0, r2\n"
-    "str r1, [r0]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x9d\n"
-    "mov r1, ip\n"
-    "strb r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x7c\n"
-    "adds r0, r0, r2\n"
-    "movs r7, #3\n"
-    "str r7, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x80\n"
-    "adds r0, r0, r2\n"
-    "str r4, [r0]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x90\n"
-    "strb r4, [r0]\n"
-    "adds r0, #0xc\n"
-    "strb r1, [r0]\n"
-    "subs r0, #0xb\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "mov r2, sb\n"
-    "ldrb r0, [r2]\n"
-    "adds r1, r3, #0\n"
-    "adds r1, #0x93\n"
-    "strb r0, [r1]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0x94\n"
-    "mov r1, r8\n"
-    "strb r1, [r0]\n"
-    "adds r0, #1\n"
-    "mov r2, ip\n"
-    "strb r2, [r0]\n"
-    "adds r0, #0x16\n"
-    "strb r4, [r0]\n"
-    "adds r0, r5, #1\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r5, r0, #0x18\n"
-    "cmp r5, #1\n"
-    "bls .Lchicken_festival_494e\n"
-    "movs r0, #2\n"
-    "str r0, [r6, #0x74]\n"
-    "str r7, [r6, #0x78]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0xb4\n"
-    "movs r5, #0\n"
-    "str r5, [r0]\n"
-    "adds r0, #4\n"
-    "movs r4, #1\n"
-    "str r4, [r0]\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0\n"
-    "bl LoadChickenFestivalParticipantGraphic\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #1\n"
-    "bl LoadChickenFestivalParticipantGraphic\n"
-    "movs r3, #0xb4\n"
-    "lsls r3, r3, #4\n"
-    "adds r1, r6, r3\n"
-    "ldr r2, .Lchicken_festival_4a58\n"
-    "adds r0, r6, r2\n"
-    "str r4, [r0]\n"
-    "str r4, [r1]\n"
-    "adds r3, #0x10\n"
-    "adds r0, r6, r3\n"
-    "str r5, [r0]\n"
-    "ldr r1, .Lchicken_festival_4a5c\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .Lchicken_festival_4aa0\n"
-    "cmp r0, #1\n"
-    "bgt .Lchicken_festival_4a60\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_4a66\n"
-    "b .Lchicken_festival_4b04\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4a44: .word 0x1f45\n"
-    ".Lchicken_festival_4a48: .word 0x1e43\n"
-    ".Lchicken_festival_4a4c: .word 0x1d46\n"
-    ".Lchicken_festival_4a50: .word 0xb5e\n"
-    ".Lchicken_festival_4a54: .word 0xb5b\n"
-    ".Lchicken_festival_4a58: .word 0xb44\n"
-    ".Lchicken_festival_4a5c: .word 0xb18\n"
-    ".Lchicken_festival_4a60:\n"
-    "cmp r0, #2\n"
-    "beq .Lchicken_festival_4ac8\n"
-    "b .Lchicken_festival_4b04\n"
-    ".Lchicken_festival_4a66:\n"
-    "ldr r2, .Lchicken_festival_4a88\n"
-    "adds r0, r6, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lchicken_festival_4a90\n"
-    "movs r4, #0x56\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_4a8c\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r0, r0, #0x10\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0xce\n"
-    "b .Lchicken_festival_4b02\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4a88: .word 0xb2c\n"
-    ".Lchicken_festival_4a8c: .word 0xffff\n"
-    ".Lchicken_festival_4a90:\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_4a9c\n"
-    "ands r1, r0\n"
-    "lsrs r1, r1, #9\n"
-    "b .Lchicken_festival_4adc\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4a9c: .word 0xffff\n"
-    ".Lchicken_festival_4aa0:\n"
-    "ldr r3, .Lchicken_festival_4ac0\n"
-    "adds r0, r6, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lchicken_festival_4ad2\n"
-    "movs r4, #0xab\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_4ac4\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r0, r0, #0x10\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0xce\n"
-    "b .Lchicken_festival_4b02\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4ac0: .word 0xb2c\n"
-    ".Lchicken_festival_4ac4: .word 0xffff\n"
-    ".Lchicken_festival_4ac8:\n"
-    "ldr r1, .Lchicken_festival_4ae4\n"
-    "adds r0, r6, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lchicken_festival_4aec\n"
-    ".Lchicken_festival_4ad2:\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_4ae8\n"
-    "ands r1, r0\n"
-    "lsrs r1, r1, #8\n"
-    ".Lchicken_festival_4adc:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0xce\n"
-    "strb r1, [r0]\n"
-    "b .Lchicken_festival_4b04\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4ae4: .word 0xb2c\n"
-    ".Lchicken_festival_4ae8: .word 0xffff\n"
-    ".Lchicken_festival_4aec:\n"
-    "movs r4, #0x55\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_4b28\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0xce\n"
-    "lsrs r0, r0, #0x10\n"
-    "adds r0, #0xab\n"
-    ".Lchicken_festival_4b02:\n"
-    "strb r0, [r1]\n"
-    ".Lchicken_festival_4b04:\n"
-    "ldr r2, .Lchicken_festival_4b2c\n"
-    "adds r0, r6, r2\n"
-    "ldrb r0, [r0]\n"
-    "adds r2, r6, #0\n"
-    "adds r2, #0x8e\n"
-    "movs r1, #0\n"
-    "strb r0, [r2]\n"
-    "ldr r3, .Lchicken_festival_4b30\n"
-    "adds r0, r6, r3\n"
-    "strb r1, [r0]\n"
-    "add sp, #4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_4b28: .word 0xffff\n"
-    ".Lchicken_festival_4b2c: .word 0xb2d\n"
-    ".Lchicken_festival_4b30: .word 0xb3a\n"
-    "\n"
 );
+
+extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * core)
+{
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON
+        | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+        BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+        BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
+    for (u8 index = 0; index < 2; ++index) {
+        core->slots[index].unk_2C[0] = 0;
+        core->slots[index].unk_1C = 0;
+        core->slots[index].unk_1D = 0;
+        core->slots[index].unk_2C[1] = 0;
+        core->slots[index].unk_2C[2] = 0;
+        core->slots[index].y_q8 = 120 << 8;
+        core->slots[index].x_q8 = (index * 24 + 58) << 8;
+        core->slots[index].movement_step = core->default_movement_step;
+        core->slots[index].unk_2F = 0;
+        core->slots[index].state = 2;
+        core->slots[index].cached_state = 2;
+        core->slots[index].unk_31 = 1;
+        core->slots[index].action_choice = 3;
+        core->slots[index].flags = 0;
+        core->slots[index].unk_24[0] = 0;
+        core->slots[index].unk_30 = 1;
+        core->slots[index].unk_24[1] = 0;
+        core->slots[index].unk_26 = 0;
+        core->slots[index].unk_27[0] = core->unk_B5B;
+        core->slots[index].unk_27[1] = 2;
+        core->slots[index].unk_29 = 1;
+        core->slots[index].presentation.effect_active = 0;
+    }
+    core->slots[0].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
+    core->slots[0].cached_direction = ChickenFestivalSlot::DIRECTION_UP;
+    core->slots[1].direction = ChickenFestivalSlot::DIRECTION_LEFT;
+    core->slots[1].cached_direction = ChickenFestivalSlot::DIRECTION_DOWN;
+
+    LoadChickenFestivalParticipantGraphic(core, 0);
+    LoadChickenFestivalParticipantGraphic(core, 1);
+    core->unk_B40[0] = core->unk_B40[1] = 1;
+    core->unk_B50 = 0;
+
+    switch (core->round_index) {
+    case 0:
+        if (core->unk_B1C.year == 0) {
+            core->slots[1].affection = RandomChickenFestivalChoice(86);
+        }
+        else
+            core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
+        break;
+    case 1:
+        if (core->unk_B1C.year == 0) {
+            core->slots[1].affection = RandomChickenFestivalChoice(171);
+        }
+        else
+            core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 8;
+        break;
+    case 2:
+        if (core->unk_B1C.year == 0)
+            core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 8;
+        else {
+            u32 range = 85;
+            u32 scaled_roll = (static_cast<u32>(rand()) & 0xFFFF) * range;
+            u8 & opponent_affection = core->slots[1].affection;
+            opponent_affection = (scaled_roll >> 16) + 171;
+        }
+        break;
+    }
+    core->slots[0].affection = core->unk_B1C.affection;
+    core->unk_B3A = 0;
+}
+
 
 void ChickenFestivalMinigameCore::PrepareRoundDisplay()
 {
