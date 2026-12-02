@@ -16,8 +16,7 @@ struct WorldSpritePriorityQueue {
 };
 
 // Four source-priority buckets share one array of collected OAM records.
-// WriteSprites sorts keys and copies only the six attribute bytes, retaining
-// the destination's affine coefficient. Its body is still native assembly.
+// WriteSprites sorts keys and preserves destination affine coefficients.
 struct WorldSpriteDrawBuffer {
     WorldSpriteDrawBuffer() : count(0) {}
     void WriteSprites(HardwareSpriteBufferState & destination);

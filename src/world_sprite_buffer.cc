@@ -1,76 +1,31 @@
 #include "world_sprite_buffer.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "thumb_func_start WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState\n"
-    "WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sb\n"
-    "\tmov r6, r8\n"
-    "\tpush {r6, r7}\n"
-    "\tmov r8, r0\n"
-    "\tadds r7, r1, #0\n"
-    "\tldr r0, .Lsprite_buffer_007c\n"
-    "\tadd r0, r8\n"
-    "\tmov sb, r0\n"
-    "\tmovs r6, #0\n"
-    ".Lsprite_buffer_0014:\n"
-    "\tlsls r1, r6, #7\n"
-    "\tadds r1, r1, r6\n"
-    "\tlsls r1, r1, #2\n"
-    "\tadds r1, #4\n"
-    "\tadd r1, r8\n"
-    "\tadds r4, r1, #4\n"
-    "\tldr r0, [r1]\n"
-    "\tlsls r0, r0, #2\n"
-    "\tadds r0, #4\n"
-    "\tadds r5, r1, r0\n"
-    "\tadds r0, r4, #0\n"
-    "\tadds r1, r5, #0\n"
-    "\tldr r2, .Lsprite_buffer_0080\n"
-    "\tbl _call_via_r2\n"
-    "\tadds r6, #1\n"
-    "\tcmp r4, r5\n"
-    "\tbeq .Lsprite_buffer_0066\n"
-    "\tmovs r1, #0x7f\n"
-    "\tmov ip, r1\n"
-    ".Lsprite_buffer_003c:\n"
-    "\tldr r0, [r4]\n"
-    "\tmov r1, ip\n"
-    "\tands r0, r1\n"
-    "\tlsls r0, r0, #3\n"
-    "\tmov r1, sb\n"
-    "\tadds r3, r0, r1\n"
-    "\tldrb r2, [r7]\n"
-    "\tcmp r2, #0x7f\n"
-    "\tbhi .Lsprite_buffer_0060\n"
-    "\tlsls r0, r2, #3\n"
-    "\tadds r0, #4\n"
-    "\tadds r0, r7, r0\n"
-    "\tldr r1, [r3]\n"
-    "\tstr r1, [r0]\n"
-    "\tldrh r1, [r3, #4]\n"
-    "\tstrh r1, [r0, #4]\n"
-    "\tadds r0, r2, #1\n"
-    "\tstrb r0, [r7]\n"
-    ".Lsprite_buffer_0060:\n"
-    "\tadds r4, #4\n"
-    "\tcmp r4, r5\n"
-    "\tbne .Lsprite_buffer_003c\n"
-    ".Lsprite_buffer_0066:\n"
-    "\tcmp r6, #3\n"
-    "\tbls .Lsprite_buffer_0014\n"
-    "\tmovs r0, #0\n"
-    "\tmov r1, r8\n"
-    "\tstrb r0, [r1]\n"
-    "\tpop {r3, r4}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".Lsprite_buffer_007c: .word 0x00000814\n"
-    ".Lsprite_buffer_0080: .word SortUnsignedWords\n"
-);
+#include "iwram_sort.hh"
+#include <string.h>
+
+extern "C" void SortUnsignedWords(u32 * first, u32 * last) __attribute__((long_call));
+
+void WorldSpriteDrawBuffer::WriteSprites(HardwareSpriteBufferState & destination)
+{
+    uptr collected_oam = reinterpret_cast<uptr>(sprites);
+    for (u32 priority = 0; priority < ARRAY_COUNT(priorities); ++priority) {
+        WorldSpritePriorityQueue & queue = priorities[priority];
+        u32 * first = queue.Begin();
+        u32 * last = queue.End();
+        SortUnsignedWords(first, last);
+
+        for (u32 * key = first; key != last; ++key) {
+            u32 sprite_index = *key & 0x7F;
+            HardwareSpriteOamRecord const * sprite = reinterpret_cast<HardwareSpriteOamRecord const *>(
+                sprite_index * sizeof(sprites[0]) + collected_oam);
+            u32 index = destination.sprite_count;
+            if (index < ARRAY_COUNT(destination.sprites)) {
+                HardwareSpriteOamRecord * output = &destination.sprites[index];
+                memcpy(output, sprite,
+                       offsetof(HardwareSpriteOamRecord, affine_coefficient));
+                destination.sprite_count = index + 1;
+            }
+        }
+    }
+    count = 0;
+}
