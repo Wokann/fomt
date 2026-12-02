@@ -12,12 +12,12 @@ struct Rucksack;
 
 struct GiftWrappingSceneCore;
 
+#pragma interface "src/scene_gift_wrapping.cc"
 struct GiftWrappingSceneCoreOwner {
     explicit GiftWrappingSceneCoreOwner(GiftWrappingSceneCore * input) : value(input) {}
     ~GiftWrappingSceneCoreOwner();
     GiftWrappingSceneCore * value;
 };
-
 #pragma interface "scene_gift_wrapping.hh"
 struct GiftWrappingScene : AScene {
     GiftWrappingScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -44,8 +44,6 @@ struct GiftWrappingSceneCore : GameSceneMenuSelectionCore {
     Rucksack * rucksack;
     i32 phase;
 };
-
-#pragma interface "scene_gift_wrapping.hh"
 
 #pragma interface "scene_gift_wrapping.hh"
 

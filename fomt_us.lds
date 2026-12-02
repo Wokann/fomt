@@ -358,7 +358,7 @@ SECTIONS
         src/staff_credits_lifetimes.o(.text);
         src/town_map_lifetimes.o(.text);
         src/scene_reference_page_lifetimes.o(.text);
-        src/scene_blacksmith_transition.o(.text);
+        src/shop_scene_tables.o(.text);
         src/game_menu_selection.o(.text);
         src/scene_gamecube_link_lifetimes.o(.text);
         src/scene_cooking_lifetimes.o(.text);

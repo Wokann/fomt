@@ -18,6 +18,7 @@
 
 // agbcp emits these class tables in reverse declaration order. Keep the
 // native shop/storage table run together, separate from the later text data.
+// The result transition's factory and implicit destructor share this owner.
 #include "scene_gift_wrapping.hh"
 #include "scene_blacksmith_upgrade.hh"
 #include "scene_tool_chest.hh"
@@ -35,3 +36,9 @@
 #include "scene_clinic_shop.hh"
 #include "scene_supermarket.hh"
 #include "scene_poultry_farm_shop.hh"
+
+SceneOwner BlacksmithShopResultTransition::CreateScene()
+{
+    SceneTransition * next = continuation.release();
+    return SceneOwner(new BlacksmithShopResultScene(SceneTransitionOwner(next), save, has_purchased));
+}

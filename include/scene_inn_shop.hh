@@ -17,6 +17,8 @@ struct InnShopOrder {
 };
 
 // The transfer retains the erased owner slot and its cached typed order.
+
+#pragma interface "src/scene_inn_shop.cc"
 struct InnShopOrderTransfer {
     void * & source;
     InnShopOrder * value;
@@ -46,12 +48,12 @@ struct InnShopOrderOwner {
 
 struct InnShopSceneCore;
 
+#pragma interface "src/scene_inn_shop.cc"
 struct InnShopSceneCoreOwner {
     explicit InnShopSceneCoreOwner(InnShopSceneCore * input) : value(input) {}
     ~InnShopSceneCoreOwner();
     InnShopSceneCore * value;
 };
-
 #pragma interface "scene_inn_shop.hh"
 struct InnShopScene : AScene {
     InnShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -75,8 +77,6 @@ struct InnShopSceneCore : ShopScreenCore {
     InnShopOrderOwner order;
 };
 
-
-#pragma interface "scene_inn_shop.hh"
 
 #pragma interface "scene_inn_shop.hh"
 

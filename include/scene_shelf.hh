@@ -17,12 +17,12 @@ struct Rucksack;
 
 struct ShelfSceneCore;
 
+#pragma interface "src/scene_shelf.cc"
 struct ShelfSceneCoreOwner {
     explicit ShelfSceneCoreOwner(ShelfSceneCore * input) : value(input) {}
     ~ShelfSceneCoreOwner();
     ShelfSceneCore * value;
 };
-
 #pragma interface "scene_shelf.hh"
 struct ShelfScene : AScene {
     ShelfScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -54,8 +54,6 @@ struct ShelfSceneCore : GameSceneMenuSelectionCore {
     Shelf * shelf;
     u32 phase;
 };
-
-#pragma interface "scene_shelf.hh"
 
 #pragma interface "scene_shelf.hh"
 

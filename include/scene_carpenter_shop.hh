@@ -12,20 +12,24 @@
 
 struct GameStateSaveImage;
 // Fixed native storage for one 18 by 2 tile menu label.
+
+#pragma interface "src/scene_carpenter_shop.cc"
 struct CarpenterShopLabelTiles {
     CarpenterShopLabelTiles() {}
     u32 unk_00;
     u32 tiles[18 * 2 * 8];
 };
+#pragma interface "scene_carpenter_shop.hh"
+
 
 struct CarpenterShopSceneCore;
 
+#pragma interface "src/scene_carpenter_shop.cc"
 struct CarpenterShopSceneCoreOwner {
     explicit CarpenterShopSceneCoreOwner(CarpenterShopSceneCore * input) : value(input) {}
     ~CarpenterShopSceneCoreOwner();
     CarpenterShopSceneCore * value;
 };
-
 #pragma interface "scene_carpenter_shop.hh"
 struct CarpenterShopScene : AScene {
     CarpenterShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -55,10 +59,8 @@ struct CarpenterShopSceneCore : ShopScreenCore {
     bool lumber_bin_was_full;
 };
 
-
+#pragma interface "src/scene_carpenter_shop.cc"
 inline CarpenterShopSceneCoreOwner::~CarpenterShopSceneCoreOwner() { delete value; }
-#pragma interface "scene_carpenter_shop.hh"
-
 #pragma interface "scene_carpenter_shop.hh"
 
 

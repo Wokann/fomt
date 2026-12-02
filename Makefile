@@ -494,7 +494,6 @@ $(BUILD_DIR)/src/hardware_context.o \
 $(BUILD_DIR)/src/hardware_context_tables.o \
 $(BUILD_DIR)/src/world_map_tables.o \
 $(BUILD_DIR)/src/saved_map_tree.o \
-$(BUILD_DIR)/src/shop_scene_tables.o \
 $(BUILD_DIR)/src/resource_sprite_renderer_tables.o \
 $(BUILD_DIR)/src/shop_common_tables.o \
 $(BUILD_DIR)/src/script_engine_base_tables.o \
@@ -506,6 +505,7 @@ $(BUILD_DIR)/src/map_clock_status_lifetimes.o \
 $(BUILD_DIR)/src/entity_visual_controller.o \
 $(BUILD_DIR)/src/world_sprite_effects.o: CXXFLAGS += -fno-weak -fno-implement-inlines
 
+$(BUILD_DIR)/src/shop_scene_tables.o \
 $(BUILD_DIR)/src/status_screen_transitions.o: CXXFLAGS += -fno-weak
 
 $(BUILD_DIR)/src/hardware_context_commands.o \

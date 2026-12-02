@@ -16,12 +16,12 @@ struct Rucksack;
 
 struct ToolChestSceneCore;
 
+#pragma interface "src/scene_tool_chest.cc"
 struct ToolChestSceneCoreOwner {
     explicit ToolChestSceneCoreOwner(ToolChestSceneCore * input) : value(input) {}
     ~ToolChestSceneCoreOwner();
     ToolChestSceneCore * value;
 };
-
 #pragma interface "scene_tool_chest.hh"
 struct ToolChestScene : AScene {
     ToolChestScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -51,8 +51,6 @@ struct ToolChestSceneCore : GameSceneMenuSelectionCore {
     ToolChest * tool_chest;
     u32 phase;
 };
-
-#pragma interface "scene_tool_chest.hh"
 
 #pragma interface "scene_tool_chest.hh"
 

@@ -12,12 +12,12 @@ struct GameStateSaveImage;
 
 struct WineryShopSceneCore;
 
+#pragma interface "src/scene_winery_shop.cc"
 struct WineryShopSceneCoreOwner {
     explicit WineryShopSceneCoreOwner(WineryShopSceneCore * input) : value(input) {}
     ~WineryShopSceneCoreOwner();
     WineryShopSceneCore * value;
 };
-
 #pragma interface "scene_winery_shop.hh"
 struct WineryShopScene : AScene {
     WineryShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -41,8 +41,6 @@ struct WineryShopSceneCore : ShopScreenCore {
 
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_winery_shop.hh"
-
 #pragma interface "scene_winery_shop.hh"
 
 

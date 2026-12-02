@@ -18,12 +18,16 @@ struct WonShopSceneCore;
 // member carries a destructor of its own. The bodies are defined below the core
 // class, where the pointee is complete, and stay inline so the scene destructor
 // expands them in place.
+
+#pragma interface "src/scene_won_shop.cc"
 struct WonShopSceneCoreOwner {
     explicit WonShopSceneCoreOwner(WonShopSceneCore * input = nullptr);
     ~WonShopSceneCoreOwner();
     WonShopSceneCore * operator->() const { return value; }
     WonShopSceneCore * value;
 };
+#pragma interface "scene_won_shop.hh"
+
 
 struct WonShopScene : AScene {
     WonShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -48,11 +52,11 @@ struct WonShopSceneCore : ShopScreenCore {
     bool has_purchased;
 };
 
+#pragma interface "src/scene_won_shop.cc"
 inline WonShopSceneCoreOwner::WonShopSceneCoreOwner(WonShopSceneCore * input)
     : value(input) {}
+
 inline WonShopSceneCoreOwner::~WonShopSceneCoreOwner() { delete value; }
-
-
 #pragma interface "scene_won_shop.hh"
 
 

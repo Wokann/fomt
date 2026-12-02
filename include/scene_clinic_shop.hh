@@ -12,12 +12,12 @@ struct GameStateSaveImage;
 
 struct ClinicShopSceneCore;
 
+#pragma interface "src/scene_clinic_shop.cc"
 struct ClinicShopSceneCoreOwner {
     explicit ClinicShopSceneCoreOwner(ClinicShopSceneCore * input) : value(input) {}
     ~ClinicShopSceneCoreOwner();
     ClinicShopSceneCore * value;
 };
-
 #pragma interface "scene_clinic_shop.hh"
 struct ClinicShopScene : AScene {
     ClinicShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -42,8 +42,6 @@ struct ClinicShopSceneCore : ShopScreenCore {
 
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_clinic_shop.hh"
-
 #pragma interface "scene_clinic_shop.hh"
 
 

@@ -25,12 +25,12 @@ struct PoultryShopNameTiles {
 #pragma interface "scene_poultry_farm_shop.hh"
 struct PoultryFarmShopSceneCore;
 
+#pragma interface "src/scene_poultry_farm_shop.cc"
 struct PoultryFarmShopSceneCoreOwner {
     explicit PoultryFarmShopSceneCoreOwner(PoultryFarmShopSceneCore * input) : value(input) {}
     ~PoultryFarmShopSceneCoreOwner();
     PoultryFarmShopSceneCore * value;
 };
-
 #pragma interface "scene_poultry_farm_shop.hh"
 struct PoultryFarmShopScene : AScene {
     PoultryFarmShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
@@ -67,8 +67,6 @@ struct PoultryFarmShopSceneCore : ShopScreenCore {
 
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_poultry_farm_shop.hh"
-
 #pragma interface "scene_poultry_farm_shop.hh"
 
 EXTERN_C

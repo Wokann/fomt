@@ -12,12 +12,12 @@ struct GameStateSaveImage;
 
 struct SpecialMerchantShopSceneCore;
 
+#pragma interface "src/scene_special_merchant_shop.cc"
 struct SpecialMerchantShopSceneCoreOwner {
     explicit SpecialMerchantShopSceneCoreOwner(SpecialMerchantShopSceneCore * input) : value(input) {}
     ~SpecialMerchantShopSceneCoreOwner();
     SpecialMerchantShopSceneCore * value;
 };
-
 #pragma interface "scene_special_merchant_shop.hh"
 struct SpecialMerchantShopScene : AScene {
     SpecialMerchantShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -43,8 +43,6 @@ struct SpecialMerchantShopSceneCore : ShopScreenCore {
 
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_special_merchant_shop.hh"
-
 #pragma interface "scene_special_merchant_shop.hh"
 
 

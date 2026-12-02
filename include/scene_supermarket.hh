@@ -21,6 +21,8 @@ struct SupermarketPurchaseSceneCore;
 // possible if the member carries a destructor of its own. The bodies are defined
 // below the core classes, where the pointee is complete; they stay inline so the
 // scene destructor expands them in place.
+
+#pragma interface "src/scene_supermarket.cc"
 struct SupermarketSceneCoreOwner {
     explicit SupermarketSceneCoreOwner(SupermarketSceneCore * input = nullptr);
     ~SupermarketSceneCoreOwner();
@@ -35,6 +37,8 @@ struct SupermarketPurchaseSceneCoreOwner {
     SupermarketPurchaseSceneCore * operator->() const { return value; }
     SupermarketPurchaseSceneCore * value;
 };
+#pragma interface "scene_supermarket.hh"
+
 
 // Native scene destructors release the continuation before deleting the core.
 struct SupermarketScene : AScene {
@@ -78,16 +82,20 @@ struct SupermarketPurchaseSceneCore : ShopScreenCore {
     i32 phase;
 };
 
+#pragma interface "src/scene_supermarket.cc"
 inline SupermarketSceneCoreOwner::SupermarketSceneCoreOwner(
     SupermarketSceneCore * input) : value(input) {}
+
 inline SupermarketSceneCoreOwner::~SupermarketSceneCoreOwner() { delete value; }
 
 inline SupermarketPurchaseSceneCoreOwner::SupermarketPurchaseSceneCoreOwner(
     SupermarketPurchaseSceneCore * input) : value(input) {}
+
 inline SupermarketPurchaseSceneCoreOwner::~SupermarketPurchaseSceneCoreOwner()
 {
     delete value;
 }
+#pragma interface "scene_supermarket.hh"
 
 
 EXTERN_C
@@ -99,8 +107,6 @@ SupermarketPurchaseScene * __24SupermarketPurchaseSceneG20SceneTransitionOwnerP1
     void * object, SceneTransition ** next, GameStateSaveImage * image, MarySupermarketItemId item);
 
 EXTERN_C_END
-
-#pragma interface "scene_supermarket.hh"
 
 #pragma interface "scene_supermarket.hh"
 

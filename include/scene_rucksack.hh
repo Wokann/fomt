@@ -12,12 +12,12 @@ struct HeldItem;
 struct ToolStack;
 struct RucksackMenuCore;
 
+#pragma interface "src/scene_rucksack.cc"
 struct RucksackMenuCoreOwner {
     RucksackMenuCore * value;
     explicit RucksackMenuCoreOwner(RucksackMenuCore * input) : value(input) {}
     ~RucksackMenuCoreOwner();
 };
-
 #pragma interface "scene_rucksack.hh"
 struct RucksackMenuScene : AScene {
     RucksackMenuScene(SceneTransitionOwner next, GameStateSaveImage * image);

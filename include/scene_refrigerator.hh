@@ -17,12 +17,12 @@ struct Rucksack;
 
 struct RefrigeratorSceneCore;
 
+#pragma interface "src/scene_refrigerator.cc"
 struct RefrigeratorSceneCoreOwner {
     explicit RefrigeratorSceneCoreOwner(RefrigeratorSceneCore * input) : value(input) {}
     ~RefrigeratorSceneCoreOwner();
     RefrigeratorSceneCore * value;
 };
-
 #pragma interface "scene_refrigerator.hh"
 struct RefrigeratorScene : AScene {
     RefrigeratorScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -54,8 +54,6 @@ struct RefrigeratorSceneCore : GameSceneMenuSelectionCore {
     Fridge * fridge;
     u32 phase;
 };
-
-#pragma interface "scene_refrigerator.hh"
 
 #pragma interface "scene_refrigerator.hh"
 

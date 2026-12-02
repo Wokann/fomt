@@ -43,12 +43,12 @@ struct YodelRanchAnimalDescription {
 
 struct YodelRanchShopSceneCore;
 
+#pragma interface "src/scene_yodel_ranch_shop.cc"
 struct YodelRanchShopSceneCoreOwner {
     explicit YodelRanchShopSceneCoreOwner(YodelRanchShopSceneCore * input) : value(input) {}
     ~YodelRanchShopSceneCoreOwner();
     YodelRanchShopSceneCore * value;
 };
-
 #pragma interface "scene_yodel_ranch_shop.hh"
 struct YodelRanchShopScene : AScene {
     YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
@@ -85,8 +85,9 @@ struct YodelRanchShopSceneCore : ShopScreenCore {
     i32 naming_animal_index;
 };
 
-
+#pragma interface "src/scene_yodel_ranch_shop.cc"
 inline YodelRanchShopSceneCoreOwner::~YodelRanchShopSceneCoreOwner() { delete value; }
+#pragma interface "scene_yodel_ranch_shop.hh"
 
 EXTERN_C
 

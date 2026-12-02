@@ -11,14 +11,19 @@ struct GameStateSaveImage;
 #pragma interface "scene_blacksmith_shop.hh"
 
 // Each native label has a 24 by 2 tile buffer, plus one untouched word.
+
+#pragma interface "src/scene_blacksmith_shop.cc"
 struct BlacksmithShopLabelTiles {
     BlacksmithShopLabelTiles() {}
     u32 unk_00;
     u32 tiles[24 * 2 * 8];
 };
+#pragma interface "scene_blacksmith_shop.hh"
+
 
 struct BlacksmithShopSceneCore;
 
+#pragma interface "src/scene_blacksmith_shop.cc"
 struct BlacksmithShopSceneCoreOwner {
     explicit BlacksmithShopSceneCoreOwner(BlacksmithShopSceneCore * input) : value(input) {}
     ~BlacksmithShopSceneCoreOwner();
@@ -41,9 +46,7 @@ struct BlacksmithShopScene : AScene {
 
 // This transition preserves the shop purchase flag while selecting a tool and ore.
 struct BlacksmithShopResultTransition : SceneTransition {
-    BlacksmithShopResultTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 has_purchased)
-        : continuation(next), save(image), has_purchased(has_purchased) {}
-    virtual ~BlacksmithShopResultTransition();
+    inline BlacksmithShopResultTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 has_purchased);
     virtual SceneOwner CreateScene();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;

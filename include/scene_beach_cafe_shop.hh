@@ -17,6 +17,8 @@ struct BeachCafeShopOrder {
 };
 
 // The transfer retains the erased owner slot and its cached typed order.
+
+#pragma interface "src/scene_beach_cafe_shop.cc"
 struct BeachCafeShopOrderTransfer {
     void * & source;
     BeachCafeShopOrder * value;
@@ -46,12 +48,12 @@ struct BeachCafeShopOrderOwner {
 
 struct BeachCafeShopSceneCore;
 
+#pragma interface "src/scene_beach_cafe_shop.cc"
 struct BeachCafeShopSceneCoreOwner {
     explicit BeachCafeShopSceneCoreOwner(BeachCafeShopSceneCore * input) : value(input) {}
     ~BeachCafeShopSceneCoreOwner();
     BeachCafeShopSceneCore * value;
 };
-
 #pragma interface "scene_beach_cafe_shop.hh"
 struct BeachCafeShopScene : AScene {
     BeachCafeShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -75,8 +77,6 @@ struct BeachCafeShopSceneCore : ShopScreenCore {
     BeachCafeShopOrderOwner order;
 };
 
-
-#pragma interface "scene_beach_cafe_shop.hh"
 
 #pragma interface "scene_beach_cafe_shop.hh"
 

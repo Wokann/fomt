@@ -11,6 +11,12 @@
 #include "hardware_dma_queue.hh"
 #include "font_draw.hh"
 
+inline BlacksmithShopResultTransition::BlacksmithShopResultTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, u8 has_purchased)
+    : continuation(next), save(image), has_purchased(has_purchased)
+{
+}
+
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
