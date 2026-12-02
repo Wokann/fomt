@@ -235,8 +235,8 @@ void RefreshSceneNpcSchedules(GameSceneState * state);
 // Pause the world while the controller runs its active event script.
 void SuspendSceneWorldForScript(GameSceneState * state);
 
-// The native scene runner still owns the underlying update loop.
-SceneTransitionOwner sub_080D8178(GameSceneState * state);
+// Run the scene's frame loop and return the transition selected on exit.
+SceneTransitionOwner RunGameSceneState(GameSceneState * state);
 
 void HideSceneDialogueHeartIndicator(GameSceneState * state);
 void ClearSceneDialoguePortrait(GameSceneState * state);

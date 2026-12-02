@@ -56,9 +56,9 @@ asm_unified(
     ".include \"asm/gba.inc\"\n"
 #if defined(REGION_JP)
     "\n"
-    "    .global sub_080D8178\n"
+    "    .global RunGameSceneState\n"
     "    .thumb_func\n"
-    "sub_080D8178:\n"
+    "RunGameSceneState:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -5781,8 +5781,8 @@ asm_unified(
     "\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     "\n"
-    "\tthumb_func_start sub_080D8178\n"
-    "sub_080D8178: @ 0x080D8178\n"
+    "\tthumb_func_start RunGameSceneState\n"
+    "RunGameSceneState: @ 0x080D8178\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"

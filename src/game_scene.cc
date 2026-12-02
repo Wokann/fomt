@@ -186,7 +186,7 @@ GameScene::~GameScene()
 
 SceneTransitionOwner GameScene::Run()
 {
-    return sub_080D8178(state);
+    return RunGameSceneState(state);
 }
 
 void GameScene::SetEntityPosition(u32 id, i32 x, i32 y, u32 facing)

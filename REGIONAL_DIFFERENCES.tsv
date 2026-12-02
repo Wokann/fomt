@@ -202,7 +202,7 @@
 具名原生函数	src/game_scene.o::TextVariableSetNumberFieldWidth__9GameSceneUiiUi	JP / US=EU=DE	38	38	38	38
 具名原生函数	src/game_scene.o::TextVariableSetNumber__9GameSceneUii	JP / US=EU=DE	38	38	38	38
 具名原生函数	src/game_scene.o::__9GameSceneP18GameStateSaveImage	US=EU=DE / 缺 JP	—	272	272	272
-具名原生函数	src/game_scene_state.o::sub_080D8178	JP / US=EU=DE	12144	12148	12148	12148
+具名原生函数	src/game_scene_state.o::RunGameSceneState	JP / US=EU=DE	12144	12148	12148	12148
 具名原生函数	src/game_world.o::func_0801C198	US=EU=DE / 缺 JP	—	260	260	260
 具名原生函数	src/game_world.o::func_0801C49C	JP / US=EU=DE	180	180	180	180
 具名原生函数	src/game_world.o::func_0801C6EC	US=EU=DE / 缺 JP	—	392	392	392
