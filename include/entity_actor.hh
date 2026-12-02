@@ -209,10 +209,7 @@ inline u16 AActorEntity::GetAnimationCountdown() const
 
 inline void EntitySpriteController::SetAnimation(u32 index)
 {
-    ResolveIndexedResourceHandle(&this->sprite.handle, index);
-    this->sprite.unk_3C = 1;
-    this->sprite.unk_3E = 0;
-    this->sprite.unk_3F = 1;
+    this->sprite.SetAnimation(index);
 }
 
 inline void EntitySpriteController::SetEffectOffsetKind(u32 value)
@@ -222,10 +219,7 @@ inline void EntitySpriteController::SetEffectOffsetKind(u32 value)
 
 inline void EntitySpriteController::StartEffect(u32 index, bool persistent)
 {
-    ResolveIndexedResourceHandle(&this->effect.handle, index);
-    this->effect.unk_3C = 1;
-    this->effect.unk_3E = 0;
-    this->effect.unk_3F = 1;
+    this->effect.SetAnimation(index);
     this->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
 }
 
@@ -258,7 +252,7 @@ inline void EntitySpriteController::SetUnknown8B(u32 value)
 
 inline u8 EntitySpriteController::GetFrameChangeFlag() const
 {
-    return this->sprite.unk_3C;
+    return this->sprite.tiles_pending_upload;
 }
 
 inline bool EntitySpriteController::IsAnimationPlaying() const

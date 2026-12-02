@@ -10394,11 +10394,7 @@ extern "C" void InitializeEntityUiResourceFromTable(HarvestSpriteController * st
 {
     u16 const * table = gUnk_080F14F0;
     u16 resource_id = table[table_index];
-    ResolveIndexedResourceHandle(&state->resource_sprite.handle, resource_id);
-
-    state->resource_sprite.unk_3C = 1;
-    state->resource_sprite.unk_3E = 0;
-    state->resource_sprite.unk_3F = 1;
+    state->resource_sprite.SetAnimation(resource_id);
     state->resource_x = first_value;
     state->resource_y = second_value;
     state->duration = 0x3C;

@@ -2006,10 +2006,7 @@ extern "C" bool HasControllerStarSparkleEffect(EntityEventEffectController * con
 
 void DogBallVisualController::SetAnimation(u32 index)
 {
-    ResolveIndexedResourceHandle(&sprite.handle, index);
-    sprite.unk_3C = 1;
-    sprite.unk_3E = 0;
-    sprite.unk_3F = 1;
+    sprite.SetAnimation(index);
 }
 
 bool DogBallEntity::IsCarried() const

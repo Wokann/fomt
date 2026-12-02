@@ -39,11 +39,11 @@ void FarmingTutorialWorld::Update(GameObjectUpdateContext const & input)
                 landing.sprite = nullptr;
             else {
                 GameSceneIndexedSprite * sprite = landing.sprite.Get();
-                if (sprite->unk_3F == 0) {
+                if (sprite->first_frame_pending == 0) {
                     if (UpdateIndexedResourceHandle(&sprite->handle).flags.group_changed)
-                        sprite->unk_3C = 1;
+                        sprite->tiles_pending_upload = 1;
                 } else
-                    sprite->unk_3F = 0;
+                    sprite->first_frame_pending = 0;
             }
             landing.flicker_phase = (landing.flicker_phase + 1) & 7;
         } else if (landing.sprite->UpdateAnimation().flags.wrapped)

@@ -59,16 +59,18 @@ void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & ran
 
 GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resource,
     u32 index, GameObjectBase * world, u32 size_shift, i32 const * palette_kinds,
-    u32 palette_count, bool unk_3D)
+    u32 palette_count, bool refresh_palettes)
     : GameSceneSpriteBase(world, size_shift, palette_kinds, palette_count),
-      handle(resource, index, 0x100), unk_3C(1), unk_3D(unk_3D), unk_3E(0)
+      handle(resource, index, 0x100), tiles_pending_upload(1),
+      upload_palettes_each_group(refresh_palettes), palette_uploaded(0)
 {
 }
 
 GameSceneIndexedSprite::GameSceneIndexedSprite(IndexedResourceProvider * resource,
-    u32 index, GameObjectBase * world, u32 size_shift, i32 palette_kind, bool unk_3D)
+    u32 index, GameObjectBase * world, u32 size_shift, i32 palette_kind, bool refresh_palettes)
     : GameSceneSpriteBase(world, size_shift, palette_kind),
-      handle(resource, index, 0x100), unk_3C(1), unk_3D(unk_3D), unk_3E(0)
+      handle(resource, index, 0x100), tiles_pending_upload(1),
+      upload_palettes_each_group(refresh_palettes), palette_uploaded(0)
 {
 }
 

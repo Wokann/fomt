@@ -9887,10 +9887,7 @@ void GameSceneWorld::SetTelevisionProgram(MaryTelevisionProgramId index)
     GameSceneWorld & world = *this;
     GameSceneIndexedSprite * sprite = world.unk_1058.Get();
     if (sprite != nullptr) {
-        ResolveIndexedResourceHandle(&sprite->handle, index);
-        sprite->unk_3C = 1;
-        sprite->unk_3E = 0;
-        sprite->unk_3F = 1;
+        sprite->SetAnimation(index);
     } else {
         world.unk_1058 = new GameSceneIndexedSprite(
             reinterpret_cast<IndexedResourceProvider *>(world.vfunc_5C()),

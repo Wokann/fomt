@@ -15312,12 +15312,12 @@ void FarmingTutorialPlayerSpriteController::Update()
     EntitySpriteController::Update();
     FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
     if (player->graphic.IsVisible()) {
-        if (resource_sprite.unk_3F == 0) {
+        if (resource_sprite.first_frame_pending == 0) {
             IndexedResourceUpdateResult result = UpdateIndexedResourceHandle(&resource_sprite.handle);
             if (result.flags.group_changed)
-                resource_sprite.unk_3C = 1;
+                resource_sprite.tiles_pending_upload = 1;
         } else {
-            resource_sprite.unk_3F = 0;
+            resource_sprite.first_frame_pending = 0;
         }
     }
 }
