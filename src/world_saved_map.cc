@@ -8221,18 +8221,18 @@ EC void RefreshMineCellTiles(GameSceneWorldMap * map, u32 x, u32 y,
     bool blocked = false;
     switch (cell_type) {
     case MINE_CELL_DOWN_LADDER:
-        map->tile_attributes[x + y * width].fields.script_id =
-            map->tile_attributes[x + 1 + y * width].fields.script_id =
-            map->tile_attributes[x + (y + 1) * width].fields.script_id =
-            map->tile_attributes[x + 1 + (y + 1) * width].fields.script_id =
+        map->tile_attributes[x + y * width].fields.step_script_id =
+            map->tile_attributes[x + 1 + y * width].fields.step_script_id =
+            map->tile_attributes[x + (y + 1) * width].fields.step_script_id =
+            map->tile_attributes[x + 1 + (y + 1) * width].fields.step_script_id =
                 EventScript_0978_MineEvent_DescendFloorAndReportDepth;
         blocked = false;
         break;
     case MINE_CELL_UP_LADDER:
-        map->tile_attributes[x + y * width].fields.script_id =
-            map->tile_attributes[x + 1 + y * width].fields.script_id =
-            map->tile_attributes[x + (y + 1) * width].fields.script_id =
-            map->tile_attributes[x + 1 + (y + 1) * width].fields.script_id =
+        map->tile_attributes[x + y * width].fields.step_script_id =
+            map->tile_attributes[x + 1 + y * width].fields.step_script_id =
+            map->tile_attributes[x + (y + 1) * width].fields.step_script_id =
+            map->tile_attributes[x + 1 + (y + 1) * width].fields.step_script_id =
                 EventScript_0979_MineEvent_ReturnToSurfaceChoice;
         blocked = false;
         break;
@@ -8270,10 +8270,10 @@ EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
         map->tile_attributes[x + 1 + y * width].fields.blocks_movement =
         map->tile_attributes[x + (y + 1) * width].fields.blocks_movement =
         map->tile_attributes[x + 1 + (y + 1) * width].fields.blocks_movement = plot->IsTerrainBlocking();
-    map->tile_attributes[x + y * width].fields.unk_02_01 =
-        map->tile_attributes[x + 1 + y * width].fields.unk_02_01 =
-        map->tile_attributes[x + (y + 1) * width].fields.unk_02_01 =
-        map->tile_attributes[x + 1 + (y + 1) * width].fields.unk_02_01 = plot->method_0800A0A4();
+    map->tile_attributes[x + y * width].fields.interaction_script_id =
+        map->tile_attributes[x + 1 + y * width].fields.interaction_script_id =
+        map->tile_attributes[x + (y + 1) * width].fields.interaction_script_id =
+        map->tile_attributes[x + 1 + (y + 1) * width].fields.interaction_script_id = plot->GetInteractionScriptId();
 }
 
 EC void RefreshWorldMapPatch(GameSceneSavedMap * map, u32 index)

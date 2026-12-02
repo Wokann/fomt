@@ -13825,19 +13825,19 @@ bool IsActorTerrainBlocked(AActorEntity const & actor)
     Box & box = box_value;
     if (IsMapTerrainBoxBlocked(terrain, box))
         return true;
-    // Mine collision also rejects tiles with scripts.
+    // Mine collision also rejects tiles with a step script.
     if (map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255) {
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, box.x1 / 8, box.y1 / 8);
-        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, box.x1 / 8, (box.y2 - 1) / 8);
-        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, box.y1 / 8);
-        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
             return true;
         tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, (box.y2 - 1) / 8);
-        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::SCRIPT_MASK) != 0)
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
             return true;
     }
     return false;

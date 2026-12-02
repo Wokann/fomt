@@ -1,6 +1,7 @@
 #include "config.h"
 #include "field.hh"
 #include "field_data.hh"
+#include "data/scripts/fomt_scripts.mary.h"
 
 FieldPlot::FieldPlot()
     : unk_00_00(0), unk_00_02(0), unk_00_08(0), unk_00_0C(0), unk_00_11(method_0800A014())
@@ -85,9 +86,7 @@ bool FieldPlot::IsTerrainBlocking() const
     return false;
 }
 
-asm(".align 2, 0");
-
-u32 FieldPlot::method_0800A0A4() const
+MaryScriptId FieldPlot::GetInteractionScriptId() const
 {
     int val = unk_00_08;
 
@@ -101,7 +100,7 @@ u32 FieldPlot::method_0800A0A4() const
         case 5:
         case 6:
         case 7:
-            return 0;
+            return EventScript_None;
 
         case 8:
             switch (unk_00_02)
@@ -110,25 +109,25 @@ u32 FieldPlot::method_0800A0A4() const
                 case 0x1C:
                 case 0x1D:
                 case 0x1E:
-                    return 0x3CC; // TODO: constant
+                    return EventScript_0972_LocationInteraction_InspectUncuttableStump;
 
                 case 0x23:
                 case 0x24:
                 case 0x25:
                 case 0x26:
-                    return 0x3CB; // TODO: constant
+                    return EventScript_0971_LocationInteraction_InspectUnbreakableStone;
 
                 case 0x1F:
                 case 0x20:
                 case 0x21:
                 case 0x22:
-                    return 0x3CA; // TODO: constant
+                    return EventScript_0970_LocationInteraction_InspectLargeStoneRequiresHigherHammerLevel;
             }
 
-            return 0;
+            return EventScript_None;
     }
 
-    return 0;
+    return EventScript_None;
 }
 
 void FieldPlot::method_0800A120(int arg_1)

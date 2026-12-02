@@ -3,18 +3,18 @@
 
 #include "prelude.h"
 
-// Rectangle patches copy all four bytes. Bits 2..16 hold the tile script;
-// plot metadata uses bits 17..31. The low bits mark obstacles and water.
+// Rectangle patches copy all four bytes. The low bits mark obstacles
+// and water, followed by separate scripts for stepping and interaction.
 union FieldRenderTileAttributes
 {
     struct Fields {
         bool blocks_movement : 1;
         bool water : 1;
-        u32 script_id : 15;
-        u16 unk_02_01 : 15;
+        u32 step_script_id : 15;
+        u16 interaction_script_id : 15;
     };
 
-    enum { SCRIPT_MASK = ((1u << 15) - 1) << 2 };
+    enum { STEP_SCRIPT_MASK = ((1u << 15) - 1) << 2 };
 
     Fields fields;
     u32 bits;

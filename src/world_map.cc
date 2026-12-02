@@ -572,7 +572,7 @@ EC void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
             u16 & tile = map->tile_layers[layer][index];
             tile = 0x3FF;
             map->tile_attributes[index].fields.blocks_movement = false;
-            map->tile_attributes[index].fields.unk_02_01 = 0;
+            map->tile_attributes[index].fields.interaction_script_id = 0;
         }
     }
     map->view_changed = true;

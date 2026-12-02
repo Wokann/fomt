@@ -33,7 +33,7 @@ struct FieldPlot
 
     u32 method_0800A014() const;
     bool IsTerrainBlocking() const;
-    u32 method_0800A0A4() const;
+    MaryScriptId GetInteractionScriptId() const;
     void method_0800A120(int arg_1);
     void method_0800A134(int id, int arg_2);
     u32 method_0800A190(bool arg_1);
