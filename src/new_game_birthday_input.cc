@@ -1,5 +1,6 @@
 #include "obj_palette_collection.hh"
 #include "new_game_birthday_input.hh"
+#include "birthday_date.hh"
 #include "gbaio.h"
 #include "new_game_identity.hh"
 #include "new_game_name_input.hh"
@@ -46,28 +47,6 @@ static inline u32 SpritePaletteBank(ObjPaletteCollectionEntry & entry)
     return entry.GetIndex();
 }
 
-static inline u32 NormalizeBirthdayDay(u32 day)
-{
-    if (day > 29)
-        day %= 30;
-    return day;
-}
-
-static inline void SetBirthdayInputDate(GameDate & destination, Season season,
-    u32 const & requested_day)
-{
-    destination.season = season;
-    destination.day = NormalizeBirthdayDay(requested_day);
-}
-
-static inline GameDate DateFromBirthdaySelection(Season season, i32 displayed_day)
-{
-    GameDate date;
-    date.season = season;
-    date.day = NormalizeBirthdayDay(displayed_day - 1);
-    return date;
-}
-
 static inline void SubmitBirthdaySprite(NewGameBirthdayInputCore * core,
     HardwareSpriteOamRecord const & attributes)
 {
@@ -91,7 +70,7 @@ NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
       music_player_1(1), music_player_2(2),
       glyph_tiles(7), glyph_palette(), cursor_tiles(3), cursor_palette()
 {
-    SetBirthdayInputDate(birthday, initial_date.season, initial_date.day);
+    SetBirthdayDate(birthday, initial_date.season, initial_date.day);
     step = BIRTHDAY_INPUT_WAIT_OPENING;
     dialogue_state = 2;
     switch (birthday.season)
@@ -177,7 +156,7 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
 #endif
                     default: season = SEASON_WINTER; break;
                     }
-                    core->birthday = DateFromBirthdaySelection(season, core->day);
+                    core->birthday = BirthdayDateFromDisplayedDay(season, core->day);
                     core->cursor_visible = 0;
                     ++core->step;
                 }
