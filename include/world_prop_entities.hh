@@ -232,8 +232,8 @@ extern "C" bool HasControllerStarSparkleEffect(EntityEventEffectController * con
 
 // The native coordinate records are only halfword-aligned.
 struct EntityEventSparklePosition {
-    u16 x;
-    u16 y;
+    u16 x ALIGN(2);
+    u16 y ALIGN(2);
 } PACKED;
 
 extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[];
