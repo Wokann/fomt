@@ -14,20 +14,6 @@
 
 struct GameStateSaveImage;
 
-// The sprite borrows the archive's four resource ranges. Its resolved
-// handle and drawing parameters are separate owned allocations.
-struct ChickenFestivalSprite {
-    IndexedResourceHandle * handle;
-    IndexedResourceSpriteParameters * parameters;
-    IndexedResourceGroupResult group;
-
-    ~ChickenFestivalSprite()
-    {
-        delete parameters;
-        delete handle;
-    }
-};
-
 struct ChickenFestivalResourceHandleOwner {
     IndexedResourceHandle * value;
     IndexedResourceHandle * Get() const { return value; }
@@ -117,7 +103,6 @@ struct ChickenFestivalMinigameScene : AScene {
 // Native allocation and constructor/destructor accesses verify this layout.
 // Unrecovered fields remain RAM storage, not fabricated semantic objects.
 struct ChickenFestivalMinigameCore : HardwareContext {
-    ~ChickenFestivalMinigameCore();
     ChickenFestivalMinigameCore(ChickenFestivalEntrant const & entrant);
     bool HasWon() const;
     SceneTransitionOwner Run();
@@ -163,21 +148,34 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     ChickenFestivalResourceHandleOwner handles_87C[2];
     ChickenFestivalSpriteParametersOwner parameters_884[2];
     IndexedResourceGroupResult groups_88C[2];
-    ChickenFestivalSprite sprite_8CC;
-    ChickenFestivalSprite sprite_8F4;
+    // Each handle and parameter block is owned separately. Resource groups borrow archive data.
+    ChickenFestivalResourceHandleOwner sprite_8CC_handle;
+    ChickenFestivalSpriteParametersOwner sprite_8CC_parameters;
+    IndexedResourceGroupResult sprite_8CC_group;
+    ChickenFestivalResourceHandleOwner sprite_8F4_handle;
+    ChickenFestivalSpriteParametersOwner sprite_8F4_parameters;
+    IndexedResourceGroupResult sprite_8F4_group;
     ChickenFestivalResourceHandleOwner handles_91C[2];
     ChickenFestivalSpriteParametersOwner parameters_924[2];
     IndexedResourceGroupResult groups_92C[2];
-    ChickenFestivalSprite sprite_96C;
-    ChickenFestivalSprite sprite_994;
-    ChickenFestivalSprite sprite_9BC;
+    ChickenFestivalResourceHandleOwner sprite_96C_handle;
+    ChickenFestivalSpriteParametersOwner sprite_96C_parameters;
+    IndexedResourceGroupResult sprite_96C_group;
+    ChickenFestivalResourceHandleOwner sprite_994_handle;
+    ChickenFestivalSpriteParametersOwner sprite_994_parameters;
+    IndexedResourceGroupResult sprite_994_group;
+    ChickenFestivalResourceHandleOwner sprite_9BC_handle;
+    ChickenFestivalSpriteParametersOwner sprite_9BC_parameters;
+    IndexedResourceGroupResult sprite_9BC_group;
     ChickenFestivalResourceHandleOwner handle_9E4;
     ChickenFestivalSpriteParametersOwner parameters_9E8[2];
     IndexedResourceGroupResult groups_9F0[2];
     ChickenFestivalResourceHandleOwner handle_A30;
     ChickenFestivalSpriteParametersOwner parameters_A34[2];
     IndexedResourceGroupResult groups_A3C[2];
-    ChickenFestivalSprite sprite_A7C;
+    ChickenFestivalResourceHandleOwner sprite_A7C_handle;
+    ChickenFestivalSpriteParametersOwner sprite_A7C_parameters;
+    IndexedResourceGroupResult sprite_A7C_group;
     ChickenFestivalResourceHandleOwner handle_AA4;
     IndexedResourceGroupResult group_AA8;
     ChickenFestivalResourceHandleOwner handle_AC8;
