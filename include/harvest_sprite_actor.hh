@@ -91,12 +91,12 @@ extern "C" void SetSelectedEntityUiResource(HarvestSpriteActor * state,
 
 extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5];
 extern "C" u16 const gEntityUiAnimationLookupTable[];
-extern "C" u8 const gUnk_080F1496[];
-extern "C" u32 const gUnk_080F149C[];
-extern "C" u32 const gUnk_080F14B8[];
-extern "C" u16 const gUnk_080F14D4[];
-extern "C" u16 const gUnk_080F14E2[];
-extern "C" u16 const gUnk_080F14F0[];
+extern "C" u8 const gHarvestSpriteWorkExperienceChances[];
+extern "C" u32 const gHarvestSpriteCharacterIds[];
+extern "C" u32 const gHarvestSpritePaletteKinds[];
+extern "C" u16 const gHarvestSpriteDialogueScripts[];
+extern "C" u16 const gHarvestSpriteInitialAnimations[];
+extern "C" u16 const gHarvestSpriteEffectAnimations[];
 
 
 extern "C" char const gCppRuntimeError_EntityUiAfterOffsets[];
