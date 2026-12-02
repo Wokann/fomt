@@ -84,8 +84,8 @@ void func_080D06A8(void);
 u32 func_080D06B4(void);
 u32 func_080D06D0(void);
 void HandleJoyBusInterrupt(void);
-u32 func_080D078C(u32 const * received);
-u32 func_080D091C(void);
+u32 HandleJoyBusReceivedPacket(u32 const * received);
+u32 HandleJoyBusSend(void);
 
 EXTERN_C_END
 
