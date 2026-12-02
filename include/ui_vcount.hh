@@ -35,7 +35,7 @@ struct UiVCountContextRegistration : UiVCountContextScope {
     explicit UiVCountContextRegistration(ShopScreenCore * const & value)
         : UiVCountContextScope(value) {}
 
-#pragma interface "ui_vcount_lifetimes.hh"
+#pragma interface "ui_vcount_registration.cc"
     virtual ~UiVCountContextRegistration();
 #pragma interface "ui_vcount.hh"
 };

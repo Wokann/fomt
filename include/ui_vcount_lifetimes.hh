@@ -10,5 +10,10 @@ inline UiVCountContextScope::~UiVCountContextScope()
     gUiVCountContext = previous;
 }
 
+#pragma interface "ui_vcount_registration.cc"
+
+inline UiVCountContextRegistration::~UiVCountContextRegistration()
+{
+}
 
 #endif // UI_VCOUNT_LIFETIMES_HH

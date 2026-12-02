@@ -21,11 +21,6 @@ UiVCountBinding::UiVCountBinding(ShopScreenCore * const & input)
     AcknowledgeAndEnableInterrupts(INTR_FLAG_VCOUNT);
 }
 
-// The standalone registration entry resides with the context lifetimes.
-inline UiVCountContextRegistration::~UiVCountContextRegistration()
-{
-}
-
 UiVCountBinding::~UiVCountBinding()
 {
     DisableInterrupts(INTR_FLAG_VCOUNT);

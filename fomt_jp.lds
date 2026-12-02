@@ -291,6 +291,7 @@ SECTIONS
         src/hardware_manager_tables.o(.text);
         src/hardware_vblank_list.o(.text);
         src/hardware_manager_lifetimes.o(.text);
+        src/hardware_vblank_registration.o(.text);
         src/hardware_sound_command_lifetimes.o(.text);
         src/hardware_linked_list_lifetimes.o(.text);
         src/livestock_copy.o(.text);
@@ -380,6 +381,7 @@ SECTIONS
         src/ui_vcount.o(.text);
         src/shop_resource_slots.o(.text);
         src/ui_vcount_lifetimes.o(.text);
+        src/ui_vcount_registration.o(.text);
         src/game_menu_command_queue.o(.text);
         src/game_menu_lifetimes.o(.text);
         src/farming_tutorial_map_lifetimes.o(.text);

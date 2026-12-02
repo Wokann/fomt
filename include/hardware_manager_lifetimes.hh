@@ -12,5 +12,10 @@ inline HardwareManagerBindingRestore::~HardwareManagerBindingRestore()
     gCurrentHardwareVBlankBinding = previous;
 }
 
+#pragma interface "hardware_vblank_registration.cc"
+
+inline HardwareManagerPreviousBinding::~HardwareManagerPreviousBinding()
+{
+}
 
 #endif // HARDWARE_MANAGER_LIFETIMES_HH

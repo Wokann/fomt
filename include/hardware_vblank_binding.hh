@@ -32,7 +32,7 @@ struct HardwareManagerBindingRestore {
 struct HardwareManagerPreviousBinding : HardwareManagerBindingRestore {
     explicit HardwareManagerPreviousBinding(HardwareManagerVBlankBinding * binding)
         : HardwareManagerBindingRestore(binding) {}
-#pragma interface "hardware_manager_lifetimes.hh"
+#pragma interface "hardware_vblank_registration.cc"
     virtual ~HardwareManagerPreviousBinding();
 #pragma interface "hardware_vblank_binding.hh"
 };
