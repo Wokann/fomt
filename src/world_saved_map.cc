@@ -1738,7 +1738,7 @@ asm_unified(
     "bl ApplyMapTilePatch\n"
     ".Lgame_map_after_animation_reset_0e0e:\n"
     "mov r0, r8\n"
-    "bl func_080AACB8\n"
+    "bl RebuildSavedMapFieldItemGraphics\n"
     "add sp, #0x2c\n"
     "pop {r3, r4, r5}\n"
     "mov r8, r3\n"
@@ -8327,8 +8327,8 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
 }
 
 asm_unified(
-    "thumb_func_start func_080AA9C8\n"
-    "func_080AA9C8:\n"
+    "thumb_func_start ApplySavedMapFieldItemGraphics\n"
+    "ApplySavedMapFieldItemGraphics:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -8761,33 +8761,33 @@ asm_unified(
     ".align 2, 0\n"
 );
 
-EC void func_080AA9C8(GameSceneSavedMap * map, FieldItemInstance const * item);
+EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstance const * item);
 
-EC void func_080AACB8(GameSceneSavedMap * map)
+EC void RebuildSavedMapFieldItemGraphics(GameSceneSavedMap * map)
 {
     i32 season = GetCalendarEffectiveSeason(map->save->clock.calendar);
     switch (map->map_data_id) {
-    case 14: // Mother's Hill, outside winter
+    case MAP_DATA_MOTHERS_HILL_MIDDLE:
         ResetSavedMapTree(&map->saved_tree, 0x3C8, 9);
         break;
-    case 15: // Mother's Hill, winter
+    case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
         ResetSavedMapTree(&map->saved_tree, 0x3E4, 9);
         break;
-    case 8: // Mineral Beach, outside winter
+    case MAP_DATA_MINERAL_BEACH:
         ResetSavedMapTree(&map->saved_tree, 0x2C0, 9);
         break;
-    case 4: // North Side of Town, outside winter
+    case MAP_DATA_NORTH_SIDE_TOWN:
         ResetSavedMapTree(&map->saved_tree, 0x3E6, 12);
         break;
-    case 10: // Behind the Church, outside winter
-    case 12: // Forest, outside winter
+    case MAP_DATA_BEHIND_CHURCH:
+    case MAP_DATA_FOREST:
         ResetSavedMapTree(&map->saved_tree, 0x3E0, 9);
         break;
-    case 11: // Behind the Church, winter
-    case 13: // Forest, winter
+    case MAP_DATA_BEHIND_CHURCH_WINTER:
+    case MAP_DATA_FOREST_WINTER:
         ResetSavedMapTree(&map->saved_tree, 0x2B4, 9);
         break;
-    case 0: // Farm, outside winter
+    case MAP_DATA_FARM:
         ResetSavedMapTree(&map->saved_tree, 0, 0);
         if (season == SEASON_FALL)
             break;
@@ -8803,13 +8803,13 @@ EC void func_080AACB8(GameSceneSavedMap * map)
     for (u32 index = first; index < end; ++index) {
         if (items.IsAvailable(index, season)) {
             FieldItemInstance item = items.GetRecord(index);
-            func_080AA9C8(map, &item);
+            ApplySavedMapFieldItemGraphics(map, &item);
         }
     }
     for (u32 index = FIELD_ITEM_RECORD_SHARED_BEGIN; index < FIELD_ITEM_RECORD_SHARED_END; ++index) {
         if (items.IsAvailable(index, season)) {
             FieldItemInstance item = items.GetRecord(index);
-            func_080AA9C8(map, &item);
+            ApplySavedMapFieldItemGraphics(map, &item);
         }
     }
 }

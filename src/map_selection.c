@@ -27,21 +27,21 @@ u32 SelectMapDataId(i32 map, u32 season, u32 house, u32 coop, u32 barn)
 
     switch (map) {
     case MAP_FARM:
-        return season != SEASON_WINTER ? 0 : 1;
+        return season != SEASON_WINTER ? MAP_DATA_FARM : MAP_DATA_FARM_WINTER;
     case MAP_ROSE_SQUARE:
         return season != SEASON_WINTER ? 2 : 3;
     case MAP_NORTH_SIDE_TOWN:
-        return season != SEASON_WINTER ? 4 : 5;
+        return season != SEASON_WINTER ? MAP_DATA_NORTH_SIDE_TOWN : MAP_DATA_NORTH_SIDE_TOWN_WINTER;
     case MAP_SOUTH_SIDE_TOWN:
         return season != SEASON_WINTER ? 6 : 7;
     case MAP_MINERAL_BEACH:
-        return season != SEASON_WINTER ? 8 : 9;
+        return season != SEASON_WINTER ? MAP_DATA_MINERAL_BEACH : MAP_DATA_MINERAL_BEACH_WINTER;
     case MAP_FOREST:
-        return season != SEASON_WINTER ? 12 : 13;
+        return season != SEASON_WINTER ? MAP_DATA_FOREST : MAP_DATA_FOREST_WINTER;
     case MAP_BEHIND_CHURCH:
-        return season != SEASON_WINTER ? 10 : 11;
+        return season != SEASON_WINTER ? MAP_DATA_BEHIND_CHURCH : MAP_DATA_BEHIND_CHURCH_WINTER;
     case MAP_MOTHERS_HILL_MIDDLE:
-        return season != SEASON_WINTER ? 14 : 15;
+        return season != SEASON_WINTER ? MAP_DATA_MOTHERS_HILL_MIDDLE : MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER;
     case MAP_MOTHERS_HILL_SUMMIT:
         return season != SEASON_WINTER ? 16 : 17;
     case MAP_CHICKEN_COOP:
