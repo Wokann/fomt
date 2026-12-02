@@ -1,3 +1,9 @@
+## 教程玩家的动作动画常量（2026-12-02）
+
+`FarmingTutorialPlayer::GetActionAnimation` 使用现有动画常量表达各动作的动画 ID，保留原来的持物判断和动画选择。四版默认 ROM 均与各自 baserom 逐字节及 SHA-1 一致。
+
+按本次四版 ELF、map 和生成汇编重新统计，普通待高级化汇编仍各 305 项，C/C++ 函数和字节数与下表一致。教程玩家绘制仍保留原汇编。
+
 ## 鸡祭小游戏的赛果阶段（2026-12-02）
 
 `ChickenFestivalMinigameCore::UpdateRoundResult` 恢复为四版共用 C++。还原回合结束对白、胜者姓名拼接、继续下一轮或结束比赛的状态切换，以及结算画面的精灵提交与资源释放。

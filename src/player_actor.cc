@@ -20807,22 +20807,23 @@ void FarmingTutorialPlayer::UpdateAction()
 
 u32 FarmingTutorialPlayer::GetActionAnimation() const
 {
-    u32 animation = 0x192;
+    u32 animation = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
 
     switch (action)
     {
     case 0:
-        animation = !holding_item ? (0x152 + 0x40) : 0x152;
+        animation = !holding_item ? ANIMATION_PLAYER_IDLE_EMPTY_HANDED
+                                  : ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
     case 1:
     case 2:
-        animation = 0x19E;
+        animation = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
         break;
     case 3:
-        animation = 0x146;
+        animation = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
         break;
     case 4:
-        animation = 0x42;
+        animation = ANIMATION_PLAYER_RAISE_ARMS;
         break;
     }
 
