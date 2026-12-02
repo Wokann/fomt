@@ -350,6 +350,7 @@ SECTIONS
         src/animal_festival_selection_lifetimes.o(.text);
         src/new_game_birthday_input_lifetimes.o(.text);
         src/farm_map_screen_lifetimes.o(.text);
+        src/farm_map_screen_indoor_markers.o(.text);
         src/records_screen_lifetimes.o(.text);
         src/resource_sprite_cache.o(.text);
         src/scroll_menu_lifetimes.o(.text);

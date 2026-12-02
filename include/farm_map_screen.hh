@@ -22,13 +22,7 @@ struct FarmMapScreenMarker
 struct FarmMapScreenMarkers
 {
     FarmMapScreenMarkers() : first(nullptr), last(nullptr), capacity_end(nullptr) {}
-    ~FarmMapScreenMarkers()
-    {
-        for (FarmMapScreenMarker * marker = first; marker != last; ++marker)
-            marker->~FarmMapScreenMarker();
-        if (first != nullptr)
-            free(first);
-    }
+    inline ~FarmMapScreenMarkers();
 
     FarmMapScreenMarker * first;
     FarmMapScreenMarker * last;
@@ -87,7 +81,6 @@ struct FarmMapScreenScene : AScene
 struct FarmMapScreenCore : HardwareContext
 {
     inline FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next);
-    virtual ~FarmMapScreenCore();
     void FadeIn();
     void FadeOut();
     void LoadTilemap(u32 screen_block, u8 const * compressed_tilemap);
