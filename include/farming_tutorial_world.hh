@@ -9,8 +9,56 @@
 
 struct FarmingTutorialWorldBase;
 
-// The factory and scene retain one nullable tutorial-world owner.
-typedef SmartPtr<FarmingTutorialWorldBase> FarmingTutorialWorldOwner;
+template <class World>
+struct TutorialWorldOwner
+{
+    struct Transfer
+    {
+        void * & source;
+        World * value;
+
+        Transfer(void * & slot, World * world) : source(slot), value(world) {}
+
+        World * release() const
+        {
+            source = nullptr;
+            return value;
+        }
+    };
+
+    void * value;
+
+    World * release()
+    {
+        World * world = static_cast<World *>(value);
+        value = nullptr;
+        return world;
+    }
+
+    explicit TutorialWorldOwner(World * world = nullptr) : value(world) {}
+    TutorialWorldOwner(TutorialWorldOwner & other) : value(other.release()) {}
+    TutorialWorldOwner(Transfer transfer) : value(transfer.release()) {}
+    ~TutorialWorldOwner() { delete static_cast<World *>(value); }
+
+    TutorialWorldOwner & operator=(World * world)
+    {
+        if (world != value)
+            delete Get();
+        value = world;
+        return *this;
+    }
+
+    TutorialWorldOwner & operator=(TutorialWorldOwner & other)
+    {
+        return operator=(other.release());
+    }
+
+    World * Get() const { return static_cast<World *>(value); }
+    World * operator->() const { return Get(); }
+    operator Transfer() { return Transfer(value, Get()); }
+};
+
+typedef TutorialWorldOwner<FarmingTutorialWorldBase> FarmingTutorialWorldOwner;
 
 #pragma interface "farming_tutorial_world.hh"
 
@@ -130,8 +178,6 @@ struct FarmingTutorialWorld : FarmingTutorialWorldBase {
 
 
 
-// Nontrivial C++ return values use the existing r0 result slot. The factory's
-// native body remains unchanged and returns that same slot in all four ROMs.
 extern "C" FarmingTutorialWorldOwner CreateFarmingTutorialWorld();
 
 #endif // FARMING_TUTORIAL_WORLD_HH

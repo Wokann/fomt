@@ -1144,46 +1144,16 @@ MapTerrainView FarmingTutorialWorld::GetMapTerrain(u32 map_id)
     return MapTerrainView(attributes, indices, width, height);
 }
 
-asm_unified(
-    "thumb_func_start CreateFarmingTutorialWorld\n"
-    "CreateFarmingTutorialWorld:\n"
-    "push {r4, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "movs r0, #0xf2\n"
-    "lsls r0, r0, #1\n"
-    "bl __builtin_new\n"
-    "bl __18FarmingTutorialMap\n"
-    "str r0, [sp, #4]\n"
-    "ldr r0, .Lfarming_tutorial_world_0d84\n"
-    "bl __builtin_new\n"
-    "add r1, sp, #4\n"
-    "bl __20FarmingTutorialWorldG22GameSceneWorldMapOwner\n"
-    "str r0, [sp]\n"
-    "mov r1, sp\n"
-    "str r1, [sp, #8]\n"
-    "str r0, [sp, #0xc]\n"
-    "adds r2, r1, #0\n"
-    "movs r1, #0\n"
-    "str r1, [r2]\n"
-    "str r0, [r4]\n"
-    "ldr r1, [sp]\n"
-    "cmp r1, #0\n"
-    "beq .Lfarming_tutorial_world_0d7a\n"
-    "ldr r0, [r1]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lfarming_tutorial_world_0d7a:\n"
-    "adds r0, r4, #0\n"
-    "add sp, #0x10\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0d84: .word 0x1038\n"
-);
+extern "C" FarmingTutorialWorld * ConstructFarmingTutorialWorld(void * storage,
+    GameSceneWorldMap ** map)
+    asm("__20FarmingTutorialWorldG22GameSceneWorldMapOwner");
+
+extern "C" FarmingTutorialWorldOwner CreateFarmingTutorialWorld()
+{
+    GameSceneWorldMap * map = new FarmingTutorialMap;
+    return FarmingTutorialWorldOwner(ConstructFarmingTutorialWorld(
+        ::operator new(sizeof(FarmingTutorialWorld)), &map));
+}
 
 extern "C" GameSceneWorldMap * func_080AD774(FarmingTutorialWorld * world)
 {
