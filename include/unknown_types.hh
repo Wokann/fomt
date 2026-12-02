@@ -133,7 +133,7 @@ struct PACKED ALIGN(2) GameTime
     /* bit 0 */ u8 clock_hour : 5;
     /* bit 5 */ u8 clock_minute : 6;
 
-    GameTime() {}
+    GameTime() : clock_hour(0), clock_minute(0) {}
     GameTime(u8 hour, u8 minute) : clock_hour(hour), clock_minute(minute) {}
 
     unsigned int GetHour() const { return clock_hour; }

@@ -111,7 +111,7 @@ struct HorseRaceSaveData {
 // native copying remains unresolved; destruction uses real member lifetimes.
 struct GameStateSaveImage {
     GameStateSaveImage(char const *, char const *, GameDate, char const *);
-    // The native constructor initializes members, then reads the SRAM record.
+    // Initialize the members before reading the SRAM record.
     // Status is cleared first; failures combine the stage and SRAM flags.
     GameStateSaveImage(SramAccess & access, u32 offset, u32 & status);
     GameStateSaveImage(GameStateSaveImage const & other);
@@ -191,6 +191,14 @@ struct GameStateSaveImage {
 };
 
 
+// A failed size read, an invalid image size, and a checksum mismatch share
+// the record error. The other stages identify failed image and checksum reads.
+enum GameStateSaveReadErrorStage {
+    GAME_STATE_SAVE_READ_RECORD_ERROR = 1 << 16,
+    GAME_STATE_SAVE_READ_IMAGE_ERROR = 2 << 16,
+    GAME_STATE_SAVE_READ_CHECKSUM_ERROR = 3 << 16
+};
+
 // The upper word records the failed write stage; these are stage IDs, not
 // independent bits. The lower word carries the SRAM service's error flags.
 enum GameStateSaveWriteErrorStage {
@@ -227,7 +235,7 @@ u32 GetSaveImageRecordSize();
 
 // Writes the original save image and its checksum at the selected SRAM
 // offset. Zero denotes success; nonzero values carry the SRAM error flags.
-u32 WriteGameStateSaveImage(void const * snapshot, struct SramAccess * access, u32 offset);
+u32 WriteGameStateSaveImage(GameStateSaveImage const * image, struct SramAccess * access, u32 offset);
 
 EXTERN_C_END
 

@@ -25,6 +25,7 @@ struct SramAccess
     u32 unk_00[2];
 #ifdef __cplusplus
     SramAccess();
+    static u16 const & GetStatus() { return gSramAccessStatus; }
     // Preserve the native full-SRAM erase: ignore individual write failures.
     bool Erase();
     bool Read(void * destination, u32 offset, u32 size);

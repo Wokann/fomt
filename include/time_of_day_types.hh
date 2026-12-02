@@ -61,6 +61,8 @@ struct GameCalendar
     GameDate date;
     GameTime time;
 
+    GameCalendar() : year(0), date(SEASON_SPRING, 0) {}
+
     GameCalendar(u32 year, GameDate const & date, GameTime time)
         : year((year / 7 << 3) | (year % 7)), date(date), time(time) {}
 
@@ -84,6 +86,8 @@ struct GameStateClock {
     u32 weather_today;
     u32 weather_tomorrow;
     GameCalendar calendar;
+    GameStateClock() : weather_today(WEATHER_SUNNY), weather_tomorrow(WEATHER_SUNNY) {}
+
     GameStateClock(GameCalendar const & value)
         : weather_today(WEATHER_SUNNY), weather_tomorrow(WEATHER_SUNNY), calendar(value) {}
 };
