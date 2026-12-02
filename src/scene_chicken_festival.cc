@@ -2784,7 +2784,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
     ui->Update(&hardware->input, sprites, display, commands, interrupts, music);
 }
 
-extern "C" void func_080B8DF4(ChickenFestivalMinigameCore *, u8 index);
+extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCore *, u8 index);
 
 extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * core)
 {
@@ -2802,8 +2802,8 @@ extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * c
     core->slots[0].cached_direction = 3;
     core->slots[1].direction = 1;
     core->slots[1].cached_direction = 1;
-    func_080B8DF4(core, 0);
-    func_080B8DF4(core, 1);
+    LoadChickenFestivalParticipantGraphic(core, 0);
+    LoadChickenFestivalParticipantGraphic(core, 1);
 }
 
 asm_unified(
@@ -8851,10 +8851,10 @@ asm_unified(
     "str r4, [r0]\n"
     "adds r0, r6, #0\n"
     "movs r1, #0\n"
-    "bl func_080B8DF4\n"
+    "bl LoadChickenFestivalParticipantGraphic\n"
     "adds r0, r6, #0\n"
     "movs r1, #1\n"
-    "bl func_080B8DF4\n"
+    "bl LoadChickenFestivalParticipantGraphic\n"
     "movs r3, #0xb4\n"
     "lsls r3, r3, #4\n"
     "adds r1, r6, r3\n"
@@ -9158,104 +9158,19 @@ extern "C" u16 func_080B8DAC(ChickenFestivalMinigameCore * core, i32 a, i32 b, u
          + gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[b];
 }
 
+extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCore * core, u8 index)
+{
+    const i16 scroll_delta = 0x100;
+    core->handles_7A4[index] = new IndexedResourceHandle(core->archive_77C.value, 0, scroll_delta);
+    core->parameters_7AC[index] = new IndexedResourceSpriteParameters;
+
+    IndexedResourceHandle * handle = core->handles_7A4[index].Get();
+    ResolveIndexedResourceHandle(handle,
+        func_080B8DAC(core, core->slots[index].state, core->slots[index].direction, index));
+    core->handles_7A4[index].Get()->SetScrollDelta(scroll_delta);
+}
+
 asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start func_080B8DF4\n"
-    "func_080B8DF4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "adds r6, r0, #0\n"
-    "lsls r1, r1, #0x18\n"
-    "lsrs r1, r1, #0x18\n"
-    "mov r8, r1\n"
-    "movs r0, #0x14\n"
-    "bl __builtin_new\n"
-    "ldr r2, .Lchicken_festival_5220\n"
-    "adds r1, r6, r2\n"
-    "ldr r1, [r1]\n"
-    "movs r2, #0x80\n"
-    "lsls r2, r2, #1\n"
-    "mov sl, r2\n"
-    "movs r2, #0\n"
-    "mov r3, sl\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "adds r4, r0, #0\n"
-    "mov r0, r8\n"
-    "lsls r7, r0, #2\n"
-    "adds r5, r7, r6\n"
-    "ldr r1, .Lchicken_festival_5224\n"
-    "mov sb, r1\n"
-    "add r5, sb\n"
-    "ldr r0, [r5]\n"
-    "cmp r4, r0\n"
-    "beq .Lchicken_festival_51a8\n"
-    "bl __builtin_delete\n"
-    ".Lchicken_festival_51a8:\n"
-    "str r4, [r5]\n"
-    "movs r0, #0x1c\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "movs r1, #0\n"
-    "movs r0, #0\n"
-    "strh r0, [r5]\n"
-    "strh r0, [r5, #2]\n"
-    "strh r0, [r5, #4]\n"
-    "strh r0, [r5, #6]\n"
-    "strh r0, [r5, #8]\n"
-    "str r0, [r5, #0xc]\n"
-    "strb r1, [r5, #0x10]\n"
-    "strb r1, [r5, #0x11]\n"
-    "str r0, [r5, #0x14]\n"
-    "strb r1, [r5, #0x18]\n"
-    "adds r4, r7, r6\n"
-    "ldr r2, .Lchicken_festival_5228\n"
-    "adds r4, r4, r2\n"
-    "ldr r0, [r4]\n"
-    "adds r7, r7, r6\n"
-    "cmp r5, r0\n"
-    "beq .Lchicken_festival_51dc\n"
-    "bl __builtin_delete\n"
-    ".Lchicken_festival_51dc:\n"
-    "str r5, [r4]\n"
-    "mov r0, sb\n"
-    "adds r4, r7, r0\n"
-    "ldr r5, [r4]\n"
-    "mov r1, r8\n"
-    "lsls r2, r1, #6\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x6c\n"
-    "adds r0, r0, r2\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x74\n"
-    "adds r0, r0, r2\n"
-    "ldr r2, [r0]\n"
-    "adds r0, r6, #0\n"
-    "mov r3, r8\n"
-    "bl func_080B8DAC\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "adds r0, r5, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r0, [r4]\n"
-    "mov r2, sl\n"
-    "strh r2, [r0, #0x10]\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_5220: .word 0x77c\n"
-    ".Lchicken_festival_5224: .word 0x7a4\n"
-    ".Lchicken_festival_5228: .word 0x7ac\n"
-    "\n"
     "thumb_func_start func_080B8EBC\n"
     "func_080B8EBC:\n"
     "push {r4, r5, r6, r7, lr}\n"

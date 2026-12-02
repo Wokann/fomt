@@ -17,12 +17,28 @@ struct GameStateSaveImage;
 struct ChickenFestivalResourceHandleOwner {
     IndexedResourceHandle * value;
     IndexedResourceHandle * Get() const { return value; }
+    ChickenFestivalResourceHandleOwner & operator=(IndexedResourceHandle * input)
+    {
+        if (input != value)
+            delete value;
+        value = input;
+        return *this;
+    }
+
     ~ChickenFestivalResourceHandleOwner() { delete value; }
 };
 
 struct ChickenFestivalSpriteParametersOwner {
     IndexedResourceSpriteParameters * value;
     IndexedResourceSpriteParameters * Get() const { return value; }
+    ChickenFestivalSpriteParametersOwner & operator=(IndexedResourceSpriteParameters * input)
+    {
+        if (input != value)
+            delete value;
+        value = input;
+        return *this;
+    }
+
     ~ChickenFestivalSpriteParametersOwner() { delete value; }
 };
 
