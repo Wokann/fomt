@@ -656,10 +656,10 @@ asm_unified(
 
 GameSceneWorld::~GameSceneWorld()
 {
-    if (unk_10C8 != 0) {
+    if (dog_ball_removal_pending != 0) {
         func_0800ED2C(save->farmer);
         Location const & location = save->ball_location;
-        if (unk_10C9 == 0) {
+        if (dog_ball_removal_missing_terrain == 0) {
             FindWorldExitSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
             if (GetFishingArea(location) != 2) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
@@ -704,12 +704,12 @@ inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u
 void GameSceneWorld::Update(GameObjectUpdateContext const & input)
 {
     u32 previous_condition = func_0800E4FC(save->farmer);
-    if (unk_10C8 != 0) {
-        unk_10C8 = 0;
+    if (dog_ball_removal_pending != 0) {
+        dog_ball_removal_pending = 0;
         RemoveEntity(ENTITY_BALL);
         func_0800ED2C(save->farmer);
         Location const & location = save->ball_location;
-        if (unk_10C9 == 0) {
+        if (dog_ball_removal_missing_terrain == 0) {
             FindWorldUpdateSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
             if (GetFishingArea(location) != 2) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
@@ -8687,11 +8687,11 @@ asm_unified(
 );
 
 
-void GameSceneWorld::SetPendingUnknownValue(u8 value)
+void GameSceneWorld::QueueDogBallRemoval(u8 missing_terrain)
 {
     GameSceneWorld & world = *this;
-    world.unk_10C8 = 1;
-    world.unk_10C9 = value;
+    world.dog_ball_removal_pending = 1;
+    world.dog_ball_removal_missing_terrain = missing_terrain;
 }
 
 EC bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,

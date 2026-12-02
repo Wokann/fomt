@@ -176,8 +176,7 @@ struct GameSceneWorld : GameObject {
     virtual AEntity * vfunc_130(u32 id) asm("GetWorldEntityConst");
     virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) asm("FindNearestOverlappingWorldEntitySlot");
     virtual void vfunc_138() asm("func_0801E084");
-    // Write the pending marker and its still-unknown accompanying byte.
-    virtual void SetPendingUnknownValue(u8 value) asm("SetWorldPendingUnknownValue");
+    virtual void QueueDogBallRemoval(u8 missing_terrain) asm("QueueWorldDogBallRemoval");
     virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind) asm("QueueWorldScript");
     virtual GameStateClock const * GetClock() asm("GetWorldClock");
     virtual u32 GetDefaultAudioSequence() asm("SelectWorldBackgroundAudio");
@@ -214,10 +213,8 @@ struct GameSceneWorld : GameObject {
     FarmMoleState farm_moles[4];
     // Rebuild retained event icons from the scene controller during construction.
     GameSceneWorldEventIconSprites event_icon_sprites;
-    // The callback sets the first byte; native update consumes and clears it.
-    // The associated byte affects that pending path; its meaning is unknown.
-    u8 unk_10C8;
-    u8 unk_10C9;
+    u8 dog_ball_removal_pending;
+    u8 dog_ball_removal_missing_terrain;
 };
 
 

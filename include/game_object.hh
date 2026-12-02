@@ -127,8 +127,8 @@ struct GameObject : GameObjectBase
     virtual AEntity * vfunc_130(u32 id) = 0;
     virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) = 0;
     virtual void vfunc_138() = 0;
-    // Sets a pending marker and one unknown byte in the native world.
-    virtual void SetPendingUnknownValue(u8 value) = 0;
+    // Remove the dog ball on the next world update. Missing terrain skips the water effects.
+    virtual void QueueDogBallRemoval(u8 missing_terrain) = 0;
     virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind) = 0;
     virtual GameStateClock const * GetClock() = 0;
 
