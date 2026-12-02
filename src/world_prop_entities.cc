@@ -870,138 +870,33 @@ extern "C" bool HasEntityStarSparkleEffect(AEntity * entity)
 }
 
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start __27EntityEventEffectControllerP21EntityEventEffectHost\n"
-    "__27EntityEventEffectControllerP21EntityEventEffectHost:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, r9\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #8\n"
-    "    adds r7, r0, #0\n"
-    "    mov r9, r1\n"
-    "    str r1, [r7, #0]\n"
-    "    ldr r0, .Lscalar_7452_0\n"
-    "    str r0, [r7, #4]\n"
-    "    ldr r0, [r1, #24]\n"
-    "    adds r0, #84\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    lsls r0, r0, #25\n"
-    "    lsrs r0, r0, #30\n"
-    "    mov sl, r0\n"
-    "    cmp r0, #1\n"
-    "    bne .Lscalar_7452_2\n"
-    "    movs r0, #76\n"
-    "    bl __builtin_new\n"
-    "    adds r6, r0, #0\n"
-    "    mov r0, r9\n"
-    "    ldr r4, [r0, #0]\n"
-    "    ldr r0, [r4, #0]\n"
-    "    ldr r1, [r0, #116]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    adds r5, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #6\n"
-    "    movs r3, #27\n"
-    "    bl __19GameSceneSpriteBaseP14GameObjectBaseUii\n"
-    "    ldr r0, .Lscalar_7452_1\n"
-    "    str r0, [r6, #36]\n"
-    "    movs r1, #40\n"
-    "    adds r1, r1, r6\n"
-    "    mov r8, r1\n"
-    "    ldr r4, [r5, #0]\n"
-    "    mov r0, sp\n"
-    "    ldr r3, [r4, #12]\n"
-    "    adds r1, r5, #0\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    ldr r0, [sp, #0]\n"
-    "    ldrh r2, [r0, #0]\n"
-    "    mov r0, r8\n"
-    "    ldr r3, [r4, #16]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r3\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #72\n"
-    "    mov r5, sl\n"
-    "    strb r5, [r0, #0]\n"
-    "    b .Lscalar_7452_3\n"
-    "    .align 2, 0\n"
-    ".Lscalar_7452_0: .word __vt_27EntityEventEffectController\n"
-    ".Lscalar_7452_1: .word __vt_20GameSceneGroupSprite\n"
-    ".Lscalar_7452_2:\n"
-    "    movs r6, #0\n"
-    ".Lscalar_7452_3:\n"
-    "    str r6, [r7, #8]\n"
-    "    movs r0, #0\n"
-    "    str r0, [r7, #12]\n"
-    "    str r0, [r7, #16]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #20\n"
-    "    str r0, [r7, #20]\n"
-    "    movs r0, #202\n"
-    "    lsls r0, r0, #1\n"
-    "    bl __builtin_new\n"
-    "    adds r3, r0, #0\n"
-    "    ldr r0, [r7, #0]\n"
-    "    ldr r1, [r0, #0]\n"
-    "    movs r2, #0\n"
-    "    mov r5, r9\n"
-    "    ldr r0, [r5, #24]\n"
-    "    adds r0, #93\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    lsls r0, r0, #28\n"
-    "    lsrs r0, r0, #30\n"
-    "    cmp r0, #1\n"
-    "    bne .Lscalar_7452_4\n"
-    "    movs r2, #1\n"
-    ".Lscalar_7452_4:\n"
-    "    adds r0, r3, #0\n"
-    "    bl __21EventScrollingSpritesP10GameObjectb\n"
-    "    mov r9, r4\n"
-    "    mov r8, r0\n"
-    "    ldr r6, [r7, #20]\n"
-    "    cmp r8, r6\n"
-    "    beq .Lscalar_7452_7\n"
-    "    cmp r6, #0\n"
-    "    beq .Lscalar_7452_7\n"
-    "    ldr r1, [r6, #0]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #4\n"
-    "    adds r0, #4\n"
-    "    adds r5, r6, r0\n"
-    "    adds r4, r6, #4\n"
-    "    cmp r4, r5\n"
-    "    beq .Lscalar_7452_6\n"
-    ".Lscalar_7452_5:\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    bl _._19GameSceneSpriteBase\n"
-    "    adds r4, #80\n"
-    "    cmp r4, r5\n"
-    "    bne .Lscalar_7452_5\n"
-    ".Lscalar_7452_6:\n"
-    "    adds r0, r6, #0\n"
-    "    bl __builtin_delete\n"
-    ".Lscalar_7452_7:\n"
-    "    mov r0, r8\n"
-    "    mov r1, r9\n"
-    "    str r0, [r1, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    add sp, #8\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov r9, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-);
+static inline MaryEventLifecycleState GetMoonViewingPhase(EntityEventEffectHost const & host)
+{
+    return static_cast<MaryEventLifecycleState>(host.event_state->moon_viewing_festival_event_state);
+}
+
+static inline MaryEventLifecycleState GetNewYearSunrisePhase(EntityEventEffectHost const & host)
+{
+    return static_cast<MaryEventLifecycleState>(host.event_state->new_year_sunrise_event_state);
+}
+
+static inline bool IsNewYearSunriseInProgress(EntityEventEffectHost const & host)
+{
+    bool active = false;
+    if (GetNewYearSunrisePhase(host) == EVENT_LIFECYCLE_IN_PROGRESS)
+        active = true;
+    return active;
+}
+
+EntityEventEffectController::EntityEventEffectController(EntityEventEffectHost * host)
+    : EntityVisualController(host),
+      moon(GetMoonViewingPhase(*host) == EVENT_LIFECYCLE_IN_PROGRESS
+          ? new MoonViewingEffectState(GetGameWorld(*host)) : nullptr),
+      sunrise(), sparkles(), scrolling_sprites()
+{
+    scrolling_sprites = new EventScrollingSprites(GetGameWorld(*entity),
+        IsNewYearSunriseInProgress(*host));
+}
 
 static inline void UpdateEventScrollingSprites(EventScrollingSprites & effect)
 {
