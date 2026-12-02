@@ -207,8 +207,6 @@ struct OtherRecordsPage : RecordsScreenPage {
 };
 
 
-#include "status_screen_transitions.hh"
-
 
 struct RecordsScreenTaskResourcePair
 {

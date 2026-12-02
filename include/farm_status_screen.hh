@@ -723,8 +723,6 @@ struct FarmStatusToolsPage : ScrollMenuPage {
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 #endif
 
-#include "status_screen_transitions.hh"
-
 
 extern char const gText_FarmStatus_OverviewTitle[];
 extern char const gText_FarmStatus_GoldUnit[];

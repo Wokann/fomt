@@ -2,8 +2,19 @@
 #define STATUS_SCREEN_TRANSITIONS_HH
 
 #include "scene.hh"
+#include "farm_map_screen.hh"
+#include "records_screen.hh"
+#include "farm_status_screen.hh"
 
 struct GameStateSaveImage;
+
+extern "C" FarmMapScreenScene * ConstructFarmMapScreenScene(void * storage,
+    GameStateSaveImage * save, SceneTransition ** next)
+    asm("__18FarmMapScreenSceneP18GameStateSaveImageG20SceneTransitionOwner");
+extern "C" RecordsScreenScene * ConstructRecordsScreenScene(void * storage,
+    SceneTransition ** next, GameStateSaveImage * save)
+    asm("__18RecordsScreenSceneG20SceneTransitionOwnerP18GameStateSaveImage");
+
 
 #pragma interface "status_screen_transitions.hh"
 
@@ -12,7 +23,10 @@ struct GameStateSaveImage;
 struct FarmStatusScreenTransition : SceneTransition
 {
     inline FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new FarmStatusScreenScene(continuation, save, unk_0C));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     u8 unk_0C;
@@ -21,8 +35,12 @@ struct FarmStatusScreenTransition : SceneTransition
 struct RecordsScreenTransition : SceneTransition
 {
     inline RecordsScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual ~RecordsScreenTransition();
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        SceneTransition * next = continuation.release();
+        return SceneOwner(ConstructRecordsScreenScene(
+            ::operator new(sizeof(RecordsScreenScene)), &next, save));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
 };
@@ -30,8 +48,12 @@ struct RecordsScreenTransition : SceneTransition
 struct FarmMapScreenTransition : SceneTransition
 {
     inline FarmMapScreenTransition(GameStateSaveImage * image, SceneTransitionOwner next);
-    virtual ~FarmMapScreenTransition();
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        SceneTransition * next = continuation.release();
+        return SceneOwner(ConstructFarmMapScreenScene(
+            ::operator new(sizeof(FarmMapScreenScene)), save, &next));
+    }
     GameStateSaveImage * save;
     SceneTransitionOwner continuation;
 };

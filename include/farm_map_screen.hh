@@ -121,8 +121,6 @@ struct FarmMapScreenCore : HardwareContext
 // The scene owns the complete map core; its native construction is inlined
 // into this scene constructor in all four regional ROMs.
 
-#include "status_screen_transitions.hh"
-
 
 struct FarmMapScreenIndoorMarkerOrigin
 {
