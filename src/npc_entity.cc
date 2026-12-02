@@ -1,6 +1,6 @@
 
 #include "npc_entity.hh"
-extern "C" void func_08036E70(void * actor);
+extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor);
 
 #include "npc.hh"
 #include "game_state_types.hh"
@@ -2417,16 +2417,17 @@ EntityVisualController * VanNpcActor::CreateVisualController()
 ChildNpcActor::ChildNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
         &gChildScheduleData.descriptor,
-        615, 623, EventScript_0995_NPCEvent_Baby_DialogueAndInteractions),
+        ANIMATION_CHILD_WALKING_IDLE, ANIMATION_CHILD_FIRST_STEPS_WALK,
+        EventScript_0995_NPCEvent_Baby_DialogueAndInteractions),
       idle_animation_countdown(0)
 {
 }
 
 asm_unified(
     ".text\n"
-    ".global func_08036E70\n"
+    ".global RefreshChildNpcAnimations\n"
     "    .thumb_func\n"
-    "func_08036E70:\n"
+    "RefreshChildNpcAnimations:\n"
     "    push\t{r4, r5, r6, r7, lr}\n"
     "    adds\tr4, r0, #0\n"
     "    ldr\tr0, [r4, #52]\t@ 0x34\n"
@@ -2494,7 +2495,7 @@ void ChildNpcActor::UpdateSchedule(i32 time)
 {
     ANpcEntity::UpdateSchedule(time);
     if (time > 1)
-        func_08036E70(this);
+        RefreshChildNpcAnimations(*this);
 }
 
 EntityVisualController * ChildNpcActor::CreateVisualController()
@@ -2502,7 +2503,7 @@ EntityVisualController * ChildNpcActor::CreateVisualController()
     GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(schedule_context);
     Child const * child = game->npcs.GetChild();
     if (child != nullptr) {
-        func_08036E70(this);
+        RefreshChildNpcAnimations(*this);
         u32 effect_offset_kind = child->CanWalk() ? 4 : 1;
         return new EntitySpriteController(this, 4, 27, 0, effect_offset_kind, 0, false);
     }
