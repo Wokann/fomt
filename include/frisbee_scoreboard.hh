@@ -75,7 +75,7 @@ struct FrisbeeScoreboardCore : HardwareContext {
     FrisbeeScoreboardSpriteState sprite_074;
     ObjTileCollectionEntry sprite_tiles;
     ObjPaletteCollectionEntry obj_palette_collection;
-    u8 unk_0B8[0x800];
+    u16 tilemap[32][32];
     i16 scroll_y;
     i32 phase;
 };
