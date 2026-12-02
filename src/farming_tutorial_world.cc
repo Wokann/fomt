@@ -1189,63 +1189,39 @@ u32 FarmingTutorialWorld::ShowItemLanding(Location const & location, u16 resourc
     return data.item_landing_graphic.Reset(vfunc_64(), resource_index, this, position, on_land);
 }
 
-asm_unified(
-    "thumb_func_start SpawnEffect__20FarmingTutorialWorldiiUi\n"
-    "SpawnEffect__20FarmingTutorialWorldiiUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r5, r0, #0\n"
-    "adds r6, r1, #0\n"
-    "adds r7, r2, #0\n"
-    "adds r4, r3, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "cmp r4, #8\n"
-    "bhi .Lfarming_tutorial_world_0f2c\n"
-    "lsls r0, r4, #2\n"
-    "ldr r1, .Lfarming_tutorial_world_0ef4\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0ef4: .word .Lfarming_tutorial_world_0ef8\n"
-    ".Lfarming_tutorial_world_0ef8:\n"
-    ".word .Lfarming_tutorial_world_0f1c\n"
-    ".word .Lfarming_tutorial_world_0f1c\n"
-    ".word .Lfarming_tutorial_world_0f1c\n"
-    ".word .Lfarming_tutorial_world_0f1c\n"
-    ".word .Lfarming_tutorial_world_0f22\n"
-    ".word .Lfarming_tutorial_world_0f2c\n"
-    ".word .Lfarming_tutorial_world_0f28\n"
-    ".word .Lfarming_tutorial_world_0f28\n"
-    ".word .Lfarming_tutorial_world_0f28\n"
-    ".Lfarming_tutorial_world_0f1c:\n"
-    "movs r2, #8\n"
-    "movs r3, #0x10\n"
-    "b .Lfarming_tutorial_world_0f2c\n"
-    ".Lfarming_tutorial_world_0f22:\n"
-    "movs r2, #8\n"
-    "movs r3, #0xb\n"
-    "b .Lfarming_tutorial_world_0f2c\n"
-    ".Lfarming_tutorial_world_0f28:\n"
-    "movs r2, #0x10\n"
-    "movs r3, #0x20\n"
-    ".Lfarming_tutorial_world_0f2c:\n"
-    "ldr r1, .Lfarming_tutorial_world_0f48\n"
-    "adds r0, r5, r1\n"
-    "ldr r0, [r0]\n"
-    "lsls r1, r6, #4\n"
-    "adds r1, r1, r2\n"
-    "lsls r2, r7, #4\n"
-    "adds r3, #0x38\n"
-    "adds r2, r2, r3\n"
-    "adds r3, r4, #0\n"
-    "bl SpawnWorldSpriteEffect\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lfarming_tutorial_world_0f48: .word 0x1028\n"
-);
+void FarmingTutorialWorld::SpawnEffect(i32 x, i32 y, u32 kind)
+{
+    i32 offset_x = 0;
+    i32 offset_y = 0;
+    switch (kind) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        offset_x = 8;
+        offset_y = 16;
+        break;
+    case 4:
+        offset_x = 8;
+        offset_y = 11;
+        break;
+    case 6:
+    case 7:
+    case 8:
+        offset_x = 16;
+        offset_y = 32;
+        break;
+    case 5:
+    default:
+        break;
+    }
+    enum { TILE_PIXELS = 8, PLOT_PIXELS = 2 * TILE_PIXELS, FIELD_TOP_PIXELS = 7 * TILE_PIXELS };
+    WorldSpriteEffects * effects = data.sprite_effects.Get();
+    i32 const pixel_x = x * PLOT_PIXELS + offset_x;
+    i32 const plot_y = y * PLOT_PIXELS;
+    offset_y += FIELD_TOP_PIXELS;
+    SpawnWorldSpriteEffect(effects, pixel_x, plot_y + offset_y, kind);
+}
 
 void FarmingTutorialWorld::SetPlot(i32 x, i32 y, FieldPlot const & plot)
 {
