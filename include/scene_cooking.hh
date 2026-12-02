@@ -203,7 +203,8 @@ extern "C" void RenderCookingCursor(CookingSceneCore *);
 extern "C" i16 ConfirmCookingRecipe(CookingSceneCore *, u32 current_recipe);
 extern "C" void UpdateCookingDialogue(CookingSceneCore *);
 
-extern "C" u16 func_080977A0(CookingSceneCore const *, CookingRecipeRecord const &, CookingRecipeEvaluation &);
+extern "C" u16 EvaluateCookingRecipeWithFallback(CookingSceneCore const *,
+    CookingRecipeRecord const & recipe, CookingRecipeEvaluation & result);
 extern "C" i16 func_08097800(CookingSceneCore *, CookingRecipeEvaluation const &);
 extern "C" i16 ExecuteCookingRecipe(CookingSceneCore *);
 

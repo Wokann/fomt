@@ -3,7 +3,7 @@
 
 extern "C" {
 
-// func_080977A0 compares a recipe inventory bitfield to required_mask and
+// EvaluateCookingRecipeWithFallback compares a recipe inventory bitfield to required_mask and
 // writes selected_value for the first matching row.
 CookingRecipeInventoryMaskEntry const gCookingRecipeInventoryMaskEntries[] = {
     { 0x0008, 0x009C },

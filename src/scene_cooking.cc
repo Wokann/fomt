@@ -9036,7 +9036,7 @@ asm_unified(
 extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
 {
     CookingRecipeEvaluation evaluation;
-    core->recipe_348.recipe_id = func_080977A0(core, core->recipe_348, evaluation);
+    core->recipe_348.recipe_id = EvaluateCookingRecipeWithFallback(core, core->recipe_348, evaluation);
     Fridge * fridge = core->image->farm.farm_house.GetFridge();
     for (i32 index = 0; index < 8; ++index) {
         RucksackItem const & ingredient = core->ingredients[index];
@@ -9071,59 +9071,40 @@ extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
     return result;
 }
 
+extern "C" u16 EvaluateCookingRecipeWithFallback(CookingSceneCore const *,
+    CookingRecipeRecord const & recipe, CookingRecipeEvaluation & result)
+{
+    result = EvaluateCookingRecipe(recipe);
+    if (result.recipe_id == 0) {
+        result.stamina_bonus = 0;
+        result.fatigue_bonus = 0;
+        typedef CookingRecipeInventoryMaskEntry Entry;
+        i32 row = 0;
+        Entry const (&rules)[ARRAY_COUNT(gCookingRecipeInventoryMaskEntries)] =
+            gCookingRecipeInventoryMaskEntries;
+        // Advance both halfword columns within the interleaved rule table.
+        u8 const * table = reinterpret_cast<u8 const *>(&rules);
+        u16 utensil_mask = result.utensil_mask;
+        u8 const * value = table + offsetof(Entry, selected_value);
+        u8 const * mask = table + offsetof(Entry, required_mask);
+        do {
+            if (*reinterpret_cast<u16 const *>(mask) & utensil_mask) {
+                result.recipe_id = *reinterpret_cast<u16 const *>(value);
+                break;
+            }
+            value += sizeof(Entry);
+            mask += sizeof(Entry);
+            ++row;
+        } while (row < static_cast<i32>(ARRAY_COUNT(gCookingRecipeInventoryMaskEntries)) - 1);
+
+        if (result.recipe_id == 0)
+            result.recipe_id = rules[ARRAY_COUNT(rules) - 1].selected_value;
+    }
+    return result.recipe_id;
+}
+
 asm_unified(
 #if defined(REGION_JP)
-    "thumb_func_start func_080977A0\n"
-    "func_080977A0:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    sub sp, #0x14\n"
-    "    adds r4, r2, #0\n"
-    "    mov r0, sp\n"
-    "    bl EvaluateCookingRecipe\n"
-    "    adds r1, r4, #0\n"
-    "    mov r0, sp\n"
-    "    ldm r0!, {r2, r3, r5}\n"
-    "    stm r1!, {r2, r3, r5}\n"
-    "    ldm r0!, {r2, r3}\n"
-    "    stm r1!, {r2, r3}\n"
-    "    ldrh r0, [r4]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_109831_0\n"
-    "    strh r0, [r4, #2]\n"
-    "    strh r0, [r4, #4]\n"
-    "    movs r3, #0\n"
-    "    ldr r6, .Lraw_code_0803EE94_109828_0\n"
-    "    ldrh r5, [r4, #6]\n"
-    "    adds r2, r6, #2\n"
-    "    adds r1, r6, #0\n"
-    ".Lraw_code_0803EE94_109826_8:\n"
-    "    ldrh r0, [r1]\n"
-    "    ands r0, r5\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_109829_0\n"
-    "    ldrh r0, [r2]\n"
-    "    strh r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_109830_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_109828_0: .word gCookingRecipeInventoryMaskEntries\n"
-    ".Lraw_code_0803EE94_109829_0:\n"
-    "    adds r2, #4\n"
-    "    adds r1, #4\n"
-    "    adds r3, #1\n"
-    "    cmp r3, #7\n"
-    "    ble .Lraw_code_0803EE94_109826_8\n"
-    ".Lraw_code_0803EE94_109830_6:\n"
-    "    ldrh r0, [r4]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_109831_0\n"
-    "    ldrh r0, [r6, #0x22]\n"
-    "    strh r0, [r4]\n"
-    ".Lraw_code_0803EE94_109831_0:\n"
-    "    ldrh r0, [r4]\n"
-    "    add sp, #0x14\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
     "    .align 2, 0\n"
     ".global func_08097800\n"
     ".thumb_func\n"
@@ -9366,7 +9347,7 @@ asm_unified(
     "    adds r1, r7, r6\n"
     "    adds r0, r7, #0\n"
     "    mov r2, sp\n"
-    "    bl func_080977A0\n"
+    "    bl EvaluateCookingRecipeWithFallback\n"
     "    mov r0, sb\n"
     "    movs r2, #2\n"
     "    ldrsh r1, [r0, r2]\n"
@@ -9517,59 +9498,7 @@ asm_unified(
     ".Lraw_code_0803EE94_109882_8: .word 0x000033DE\n"
     ".Lraw_code_0803EE94_109882_12: .word 0x000033DF\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_080977A0\n"
-    "func_080977A0: @ 0x080977A0\n"
-    "\tpush {r4, r5, r6, lr}\n"
-    "\tsub sp, #0x14\n"
-    "\tadds r4, r2, #0\n"
-    "\tmov r0, sp\n"
-    "\tbl EvaluateCookingRecipe\n"
-    "\tadds r1, r4, #0\n"
-    "\tmov r0, sp\n"
-    "\tldm r0!, {r2, r3, r5}\n"
-    "\tstm r1!, {r2, r3, r5}\n"
-    "\tldm r0!, {r2, r3}\n"
-    "\tstm r1!, {r2, r3}\n"
-    "\tldrh r0, [r4]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080977F4\n"
-    "\tstrh r0, [r4, #2]\n"
-    "\tstrh r0, [r4, #4]\n"
-    "\tmovs r3, #0\n"
-    "\tldr r6, .L080977DC @ =gCookingRecipeInventoryMaskEntries\n"
-    "\tldrh r5, [r4, #6]\n"
-    "\tadds r2, r6, #2\n"
-    "\tadds r1, r6, #0\n"
-    ".L080977CC:\n"
-    "\tldrh r0, [r1]\n"
-    "\tands r0, r5\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .L080977E0\n"
-    "\tldrh r0, [r2]\n"
-    "\tstrh r0, [r4]\n"
-    "\tb .L080977EA\n"
-    "\t.align 2, 0\n"
-    ".L080977DC: .word gCookingRecipeInventoryMaskEntries\n"
-    ".L080977E0:\n"
-    "\tadds r2, #4\n"
-    "\tadds r1, #4\n"
-    "\tadds r3, #1\n"
-    "\tcmp r3, #7\n"
-    "\tble .L080977CC\n"
-    ".L080977EA:\n"
-    "\tldrh r0, [r4]\n"
-    "\tcmp r0, #0\n"
-    "\tbne .L080977F4\n"
-    "\tldrh r0, [r6, #0x22]\n"
-    "\tstrh r0, [r4]\n"
-    ".L080977F4:\n"
-    "\tldrh r0, [r4]\n"
-    "\tadd sp, #0x14\n"
-    "\tpop {r4, r5, r6}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    "\n"
+    "    .align 2, 0\n"
     "\tthumb_func_start func_08097800\n"
     "func_08097800: @ 0x08097800\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
@@ -9812,7 +9741,7 @@ asm_unified(
     "\tadds r1, r7, r6\n"
     "\tadds r0, r7, #0\n"
     "\tmov r2, sp\n"
-    "\tbl func_080977A0\n"
+    "\tbl EvaluateCookingRecipeWithFallback\n"
     "\tmov r0, sb\n"
     "\tmovs r2, #2\n"
     "\tldrsh r1, [r0, r2]\n"
