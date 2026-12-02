@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectSashaSchedule(void const * context);
+extern "C" u32 SelectSashaSchedule(GameStateSaveImage const * context);
 
 struct SashaScheduleData
 {

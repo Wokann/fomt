@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectHarrisSchedule(void const * context);
+extern "C" u32 SelectHarrisSchedule(GameStateSaveImage const * context);
 
 struct HarrisScheduleData
 {

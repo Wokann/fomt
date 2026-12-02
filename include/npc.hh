@@ -5,6 +5,8 @@
 
 #include "actor.hh"
 
+struct GameStateSaveImage;
+
 enum { NO_ANIM = 0xFFFF };
 
 struct ScheduleInfo;
@@ -29,7 +31,7 @@ struct Npc
     void SetGifted();
     void SetChangedLocation();
     void DayUpdate(u32 arg_00);
-    void InitializeSchedule(ScheduleInfo const & info, void const * context);
+    void InitializeSchedule(ScheduleInfo const & info, GameStateSaveImage const * context);
 
     /* +00 */ ActorLocation location;
     /* +08 */ u32 friendship : 8;

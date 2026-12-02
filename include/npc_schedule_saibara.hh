@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectSaibaraSchedule(void const * context);
+extern "C" u32 SelectSaibaraSchedule(GameStateSaveImage const * context);
 
 struct SaibaraScheduleData
 {

@@ -219,7 +219,7 @@ extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day)
 }
 
 
-void Npc::InitializeSchedule(ScheduleInfo const & info, void const * context)
+void Npc::InitializeSchedule(ScheduleInfo const & info, GameStateSaveImage const * context)
 {
     u32 selected = info.select_schedule(context);
     PathInfo const * path = nullptr;

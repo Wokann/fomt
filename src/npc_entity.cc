@@ -63,7 +63,7 @@ static inline u32 TMP_GetAnim(ANpcEntity & self)
     return self.anim_id;
 }
 
-EC bool IsChildScheduleOutsideFarmhouse(void const * context, GameTime const & time)
+EC bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, GameTime const & time)
 {
     ScheduleInfo const & info = gChildScheduleData.descriptor;
     Schedule const * schedule = info.schedules[info.select_schedule(context)];

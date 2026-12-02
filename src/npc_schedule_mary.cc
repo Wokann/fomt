@@ -1,9 +1,9 @@
 #include "npc_schedule_mary.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectMarySchedule(void const * context)
+extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     if (save.event_state.mary_and_gray_rival_wedding_routing_state)
         return 0;
 

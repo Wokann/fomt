@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectBasilSchedule(void const * context);
+extern "C" u32 SelectBasilSchedule(GameStateSaveImage const * context);
 
 struct BasilScheduleData
 {

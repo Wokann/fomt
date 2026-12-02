@@ -1,9 +1,9 @@
 #include "npc_schedule_kai.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectKaiSchedule(void const * context)
+extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *(GameStateSaveImage const *)context;
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

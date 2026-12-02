@@ -1,9 +1,9 @@
 #include "npc_schedule_rick.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectRickSchedule(void const * context)
+extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *(GameStateSaveImage const *)context;
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectCliffSchedule(void const * context);
+extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context);
 
 struct CliffScheduleData
 {

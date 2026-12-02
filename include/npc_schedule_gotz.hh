@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectGotzSchedule(void const * context);
+extern "C" u32 SelectGotzSchedule(GameStateSaveImage const * context);
 
 struct GotzScheduleData
 {

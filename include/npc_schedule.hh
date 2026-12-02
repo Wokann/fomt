@@ -47,9 +47,11 @@ struct Schedule
     ScheduleEntry const * time_entries;
 };
 
+struct GameStateSaveImage;
+
 struct ScheduleInfo
 {
-    u32 (*select_schedule)(void const * unk_arg_0);
+    u32 (*select_schedule)(GameStateSaveImage const * save);
     u32 num_schedules;
     Schedule const * const * schedules;
 };

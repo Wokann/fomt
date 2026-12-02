@@ -1,9 +1,9 @@
 #include "npc_schedule_manna.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectMannaSchedule(void const * context)
+extern "C" u32 SelectMannaSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

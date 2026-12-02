@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectElliSchedule(void const * context);
+extern "C" u32 SelectElliSchedule(GameStateSaveImage const * context);
 
 struct ElliScheduleData
 {

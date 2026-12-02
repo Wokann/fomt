@@ -1,9 +1,9 @@
 #include "npc_schedule_basil.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectBasilSchedule(void const * context)
+extern "C" u32 SelectBasilSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *(GameStateSaveImage const *)context;
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

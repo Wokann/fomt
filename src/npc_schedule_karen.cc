@@ -1,9 +1,9 @@
 #include "npc_schedule_karen.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectKarenSchedule(void const * context)
+extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     u32 rival_wedding = static_cast<u32>(save.event_state.rick_and_karen_rival_wedding_routing_state)
         | static_cast<u32>(save.event_state.popuri_and_kai_rival_wedding_routing_state);
     if (rival_wedding != 0)

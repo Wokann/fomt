@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectLilliaSchedule(void const * context);
+extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context);
 
 struct LilliaScheduleData
 {

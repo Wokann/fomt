@@ -1,9 +1,9 @@
 #include "npc_schedule_van.hh"
 #include "game_state.hh"
 
-extern "C" u32 IsVanWednesdayScheduleActive(void const * context)
+extern "C" u32 IsVanWednesdayScheduleActive(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & state = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & state = *context;
     GameDayDate date;
     DecodeGameDayDate(&date, &state.clock.calendar);
     u8 const weekday = date.weekday;

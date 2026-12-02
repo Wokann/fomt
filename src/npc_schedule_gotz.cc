@@ -1,9 +1,9 @@
 #include "npc_schedule_gotz.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectGotzSchedule(void const * context)
+extern "C" u32 SelectGotzSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     DecodeGameDayDate(&date, &save.clock.calendar);
     u8 season = date.season;

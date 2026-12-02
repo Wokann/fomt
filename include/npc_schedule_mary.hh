@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectMarySchedule(void const * context);
+extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context);
 
 struct MaryScheduleData
 {

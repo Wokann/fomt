@@ -1,9 +1,9 @@
 #include "npc_schedule_popuri.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectPopuriSchedule(void const * context)
+extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     if (save.event_state.popuri_and_kai_rival_wedding_routing_state)
         return 0;
 

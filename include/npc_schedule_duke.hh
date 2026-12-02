@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectDukeSchedule(void const * context);
+extern "C" u32 SelectDukeSchedule(GameStateSaveImage const * context);
 
 struct DukeScheduleData
 {

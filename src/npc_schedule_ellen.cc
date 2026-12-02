@@ -1,9 +1,9 @@
 #include "npc_schedule_ellen.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectEllenSchedule(void const * context)
+extern "C" u32 SelectEllenSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
     GameDayDate date;

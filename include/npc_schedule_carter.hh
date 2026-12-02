@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectCarterSchedule(void const * context);
+extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context);
 
 struct CarterScheduleData
 {

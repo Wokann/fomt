@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectMaySchedule(void const * context);
+extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context);
 
 struct MayScheduleData
 {

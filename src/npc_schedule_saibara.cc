@@ -2,9 +2,9 @@
 #include "game_state.hh"
 #include "saibara.hh"
 #include "game_state_types.hh"
-extern "C" u32 SelectSaibaraSchedule(void const * context)
+extern "C" u32 SelectSaibaraSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

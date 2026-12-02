@@ -1,9 +1,9 @@
 #include "npc_schedule_may.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectMaySchedule(void const * context)
+extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

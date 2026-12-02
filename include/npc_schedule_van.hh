@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 IsVanWednesdayScheduleActive(void const * context);
+extern "C" u32 IsVanWednesdayScheduleActive(GameStateSaveImage const * context);
 
 struct VanScheduleData
 {

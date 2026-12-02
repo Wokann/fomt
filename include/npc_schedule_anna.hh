@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectAnnaSchedule(void const * context);
+extern "C" u32 SelectAnnaSchedule(GameStateSaveImage const * context);
 
 struct AnnaScheduleData
 {

@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectGraySchedule(void const * context);
+extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context);
 
 struct GrayScheduleData
 {

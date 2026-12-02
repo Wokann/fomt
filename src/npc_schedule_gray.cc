@@ -1,9 +1,9 @@
 #include "npc_schedule_gray.hh"
 #include "game_state.hh"
 #include "bachelorette.hh"
-extern "C" u32 SelectGraySchedule(void const * context)
+extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

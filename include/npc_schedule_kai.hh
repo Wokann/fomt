@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectKaiSchedule(void const * context);
+extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context);
 
 struct KaiScheduleData
 {

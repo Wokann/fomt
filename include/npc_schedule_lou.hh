@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 IsLouSundayScheduleActive(void const * context);
+extern "C" u32 IsLouSundayScheduleActive(GameStateSaveImage const * context);
 
 struct LouScheduleData
 {

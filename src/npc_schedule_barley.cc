@@ -1,9 +1,9 @@
 #include "npc_schedule_barley.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectBarleySchedule(void const * context)
+extern "C" u32 SelectBarleySchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *(GameStateSaveImage const *)context;
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;

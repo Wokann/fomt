@@ -1,9 +1,9 @@
 #include "npc_schedule_cliff.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectCliffSchedule(void const * context)
+extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
         return 0;
 

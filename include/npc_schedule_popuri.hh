@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectPopuriSchedule(void const * context);
+extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context);
 
 struct PopuriScheduleData
 {

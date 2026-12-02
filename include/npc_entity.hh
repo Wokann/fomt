@@ -242,7 +242,7 @@ struct ChildNpcActor : ANpcEntity {
 EXTERN_C
 
 // Test whether the selected schedule's current path starts outside the farmhouse.
-bool IsChildScheduleOutsideFarmhouse(void const * context, GameTime const & time);
+bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, GameTime const & time);
 
 // Advance the active schedule path, including waiting and collision checks.
 void AdvanceNpcPath(ANpcEntity & self);

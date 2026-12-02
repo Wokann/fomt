@@ -1,9 +1,9 @@
 #include "npc_schedule_child.hh"
 #include "game_state.hh"
 
-extern "C" u32 SelectChildSchedule(void const * context)
+extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *static_cast<GameStateSaveImage const *>(context);
+    GameStateSaveImage const & save = *context;
     NpcCollection const & characters = save.npcs;
     Child const * child = characters.GetChild();
     if (child != nullptr) {

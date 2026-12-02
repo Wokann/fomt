@@ -3,7 +3,7 @@
 
 #include "npc_schedule.hh"
 
-extern "C" u32 SelectBarleySchedule(void const * context);
+extern "C" u32 SelectBarleySchedule(GameStateSaveImage const * context);
 
 struct BarleyScheduleData
 {

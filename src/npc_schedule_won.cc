@@ -2,9 +2,9 @@
 #include "game_state.hh"
 #include <algorithm>
 
-extern "C" u32 SelectWonSchedule(void const * context)
+extern "C" u32 SelectWonSchedule(GameStateSaveImage const * context)
 {
-    GameStateSaveImage const & save = *(GameStateSaveImage const *)context;
+    GameStateSaveImage const & save = *context;
     GameDayDate date;
     u8 season;
     u8 day;
