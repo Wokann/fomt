@@ -38150,74 +38150,22 @@ void PlayerSpriteController::SetItemResource(u32 index)
     held_actor_sprite.SetResource(entity->GetGameObject()->vfunc_64(), index);
 }
 
-#if defined(REGION_JP)
-asm_unified(
-    "    .align 2, 0\n"
-    "    .global GetSelectedAnimal__C11PlayerActor\n"
-    "    .thumb_func\n"
-    "GetSelectedAnimal__C11PlayerActor:\n"
-    "    push {lr}\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, #0xb2\n"
-    "    ldrb r3, [r0]\n"
-    "    movs r1, #0\n"
-    "    adds r0, r3, #0\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #0x1a\n"
-    "    bhi .Ljp_08031D48\n"
-    "    movs r1, #1\n"
-    ".Ljp_08031D48:\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_08031D50\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_08031D5C\n"
-    ".Ljp_08031D50:\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    ".Ljp_08031D5C:\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-asm_unified(
-    "    .align 2, 0\n"
-    "    .global GetSelectedAnimal__C11PlayerActor\n"
-    "    .thumb_func\n"
-    "GetSelectedAnimal__C11PlayerActor:\n"
-    "    push {lr}\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, #0xb2\n"
-    "    ldrb r3, [r0]\n"
-    "    movs r1, #0\n"
-    "    adds r0, r3, #0\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #0x1a\n"
-    "    bhi .L08031FB4\n"
-    "    movs r1, #1\n"
-    ".L08031FB4:\n"
-    "    cmp r1, #0\n"
-    "    bne .L08031FBC\n"
-    "    movs r0, #0\n"
-    "    b .L08031FC8\n"
-    ".L08031FBC:\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    ".L08031FC8:\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
-#endif
-u32 PlayerActor::IsActionTargetEntityId(u32 entity_id) const
+static inline u8 IsAnimalEntitySlot(u32 entity_id)
 {
     return entity_id - ENTITY_FARM_DOG <= ENTITY_BARN_ANIMAL_SLOT_16 - ENTITY_FARM_DOG;
+}
+
+AnimalActor * PlayerActor::GetSelectedAnimal() const
+{
+    u32 entity_id = selected_animal_entity_id;
+    if (IsAnimalEntitySlot(entity_id))
+        return static_cast<AnimalActor *>(GetGameObject()->GetEntity(entity_id));
+    return nullptr;
+}
+
+u32 PlayerActor::IsActionTargetEntityId(u32 entity_id) const
+{
+    return IsAnimalEntitySlot(entity_id);
 }
 
 void PlayerActor::OrientOffset(PlayerOffset & offset, i32 facing) const
