@@ -20,8 +20,9 @@ struct SmartPtr
 
     SmartPtr & operator=(T * ptr)
     {
-        if (ptr != inner)
-            delete inner;
+        T * previous = inner;
+        if (ptr != previous)
+            delete previous;
         inner = ptr;
         return *this;
     }

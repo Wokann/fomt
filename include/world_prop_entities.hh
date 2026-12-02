@@ -5,6 +5,7 @@
 #include "scene_sprite_indexed.hh"
 #include "scene_sprite_group.hh"
 #include "more_items.hh"
+#include "utility/container_algorithms.hh"
 
 struct GameEventState;
 
@@ -82,14 +83,11 @@ struct EntityStarSparkles {
         return reinterpret_cast<GameSceneIndexedSprite *>(
             &storage[count * (sizeof(GameSceneIndexedSprite) / sizeof(u32))]);
     }
+    inline EntityStarSparkles(GameObject * world);
+    inline void Push(GameSceneIndexedSprite const & sprite);
     ~EntityStarSparkles()
     {
-        GameSceneIndexedSprite * last = End();
-        GameSceneIndexedSprite * first = Data();
-        while (first != last) {
-            first->~GameSceneIndexedSprite();
-            ++first;
-        }
+        destroy_ptrs(Data(), End());
     }
 };
 
