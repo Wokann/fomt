@@ -6624,163 +6624,47 @@ asm_unified(
     ".L0801B490: .word 0x00001038\n"
     ".L0801B494: .word 0x0000214C\n"
     "\n"
-    "    thumb_func_start FindNearestOverlappingWorldEntitySlot\n"
-    "FindNearestOverlappingWorldEntitySlot:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x14\n"
-    "    adds r7, r1, #0\n"
-    "    mov sb, r2\n"
-    "    movs r1, #0x64\n"
-    "    str r1, [sp, #8]\n"
-    "    movs r2, #1\n"
-    "    str r2, [sp, #0xc]\n"
-    "    adds r3, r0, #0\n"
-    "    adds r3, #8\n"
-    "    str r3, [sp, #0x10]\n"
-    "    mov r8, sp\n"
-    "    adds r0, #0xc\n"
-    "    mov sl, r0\n"
-    ".LentitySearch_loop:\n"
-    "    mov r4, sl\n"
-    "    ldr r5, [r4]\n"
-    "    cmp r5, #0\n"
-    "    beq .LentitySearch_next\n"
-    "    ldrh r0, [r7]\n"
-    "    lsls r0, r0, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    ldrh r1, [r5, #4]\n"
-    "    cmp r0, r1\n"
-    "    bne .LentitySearch_next\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r0, sp\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    mov r3, sb\n"
-    "    movs r4, #0\n"
-    "    ldrsh r2, [r3, r4]\n"
-    "    mov r1, r8\n"
-    "    movs r3, #4\n"
-    "    ldrsh r0, [r1, r3]\n"
-    "    subs r2, r2, r0\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r1, r4]\n"
-    "    mov r3, sb\n"
-    "    movs r4, #4\n"
-    "    ldrsh r1, [r3, r4]\n"
-    "    subs r0, r0, r1\n"
-    "    ands r2, r0\n"
-    "    movs r1, #2\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    mov r3, r8\n"
-    "    movs r4, #6\n"
-    "    ldrsh r1, [r3, r4]\n"
-    "    subs r0, r0, r1\n"
-    "    ands r2, r0\n"
-    "    movs r1, #2\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    mov r3, sb\n"
-    "    movs r4, #6\n"
-    "    ldrsh r1, [r3, r4]\n"
-    "    subs r0, r0, r1\n"
-    "    ands r2, r0\n"
-    "    cmp r2, #0\n"
-    "    bge .LentitySearch_next\n"
-    "    ldr r0, [sp, #8]\n"
-    "    cmp r0, #0x64\n"
-    "    beq .LentitySearch_set_best\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, [sp, #0x10]\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r4, [r0]\n"
-    "    movs r3, #0xa\n"
-    "    ldrsh r2, [r4, r3]\n"
-    "    ldrb r1, [r7, #1]\n"
-    "    lsrs r1, r1, #2\n"
-    "    ldrh r0, [r7, #2]\n"
-    "    ldr r3, .LentitySearch_mask\n"
-    "    mov ip, r3\n"
-    "    ands r0, r3\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r6, r0, #0x10\n"
-    "    subs r3, r2, r6\n"
-    "    cmp r3, #0\n"
-    "    bge .LentitySearch_x_positive\n"
-    "    negs r3, r3\n"
-    ".LentitySearch_x_positive:\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r2, [r4, r0]\n"
-    "    ldrb r1, [r7, #3]\n"
-    "    lsrs r1, r1, #2\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    mov r4, ip\n"
-    "    ands r0, r4\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r4, r0, #0x10\n"
-    "    subs r1, r2, r4\n"
-    "    cmp r1, #0\n"
-    "    bge .LentitySearch_y_positive\n"
-    "    negs r1, r1\n"
-    ".LentitySearch_y_positive:\n"
-    "    adds r0, r3, #0\n"
-    "    muls r0, r3\n"
-    "    adds r2, r1, #0\n"
-    "    muls r2, r1\n"
-    "    adds r1, r2, #0\n"
-    "    adds r2, r0, r1\n"
-    "    movs r3, #0xa\n"
-    "    ldrsh r0, [r5, r3]\n"
-    "    subs r3, r0, r6\n"
-    "    cmp r3, #0\n"
-    "    bge .LentitySearch_candidate_x_positive\n"
-    "    negs r3, r3\n"
-    ".LentitySearch_candidate_x_positive:\n"
-    "    movs r1, #0xe\n"
-    "    ldrsh r0, [r5, r1]\n"
-    "    subs r1, r0, r4\n"
-    "    cmp r1, #0\n"
-    "    bge .LentitySearch_candidate_y_positive\n"
-    "    negs r1, r1\n"
-    ".LentitySearch_candidate_y_positive:\n"
-    "    adds r0, r3, #0\n"
-    "    muls r0, r3\n"
-    "    adds r3, r1, #0\n"
-    "    muls r3, r1\n"
-    "    adds r1, r3, #0\n"
-    "    adds r0, r0, r1\n"
-    "    cmp r2, r0\n"
-    "    blt .LentitySearch_next\n"
-    ".LentitySearch_set_best:\n"
-    "    ldr r4, [sp, #0xc]\n"
-    "    str r4, [sp, #8]\n"
-    ".LentitySearch_next:\n"
-    "    movs r0, #4\n"
-    "    add sl, r0\n"
-    "    ldr r1, [sp, #0xc]\n"
-    "    adds r1, #1\n"
-    "    str r1, [sp, #0xc]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LentitySearch_loop\n"
-    "    ldr r0, [sp, #8]\n"
-    "    add sp, #0x14\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    ".LentitySearch_mask: .word 0x000003FF\n"
 );
+
+
+u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds)
+{
+    u32 nearest = ARRAY_COUNT(data.entities);
+    u32 id = 1;
+    AEntity ** entities = data.entities;
+    // Reuse the same return storage for every entity box.
+    Box result;
+    Box const & box = result;
+    AEntity ** slot = entities;
+    std::advance(slot, id);
+    do {
+        AEntity * entity = *slot;
+        if (entity == nullptr || location.GetMap() != entity->GetMap())
+            continue;
+        new (&result) Box(entity->GetBox());
+        if (((bounds.x1 - box.x2) & (box.x1 - bounds.x2)
+            & (bounds.y1 - box.y2) & (box.y1 - bounds.y2)) >= 0)
+            continue;
+        if (nearest != ARRAY_COUNT(data.entities)) {
+            AEntity ** previous_slot = entities;
+            std::advance(previous_slot, nearest);
+            AEntity * previous = *previous_slot;
+            i32 previous_x = previous->GetQ16X() >> 16;
+            i32 x = location.GetX();
+            i32 dx = abs(previous_x - x);
+            i32 previous_y = previous->GetQ16Y() >> 16;
+            i32 y = location.GetY();
+            i32 dy = abs(previous_y - y);
+            i32 previous_distance = dx * dx + dy * dy;
+            dx = abs((entity->GetQ16X() >> 16) - x);
+            dy = abs((entity->GetQ16Y() >> 16) - y);
+            if (previous_distance < dx * dx + dy * dy)
+                continue;
+        }
+        nearest = id;
+    } while (++slot, ++id < ARRAY_COUNT(data.entities));
+    return nearest;
+}
 
 
 u32 GameSceneWorld::vfunc_48(i32 kind)

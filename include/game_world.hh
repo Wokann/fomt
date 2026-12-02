@@ -174,7 +174,7 @@ struct GameSceneWorld : GameObject {
     // Separate native bridges dispatch to the non-const and const GetEntity slots.
     virtual AEntity * vfunc_12C(u32 id) asm("GetWorldEntity");
     virtual AEntity * vfunc_130(u32 id) asm("GetWorldEntityConst");
-    virtual u32 vfunc_134(Location const & location, Box const & bounds) asm("FindNearestOverlappingWorldEntitySlot");
+    virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) asm("FindNearestOverlappingWorldEntitySlot");
     virtual void vfunc_138() asm("func_0801E084");
     // Write the pending marker and its still-unknown accompanying byte.
     virtual void SetPendingUnknownValue(u8 value) asm("SetWorldPendingUnknownValue");

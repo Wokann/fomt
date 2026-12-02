@@ -125,7 +125,7 @@ struct GameObject : GameObjectBase
     virtual void ResumeUpdates() = 0;
     virtual AEntity * vfunc_12C(u32 id) = 0;
     virtual AEntity * vfunc_130(u32 id) = 0;
-    virtual u32 vfunc_134(Location const & location, Box const & bounds) = 0;
+    virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) = 0;
     virtual void vfunc_138() = 0;
     // Sets a pending marker and one unknown byte in the native world.
     virtual void SetPendingUnknownValue(u8 value) = 0;

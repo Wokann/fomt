@@ -14,6 +14,8 @@ struct Box
     /* +00 */ i16 x1, y1;
     /* +04 */ i16 x2, y2;
 
+    Box() {}
+
     Box(u32 x, u32 y)
         : x1(x), y1(y), x2(x), y2(y)
     {
