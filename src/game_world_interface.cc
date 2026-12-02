@@ -47,12 +47,12 @@ EC IndexedResourceArchive * GetWorldMapSpriteArchive(GameSceneWorld & world)
 
 EC IndexedResourceArchive * func_0801FC24(GameSceneWorld & world)
 {
-    return &world.data.unk_ED0;
+    return &world.data.rain_archive;
 }
 
 EC IndexedResourceArchive * func_0801FC30(GameSceneWorld & world)
 {
-    return &world.data.unk_EA0;
+    return &world.data.snow_archive;
 }
 
 IndexedResourceArchive * GameSceneWorld::vfunc_6C()

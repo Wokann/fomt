@@ -1322,12 +1322,12 @@ extern "C" IndexedResourceArchive * func_080ADA18(FarmingTutorialWorld * world)
 
 extern "C" IndexedResourceArchive * func_080ADA24(FarmingTutorialWorld * world)
 {
-    return &world->data.unk_ED0;
+    return &world->data.rain_archive;
 }
 
 extern "C" IndexedResourceArchive * func_080ADA30(FarmingTutorialWorld * world)
 {
-    return &world->data.unk_EA0;
+    return &world->data.snow_archive;
 }
 
 IndexedResourceArchive * FarmingTutorialWorld::vfunc_6C()

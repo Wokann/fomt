@@ -118,8 +118,8 @@ struct GameSceneWorldData {
     IndexedResourceArchive unk_E10;
     IndexedResourceArchive unk_E40;
     IndexedResourceArchive unk_E70;
-    IndexedResourceArchive unk_EA0;
-    IndexedResourceArchive unk_ED0;
+    IndexedResourceArchive snow_archive;
+    IndexedResourceArchive rain_archive;
     IndexedResourceArchive unk_F00;
     IndexedResourceArchive unk_F30;
     IndexedResourceArchive unk_F60;
