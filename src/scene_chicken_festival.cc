@@ -2634,7 +2634,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         {
             core->music_players[2].Start(166);
             ResolveIndexedResourceHandle(core->handles_91C[1].value, 2);
-            core->slots[1].effect_active = 1;
+            core->slots[1].presentation.effect_active = 1;
         }
         if (core->unk_B3B[0] <= 59)
         {
@@ -2653,7 +2653,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         else
         {
-            core->slots[1].effect_active = 0;
+            core->slots[1].presentation.effect_active = 0;
             core->slots[0].state = 0;
             core->slots[1].state = 0;
             core->unk_B3B[0] = 180;
@@ -2796,7 +2796,7 @@ extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * c
         core->slots[i].unk_29 = 1;
         core->slots[i].state = 2;
         core->slots[i].cached_state = 2;
-        core->slots[i].effect_active = 0;
+        core->slots[i].presentation.effect_active = 0;
     }
     core->slots[0].direction = 3;
     core->slots[0].cached_direction = 3;
@@ -6630,107 +6630,46 @@ asm_unified(
     "bx r0\n"
     ".align 2, 0\n"
     "\n"
-    "thumb_func_start SelectRoundOpponent__27ChickenFestivalMinigameCore\n"
-    "SelectRoundOpponent__27ChickenFestivalMinigameCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "adds r6, r0, #0\n"
-    "movs r5, #0\n"
-    "movs r1, #0\n"
-    "adds r3, r6, #0\n"
-    "adds r3, #0x9e\n"
-    "movs r4, #0\n"
-    "adds r2, r6, #0\n"
-    "adds r2, #0xde\n"
-    "adds r7, r3, #0\n"
-    "mov r8, r2\n"
-    ".Lchicken_festival_3906:\n"
-    "adds r0, r3, r1\n"
-    "strb r4, [r0]\n"
-    "adds r0, r2, r1\n"
-    "strb r4, [r0]\n"
-    "adds r1, #1\n"
-    "cmp r1, #0xd\n"
-    "ble .Lchicken_festival_3906\n"
-    "ldr r0, .Lchicken_festival_3934\n"
-    "adds r1, r6, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strcpy\n"
-    "ldr r1, .Lchicken_festival_3938\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .Lchicken_festival_3958\n"
-    "cmp r0, #1\n"
-    "bgt .Lchicken_festival_393c\n"
-    "cmp r0, #0\n"
-    "beq .Lchicken_festival_3942\n"
-    "b .Lchicken_festival_3982\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_3934: .word 0xb1c\n"
-    ".Lchicken_festival_3938: .word 0xb18\n"
-    ".Lchicken_festival_393c:\n"
-    "cmp r0, #2\n"
-    "beq .Lchicken_festival_3970\n"
-    "b .Lchicken_festival_3982\n"
-    ".Lchicken_festival_3942:\n"
-    "movs r4, #6\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_3954\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r5, r0, #0x10\n"
-    "b .Lchicken_festival_3982\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_3954: .word 0xffff\n"
-    ".Lchicken_festival_3958:\n"
-    "movs r4, #7\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_396c\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r5, r0, #0x10\n"
-    "adds r5, #6\n"
-    "b .Lchicken_festival_3982\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_396c: .word 0xffff\n"
-    ".Lchicken_festival_3970:\n"
-    "movs r4, #7\n"
-    "bl rand\n"
-    "ldr r1, .Lchicken_festival_39ac\n"
-    "ands r1, r0\n"
-    "adds r0, r1, #0\n"
-    "muls r0, r4, r0\n"
-    "lsrs r5, r0, #0x10\n"
-    "adds r5, #0xd\n"
-    ".Lchicken_festival_3982:\n"
-    "ldr r2, .Lchicken_festival_39b0\n"
-    "adds r1, r6, r2\n"
-    "adds r2, #0x25\n"
-    "adds r0, r6, r2\n"
-    "ldr r1, [r1]\n"
-    "adds r0, r0, r1\n"
-    "strb r5, [r0]\n"
-    "movs r0, #0xd\n"
-    "adds r1, r5, #0\n"
-    "muls r1, r0, r1\n"
-    "ldr r0, .Lchicken_festival_39b4\n"
-    "adds r1, r1, r0\n"
-    "mov r0, r8\n"
-    "bl strcpy\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lchicken_festival_39ac: .word 0xffff\n"
-    ".Lchicken_festival_39b0: .word 0xb18\n"
-    ".Lchicken_festival_39b4: .word gText_ChickenFestival_ContestantNames\n"
-    "\n"
+);
+
+static inline u32 RandomChickenFestivalChoice(u32 limit)
+{
+    u32 sample = static_cast<u32>(rand()) & 0xFFFF;
+    return (sample * limit) >> 16;
+}
+
+void ChickenFestivalMinigameCore::SelectRoundOpponent()
+{
+    u32 choice = 0;
+    i32 index = 0;
+    char * player = reinterpret_cast<char *>(&slots[0].presentation);
+    char empty_byte = 0;
+    char * opponent = reinterpret_cast<char *>(&slots[1].presentation);
+    char * player_name = slots[0].presentation.name;
+    char * opponent_name = slots[1].presentation.name;
+    for (; index < static_cast<i32>(sizeof(ChickenFestivalSlotPresentation)); ++index) {
+        player[index] = empty_byte;
+        opponent[index] = empty_byte;
+    }
+    strcpy(player_name, unk_B1C.name);
+    switch (round_index) {
+    case 0:
+        choice = RandomChickenFestivalChoice(6);
+        break;
+    case 1:
+        choice = RandomChickenFestivalChoice(7);
+        choice += 6;
+        break;
+    case 2:
+        choice = RandomChickenFestivalChoice(7);
+        choice += 13;
+        break;
+    }
+    opponent_indices[round_index] = choice;
+    strcpy(opponent_name, gText_ChickenFestival_ContestantNames[choice]);
+}
+
+asm_unified(
     "thumb_func_start UpdateUnkPhase2__27ChickenFestivalMinigameCore\n"
     "UpdateUnkPhase2__27ChickenFestivalMinigameCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -9039,9 +8978,9 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
 
     winner_message[0] = '\0';
     if (static_cast<i32>(slots[1].unk_18) < 0)
-        winner_message += slots[0].name;
+        winner_message += slots[0].presentation.name;
     else
-        winner_message += slots[1].name;
+        winner_message += slots[1].presentation.name;
 
     enum { WINNER_MESSAGE_DELAY = 180 };
     i32 resume_timer = WINNER_MESSAGE_DELAY + 1;
@@ -9825,7 +9764,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
         {
             func_080B97FC(core, index);
             ResolveIndexedResourceHandle(core->handles_91C[target_index].Get(), 2);
-            core->slots[target_index].effect_active = 1;
+            core->slots[target_index].presentation.effect_active = 1;
             core->slots[index].unk_2F = 1;
             core->slots[index].unk_2C[1] = 0;
             core->slots[index].unk_2C[2] = 1;
@@ -9938,24 +9877,24 @@ extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore * core)
         if (roll < 90) {
             core->slots[0].flags = 3;
             ResolveIndexedResourceHandle(core->handles_91C[1].value, 2);
-            core->slots[1].effect_active = 1;
+            core->slots[1].presentation.effect_active = 1;
             core->slots[1].flags = 5;
         } else {
             core->slots[0].flags = 5;
             ResolveIndexedResourceHandle(core->handles_91C[0].value, 2);
-            core->slots[0].effect_active = 1;
+            core->slots[0].presentation.effect_active = 1;
             core->slots[1].flags = 3;
         }
     } else {
         if (roll >= 90) {
             core->slots[0].flags = 3;
             ResolveIndexedResourceHandle(core->handles_91C[1].value, 2);
-            core->slots[1].effect_active = 1;
+            core->slots[1].presentation.effect_active = 1;
             core->slots[1].flags = 5;
         } else {
             core->slots[0].flags = 5;
             ResolveIndexedResourceHandle(core->handles_91C[0].value, 2);
-            core->slots[0].effect_active = 1;
+            core->slots[0].presentation.effect_active = 1;
             core->slots[1].flags = 3;
         }
     }
@@ -10057,7 +9996,7 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
                 core->slots[index].direction = core->slots[other].direction;
             core->slots[index].state = 1;
         } else {
-            core->slots[index].effect_active = 0;
+            core->slots[index].presentation.effect_active = 0;
             ResetChickenFestivalParticipantAction(core, index);
         }
         break;
@@ -10070,7 +10009,7 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
             core->slots[index].movement_step = core->unk_B68;
             core->slots[index].state = 1;
         } else {
-            core->slots[index].effect_active = 0;
+            core->slots[index].presentation.effect_active = 0;
             ResetChickenFestivalParticipantAction(core, index);
         }
         break;

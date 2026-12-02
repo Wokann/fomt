@@ -60,6 +60,11 @@ struct ChickenFestivalEntrant {
 };
 
 
+struct PACKED ChickenFestivalSlotPresentation {
+    char name[13];
+    u8 effect_active;
+};
+
 // Per-slot record of the minigame's 0x40-byte stride array at +0x6C.
 // Offsets proven by SetSlotState2 (+0x00 state, +0x08 direction) and
 // func_080B97FC (+0x14 flags, seen at +0x80 for slot 0 and +0xC0 for slot 1).
@@ -94,8 +99,7 @@ struct ChickenFestivalSlot {
     u8 unk_2F;                    /* +0x2F */
     u8 unk_30;                    /* +0x30 */
     u8 unk_31;                    /* +0x31 */
-    char name[13];                /* +0x32 */
-    u8 effect_active;             /* +0x3F */
+    ChickenFestivalSlotPresentation presentation; /* +0x32 */
 };
 
 extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot *);
