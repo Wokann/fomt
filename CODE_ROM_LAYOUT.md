@@ -34197,7 +34197,7 @@ JP 与 DE 在其中一项构造字段使用立即数 `8`，US 与 EU 使用 `10`
 DE 的完整构建、SHA-1 与基准 ROM 逐字节校验均已通过。
 
 JP `0x080CCD44`–`0x080CE863` 的十个可直接映射代码范围也已批量提升：
-`func_080CD534`、`func_080CDA44`、`func_080CDC00`、`func_080CDCD0`、
+`func_080CD534`、`func_080CDA44`、`func_080CDC00`、`GameSceneMenuCursorData::MoveRight`、
 `func_080CDD7C`、`func_080CE184`、`func_080CE3DC`、`func_080CEC84`、
 `func_080CECD0` 与 `func_080CF050`。其中 `func_080CDD7C` 的物理范围原本还包含一个
 未命名的连续 Thumb 入口，现以其真实 JP 位置 `func_080CD5BC` 表示并写成显式指令；没有保留

@@ -706,7 +706,7 @@ void ToolChestSceneCore::Run()
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
             {
-                func_080CDCD0(cursor.value);
+                cursor.value->MoveRight();
                 music.Start(0xCB);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))

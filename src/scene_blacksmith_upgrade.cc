@@ -707,7 +707,7 @@ asm_unified(
     "beq .Lblacksmith_upgrade_9_0370\n"
     "ldr r2, [sp, #0x60]\n"
     "ldr r0, [r2]\n"
-    "bl func_080CDCD0\n"
+    "bl MoveRight__23GameSceneMenuCursorData\n"
     "b .Lblacksmith_upgrade_9_03b8\n"
     ".Lblacksmith_upgrade_9_0370:\n"
     "adds r0, r7, #0\n"

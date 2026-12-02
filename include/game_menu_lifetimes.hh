@@ -109,6 +109,7 @@ struct GameSceneMenuCursorData {
     i32 MoveUp();
     i32 MoveDown();
     i32 MoveLeft();
+    i32 MoveRight();
     i32 SwitchPanel();
     void SetSelection(i32);
 

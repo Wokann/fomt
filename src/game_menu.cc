@@ -650,8 +650,8 @@ i32 GameSceneMenuCursorData::MoveLeft()
 
 asm_unified(
     ".text\n"
-    "thumb_func_start func_080CDCD0\n"
-    "func_080CDCD0:\n"
+    "thumb_func_start MoveRight__23GameSceneMenuCursorData\n"
+    "MoveRight__23GameSceneMenuCursorData:\n"
     ".align 2, 0\n"
     "push {r4, r5, r6, r7, lr}\n"
     "adds r5, r0, #0\n"
