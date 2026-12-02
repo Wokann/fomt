@@ -538,134 +538,44 @@ void DogBallEntity::SetCarriedPosition(i32 x_q16, i32 y_q16, u32 dog_animation, 
     UpdateCarriedAnimation(dog_animation, direction);
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdateCarriedAnimation__13DogBallEntityUiUi\n"
-    "UpdateCarriedAnimation__13DogBallEntityUiUi:\n"
-    "    push\t{r4, r5, r6, lr}\n"
-    "    adds\tr5, r0, #0\n"
-    "    movs\tr3, #21\n"
-    "    ldr r4, .Lus_080383B4\n"
-    "    adds\tr0, r1, r4\n"
-    "    cmp\tr0, #61\t@ 0x3d\n"
-    "    bls .Lus_080383A8\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080383A8:\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Lus_080383B8\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    "    .align 2, 0\n"
-    ".Lus_080383B4: .word 0xFFFFFCC8\n"
-    ".Lus_080383B8: .word .Lus_080383BC\n"
-    ".Lus_080383BC: .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384B4\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384B8\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384BC\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384C0\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384C4\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384CA\n"
-    "    .word .Lus_080384C8\n"
-    ".Lus_080384B4:\n"
-    "    movs r3, #0x19\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080384B8:\n"
-    "    movs r3, #0x1d\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080384BC:\n"
-    "    movs r3, #0x21\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080384C0:\n"
-    "    movs r3, #0x25\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080384C4:\n"
-    "    movs r3, #0x29\n"
-    "    b .Lus_080384CA\n"
-    ".Lus_080384C8:\n"
-    "    movs r3, #0x2d\n"
-    ".Lus_080384CA:\n"
-    "    adds\tr1, r3, r2\n"
-    "    adds\tr6, r1, #0\n"
-    "    ldrh\tr0, [r5, #40]\t@ 0x28\n"
-    "    cmp\tr1, r0\n"
-    "    beq .Lus_080384F6\n"
-    "    ldr\tr4, [r5, #16]\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Lus_080384F4\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr0, #48\t@ 0x30\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr0, #68\t@ 0x44\n"
-    "    movs\tr2, #0\n"
-    "    movs\tr1, #1\n"
-    "    strb\tr1, [r0, #0]\n"
-    "    adds\tr0, #2\n"
-    "    strb\tr2, [r0, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr1, [r0, #0]\n"
-    ".Lus_080384F4:\n"
-    "    strh\tr6, [r5, #40]\t@ 0x28\n"
-    ".Lus_080384F6:\n"
-    "    pop\t{r4, r5, r6}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-);
+static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 direction)
+{
+    u32 base = 21;
+    switch (dog_animation) {
+    case ANIMATION_FARM_DOG_IDLE:
+        break;
+    case ANIMATION_FARM_DOG_WALK:
+        base = 25;
+        break;
+    case ANIMATION_ID_0832:
+        base = 29;
+        break;
+    case ANIMATION_ID_0836:
+        base = 33;
+        break;
+    case ANIMATION_ID_0840:
+        base = 37;
+        break;
+    case ANIMATION_ID_0844:
+        base = 41;
+        break;
+    case ANIMATION_ID_0885:
+        base = 45;
+        break;
+    }
+    return base + direction;
+}
+
+void DogBallEntity::UpdateCarriedAnimation(u32 dog_animation, u32 direction)
+{
+    u32 next = GetDogBallCarriedAnimationIndex(dog_animation, direction);
+    if (next != animation) {
+        DogBallVisualController * visual = static_cast<DogBallVisualController *>(unk_10.Get());
+        if (visual != nullptr)
+            visual->sprite.SetAnimation(next);
+        animation = next;
+    }
+}
 
 void DogBallEntity::StopBeingCarried()
 {
