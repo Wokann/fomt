@@ -11774,261 +11774,128 @@ asm_unified(
 );
 
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start RepositionBlockedFarmHouseEntities\n"
-    "RepositionBlockedFarmHouseEntities:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x18\n"
-    "    adds r7, r0, #0\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    cmp r0, #0x2a\n"
-    "    beq .L0801E6B0\n"
-    "    cmp r0, #0x2a\n"
-    "    bgt .L0801E69C\n"
-    "    cmp r0, #0x29\n"
-    "    beq .L0801E6A2\n"
-    "    b .L0801E8F6\n"
-    ".L0801E69C:\n"
-    "    cmp r0, #0x2b\n"
-    "    beq .L0801E6B8\n"
-    "    b .L0801E8F6\n"
-    ".L0801E6A2:\n"
-    "    ldr r1, .L0801E6AC @ =gFarmHouseOriginalRelocationPositions\n"
-    "    str r1, [sp, #0x14]\n"
-    "    movs r1, #5\n"
-    "    b .L0801E6BE\n"
-    "    .align 2, 0\n"
-    ".L0801E6AC: .word gFarmHouseOriginalRelocationPositions\n"
-    ".L0801E6B0:\n"
-    "    ldr r1, .L0801E6B4 @ =gFarmHouseFirstExtensionRelocationPositions\n"
-    "    b .L0801E6BA\n"
-    "    .align 2, 0\n"
-    ".L0801E6B4: .word gFarmHouseFirstExtensionRelocationPositions\n"
-    ".L0801E6B8:\n"
-    "    ldr r1, .L0801E70C @ =gFarmHouseSecondExtensionRelocationPositions\n"
-    ".L0801E6BA:\n"
-    "    str r1, [sp, #0x14]\n"
-    "    movs r1, #6\n"
-    ".L0801E6BE:\n"
-    "    mov sl, r1\n"
-    "    bl GetMapData\n"
-    "    ldrh r5, [r0, #0x20]\n"
-    "    ldrh r6, [r0, #0x22]\n"
-    "    ldr r4, [r7, #4]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    bl GetMapData\n"
-    "    movs r2, #0\n"
-    "    ldr r0, [r4, #0x2c]\n"
-    "    mov r1, sp\n"
-    "    str r0, [sp]\n"
-    "    str r2, [sp, #4]\n"
-    "    strh r5, [r1, #8]\n"
-    "    strh r6, [r1, #0xa]\n"
-    "    mov r8, r2\n"
-    ".L0801E6E0:\n"
-    "    mov r6, r8\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r7, #0\n"
-    "    mov r1, r8\n"
-    "    bl _call_via_r2\n"
-    "    adds r5, r0, #0\n"
-    "    cmp r5, #0\n"
-    "    bne .L0801E6F6\n"
-    "    b .L0801E8EA\n"
-    ".L0801E6F6:\n"
-    "    movs r0, #0\n"
-    "    mov sb, r0\n"
-    "    mov r0, r8\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #(.LcheckFarmHouseCollision - .LfarmHouseCollisionCases) / 4 - 1\n"
-    "    bhi .L0801E7DE\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .L0801E710 @ =.LfarmHouseCollisionCases\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L0801E70C: .word gFarmHouseSecondExtensionRelocationPositions\n"
-    ".L0801E710: .word .LfarmHouseCollisionCases\n"
-    ".LfarmHouseCollisionCases: @ jump table\n"
-    "    .word .LcheckFarmHouseCollision @ case 0\n"
-    "    .word .L0801E7DE @ case 1\n"
-    "    .word .L0801E7DE @ case 2\n"
-    "    .word .LcheckFarmHouseCollision @ case 3\n"
-    "    .word .LcheckFarmHouseCollision @ case 4\n"
-    "    .word .LcheckFarmHouseCollision @ case 5\n"
-    "    .word .LcheckFarmHouseCollision @ case 6\n"
-    "    .word .LcheckFarmHouseCollision @ case 7\n"
-    "    .word .LcheckFarmHouseCollision @ case 8\n"
-    "    .word .LcheckFarmHouseCollision @ case 9\n"
-    "    .word .LcheckFarmHouseCollision @ case 10\n"
-    "    .word .L0801E7DE @ case 11\n"
-    "    .word .L0801E7DE @ case 12\n"
-    "    .word .L0801E7DE @ case 13\n"
-    "    .word .L0801E7DE @ case 14\n"
-    "    .word .L0801E7DE @ case 15\n"
-    "    .word .L0801E7DE @ case 16\n"
-    "    .word .L0801E7DE @ case 17\n"
-    "    .word .L0801E7DE @ case 18\n"
-    "    .word .L0801E7DE @ case 19\n"
-    "    .word .L0801E7DE @ case 20\n"
-    "    .word .L0801E7DE @ case 21\n"
-    "    .word .L0801E7DE @ case 22\n"
-    "    .word .L0801E7DE @ case 23\n"
-    "    .word .L0801E7DE @ case 24\n"
-    "    .word .L0801E7DE @ case 25\n"
-    "    .word .L0801E7DE @ case 26\n"
-    "    .word .L0801E7DE @ case 27\n"
-    "    .word .L0801E7DE @ case 28\n"
-    "    .word .L0801E7DE @ case 29\n"
-    "    .word .L0801E7DE @ case 30\n"
-    "    .word .LcheckFarmHouseCollision @ case 31\n"
-    "    .word .LcheckFarmHouseCollision @ case 32\n"
-    "    .word .LcheckFarmHouseCollision @ case 33\n"
-    "    .word .LcheckFarmHouseCollision @ case 34\n"
-    "    .word .LcheckFarmHouseCollision @ case 35\n"
-    "    .word .LcheckFarmHouseCollision @ case 36\n"
-    "    .word .LcheckFarmHouseCollision @ case 37\n"
-    "    .word .LcheckFarmHouseCollision @ case 38\n"
-    "    .word .LcheckFarmHouseCollision @ case 39\n"
-    "    .word .LcheckFarmHouseCollision @ case 40\n"
-    ".LcheckFarmHouseCollision:\n"
-    "    ldrh r0, [r5, #4]\n"
-    "    cmp r0, #0x1d\n"
-    "    bne .L0801E7DE\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    add r4, sp, #0xc\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    mov r0, sp\n"
-    "    adds r1, r4, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801E7DE\n"
-    "    movs r1, #1\n"
-    "    mov sb, r1\n"
-    ".L0801E7DE:\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801E7E6\n"
-    "    b .L0801E8EA\n"
-    ".L0801E7E6:\n"
-    "    adds r0, r6, #0\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #(.LrelocateFarmHouseEntity - .LfarmHouseRelocationCases) / 4 - 1\n"
-    "    bhi .LrelocateFarmHouseEntity\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .L0801E7F8 @ =.LfarmHouseRelocationCases\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L0801E7F8: .word .LfarmHouseRelocationCases\n"
-    ".LfarmHouseRelocationCases: @ jump table\n"
-    "    .word .LrelocateFarmHouseEntity @ case 0\n"
-    "    .word .LrelocateFarmHouseEntity @ case 1\n"
-    "    .word .LrelocateFarmHouseEntity @ case 2\n"
-    "    .word .LrelocateFarmHouseEntity @ case 3\n"
-    "    .word .LrelocateFarmHouseEntity @ case 4\n"
-    "    .word .LrelocateFarmHouseEntity @ case 5\n"
-    "    .word .LrelocateFarmHouseEntity @ case 6\n"
-    "    .word .LrelocateFarmHouseEntity @ case 7\n"
-    "    .word .LrelocateFarmHouseEntity @ case 8\n"
-    "    .word .LrelocateFarmHouseEntity @ case 9\n"
-    "    .word .LrelocateFarmHouseEntity @ case 10\n"
-    "    .word .LrelocateFarmHouseEntity @ case 11\n"
-    "    .word .LrelocateFarmHouseEntity @ case 12\n"
-    "    .word .LrelocateFarmHouseEntity @ case 13\n"
-    "    .word .LrelocateFarmHouseEntity @ case 14\n"
-    "    .word .LrelocateFarmHouseEntity @ case 15\n"
-    "    .word .LrelocateFarmHouseEntity @ case 16\n"
-    "    .word .LrelocateFarmHouseEntity @ case 17\n"
-    "    .word .LrelocateFarmHouseEntity @ case 18\n"
-    "    .word .LrelocateFarmHouseEntity @ case 19\n"
-    "    .word .LrelocateFarmHouseEntity @ case 20\n"
-    "    .word .LrelocateFarmHouseEntity @ case 21\n"
-    "    .word .LrelocateFarmHouseEntity @ case 22\n"
-    "    .word .LrelocateFarmHouseEntity @ case 23\n"
-    "    .word .LrelocateFarmHouseEntity @ case 24\n"
-    "    .word .LrelocateFarmHouseEntity @ case 25\n"
-    "    .word .LrelocateFarmHouseEntity @ case 26\n"
-    "    .word .LrelocateFarmHouseEntity @ case 27\n"
-    "    .word .LrelocateFarmHouseEntity @ case 28\n"
-    "    .word .LrelocateFarmHouseEntity @ case 29\n"
-    "    .word .LrelocateFarmHouseEntity @ case 30\n"
-    "    .word .LrelocateFarmHouseEntity @ case 31\n"
-    "    .word .LrelocateFarmHouseEntity @ case 32\n"
-    "    .word .L0801E8C6 @ case 33\n"
-    "    .word .L0801E8C6 @ case 34\n"
-    "    .word .L0801E8C6 @ case 35\n"
-    "    .word .L0801E8C6 @ case 36\n"
-    "    .word .L0801E8C6 @ case 37\n"
-    "    .word .L0801E8C6 @ case 38\n"
-    "    .word .L0801E8C6 @ case 39\n"
-    "    .word .L0801E8C6 @ case 40\n"
-    ".LrelocateFarmHouseEntity:\n"
-    "    cmp r5, #0\n"
-    "    beq .L0801E8EA\n"
-    "    bl rand\n"
-    "    mov r1, sl\n"
-    "    bl __umodsi3\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #0\n"
-    "    ldrsh r2, [r0, r1]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r3, [r0, r1]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x1d\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    b .L0801E8EA\n"
-    ".L0801E8C6:\n"
-    "    cmp r5, #0\n"
-    "    beq .L0801E8EA\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, [r0, #0x3c]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r1, .L0801E908 @ =0x00001038\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r6, #0\n"
-    "    subs r1, #0x4c\n"
-    "    bl method_0800C9B8__4CoopUi\n"
-    ".L0801E8EA:\n"
-    "    movs r0, #1\n"
-    "    add r8, r0\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0x63\n"
-    "    bgt .L0801E8F6\n"
-    "    b .L0801E6E0\n"
-    ".L0801E8F6:\n"
-    "    add sp, #0x18\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L0801E908: .word 0x00001038\n"
-);
+enum CoopEggEntitySlot
+{
+    COOP_EGG_ENTITY_SLOT_1 = 76,
+    COOP_EGG_ENTITY_SLOT_2,
+    COOP_EGG_ENTITY_SLOT_3,
+    COOP_EGG_ENTITY_SLOT_4,
+    COOP_EGG_ENTITY_SLOT_5,
+    COOP_EGG_ENTITY_SLOT_6,
+    COOP_EGG_ENTITY_SLOT_7,
+    COOP_EGG_ENTITY_SLOT_8,
+};
+
+static inline void RelocateFarmHouseEntity(AEntity * entity,
+    FarmHouseEntityPosition const * positions, u32 position_count)
+{
+    if (entity != nullptr) {
+        u32 index = static_cast<u32>(rand()) % position_count;
+        FarmHouseEntityPosition const & position = positions[index];
+        entity->SetLocation(MAP_FARMHOUSE, position.x, position.y);
+    }
+}
+
+EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
+{
+    FarmHouseEntityPosition const * positions;
+    u32 position_count;
+    i32 map_data_id = world.data.map.value->map_data_id;
+    switch (map_data_id) {
+    case 41:
+        positions = gFarmHouseOriginalRelocationPositions;
+        position_count = 5;
+        break;
+    case 42:
+        positions = gFarmHouseFirstExtensionRelocationPositions;
+        position_count = 6;
+        break;
+    case 43:
+        positions = gFarmHouseSecondExtensionRelocationPositions;
+        position_count = 6;
+        break;
+    default:
+        return;
+    }
+
+    MapData const * descriptor = GetMapData(map_data_id);
+    u32 width = descriptor->width;
+    u32 height = descriptor->height;
+    GameSceneWorldMap * active = world.data.map.value;
+    // The active-grid lookup is also performed during normal terrain retrieval.
+    GetMapData(active->map_data_id);
+    u8 const * indices = nullptr;
+    FieldRenderTileAttributes const * attributes = active->tile_attributes;
+    MapTerrainView terrain(attributes, indices, width, height);
+
+    for (i32 slot = 0; slot < static_cast<i32>(ARRAY_COUNT(world.data.entities)); ++slot) {
+        u32 entity_id = slot;
+        AEntity * entity = world.GetEntity(entity_id);
+        if (entity == nullptr)
+            continue;
+
+        bool blocked = false;
+        switch (slot) {
+        case ENTITY_FARM_DOG:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        case ENTITY_BASKET:
+        case ENTITY_BALL:
+        case COOP_EGG_ENTITY_SLOT_1:
+        case COOP_EGG_ENTITY_SLOT_2:
+        case COOP_EGG_ENTITY_SLOT_3:
+        case COOP_EGG_ENTITY_SLOT_4:
+        case COOP_EGG_ENTITY_SLOT_5:
+        case COOP_EGG_ENTITY_SLOT_6:
+        case COOP_EGG_ENTITY_SLOT_7:
+        case COOP_EGG_ENTITY_SLOT_8:
+            if (entity->GetMap() == MAP_FARMHOUSE) {
+                Box bounds = entity->GetBox();
+                if (IsMapTerrainBoxBlocked(terrain, bounds))
+                    blocked = true;
+            }
+            break;
+        }
+        if (!blocked)
+            continue;
+
+        switch (entity_id) {
+        case ENTITY_FARM_DOG:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        case ENTITY_BASKET:
+        case ENTITY_BALL:
+        default:
+            RelocateFarmHouseEntity(entity, positions, position_count);
+            break;
+        case COOP_EGG_ENTITY_SLOT_1:
+        case COOP_EGG_ENTITY_SLOT_2:
+        case COOP_EGG_ENTITY_SLOT_3:
+        case COOP_EGG_ENTITY_SLOT_4:
+        case COOP_EGG_ENTITY_SLOT_5:
+        case COOP_EGG_ENTITY_SLOT_6:
+        case COOP_EGG_ENTITY_SLOT_7:
+        case COOP_EGG_ENTITY_SLOT_8:
+            if (entity != nullptr) {
+                world.RemoveEntity(entity_id);
+                world.save->farm.coop.method_0800C9B8(entity_id - COOP_EGG_ENTITY_SLOT_1);
+            }
+            break;
+        }
+    }
+}
 
 
 asm_unified(
