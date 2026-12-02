@@ -1093,186 +1093,49 @@ asm_unified(
     "    bx r1\n"
 );
 
+static inline void UpdateEventScrollingSprites(EventScrollingSprites & effect)
+{
+    for (u32 index = 0; index < effect.count; ++index) {
+        EventScrollingSprite & item = effect.Data()[index];
+        item.sprite.UpdateAnimation();
+        item.x_q16 -= item.speed_q16;
+        if (item.x_q16 < -(item.width << 16))
+            item.x_q16 = 480 << 16;
+    }
+}
+
+static inline bool UpdateEntityStarSparkles(EntityStarSparkles & effect)
+{
+    // Count sprites that finished before this update.
+    u32 complete_count = 0;
+    for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
+        if (!effect.complete[index]) {
+            IndexedResourceUpdateResult result = effect.Data()[index].UpdateAnimation();
+            if (result.flags.wrapped)
+                effect.complete[index] = true;
+        } else {
+            ++complete_count;
+        }
+    }
+    return complete_count == EntityStarSparkles::CAPACITY;
+}
+
+void EntityEventEffectController::Update()
+{
+    if (scrolling_sprites.Get() != nullptr)
+        UpdateEventScrollingSprites(*scrolling_sprites);
+    if (sunrise.Get() != nullptr && sunrise->active) {
+        sunrise->y_q16 -= 0x8000;
+        if (sunrise->y_q16 <= (168 << 16)) {
+            sunrise->y_q16 = 168 << 16;
+            sunrise->active = 0;
+        }
+    }
+    if (sparkles.Get() != nullptr && UpdateEntityStarSparkles(*sparkles))
+        sparkles = nullptr;
+}
+
 asm_unified(
-    ".text\n"
-    "    thumb_func_start Update__27EntityEventEffectController\n"
-    "Update__27EntityEventEffectController:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, r9\n"
-    "    mov\tr6, r8\n"
-    "    push\t{r6, r7}\n"
-    "    sub\tsp, #4\n"
-    "    mov\tr8, r0\n"
-    "    ldr\tr0, [r0, #20]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_0803898A\n"
-    "    adds\tr6, r0, #0\n"
-    "    movs\tr7, #0\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    cmp\tr7, r0\n"
-    "    bcs .Lus_0803898A\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #64\t@ 0x40\n"
-    "    adds\tr5, r6, #0\n"
-    "    adds\tr5, #44\t@ 0x2c\n"
-    ".Lus_0803894C:\n"
-    "    ldrb\tr0, [r4, #3]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038964\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    lsls\tr0, r0, #30\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038968\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    b .Lus_08038968\n"
-    ".Lus_08038964:\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r4, #3]\n"
-    ".Lus_08038968:\n"
-    "    ldr\tr1, [r4, #4]\n"
-    "    ldr\tr0, [r4, #12]\n"
-    "    subs\tr1, r1, r0\n"
-    "    str\tr1, [r4, #4]\n"
-    "    ldrb\tr0, [r4, #16]\n"
-    "    lsls\tr0, r0, #16\n"
-    "    cmn\tr1, r0\n"
-    "    bge .Lus_0803897E\n"
-    "    movs\tr0, #240\t@ 0xf0\n"
-    "    lsls\tr0, r0, #17\n"
-    "    str\tr0, [r4, #4]\n"
-    ".Lus_0803897E:\n"
-    "    adds\tr4, #80\t@ 0x50\n"
-    "    adds\tr5, #80\t@ 0x50\n"
-    "    adds\tr7, #1\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    cmp\tr7, r0\n"
-    "    bcc .Lus_0803894C\n"
-    ".Lus_0803898A:\n"
-    "    mov\tr0, r8\n"
-    "    ldr\tr1, [r0, #12]\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_080389B2\n"
-    "    adds\tr3, r1, #0\n"
-    "    adds\tr3, #80\t@ 0x50\n"
-    "    ldrb\tr0, [r3, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_080389B2\n"
-    "    ldr\tr0, [r1, #76]\t@ 0x4c\n"
-    "    ldr r2, .Lus_080389F4\n"
-    "    adds\tr0, r0, r2\n"
-    "    str\tr0, [r1, #76]\t@ 0x4c\n"
-    "    movs\tr2, #168\t@ 0xa8\n"
-    "    lsls\tr2, r2, #16\n"
-    "    cmp\tr0, r2\n"
-    "    bgt .Lus_080389B2\n"
-    "    str\tr2, [r1, #76]\t@ 0x4c\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r3, #0]\n"
-    ".Lus_080389B2:\n"
-    "    mov\tr1, r8\n"
-    "    ldr\tr0, [r1, #16]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038A60\n"
-    "    movs\tr2, #0\n"
-    "    movs\tr7, #0\n"
-    "    movs\tr1, #162\t@ 0xa2\n"
-    "    lsls\tr1, r1, #1\n"
-    "    adds\tr5, r0, r1\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr4, #44\t@ 0x2c\n"
-    "    adds\tr6, r0, #0\n"
-    "    adds\tr6, #67\t@ 0x43\n"
-    ".Lus_080389CC:\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    cmp\tr1, #0\n"
-    "    bne .Lus_08038A08\n"
-    "    ldrb\tr0, [r4, #23]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_080389F8\n"
-    "    adds\tr0, r4, #0\n"
-    "    str\tr2, [sp, #0]\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    adds\tr1, r0, #0\n"
-    "    lsls\tr0, r1, #30\n"
-    "    ldr\tr2, [sp, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_080389EE\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r4, #20]\n"
-    ".Lus_080389EE:\n"
-    "    adds\tr0, r1, #0\n"
-    "    b .Lus_080389FC\n"
-    "    .align 2, 0\n"
-    ".Lus_080389F4: .word 0xFFFF8000\n"
-    ".Lus_080389F8:\n"
-    "    strb\tr1, [r6, #0]\n"
-    "    movs\tr0, #2\n"
-    ".Lus_080389FC:\n"
-    "    lsls\tr0, r0, #29\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038A0A\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    b .Lus_08038A0A\n"
-    ".Lus_08038A08:\n"
-    "    adds\tr2, #1\n"
-    ".Lus_08038A0A:\n"
-    "    adds\tr5, #1\n"
-    "    adds\tr4, #64\t@ 0x40\n"
-    "    adds\tr6, #64\t@ 0x40\n"
-    "    adds\tr7, #1\n"
-    "    cmp\tr7, #4\n"
-    "    bls .Lus_080389CC\n"
-    "    movs\tr0, #0\n"
-    "    cmp\tr2, #5\n"
-    "    bne .Lus_08038A1E\n"
-    "    movs\tr0, #1\n"
-    ".Lus_08038A1E:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038A60\n"
-    "    mov\tr7, r8\n"
-    "    adds\tr7, #16\n"
-    "    movs\tr2, #0\n"
-    "    mov\tr9, r2\n"
-    "    mov\tr0, r8\n"
-    "    ldr\tr6, [r0, #16]\n"
-    "    cmp\tr9, r6\n"
-    "    beq .Lus_08038A5C\n"
-    "    cmp\tr6, #0\n"
-    "    beq .Lus_08038A5C\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    lsls\tr0, r0, #6\n"
-    "    adds\tr0, #4\n"
-    "    adds\tr5, r6, r0\n"
-    "    adds\tr4, r6, #4\n"
-    "    cmp\tr4, r5\n"
-    "    beq .Lus_08038A56\n"
-    ".Lus_08038A44:\n"
-    "    ldr\tr0, [r4, #36]\t@ 0x24\n"
-    "    ldr\tr2, [r0, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr1, #2\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, #64\t@ 0x40\n"
-    "    cmp\tr4, r5\n"
-    "    bne .Lus_08038A44\n"
-    ".Lus_08038A56:\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl __builtin_delete\n"
-    ".Lus_08038A5C:\n"
-    "    mov\tr1, r9\n"
-    "    str\tr1, [r7, #0]\n"
-    ".Lus_08038A60:\n"
-    "    add\tsp, #4\n"
-    "    pop\t{r3, r4}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-    "    .align 2, 0\n"
     "    thumb_func_start Draw__27EntityEventEffectControllerRC17EntityDrawContext\n"
     "Draw__27EntityEventEffectControllerRC17EntityDrawContext:\n"
     "    push\t{r4, r5, r6, r7, lr}\n"
