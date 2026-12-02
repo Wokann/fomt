@@ -48,6 +48,13 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       archive_438(new IndexedResourceArchive(gUnk_0873D6D8)),
 #endif
       blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this)))),
+      sprite_460_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_488_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_4B0_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_4D8_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_500_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_528_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      sprite_550_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       music_player_0(0), music_player_1(1), music_player_2(2), music_player_3(3),
       unk_604(0), sprite_variant(setup.sprite_variant), experience(setup.experience)
 {
@@ -7859,11 +7866,11 @@ void HarvestSpriteHarvestingCore::TogglePause()
             break;
         case 1:
             activity_state = 3;
-            sprite_4D8.handle->SetScrollDelta(0);
+            sprite_4D8_handle->SetScrollDelta(0);
             break;
         case 3:
             activity_state = 1;
-            sprite_4D8.handle->SetScrollDelta(256);
+            sprite_4D8_handle->SetScrollDelta(256);
             break;
         case 2:
             activity_state = 0;

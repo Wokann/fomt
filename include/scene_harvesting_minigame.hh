@@ -29,15 +29,6 @@ struct HarvestingMinigameParametersOwner {
     IndexedResourceSpriteParameters * value;
 };
 
-// The two owners release their allocations; the group only borrows archive data.
-struct HarvestingMinigameSprite {
-    HarvestingMinigameSprite()
-        : group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0) {}
-    HarvestingMinigameHandleOwner handle;
-    HarvestingMinigameParametersOwner parameters;
-    IndexedResourceGroupResult group;
-};
-
 struct HarvestingMinigameArchiveOwner {
     explicit HarvestingMinigameArchiveOwner(IndexedResourceArchive * input) : value(input) {}
     IndexedResourceArchive * value;
@@ -74,7 +65,6 @@ struct HarvestSpriteHarvestingUiScene : AScene {
 };
 
 struct HarvestSpriteHarvestingCore : HardwareContext {
-    ~HarvestSpriteHarvestingCore();
     HarvestSpriteHarvestingCore(HarvestSpriteHarvestingSetup const & setup);
     bool Succeeded();
     SceneTransitionOwner Run();
@@ -101,13 +91,28 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HarvestingMinigameArchiveOwner archive_438;
     HardwareBlendOwner blend;
     u8 unk_440[0x20];
-    HarvestingMinigameSprite sprite_460;
-    HarvestingMinigameSprite sprite_488;
-    HarvestingMinigameSprite sprite_4B0;
-    HarvestingMinigameSprite sprite_4D8;
-    HarvestingMinigameSprite sprite_500;
-    HarvestingMinigameSprite sprite_528;
-    HarvestingMinigameSprite sprite_550;
+    // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
+    HarvestingMinigameHandleOwner sprite_460_handle;
+    HarvestingMinigameParametersOwner sprite_460_parameters;
+    IndexedResourceGroupResult sprite_460_group;
+    HarvestingMinigameHandleOwner sprite_488_handle;
+    HarvestingMinigameParametersOwner sprite_488_parameters;
+    IndexedResourceGroupResult sprite_488_group;
+    HarvestingMinigameHandleOwner sprite_4B0_handle;
+    HarvestingMinigameParametersOwner sprite_4B0_parameters;
+    IndexedResourceGroupResult sprite_4B0_group;
+    HarvestingMinigameHandleOwner sprite_4D8_handle;
+    HarvestingMinigameParametersOwner sprite_4D8_parameters;
+    IndexedResourceGroupResult sprite_4D8_group;
+    HarvestingMinigameHandleOwner sprite_500_handle;
+    HarvestingMinigameParametersOwner sprite_500_parameters;
+    IndexedResourceGroupResult sprite_500_group;
+    HarvestingMinigameHandleOwner sprite_528_handle;
+    HarvestingMinigameParametersOwner sprite_528_parameters;
+    IndexedResourceGroupResult sprite_528_group;
+    HarvestingMinigameHandleOwner sprite_550_handle;
+    HarvestingMinigameParametersOwner sprite_550_parameters;
+    IndexedResourceGroupResult sprite_550_group;
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_2;

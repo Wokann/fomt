@@ -371,9 +371,12 @@ SECTIONS
         src/world_sprite_effect_frames.o(.text);
         src/farming_tutorial_world_lifetimes.o(.text);
         src/scene_animal_care_minigame_lifetimes.o(.text);
+        src/scene_animal_care_minigame_tile_handles.o(.text);
         src/scene_chicken_festival_lifetimes.o(.text);
         src/scene_harvesting_minigame_lifetimes.o(.text);
+        src/scene_harvesting_minigame_tile_handles.o(.text);
         src/scene_watering_minigame_lifetimes.o(.text);
+        src/scene_watering_minigame_tile_handles.o(.text);
         src/ui_vcount.o(.text);
         src/shop_resource_slots.o(.text);
         src/ui_vcount_lifetimes.o(.text);

@@ -14567,8 +14567,8 @@ void HarvestSpriteWateringCore::UpdateMotion()
             miss_frame = 0;
             motion_state = watering_motion_state;
             direction_changed = 1;
-            sprite_728.handle->SetScrollDelta(256);
-            ResolveIndexedResourceHandle(sprite_728.handle, 6);
+            sprite_728_handle.value->SetScrollDelta(256);
+            ResolveIndexedResourceHandle(sprite_728_handle.value, 6);
             if (keys.value & A_BUTTON)
                 input_enabled = 0;
         }
@@ -14669,15 +14669,15 @@ void HarvestSpriteWateringCore::TogglePause()
         switch (animations_paused) {
         case 0:
             animations_paused = 1;
-            sprite_5F0.handle->SetScrollDelta(0);
-            sprite_5A0.handle->SetScrollDelta(0);
-            sprite_728.handle->SetScrollDelta(0);
+            sprite_5F0_handle.value->SetScrollDelta(0);
+            sprite_5A0_handle.value->SetScrollDelta(0);
+            sprite_728_handle.value->SetScrollDelta(0);
             break;
         case 1:
             animations_paused = 0;
-            sprite_5F0.handle->SetScrollDelta(256);
-            sprite_5A0.handle->SetScrollDelta(256);
-            sprite_728.handle->SetScrollDelta(256);
+            sprite_5F0_handle.value->SetScrollDelta(256);
+            sprite_5A0_handle.value->SetScrollDelta(256);
+            sprite_728_handle.value->SetScrollDelta(256);
             break;
         }
     }

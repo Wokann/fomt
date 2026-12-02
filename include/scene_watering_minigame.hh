@@ -21,24 +21,6 @@ struct HarvestSpriteWateringSetup {
     u8 experience;
 };
 
-// Handles and drawing parameters are separately allocated. The four
-// resource ranges borrow their archive payload and are not freed here.
-struct WateringMinigameSprite {
-    IndexedResourceHandle * handle;
-    IndexedResourceSpriteParameters * parameters;
-    IndexedResourceGroupResult group;
-
-    WateringMinigameSprite()
-        : handle(nullptr), parameters(nullptr),
-          group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0) {}
-
-    ~WateringMinigameSprite()
-    {
-        delete parameters;
-        delete handle;
-    }
-};
-
 struct WateringMinigameHandleOwner {
     IndexedResourceHandle * value;
     WateringMinigameHandleOwner() : value(nullptr) {}
@@ -49,16 +31,6 @@ struct WateringMinigameParametersOwner {
     IndexedResourceSpriteParameters * value;
     WateringMinigameParametersOwner() : value(nullptr) {}
     ~WateringMinigameParametersOwner() { delete value; }
-};
-
-// Each set shares one handle and has 25 independent drawing parameters.
-// Reverse member destruction frees the parameters before the shared handle.
-struct WateringMinigameSpriteSet {
-    WateringMinigameSpriteSet()
-        : group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0) {}
-    WateringMinigameHandleOwner handle;
-    WateringMinigameParametersOwner parameters[25];
-    IndexedResourceGroupResult group;
 };
 
 struct WateringMinigameArchiveOwner {
@@ -131,7 +103,6 @@ struct HarvestSpriteWateringCore : HardwareContext {
         MOTION_WATER_MISS = 9,
     };
 
-    ~HarvestSpriteWateringCore();
     HarvestSpriteWateringCore(HarvestSpriteWateringSetup const & setup);
     bool Succeeded();
     SceneTransitionOwner Run();
@@ -161,19 +132,44 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameArchiveOwner archive_540;
     HardwareBlendOwner blend;
     u8 unk_548[8];
-    WateringMinigameSprite sprite_550;
-    WateringMinigameSprite sprite_578;
-    WateringMinigameSprite sprite_5A0;
-    WateringMinigameSprite sprite_5C8;
-    WateringMinigameSprite sprite_5F0;
-    WateringMinigameSpriteSet sprites_618;
-    WateringMinigameSpriteSet sprites_6A0;
-    WateringMinigameSprite sprite_728;
-    WateringMinigameSprite sprite_750;
+    // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
+    WateringMinigameHandleOwner sprite_550_handle;
+    WateringMinigameParametersOwner sprite_550_parameters;
+    IndexedResourceGroupResult sprite_550_group;
+    WateringMinigameHandleOwner sprite_578_handle;
+    WateringMinigameParametersOwner sprite_578_parameters;
+    IndexedResourceGroupResult sprite_578_group;
+    WateringMinigameHandleOwner sprite_5A0_handle;
+    WateringMinigameParametersOwner sprite_5A0_parameters;
+    IndexedResourceGroupResult sprite_5A0_group;
+    WateringMinigameHandleOwner sprite_5C8_handle;
+    WateringMinigameParametersOwner sprite_5C8_parameters;
+    IndexedResourceGroupResult sprite_5C8_group;
+    WateringMinigameHandleOwner sprite_5F0_handle;
+    WateringMinigameParametersOwner sprite_5F0_parameters;
+    IndexedResourceGroupResult sprite_5F0_group;
+    WateringMinigameHandleOwner sprites_618_handle;
+    WateringMinigameParametersOwner sprites_618_parameters[25];
+    IndexedResourceGroupResult sprites_618_group;
+    WateringMinigameHandleOwner sprites_6A0_handle;
+    WateringMinigameParametersOwner sprites_6A0_parameters[25];
+    IndexedResourceGroupResult sprites_6A0_group;
+    WateringMinigameHandleOwner sprite_728_handle;
+    WateringMinigameParametersOwner sprite_728_parameters;
+    IndexedResourceGroupResult sprite_728_group;
+    WateringMinigameHandleOwner sprite_750_handle;
+    WateringMinigameParametersOwner sprite_750_parameters;
+    IndexedResourceGroupResult sprite_750_group;
     u8 unk_778[0x20];
-    WateringMinigameSprite sprite_798;
-    WateringMinigameSprite sprite_7C0;
-    WateringMinigameSprite sprite_7E8;
+    WateringMinigameHandleOwner sprite_798_handle;
+    WateringMinigameParametersOwner sprite_798_parameters;
+    IndexedResourceGroupResult sprite_798_group;
+    WateringMinigameHandleOwner sprite_7C0_handle;
+    WateringMinigameParametersOwner sprite_7C0_parameters;
+    IndexedResourceGroupResult sprite_7C0_group;
+    WateringMinigameHandleOwner sprite_7E8_handle;
+    WateringMinigameParametersOwner sprite_7E8_parameters;
+    IndexedResourceGroupResult sprite_7E8_group;
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_2;

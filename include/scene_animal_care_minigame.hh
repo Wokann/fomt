@@ -16,20 +16,6 @@ struct HarvestSpriteAnimalCareSetup {
     u8 experience;
 };
 
-// Resource ranges borrow their archive payload. Only the resolved handle
-// and the separately allocated drawing parameters are owned by each sprite.
-struct AnimalCareMinigameSprite {
-    IndexedResourceHandle * handle;
-    IndexedResourceSpriteParameters * parameters;
-    IndexedResourceGroupResult group;
-
-    ~AnimalCareMinigameSprite()
-    {
-        delete parameters;
-        delete handle;
-    }
-};
-
 struct AnimalCareMinigameResourceHandleOwner {
     IndexedResourceHandle * value;
     IndexedResourceHandle * Get() const { return value; }
@@ -79,7 +65,6 @@ struct HarvestSpriteAnimalCareUiScene : AScene {
 // +4, and owns the resources declared below. Unrecovered RAM fields remain
 // explicit unknown storage. Owned members reproduce the native cleanup order.
 struct HarvestSpriteAnimalCareCore : HardwareContext {
-    ~HarvestSpriteAnimalCareCore();
     HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCareSetup const & setup);
     bool Succeeded();
     SceneTransitionOwner Run();
@@ -103,12 +88,25 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareMinigameArchiveOwner archive_438;
     HardwareBlendOwner blend;
     u8 unk_440[0x20];
-    AnimalCareMinigameSprite sprite_460;
-    AnimalCareMinigameSprite sprite_488;
-    AnimalCareMinigameSprite sprite_4B0;
-    AnimalCareMinigameSprite sprite_4D8;
-    AnimalCareMinigameSprite sprite_500;
-    AnimalCareMinigameSprite sprite_528;
+    // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
+    AnimalCareMinigameResourceHandleOwner sprite_460_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_460_parameters;
+    IndexedResourceGroupResult sprite_460_group;
+    AnimalCareMinigameResourceHandleOwner sprite_488_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_488_parameters;
+    IndexedResourceGroupResult sprite_488_group;
+    AnimalCareMinigameResourceHandleOwner sprite_4B0_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_4B0_parameters;
+    IndexedResourceGroupResult sprite_4B0_group;
+    AnimalCareMinigameResourceHandleOwner sprite_4D8_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_4D8_parameters;
+    IndexedResourceGroupResult sprite_4D8_group;
+    AnimalCareMinigameResourceHandleOwner sprite_500_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_500_parameters;
+    IndexedResourceGroupResult sprite_500_group;
+    AnimalCareMinigameResourceHandleOwner sprite_528_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_528_parameters;
+    IndexedResourceGroupResult sprite_528_group;
     AnimalCareMinigameResourceHandleOwner handles_550[5];
     AnimalCareMinigameSpriteParametersOwner parameters_564[5];
     IndexedResourceGroupResult groups_578[5];
@@ -119,8 +117,12 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareMinigameResourceHandleOwner handles_6F4[5];
     AnimalCareMinigameSpriteParametersOwner parameters_708[5];
     IndexedResourceGroupResult groups_71C[5];
-    AnimalCareMinigameSprite sprite_7BC;
-    AnimalCareMinigameSprite sprite_7E4;
+    AnimalCareMinigameResourceHandleOwner sprite_7BC_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_7BC_parameters;
+    IndexedResourceGroupResult sprite_7BC_group;
+    AnimalCareMinigameResourceHandleOwner sprite_7E4_handle;
+    AnimalCareMinigameSpriteParametersOwner sprite_7E4_parameters;
+    IndexedResourceGroupResult sprite_7E4_group;
     HardwareMusicPlayerSlot music_players[5];
     HardwareSoundVSyncCommand sound_vsync;
     HardwareSoundMainCommand sound_main;

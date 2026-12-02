@@ -5547,7 +5547,7 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
 
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->sprite_500.handle->SetScrollDelta(0);
+    core->sprite_500_handle.value->SetScrollDelta(0);
     for (i32 i = 0; i < 5; ++i) {
         core->handles_618[i].Get()->SetScrollDelta(0);
         core->handles_6F4[i].Get()->SetScrollDelta(0);
@@ -5556,7 +5556,7 @@ extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->sprite_500.handle->SetScrollDelta(0x100);
+    core->sprite_500_handle.value->SetScrollDelta(0x100);
     for (i32 i = 0; i < 5; ++i) {
         core->handles_618[i].Get()->SetScrollDelta(0x100);
         core->handles_6F4[i].Get()->SetScrollDelta(0x100);
