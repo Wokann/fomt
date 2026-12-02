@@ -898,11 +898,33 @@ std::size_t FindInlineAssemblyEnd(const std::string &source, std::size_t begin)
         + ": unterminated inline asm expression");
 }
 
+std::size_t FindCppDirectiveEnd(const std::string &source, std::size_t at)
+{
+    if (source[at] != '#')
+        return std::string::npos;
+
+    const std::size_t line_begin = source.rfind('\n', at);
+    const std::size_t first_column = line_begin == std::string::npos ? 0 : line_begin + 1;
+    if (!std::all_of(source.begin() + static_cast<std::ptrdiff_t>(first_column),
+            source.begin() + static_cast<std::ptrdiff_t>(at), [](const char value) {
+                return std::isspace(static_cast<unsigned char>(value)) != 0;
+            })) {
+        return std::string::npos;
+    }
+
+    const std::size_t newline = source.find('\n', at + 1);
+    return newline == std::string::npos ? source.size() : newline + 1;
+}
+
 void ValidatePageBreakLayout(const std::string &source)
 {
     bool previous_literal_was_page_break = false;
     std::size_t previous_page_break_line = 0;
     for (std::size_t at = 0; at < source.size();) {
+        if (const std::size_t end = FindCppDirectiveEnd(source, at); end != std::string::npos) {
+            at = end;
+            continue;
+        }
         if (source.compare(at, 2, "//") == 0) {
             const std::size_t newline = source.find('\n', at + 2);
             at = newline == std::string::npos ? source.size() : newline + 1;
@@ -1445,20 +1467,10 @@ std::string CompileCppSourceText(const std::string &source, const Charmap &charm
 
     std::ostringstream output;
     for (std::size_t at = 0; at < source.size();) {
-        const std::size_t line_begin = source.rfind('\n', at);
-        const std::size_t first_column = line_begin == std::string::npos ? 0 : line_begin + 1;
-        const bool after_line_whitespace = std::all_of(
-            source.begin() + static_cast<std::ptrdiff_t>(first_column),
-            source.begin() + static_cast<std::ptrdiff_t>(at), [](const char value) {
-                return std::isspace(static_cast<unsigned char>(value)) != 0;
-            });
-
         // Keep CPP line markers and source directives intact. The compiler
         // needs the original file boundaries for interface/implementation
         // pragmas; header/source input before CPP also retains its directives.
-        if (source[at] == '#' && after_line_whitespace) {
-            const std::size_t newline = source.find('\n', at + 1);
-            const std::size_t end = newline == std::string::npos ? source.size() : newline + 1;
+        if (const std::size_t end = FindCppDirectiveEnd(source, at); end != std::string::npos) {
             output << source.substr(at, end - at);
             at = end;
             continue;
