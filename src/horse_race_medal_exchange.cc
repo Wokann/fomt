@@ -175,7 +175,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     switch (selected_prize)
                     {
                     case HORSE_RACE_PRIZE_POWER_BERRY:
-                        func_0800EAFC(save->farmer);
+                        AddFarmerPowerBerry(save->farmer);
                         save->horse_race.power_berry_redeemed = true;
                         SetHeldActorGraphicIndex(&save->farmer.held_item, 351);
                         break;

@@ -21,7 +21,7 @@ compiler and linker intermediates. Both conversions use the shared PNG Make
 rules and `gbagfx`; the explicit test target uses the shared ROM range
 verifier.
 
-The upload pair is `gUnk_08750C4C` / `gUnk_08750C6C`.  It is shared byte for
+The upload pair is `gFarmStatusHarvestSpriteTaskIconTiles` / `gFarmStatusHarvestSpriteTaskIconPalette`.  It is shared byte for
 byte by all four retail FoMT ROMs:
 
 | Region | Tile offset | Palette offset |

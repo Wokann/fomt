@@ -610,7 +610,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
 
 PlayerActor::~PlayerActor()
 {
-    func_0800EB34(*farmer, GetLocation());
+    SetFarmerLocation(*farmer, GetLocation());
 
     HeldItem const & held = farmer->held_item;
     if (!IsHeldItemEmpty(&held)) {
@@ -1194,13 +1194,13 @@ bool PlayerActor::ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
     PlayerSpriteController * visual = static_cast<PlayerSpriteController *>(unk_10.Get());
     if (visual != nullptr)
         visual->palette_refresh_requested = 1;
-    u32 stamina_before = func_0800E4F0(*farmer);
-    u32 maximum_stamina = func_0800E51C(*farmer);
-    func_0800E9E4(*farmer, stamina_delta);
-    u32 stamina = func_0800E4F0(*farmer);
-    u32 fatigue_before = func_0800E4FC(*farmer);
-    func_0800EA68(*farmer, fatigue_delta);
-    u32 fatigue = func_0800E4FC(*farmer);
+    u32 stamina_before = GetFarmerStamina(*farmer);
+    u32 maximum_stamina = GetFarmerMaxStamina(*farmer);
+    AdjustFarmerStamina(*farmer, stamina_delta);
+    u32 stamina = GetFarmerStamina(*farmer);
+    u32 fatigue_before = GetFarmerFatigue(*farmer);
+    AdjustFarmerFatigue(*farmer, fatigue_delta);
+    u32 fatigue = GetFarmerFatigue(*farmer);
     if (stamina_delta > 0 || fatigue_delta < 0) {
         switch (condition_action) {
         case PLAYER_CONDITION_STAMINA_HALF:
@@ -2011,7 +2011,7 @@ u32 PlayerActor::GetToolFatiguePenalty() const
         ++penalty;
     if (time.clock_hour <= 5)
         penalty += 2;
-    if (func_0800E4F0(*farmer) == 0)
+    if (GetFarmerStamina(*farmer) == 0)
         penalty += 2;
     if (IsSelectedToolCursed())
         penalty += 10;
@@ -2279,7 +2279,7 @@ asm_unified(
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
     "    ldr r0, [r6, #0x38]\n"
-    "    bl func_0800EAF0\n"
+    "    bl MarkFarmerMysticBerryObtained\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x88\n"
     "    movs r5, #0\n"
@@ -2882,7 +2882,7 @@ asm_unified(
     "    sub sp, #8\n"
     "    adds r6, r0, #0\n"
     "    ldr r0, [r6, #0x38]\n"
-    "    bl func_0800EAFC\n"
+    "    bl AddFarmerPowerBerry\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x88\n"
     "    movs r5, #0\n"
@@ -11434,7 +11434,7 @@ asm_unified(
     ".Ljp_0802B576:\n"
     "    ldr\tr7, [sp, #84]\n"
     "    ldr\tr0, [r7, #56]\n"
-    "    bl func_0800E4FC\n"
+    "    bl GetFarmerFatigue\n"
     "    cmp\tr0, #79\n"
     "    bls .Ljp_0802B5AC\n"
     "    mov\tr1, sl\n"
@@ -18080,7 +18080,7 @@ asm_unified(
     ".LPlayerAction_2F826:\n"
     "    mov r7, sl\n"
     "    ldr r0, [r7, #0x38]\n"
-    "    bl func_0800E4FC\n"
+    "    bl GetFarmerFatigue\n"
     "    cmp r0, #0x64\n"
     "    bne .LPlayerAction_2F836\n"
     "    bl .LPlayerAction_31CA2\n"
@@ -18726,7 +18726,7 @@ asm_unified(
     "    ldr r0, [r6, #0x38]\n"
     "    movs r1, #2\n"
     ".LPlayerAction_2FD50:\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    ldr r1, [sp, #0x160]\n"
     "    ldrb r0, [r1]\n"
@@ -18736,7 +18736,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_2FD62:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     ".LPlayerAction_2FD68:\n"
     "    movs r0, #0\n"
     "    bl .LPlayerAction_31C9E\n"
@@ -19184,7 +19184,7 @@ asm_unified(
     "    ldr r0, [r3, #0x38]\n"
     "    movs r1, #3\n"
     ".LPlayerAction_300C8:\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    ldr r6, [sp, #0x160]\n"
     "    ldrb r0, [r6]\n"
@@ -19194,7 +19194,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_300DA:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     ".LPlayerAction_300E0:\n"
     "    ldr r1, [r4]\n"
     "    mov r0, sl\n"
@@ -20749,7 +20749,7 @@ asm_unified(
     "    bne .LPlayerAction_30D34\n"
     "    ldr r0, [r7, #0x38]\n"
     "    movs r1, #5\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    mov r0, sl\n"
     "    adds r0, #0x78\n"
@@ -20760,7 +20760,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_30D2E:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     ".LPlayerAction_30D34:\n"
     "    mov r0, sl\n"
     "    adds r0, #0x60\n"
@@ -21407,7 +21407,7 @@ asm_unified(
     "    bne .LPlayerAction_31232\n"
     "    ldr r0, [r3, #0x38]\n"
     "    movs r1, #0\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    mov r0, sl\n"
     "    adds r0, #0x78\n"
@@ -21418,7 +21418,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_3122C:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     ".LPlayerAction_31232:\n"
     "    mov r0, sl\n"
     "    adds r0, #0x52\n"
@@ -21629,7 +21629,7 @@ asm_unified(
     "    bne .LPlayerAction_313E6\n"
     "    ldr r0, [r5, #0x38]\n"
     "    movs r1, #1\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    mov r0, sl\n"
     "    adds r0, #0x78\n"
@@ -21640,7 +21640,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_313E0:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     ".LPlayerAction_313E6:\n"
     "    movs r1, #0\n"
     "    mov r7, sl\n"
@@ -21716,7 +21716,7 @@ asm_unified(
     ".LPlayerAction_31476:\n"
     "    ldr r0, [r4, #0x38]\n"
     "    movs r1, #4\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    mov r0, sl\n"
     "    adds r0, #0x78\n"
@@ -21727,7 +21727,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_3148E:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     "    b .LPlayerAction_31B26\n"
     "    .align 2, 0\n"
     ".LPlayerAction_31498: .word 0x000034C4\n"
@@ -21906,7 +21906,7 @@ asm_unified(
     ".LPlayerAction_315EA:\n"
     "    ldr r0, [r5, #0x38]\n"
     "    movs r1, #4\n"
-    "    bl func_0800EB2C\n"
+    "    bl GetMutableFarmerToolLevel\n"
     "    adds r2, r0, #0\n"
     "    ldrb r0, [r4]\n"
     "    movs r1, #0x32\n"
@@ -21915,7 +21915,7 @@ asm_unified(
     "    movs r1, #0x64\n"
     ".LPlayerAction_315FE:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_0800EF88\n"
+    "    bl AddToolUpgradeExperience\n"
     "    b .LPlayerAction_31A10\n"
     "    .align 2, 0\n"
     ".LPlayerAction_31608: .word 0x000003FF\n"

@@ -53,7 +53,7 @@ The records object itself additionally contains:
 
 None of these is a tile, palette, tilemap, or OAM source.  The nearest raw
 tile/palette pair before the overseas Records range is
-`gUnk_08751E6C`/`gUnk_08751EEC`; assembly callers use it as Animal Festival
+`gAnimalFestivalIcon09Tiles`/`gAnimalFestivalIcon09Palette`; assembly callers use it as Animal Festival
 icon record 09, and it is already owned by the Animal Festival icon pipeline.
 The next physical ranges belong to the separately managed Farm Status icon and
 seasonal-background families.  Therefore a scan of surrounding bytes is not

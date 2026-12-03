@@ -35,37 +35,37 @@ GameDate Farmer::GetBirthday() const
     return birthday;
 }
 
-EC unsigned int func_0800E4F0(Farmer const & self)
+EC unsigned int GetFarmerStamina(Farmer const & self)
 {
     return self.stamina;
 }
 
-EC unsigned int func_0800E4FC(Farmer const & self)
+EC unsigned int GetFarmerFatigue(Farmer const & self)
 {
     return self.unk_44_0F / 2;
 }
 
-EC bool func_0800E504(Farmer const & self)
+EC bool IsFarmerFatigueMaxed(Farmer const & self)
 {
     return self.unk_44_0F >= 200;
 }
 
-EC unsigned int func_0800E51C(Farmer const & self)
+EC unsigned int GetFarmerMaxStamina(Farmer const & self)
 {
     return self.num_power_berries * 10 + 150;
 }
 
-EC unsigned int func_0800E530(Farmer const & self)
+EC unsigned int GetFarmerPowerBerryCount(Farmer const & self)
 {
     return self.num_power_berries;
 }
 
-EC bool func_0800E53C(Farmer const & self)
+EC bool HasFarmerMysticBerry(Farmer const & self)
 {
     return self.unk_44_04;
 }
 
-EC Farmer::ToolLevel const & func_0800E548(Farmer const & self, unsigned int idx)
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx)
 {
     return self.unk_2C[idx];
 }
@@ -77,7 +77,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
     switch (result.GetId())
     {
         case ITEM_TOOL_SICKLE_IRON:
-            switch (func_0800EF6C(unk_2C[1]))
+            switch (GetToolUpgradeLevel(unk_2C[1]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_SICKLE_COPPER);
@@ -94,7 +94,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
             break;
 
         case ITEM_TOOL_HOE_IRON:
-            switch (func_0800EF6C(unk_2C[0]))
+            switch (GetToolUpgradeLevel(unk_2C[0]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_HOE_COPPER);
@@ -111,7 +111,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
             break;
 
         case ITEM_TOOL_AXE_IRON:
-            switch (func_0800EF6C(unk_2C[2]))
+            switch (GetToolUpgradeLevel(unk_2C[2]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_AXE_COPPER);
@@ -128,7 +128,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
             break;
 
         case ITEM_TOOL_HAMMER_IRON:
-            switch (func_0800EF6C(unk_2C[3]))
+            switch (GetToolUpgradeLevel(unk_2C[3]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_HAMMER_COPPER);
@@ -145,7 +145,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
             break;
 
         case ITEM_TOOL_WATERING_CAN_IRON:
-            switch (func_0800EF6C(unk_2C[4]))
+            switch (GetToolUpgradeLevel(unk_2C[4]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_WATERING_CAN_COPPER);
@@ -162,7 +162,7 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
             break;
 
         case ITEM_TOOL_FISHING_ROD_IRON:
-            switch (func_0800EF6C(unk_2C[5]))
+            switch (GetToolUpgradeLevel(unk_2C[5]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(ITEM_TOOL_FISHING_ROD_COPPER);
@@ -232,11 +232,11 @@ void Farmer::SetSpouseNickname(char const * value)
     spouse_nickname = FixedStr<12>(value);
 }
 
-EC void func_0800E9E4(Farmer & self, int increase)
+EC void AdjustFarmerStamina(Farmer & self, int increase)
 {
     if ((int)self.stamina + increase > 0)
     {
-        self.stamina = min_inl<u32 const &>(self.stamina + increase, func_0800E51C(self));
+        self.stamina = min_inl<u32 const &>(self.stamina + increase, GetFarmerMaxStamina(self));
     }
     else
     {
@@ -244,17 +244,17 @@ EC void func_0800E9E4(Farmer & self, int increase)
     }
 }
 
-EC void func_0800EA38(Farmer & self, int decrease)
+EC void ReduceFarmerStamina(Farmer & self, int decrease)
 {
-    return func_0800E9E4(self, -decrease);
+    return AdjustFarmerStamina(self, -decrease);
 }
 
-EC void func_0800EA44(Farmer & self)
+EC void RestoreFarmerStamina(Farmer & self)
 {
-    self.stamina = func_0800E51C(self);
+    self.stamina = GetFarmerMaxStamina(self);
 }
 
-EC void func_0800EA68(Farmer & self, int arg_1)
+EC void AdjustFarmerFatigue(Farmer & self, int arg_1)
 {
     if (arg_1 > 0)
     {
@@ -274,36 +274,36 @@ EC void func_0800EA68(Farmer & self, int arg_1)
     }
 }
 
-EC void func_0800EAD4(Farmer & self, int decrease)
+EC void ReduceFarmerFatigue(Farmer & self, int decrease)
 {
-    return func_0800EA68(self, -decrease);
+    return AdjustFarmerFatigue(self, -decrease);
 }
 
-EC void func_0800EAE0(Farmer & self)
+EC void ClearFarmerFatigue(Farmer & self)
 {
     self.unk_44_0F = 0;
 }
 
-EC void func_0800EAF0(Farmer & self)
+EC void MarkFarmerMysticBerryObtained(Farmer & self)
 {
     self.unk_44_04 = true;
 }
 
-EC void func_0800EAFC(Farmer & self)
+EC void AddFarmerPowerBerry(Farmer & self)
 {
     if (self.num_power_berries < 10)
     {
         self.num_power_berries++;
-        func_0800E9E4(self, 10);
+        AdjustFarmerStamina(self, 10);
     }
 }
 
-EC Farmer::ToolLevel & func_0800EB2C(Farmer & self, int idx)
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx)
 {
     return self.unk_2C[idx];
 }
 
-EC void func_0800EB34(Farmer & self, ActorLocation const & location)
+EC void SetFarmerLocation(Farmer & self, ActorLocation const & location)
 {
     self.location = location;
 }
@@ -515,27 +515,27 @@ Farmer::ToolLevel::ToolLevel()
 {
 }
 
-EC unsigned int func_0800EF68(Farmer::ToolLevel const & self)
+EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self)
 {
     return self.unk_000;
 }
 
-EC unsigned int func_0800EF6C(Farmer::ToolLevel const & self)
+EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self)
 {
     return self.unk_010;
 }
 
-EC bool func_0800EF74(Farmer::ToolLevel const & self)
+EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self)
 {
     return self.unk_013 != self.unk_010;
 }
 
-EC void func_0800EF88(Farmer::ToolLevel & self, int arg_1)
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1)
 {
     self.unk_000 = min_inl<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
 }
 
-EC void func_0800EFB4(Farmer::ToolLevel & self, unsigned int arg_1)
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1)
 {
     if (self.unk_010 != arg_1)
     {
@@ -543,7 +543,7 @@ EC void func_0800EFB4(Farmer::ToolLevel & self, unsigned int arg_1)
     }
 }
 
-EC void func_0800EFD8(Farmer::ToolLevel & self)
+EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self)
 {
     self.unk_010 = self.unk_013;
 }

@@ -703,7 +703,7 @@ inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u
 
 void GameSceneWorld::Update(GameObjectUpdateContext const & input)
 {
-    u32 previous_condition = func_0800E4FC(save->farmer);
+    u32 previous_condition = GetFarmerFatigue(save->farmer);
     if (dog_ball_removal_pending != 0) {
         dog_ball_removal_pending = 0;
         RemoveEntity(ENTITY_BALL);
@@ -809,7 +809,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
         AEntity * player = data.entities[ENTITY_PLAYER];
         SetWorldMapCameraPosition(data.map.value, player->GetQ16X() >> 16, player->GetQ16Y() >> 16);
     }
-    if (func_0800E4FC(save->farmer) != previous_condition && scene->IsBackgroundMusicActive()
+    if (GetFarmerFatigue(save->farmer) != previous_condition && scene->IsBackgroundMusicActive()
         && !save->event_state.HasRegisteredEvents())
         UpdateWorldBackgroundAudio(*this);
 }
@@ -8687,7 +8687,7 @@ EC void UpdateWorldBackgroundAudio(GameSceneWorld & world)
         i32 pitch = settings.pitch;
         settings.pitch = pitch + (-0xA00 - pitch) * (floor + 1) / 0x100;
     }
-    i32 fatigue = func_0800E4FC(world.save->farmer);
+    i32 fatigue = GetFarmerFatigue(world.save->farmer);
     if (fatigue > 79) {
         settings.modulation_depth = fatigue - 79;
         settings.lfo_speed = 3;

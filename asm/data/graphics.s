@@ -8623,11 +8623,11 @@ gUnk_0874F34C:
     .global gCalendarMarkerIndexedResourceArchive
 gCalendarMarkerIndexedResourceArchive:
     .include "graphics/shared_resource_087506e0/archive.inc"
-    .global gUnk_08750C4C
-gUnk_08750C4C:
+    .global gFarmStatusHarvestSpriteTaskIconTiles
+gFarmStatusHarvestSpriteTaskIconTiles:
     .incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.4bpp"
-    .global gUnk_08750C6C
-gUnk_08750C6C:
+    .global gFarmStatusHarvestSpriteTaskIconPalette
+gFarmStatusHarvestSpriteTaskIconPalette:
     .incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.gbapal"
     .global gUiNumberGlyphTiles
     .type gUiNumberGlyphTiles, %object
@@ -8724,11 +8724,11 @@ gMilkedCowIconTiles:
     .global gMilkedCowIconPalette
 gMilkedCowIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
-    .global gUnk_08751E6C
-gUnk_08751E6C:
+    .global gAnimalFestivalIcon09Tiles
+gAnimalFestivalIcon09Tiles:
     .incbin "graphics/ui/animal_festival/shared/icon_09.4bpp"
-    .global gUnk_08751EEC
-gUnk_08751EEC:
+    .global gAnimalFestivalIcon09Palette
+gAnimalFestivalIcon09Palette:
     .incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
     @ Records-screen minigame icon/palette boundaries.  The paired labels are
     @ preserved because records_screen.cc uses ordinary relocations.
@@ -17807,11 +17807,11 @@ gUnk_0874F34C:
 	.global gCalendarMarkerIndexedResourceArchive
 gCalendarMarkerIndexedResourceArchive:
 	.include "graphics/shared_resource_087506e0/archive.inc"
-	.global gUnk_08750C4C
-gUnk_08750C4C:
+	.global gFarmStatusHarvestSpriteTaskIconTiles
+gFarmStatusHarvestSpriteTaskIconTiles:
 	.incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.4bpp"
-	.global gUnk_08750C6C
-gUnk_08750C6C:
+	.global gFarmStatusHarvestSpriteTaskIconPalette
+gFarmStatusHarvestSpriteTaskIconPalette:
 	.incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.gbapal"
 	.global gUiNumberGlyphTiles
     .type gUiNumberGlyphTiles, %object
@@ -17908,11 +17908,11 @@ gMilkedCowIconTiles:
 	.global gMilkedCowIconPalette
 gMilkedCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
-	.global gUnk_08751E6C
-gUnk_08751E6C:
+	.global gAnimalFestivalIcon09Tiles
+gAnimalFestivalIcon09Tiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.4bpp"
-	.global gUnk_08751EEC
-gUnk_08751EEC:
+	.global gAnimalFestivalIcon09Palette
+gAnimalFestivalIcon09Palette:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
 	.global gRecordsMinigameTask00Tiles
 gRecordsMinigameTask00Tiles:
@@ -27275,12 +27275,12 @@ gUnk_0874F34C:
 gCalendarMarkerIndexedResourceArchive:
 	.include "graphics/shared_resource_087506e0/archive.inc"
 
-	.global gUnk_08750C4C
-gUnk_08750C4C:
+	.global gFarmStatusHarvestSpriteTaskIconTiles
+gFarmStatusHarvestSpriteTaskIconTiles:
 	.incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.4bpp"
 
-	.global gUnk_08750C6C
-gUnk_08750C6C:
+	.global gFarmStatusHarvestSpriteTaskIconPalette
+gFarmStatusHarvestSpriteTaskIconPalette:
 	.incbin "graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.gbapal"
 
 	.global gUiNumberGlyphTiles
@@ -27391,11 +27391,11 @@ gMilkedCowIconTiles:
 	.global gMilkedCowIconPalette
 gMilkedCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
-	.global gUnk_08751E6C
-gUnk_08751E6C:
+	.global gAnimalFestivalIcon09Tiles
+gAnimalFestivalIcon09Tiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.4bpp"
-	.global gUnk_08751EEC
-gUnk_08751EEC:
+	.global gAnimalFestivalIcon09Palette
+gAnimalFestivalIcon09Palette:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
 	.global gRecordsMinigameTask00Tiles
 gRecordsMinigameTask00Tiles:

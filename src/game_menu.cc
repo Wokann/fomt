@@ -2141,9 +2141,9 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     output[0] = '\0';
     if (id == ITEM_TOOL_GEM_TRUTH) {
         if (held) {
-            u32 stamina = func_0800E4F0(core->save->farmer);
-            u32 fatigue = func_0800E4FC(core->save->farmer);
-            u32 maximum_stamina = func_0800E51C(core->save->farmer);
+            u32 stamina = GetFarmerStamina(core->save->farmer);
+            u32 fatigue = GetFarmerFatigue(core->save->farmer);
+            u32 maximum_stamina = GetFarmerMaxStamina(core->save->farmer);
             char stamina_text[8];
             char fatigue_text[8];
             char maximum_stamina_text[8];

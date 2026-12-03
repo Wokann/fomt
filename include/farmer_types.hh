@@ -80,28 +80,28 @@ struct Farmer
 
 
 /* Farmer methods */
-EC unsigned int func_0800E4F0(Farmer const & self);
-EC unsigned int func_0800E4FC(Farmer const & self);
-EC bool func_0800E504(Farmer const & self);
-EC unsigned int func_0800E51C(Farmer const & self);
-EC unsigned int func_0800E530(Farmer const & self);
-EC bool func_0800E53C(Farmer const & self);
-EC Farmer::ToolLevel const & func_0800E548(Farmer const & self, unsigned int idx);
+EC unsigned int GetFarmerStamina(Farmer const & self);
+EC unsigned int GetFarmerFatigue(Farmer const & self);
+EC bool IsFarmerFatigueMaxed(Farmer const & self);
+EC unsigned int GetFarmerMaxStamina(Farmer const & self);
+EC unsigned int GetFarmerPowerBerryCount(Farmer const & self);
+EC bool HasFarmerMysticBerry(Farmer const & self);
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx);
 EC unsigned int func_0800E94C(Farmer const & self);
 EC unsigned int func_0800E970(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
 EC unsigned int func_0800E988(Farmer const & self);
 EC unsigned int func_0800E9A0(Farmer const & self);
-EC void func_0800E9E4(Farmer & self, int increase);
-EC void func_0800EA38(Farmer & self, int decrease);
-EC void func_0800EA44(Farmer & self);
-EC void func_0800EA68(Farmer & self, int arg_1);
-EC void func_0800EAD4(Farmer & self, int decrease);
-EC void func_0800EAE0(Farmer & self);
-EC void func_0800EAF0(Farmer & self);
-EC void func_0800EAFC(Farmer & self);
-EC Farmer::ToolLevel & func_0800EB2C(Farmer & self, int idx);
-EC void func_0800EB34(Farmer & self, ActorLocation const & location);
+EC void AdjustFarmerStamina(Farmer & self, int increase);
+EC void ReduceFarmerStamina(Farmer & self, int decrease);
+EC void RestoreFarmerStamina(Farmer & self);
+EC void AdjustFarmerFatigue(Farmer & self, int arg_1);
+EC void ReduceFarmerFatigue(Farmer & self, int decrease);
+EC void ClearFarmerFatigue(Farmer & self);
+EC void MarkFarmerMysticBerryObtained(Farmer & self);
+EC void AddFarmerPowerBerry(Farmer & self);
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx);
+EC void SetFarmerLocation(Farmer & self, ActorLocation const & location);
 EC unsigned int func_0800EB3C(Farmer & self);
 EC unsigned int func_0800EBC4(Farmer & self);
 EC unsigned int func_0800EC4C(Farmer & self);
@@ -114,11 +114,11 @@ EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);
 EC void func_0800EEF8(Farmer & self);
 
 /* Farmer::ToolLevel methods */
-EC unsigned int func_0800EF68(Farmer::ToolLevel const & self);
-EC unsigned int func_0800EF6C(Farmer::ToolLevel const & self);
-EC bool func_0800EF74(Farmer::ToolLevel const & self);
-EC void func_0800EF88(Farmer::ToolLevel & self, int arg_1);
-EC void func_0800EFB4(Farmer::ToolLevel & self, unsigned int arg_1);
-EC void func_0800EFD8(Farmer::ToolLevel & self);
+EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self);
+EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self);
+EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self);
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1);
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1);
+EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self);
 
 #endif // FARMER_TYPES_HH

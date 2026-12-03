@@ -39,8 +39,8 @@ absent from this table because it is the complete ninth Farm Status icon record
 and is owned by `farm_status/creature_icons/shared/icon_09.png`, together with
 its adjacent `gUnk_0875298C` palette. A second manual audit confirms that the
 remaining raw records include nineteen character-VRAM uploads and four
-palette-RAM uploads. `gUnk_08750C4C` and its adjacent palette
-`gUnk_08750C6C` are no longer raw records: their one-tile layout is proven
+palette-RAM uploads. `gFarmStatusHarvestSpriteTaskIconTiles` and its adjacent palette
+`gFarmStatusHarvestSpriteTaskIconPalette` are no longer raw records: their one-tile layout is proven
 and they are managed by the Farm Status Harvest Sprite task tile PNG pipeline.
 The final ten raw records are used by
 the Farm Status UI. Nine are character-VRAM tile uploads; the exception is
@@ -62,7 +62,7 @@ The three adjacent records at the start of this group have enough caller
 evidence to classify their scope, but not enough to derive a single authored
 screen layout:
 
-* `gUnk_08750C4C` and `gUnk_08750C6C` have moved to
+* `gFarmStatusHarvestSpriteTaskIconTiles` and `gFarmStatusHarvestSpriteTaskIconPalette` have moved to
   `graphics/ui/farm_status/harvest_sprite_task_ui_tile/shared/` as one
   editable 8x8 PNG source. `func_080645F0` and `func_0806644C` upload the
   one-tile 4bpp record together with its adjacent 16-colour BGR555 palette to

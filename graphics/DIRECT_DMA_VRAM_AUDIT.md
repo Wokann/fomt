@@ -32,8 +32,8 @@ different video-RAM locations.
 | `gUnk_0875196C` | `0x80` | Existing Animal Festival icon 01 source. |
 | `gAnimalAffectionHeartIconTiles` | `0x20` | Existing Farm Status UI icon record 03 source. |
 | `gUnk_08752F8C` | `0x80` | Existing Farm Status UI icon record 11 source. |
-| `gUnk_08750C4C` | `0x20` | Farm Status Harvest Sprite task UI tile PNG source; a complete 8x8 OBJ tile paired with `gUnk_08750C6C`. |
-| `gUnk_08750C6C` | `0x20` | Farm Status Harvest Sprite task UI tile BGR555 palette regenerated from the paired PNG source. |
+| `gFarmStatusHarvestSpriteTaskIconTiles` | `0x20` | Farm Status Harvest Sprite task UI tile PNG source; a complete 8x8 OBJ tile paired with `gFarmStatusHarvestSpriteTaskIconPalette`. |
+| `gFarmStatusHarvestSpriteTaskIconPalette` | `0x20` | Farm Status Harvest Sprite task UI tile BGR555 palette regenerated from the paired PNG source. |
 | `gUnk_08750C8C` | `0x1A0`, `0x1C0` | Shared UI native tiles at BG slot `0x150`; Farm Status Earnings Report and Cooking menu code both consume it, and the shorter caller uses its leading subrange. |
 | `gUnk_087510AC` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x0A5`; final layout unproven. |
 | `gUnk_0875166C` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x09C`; paired BGR555 palette is `gUnk_0875178C`, while final layout remains unproven. |
@@ -75,7 +75,7 @@ remain native sources because their tile arrangement is not proven.
 | `gUnk_0875300C` | Immediately follows Farm Status UI icon record 11 (`gUnk_08752F8C`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875314C` | Immediately follows Farm Status UI icon record 13 (`gUnk_087530CC`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875350C` | Immediately follows Farm Status UI icon record 19 (`gUnk_0875348C`). | Managed by the Farm Status icon PNG pipeline. |
-| `gUnk_08750C6C` | Immediately follows the single-tile `gUnk_08750C4C` record. | Managed by the Farm Status Harvest Sprite task UI tile PNG pipeline. |
+| `gFarmStatusHarvestSpriteTaskIconPalette` | Immediately follows the single-tile `gFarmStatusHarvestSpriteTaskIconTiles` record. | Managed by the Farm Status Harvest Sprite task UI tile PNG pipeline. |
 | `gUnk_08750F6C` | `func_080645F0` (Farm Status Harvest Sprite List) copies it to palette RAM immediately after loading `gUnk_08750E4C`. | Native tile/palette pair; final layout remains unproven. |
 | `gUnk_087512EC` | `func_08068344` uploads it to palette RAM beside the Tool Level List tiles. | Managed native BGR555 source, split into JP and US/EU/DE domains; final screen layout remains unproven. |
 | `gUnk_0875178C` | `func_0806644C` (Farm Status Earnings Report) copies it to palette RAM immediately after loading `gUnk_0875166C`. | Native tile/palette pair; final layout remains unproven. |
