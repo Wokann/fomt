@@ -9580,85 +9580,37 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
 }
 
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start IsChickenFestivalTargetInCone\n"
-    "IsChickenFestivalTargetInCone:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "mov r8, r3\n"
-    "ldr r3, [sp, #0x18]\n"
-    "ldr r4, [sp, #0x1c]\n"
-    "ldr r5, [sp, #0x20]\n"
-    "ldr r0, [sp, #0x24]\n"
-    "lsls r1, r1, #0x10\n"
-    "lsls r2, r2, #0x10\n"
-    "lsls r3, r3, #0x10\n"
-    "lsls r4, r4, #0x10\n"
-    "lsls r5, r5, #0x18\n"
-    "lsrs r5, r5, #0x18\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r6, r0, #0x10\n"
-    "adds r7, r6, #0\n"
-    "lsrs r3, r3, #0x18\n"
-    "lsrs r1, r1, #0x18\n"
-    "subs r3, r3, r1\n"
-    "lsrs r2, r2, #0x18\n"
-    "lsrs r4, r4, #0x18\n"
-    "subs r2, r2, r4\n"
-    "adds r0, r3, #0\n"
-    "muls r0, r3, r0\n"
-    "adds r1, r2, #0\n"
-    "muls r1, r2, r1\n"
-    "adds r0, r0, r1\n"
-    "adds r1, r5, #0\n"
-    "muls r1, r5, r1\n"
-    "cmp r0, r1\n"
-    "bgt .Lchicken_festival_5a96\n"
-    "adds r0, r3, #0\n"
-    "adds r1, r2, #0\n"
-    "bl ArcTan2\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "mov r0, r8\n"
-    "cmp r0, #1\n"
-    "bne .Lchicken_festival_5a7a\n"
-    "cmp r1, r6\n"
-    "blo .Lchicken_festival_5a92\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #9\n"
-    "subs r0, r0, r6\n"
-    "b .Lchicken_festival_5a8e\n"
-    ".Lchicken_festival_5a7a:\n"
-    "mov r3, r8\n"
-    "cmp r3, #3\n"
-    "bne .Lchicken_festival_5a82\n"
-    "movs r3, #1\n"
-    ".Lchicken_festival_5a82:\n"
-    "adds r3, #1\n"
-    "lsls r3, r3, #0xe\n"
-    "adds r0, r7, r3\n"
-    "cmp r1, r0\n"
-    "bge .Lchicken_festival_5a96\n"
-    "subs r0, r3, r7\n"
-    ".Lchicken_festival_5a8e:\n"
-    "cmp r1, r0\n"
-    "ble .Lchicken_festival_5a96\n"
-    ".Lchicken_festival_5a92:\n"
-    "movs r0, #1\n"
-    "b .Lchicken_festival_5a98\n"
-    ".Lchicken_festival_5a96:\n"
-    "movs r0, #0\n"
-    ".Lchicken_festival_5a98:\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    "\n"
-);
+extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
+    u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,
+    u8 radius, u16 half_angle)
+{
+    // The downward cone wraps around zero on the 16-bit angle circle.
+    u32 wrapped_half_width = half_angle;
+    i32 signed_half_width = static_cast<u16>(wrapped_half_width);
+    i32 dy = (target_y >> 8) - (origin_y >> 8);
+    i32 dx = (origin_x >> 8) - (target_x >> 8);
+    if (dy * dy + dx * dx > radius * radius)
+        return false;
+    u16 angle = ArcTan2(dy, dx);
+    i32 lower_bound;
+    if (direction == ChickenFestivalSlot::DIRECTION_DOWN) {
+        if (angle < wrapped_half_width)
+            return true;
+        lower_bound = 0x10000 - wrapped_half_width;
+    } else {
+        i32 center = direction;
+        if (center == ChickenFestivalSlot::DIRECTION_UP)
+            center = ChickenFestivalSlot::DIRECTION_DOWN;
+        ++center;
+        center <<= 14;
+        if (angle >= signed_half_width + center)
+            return false;
+        lower_bound = center - signed_half_width;
+    }
+    if (angle <= lower_bound)
+        return false;
+    return true;
+}
 
 extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore * core)
 {
