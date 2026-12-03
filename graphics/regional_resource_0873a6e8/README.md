@@ -1,6 +1,6 @@
 # Regional resource `0873A6E8`
 
-`gUnk_0873A6E8` has one drawable OAM group in each native archive. JP, US, and
+`gFrisbeeGoodBannerArchive` has one drawable OAM group in each native archive. JP, US, and
 EU are byte-identical. DE has the same selector, descriptor, OAM, palette,
 empty header, and final index; only its 56 native 4bpp tiles differ.
 

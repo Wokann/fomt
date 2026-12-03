@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`gUnk_0872DE44` is a 27-group `IndexedResourceArchive` with a byte-identical
+`gFrisbeeInterfaceSpriteArchive` is a 27-group `IndexedResourceArchive` with a byte-identical
 JP/US/EU source domain and a distinct DE domain:
 
 | Source domain | Regions | ROM offset(s) | Fixed length | Header counts | Drawable groups / tiles |

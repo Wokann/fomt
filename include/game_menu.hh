@@ -76,11 +76,7 @@ u8 GetMenuPanelHeaderEnabled(GameMenuPanel const *);
 
 
 extern "C" {
-#if defined(REGION_JP)
-extern u8 const gUnk_084DABB8[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_08754C0C[];
-#endif
+extern u8 const gMenuSelectionHighlightArchive[];
 }
 
 extern "C" u8 const gUiHandCursorArchive[];

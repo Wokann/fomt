@@ -61,8 +61,8 @@ to one.
 | `func_08054F40` | `gFrisbeeBackgroundTilemap`, `gFrisbeeOverlayTilemap`, `gFrisbeeOverlayTopTilemap`, `gFrisbeeBackgroundAnimationTiles` | Recovered as 32×20, 32×20 and 32×5 u16 maps plus four 48-tile animation frames. Maps use core + `1D5A`; animation uses core + `0558` and queues one 1536-byte frame to BG VRAM. All use the existing source-adjacent graphics rules. |
 | `func_0805AB08` | `gUnk_0872F11C`, `gUnk_0872F1BC`, `gUnk_0872F1EC`, `gUnk_0872FBFC` | Runtime map-template staging inputs for the UI scene. Their exact references are useful for inspection, but no replacement layout is inferred from a rendered PNG. |
 | Regional map-state loaders (overseas `func_080A95A4`) | Five region-local fallback palette ranges listed above | Five managed state-fallback BGR555 palette payloads. Their ordered native `.gbapal` sources retain exact fixed-slot Raw-LZ bounds; no tile or OAM layout is inferred. |
-| `func_080B55D0` | `gUnk_086FD240` | Proven field-data stream: `0x590` packed bytes decode to `0x1A40` bytes. Its selected `32x32` view is documented in `DIRECT_UNPACK_VRAM_AUDIT.md`, but a source edit cannot currently remain within the original slot. |
-| `func_080B55D0` | `gUnk_086FD19C` | Direct palette-RAM upload. It provides a read-only palette reference for the auxiliary UI layers, but overlaps neighbouring resource ownership and therefore remains non-editable native data. |
+| `func_080B55D0` | `gFarmOutdoorBaseTilemapLz` | Proven field-data stream: `0x590` packed bytes decode to `0x1A40` bytes. Its selected `32x32` view is documented in `DIRECT_UNPACK_VRAM_AUDIT.md`, but a source edit cannot currently remain within the original slot. |
+| `func_080B55D0` | `gFarmOutdoorPaletteLz` | Direct palette-RAM upload. It provides a read-only palette reference for the auxiliary UI layers, but overlaps neighbouring resource ownership and therefore remains non-editable native data. |
 
 This closes the current static non-VRAM `Unpack` list without converting an
 unproved staging buffer into a made-up image asset.  Future work can expand the

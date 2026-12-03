@@ -7736,13 +7736,13 @@ gUiScene080B55D0MainTilesLz:
     .global gUnk_MapDataResource_014
 gUnk_MapDataResource_014:
     .incbin "graphics/ui/scene_080b55d0_main/shared/main_tiles.4bpp.lz"
-    .global gUnk_084832F8
-gUnk_084832F8:
+    .global gFarmOutdoorPaletteLz
+gFarmOutdoorPaletteLz:
     .global gUnk_MapDataResource_015
 gUnk_MapDataResource_015:
     .incbin "graphics/maps/shared/map_02/layer_1.gbapal.lz"
-    .global gUnk_0848339C
-gUnk_0848339C:
+    .global gFarmOutdoorBaseTilemapLz
+gFarmOutdoorBaseTilemapLz:
     .global gUnk_MapDataResource_017
 gUnk_MapDataResource_017:
     .incbin "graphics/maps/shared/map_02/layer_3.tilemap.lz"
@@ -8150,8 +8150,8 @@ gUiHandCursorArchive:
     .global gUiHeartIndicatorArchive
 gUiHeartIndicatorArchive:
     .include "graphics/shared_resource_08728320/archive.inc"
-    .global gUnk_084AF4E4
-gUnk_084AF4E4:
+    .global gDialogueChoiceCursorArchive
+gDialogueChoiceCursorArchive:
     .include "graphics/shared_resource_0872937c/archive.inc"
     .global gChickenFestivalMatchBackdropArchive
 gChickenFestivalMatchBackdropArchive:
@@ -8169,8 +8169,8 @@ gUiLayeredSceneAuxMap1:
 gUiLayeredSceneAuxTiles:
     .incbin "graphics/ui/scene_080b55d0_aux/shared/tiles.4bpp.lz"
 
-    .global gUnk_084B3714
-gUnk_084B3714:
+    .global gChickenFestivalArenaPaletteBank7
+gChickenFestivalArenaPaletteBank7:
     .hword 0x0000, 0x11B0, 0x0E56, 0x0ADA, 0x0B1A, 0x137D, 0x17DF, 0x53FF
     .hword 0x0A65, 0x0B06, 0x1F8F, 0x2BF4, 0x47F8, 0x63FC, 0x7FFF, 0x0000
     .global gUiTwoLayerBackgroundMap0
@@ -8186,8 +8186,8 @@ gUiTwoLayerBackgroundTiles:
 gChickenFestivalNameEntryBackgroundPalette:
     @ Three palette banks end at the archive start, 0x60 bytes later.
     .incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
-    .global gUnk_084B3FAC
-gUnk_084B3FAC:
+    .global gFrisbeeInterfaceSpriteArchive
+gFrisbeeInterfaceSpriteArchive:
     .include "graphics/regional_resource_0872de44/archive.inc"
     .global gUnk_0872EE78
 gUnk_0872EE78:
@@ -8261,8 +8261,8 @@ gFrisbeeBackgroundAnimationTiles:
     @ Four 48-tile frames; each update copies one frame to BG character block 0.
     .incbin "graphics/ui/scene_08054f40_tiles/shared/animation.4bpp.lz"
 
-    .global gUnk_084C0850
-gUnk_084C0850:
+    .global gFrisbeeGoodBannerArchive
+gFrisbeeGoodBannerArchive:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
     .global gAnimalCareFeedSpriteArchive
 gAnimalCareFeedSpriteArchive:
@@ -8380,8 +8380,8 @@ gUiScene080C160CPalette:
     .global gUnk_087401A4
 gUnk_087401A4:
     .include "graphics/shared_resource_087401a4/archive.inc"
-    .global gUnk_084C65BC
-gUnk_084C65BC:
+    .global gFrisbeeDirectionArrowArchive
+gFrisbeeDirectionArrowArchive:
     .include "graphics/shared_resource_08740454/archive.inc"
     .global gMinigameGoldenSwirlArchive
 gMinigameGoldenSwirlArchive:
@@ -8609,8 +8609,8 @@ gUiSceneBackgroundLayer2Tilemap:
     .global gUiSceneBackgroundTiles
 gUiSceneBackgroundTiles:
     .incbin "graphics/ui/scene_080a2ba4/shared/tiles.4bpp.lz"
-    .global gUnk_084D5808
-gUnk_084D5808:
+    .global gCalendarBackgroundPalette
+gCalendarBackgroundPalette:
     .hword 0x7C10, 0x0000, 0x3BDF, 0x335C, 0x2F1A, 0x5BFF, 0x3BBF, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x7C10, 0x4A74, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
@@ -9001,11 +9001,11 @@ gShopQuantityArrowArchive:
     .global gFarmStatusMapIndexedResourceArchive
 gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
-    .global gUnk_084DA620
-gUnk_084DA620:
+    .global gCookingSeasoningMarkArchive
+gCookingSeasoningMarkArchive:
     .include "graphics/ui/cooking_resource_archive/archive.inc"
-    .global gUnk_084DABB8
-gUnk_084DABB8:
+    .global gMenuSelectionHighlightArchive
+gMenuSelectionHighlightArchive:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
     .global gBlacksmithYarnMakerArchive
@@ -16917,13 +16917,13 @@ gUiScene080B55D0MainTilesLz:
 	.incbin "graphics/ui/scene_080b55d0_main/shared/main_tiles.4bpp.lz"
 	.global gUnk_MapDataResource_015
 gUnk_MapDataResource_015:
-	.global gUnk_086FD19C
-gUnk_086FD19C:
+	.global gFarmOutdoorPaletteLz
+gFarmOutdoorPaletteLz:
 	.incbin "graphics/maps/shared/map_02/layer_1.gbapal.lz"
 	.global gUnk_MapDataResource_017
 gUnk_MapDataResource_017:
-	.global gUnk_086FD240
-gUnk_086FD240:
+	.global gFarmOutdoorBaseTilemapLz
+gFarmOutdoorBaseTilemapLz:
 	.incbin "graphics/maps/shared/map_02/layer_3.tilemap.lz"
 	.global gUnk_MapDataResource_018
 gUnk_MapDataResource_018:
@@ -17330,8 +17330,8 @@ gUiHandCursorArchive:
 	.global gUiHeartIndicatorArchive
 gUiHeartIndicatorArchive:
 	.include "graphics/shared_resource_08728320/archive.inc"
-	.global gUnk_0872937C
-gUnk_0872937C:
+	.global gDialogueChoiceCursorArchive
+gDialogueChoiceCursorArchive:
 	.include "graphics/shared_resource_0872937c/archive.inc"
 	.global gChickenFestivalMatchBackdropArchive
 gChickenFestivalMatchBackdropArchive:
@@ -17352,8 +17352,8 @@ gUiLayeredSceneAuxMap1:
 gUiLayeredSceneAuxTiles:
 	.incbin "graphics/ui/scene_080b55d0_aux/shared/tiles.4bpp.lz"
 
-	.global gUnk_0872D5AC
-gUnk_0872D5AC:
+	.global gChickenFestivalArenaPaletteBank7
+gChickenFestivalArenaPaletteBank7:
     .hword 0x0000, 0x11B0, 0x0E56, 0x0ADA, 0x0B1A, 0x137D, 0x17DF, 0x53FF
     .hword 0x0A65, 0x0B06, 0x1F8F, 0x2BF4, 0x47F8, 0x63FC, 0x7FFF, 0x0000
 	.global gUiTwoLayerBackgroundMap0
@@ -17368,8 +17368,8 @@ gUiTwoLayerBackgroundTiles:
 	.global gChickenFestivalNameEntryBackgroundPalette
 gChickenFestivalNameEntryBackgroundPalette:
 	.incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
-	.global gUnk_0872DE44
-gUnk_0872DE44:
+	.global gFrisbeeInterfaceSpriteArchive
+gFrisbeeInterfaceSpriteArchive:
 	.include "graphics/regional_resource_0872de44/archive.inc"
 	.global gUnk_0872EE78
 gUnk_0872EE78:
@@ -17443,8 +17443,8 @@ gFrisbeeBackgroundAnimationTiles:
     @ Four 48-tile frames; each update copies one frame to BG character block 0.
     .incbin "graphics/ui/scene_08054f40_tiles/shared/animation.4bpp.lz"
 
-	.global gUnk_0873A6E8
-gUnk_0873A6E8:
+	.global gFrisbeeGoodBannerArchive
+gFrisbeeGoodBannerArchive:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
 	.global gAnimalCareFeedSpriteArchive
 gAnimalCareFeedSpriteArchive:
@@ -17563,8 +17563,8 @@ gUiScene080C160CPalette:
 	.global gUnk_087401A4
 gUnk_087401A4:
 	.include "graphics/shared_resource_087401a4/archive.inc"
-	.global gUnk_08740454
-gUnk_08740454:
+	.global gFrisbeeDirectionArrowArchive
+gFrisbeeDirectionArrowArchive:
 	.include "graphics/shared_resource_08740454/archive.inc"
 	.global gMinigameGoldenSwirlArchive
 gMinigameGoldenSwirlArchive:
@@ -17793,8 +17793,8 @@ gUiSceneBackgroundLayer2Tilemap:
 	.global gUiSceneBackgroundTiles
 gUiSceneBackgroundTiles:
     .incbin "graphics/ui/scene_080a2ba4/shared/tiles.4bpp.lz"
-	.global gUnk_0874F2EC
-gUnk_0874F2EC:
+	.global gCalendarBackgroundPalette
+gCalendarBackgroundPalette:
     .hword 0x7C10, 0x0000, 0x3BDF, 0x335C, 0x2F1A, 0x5BFF, 0x3BBF, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x7C10, 0x4A74, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
@@ -18185,11 +18185,11 @@ gShopQuantityArrowArchive:
 gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
 	@ Position bounded by adjacent verified DE resources.
-	.global gUnk_08754674
-gUnk_08754674:
+	.global gCookingSeasoningMarkArchive
+gCookingSeasoningMarkArchive:
     .include "graphics/ui/cooking_resource_archive/archive.inc"
-	.global gUnk_08754C0C
-gUnk_08754C0C:
+	.global gMenuSelectionHighlightArchive
+gMenuSelectionHighlightArchive:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
 	@ Position bounded by adjacent verified DE resources.
@@ -26351,12 +26351,12 @@ gUnk_FarmHouseTilePatchResource_017:
 gUnk_MapDataResource_014:
 	    .incbin "graphics/ui/scene_080b55d0_main/shared/main_tiles.4bpp.lz"
 
-	non_de_asset_label gUnk_086FD19C
+	non_de_asset_label gFarmOutdoorPaletteLz
 	    .global gUnk_MapDataResource_015
 gUnk_MapDataResource_015:
 	    .incbin "graphics/maps/shared/map_02/layer_1.gbapal.lz"
 
-	non_de_asset_label gUnk_086FD240
+	non_de_asset_label gFarmOutdoorBaseTilemapLz
 	    .global gUnk_MapDataResource_017
 gUnk_MapDataResource_017:
 	    .incbin "graphics/maps/shared/map_02/layer_3.tilemap.lz"
@@ -26777,7 +26777,7 @@ gUiHandCursorArchive:
 	non_de_asset_label gUiHeartIndicatorArchive
 	.include "graphics/shared_resource_08728320/archive.inc"
 
-	non_de_asset_label gUnk_0872937C
+	non_de_asset_label gDialogueChoiceCursorArchive
 	    .include "graphics/shared_resource_0872937c/archive.inc"
 
 	non_de_asset_label gChickenFestivalMatchBackdropArchive
@@ -26796,7 +26796,7 @@ gMinigameClearBannerArchive:
 	non_de_asset_label gUiLayeredSceneAuxTiles
 	.incbin "graphics/ui/scene_080b55d0_aux/shared/tiles.4bpp.lz"
 
-	non_de_asset_label gUnk_0872D5AC
+	non_de_asset_label gChickenFestivalArenaPaletteBank7
     .hword 0x0000, 0x11B0, 0x0E56, 0x0ADA, 0x0B1A, 0x137D, 0x17DF, 0x53FF
     .hword 0x0A65, 0x0B06, 0x1F8F, 0x2BF4, 0x47F8, 0x63FC, 0x7FFF, 0x0000
 
@@ -26813,8 +26813,8 @@ gMinigameClearBannerArchive:
 	@ Three palette banks end at the archive-start label, 0x60 bytes later.
 	.incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
 
-	.global gUnk_0872DE44
-gUnk_0872DE44:
+	.global gFrisbeeInterfaceSpriteArchive
+gFrisbeeInterfaceSpriteArchive:
 	.include "graphics/regional_resource_0872de44/archive.inc"
 
 	.global gUnk_0872EE78
@@ -26878,8 +26878,8 @@ gUnk_0872EE78:
     @ Four 48-tile frames; each update copies one frame to BG character block 0.
     .incbin "graphics/ui/scene_08054f40_tiles/shared/animation.4bpp.lz"
 
-	.global gUnk_0873A6E8
-gUnk_0873A6E8:
+	.global gFrisbeeGoodBannerArchive
+gFrisbeeGoodBannerArchive:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
 
 	non_de_asset_label gAnimalCareFeedSpriteArchive
@@ -27004,8 +27004,8 @@ gUnk_0873ED1C:
 gUnk_087401A4:
 	.include "graphics/shared_resource_087401a4/archive.inc"
 
-	.global gUnk_08740454
-gUnk_08740454:
+	.global gFrisbeeDirectionArrowArchive
+gFrisbeeDirectionArrowArchive:
 	.include "graphics/shared_resource_08740454/archive.inc"
 
 	.global gMinigameGoldenSwirlArchive
@@ -27258,8 +27258,8 @@ gUiSceneBackgroundLayer2Tilemap:
 gUiSceneBackgroundTiles:
 	.incbin "graphics/ui/scene_080a2ba4/shared/tiles.4bpp.lz"
 
-	.global gUnk_0874F2EC
-gUnk_0874F2EC:
+	.global gCalendarBackgroundPalette
+gCalendarBackgroundPalette:
     .hword 0x7C10, 0x0000, 0x3BDF, 0x335C, 0x2F1A, 0x5BFF, 0x3BBF, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x7C10, 0x4A74, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
@@ -27692,12 +27692,12 @@ gShopQuantityArrowArchive:
 gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
 
-	.global gUnk_08754674
-gUnk_08754674:
+	.global gCookingSeasoningMarkArchive
+gCookingSeasoningMarkArchive:
     .include "graphics/ui/cooking_resource_archive/archive.inc"
 
-	.global gUnk_08754C0C
-gUnk_08754C0C:
+	.global gMenuSelectionHighlightArchive
+gMenuSelectionHighlightArchive:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
 	.global gBlacksmithYarnMakerArchive

@@ -1063,11 +1063,7 @@ extern u8 const gUiSceneBackgroundLayer0Tilemap[];
 extern u8 const gUiSceneBackgroundLayer1Tilemap[];
 extern u8 const gUiSceneBackgroundLayer2Tilemap[];
 extern u8 const gUiSceneBackgroundTiles[];
-#if defined(REGION_JP)
-extern u8 const gUnk_084D5808[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_0874F2EC[];
-#endif
+extern u8 const gCalendarBackgroundPalette[];
 
 void CalendarSceneCore::LoadGraphics()
 {
@@ -1089,11 +1085,7 @@ void CalendarSceneCore::LoadGraphics()
     Unpack(gUiSceneBackgroundLayer1Tilemap, layer_1_tilemap);
     Unpack(gUiSceneBackgroundLayer2Tilemap, layer_2_tilemap);
     Unpack(gUiSceneBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
-#if defined(REGION_JP)
-    CopyHardwareDma3(gUnk_084D5808, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    CopyHardwareDma3(gUnk_0874F2EC, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-#endif
+    CopyHardwareDma3(gCalendarBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
     GetHardwareDisplayState(context)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(context)->SetBackgroundFlags(3,

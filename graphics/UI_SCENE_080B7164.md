@@ -49,7 +49,7 @@ palette prefix has SHA-256
 banks. The generic `%.gbapal: %.pal` rule converts it beside the `.pal` file;
 `reference/palettes.png` is only a viewable swatch, not a build input. Assembly
 links the generated `.gbapal` at the original ROM position and retains the
-`gUnk_0872DE44` archive label immediately afterward in the western layout.
+`gFrisbeeInterfaceSpriteArchive` archive label immediately afterward in the western layout.
 The four-region retail SHA-256 above matches the directly linked palette.
 
 The palette and archive are now separate source ranges despite the routine's

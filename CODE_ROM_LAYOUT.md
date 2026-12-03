@@ -1587,7 +1587,7 @@ JP `gUnk_08470EA0`／海外 `gUnk_086EAD44` 是 16 色、32 字节的调色板�
 
 ### 鸡祭的原版跨块 DMA 读取
 
-JP `gUnk_084B3714`／海外 `gUnk_0872D5AC` 也是 16 色、32 字节的调色板，
+JP `gChickenFestivalArenaPaletteBank7`／海外 `gChickenFestivalArenaPaletteBank7` 也是 16 色、32 字节的调色板，
 紧接着是独立的压缩流 `gUiTwoLayerBackgroundMap0`。
 此前位于调色板 `+31` 的四字节候选实际横跨调色板末字节与压缩头，不能解释成 ROM 指针。
 
@@ -1650,7 +1650,7 @@ JP `gUnk_084B3714`／海外 `gUnk_0872D5AC` 也是 16 色、32 字节的调色�
 | gUnk_FieldRenderResource_219 | 1 |
 | gUnk_FieldRenderResource_070 | 1 |
 | gUnk_FieldRenderResource_215 | 1 |
-| gUnk_084B3714 | 1 |
+| gChickenFestivalArenaPaletteBank7 | 1 |
 
 本批正式修改仅为本记录和 graphics/ui/scene_08077810/jp/README.md 中过时的槽位命令示例：移除已取消的 0 参数，明确压缩器不接收旧槽位长度。游戏源码、资源及编译链均未改变，沿用阶段 1893 已验收的四版正常 WSL make -j16 完整 ROM 字节/SHA-1 匹配结果，没有为文档修改重复整版构建。
 
@@ -33100,7 +33100,7 @@ JP `0x08069D28`–`0x08069DA3` 的对象转移函数和三个牲畜存在性查�
 
 紧接的字体缓冲处理群在四版均保持一个连续物理区间。JP 的 `0x0804EC88`–`0x0804EF27` 现在包含十个直接 Thumb 入口：绘制参数转发、交错 tile 复制、CPU 快速拷贝及状态查询；内部标签、`CpuFastSet` 和既有绘制函数调用均由标签发射。此前仅以八个 `.byte` 保留的局部 setter 亦已在所有区域改写为普通指令和 `.align 2, 0`，不再把填充误作逻辑数据。
 
-其后的 UI 构造连续块已将 JP `0x0804EF28`–`0x0804F427` 的两个入口改为普通 Thumb 指令及局部 literal pool；其中首个 236 字节窗口命令现进一步恢复为上述共用 C++ `RunUiTextWindowSetupCommand`，紧随其后的完整 `UiStatePayload` 构造仍保留原生汇编。三个归档资源指针分别落在真实资源标签 `gUnk_084AE370`、`gUnk_084AE488`、`gUnk_084AF4E4`；原 JP `func_080AD638` 调用现直接引用真实 `UiPortraitGroupOwner` 默认构造符号。其中两个对象实际使用的 vtable 内部起点已在 `src/vtables.cc` 物理拆成 `vtable_unk_080E78B0` 和 `vtable_unk_080E78D0`，避免用 `+8` 或 `+16` 伪造地址。四版的该连续块均已与各自 ROM 逐字节核对。
+其后的 UI 构造连续块已将 JP `0x0804EF28`–`0x0804F427` 的两个入口改为普通 Thumb 指令及局部 literal pool；其中首个 236 字节窗口命令现进一步恢复为上述共用 C++ `RunUiTextWindowSetupCommand`，紧随其后的完整 `UiStatePayload` 构造仍保留原生汇编。三个归档资源指针分别落在真实资源标签 `gUnk_084AE370`、`gUnk_084AE488`、`gDialogueChoiceCursorArchive`；原 JP `func_080AD638` 调用现直接引用真实 `UiPortraitGroupOwner` 默认构造符号。其中两个对象实际使用的 vtable 内部起点已在 `src/vtables.cc` 物理拆成 `vtable_unk_080E78B0` 和 `vtable_unk_080E78D0`，避免用 `+8` 或 `+16` 伪造地址。四版的该连续块均已与各自 ROM 逐字节核对。
 
 紧接的 `func_0804F69C` 已将 JP `0x0804F428`–`0x0804F52F` 改为普通 Thumb 指令。它按原始顺序释放数个 UI 资源句柄、复位所关联的 vtable 指针，并由调用方标志决定是否删除外层对象；原 JP `func_080AD6BC` 现直接移交真实 `UiPortraitGroupOwner` 析构符号。该块没有借用 US 名称或地址补偿，四版完整构建均通过 SHA-1 校验。
 
@@ -34169,8 +34169,8 @@ EU、DE 的完整构建、SHA-1 与基准 ROM 逐字节校验均已通过。
 `0x080B5004`–`0x080B5257`，内部入口 `func_080B5788` 位于 `0x080B51BC`；普通三区对应
 范围为 US `0x080B55D0`–`0x080B5823`、EU `0x080B5600`–`0x080B5853`、DE
 `0x080B5530`–`0x080B5783`，四区长度均为 `0x254` 字节。该函数直接引用的七项尚未解构的 JP
-资源，已在各自原始物理起点定义为 `gUnk_08481160`、`gUnk_084832F8`、`gUnk_0848339C`、
-`gUnk_084B2738`、`gUnk_084B28A4`、`gUnk_084B29B4` 与 `gUnk_084B3714`；它们保留
+资源，已在各自原始物理起点定义为 `gUnk_08481160`、`gFarmOutdoorPaletteLz`、`gFarmOutdoorBaseTilemapLz`、
+`gUnk_084B2738`、`gUnk_084B28A4`、`gUnk_084B29B4` 与 `gChickenFestivalArenaPaletteBank7`；它们保留
 `gUnk_` 名称，未对含义作猜测。
 
 函数内 27 个 `BL` 均以原始调用目标和最终 map 地址核对，资源字面量也全部改为真实可重定位
@@ -34943,8 +34943,8 @@ JP `0x0809A2E4`、US `0x0809A8AC`、EU `0x0809A8DC`、DE `0x0809A80C`。
 JP 资源初始化入口 `func_08094594` 现覆盖真实物理范围
 `0x08094594`–`0x08094A3F`，与海外版同一逻辑入口的普通 Thumb 表示保持同层级。函数的
 调用、归档资源和虚表 literal 都已改为直接可重定位符号：后续原始代码入口
-`func_080CCD88`、资源记录 `gUnk_082AD1F0`、`gUnk_084AE370`、`gUnk_084DABB8`、
-`gUnk_084DA620`，以及 JP 虚表尾部的实际物理对象 `gUnk_080E7660` 和
+`func_080CCD88`、资源记录 `gUnk_082AD1F0`、`gUnk_084AE370`、`gMenuSelectionHighlightArchive`、
+`gCookingSeasoningMarkArchive`，以及 JP 虚表尾部的实际物理对象 `gUnk_080E7660` 和
 `gUnk_080E766C`。后两项在 `vtable_unk_080E812C` 的末端按原 ROM 边界独立定义，
 而不是通过父表加偏移、`.set` 或 `.thumb_set` 伪造地址；资源格式尚未确认，因此保留
 `gUnk_` 名称。四个区域均已完整重建并逐字节匹配各自基准 ROM。
@@ -37414,7 +37414,7 @@ OAM。两种布局的调色板字节相同，仅维护一份 `shared/full/native
 原有 `group_000.png` 是各版本的 OAM 合成参考图，不参与编译。四版完整
 构建及各自原版 SHA-1 比对均通过。
 
-## 地区 OAM 归档 `gUnk_0872DE44`：共用索引与德版专有布局
+## 地区 OAM 归档 `gFrisbeeInterfaceSpriteArchive`：共用索引与德版专有布局
 
 JP/US/EU 的归档整包字节相同，含 27 个选择项、106 块图块和一组调色板；
 DE 使用相同的选择表、调色板及末尾索引，但描述符/OAM 不同，含 110 块图块。
@@ -37468,7 +37468,7 @@ DE 使用相同的选择表、调色板及末尾索引，但描述符/OAM 不同
 
 四版完整 ROM 的原版 SHA-1 校验均通过。
 
-## 地区 OAM 归档 `gUnk_0873A6E8`：共用表和德版专有图块
+## 地区 OAM 归档 `gFrisbeeGoodBannerArchive`：共用表和德版专有图块
 
 JP/US/EU 的 `0x76C` 字节归档完全相同；DE 仅 56 块原生 4bpp 图块
 不同，选择表、描述符、OAM、调色板和末尾索引相同。

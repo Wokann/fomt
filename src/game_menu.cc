@@ -22,11 +22,7 @@ inline void GameSceneMenuCursorData::RefreshBounds()
 
 GameSceneMenuCorePrefix::GameSceneMenuCorePrefix(GameStateSaveImage * image)
     : save(image), music(1),
-#if defined(REGION_JP)
-      archive(gUnk_084DABB8),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive(gUnk_08754C0C),
-#endif
+      archive(gMenuSelectionHighlightArchive),
       resource_state(&archive, 0, 0x100), left_panel(), right_panel(),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection())
 {
@@ -1619,11 +1615,7 @@ extern "C" u32 func_080CEBC0(GameSceneMenuTilemapData * data)
 
 GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner)
     : core(owner),
-#if defined(REGION_JP)
-      archive(gUnk_084DABB8),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive(gUnk_08754C0C),
-#endif
+      archive(gMenuSelectionHighlightArchive),
       sprite(&archive, 1, 0x100), state(4), resource(),
       unk_7C(18), unk_80(0), unk_84(0)
 {

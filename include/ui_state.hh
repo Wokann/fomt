@@ -135,11 +135,7 @@ inline GameSceneTalkWindowOwner::GameSceneTalkWindowOwner(void * storage,
 EXTERN_C
 
 extern u8 const gUiHandCursorArchive[];
-#if defined(REGION_JP)
-extern u8 const gUnk_084AF4E4[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_0872937C[];
-#endif
+extern u8 const gDialogueChoiceCursorArchive[];
 
 u8 func_08050F70(UnkUiSelectionData const * object);
 void func_08050F74(UnkUiSelectionData * object, u32 arg_1, u32 arg_2);

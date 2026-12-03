@@ -129,7 +129,7 @@ layout record. Both expose one drawable OAM group with one BGR555 palette and
 one selection entry. Native layout records remain the source of truth rather
 than a separately maintained JSON layout description.
 
-`gUnk_0872DE44` has a 27-group shared JP/US/EU archive and a DE-specific
+`gFrisbeeInterfaceSpriteArchive` has a 27-group shared JP/US/EU archive and a DE-specific
 descriptor/OAM/tile layout. Native-order PNGs and one common PAL compile through
 the generic graphics rules; a single region-conditional `archive.inc` links
 their bytes and common index tables directly at the original ROM locations.
@@ -160,7 +160,7 @@ All four archives expose three drawable OAM groups, 72 tiles and one BGR555
 palette. Native-order PNGs, one PAL and the original-order `archive.inc` now
 link directly; no independently maintained JSON description is introduced.
 
-`gUnk_0873A6E8` and `gMinigameMissBannerArchive` each expose one drawable OAM group. Both
+`gFrisbeeGoodBannerArchive` and `gMinigameMissBannerArchive` each expose one drawable OAM group. Both
 use a byte-identical JP/US/EU source and a DE-specific source.
 
 | Archive / source domain | Regions | ROM offset(s) | Length | Header counts | SHA-256 |

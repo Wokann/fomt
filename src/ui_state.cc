@@ -195,11 +195,7 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
       window(screen_block, first_tile, background_palette,
           palette.GetIndex()),
       choice_index(0), hand_cursor(gUiHandCursorArchive),
-#if defined(REGION_JP)
-      choice_cursor(gUnk_084AF4E4),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      choice_cursor(gUnk_0872937C),
-#endif
+      choice_cursor(gDialogueChoiceCursorArchive),
       choice_handle(&choice_cursor, 0, 256), choice_state(shared.Get(7)),
       portrait_flags(), portrait(), portrait_palette(resources.Get()), nameplate_flags(),
       nameplate_tiles(), heart_indicator_visible(0),

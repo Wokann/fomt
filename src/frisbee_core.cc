@@ -76,13 +76,8 @@ extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gCharacterEmotionBubbleArchive[];
 extern u8 const gMinigameMissBannerArchive[];
-#if defined(REGION_JP)
-extern u8 const gUnk_084B3FAC[], gUnk_084C65BC[];
-extern u8 const gUnk_084C0850[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_0872DE44[], gUnk_08740454[];
-extern u8 const gUnk_0873A6E8[];
-#endif
+extern u8 const gFrisbeeInterfaceSpriteArchive[], gFrisbeeDirectionArrowArchive[];
+extern u8 const gFrisbeeGoodBannerArchive[];
 
 inline FrisbeeTextVariables::FrisbeeTextVariables() : article_id(0) {}
 
@@ -104,19 +99,11 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       ui_state(new UiStateOwner(0, 31, 0, unk_00C, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2),
       actor_archive(gActorIndexedResourceArchive),
-#if defined(REGION_JP)
-      unk_archive_050(gUnk_084B3FAC), unk_archive_080(gUnk_084C65BC),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_archive_050(gUnk_0872DE44), unk_archive_080(gUnk_08740454),
-#endif
+      unk_archive_050(gFrisbeeInterfaceSpriteArchive), unk_archive_080(gFrisbeeDirectionArrowArchive),
       unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gUnk_0873DE44),
       unk_archive_110(gMinigameMissBannerArchive),
       unk_archive_140(gCommonIndexedResourceArchive),
-#if defined(REGION_JP)
-      unk_archive_170(gUnk_084C0850), unk_archive_1A0(gUnk_0873ED1C),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_archive_170(gUnk_0873A6E8), unk_archive_1A0(gUnk_0873ED1C),
-#endif
+      unk_archive_170(gFrisbeeGoodBannerArchive), unk_archive_1A0(gUnk_0873ED1C),
       unk_archive_1D0(gCharacterEmotionBubbleArchive),
       sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 827),
       sprite_270(&unk_archive_050, 0), sprite_2A8(&unk_archive_080, 0),

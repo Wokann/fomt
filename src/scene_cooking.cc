@@ -13,11 +13,7 @@
 
 extern "C" {
 extern u8 const gUnk_08527094[];
-#if defined(REGION_JP)
-extern u8 const gUnk_084DA620[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_08754674[];
-#endif
+extern u8 const gCookingSeasoningMarkArchive[];
 }
 
 inline CookingSpriteState::CookingSpriteState(IndexedResourceProvider * provider, u32 index)
@@ -34,11 +30,7 @@ CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
     : GameSceneMenuCorePrefix(input), image(input),
       music_player_0(0), music_player_2(2), archive_98(gUnk_08527094),
       hand_cursor_archive(gUiHandCursorArchive),
-#if defined(REGION_JP)
-      archive_F8(gUnk_084DABB8), archive_128(gUnk_084DA620),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive_F8(gUnk_08754C0C), archive_128(gUnk_08754674),
-#endif
+      archive_F8(gMenuSelectionHighlightArchive), archive_128(gCookingSeasoningMarkArchive),
       previous_page(&archive_98, 3), next_page(&archive_98, 2),
       scroll_up(&archive_98, 0), scroll_down(&archive_98, 1),
       hand_cursor(&hand_cursor_archive, 0), selection_marks(&archive_F8, 1),

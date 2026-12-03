@@ -33,15 +33,9 @@ extern u8 const gUiScene080B55D0MainTilesLz[];
 extern u8 const gUiLayeredSceneAuxMap0[];
 extern u8 const gUiLayeredSceneAuxMap1[];
 extern u8 const gUiLayeredSceneAuxTiles[];
-#if defined(REGION_JP)
-extern u8 const gUnk_0848339C[];
-extern u8 const gUnk_084832F8[];
-extern u8 const gUnk_084B3714[];
-#else
-extern u8 const gUnk_086FD240[];
-extern u8 const gUnk_086FD19C[];
-extern u8 const gUnk_0872D5AC[];
-#endif
+extern u8 const gFarmOutdoorBaseTilemapLz[];
+extern u8 const gFarmOutdoorPaletteLz[];
+extern u8 const gChickenFestivalArenaPaletteBank7[];
 }
 
 asm_unified(
@@ -2713,11 +2707,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
 {
     u16 tilemap[4096];
     EnableHardwareForcedBlank(core);
-#if defined(REGION_JP)
-    Unpack(gUnk_0848339C, tilemap);
-#else
-    Unpack(gUnk_086FD240, tilemap);
-#endif
+    Unpack(gFarmOutdoorBaseTilemapLz, tilemap);
     enum {
         MAP_ROW_TILES = 60,
         CROP_COLUMN = 13,
@@ -2731,19 +2721,11 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
     }
     Unpack(gUiScene080B55D0MainTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
-#if defined(REGION_JP)
-    Unpack(gUnk_084832F8, reinterpret_cast<void *>(BG_PLTT));
-#else
-    Unpack(gUnk_086FD19C, reinterpret_cast<void *>(BG_PLTT));
-#endif
+    Unpack(gFarmOutdoorPaletteLz, reinterpret_cast<void *>(BG_PLTT));
     Unpack(gUiLayeredSceneAuxMap0, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
     Unpack(gUiLayeredSceneAuxMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
     Unpack(gUiLayeredSceneAuxTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(1)));
-#if defined(REGION_JP)
-    CopyHardwareDma3(gUnk_084B3714, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
-#else
-    CopyHardwareDma3(gUnk_0872D5AC, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
-#endif
+    CopyHardwareDma3(gChickenFestivalArenaPaletteBank7, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,

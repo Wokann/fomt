@@ -36,14 +36,14 @@ as a shared payload.
 | `gNewYearSunriseSpriteArchive` | `0x4ADBDC` | `0x727A74` | `0x727AD0` | `0x4AEC40` | `0x794` | 1, 1, 36, 49, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_08727a74/` |
 | `gUiHandCursorArchive` | `0x4AE370` | `0x728208` | `0x728264` | `0x4AF3D4` | `0x118` | 1, 3, 3, 4, 1, 0 | 4 | source-owned direct link, JP/overseas assets: `graphics/regional_resource_08728208/` |
 | `gUnk_08728320` | `0x4AE488` | `0x728320` | `0x72837C` | `0x4AF4EC` | `0x105C` | 7, 21, 32, 107, 1, 0 | 21 | source-owned direct link, four-region shared: `graphics/shared_resource_08728320/` |
-| `gUnk_0872937C` | `0x4AF4E4` | `0x72937C` | `0x7293D8` | `0x4B0548` | `0xE4` | 1, 3, 1, 3, 1, 0 | 3 | rebuild, four-region shared: `graphics/shared_resource_0872937c/` |
+| `gDialogueChoiceCursorArchive` | `0x4AF4E4` | `0x72937C` | `0x7293D8` | `0x4B0548` | `0xE4` | 1, 3, 1, 3, 1, 0 | 3 | rebuild, four-region shared: `graphics/shared_resource_0872937c/` |
 | `gChickenFestivalMatchBackdropArchive` | `0x4AF5C8` | `0x729460` | `0x7294BC` | `0x4B062C` | `0x2A04` | 1, 3, 9, 330, 1, 0 | 3 | source-owned direct link, four-region shared: `graphics/shared_resource_08729460/` |
 | `gMinigameClearBannerArchive` | `0x4B1FCC` | `0x72BE64` | `0x72BEC0` | `0x4B3030` | `0x874` | 1, 1, 4, 64, 1, 0 | 1 | source-owned direct link, regional shared/DE layouts: `graphics/regional_resource_0872be64/` |
-| `gUnk_0872DE44` | `0x4B3FAC` | `0x72DE44` | `0x72DEA0` | `0x4B5118` | `0x1034` shared / `0x10CC` DE | 27, 27, 6, 106, 1, 0 shared / 27, 27, 9, 110, 1, 0 DE | 27 | source-owned direct link, shared/DE layouts: `graphics/regional_resource_0872de44/` |
+| `gFrisbeeInterfaceSpriteArchive` | `0x4B3FAC` | `0x72DE44` | `0x72DEA0` | `0x4B5118` | `0x1034` shared / `0x10CC` DE | 27, 27, 6, 106, 1, 0 shared / 27, 27, 9, 110, 1, 0 DE | 27 | source-owned direct link, shared/DE layouts: `graphics/regional_resource_0872de44/` |
 | `gUnk_0872EE78` | `0x4B4FE0` | `0x72EE78` | `0x72EED4` | `0x4B61E4` | `0x2A4` | 4, 4, 1, 16, 1, 0 | 4 | source-owned direct link, four-region shared: `graphics/shared_resource_0872ee78/` |
 | `gChickenFestivalLeftFacingPortraitsArchive` | `0x4B7CA8` | `0x731B40` | `0x731B9C` | `0x4B8EAC` | `0x6604` | 20, 20, 13, 794, 3, 0 | 20 | source-owned direct link, four-region shared: `graphics/shared_resource_08731b40/` |
 | `gChickenFestivalRoundLabelArchive` | `0x4BE2AC` | `0x738144` | `0x7381A0` | `0x4BF4B0` | `0x994` | 3, 3, 2, 72, 1, 0 | 3 | source-owned direct link, common tables / regional tiles: `graphics/regional_resource_08738144/` |
-| `gUnk_0873A6E8` | `0x4C0850` | `0x73A6E8` | `0x73A744` | `0x4C1A54` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | source-owned direct link, common tables / DE-specific tiles: `graphics/regional_resource_0873a6e8/` |
+| `gFrisbeeGoodBannerArchive` | `0x4C0850` | `0x73A6E8` | `0x73A744` | `0x4C1A54` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | source-owned direct link, common tables / DE-specific tiles: `graphics/regional_resource_0873a6e8/` |
 | `gAnimalCareFeedSpriteArchive` | `0x4C0FBC` | `0x73AE54` | `0x73AEB0` | `0x4C21C0` | `0x174` | 2, 2, 1, 8, 1, 0 | 2 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0873ae54/` |
 | `gChickenFestivalRightFacingPortraitArchive` | `0x4C1130` | `0x73AFC8` | `0x73B024` | `0x4C2334` | `0xE5C` | 1, 1, 9, 110, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_0873afc8/` |
 | `gUnk_0873CCB4` | `0x4C2E1C` | `0x73CCB4` | `0x73CD10` | `0x4C4020` | `0x1F8` | 1, 2, 2, 12, 1, 0 | 2 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873ccb4/` |
@@ -56,7 +56,7 @@ as a shared payload.
 | `gMinigameStartBannerArchive` | `0x4C4718` | `0x73E5B0` | `0x73E60C` | `0x4C5A24` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873e5b0/` |
 | `gUnk_0873ED1C` | `0x4C4E84` | `0x73ED1C` | `0x73ED78` | `0x4C6190` | `0x6AC` | 3, 10, 11, 41, 2, 0 | 11 | native PNG/PAL + assembly tables, directly linked: `graphics/shared_resource_0873ed1c/` |
 | `gUnk_087401A4` | `0x4C630C` | `0x7401A4` | `0x740200` | `0x4C7618` | `0x2B0` | 1, 4, 4, 16, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087401a4/` |
-| `gUnk_08740454` | `0x4C65BC` | `0x740454` | `0x7404B0` | `0x4C78C8` | `0x14C` | 1, 3, 2, 6, 1, 0 | 3 | native PNG + assembly tables, directly linked: `graphics/shared_resource_08740454/` |
+| `gFrisbeeDirectionArrowArchive` | `0x4C65BC` | `0x740454` | `0x7404B0` | `0x4C78C8` | `0x14C` | 1, 3, 2, 6, 1, 0 | 3 | native PNG + assembly tables, directly linked: `graphics/shared_resource_08740454/` |
 | `gMinigameGoldenSwirlArchive` | `0x4C6708` | `0x7405A0` | `0x7405FC` | `0x4C7A14` | `0x368` | 2, 1, 2, 24, 1, 0 | 1 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087405a0/` |
 | `gWateringMinigameSeedlingArchive` | `0x4C6A70` | `0x740908` | `0x740964` | `0x4C7D7C` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08740908/` |
 | `gChickenFestivalVersusBadgeArchive` | `0x4C6B4C` | `0x7409E4` | `0x740A40` | `0x4C7E58` | `0x1010` | 1, 3, 18, 120, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087409e4/` |
@@ -68,8 +68,8 @@ as a shared payload.
 | `gSpecialMerchantRecordPlayerArchive` | `0x4D95B4` | `0x753608` | `0x753664` | `0x4DAB24` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08753608/` |
 | `gShopQuantityArrowArchive` | `0x4D9690` | `0x7536E4` | `0x753740` | `0x4DAC00` | `0xEC` | 2, 4, 3, 2, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087536e4/` |
 | `gFarmStatusMapIndexedResourceArchive` | `0x4D977C` | `0x7537D0` | `0x75382C` | `0x4DACEC` | `0xEA4` | 20, 40, 11, 73, 13, 0 | 40 | source-owned direct link, four-region shared: `graphics/ui/farm_status/resource_archive/` |
-| `gUnk_08754674` | `0x4DA620` | `0x754674` | `0x7546D0` | `0x4DBB90` | `0x598` | 1, 3, 3, 40, 1, 0 | 4 | source-owned native PNG/PAL and tables, directly linked: `graphics/ui/cooking_resource_archive/` |
-| `gUnk_08754C0C` | `0x4DABB8` | `0x754C0C` | `0x754C68` | `0x4DC128` | `0x548` | 2, 4, 2, 36, 2, 0 | 5 | rebuild, four-region shared: `graphics/ui/small_resource_archive/` |
+| `gCookingSeasoningMarkArchive` | `0x4DA620` | `0x754674` | `0x7546D0` | `0x4DBB90` | `0x598` | 1, 3, 3, 40, 1, 0 | 4 | source-owned native PNG/PAL and tables, directly linked: `graphics/ui/cooking_resource_archive/` |
+| `gMenuSelectionHighlightArchive` | `0x4DABB8` | `0x754C0C` | `0x754C68` | `0x4DC128` | `0x548` | 2, 4, 2, 36, 2, 0 | 5 | rebuild, four-region shared: `graphics/ui/small_resource_archive/` |
 | `gBlacksmithYarnMakerArchive` | `0x4DB100` | `0x755154` | `0x7551B0` | `0x4DC670` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08755154/` |
 | `gUnk_0875B444` | `0x4E07CC` | `0x75B444` | `0x75B4A0` | `0x4E2960` | `0x3D4` | 6, 6, 1, 24, 1, 0 | 6 | source-owned direct link, JP/overseas assets: `graphics/regional_resource_0875b444/` |
 

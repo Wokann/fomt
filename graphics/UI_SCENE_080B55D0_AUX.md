@@ -31,8 +31,8 @@ regions:
 | DE | `0x4B38A4` | `0x4B3B20` |
 
 The full scene also loads a compressed `0x1E0`-byte palette stream at
-`gUnk_086FD19C` to BG palette bank 0, then copies `0x200` bytes beginning at
-`gUnk_0872D5AC` to `0x050000E0` (BG bank 7 through into OBJ palette RAM).
+`gFarmOutdoorPaletteLz` to BG palette bank 0, then copies `0x200` bytes beginning at
+`gChickenFestivalArenaPaletteBank7` to `0x050000E0` (BG bank 7 through into OBJ palette RAM).
 The auxiliary maps use BG bank 2 and bank 7 respectively, so those two runtime
 operations prove the colours of the visible auxiliary layers. Both ranges
 overlap other resource classes, therefore neither is an independently editable
