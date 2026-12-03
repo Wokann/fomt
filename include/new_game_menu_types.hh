@@ -12,16 +12,15 @@
 #include "scene.hh"
 #include "sram_access.hh"
 #include "ui_state.hh"
+#include "utility/fixed_str.hh"
 
 #include "new_game_ui.hh"
 
-// Runtime text filled by FormatNewGameSaveSlotSummary and selected by the
-// menu's second choice. These two 128-byte buffers are not ROM literals.
+// The save menu keeps one bounded 127-byte string per slot.
 struct NewGameMenuSaveSlotStatus {
-    char text[0x80];
+    FixedStr<127> text;
 
-    NewGameMenuSaveSlotStatus() { text[0] = '\0'; }
-    bool IsEmpty() const { return text[0] == '\0'; }
+    bool IsEmpty() const { return text.IsEmpty(); }
     char const * Data() const { return text; }
 };
 
