@@ -59,6 +59,20 @@ struct CookingSpriteState {
     u8 unk_34;
 };
 
+// Recipe navigation mutates a stored index and borrows its updated value.
+template<typename Value>
+struct PACKED CookingRecipeListIndex {
+    operator Value const &() const { return value; }
+    Value const & operator++() { return ++value; }
+    Value const & operator--() { return --value; }
+    CookingRecipeListIndex & operator=(Value input)
+    {
+        value = input;
+        return *this;
+    }
+    Value value;
+};
+
 struct CookingSceneCore : GameSceneMenuCorePrefix {
     CookingSceneCore(GameStateSaveImage * image, u8 show_recipes);
     // The implicit virtual destructor releases the actual owned members.
@@ -96,9 +110,9 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 show_recipes;
     i16 cursor_x;
     i16 cursor_y;
-    u8 selected_recipe_row;
+    CookingRecipeListIndex<u8> selected_recipe_row;
     u8 last_recipe_row;
-    u8 recipe_page;
+    CookingRecipeListIndex<u8> recipe_page;
     u8 last_recipe_page;
     u8 recipe_count;
     u8 page_glyphs[5];

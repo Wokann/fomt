@@ -13,7 +13,7 @@ struct CookingRecipeRecord
     u16 recipe_id; // One-based food/article result ID, not a MaryItemFoodId.
     u16 ingredients[8];
     u32 utensil_mask : 12;
-    bool learned : 1;
+    u32 learned : 1;
     u32 unk_13_5 : 3;
 };
 
