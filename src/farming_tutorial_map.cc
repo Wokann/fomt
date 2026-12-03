@@ -13,25 +13,15 @@ FarmingTutorialMap::FarmingTutorialMap()
 {
 }
 
-#if defined(REGION_JP)
-extern "C" u8 const gUnk_0845C4C4[];
-extern "C" u8 const gUnk_08420150[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern "C" u8 const gUnk_086D6368[];
-extern "C" u8 const gUnk_08699FF4[];
-#endif
+extern "C" u8 const gFarmDayPalette[];
+extern "C" u8 const gFarmSpringPalette[];
 
 void FarmingTutorialMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
 {
     Unpack(GetMapData(map_data_id)->palettes[0], time_palette_buffers[buffer_index]);
     if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
-#if defined(REGION_JP)
-        CopyHardwareDma3(gUnk_0845C4C4, time_palette_buffers[buffer_index] + 8 * 16, 3 * 16 * sizeof(u16));
-        CopyHardwareDma3(gUnk_08420150, time_palette_buffers[buffer_index] + 11 * 16, 4 * 16 * sizeof(u16));
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        CopyHardwareDma3(gUnk_086D6368, time_palette_buffers[buffer_index] + 8 * 16, 3 * 16 * sizeof(u16));
-        CopyHardwareDma3(gUnk_08699FF4, time_palette_buffers[buffer_index] + 11 * 16, 4 * 16 * sizeof(u16));
-#endif
+        CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[buffer_index] + 8 * 16, 3 * 16 * sizeof(u16));
+        CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[buffer_index] + 11 * 16, 4 * 16 * sizeof(u16));
     }
 }
 

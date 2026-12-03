@@ -6278,11 +6278,7 @@ asm_unified(
     "ldr r0, .Lgame_map_after_animation_reset_2fe8\n"
     "b .Lgame_map_after_animation_reset_305a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_2fe8: .word gUnk_0849AB8C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_2fe8: .word gUnk_08714A30\n"
-#endif
+    ".Lgame_map_after_animation_reset_2fe8: .word gSummitBadWeatherDayPaletteLz\n"
     ".Lgame_map_after_animation_reset_2fec:\n"
     "cmp r4, #0\n"
     "bne .Lgame_map_after_animation_reset_2ff8\n"
@@ -6296,11 +6292,7 @@ asm_unified(
     "lsls r2, r1, #2\n"
     "b .Lgame_map_after_animation_reset_305e\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3000: .word gUnk_0849ACBC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3000: .word gUnk_08714B60\n"
-#endif
+    ".Lgame_map_after_animation_reset_3000: .word gSummitBadWeatherNightPaletteLz\n"
     ".Lgame_map_after_animation_reset_3004:\n"
     "ldr r0, [sp, #0xdc]\n"
     "adds r0, #0x5d\n"
@@ -6312,11 +6304,7 @@ asm_unified(
     "ldr r0, .Lgame_map_after_animation_reset_3018\n"
     "b .Lgame_map_after_animation_reset_305a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3018: .word gUnk_0849AD48\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3018: .word gUnk_08714BEC\n"
-#endif
+    ".Lgame_map_after_animation_reset_3018: .word gSummitNewYearSunrisePaletteLz\n"
     ".Lgame_map_after_animation_reset_301c:\n"
     "ldr r0, [sp, #0xd8]\n"
     "cmp r0, #0\n"
@@ -6337,11 +6325,7 @@ asm_unified(
     "ldr r0, .Lgame_map_after_animation_reset_303c\n"
     "b .Lgame_map_after_animation_reset_305a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_303c: .word gUnk_0849D0E0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_303c: .word gUnk_08716F84\n"
-#endif
+    ".Lgame_map_after_animation_reset_303c: .word gSummitWinterBadWeatherDayPaletteLz\n"
     ".Lgame_map_after_animation_reset_3040:\n"
     "cmp r4, #0\n"
     "bne .Lgame_map_after_animation_reset_304c\n"
@@ -6355,11 +6339,7 @@ asm_unified(
     "lsls r2, r1, #2\n"
     "b .Lgame_map_after_animation_reset_305e\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3054: .word gUnk_0849D214\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3054: .word gUnk_087170B8\n"
-#endif
+    ".Lgame_map_after_animation_reset_3054: .word gSummitWinterBadWeatherNightPaletteLz\n"
     ".Lgame_map_after_animation_reset_3058:\n"
     "ldr r0, [r5, #4]\n"
     ".Lgame_map_after_animation_reset_305a:\n"
@@ -6468,11 +6448,7 @@ asm_unified(
     "bl CopyHardwareDma3\n"
     "b .Lgame_map_after_animation_reset_31ae\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3190: .word gUnk_0845C4C4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3190: .word gUnk_086D6368\n"
-#endif
+    ".Lgame_map_after_animation_reset_3190: .word gFarmDayPalette\n"
     ".Lgame_map_after_animation_reset_3194:\n"
     "ldr r0, .Lgame_map_after_animation_reset_31bc\n"
     "mov r3, sb\n"
@@ -6495,7 +6471,7 @@ asm_unified(
     "beq .Lgame_map_after_animation_reset_31c6\n"
     "b .Lgame_map_after_animation_reset_3202\n"
     ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_31bc: .word gUnk_086D6548\n"
+    ".Lgame_map_after_animation_reset_31bc: .word gFarmNightPalette\n"
     ".Lgame_map_after_animation_reset_31c0:\n"
     "cmp r6, #2\n"
     "beq .Lgame_map_after_animation_reset_31f0\n"
@@ -6509,11 +6485,7 @@ asm_unified(
     "adds r1, r1, r3\n"
     "b .Lgame_map_after_animation_reset_31e4\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_31d4: .word gUnk_08420150\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_31d4: .word gUnk_08699FF4\n"
-#endif
+    ".Lgame_map_after_animation_reset_31d4: .word gFarmSpringPalette\n"
     ".Lgame_map_after_animation_reset_31d8:\n"
     "ldr r0, .Lgame_map_after_animation_reset_31ec\n"
     "adds r1, r5, r4\n"
@@ -6526,11 +6498,7 @@ asm_unified(
     "bl CopyHardwareDma3\n"
     "b .Lgame_map_after_animation_reset_3202\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_31ec: .word gUnk_084213E0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_31ec: .word gUnk_0869B284\n"
-#endif
+    ".Lgame_map_after_animation_reset_31ec: .word gFarmSummerPalette\n"
     ".Lgame_map_after_animation_reset_31f0:\n"
     "ldr r0, .Lgame_map_after_animation_reset_326c\n"
     "adds r1, r5, r4\n"
@@ -6597,11 +6565,7 @@ asm_unified(
     "blo .Lgame_map_after_animation_reset_3252\n"
     "b .Lgame_map_after_animation_reset_37e2\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_326c: .word gUnk_0841EC5C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_326c: .word gUnk_08698B00\n"
-#endif
+    ".Lgame_map_after_animation_reset_326c: .word gFarmFallPalette\n"
     ".Lgame_map_after_animation_reset_3270: .word 0xFFFFFC1F\n"
     ".Lgame_map_after_animation_reset_3274: .word 0x000014A5\n"
     ".Lgame_map_after_animation_reset_3278: .word BlendRgb5PaletteBank\n"
@@ -6673,11 +6637,7 @@ asm_unified(
     "blo .Lgame_map_after_animation_reset_32e4\n"
     "b .Lgame_map_after_animation_reset_37e2\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_32fc: .word gUnk_0845D654\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_32fc: .word gUnk_086D74F8\n"
-#endif
+    ".Lgame_map_after_animation_reset_32fc: .word gFarmWinterPalette\n"
     ".Lgame_map_after_animation_reset_3300: .word 0xFFFFFC1F\n"
     ".Lgame_map_after_animation_reset_3304: .word 0x000014A5\n"
     ".Lgame_map_after_animation_reset_3308: .word BlendRgb5PaletteBank\n"
@@ -6694,11 +6654,7 @@ asm_unified(
     "ldr r0, .Lgame_map_after_animation_reset_3320\n"
     "b .Lgame_map_after_animation_reset_334c\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3320: .word gUnk_08470E40\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3320: .word gUnk_086EACE4\n"
-#endif
+    ".Lgame_map_after_animation_reset_3320: .word gForestSpringDayPalette\n"
     ".Lgame_map_after_animation_reset_3324:\n"
     "ldr r0, .Lgame_map_after_animation_reset_333c\n"
     "mov r3, sb\n"
@@ -6712,11 +6668,7 @@ asm_unified(
     "bl CopyHardwareDma3\n"
     "b .Lgame_map_after_animation_reset_351a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_333c: .word gUnk_08470E80\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_333c: .word gUnk_086EAD24\n"
-#endif
+    ".Lgame_map_after_animation_reset_333c: .word gForestFallDayPalette\n"
     ".Lgame_map_after_animation_reset_3340:\n"
     "cmp r6, #0\n"
     "beq .Lgame_map_after_animation_reset_334a\n"
@@ -6740,11 +6692,7 @@ asm_unified(
     "mov r8, r2\n"
     "b .Lgame_map_after_animation_reset_37e2\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3368: .word gUnk_08470E60\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3368: .word gUnk_086EAD04\n"
-#endif
+    ".Lgame_map_after_animation_reset_3368: .word gForestSpringNightPalette\n"
     ".Lgame_map_after_animation_reset_336c:\n"
     "ldr r0, .Lgame_map_after_animation_reset_3384\n"
     "mov r3, sb\n"
@@ -6758,11 +6706,7 @@ asm_unified(
     "bl CopyHardwareDma3\n"
     "b .Lgame_map_after_animation_reset_351a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_3384: .word gUnk_08470EA0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_3384: .word gUnk_086EAD44\n"
-#endif
+    ".Lgame_map_after_animation_reset_3384: .word gForestFallNightPalette\n"
     ".Lgame_map_after_animation_reset_3388:\n"
     "add r0, sp, #0x30\n"
     "mov r8, r0\n"
@@ -7815,7 +7759,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0xd8]\n"
     "mov r2, sb\n"
-    "bl func_080AA270\n"
+    "bl ApplySavedWorldMapPaletteTint\n"
     "ldr r0, .Lgame_map_after_animation_reset_3c0c\n"
     "str r0, [sp]\n"
     "add sp, #0xe8\n"
@@ -7832,8 +7776,8 @@ asm_unified(
     ".Lgame_map_after_animation_reset_3c04: .word gFarmHouseVisualDescriptors + 0xDC\n"
     ".Lgame_map_after_animation_reset_3c08: .word gFarmHouseVisualDescriptors + 0x2C\n"
     ".Lgame_map_after_animation_reset_3c0c: .word __vt_23IndexedResourceProvider\n"
-    "thumb_func_start func_080AA270\n"
-    "func_080AA270:\n"
+    "thumb_func_start ApplySavedWorldMapPaletteTint\n"
+    "ApplySavedWorldMapPaletteTint:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"

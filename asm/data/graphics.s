@@ -361,8 +361,8 @@ gUnk_083ED9FC:
     .global gUnk_08697920
 gUnk_08697920:
     .incbin "graphics/ui/raw_vram_tiles/08697920/shared/tiles.4bpp"
-    .global gUnk_0841EC5C
-gUnk_0841EC5C:
+    .global gFarmFallPalette
+gFarmFallPalette:
     .hword 0x03E0, 0x0C00, 0x3800, 0x6400, 0x7C21, 0x4E7F, 0x0011, 0x001A
     .hword 0x001F, 0x04A0, 0x0D80, 0x1EA0, 0x1320, 0x12F8, 0x03FF, 0x7A83
     .hword 0x03E0, 0x3016, 0x485D, 0x0156, 0x063F, 0x477F, 0x1C0E, 0x04A0
@@ -449,8 +449,8 @@ gUnk_FieldPlotRenderRecord_013:
     .global gUnk_08698E14
 gUnk_08698E14:
     .incbin "graphics/ui/raw_vram_tiles/08698e14/shared/tiles.4bpp"
-    .global gUnk_08420150
-gUnk_08420150:
+    .global gFarmSpringPalette
+gFarmSpringPalette:
     .hword 0x03E0, 0x1D6A, 0x0983, 0x1228, 0x1E10, 0x0A49, 0x1289, 0x070B
     .hword 0x172D, 0x537D, 0x13AE, 0x033A, 0x77FF, 0x33F5, 0x4B1A, 0x0000
     .hword 0x03E0, 0x0421, 0x04E1, 0x009A, 0x0D61, 0x0DA1, 0x0640, 0x1222
@@ -467,8 +467,8 @@ gUnk_FieldPlotRenderRecord_003:
     .global gUnk_0869A0A4
 gUnk_0869A0A4:
     .incbin "graphics/ui/raw_vram_tiles/0869a0a4/shared/tiles.4bpp"
-    .global gUnk_084213E0
-gUnk_084213E0:
+    .global gFarmSummerPalette
+gFarmSummerPalette:
     .hword 0x03E0, 0x08C0, 0x1560, 0x012E, 0x1226, 0x16C6, 0x170C, 0x0215
     .hword 0x1F66, 0x1AB2, 0x1BAE, 0x33DF, 0x1ADA, 0x2F9F, 0x1F5E, 0x0000
     .hword 0x03E0, 0x08C7, 0x0D88, 0x0603, 0x124C, 0x0286, 0x0217, 0x4114
@@ -858,8 +858,8 @@ gUnk_MapDataResource_038:
     .global gUnk_086D5508
 gUnk_086D5508:
     .incbin "graphics/ui/raw_vram_tiles/086d5508/shared/tiles.4bpp"
-    .global gUnk_0845C4C4
-gUnk_0845C4C4:
+    .global gFarmDayPalette
+gFarmDayPalette:
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x05D3, 0x0E16, 0x1238
     .hword 0x1A79, 0x22DC, 0x271D, 0x2B7D, 0x43DF, 0x379E, 0x2B7D, 0x235C
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -927,8 +927,8 @@ gUnk_FieldPlotRenderRecord_024:
     .hword 0x93FF, 0x93FF, 0xA325, 0xA326, 0xA327, 0xA328, 0xA3FF, 0xA3FF
     .hword 0xA325, 0xA326, 0xA327, 0xA328
 
-    .global gUnk_086D6548
-gUnk_086D6548:
+    .global gFarmNightPalette
+gFarmNightPalette:
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x0066, 0x04A9, 0x08CB
     .hword 0x0CEC, 0x154F, 0x1990, 0x1DD0, 0x2E32, 0x25F1, 0x1DD0, 0x158F
     .hword 0x03E0, 0x0421, 0x0C63, 0x1CE7, 0x2D6B, 0x39EE, 0x4251, 0x56B5
@@ -982,8 +982,8 @@ gUnk_FieldPlotRenderRecord_021:
     .global gUnk_086D6698
 gUnk_086D6698:
     .incbin "graphics/ui/raw_vram_tiles/086d6698/shared/tiles.4bpp"
-    .global gUnk_0845D654
-gUnk_0845D654:
+    .global gFarmWinterPalette
+gFarmWinterPalette:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -5476,20 +5476,20 @@ gUnk_FarmHouseTilePatchResource_005:
     .global gUnk_08470E38
 gUnk_08470E38:
     .hword 0x92D0, 0x92D1, 0x92D2, 0x92D3
-    .global gUnk_08470E40
-gUnk_08470E40:
+    .global gForestSpringDayPalette
+gForestSpringDayPalette:
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x391A, 0x415D, 0x4DFF, 0x5E9F
     .hword 0x673F, 0x6F9F, 0x77DF, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
-    .global gUnk_08470E60
-gUnk_08470E60:
+    .global gForestSpringNightPalette
+gForestSpringNightPalette:
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x24AD, 0x30F0, 0x3552, 0x3DB2
     .hword 0x4212, 0x4632, 0x4A52, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
-    .global gUnk_08470E80
-gUnk_08470E80:
+    .global gForestFallDayPalette
+gForestFallDayPalette:
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x14B3, 0x0055, 0x0098, 0x009B
     .hword 0x019D, 0x023E, 0x031F, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
-    .global gUnk_08470EA0
-gUnk_08470EA0:
+    .global gForestFallNightPalette
+gForestFallNightPalette:
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x0000, 0x0000, 0x0427, 0x084A
     .hword 0x088B, 0x08CC, 0x090D, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
     .global gUnk_08470EC0
@@ -7891,17 +7891,17 @@ gUnk_MapDataResource_110:
     .global gUnk_MapDataResource_111
 gUnk_MapDataResource_111:
     .incbin "graphics/maps/shared/map_16/layer_5.tilemap.lz"
-    .global gUnk_0849AB8C
-gUnk_0849AB8C:
+    .global gSummitBadWeatherDayPaletteLz
+gSummitBadWeatherDayPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_00.gbapal.lz"
     .global gUnk_MapDataResource_108
 gUnk_MapDataResource_108:
     .incbin "graphics/maps/shared/map_16/layer_2.gbapal.lz"
-    .global gUnk_0849ACBC
-gUnk_0849ACBC:
+    .global gSummitBadWeatherNightPaletteLz
+gSummitBadWeatherNightPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_01.gbapal.lz"
-    .global gUnk_0849AD48
-gUnk_0849AD48:
+    .global gSummitNewYearSunrisePaletteLz
+gSummitNewYearSunrisePaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_02.gbapal.lz"
     .global gUnk_MapDataResource_114
 gUnk_MapDataResource_114:
@@ -7918,14 +7918,14 @@ gUnk_MapDataResource_118:
     .global gUnk_MapDataResource_119
 gUnk_MapDataResource_119:
     .incbin "graphics/maps/shared/map_17/layer_5.tilemap.lz"
-    .global gUnk_0849D0E0
-gUnk_0849D0E0:
+    .global gSummitWinterBadWeatherDayPaletteLz
+gSummitWinterBadWeatherDayPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_03.gbapal.lz"
     .global gUnk_MapDataResource_116
 gUnk_MapDataResource_116:
     .incbin "graphics/maps/shared/map_17/layer_2.gbapal.lz"
-    .global gUnk_0849D214
-gUnk_0849D214:
+    .global gSummitWinterBadWeatherNightPaletteLz
+gSummitWinterBadWeatherNightPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_04.gbapal.lz"
     .global gUnk_MapDataResource_333
 gUnk_MapDataResource_333:
@@ -9613,8 +9613,8 @@ gUnk_MapDataResource_322:
 	.global gUnk_08697920
 gUnk_08697920:
 	.incbin "graphics/ui/raw_vram_tiles/08697920/shared/tiles.4bpp"
-	.global gUnk_08698B00
-gUnk_08698B00:
+	.global gFarmFallPalette
+gFarmFallPalette:
     .hword 0x03E0, 0x0C00, 0x3800, 0x6400, 0x7C21, 0x4E7F, 0x0011, 0x001A
     .hword 0x001F, 0x04A0, 0x0D80, 0x1EA0, 0x1320, 0x12F8, 0x03FF, 0x7A83
     .hword 0x03E0, 0x3016, 0x485D, 0x0156, 0x063F, 0x477F, 0x1C0E, 0x04A0
@@ -9703,8 +9703,8 @@ gUnk_FieldPlotRenderRecord_013:
 	.global gUnk_08698E14
 gUnk_08698E14:
 	.incbin "graphics/ui/raw_vram_tiles/08698e14/shared/tiles.4bpp"
-	.global gUnk_08699FF4
-gUnk_08699FF4:
+	.global gFarmSpringPalette
+gFarmSpringPalette:
     .hword 0x03E0, 0x1D6A, 0x0983, 0x1228, 0x1E10, 0x0A49, 0x1289, 0x070B
     .hword 0x172D, 0x537D, 0x13AE, 0x033A, 0x77FF, 0x33F5, 0x4B1A, 0x0000
     .hword 0x03E0, 0x0421, 0x04E1, 0x009A, 0x0D61, 0x0DA1, 0x0640, 0x1222
@@ -9721,8 +9721,8 @@ gUnk_FieldPlotRenderRecord_003:
 	.global gUnk_0869A0A4
 gUnk_0869A0A4:
 	.incbin "graphics/ui/raw_vram_tiles/0869a0a4/shared/tiles.4bpp"
-	.global gUnk_0869B284
-gUnk_0869B284:
+	.global gFarmSummerPalette
+gFarmSummerPalette:
     .hword 0x03E0, 0x08C0, 0x1560, 0x012E, 0x1226, 0x16C6, 0x170C, 0x0215
     .hword 0x1F66, 0x1AB2, 0x1BAE, 0x33DF, 0x1ADA, 0x2F9F, 0x1F5E, 0x0000
     .hword 0x03E0, 0x08C7, 0x0D88, 0x0603, 0x124C, 0x0286, 0x0217, 0x4114
@@ -10112,8 +10112,8 @@ gUnk_MapDataResource_038:
 	.global gUnk_086D5508
 gUnk_086D5508:
 	.incbin "graphics/ui/raw_vram_tiles/086d5508/shared/tiles.4bpp"
-	.global gUnk_086D6368
-gUnk_086D6368:
+	.global gFarmDayPalette
+gFarmDayPalette:
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x05D3, 0x0E16, 0x1238
     .hword 0x1A79, 0x22DC, 0x271D, 0x2B7D, 0x43DF, 0x379E, 0x2B7D, 0x235C
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -10176,8 +10176,8 @@ gUnk_086D6528:
 gUnk_FieldPlotRenderRecord_024:
     .hword 0x93FF, 0x93FF, 0xA325, 0xA326, 0xA327, 0xA328, 0xA3FF, 0xA3FF
     .hword 0xA325, 0xA326, 0xA327, 0xA328
-	.global gUnk_086D6548
-gUnk_086D6548:
+	.global gFarmNightPalette
+gFarmNightPalette:
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x0066, 0x04A9, 0x08CB
     .hword 0x0CEC, 0x154F, 0x1990, 0x1DD0, 0x2E32, 0x25F1, 0x1DD0, 0x158F
     .hword 0x03E0, 0x0421, 0x0C63, 0x1CE7, 0x2D6B, 0x39EE, 0x4251, 0x56B5
@@ -10229,8 +10229,8 @@ gUnk_FieldPlotRenderRecord_021:
 	.global gUnk_086D6698
 gUnk_086D6698:
 	.incbin "graphics/ui/raw_vram_tiles/086d6698/shared/tiles.4bpp"
-	.global gUnk_086D74F8
-gUnk_086D74F8:
+	.global gFarmWinterPalette
+gFarmWinterPalette:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -14704,20 +14704,20 @@ gUnk_FarmHouseTilePatchResource_005:
 	.global gUnk_086EACDC
 gUnk_086EACDC:
     .hword 0x92D0, 0x92D1, 0x92D2, 0x92D3
-	.global gUnk_086EACE4
-gUnk_086EACE4:
+	.global gForestSpringDayPalette
+gForestSpringDayPalette:
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x391A, 0x415D, 0x4DFF, 0x5E9F
     .hword 0x673F, 0x6F9F, 0x77DF, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
-	.global gUnk_086EAD04
-gUnk_086EAD04:
+	.global gForestSpringNightPalette
+gForestSpringNightPalette:
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x24AD, 0x30F0, 0x3552, 0x3DB2
     .hword 0x4212, 0x4632, 0x4A52, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
-	.global gUnk_086EAD24
-gUnk_086EAD24:
+	.global gForestFallDayPalette
+gForestFallDayPalette:
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x14B3, 0x0055, 0x0098, 0x009B
     .hword 0x019D, 0x023E, 0x031F, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
-	.global gUnk_086EAD44
-gUnk_086EAD44:
+	.global gForestFallNightPalette
+gForestFallNightPalette:
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x0000, 0x0000, 0x0427, 0x084A
     .hword 0x088B, 0x08CC, 0x090D, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
 	.global gUnk_086EAD64
@@ -17076,17 +17076,17 @@ gUnk_MapDataResource_110:
 	.global gUnk_MapDataResource_111
 gUnk_MapDataResource_111:
 	.incbin "graphics/maps/shared/map_16/layer_5.tilemap.lz"
-	.global gUnk_08714A30
-gUnk_08714A30:
+	.global gSummitBadWeatherDayPaletteLz
+gSummitBadWeatherDayPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_00.gbapal.lz"
 	.global gUnk_MapDataResource_108
 gUnk_MapDataResource_108:
 	.incbin "graphics/maps/shared/map_16/layer_2.gbapal.lz"
-	.global gUnk_08714B60
-gUnk_08714B60:
+	.global gSummitBadWeatherNightPaletteLz
+gSummitBadWeatherNightPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_01.gbapal.lz"
-	.global gUnk_08714BEC
-gUnk_08714BEC:
+	.global gSummitNewYearSunrisePaletteLz
+gSummitNewYearSunrisePaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_02.gbapal.lz"
 	.global gUnk_MapDataResource_114
 gUnk_MapDataResource_114:
@@ -17103,14 +17103,14 @@ gUnk_MapDataResource_118:
 	.global gUnk_MapDataResource_119
 gUnk_MapDataResource_119:
 	.incbin "graphics/maps/shared/map_17/layer_5.tilemap.lz"
-	.global gUnk_08716F84
-gUnk_08716F84:
+	.global gSummitWinterBadWeatherDayPaletteLz
+gSummitWinterBadWeatherDayPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_03.gbapal.lz"
 	.global gUnk_MapDataResource_116
 gUnk_MapDataResource_116:
 	.incbin "graphics/maps/shared/map_17/layer_2.gbapal.lz"
-	.global gUnk_087170B8
-gUnk_087170B8:
+	.global gSummitWinterBadWeatherNightPaletteLz
+gSummitWinterBadWeatherNightPaletteLz:
 	.incbin "graphics/map_state_palettes/shared/fallback_04.gbapal.lz"
 	.global gUnk_MapDataResource_333
 gUnk_MapDataResource_333:
@@ -18992,7 +18992,7 @@ gUnk_086678A0:
 	non_de_asset_label gUnk_08697920
 	.incbin "graphics/ui/raw_vram_tiles/08697920/shared/tiles.4bpp"
 
-	non_de_asset_label gUnk_08698B00
+	non_de_asset_label gFarmFallPalette
     .hword 0x03E0, 0x0C00, 0x3800, 0x6400, 0x7C21, 0x4E7F, 0x0011, 0x001A
     .hword 0x001F, 0x04A0, 0x0D80, 0x1EA0, 0x1320, 0x12F8, 0x03FF, 0x7A83
     .hword 0x03E0, 0x3016, 0x485D, 0x0156, 0x063F, 0x477F, 0x1C0E, 0x04A0
@@ -19081,8 +19081,8 @@ gUnk_086678A0:
 gUnk_08698E14:
 	.incbin "graphics/ui/raw_vram_tiles/08698e14/shared/tiles.4bpp"
 
-	.global gUnk_08699FF4
-gUnk_08699FF4:
+	.global gFarmSpringPalette
+gFarmSpringPalette:
     .hword 0x03E0, 0x1D6A, 0x0983, 0x1228, 0x1E10, 0x0A49, 0x1289, 0x070B
     .hword 0x172D, 0x537D, 0x13AE, 0x033A, 0x77FF, 0x33F5, 0x4B1A, 0x0000
     .hword 0x03E0, 0x0421, 0x04E1, 0x009A, 0x0D61, 0x0DA1, 0x0640, 0x1222
@@ -19100,7 +19100,7 @@ gUnk_08699FF4:
 	non_de_asset_label gUnk_0869A0A4
 	.incbin "graphics/ui/raw_vram_tiles/0869a0a4/shared/tiles.4bpp"
 
-	non_de_asset_label gUnk_0869B284
+	non_de_asset_label gFarmSummerPalette
     .hword 0x03E0, 0x08C0, 0x1560, 0x012E, 0x1226, 0x16C6, 0x170C, 0x0215
     .hword 0x1F66, 0x1AB2, 0x1BAE, 0x33DF, 0x1ADA, 0x2F9F, 0x1F5E, 0x0000
     .hword 0x03E0, 0x08C7, 0x0D88, 0x0603, 0x124C, 0x0286, 0x0217, 0x4114
@@ -19492,8 +19492,8 @@ gUnk_MapDataResource_038:
 gUnk_086D5508:
 	.incbin "graphics/ui/raw_vram_tiles/086d5508/shared/tiles.4bpp"
 
-	.global gUnk_086D6368
-gUnk_086D6368:
+	.global gFarmDayPalette
+gFarmDayPalette:
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x05D3, 0x0E16, 0x1238
     .hword 0x1A79, 0x22DC, 0x271D, 0x2B7D, 0x43DF, 0x379E, 0x2B7D, 0x235C
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -19557,7 +19557,7 @@ gUnk_086D6368:
     .hword 0x93FF, 0x93FF, 0xA325, 0xA326, 0xA327, 0xA328, 0xA3FF, 0xA3FF
     .hword 0xA325, 0xA326, 0xA327, 0xA328
 
-	non_de_asset_label gUnk_086D6548
+	non_de_asset_label gFarmNightPalette
     .hword 0x07E1, 0x0000, 0x0000, 0x0000, 0x0000, 0x0066, 0x04A9, 0x08CB
     .hword 0x0CEC, 0x154F, 0x1990, 0x1DD0, 0x2E32, 0x25F1, 0x1DD0, 0x158F
     .hword 0x03E0, 0x0421, 0x0C63, 0x1CE7, 0x2D6B, 0x39EE, 0x4251, 0x56B5
@@ -19610,7 +19610,7 @@ gUnk_086D6368:
 	non_de_asset_label gUnk_086D6698
 	.incbin "graphics/ui/raw_vram_tiles/086d6698/shared/tiles.4bpp"
 
-	non_de_asset_label gUnk_086D74F8
+	non_de_asset_label gFarmWinterPalette
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x2D6C, 0x39CE, 0x4A52, 0x56D5, 0x6338, 0x6B9B, 0x7FFF
@@ -24095,19 +24095,19 @@ gUnk_FarmHouseTilePatchResource_005:
 	non_de_asset_label gUnk_086EACDC
     .hword 0x92D0, 0x92D1, 0x92D2, 0x92D3
 
-	non_de_asset_label gUnk_086EACE4
+	non_de_asset_label gForestSpringDayPalette
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x391A, 0x415D, 0x4DFF, 0x5E9F
     .hword 0x673F, 0x6F9F, 0x77DF, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
 
-	non_de_asset_label gUnk_086EAD04
+	non_de_asset_label gForestSpringNightPalette
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x24AD, 0x30F0, 0x3552, 0x3DB2
     .hword 0x4212, 0x4632, 0x4A52, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
 
-	non_de_asset_label gUnk_086EAD24
+	non_de_asset_label gForestFallDayPalette
     .hword 0x0000, 0x052D, 0x0D71, 0x19D6, 0x14B3, 0x0055, 0x0098, 0x009B
     .hword 0x019D, 0x023E, 0x031F, 0x12BA, 0x04CA, 0x1E3A, 0x0000, 0x0000
 
-	non_de_asset_label gUnk_086EAD44
+	non_de_asset_label gForestFallNightPalette
     .hword 0x0000, 0x0000, 0x0444, 0x0CA9, 0x0000, 0x0000, 0x0427, 0x084A
     .hword 0x088B, 0x08CC, 0x090D, 0x0D2D, 0x0000, 0x0000, 0x0000, 0x0000
 
@@ -26510,16 +26510,16 @@ gUnk_MapDataResource_110:
 gUnk_MapDataResource_111:
 	    .incbin "graphics/maps/shared/map_16/layer_5.tilemap.lz"
 
-	non_de_asset_label gUnk_08714A30
+	non_de_asset_label gSummitBadWeatherDayPaletteLz
 	.incbin "graphics/map_state_palettes/shared/fallback_00.gbapal.lz"
 	    .global gUnk_MapDataResource_108
 gUnk_MapDataResource_108:
 	    .incbin "graphics/maps/shared/map_16/layer_2.gbapal.lz"
 
-	non_de_asset_label gUnk_08714B60
+	non_de_asset_label gSummitBadWeatherNightPaletteLz
 	.incbin "graphics/map_state_palettes/shared/fallback_01.gbapal.lz"
 
-	non_de_asset_label gUnk_08714BEC
+	non_de_asset_label gSummitNewYearSunrisePaletteLz
 	.incbin "graphics/map_state_palettes/shared/fallback_02.gbapal.lz"
 	    .global gUnk_MapDataResource_114
 gUnk_MapDataResource_114:
@@ -26537,13 +26537,13 @@ gUnk_MapDataResource_118:
 gUnk_MapDataResource_119:
 	    .incbin "graphics/maps/shared/map_17/layer_5.tilemap.lz"
 
-	non_de_asset_label gUnk_08716F84
+	non_de_asset_label gSummitWinterBadWeatherDayPaletteLz
 	.incbin "graphics/map_state_palettes/shared/fallback_03.gbapal.lz"
 	    .global gUnk_MapDataResource_116
 gUnk_MapDataResource_116:
 	    .incbin "graphics/maps/shared/map_17/layer_2.gbapal.lz"
 
-	non_de_asset_label gUnk_087170B8
+	non_de_asset_label gSummitWinterBadWeatherNightPaletteLz
 	.endif
 	.ifdef REGION_DE
 	.else
