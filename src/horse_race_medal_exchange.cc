@@ -177,12 +177,12 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     case HORSE_RACE_PRIZE_POWER_BERRY:
                         func_0800EAFC(save->farmer);
                         save->horse_race.power_berry_redeemed = true;
-                        func_0800F510(&save->farmer.held_item, 351);
+                        SetHeldActorGraphicIndex(&save->farmer.held_item, 351);
                         break;
                     case HORSE_RACE_PRIZE_TRUFFLE:
                     {
                         Food food(gHorseRacePrizeItemIds[HORSE_RACE_PRIZE_TRUFFLE]);
-                        func_0800F3B0(&save->farmer.held_item, food);
+                        SetHeldFood(&save->farmer.held_item, food);
                     } break;
                     case HORSE_RACE_PRIZE_JEWEL_OF_TRUTH:
                         save->horse_race.jewel_of_truth_redeemed = true;
@@ -192,7 +192,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     default:
                     {
                         Article article(gHorseRacePrizeItemIds[selected_prize]);
-                        func_0800F3E8(&save->farmer.held_item, article);
+                        SetHeldArticle(&save->farmer.held_item, article);
                     } break;
                     }
                     medals -= gHorseRacePrizeCatalog[selected_prize].medal_cost;

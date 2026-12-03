@@ -528,7 +528,7 @@ asm_unified(
     "ldr r6, .Lbeach_cafe_4_03f8\n"
     "adds r0, r0, r6\n"
     "ldrh r1, [r1]\n"
-    "bl func_0800F510\n"
+    "bl SetHeldActorGraphicIndex\n"
     "ldr r0, [r7, #8]\n"
     "ldr r4, .Lbeach_cafe_4_03fc\n"
     "adds r0, r0, r4\n"

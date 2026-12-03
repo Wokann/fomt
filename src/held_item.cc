@@ -39,7 +39,7 @@ HeldItem::Kind HeldItem::GetKind() const
     return kind;
 }
 
-EC Food func_0800F20C(HeldItem const * self)
+EC Food GetHeldFood(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
     {
@@ -63,7 +63,7 @@ Article HeldItem::GetArticle() const
     return Article(ITEM_ARTICLE_NONE);
 }
 
-EC RucksackItem func_0800F294(HeldItem const * self)
+EC RucksackItem MakeRucksackItemFromHeldItem(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
     {
@@ -114,7 +114,7 @@ EC int GetHeldActorGraphicIndex(HeldItem const * self)
     return -1;
 }
 
-EC bool func_0800F388(HeldItem const * self)
+EC bool IsHeldItemWrapped(HeldItem const * self)
 {
     return self->wrapped;
 }
@@ -126,7 +126,7 @@ EC void ClearHeldItem(HeldItem * self)
     self->inner.actor_graphic_index = UINT16_MAX;
 }
 
-EC void func_0800F3B0(HeldItem * self, Food food)
+EC void SetHeldFood(HeldItem * self, Food food)
 {
     self->kind = HeldItem::KIND_FOOD;
     self->wrapped = 0;
@@ -135,14 +135,14 @@ EC void func_0800F3B0(HeldItem * self, Food food)
     self->inner.food.fatigue_bonus = food.GetFatigueBonus();
 }
 
-EC void func_0800F3E8(HeldItem * self, Article article)
+EC void SetHeldArticle(HeldItem * self, Article article)
 {
     self->kind = HeldItem::KIND_ARTICLE;
     self->wrapped = 0;
     self->inner.food.id = article.GetId();
 }
 
-EC void func_0800F418(HeldItem * self, RucksackItem rucksack_item)
+EC void SetHeldItemFromRucksack(HeldItem * self, RucksackItem rucksack_item)
 {
     switch (rucksack_item.GetKind())
     {
@@ -191,14 +191,14 @@ EC void SetHeldChickenSlot(HeldItem * self, fu8 slot)
     self->inner.chicken.slot = slot % 8;
 }
 
-EC void func_0800F510(HeldItem * self, int arg_1)
+EC void SetHeldActorGraphicIndex(HeldItem * self, int arg_1)
 {
     self->kind = HeldItem::KIND_ACTOR_GRAPHIC;
     self->wrapped = 0;
     self->inner.actor_graphic_index = arg_1;
 }
 
-EC bool func_0800F528(HeldItem * self)
+EC bool TryWrapHeldItem(HeldItem * self)
 {
     bool can_be_wrapped = false;
 

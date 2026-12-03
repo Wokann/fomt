@@ -1934,7 +1934,7 @@ void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
 
 void PlayerActor::StoreHeldItemInRucksack()
 {
-    RucksackItem item = func_0800F294(&farmer->held_item);
+    RucksackItem item = MakeRucksackItemFromHeldItem(&farmer->held_item);
     if (!item.IsEmpty()) {
         u32 slot = farmer->rucksack.GetFirstFreeItemSlot();
         if (slot != static_cast<u32>(-1)) {
@@ -2200,7 +2200,7 @@ void PlayerActor::PickUpBasket()
 
 void PlayerActor::PickUpActorGraphic(u16 graphic_index)
 {
-    func_0800F510(&farmer->held_item, graphic_index);
+    SetHeldActorGraphicIndex(&farmer->held_item, graphic_index);
     RefreshHeldItemGraphic();
     action_state = 0x11;
     switch (facing) {
@@ -2234,9 +2234,9 @@ void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
     ShippingBin & shipping = save_image->farm.shipping_bin;
     if (product.GetPrice() && !shipping.IsDisplayEnabled(product.GetId()))
         shipping.ForceEnableDisplay(product.GetId());
-    func_0800F418(&farmer->held_item, item);
+    SetHeldItemFromRucksack(&farmer->held_item, item);
     if (wrapped)
-        func_0800F528(&farmer->held_item);
+        TryWrapHeldItem(&farmer->held_item);
     RefreshHeldItemGraphic();
     action_state = 0x11;
     switch (facing) {
@@ -2260,10 +2260,10 @@ void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
 Product PlayerActor::GetHeldProduct() const
 {
     HeldItem const & held = save_image->farmer.held_item;
-    if (!IsHeldItemEmpty(&held) && !func_0800F388(&held)) {
+    if (!IsHeldItemEmpty(&held) && !IsHeldItemWrapped(&held)) {
         switch (held.GetKind()) {
         case HeldItem::KIND_FOOD:
-            return Product(func_0800F20C(&held));
+            return Product(GetHeldFood(&held));
         case HeldItem::KIND_ARTICLE:
             return Product(held.GetArticle());
         }
@@ -10335,7 +10335,7 @@ void PlayerActor::RefreshHeldItemGraphic()
         if (unk_10.Get() != 0)
         {
             PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
-            if (func_0800F388(&held))
+            if (IsHeldItemWrapped(&held))
                 controller->held_actor_sprite.SetResource(
                     controller->entity->GetGameObject()->vfunc_64(), ICON_WRAPPED_GIFT);
             else
@@ -10344,7 +10344,7 @@ void PlayerActor::RefreshHeldItemGraphic()
                 {
                 case HeldItem::KIND_FOOD:
                 {
-                    u16 icon_index = func_0800F20C(&held).GetIconId();
+                    u16 icon_index = GetHeldFood(&held).GetIconId();
                     controller->held_actor_sprite.SetResource(
                         controller->entity->GetGameObject()->vfunc_64(), icon_index);
                     break;
@@ -10430,7 +10430,7 @@ asm_unified(
     "    b .Ljp_0802A806\n"
     ".Ljp_0802A594:\n"
     "    mov r0, r8\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    beq .Ljp_0802A5A2\n"
@@ -14125,7 +14125,7 @@ asm_unified(
     "    bne .LPlayerAction_2D958\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    bne .LPlayerAction_2D94E\n"
@@ -14137,7 +14137,7 @@ asm_unified(
     "    ldr r1, [r6, #0x38]\n"
     "    adds r1, #0x54\n"
     "    mov r0, sp\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    ldr r5, [r6, #0x14]\n"
     "    mov r0, sp\n"
     "    bl GetStaminaGain__C4Food\n"
@@ -14430,7 +14430,7 @@ asm_unified(
     ".LPlayerAction_2DACE:\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    bne .LPlayerAction_2DBA6\n"
@@ -14442,7 +14442,7 @@ asm_unified(
     "    ldr r1, [r6, #0x38]\n"
     "    adds r1, #0x54\n"
     "    mov r0, sp\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    ldr r5, [r6, #0x14]\n"
     "    mov r0, sp\n"
     "    bl GetStaminaGain__C4Food\n"
@@ -14775,7 +14775,7 @@ asm_unified(
     ".LPlayerAction_2DD6A:\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    bne .LPlayerAction_2DE42\n"
@@ -14787,7 +14787,7 @@ asm_unified(
     "    ldr r1, [r6, #0x38]\n"
     "    adds r1, #0x54\n"
     "    mov r0, sp\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    ldr r5, [r6, #0x14]\n"
     "    mov r0, sp\n"
     "    bl GetStaminaGain__C4Food\n"
@@ -17863,7 +17863,7 @@ asm_unified(
     "    ldr r1, [r6, #0x38]\n"
     "    adds r1, #0x54\n"
     "    mov r0, sp\n"
-    "    bl func_0800F294\n"
+    "    bl MakeRucksackItemFromHeldItem\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
     "    bl GetKind__C8HeldItem\n"
@@ -17872,7 +17872,7 @@ asm_unified(
     "    str r0, [r4]\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    mov r1, sl\n"
     "    adds r1, #0xb0\n"
     "    strb r0, [r1]\n"
@@ -17889,7 +17889,7 @@ asm_unified(
     "    adds r1, #0x54\n"
     "    add r4, sp, #4\n"
     "    adds r0, r4, #0\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    adds r0, r4, #0\n"
     "    bl GetId__C4Food\n"
     "    mov r1, sl\n"
@@ -20827,7 +20827,7 @@ asm_unified(
     "    ldr r0, [r4, #0x38]\n"
     "    adds r0, #0x54\n"
     "    ldr r1, .LPlayerAction_30DC0\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     "    b .LPlayerAction_30E0E\n"
     "    .align 2, 0\n"
     ".LPlayerAction_30DC0: .word 0x00000103\n"
@@ -20836,14 +20836,14 @@ asm_unified(
     "    ldr r0, [r5, #0x38]\n"
     "    adds r0, #0x54\n"
     "    movs r1, #7\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     "    b .LPlayerAction_30E0E\n"
     ".LPlayerAction_30DD2:\n"
     "    mov r6, sl\n"
     "    ldr r0, [r6, #0x38]\n"
     "    adds r0, #0x54\n"
     "    ldr r1, .LPlayerAction_30DE0\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     "    b .LPlayerAction_30E0E\n"
     "    .align 2, 0\n"
     ".LPlayerAction_30DE0: .word 0x00000141\n"
@@ -20853,21 +20853,21 @@ asm_unified(
     "    adds r0, #0x54\n"
     "    movs r1, #0x85\n"
     "    lsls r1, r1, #1\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     "    b .LPlayerAction_30E0E\n"
     ".LPlayerAction_30DF4:\n"
     "    mov r1, sl\n"
     "    ldr r0, [r1, #0x38]\n"
     "    adds r0, #0x54\n"
     "    movs r1, #0x69\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     "    b .LPlayerAction_30E0E\n"
     ".LPlayerAction_30E02:\n"
     "    mov r2, sl\n"
     "    ldr r0, [r2, #0x38]\n"
     "    adds r0, #0x54\n"
     "    movs r1, #0xff\n"
-    "    bl func_0800F510\n"
+    "    bl SetHeldActorGraphicIndex\n"
     ".LPlayerAction_30E0E:\n"
     "    mov r0, sl\n"
     "    bl RefreshHeldItemGraphic__11PlayerActor\n"
@@ -20969,7 +20969,7 @@ asm_unified(
     "    adds r0, #0x54\n"
     "    ldr r1, [r6, #0x68]\n"
     "    str r1, [sp]\n"
-    "    bl func_0800F418\n"
+    "    bl SetHeldItemFromRucksack\n"
     "    mov r0, sl\n"
     "    bl RefreshHeldItemGraphic__11PlayerActor\n"
     "    movs r0, #0x21\n"

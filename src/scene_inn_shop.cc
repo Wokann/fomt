@@ -602,7 +602,7 @@ asm_unified(
     "ldr r4, .Linn_shop_4_047c\n"
     "adds r0, r0, r4\n"
     "ldrh r1, [r1]\n"
-    "bl func_0800F510\n"
+    "bl SetHeldActorGraphicIndex\n"
     "ldr r0, [r7, #8]\n"
     "subs r4, #0x54\n"
     "adds r0, r0, r4\n"

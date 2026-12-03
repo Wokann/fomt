@@ -77,15 +77,15 @@ void BlacksmithShopResultSceneCore::DrawItems(u32 count)
         return;
     switch (held_item->GetKind()) {
     case HeldItem::KIND_FOOD: {
-        u16 icon = func_0800F20C(held_item).GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        u16 icon = GetHeldFood(held_item).GetIconId();
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         u16 icon = held_item->GetArticle().GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;

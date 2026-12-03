@@ -5636,10 +5636,10 @@ extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
     if (core->prepared_recipe.recipe_id <= ITEM_FOOD_NONE) {
         Food food(core->prepared_recipe.recipe_id - 1);
         food.AddBonuses(evaluation.stamina_bonus, evaluation.fatigue_bonus);
-        func_0800F3B0(&core->image->farmer.held_item, food);
+        SetHeldFood(&core->image->farmer.held_item, food);
     } else {
         Article article(core->prepared_recipe.recipe_id - ITEM_FOOD_NONE - 1);
-        func_0800F3E8(&core->image->farmer.held_item, article);
+        SetHeldArticle(&core->image->farmer.held_item, article);
     }
     i16 result = RecordCookingResult(core, evaluation);
     if (result != 0)

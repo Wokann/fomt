@@ -89,7 +89,7 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                     right_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                     right_panel->ClearCellIcon(GetItemIndex(selection, 0));
                     RucksackItem selected = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
-                    func_0800F418(held_item, selected);
+                    SetHeldItemFromRucksack(held_item, selected);
                 }
             } else {
                 switch (held_item->GetKind()) {
@@ -101,15 +101,15 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                     if (!IsMenuItemIconEmpty(&icon)) {
                         right_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                         right_panel->SetCellIcon(GetItemIndex(selection, 0), held_icon.GetTiles(), held_icon.GetPalette(), 1);
-                        RucksackItem previous = func_0800F294(held_item);
+                        RucksackItem previous = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         RucksackItem selected = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = previous;
-                        func_0800F418(held_item, selected);
+                        SetHeldItemFromRucksack(held_item, selected);
                     } else {
                         right_panel->ClearHeaderIcon();
                         right_panel->SetCellIcon(GetItemIndex(selection, 0), held_icon.GetTiles(), held_icon.GetPalette(), 1);
-                        RucksackItem previous = func_0800F294(held_item);
+                        RucksackItem previous = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = previous;
                     }
@@ -1288,15 +1288,15 @@ void RucksackMenuCore::DrawItems(u32 count)
         return;
     switch (held_item->GetKind()) {
     case HeldItem::KIND_FOOD: {
-        u16 icon = func_0800F20C(held_item).GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        u16 icon = GetHeldFood(held_item).GetIconId();
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         u16 icon = held_item->GetArticle().GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;

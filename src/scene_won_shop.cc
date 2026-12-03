@@ -1177,7 +1177,7 @@ asm_unified(
     "bl __7ArticleUi\n"
     "ldrb r1, [r5]\n"
     "adds r0, r4, #0\n"
-    "bl func_0800F3E8\n"
+    "bl SetHeldArticle\n"
     "movs r5, #0\n"
     ".Lwon_shop_4_072e:\n"
     "cmp r7, #0\n"

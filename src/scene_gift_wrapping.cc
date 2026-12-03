@@ -78,8 +78,8 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         {
         case HeldItem::KIND_FOOD:
         {
-            u16 icon = func_0800F20C(held_item).GetIconId();
-            if (func_0800F294(held_item).IsWrapped())
+            u16 icon = GetHeldFood(held_item).GetIconId();
+            if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
                 icon = 0x160;
             SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
             break;
@@ -87,7 +87,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         case HeldItem::KIND_ARTICLE:
         {
             u16 icon = held_item->GetArticle().GetIconId();
-            if (func_0800F294(held_item).IsWrapped())
+            if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
                 icon = 0x160;
             SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
             break;
@@ -192,7 +192,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         switch (held_item->GetKind())
         {
         case HeldItem::KIND_FOOD:
-            if (func_0800F388(held_item))
+            if (IsHeldItemWrapped(held_item))
             {
                 SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
                 ui.ShowPortrait(0x43);
@@ -207,7 +207,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             }
             break;
         case HeldItem::KIND_ARTICLE:
-            if (func_0800F388(held_item))
+            if (IsHeldItemWrapped(held_item))
             {
                 SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
                 ui.ShowPortrait(0x43);
@@ -280,7 +280,7 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
 {
     if (selection == 9)
     {
-        func_0800F528(held_item);
+        TryWrapHeldItem(held_item);
         SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, 0x160, 1);
     }
     else

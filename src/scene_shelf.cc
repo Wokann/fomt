@@ -52,15 +52,15 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
     u16 icon;
     switch (held_item->GetKind()) {
     case HeldItem::KIND_FOOD: {
-        icon = func_0800F20C(held_item).GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        icon = GetHeldFood(held_item).GetIconId();
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
@@ -152,7 +152,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     left_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                     left_panel->ClearCellIcon(GetItemIndex(selection, 0));
                     RucksackItem item = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
-                    func_0800F418(held_item, item);
+                    SetHeldItemFromRucksack(held_item, item);
                 }
             } else {
                 switch (held_item->GetKind()) {
@@ -163,15 +163,15 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     if (!IsMenuItemIconEmpty(&icon)) {
                         left_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                         left_panel->SetCellIcon(GetItemIndex(selection, 0), header.GetTiles(), header.GetPalette(), 1);
-                        RucksackItem held = func_0800F294(held_item);
+                        RucksackItem held = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         RucksackItem previous = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = held;
-                        func_0800F418(held_item, previous);
+                        SetHeldItemFromRucksack(held_item, previous);
                     } else {
                         left_panel->ClearHeaderIcon();
                         left_panel->SetCellIcon(GetItemIndex(selection, 0), header.GetTiles(), header.GetPalette(), 1);
-                        RucksackItem held = func_0800F294(held_item);
+                        RucksackItem held = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = held;
                     }
@@ -191,7 +191,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
             ArticleStack stack = *shelf->GetArticleStackAt(index);
             if (IsHeldItemEmpty(held_item)) {
                 if (!stack.IsEmpty()) {
-                    func_0800F3E8(held_item, stack.GetArticle());
+                    SetHeldArticle(held_item, stack.GetArticle());
                     shelf->GetArticleStackAt(index)->SubtractAmount(1);
                     left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                     if (tilemap.value->unk_BC == page) {
@@ -209,9 +209,9 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     if (!stack.IsEmpty()) {
                         if (stack.GetAmount() > 1)
                             result = false;
-                        else if (!func_0800F388(held_item)) {
+                        else if (!IsHeldItemWrapped(held_item)) {
                             ClearHeldItem(held_item);
-                            func_0800F3E8(held_item, stack.GetArticle());
+                            SetHeldArticle(held_item, stack.GetArticle());
                             *shelf->GetArticleStackAt(index) = ArticleStack(held, 1);
                             left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                             if (tilemap.value->unk_BC == page) {
@@ -230,7 +230,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             result = false;
                         }
                     } else {
-                        if (!func_0800F388(held_item)) {
+                        if (!IsHeldItemWrapped(held_item)) {
                             ClearHeldItem(held_item);
                             *shelf->GetArticleStackAt(index) = ArticleStack(held, 1);
                             left_panel->ClearHeaderIcon();
@@ -331,7 +331,7 @@ asm_unified(
     ".Lshelf_8_007c:\n"
     "ldr r1, [r6]\n"
     "add r0, sp, #4\n"
-    "bl func_0800F294\n"
+    "bl MakeRucksackItemFromHeldItem\n"
     "add r0, sp, #4\n"
     "bl GetArticle__C12RucksackItem\n"
     "add r4, sp, #0x2c\n"
@@ -1914,7 +1914,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
             } else {
                 *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
                 ClearHeldItem(held_item);
-                func_0800F3E8(held_item, previous);
+                SetHeldArticle(held_item, previous);
 
                 left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
@@ -1965,7 +1965,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 Article item = shelf->GetArticleStackAt(index)->GetArticle();
                 if (item.GetId() != previous.GetId()) {
                     ClearHeldItem(held_item);
-                    func_0800F3E8(held_item, item);
+                    SetHeldArticle(held_item, item);
                     *shelf->GetArticleStackAt(index) = ArticleStack(previous, 1);
 
                     left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, item.GetIconId(), 1);

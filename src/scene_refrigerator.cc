@@ -52,15 +52,15 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
     u16 icon;
     switch (held_item->GetKind()) {
     case HeldItem::KIND_FOOD: {
-        icon = func_0800F20C(held_item).GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        icon = GetHeldFood(held_item).GetIconId();
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
-        if (func_0800F294(held_item).IsWrapped())
+        if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
@@ -152,7 +152,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     left_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                     left_panel->ClearCellIcon(GetItemIndex(selection, 0));
                     RucksackItem item = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
-                    func_0800F418(held_item, item);
+                    SetHeldItemFromRucksack(held_item, item);
                 }
             } else {
                 switch (held_item->GetKind()) {
@@ -163,15 +163,15 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     if (!IsMenuItemIconEmpty(&icon)) {
                         left_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                         left_panel->SetCellIcon(GetItemIndex(selection, 0), header.GetTiles(), header.GetPalette(), 1);
-                        RucksackItem held = func_0800F294(held_item);
+                        RucksackItem held = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         RucksackItem previous = rucksack->ExtractItemAt(GetItemIndex(selection, 0));
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = held;
-                        func_0800F418(held_item, previous);
+                        SetHeldItemFromRucksack(held_item, previous);
                     } else {
                         left_panel->ClearHeaderIcon();
                         left_panel->SetCellIcon(GetItemIndex(selection, 0), header.GetTiles(), header.GetPalette(), 1);
-                        RucksackItem held = func_0800F294(held_item);
+                        RucksackItem held = MakeRucksackItemFromHeldItem(held_item);
                         ClearHeldItem(held_item);
                         rucksack->GetItemAt(GetItemIndex(selection, 0)) = held;
                     }
@@ -191,7 +191,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
             FoodStack stack = *fridge->GetFoodStackAt(index);
             if (IsHeldItemEmpty(held_item)) {
                 if (!stack.IsEmpty()) {
-                    func_0800F3B0(held_item, stack.GetFood());
+                    SetHeldFood(held_item, stack.GetFood());
                     fridge->GetFoodStackAt(index)->SubtractAmount(1);
                     left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                     if (tilemap.value->unk_BC == page) {
@@ -205,13 +205,13 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
             } else {
                 switch (held_item->GetKind()) {
                 case HeldItem::KIND_FOOD: {
-                    Food held = func_0800F20C(held_item);
+                    Food held = GetHeldFood(held_item);
                     if (!stack.IsEmpty()) {
                         if (stack.GetAmount() > 1)
                             result = false;
-                        else if (!func_0800F388(held_item)) {
+                        else if (!IsHeldItemWrapped(held_item)) {
                             ClearHeldItem(held_item);
-                            func_0800F3B0(held_item, stack.GetFood());
+                            SetHeldFood(held_item, stack.GetFood());
                             *fridge->GetFoodStackAt(index) = FoodStack(held, 1);
                             left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                             if (tilemap.value->unk_BC == page) {
@@ -230,7 +230,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             result = false;
                         }
                     } else {
-                        if (!func_0800F388(held_item)) {
+                        if (!IsHeldItemWrapped(held_item)) {
                             ClearHeldItem(held_item);
                             *fridge->GetFoodStackAt(index) = FoodStack(held, 1);
                             left_panel->ClearHeaderIcon();
@@ -334,7 +334,7 @@ asm_unified(
     "mov r2, r8\n"
     "ldr r1, [r2]\n"
     "add r0, sp, #4\n"
-    "bl func_0800F294\n"
+    "bl MakeRucksackItemFromHeldItem\n"
     "mov r3, sp\n"
     "adds r3, #8\n"
     "str r3, [sp, #0x34]\n"
@@ -2002,7 +2002,7 @@ asm_unified(
 void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 {
     if (source == 0) {
-        Food item = func_0800F20C(held_item);
+        Food item = GetHeldFood(held_item);
         u32 index = GetItemIndex(destination, tilemap.value->unk_BC);
         FoodStack stack = *fridge->GetFoodStackAt(index);
         if (!stack.IsEmpty()) {
@@ -2016,7 +2016,7 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
             } else {
                 *fridge->GetFoodStackAt(index) = FoodStack(item, 1);
                 ClearHeldItem(held_item);
-                func_0800F3B0(held_item, previous);
+                SetHeldFood(held_item, previous);
 
                 left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
@@ -2062,12 +2062,12 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
         u32 index = GetItemIndex(source, func_080CF054(sprite.value));
         FoodStack stack = *fridge->GetFoodStackAt(index);
         if (destination == 0) {
-            Food previous = func_0800F20C(held_item);
+            Food previous = GetHeldFood(held_item);
             if (!stack.IsEmpty()) {
                 Food item = fridge->GetFoodStackAt(index)->GetFood();
                 if (item.GetId() != previous.GetId()) {
                     ClearHeldItem(held_item);
-                    func_0800F3B0(held_item, item);
+                    SetHeldFood(held_item, item);
                     *fridge->GetFoodStackAt(index) = FoodStack(previous, 1);
 
                     left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, item.GetIconId(), 1);

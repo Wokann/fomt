@@ -3242,7 +3242,7 @@ asm_unified(
     "    cmp r0, #0\n"
     "    bne .LscriptCall_1ADC\n"
     "    adds r0, r4, #0\n"
-    "    bl func_0800F388\n"
+    "    bl IsHeldItemWrapped\n"
     "    lsls r0, r0, #0x18\n"
     "    lsrs r4, r0, #0x18\n"
     "    adds r2, r5, #0\n"
@@ -3286,7 +3286,7 @@ asm_unified(
     "    bne .LscriptCall_1B40\n"
     "    add r0, sp, #0xc\n"
     "    adds r1, r4, #0\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    add r0, sp, #0xc\n"
     "    bl GetId__C4Food\n"
     "    adds r4, r0, #0\n"
@@ -6918,7 +6918,7 @@ asm_unified(
     ".LscriptCall_38BC:\n"
     "    add r0, sp, #0xc\n"
     "    adds r1, r4, #0\n"
-    "    bl func_0800F20C\n"
+    "    bl GetHeldFood\n"
     "    add r6, sp, #0xc\n"
     "    ldr r0, .LscriptCall_38F4 @ =gCurrentGameSceneScriptController\n"
     "    ldr r4, [r0]\n"
@@ -8275,7 +8275,7 @@ asm_unified(
     "    bl __7ArticleUi\n"
     "    ldrb r1, [r4]\n"
     "    adds r0, r6, #0\n"
-    "    bl func_0800F3E8\n"
+    "    bl SetHeldArticle\n"
     "    movs r2, #0\n"
     "    mov sb, r2\n"
     "    b .LscriptCall_44AC\n"
@@ -28131,7 +28131,7 @@ EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
 {
     HeldItem const & held = engine->save->farmer.held_item;
     if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_FOOD) {
-        Food food = func_0800F20C(&held);
+        Food food = GetHeldFood(&held);
         bool matches = food.GetId() == food_id;
         if (matches)
             return true;

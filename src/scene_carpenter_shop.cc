@@ -2404,7 +2404,7 @@ asm_unified(
     "bl __7ArticleUi\n"
     "ldrb r1, [r5]\n"
     "adds r0, r4, #0\n"
-    "bl func_0800F3E8\n"
+    "bl SetHeldArticle\n"
     "subs r7, #1\n"
     "movs r5, #0\n"
     ".Lcarpenter_5_0dbe:\n"
