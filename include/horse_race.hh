@@ -223,13 +223,13 @@ struct HorseRaceCore : HardwareContext {
     HardwareMusicPlayerSlot music_1;
     HardwareMusicPlayerSlot music_0;
     HardwareMusicPlayerSlot music_2;
-    IndexedResourceArchive unk_archive_020;
-    IndexedResourceArchive unk_archive_050;
-    IndexedResourceArchive unk_archive_080;
-    IndexedResourceArchive unk_archive_0B0;
-    IndexedResourceArchive unk_archive_0E0;
-    IndexedResourceArchive unk_archive_110;
-    IndexedResourceArchive unk_archive_140;
+    IndexedResourceArchive lane_marker_archive;
+    IndexedResourceArchive track_dust_archive;
+    IndexedResourceArchive stamina_archive;
+    IndexedResourceArchive ticket_marker_archive;
+    IndexedResourceArchive pause_banner_archive;
+    IndexedResourceArchive runner_dust_archive;
+    IndexedResourceArchive boost_overlay_archive;
     IndexedResourceArchive cursor_archive;
     IndexedResourceArchive actor_archive;
     HorseRaceSpriteState lane_marker;
@@ -354,13 +354,13 @@ extern u8 const gUiThreeLayerBackgroundPalette[];
 }
 
 extern "C" {
-extern u8 const gUnk_0872EE78[];
-extern u8 const gUnk_0873CCB4[];
-extern u8 const gUnk_0873D234[];
-extern u8 const gUnk_0873CF90[];
+extern u8 const gHorseRaceLaneMarkerArchive[];
+extern u8 const gHorseRaceTrackDustArchive[];
+extern u8 const gHorseRaceStaminaIndicatorArchive[];
+extern u8 const gHorseRaceTicketEntryMarkerArchive[];
 extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gUnk_0873ED1C[];
-extern u8 const gUnk_087401A4[];
+extern u8 const gMinigameDustPuffArchive[];
+extern u8 const gHorseRaceBoostOverlayArchive[];
 extern u8 const gActorIndexedResourceArchive[];
 }
 

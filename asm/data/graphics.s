@@ -8189,8 +8189,8 @@ gChickenFestivalNameEntryBackgroundPalette:
     .global gFrisbeeInterfaceSpriteArchive
 gFrisbeeInterfaceSpriteArchive:
     .include "graphics/regional_resource_0872de44/archive.inc"
-    .global gUnk_0872EE78
-gUnk_0872EE78:
+    .global gHorseRaceLaneMarkerArchive
+gHorseRaceLaneMarkerArchive:
     .include "graphics/shared_resource_0872ee78/archive.inc"
     .global gUiThreeLayerBackgroundTilemap0
 gUiThreeLayerBackgroundTilemap0:
@@ -8312,17 +8312,17 @@ gUiScene080BCFACTilesLz:
     .global gUiScene080BCFACPalette
 gUiScene080BCFACPalette:
     .incbin "graphics/ui/scene_080bcfac/shared/palettes.gbapal"
-    .global gUnk_0873CCB4
-gUnk_0873CCB4:
+    .global gHorseRaceTrackDustArchive
+gHorseRaceTrackDustArchive:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
     .global gChickenFestivalChickenIconArchive
 gChickenFestivalChickenIconArchive:
     .include "graphics/shared_resource_0873ceac/archive.inc"
-    .global gUnk_0873CF90
-gUnk_0873CF90:
+    .global gHorseRaceTicketEntryMarkerArchive
+gHorseRaceTicketEntryMarkerArchive:
     .include "graphics/shared_resource_0873cf90/archive.inc"
-    .global gUnk_0873D234
-gUnk_0873D234:
+    .global gHorseRaceStaminaIndicatorArchive
+gHorseRaceStaminaIndicatorArchive:
     .include "graphics/shared_resource_0873d234/archive.inc"
     .global gWateringMinigameSoilTileArchive
 gWateringMinigameSoilTileArchive:
@@ -8362,8 +8362,8 @@ gMinigamePauseBannerArchive:
     .global gMinigameStartBannerArchive
 gMinigameStartBannerArchive:
     .include "graphics/shared_resource_0873e5b0/archive.inc"
-    .global gUnk_0873ED1C
-gUnk_0873ED1C:
+    .global gMinigameDustPuffArchive
+gMinigameDustPuffArchive:
     .include "graphics/shared_resource_0873ed1c/archive.inc"
     .global gUiScene080C160CLayer0TilemapLz
 gUiScene080C160CLayer0TilemapLz:
@@ -8377,8 +8377,8 @@ gUiScene080C160CTilesLz:
     .global gUiScene080C160CPalette
 gUiScene080C160CPalette:
     .incbin "graphics/ui/scene_080c160c/shared/palettes.gbapal"
-    .global gUnk_087401A4
-gUnk_087401A4:
+    .global gHorseRaceBoostOverlayArchive
+gHorseRaceBoostOverlayArchive:
     .include "graphics/shared_resource_087401a4/archive.inc"
     .global gFrisbeeDirectionArrowArchive
 gFrisbeeDirectionArrowArchive:
@@ -17371,8 +17371,8 @@ gChickenFestivalNameEntryBackgroundPalette:
 	.global gFrisbeeInterfaceSpriteArchive
 gFrisbeeInterfaceSpriteArchive:
 	.include "graphics/regional_resource_0872de44/archive.inc"
-	.global gUnk_0872EE78
-gUnk_0872EE78:
+	.global gHorseRaceLaneMarkerArchive
+gHorseRaceLaneMarkerArchive:
 	.include "graphics/shared_resource_0872ee78/archive.inc"
 
     .global gUiThreeLayerBackgroundTilemap0
@@ -17495,17 +17495,17 @@ gUiScene080BCFACTilesLz:
 	.global gUiScene080BCFACPalette
 gUiScene080BCFACPalette:
 	.incbin "graphics/ui/scene_080bcfac/shared/palettes.gbapal"
-	.global gUnk_0873CCB4
-gUnk_0873CCB4:
+	.global gHorseRaceTrackDustArchive
+gHorseRaceTrackDustArchive:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
 	.global gChickenFestivalChickenIconArchive
 gChickenFestivalChickenIconArchive:
 	.include "graphics/shared_resource_0873ceac/archive.inc"
-	.global gUnk_0873CF90
-gUnk_0873CF90:
+	.global gHorseRaceTicketEntryMarkerArchive
+gHorseRaceTicketEntryMarkerArchive:
 	.include "graphics/shared_resource_0873cf90/archive.inc"
-	.global gUnk_0873D234
-gUnk_0873D234:
+	.global gHorseRaceStaminaIndicatorArchive
+gHorseRaceStaminaIndicatorArchive:
 	.include "graphics/shared_resource_0873d234/archive.inc"
 	.global gWateringMinigameSoilTileArchive
 gWateringMinigameSoilTileArchive:
@@ -17545,8 +17545,8 @@ gMinigamePauseBannerArchive:
 	.global gMinigameStartBannerArchive
 gMinigameStartBannerArchive:
 	.include "graphics/shared_resource_0873e5b0/archive.inc"
-	.global gUnk_0873ED1C
-gUnk_0873ED1C:
+	.global gMinigameDustPuffArchive
+gMinigameDustPuffArchive:
 	.include "graphics/shared_resource_0873ed1c/archive.inc"
     .global gUiScene080C160CLayer0TilemapLz
 gUiScene080C160CLayer0TilemapLz:
@@ -17560,8 +17560,8 @@ gUiScene080C160CTilesLz:
 	.global gUiScene080C160CPalette
 gUiScene080C160CPalette:
 	.incbin "graphics/ui/scene_080c160c/shared/palettes.gbapal"
-	.global gUnk_087401A4
-gUnk_087401A4:
+	.global gHorseRaceBoostOverlayArchive
+gHorseRaceBoostOverlayArchive:
 	.include "graphics/shared_resource_087401a4/archive.inc"
 	.global gFrisbeeDirectionArrowArchive
 gFrisbeeDirectionArrowArchive:
@@ -26817,8 +26817,8 @@ gMinigameClearBannerArchive:
 gFrisbeeInterfaceSpriteArchive:
 	.include "graphics/regional_resource_0872de44/archive.inc"
 
-	.global gUnk_0872EE78
-gUnk_0872EE78:
+	.global gHorseRaceLaneMarkerArchive
+gHorseRaceLaneMarkerArchive:
 	    .include "graphics/shared_resource_0872ee78/archive.inc"
 
 	non_de_asset_label gUiThreeLayerBackgroundTilemap0
@@ -26929,19 +26929,19 @@ gFrisbeeGoodBannerArchive:
 	non_de_asset_label gUiScene080BCFACPalette
 	.incbin "graphics/ui/scene_080bcfac/shared/palettes.gbapal"
 
-	.global gUnk_0873CCB4
-gUnk_0873CCB4:
+	.global gHorseRaceTrackDustArchive
+gHorseRaceTrackDustArchive:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
 
 	non_de_asset_label gChickenFestivalChickenIconArchive
 	    .include "graphics/shared_resource_0873ceac/archive.inc"
 
-	.global gUnk_0873CF90
-gUnk_0873CF90:
+	.global gHorseRaceTicketEntryMarkerArchive
+gHorseRaceTicketEntryMarkerArchive:
 	    .include "graphics/shared_resource_0873cf90/archive.inc"
 
-	.global gUnk_0873D234
-gUnk_0873D234:
+	.global gHorseRaceStaminaIndicatorArchive
+gHorseRaceStaminaIndicatorArchive:
 	.include "graphics/shared_resource_0873d234/archive.inc"
 
 	non_de_asset_label gWateringMinigameSoilTileArchive
@@ -26984,8 +26984,8 @@ gMinigamePauseBannerArchive:
 gMinigameStartBannerArchive:
 	.include "graphics/shared_resource_0873e5b0/archive.inc"
 
-	.global gUnk_0873ED1C
-gUnk_0873ED1C:
+	.global gMinigameDustPuffArchive
+gMinigameDustPuffArchive:
 	.include "graphics/shared_resource_0873ed1c/archive.inc"
 
 	non_de_asset_label gUiScene080C160CLayer0TilemapLz
@@ -27000,8 +27000,8 @@ gUnk_0873ED1C:
 	non_de_asset_label gUiScene080C160CPalette
 	.incbin "graphics/ui/scene_080c160c/shared/palettes.gbapal"
 
-	.global gUnk_087401A4
-gUnk_087401A4:
+	.global gHorseRaceBoostOverlayArchive
+gHorseRaceBoostOverlayArchive:
 	.include "graphics/shared_resource_087401a4/archive.inc"
 
 	.global gFrisbeeDirectionArrowArchive

@@ -71,7 +71,7 @@ extern u32 const gAnimalFestivalRewardArticleIds[] ALIGN(4) = {
 
 extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gUnk_0873ED1C[];
+extern u8 const gMinigameDustPuffArchive[];
 extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gCharacterEmotionBubbleArchive[];
@@ -99,18 +99,18 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       ui_state(new UiStateOwner(0, 31, 0, unk_00C, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2),
       actor_archive(gActorIndexedResourceArchive),
-      unk_archive_050(gFrisbeeInterfaceSpriteArchive), unk_archive_080(gFrisbeeDirectionArrowArchive),
-      unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gMinigamePauseBannerArchive),
-      unk_archive_110(gMinigameMissBannerArchive),
-      unk_archive_140(gCommonIndexedResourceArchive),
-      unk_archive_170(gFrisbeeGoodBannerArchive), unk_archive_1A0(gUnk_0873ED1C),
-      unk_archive_1D0(gCharacterEmotionBubbleArchive),
+      interface_archive(gFrisbeeInterfaceSpriteArchive), direction_arrow_archive(gFrisbeeDirectionArrowArchive),
+      start_banner_archive(gMinigameStartBannerArchive), pause_banner_archive(gMinigamePauseBannerArchive),
+      miss_banner_archive(gMinigameMissBannerArchive),
+      common_archive(gCommonIndexedResourceArchive),
+      good_banner_archive(gFrisbeeGoodBannerArchive), dust_puff_archive(gMinigameDustPuffArchive),
+      emotion_bubble_archive(gCharacterEmotionBubbleArchive),
       sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 827),
-      sprite_270(&unk_archive_050, 0), sprite_2A8(&unk_archive_080, 0),
-      sprite_2E0(&actor_archive, 2330), sprite_318(&unk_archive_140, 201),
-      sprite_350(&unk_archive_1A0, 1), sprite_388(&unk_archive_1A0, 2),
-      sprite_3C0(&actor_archive, 1601), sprite_3F8(&unk_archive_1D0, 2),
-      sprite_430(&unk_archive_140, 167),
+      sprite_270(&interface_archive, 0), sprite_2A8(&direction_arrow_archive, 0),
+      sprite_2E0(&actor_archive, 2330), sprite_318(&common_archive, 201),
+      sprite_350(&dust_puff_archive, 1), sprite_388(&dust_puff_archive, 2),
+      sprite_3C0(&actor_archive, 1601), sprite_3F8(&emotion_bubble_archive, 2),
+      sprite_430(&common_archive, 167),
       tiles_468(4), palette_470(), tiles_478(7), palette_480(),
       tiles_488(3), palette_490(), tiles_498(6), palette_4A0(),
       tiles_4A8(2), palette_4B0(), tiles_4B8(2), palette_4C0(),
@@ -10055,7 +10055,7 @@ EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 
 EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index)
 {
     IndexedResourceSpriteParameters parameters;
-    IndexedResourceGroupResult group = core->unk_archive_050.GetGroupData(index);
+    IndexedResourceGroupResult group = core->interface_archive.GetGroupData(index);
     parameters.x = x;
     parameters.y = y;
     parameters.palette_offset = core->palette_480.GetIndex();

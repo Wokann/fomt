@@ -187,27 +187,27 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
       music_1(1),
       music_0(0),
       music_2(2),
-      unk_archive_020(gUnk_0872EE78), unk_archive_050(gUnk_0873CCB4),
-      unk_archive_080(gUnk_0873D234), unk_archive_0B0(gUnk_0873CF90),
-      unk_archive_0E0(gMinigamePauseBannerArchive), unk_archive_110(gUnk_0873ED1C),
-      unk_archive_140(gUnk_087401A4), cursor_archive(gUiHandCursorArchive),
+      lane_marker_archive(gHorseRaceLaneMarkerArchive), track_dust_archive(gHorseRaceTrackDustArchive),
+      stamina_archive(gHorseRaceStaminaIndicatorArchive), ticket_marker_archive(gHorseRaceTicketEntryMarkerArchive),
+      pause_banner_archive(gMinigamePauseBannerArchive), runner_dust_archive(gMinigameDustPuffArchive),
+      boost_overlay_archive(gHorseRaceBoostOverlayArchive), cursor_archive(gUiHandCursorArchive),
       actor_archive(gActorIndexedResourceArchive),
-      lane_marker(&unk_archive_020, 0),
+      lane_marker(&lane_marker_archive, 0),
       runner_sprite_1(&actor_archive, 0x762),
       runner_sprite_2(&actor_archive, 0x73E),
       runner_sprite_3(&actor_archive, 0x74A),
       runner_sprite_4(&actor_archive, 0x756),
       player_runner_sprite(&actor_archive, 0x76E),
-      stamina_indicator(&unk_archive_080, 0),
-      ticket_entry_marker(&unk_archive_0B0, 0),
-      runner_effect_1(&unk_archive_110, 0),
-      runner_effect_2(&unk_archive_110, 0),
-      runner_effect_3(&unk_archive_110, 0),
-      runner_effect_4(&unk_archive_110, 0),
-      boost_overlay_1(&unk_archive_140, 0),
-      boost_overlay_2(&unk_archive_140, 0),
-      boost_overlay_3(&unk_archive_140, 0),
-      boost_overlay_4(&unk_archive_140, 0),
+      stamina_indicator(&stamina_archive, 0),
+      ticket_entry_marker(&ticket_marker_archive, 0),
+      runner_effect_1(&runner_dust_archive, 0),
+      runner_effect_2(&runner_dust_archive, 0),
+      runner_effect_3(&runner_dust_archive, 0),
+      runner_effect_4(&runner_dust_archive, 0),
+      boost_overlay_1(&boost_overlay_archive, 0),
+      boost_overlay_2(&boost_overlay_archive, 0),
+      boost_overlay_3(&boost_overlay_archive, 0),
+      boost_overlay_4(&boost_overlay_archive, 0),
       ticket_cursor(&cursor_archive, 0),
       shared_runner_sprite(&actor_archive, 0x91C),
       tiles_5C0(4), palette_5C8(false), tiles_5D0(4), palette_5D8(false),
@@ -1369,14 +1369,14 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
         reinterpret_cast<void *>(OBJ_PLTT + HorseRacePaletteBank(core->contestant_tiles[3].palettes[1]) * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount() / 2);
-    group = core->unk_archive_050.GetGroupData(0);
+    group = core->track_dust_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + HorseRacePaletteBank(core->palette_5D8) * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles_5D0.GetTileIndex() * TILE_SIZE_4BPP),
         group.tiles.GetByteCount());
-    group = core->unk_archive_050.GetGroupData(1);
+    group = core->track_dust_archive.GetGroupData(1);
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + 8 * TILE_SIZE_4BPP + core->tiles_5D0.GetTileIndex() * TILE_SIZE_4BPP),
         group.tiles.GetByteCount());
@@ -1394,14 +1394,14 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     {
         for (i32 frame = 0; frame < 2; ++frame)
         {
-            group = HorseRaceResolvedGroup(&core->unk_archive_080, index, frame);
+            group = HorseRaceResolvedGroup(&core->stamina_archive, index, frame);
             CopyHardwareDma3(group.tiles.GetData(),
                 reinterpret_cast<void *>(OBJ_VRAM0 + (core->tiles_5E0.GetTileIndex() + tile_offset) * TILE_SIZE_4BPP),
                 group.tiles.GetByteCount());
             tile_offset += group.tiles.GetByteCount() / TILE_SIZE_4BPP;
         }
     }
-    group = core->unk_archive_0E0.GetGroupData(0);
+    group = core->pause_banner_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + HorseRacePaletteBank(core->palette_5F8) * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount());
@@ -1412,7 +1412,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     for (i32 index = 0; index < 4; ++index)
     {
         core->runner_effect_tile_offsets[index] = tile_offset;
-        group = HorseRaceResolvedGroup(&core->unk_archive_110, 0, index);
+        group = HorseRaceResolvedGroup(&core->runner_dust_archive, 0, index);
         CopyHardwareDma3(group.tiles.GetData(),
             reinterpret_cast<void *>(OBJ_VRAM0 + (core->tiles_628.GetTileIndex() + tile_offset) * TILE_SIZE_4BPP),
             group.tiles.GetByteCount());
@@ -1426,7 +1426,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     for (i32 index = 0; index < 4; ++index)
     {
         core->runner_overlay_tile_offsets[index] = tile_offset;
-        group = HorseRaceResolvedGroup(&core->unk_archive_140, 0, index);
+        group = HorseRaceResolvedGroup(&core->boost_overlay_archive, 0, index);
         CopyHardwareDma3(group.tiles.GetData(),
             reinterpret_cast<void *>(OBJ_VRAM0 + (core->tiles_630.GetTileIndex() + tile_offset) * TILE_SIZE_4BPP),
             group.tiles.GetByteCount());
@@ -1446,7 +1446,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
     i32 index;
     if (core->pause_flags & 1)
     {
-        group = core->unk_archive_0E0.GetGroupData(0);
+        group = core->pause_banner_archive.GetGroupData(0);
         parameters.x = 64;
         parameters.y = 64;
         parameters.palette_offset = HorseRacePaletteBank(core->palette_5F8);
@@ -1607,7 +1607,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
     {
         if (core->dust_points[index][HorseRaceDustX] != -1)
         {
-            group = core->unk_archive_050.GetGroupData(index & 1);
+            group = core->track_dust_archive.GetGroupData(index & 1);
             parameters.x = core->dust_points[index][HorseRaceDustX] - core->background_x[1];
             parameters.y = core->dust_points[index][HorseRaceDustY];
             parameters.palette_offset = HorseRacePaletteBank(core->palette_5D8);
