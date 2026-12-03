@@ -205,7 +205,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore *);
 
 extern "C" u16 EvaluateCookingRecipeWithFallback(CookingSceneCore const *,
     CookingRecipeRecord const & recipe, CookingRecipeEvaluation & result);
-extern "C" i16 func_08097800(CookingSceneCore *, CookingRecipeEvaluation const &);
+extern "C" i16 RecordCookingResult(CookingSceneCore *, CookingRecipeEvaluation const &);
 extern "C" i16 ExecuteCookingRecipe(CookingSceneCore *);
 
 #endif // SCENE_COOKING_HH

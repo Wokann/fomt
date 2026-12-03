@@ -26,8 +26,8 @@ struct CookingRecipeInventory
     void CopyRecipe(CookingRecipeRecord * output, u32 index) const;
     void LearnRecipe(CookingRecipeRecord const * recipe);
     u32 CountLearnedRecipes() const;
-    // Result IDs are ITEM_FOOD_* + 1. A true return marks a first occurrence;
-    // the separate caller decides whether to increment Lou's recipe counter.
+    // Result IDs are ITEM_FOOD_* + 1. A true return marks a first occurrence.
+    // The caller queues a Lou or Ruby reward dialogue for a first occurrence.
     bool RecordFailedDish(u16 result_id);
     // One-based food results end at ITEM_FOOD_NONE; article results follow.
     u32 CountLearnedFoodRecipes() const;
