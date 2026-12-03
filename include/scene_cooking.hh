@@ -103,10 +103,10 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     ObjPaletteCollectionEntry palette_320;
     ObjTileCollectionEntry tiles_328;
     u16 owned_utensils;
-    CookingRecipeRecord recipe_334;
-    CookingRecipeRecord recipe_348;
-    u8 unk_35C;
-    u8 unk_35D;
+    CookingRecipeRecord stored_recipe;
+    CookingRecipeRecord prepared_recipe;
+    u8 available_ingredients_mask;
+    u8 has_missing_ingredients;
     u8 show_recipes;
     i16 cursor_x;
     i16 cursor_y;
