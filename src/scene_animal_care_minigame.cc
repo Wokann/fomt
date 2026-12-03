@@ -5595,7 +5595,7 @@ void HarvestSpriteAnimalCareCore::ResetState()
         timers[i] = 0;
         unk_8E1[i] = 112;
         unk_8F0[i] = 0;
-        unk_915[i] = 1;
+        needs_wait_interval[i] = true;
         unk_8FC[i] = 0;
         counters[i] = 0;
         unk_91A[i] = 1;
@@ -8335,7 +8335,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "bl UpdateAnimalCareInput\n"
     "adds r0, r6, #0\n"
-    "bl func_080B36B4\n"
+    "bl UpdateAnimalCareChickenStates\n"
     "adds r0, r6, #0\n"
     "bl AdvanceAnimalCareSlotCounters\n"
     "ldr r5, [sp, #0x30]\n"
@@ -11045,15 +11045,15 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
 
 asm_unified(
     "    .align 2, 0\n"
-    "thumb_func_start func_080B36B4\n"
-    "func_080B36B4:\n"
+    "thumb_func_start UpdateAnimalCareChickenStates\n"
+    "UpdateAnimalCareChickenStates:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, r8\n"
     "push {r7}\n"
     "adds r5, r0, #0\n"
     "movs r7, #0\n"
     ".Lanimal_care_21_000a:\n"
-    "ldr r1, .Lanimal_care_21_0054\n"
+    "ldr r1, .Lanimal_care_wait_interval_pending\n"
     "adds r0, r5, r1\n"
     "adds r6, r0, r7\n"
     "ldrb r0, [r6]\n"
@@ -11067,7 +11067,7 @@ asm_unified(
     "muls r1, r4, r1\n"
     "asrs r1, r1, #0x10\n"
     "lsls r2, r7, #1\n"
-    "ldr r3, .Lanimal_care_21_0058\n"
+    "ldr r3, .Lanimal_care_wait_interval_table\n"
     "adds r0, r5, r3\n"
     "adds r0, r0, r2\n"
     "movs r2, #0\n"
@@ -11092,8 +11092,8 @@ asm_unified(
     "ldr r0, [r0]\n"
     "mov pc, r0\n"
     ".align 2, 0\n"
-    ".Lanimal_care_21_0054: .word 0x915\n"
-    ".Lanimal_care_21_0058: .word 0x8e6\n"
+    ".Lanimal_care_wait_interval_pending: .word 0x915\n"
+    ".Lanimal_care_wait_interval_table: .word 0x8e6\n"
     ".Lanimal_care_21_005c: .word 0x848\n"
     ".Lanimal_care_21_0060: .word .Lanimal_care_21_0064\n"
     ".Lanimal_care_21_0064:\n"
@@ -11128,7 +11128,7 @@ asm_unified(
     "adds r0, r0, r4\n"
     "movs r1, #2\n"
     "str r1, [r0]\n"
-    "ldr r4, .Lanimal_care_21_00dc\n"
+    "ldr r4, .Lanimal_care_wait_interval_refresh\n"
     "adds r0, r5, r4\n"
     "adds r0, r0, r7\n"
     "movs r2, #0\n"
@@ -11152,7 +11152,7 @@ asm_unified(
     ".Lanimal_care_21_00d0: .word 0x8e1\n"
     ".Lanimal_care_21_00d4: .word 0x848\n"
     ".Lanimal_care_21_00d8: .word 0x85c\n"
-    ".Lanimal_care_21_00dc: .word 0x915\n"
+    ".Lanimal_care_wait_interval_refresh: .word 0x915\n"
     ".Lanimal_care_21_00e0: .word 0x91a\n"
     ".Lanimal_care_21_00e4: .word 0x91f\n"
     ".Lanimal_care_21_00e8:\n"
@@ -11247,7 +11247,7 @@ asm_unified(
     "movs r6, #0\n"
     "mov r8, r6\n"
     "strh r1, [r3]\n"
-    "ldr r6, .Lanimal_care_21_0204\n"
+    "ldr r6, .Lanimal_care_wait_interval_first_half\n"
     "adds r0, r5, r6\n"
     "adds r0, r0, r2\n"
     "ldrh r0, [r0]\n"
@@ -11296,7 +11296,7 @@ asm_unified(
     "bl Start__23HardwareMusicPlayerSlotUs\n"
     "b .Lanimal_care_21_0270\n"
     ".align 2, 0\n"
-    ".Lanimal_care_21_0204: .word 0x8e6\n"
+    ".Lanimal_care_wait_interval_first_half: .word 0x8e6\n"
     ".Lanimal_care_21_0208: .word 0x848\n"
     ".Lanimal_care_21_020c: .word 0x91a\n"
     ".Lanimal_care_21_0210: .word 0x924\n"
@@ -11313,7 +11313,7 @@ asm_unified(
     "movs r6, #0\n"
     "mov r8, r6\n"
     "strh r1, [r3]\n"
-    "ldr r6, .Lanimal_care_21_0284\n"
+    "ldr r6, .Lanimal_care_wait_interval_second_half\n"
     "adds r0, r5, r6\n"
     "adds r0, r0, r2\n"
     "ldrh r0, [r0]\n"
@@ -11356,7 +11356,7 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     ".align 2, 0\n"
-    ".Lanimal_care_21_0284: .word 0x8e6\n"
+    ".Lanimal_care_wait_interval_second_half: .word 0x8e6\n"
     ".Lanimal_care_21_0288: .word 0x848\n"
     ".Lanimal_care_21_028c: .word 0x91a\n"
     ".Lanimal_care_21_0290: .word 0x814\n"
@@ -11432,7 +11432,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
         u32 feed_slot = core->match_index;
         core->unk_870[feed_slot] = 0;
         core->unk_8F0[feed_slot] = 0;
-        core->unk_915[core->match_index] = 1;
+        core->needs_wait_interval[core->match_index] = true;
         u32 animation_slot = core->match_index;
         core->unk_848[animation_slot] = 1;
         core->timers[animation_slot] = 2;

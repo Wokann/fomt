@@ -137,7 +137,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareMinigameTileHandles tiles;
     u8 match_value;           /* +0x8E0, compared against the husbandry table */
     u8 unk_8E1[5];
-    u8 unk_8E6[10];
+    u16 wait_intervals[5];
     u16 unk_8F0[5];           /* +0x8F0, zeroed per slot */
     u8 unk_8FA;               /* +0x8FA */
     u8 unk_8FB;               /* +0x8FB */
@@ -150,7 +150,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 unk_90F;
     u32 unk_910;
     u8 unk_914;               /* +0x914 */
-    u8 unk_915[5];            /* +0x915, set to 1 per slot */
+    bool needs_wait_interval[5];
     u8 unk_91A[0x91F - 0x91A];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
     u8 unk_924[5];
