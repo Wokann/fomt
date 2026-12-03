@@ -49,13 +49,12 @@ struct CookingTextVariables : ScriptTextVariableStore {
 
 #pragma interface "scene_cooking.hh"
 
-// The seven native sprite records have a 0x38-byte stride. The word at
-// +0x30 is not initialized by the constructor; its purpose remains unknown.
+// Page and list controls store the flags after advancing their resource handle.
 struct CookingSpriteState {
     inline CookingSpriteState(IndexedResourceProvider * provider, u32 index);
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u32 unk_30;
+    IndexedResourceUpdateResult update_result;
     u8 unk_34;
 };
 

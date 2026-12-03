@@ -383,7 +383,7 @@ asm_unified(
 
 extern "C" void func_0809800C(CookingSceneCore *);
 extern "C" void func_08095580(CookingSceneCore *);
-extern "C" void func_080983E8(CookingSceneCore *);
+extern "C" void RenderCookingRecipeBook(CookingSceneCore *);
 
 extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
 {
@@ -478,7 +478,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
         }
         core->cursor_x = 16;
         core->cursor_y = core->selected_recipe_row * 16 + 40;
-        func_080983E8(core);
+        RenderCookingRecipeBook(core);
     } while (!finished);
     core->palette_2E8.Clear();
     core->palette_308.Clear();
@@ -8441,9 +8441,9 @@ asm_unified(
     ".Lraw_code_0803EE94_110174_0: .word gText_Cooking_Recipe_ListTitle\n"
     ".Lraw_code_0803EE94_110175_0: .word 0x05000202\n"
     ".Lraw_code_0803EE94_110175_4: .word 0x05000204\n"
-    ".global func_080983E8\n"
+    ".global RenderCookingRecipeBook\n"
     ".thumb_func\n"
-    "func_080983E8:\n"
+    "RenderCookingRecipeBook:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -9646,8 +9646,8 @@ asm_unified(
     ".L080983E0: .word OBJ_PLTT + 2\n"
     ".L080983E4: .word OBJ_PLTT + 2 * 2\n"
     "\n"
-    "\tthumb_func_start func_080983E8\n"
-    "func_080983E8: @ 0x080983E8\n"
+    "\tthumb_func_start RenderCookingRecipeBook\n"
+    "RenderCookingRecipeBook: @ 0x080983E8\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
