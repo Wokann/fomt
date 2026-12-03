@@ -1451,7 +1451,7 @@ asm_unified(
     "    ldrb r2, [r0]\n"
     "    adds r0, r6, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08099144\n"
+    "    bl RenderCookingSelectionMarkers\n"
     ".Lraw_code_0803EE94_108987_6:\n"
     "    adds r0, r6, #0\n"
     "    bl Update__23GameSceneMenuCorePrefix\n"
@@ -1527,7 +1527,7 @@ asm_unified(
     "    lsls r3, r3, #2\n"
     "    adds r1, r6, r3\n"
     "    adds r0, r6, #0\n"
-    "    bl func_08098CE8\n"
+    "    bl InitializeCookingUtensilSelection\n"
     "    adds r0, r6, #0\n"
     "    bl GetHardwareDisplayState\n"
     "    mov r1, sp\n"
@@ -2105,7 +2105,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    movs r2, #0\n"
     "    adds r3, r4, #0\n"
-    "    bl func_08099144\n"
+    "    bl RenderCookingSelectionMarkers\n"
     "    adds r0, r6, #0\n"
     "    bl Update__23GameSceneMenuCorePrefix\n"
     "    ldr r2, [sp, #0x18]\n"
@@ -4583,7 +4583,7 @@ asm_unified(
     "\tldrb r2, [r0]\n"
     "\tadds r0, r6, #0\n"
     "\tmovs r3, #0\n"
-    "\tbl func_08099144\n"
+    "\tbl RenderCookingSelectionMarkers\n"
     ".L08095D30:\n"
     "\tadds r0, r6, #0\n"
     "\tbl Update__23GameSceneMenuCorePrefix\n"
@@ -4660,7 +4660,7 @@ asm_unified(
     "\tlsls r3, r3, #2\n"
     "\tadds r1, r6, r3\n"
     "\tadds r0, r6, #0\n"
-    "\tbl func_08098CE8\n"
+    "\tbl InitializeCookingUtensilSelection\n"
     "\tadds r0, r6, #0\n"
     "\tbl GetHardwareDisplayState\n"
     "\tmov r1, sp\n"
@@ -5245,7 +5245,7 @@ asm_unified(
     "\tadds r0, r6, #0\n"
     "\tmovs r2, #0\n"
     "\tadds r3, r4, #0\n"
-    "\tbl func_08099144\n"
+    "\tbl RenderCookingSelectionMarkers\n"
     "\tadds r0, r6, #0\n"
     "\tbl Update__23GameSceneMenuCorePrefix\n"
     "\tldr r2, [sp, #0x18]\n"
@@ -7276,7 +7276,7 @@ asm_unified(
     "    ldrb r2, [r0]\n"
     "    adds r0, r6, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08099144\n"
+    "    bl RenderCookingSelectionMarkers\n"
     ".LConfirmAndCookRefreshDialogue:\n"
     "    adds r0, r6, #0\n"
     "    bl Update__23GameSceneMenuCorePrefix\n"
@@ -7783,7 +7783,7 @@ asm_unified(
 );
 
 extern "C" void InitializeCookingRecipePanels(CookingSceneCore *, CookingRecipeRecord const &);
-extern "C" void func_08099144(CookingSceneCore *, u16 utensils, u16 ingredients, u8 first);
+extern "C" void RenderCookingSelectionMarkers(CookingSceneCore *, u16 utensils, u16 ingredients, u8 show_seasonings);
 
 extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_recipe)
 {
@@ -7847,9 +7847,9 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
             break;
         }
         if (use_stored_recipe == 0)
-            func_08099144(core, core->prepared_recipe.utensil_mask, core->available_ingredients_mask, 0);
+            RenderCookingSelectionMarkers(core, core->prepared_recipe.utensil_mask, core->available_ingredients_mask, 0);
         else
-            func_08099144(core, core->stored_recipe.utensil_mask, core->available_ingredients_mask, 0);
+            RenderCookingSelectionMarkers(core, core->stored_recipe.utensil_mask, core->available_ingredients_mask, 0);
         core->Update();
         UpdateCookingDialogue(core);
     } while (!finished);
@@ -10478,9 +10478,9 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
 asm_unified(
     ".text\n"
 #if defined(REGION_JP)
-    ".global func_08098CE8\n"
+    ".global InitializeCookingUtensilSelection\n"
     ".thumb_func\n"
-    "func_08098CE8:\n"
+    "InitializeCookingUtensilSelection:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -10858,8 +10858,8 @@ asm_unified(
     ".Lraw_code_0803EE94_110729_4: .word 0x05000204\n"
     ".Lraw_code_0803EE94_110729_8: .word 0x00004218\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_08098CE8\n"
-    "func_08098CE8: @ 0x08098CE8\n"
+    "\tthumb_func_start InitializeCookingUtensilSelection\n"
+    "InitializeCookingUtensilSelection:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -11282,8 +11282,8 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
 
 asm_unified(
 #if defined(REGION_JP)
-    "thumb_func_start func_08099144\n"
-    "func_08099144:\n"
+    "thumb_func_start RenderCookingSelectionMarkers\n"
+    "RenderCookingSelectionMarkers:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -13575,8 +13575,8 @@ asm_unified(
     "    bx r0\n"
     "    .align 2, 0\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_08099144\n"
-    "func_08099144: @ 0x08099144\n"
+    "\tthumb_func_start RenderCookingSelectionMarkers\n"
+    "RenderCookingSelectionMarkers:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"

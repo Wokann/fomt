@@ -528,7 +528,7 @@
 具名原生函数	src/scene_cooking.o::func_0809800C	JP / US=EU=DE	1004	988	988	988
 具名原生函数	src/scene_cooking.o::func_080983E8	JP / US=EU=DE	1520	1524	1524	1524
 具名原生函数	src/scene_cooking.o::func_080989DC	JP / US=EU=DE	780	780	780	780
-具名原生函数	src/scene_cooking.o::func_08098CE8	JP / US=EU=DE	808	792	792	792
+具名原生函数	src/scene_cooking.o::InitializeCookingUtensilSelection	JP / US=EU=DE	808	792	792	792
 具名原生函数	src/scene_cooking.o::func_08099000	JP / US=EU=DE	320	324	324	324
 具名原生函数	src/scene_cooking.o::func_0809964C	JP / US=EU=DE	1168	1152	1152	1152
 具名原生函数	src/scene_cooking.o::func_08099ACC	JP / US=EU / DE	2152	2324	2324	2324
