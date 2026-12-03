@@ -75,6 +75,13 @@ struct PlayerHeldGraphic
         y_offset = y;
         height = z;
     }
+
+    void SetVelocity(i32 x, i32 y, i32 z)
+    {
+        x_velocity = x;
+        y_velocity = y;
+        vertical_velocity = z;
+    }
 };
 
 #pragma interface "player_actor.hh"
