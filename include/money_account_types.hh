@@ -13,8 +13,7 @@ struct MoneyAccountRecord {
     static void * operator new(size_t, void * storage) throw() { return storage; }
 };
 
-// The native account has two bounded record histories. Their capacities and
-// income/expense fields are verified, but their time periods are not yet named.
+// The account keeps the current season's daily records and the four latest seasonal totals.
 template <unsigned Capacity>
 struct MoneyAccountHistory {
     // The owning initializer sets count; default construction preserves storage.
@@ -141,10 +140,10 @@ struct MoneyAccount {
     u8 unk_04_1 : 1;
     u8 unk_04_2 : 6;
     u8 unk_05[3];
-    MoneyAccountHistory<30> history_08;
-    MoneyAccountHistory<4> history_FC;
-    MoneyAccountMaximumRecord maximum_08;
-    MoneyAccountMaximumRecord maximum_FC;
+    MoneyAccountHistory<30> daily_history;
+    MoneyAccountHistory<4> seasonal_history;
+    MoneyAccountMaximumRecord daily_maximum;
+    MoneyAccountMaximumRecord seasonal_maximum;
 
     u32 GetBalance() const { return balance; }
     bool HasLessThan(u32 const & amount) const { return amount > GetBalance(); }
@@ -160,17 +159,16 @@ EXTERN_C
 MoneyAccount * InitializeMoneyAccount(MoneyAccount * account);
 void AddMoneyToAccount(MoneyAccount * account, u32 amount);
 bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount);
-void AppendMoneyAccountRecord30(MoneyAccount * account);
-MoneyAccountRecord const * GetMoneyAccountRecord30(MoneyAccount const * account, u32 index);
-MoneyAccountRecord const * GetMoneyAccountRecord4(MoneyAccount const * account, u32 index);
-u32 GetMoneyAccountMaximumIncome30(MoneyAccount const * account);
-u32 GetMoneyAccountMaximumExpense30(MoneyAccount const * account);
-u32 GetMoneyAccountMaximumIncome4(MoneyAccount const * account);
-u32 GetMoneyAccountMaximumExpense4(MoneyAccount const * account);
+void StartMoneyAccountDay(MoneyAccount * account);
+MoneyAccountRecord const * GetMoneyAccountDailyRecord(MoneyAccount const * account, u32 index);
+MoneyAccountRecord const * GetMoneyAccountSeasonalRecord(MoneyAccount const * account, u32 index);
+u32 GetMoneyAccountMaximumDailyIncome(MoneyAccount const * account);
+u32 GetMoneyAccountMaximumDailyExpense(MoneyAccount const * account);
+u32 GetMoneyAccountMaximumSeasonalIncome(MoneyAccount const * account);
+u32 GetMoneyAccountMaximumSeasonalExpense(MoneyAccount const * account);
 
-// Update the recorded maxima,
-// append a zero record to history_FC and reset history_08 to one zero record.
-void UpdateMoneyAccountRecordHistory(MoneyAccount * account);
+// Save the record maxima and begin the new season with empty daily and seasonal totals.
+void StartMoneyAccountSeason(MoneyAccount * account);
 
 EXTERN_C_END
 

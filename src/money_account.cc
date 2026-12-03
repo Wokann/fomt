@@ -11,79 +11,79 @@ MoneyAccount * InitializeMoneyAccount(MoneyAccount * account)
     account->balance = 500;
     account->unk_04_0 = 0;
     account->unk_04_1 = 0;
-    account->history_08.count = 0;
-    account->history_FC.count = 0;
-    account->maximum_08.income = 0;
-    account->maximum_08.expense = 0;
-    account->maximum_FC.income = 0;
-    account->maximum_FC.expense = 0;
-    UpdateMoneyAccountRecordHistory(account);
+    account->daily_history.count = 0;
+    account->seasonal_history.count = 0;
+    account->daily_maximum.income = 0;
+    account->daily_maximum.expense = 0;
+    account->seasonal_maximum.income = 0;
+    account->seasonal_maximum.expense = 0;
+    StartMoneyAccountSeason(account);
     return account;
 }
 
 void AddMoneyToAccount(MoneyAccount * account, u32 amount)
 {
-    if (account->history_FC.Empty())
-        account->history_FC.Append(MoneyAccountRecord());
-    if (account->history_08.Empty())
-        account->history_08.Append(MoneyAccountRecord());
+    if (account->seasonal_history.Empty())
+        account->seasonal_history.Append(MoneyAccountRecord());
+    if (account->daily_history.Empty())
+        account->daily_history.Append(MoneyAccountRecord());
 
     u32 old_balance = account->GetBalance();
     account->balance = old_balance + LimitedAmount(1000000000u - old_balance, amount);
     if (account->balance > 99999999)
         account->unk_04_1 = 1;
 
-    MoneyAccountRecord & record30 = account->history_08.Last();
-    MoneyAccountRecord & record4 = account->history_FC.Last();
-    record30.income += LimitedAmount(1000000000u - record30.income, amount);
-    record4.income += LimitedAmount(1000000000u - record4.income, amount);
-    if (record30.income > 99999)
+    MoneyAccountRecord & daily_record = account->daily_history.Last();
+    MoneyAccountRecord & seasonal_record = account->seasonal_history.Last();
+    daily_record.income += LimitedAmount(1000000000u - daily_record.income, amount);
+    seasonal_record.income += LimitedAmount(1000000000u - seasonal_record.income, amount);
+    if (daily_record.income > 99999)
         account->unk_04_0 = 1;
 }
 
 bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount)
 {
     // Native callers also get an empty record when a purchase is rejected.
-    if (account->history_FC.Empty())
-        account->history_FC.Append(MoneyAccountRecord());
-    if (account->history_08.Empty())
-        account->history_08.Append(MoneyAccountRecord());
+    if (account->seasonal_history.Empty())
+        account->seasonal_history.Append(MoneyAccountRecord());
+    if (account->daily_history.Empty())
+        account->daily_history.Append(MoneyAccountRecord());
 
     if (amount > account->balance)
         return false;
     account->balance -= LimitedAmount(account->balance, amount);
 
-    MoneyAccountRecord & record30 = account->history_08.Last();
-    MoneyAccountRecord & record4 = account->history_FC.Last();
-    record30.expense += LimitedAmount(1000000000u - record30.expense, amount);
-    record4.expense += LimitedAmount(1000000000u - record4.expense, amount);
-    if (record30.expense > 99999)
+    MoneyAccountRecord & daily_record = account->daily_history.Last();
+    MoneyAccountRecord & seasonal_record = account->seasonal_history.Last();
+    daily_record.expense += LimitedAmount(1000000000u - daily_record.expense, amount);
+    seasonal_record.expense += LimitedAmount(1000000000u - seasonal_record.expense, amount);
+    if (daily_record.expense > 99999)
         account->unk_04_0 = 1;
     return true;
 }
 
-void AppendMoneyAccountRecord30(MoneyAccount * account)
+void StartMoneyAccountDay(MoneyAccount * account)
 {
-    if (!account->history_08.Empty()) {
-        u32 maximum = account->maximum_08.income;
-        u32 current = account->history_08.Last().income;
+    if (!account->daily_history.Empty()) {
+        u32 maximum = account->daily_maximum.income;
+        u32 current = account->daily_history.Last().income;
         if (maximum < current)
-            account->maximum_08.income = current;
-        maximum = account->maximum_08.expense;
-        current = account->history_08.Last().expense;
+            account->daily_maximum.income = current;
+        maximum = account->daily_maximum.expense;
+        current = account->daily_history.Last().expense;
         if (maximum < current)
-            account->maximum_08.expense = current;
+            account->daily_maximum.expense = current;
     }
-    while (account->history_08.Size() >= 30)
-        account->history_08.Erase(account->history_08.Begin());
-    account->history_08.Append(MoneyAccountRecord());
+    while (account->daily_history.Size() >= 30)
+        account->daily_history.Erase(account->daily_history.Begin());
+    account->daily_history.Append(MoneyAccountRecord());
 }
 
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
-    "thumb_func_start UpdateMoneyAccountRecordHistory\n"
-    "UpdateMoneyAccountRecordHistory:\n"
+    "thumb_func_start StartMoneyAccountSeason\n"
+    "StartMoneyAccountSeason:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, r9\n"
@@ -323,44 +323,44 @@ asm_unified(
     "    bx r0\n"
 );
 
-MoneyAccountRecord const * GetMoneyAccountRecord30(MoneyAccount const * account, u32 index)
+MoneyAccountRecord const * GetMoneyAccountDailyRecord(MoneyAccount const * account, u32 index)
 {
-    return account->history_08.GetRecord(index);
+    return account->daily_history.GetRecord(index);
 }
 
-MoneyAccountRecord const * GetMoneyAccountRecord4(MoneyAccount const * account, u32 index)
+MoneyAccountRecord const * GetMoneyAccountSeasonalRecord(MoneyAccount const * account, u32 index)
 {
-    return account->history_FC.GetRecord(index);
+    return account->seasonal_history.GetRecord(index);
 }
 
-u32 GetMoneyAccountMaximumIncome30(MoneyAccount const * account)
+u32 GetMoneyAccountMaximumDailyIncome(MoneyAccount const * account)
 {
-    u32 const & current = account->history_08.Last().income;
-    u32 const & maximum = account->maximum_08.income;
+    u32 const & current = account->daily_history.Last().income;
+    u32 const & maximum = account->daily_maximum.income;
     u32 const & result = maximum < current ? current : maximum;
     return result;
 }
 
-u32 GetMoneyAccountMaximumExpense30(MoneyAccount const * account)
+u32 GetMoneyAccountMaximumDailyExpense(MoneyAccount const * account)
 {
-    u32 const & current = account->history_08.Last().expense;
-    u32 const & maximum = account->maximum_08.expense;
+    u32 const & current = account->daily_history.Last().expense;
+    u32 const & maximum = account->daily_maximum.expense;
     u32 const & result = maximum < current ? current : maximum;
     return result;
 }
 
-u32 GetMoneyAccountMaximumIncome4(MoneyAccount const * account)
+u32 GetMoneyAccountMaximumSeasonalIncome(MoneyAccount const * account)
 {
-    u32 const & current = account->history_FC.Last().income;
-    u32 const & maximum = account->maximum_FC.income;
+    u32 const & current = account->seasonal_history.Last().income;
+    u32 const & maximum = account->seasonal_maximum.income;
     u32 const & result = maximum < current ? current : maximum;
     return result;
 }
 
-u32 GetMoneyAccountMaximumExpense4(MoneyAccount const * account)
+u32 GetMoneyAccountMaximumSeasonalExpense(MoneyAccount const * account)
 {
-    u32 const & current = account->history_FC.Last().expense;
-    u32 const & maximum = account->maximum_FC.expense;
+    u32 const & current = account->seasonal_history.Last().expense;
+    u32 const & maximum = account->seasonal_maximum.expense;
     u32 const & result = maximum < current ? current : maximum;
     return result;
 }

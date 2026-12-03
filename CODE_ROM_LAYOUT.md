@@ -2935,7 +2935,7 @@ ObjPaletteCollection的JP接口只保留池、句柄及存储指针所需类型�
 | ReferencePageSceneCore::IsTopLineStarred | 0x0807AB98 | 68 |
 | AddTownMapMarker | 0x08077E74 | 732 |
 | GetFishingAttemptParameters | 0x080A38C8 | 188 |
-| UpdateMoneyAccountRecordHistory | 0x0809A8A4 | 428 |
+| StartMoneyAccountSeason | 0x0809A8A4 | 428 |
 | GameSceneMenuCursorData::MoveDown | 0x080CD318 | 248 |
 | std::find字节迭代器实例 | 0x080DBE30 | 116 |
 | HorseRaceTextVariables::Lookup | 0x080E0C58 | 264 |
@@ -16723,7 +16723,7 @@ LDS 在原位置选择编译器生成的函数段及虚表段。原 `ui_state` �
 
 重新从当前启动／新游戏菜单入口追踪实际直接调用，确认现有
 `InitializeMoneyAccount` 仍依赖原生
-`UpdateMoneyAccountRecordHistory`。本节完成行为及引用审计，
+`StartMoneyAccountSeason`。本节完成行为及引用审计，
 **没有替换该函数，也没有新增 C/C++ ROM 覆盖**；原来的
 `.text.money_account_history` 与四份 LDS 保持不动。
 
@@ -16742,8 +16742,8 @@ SHA-256 为
 
 按原生指令核实的操作顺序为：
 
-1. `history_08` 非空时，以最后一条记录分别更新该组收入、支出
-   最大值；随后对 `history_FC` 执行相同检查。
+1. `daily_history` 非空时，以最后一条记录分别更新该组收入、支出
+   最大值；随后对 `seasonal_history` 执行相同检查。
 2. 四条记录历史达到容量时，从头移除旧记录，再追加一条收入／
    支出均为零的记录；没有清空整个存储区。
 3. 三十条记录历史被赋为一条零记录。原先第二至第三十槽位的
@@ -28186,21 +28186,21 @@ ROM 的逐字节与 SHA-1 核对均通过。全部 953 个对象的分配节、
 | 普通 C++ 函数 | JP ROM 范围 | US ROM 范围 | EU ROM 范围 | DE ROM 范围 |
 | --- | --- | --- | --- | --- |
 | `InitializeMoneyAccount` | `0809A5C4–0809A610` | `0809AB8C–0809ABD8` | `0809ABBC–0809AC08` | `0809AAEC–0809AB38` |
-| `GetMoneyAccountRecord30` | `0809AA50–0809AA70` | `0809B018–0809B038` | `0809B048–0809B068` | `0809AF78–0809AF98` |
-| `GetMoneyAccountRecord4` | `0809AA70–0809AA94` | `0809B038–0809B05C` | `0809B068–0809B08C` | `0809AF98–0809AFBC` |
+| `GetMoneyAccountDailyRecord` | `0809AA50–0809AA70` | `0809B018–0809B038` | `0809B048–0809B068` | `0809AF78–0809AF98` |
+| `GetMoneyAccountSeasonalRecord` | `0809AA70–0809AA94` | `0809B038–0809B05C` | `0809B068–0809B08C` | `0809AF98–0809AFBC` |
 
 以上均为左闭右开的物理范围，每版新增 144 字节高级语言化范围
 （140 字节函数本体、4 字节自然对齐）。四区共用完全相同的 C++，
 没有寄存器绑定、内联指令、区域地址补偿、别名或新编译补正。
 两组容器的实际元素为 `MoneyAccountRecord { income, expense }`，
-容量分别为 30 和 4；其时间周期尚未核实，因此保留 `history_08`
-和 `history_FC`，不猜测日账／月账。索引零读取最新记录，越界
-索引返回首槽，包括原版空容器时的这一行为，不擅自改成空指针。
+`daily_history` 保存本季最多 30 日的日账，`seasonal_history`
+保存最多四季的合计。跨日更新按新日期选择追加日账或换季结转，
+收支报表分别读取这两组数据。索引零读取最新记录，越界索引返回首槽，包括原版空容器。
 
 构造器设余额为 500，清除标志字节的低两位并保留其他六位，
 清空两个记录计数及四个已核实的历史最大收支值，再调用真实的
 记录更新入口。该入口直接统一更名为
-`UpdateMoneyAccountRecordHistory`，JP 原 `0809A8A4` 与海外版原
+`StartMoneyAccountSeason`，JP 原 `0809A8A4` 与海外版原
 `0809AE6C` 的实体和调用均使用同一符号，不保留 `.set` 别名。
 初始化和记录读取的全部已命名汇编调用也直接更新为真实符号。
 
@@ -28231,10 +28231,10 @@ ROM 的逐字节与 SHA-1 核对均通过。全部 953 个对象的分配节、
 
 | 普通 C++ 函数 | JP ROM 范围 | US ROM 范围 | EU ROM 范围 | DE ROM 范围 |
 | --- | --- | --- | --- | --- |
-| `GetMoneyAccountMaximumIncome30` | `0809AA94–0809AABC` | `0809B05C–0809B084` | `0809B08C–0809B0B4` | `0809AFBC–0809AFE4` |
-| `GetMoneyAccountMaximumExpense30` | `0809AABC–0809AAE8` | `0809B084–0809B0B0` | `0809B0B4–0809B0E0` | `0809AFE4–0809B010` |
-| `GetMoneyAccountMaximumIncome4` | `0809AAE8–0809AB10` | `0809B0B0–0809B0D8` | `0809B0E0–0809B108` | `0809B010–0809B038` |
-| `GetMoneyAccountMaximumExpense4` | `0809AB10–0809AB3C` | `0809B0D8–0809B104` | `0809B108–0809B134` | `0809B038–0809B064` |
+| `GetMoneyAccountMaximumDailyIncome` | `0809AA94–0809AABC` | `0809B05C–0809B084` | `0809B08C–0809B0B4` | `0809AFBC–0809AFE4` |
+| `GetMoneyAccountMaximumDailyExpense` | `0809AABC–0809AAE8` | `0809B084–0809B0B0` | `0809B0B4–0809B0E0` | `0809AFE4–0809B010` |
+| `GetMoneyAccountMaximumSeasonalIncome` | `0809AAE8–0809AB10` | `0809B0B0–0809B0D8` | `0809B0E0–0809B108` | `0809B010–0809B038` |
+| `GetMoneyAccountMaximumSeasonalExpense` | `0809AB10–0809AB3C` | `0809B0D8–0809B104` | `0809B108–0809B134` | `0809B038–0809B064` |
 
 四个函数仍在同一 `money_account.cc/.hh` 中，使用真实收支成员的
 常量引用和普通条件选择，将最新记录与已保存的最大值比较。
@@ -28265,7 +28265,7 @@ ROM 的逐字节与 SHA-1 核对均通过。全部 953 个对象的分配节、
 | 普通 C++ 函数 | JP ROM 范围 | US ROM 范围 | EU ROM 范围 | DE ROM 范围 |
 | --- | --- | --- | --- | --- |
 | `SubtractMoneyFromAccount` | `0809A6F8–0809A7E0` | `0809ACC0–0809ADA8` | `0809ACF0–0809ADD8` | `0809AC20–0809AD08` |
-| `AppendMoneyAccountRecord30` | `0809A7E0–0809A8A4` | `0809ADA8–0809AE6C` | `0809ADD8–0809AE9C` | `0809AD08–0809ADCC` |
+| `StartMoneyAccountDay` | `0809A7E0–0809A8A4` | `0809ADA8–0809AE6C` | `0809ADD8–0809AE9C` | `0809AD08–0809ADCC` |
 
 扣款前先保证两个历史各有一条记录，因此余额不足返回失败时也
 保留原版的空记录创建行为。成功时从余额扣款，两组最新记录的
