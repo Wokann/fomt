@@ -13016,105 +13016,45 @@ AEntity * GameSceneWorld::vfunc_130(u32 id)
     return world->GetEntity(id);
 }
 
-asm_unified(
-    ".text\n"
-    "\n"
-    "    thumb_func_start SetWorldWeatherEffect\n"
-    "SetWorldWeatherEffect:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, r8\n"
-    "    push {r7}\n"
-    "    sub sp, #4\n"
-    "    adds r4, r0, #0\n"
-    "    adds r6, r1, #0\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    cmp r6, #0\n"
-    "    beq .Lweather_select_snow\n"
-    "    cmp r6, #1\n"
-    "    bne .Lweather_archive_selected\n"
-    "    ldr r1, .Lweather_rain_archive_offset\n"
-    "    adds r1, r1, r4\n"
-    "    mov r8, r1\n"
-    "    b .Lweather_archive_selected\n"
-    "    .align 2, 0\n"
-    ".Lweather_rain_archive_offset: .word 0x00000ED4\n"
-    ".Lweather_select_snow:\n"
-    "    ldr r0, .Lweather_snow_archive_offset\n"
-    "    adds r0, r0, r4\n"
-    "    mov r8, r0\n"
-    ".Lweather_archive_selected:\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0\n"
-    "    beq .Lweather_done\n"
-    "    movs r7, #0x20\n"
-    "    ldr r0, [r4, #4]\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #2\n"
-    "    bne .Lweather_create_effect\n"
-    "    movs r3, #0\n"
-    "    adds r1, r4, #0\n"
-    "    adds r1, #8\n"
-    "    movs r0, #0xcc\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r4, r0\n"
-    "    cmp r1, r2\n"
-    "    beq .Lweather_limit_particle_count\n"
-    ".Lweather_count_farm_entities:\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lweather_next_entity\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    cmp r0, r5\n"
-    "    bne .Lweather_next_entity\n"
-    "    adds r3, #1\n"
-    ".Lweather_next_entity:\n"
-    "    adds r1, #4\n"
-    "    cmp r1, r2\n"
-    "    bne .Lweather_count_farm_entities\n"
-    ".Lweather_limit_particle_count:\n"
-    "    adds r0, r3, #0\n"
-    "    adds r0, #0xa\n"
-    "    cmp r0, #0xa\n"
-    "    bls .Lweather_create_effect\n"
-    "    cmp r3, #0x15\n"
-    "    bhi .Lweather_minimum_particle_count\n"
-    "    movs r0, #0x20\n"
-    "    subs r7, r0, r3\n"
-    "    b .Lweather_create_effect\n"
-    "    .align 2, 0\n"
-    ".Lweather_snow_archive_offset: .word 0x00000EA4\n"
-    ".Lweather_minimum_particle_count:\n"
-    "    movs r7, #0xa\n"
-    ".Lweather_create_effect:\n"
-    "    ldr r0, .Lweather_effect_size\n"
-    "    bl __builtin_new\n"
-    "    str r7, [sp]\n"
-    "    adds r1, r4, #0\n"
-    "    mov r2, r8\n"
-    "    adds r3, r6, #0\n"
-    "    bl __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi\n"
-    "    ldr r1, .Lweather_effect_owner_offset\n"
-    "    adds r5, r4, r1\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r4, r0\n"
-    "    beq .Lweather_set_effect\n"
-    "    cmp r0, #0\n"
-    "    beq .Lweather_set_effect\n"
-    "    movs r1, #3\n"
-    "    bl _._22GameSceneWeatherEffect\n"
-    ".Lweather_set_effect:\n"
-    "    str r4, [r5]\n"
-    ".Lweather_done:\n"
-    "    add sp, #4\n"
-    "    pop {r3}\n"
-    "    mov r8, r3\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lweather_effect_size: .word 0x0000046C\n"
-    ".Lweather_effect_owner_offset: .word 0x0000107C\n"
-    "\n"
-);
+static inline u32 CountEntitiesOnMap(GameSceneWorldData const & data, u32 map)
+{
+    u32 count = 0;
+    AEntity * const * first = data.entities;
+    AEntity * const * last = first + ARRAY_COUNT(data.entities);
+    for (; first != last; ++first) {
+        AEntity const * entity = *first;
+        if (entity != nullptr && entity->GetMap() == map)
+            ++count;
+    }
+    return count;
+}
+
+void SetWorldWeatherEffect(GameSceneWorld & world, GameSceneWeatherEffect::Kind kind)
+{
+    IndexedResourceProvider * archive = nullptr;
+    switch (kind) {
+    case GameSceneWeatherEffect::RAIN:
+        archive = &world.data.rain_archive;
+        break;
+    case GameSceneWeatherEffect::SNOW:
+        archive = &world.data.snow_archive;
+        break;
+    default:
+        break;
+    }
+    if (archive != nullptr) {
+        u32 particle_count = 32;
+        u32 map = world.data.map.value->map;
+        if (map == MAP_FARM) {
+            u32 entities = CountEntitiesOnMap(world.data, map);
+            // Keep at least ten particles as the farm fills with entities.
+            if (entities + 10 > 10) {
+                if (entities <= 21)
+                    particle_count = 32 - entities;
+                else
+                    particle_count = 10;
+            }
+        }
+        world.weather_effect = new GameSceneWeatherEffect(&world, archive, kind, particle_count);
+    }
+}
