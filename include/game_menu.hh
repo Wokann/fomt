@@ -96,7 +96,6 @@ char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedS
 void UpdateMenuCursorRendering(GameSceneMenuCursorData *);
 void UpdateMenuSpriteRendering(GameSceneMenuSpriteData *);
 void UpdateMenuTilemapRendering(GameSceneMenuTilemapData *);
-void UpdateMenuPanelSprites(GameMenuPanel *, HardwareSpriteBufferState *);
 }
 
 

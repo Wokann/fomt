@@ -10421,7 +10421,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
         GetHardwareCommandList(reinterpret_cast<void * const *>(core)),
         8, gText_Cooking_Recipe_Utensils, false);
-    func_080CB090(core->left_panel.value);
+    core->left_panel.value->DrawFrame();
     for (i32 i = 0; i < 8; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             SetMenuGridCellIconFromArchive(core->left_panel.value, i,
@@ -10438,7 +10438,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
         GetHardwareCommandList(reinterpret_cast<void * const *>(core)),
         8, gText_Cooking_Recipe_Ingredients, false);
-    func_080CC310(core->right_panel.value);
+    core->right_panel.value->DrawFrame();
     RucksackItem item;
     core->has_missing_ingredients = 0;
     core->available_ingredients_mask = 0;
@@ -10545,7 +10545,7 @@ asm_unified(
     ".Lraw_code_0803EE94_110663_10:\n"
     "    str r4, [r5]\n"
     "    ldr r0, [r7, #0x78]\n"
-    "    bl func_080CB090\n"
+    "    bl DrawFrame__20GameMenuTilemapPanel\n"
     "    movs r4, #0\n"
     "    movs r0, #0x7c\n"
     "    adds r0, r0, r7\n"
@@ -10927,7 +10927,7 @@ asm_unified(
     "\tstr r4, [r5]\n"
     "\tmov r3, r8\n"
     "\tldr r0, [r3, #0x78]\n"
-    "\tbl func_080CB090\n"
+    "\tbl DrawFrame__20GameMenuTilemapPanel\n"
     "\tmovs r4, #0\n"
     "\tmovs r0, #0x7c\n"
     "\tadd r0, r8\n"
@@ -12020,7 +12020,7 @@ asm_unified(
     ".Lraw_code_0803EE94_110883_12:\n"
     "    str r5, [r6]\n"
     "    ldr r0, [r7, #0x78]\n"
-    "    bl func_080CB090\n"
+    "    bl DrawFrame__20GameMenuTilemapPanel\n"
     "    movs r5, #0\n"
     "    adds r6, r7, #0\n"
     "    adds r6, #0x7c\n"
@@ -12145,7 +12145,7 @@ asm_unified(
     ".Lraw_code_0803EE94_110906_10:\n"
     "    str r4, [r5]\n"
     "    ldr r0, [r7, #0x7c]\n"
-    "    bl func_080CC310\n"
+    "    bl DrawFrame__19GameMenuSpritePanel\n"
     "    ldr r4, .Lraw_code_0803EE94_110982_0\n"
     "    movs r3, #0xc4\n"
     "    lsls r3, r3, #2\n"
@@ -14314,7 +14314,7 @@ asm_unified(
     ".L080996D4:\n"
     "\tstr r5, [r6]\n"
     "\tldr r0, [r7, #0x78]\n"
-    "\tbl func_080CB090\n"
+    "\tbl DrawFrame__20GameMenuTilemapPanel\n"
     "\tmovs r5, #0\n"
     "\tadds r6, r7, #0\n"
     "\tadds r6, #0x7c\n"
@@ -14439,7 +14439,7 @@ asm_unified(
     ".L080997E2:\n"
     "\tstr r4, [r5]\n"
     "\tldr r0, [r7, #0x7c]\n"
-    "\tbl func_080CC310\n"
+    "\tbl DrawFrame__19GameMenuSpritePanel\n"
     "\tldr r4, .L08099A9C @ =gUiNumberGlyphTiles\n"
     "\tmovs r3, #0xc4\n"
     "\tlsls r3, r3, #2\n"

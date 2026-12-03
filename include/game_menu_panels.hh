@@ -88,6 +88,7 @@ struct GameMenuTilemapPanel : GameMenuPanel {
         char const * heading, bool show_header);
     virtual ~GameMenuTilemapPanel();
     virtual void PruneCompletedCommands();
+    void DrawFrame();
     void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetMenuGridCellIconFromData");
     void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
@@ -105,6 +106,8 @@ struct GameMenuTilemapPanel : GameMenuPanel {
 
 struct GameMenuSpritePanel : GameMenuPanel {
     virtual ~GameMenuSpritePanel();
+    void DrawFrame();
+    void DrawItemIcons(HardwareSpriteBufferState * buffer);
     GameMenuSpritePanel(HardwareDmaQueue *, HardwareLinkedList *, u32 count,
         char const * heading, bool show_header);
     void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
@@ -134,8 +137,6 @@ void SetMenuGridCellQuantity(GameMenuTilemapPanel *, u32 index, u32 quantity);
 void SetMenuGridHeaderQuantity(GameMenuTilemapPanel *, u32 quantity);
 void ClearMenuGridCellIcon(GameMenuTilemapPanel *, u32 index);
 void ClearMenuGridHeaderIcon(GameMenuTilemapPanel *);
-void func_080CB090(GameMenuTilemapPanel *);
-void func_080CC310(GameMenuSpritePanel *);
 void SetSpriteMenuCellQuantity(GameMenuSpritePanel *, u32 index, u32 quantity);
 void ClearSpriteMenuCellIcon(GameMenuSpritePanel *, u32 index);
 void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel *, u32 quantity);

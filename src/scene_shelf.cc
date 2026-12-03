@@ -2231,13 +2231,13 @@ void ShelfSceneCore::Run()
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
         GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
         count, gText_Shelf_Items, true);
-    func_080CB090(left_panel.value);
+    left_panel.value->DrawFrame();
     DrawRucksackItems(count);
     right_panel = new GameMenuSpritePanel(
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
         GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
         8, gText_Shelf_Title, false);
-    func_080CC310(right_panel.value);
+    right_panel.value->DrawFrame();
     tilemap = new GameSceneMenuTilemapData(this);
     DrawShelfPage(tilemap.value->unk_BC);
     func_080CE598(tilemap.value);

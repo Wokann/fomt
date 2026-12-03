@@ -369,9 +369,9 @@ void GameSceneMenuCorePrefix::Update()
     unk_88 = ui.Update(&hardware->input, sprites, display, links, manager, music_player);
     if (left_panel.value != nullptr)
         left_panel.value->PruneCompletedCommands();
-    GameMenuPanel * renderer = right_panel.value;
+    GameMenuSpritePanel * renderer = right_panel.value;
     if (renderer != nullptr) {
-        UpdateMenuPanelSprites(renderer, GetHardwareSpriteBuffer(hardware_owner));
+        renderer->DrawItemIcons(GetHardwareSpriteBuffer(hardware_owner));
     }
 }
 

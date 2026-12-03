@@ -333,12 +333,12 @@ void GiftWrappingSceneCore::Run()
     left_panel = new GameMenuTilemapPanel(
             GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
             GetHardwareCommandList(reinterpret_cast<void * const *>(this)), count, gText_GiftWrap_Tools, true);
-    func_080CB090(left_panel.value);
+    left_panel.value->DrawFrame();
     DrawTools(count);
     right_panel = new GameMenuSpritePanel(
             GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
             GetHardwareCommandList(reinterpret_cast<void * const *>(this)), count, gText_GiftWrap_Items, true);
-    func_080CC310(right_panel.value);
+    right_panel.value->DrawFrame();
     DrawItems(count);
     cursor = new GameSceneMenuCursorData(this, 1);
     sprite = new GameSceneMenuSpriteData(this);
