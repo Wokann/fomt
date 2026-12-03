@@ -2423,73 +2423,31 @@ ChildNpcActor::ChildNpcActor(GameObject * world, Npc * npc, u32 context)
 {
 }
 
-asm_unified(
-    ".text\n"
-    ".global RefreshChildNpcAnimations\n"
-    "    .thumb_func\n"
-    "RefreshChildNpcAnimations:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    adds\tr4, r0, #0\n"
-    "    ldr\tr0, [r4, #52]\t@ 0x34\n"
-    "    ldr r1, .Lus_08036EA0\n"
-    "    adds\tr0, r0, r1\n"
-    "    bl GetChild__C13NpcCollection\n"
-    "    adds\tr6, r0, #0\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08036EE0\n"
-    "    ldr r5, .Lus_08036EA4\n"
-    "    ldr r7, .Lus_08036EA8\n"
-    "    bl GetAgeDays__C5Child\n"
-    "    cmp\tr0, #59\t@ 0x3b\n"
-    "    bhi .Lus_08036EAC\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl IsNpcInUpperFarmhouseStrip\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08036ED0\n"
-    "    movs\tr5, #12\n"
-    "    b .Lus_08036ED0\n"
-    ".Lus_08036EA0:\n"
-    "    .word 0x00001CD4\n"
-    ".Lus_08036EA4:\n"
-    "    .word 0x00000267\n"
-    ".Lus_08036EA8:\n"
-    "    .word 0x0000026F\n"
-    ".Lus_08036EAC:\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl IsNpcInUpperFarmhouseStrip\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08036EC0\n"
-    "    ldr r5, .Lus_08036EBC\n"
-    "    b .Lus_08036ED0\n"
-    ".Lus_08036EBC:\n"
-    "    .word 0x00000277\n"
-    ".Lus_08036EC0:\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl CanWalk__C5Child\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08036ED0\n"
-    "    ldr r5, .Lus_08036EE8\n"
-    "    ldr r7, .Lus_08036EEC\n"
-    ".Lus_08036ED0:\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl SetNpcIdleAnimation\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl SetNpcWalkingAnimation\n"
-    ".Lus_08036EE0:\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-    "    .align 2, 0\n"
-    ".Lus_08036EE8:\n"
-    "    .word 0x0000026B\n"
-    ".Lus_08036EEC:\n"
-    "    .word 0x00000273\n"
-);
+static inline void ApplyChildNpcAnimations(ChildNpcActor & actor, Child const * child)
+{
+    if (child == nullptr)
+        return;
+    u32 idle = ANIMATION_CHILD_WALKING_IDLE;
+    u32 walking = ANIMATION_CHILD_FIRST_STEPS_WALK;
+    if (child->GetAgeDays() < 60) {
+        if (IsNpcInUpperFarmhouseStrip(actor))
+            idle = ANIMATION_CHILD_INFANT_SLEEPING;
+    } else if (IsNpcInUpperFarmhouseStrip(actor)) {
+        idle = ANIMATION_CHILD_SLEEPING;
+    } else if (!child->CanWalk()) {
+        idle = ANIMATION_CHILD_PRE_WALKING_IDLE;
+        walking = ANIMATION_ID_0627;
+    }
+
+    SetNpcIdleAnimation(actor, idle);
+    SetNpcWalkingAnimation(actor, walking);
+}
+
+extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor)
+{
+    GameStateSaveImage const & game = *static_cast<GameStateSaveImage const *>(actor.schedule_context);
+    ApplyChildNpcAnimations(actor, game.npcs.GetChild());
+}
 
 void ChildNpcActor::UpdateSchedule(i32 time)
 {
