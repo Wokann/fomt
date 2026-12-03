@@ -92,7 +92,8 @@ struct ChickenFestivalSlot {
     u8 movement_step;             /* +0x23, Q8.8 increment */
     u8 unk_24[2];                 /* +0x24 */
     u8 unk_26;                    /* +0x26 */
-    u8 unk_27[2];                 /* +0x27 */
+    u8 ai_turn_ticks;             /* +0x27 */
+    u8 ai_action_ticks;           /* +0x28 */
     u8 unk_29;                    /* +0x29 */
     u16 unk_2A;                   /* +0x2A, resolved offset */
     u8 unk_2C[3];                 /* +0x2C, +0x2D used by the phase updater */
@@ -212,14 +213,15 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u8 unk_B3A;                /* +0xB3A */
     u8 unk_B3B[2];            /* +0xB3B */
     u8 opponent_indices[3];   /* +0xB3D */
-    u32 unk_B40[2];            /* +0xB40, per-slot timers */
-    u8 unk_B48[8];             /* +0xB48 */
-    u32 unk_B50;               /* +0xB50 */
-    u8 unk_B54[4];            /* +0xB54 */
+    // The arena renderer resolves a new animation when a requested frame changes.
+    u32 round_sprite_frames[2];        /* +0xB40 */
+    u32 cached_round_sprite_frames[2]; /* +0xB48 */
+    u32 match_sprite_frame;            /* +0xB50 */
+    u32 cached_match_sprite_frame;     /* +0xB54 */
     u8 unk_B58;
     u8 unk_B59;
     u8 unk_B5A;                /* +0xB5A */
-    u8 unk_B5B;                 /* +0xB5B */
+    u8 ai_turn_interval;       /* +0xB5B */
     u8 cone_radii[2];            /* +0xB5C */
     u8 default_movement_step;    /* +0xB5E */
     u8 unk_B5F;

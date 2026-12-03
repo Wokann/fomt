@@ -13,7 +13,7 @@ extern "C" {
 void func_080BC288(ChickenFestivalMinigameCore *, ObjPaletteCollectionEntry);
 void func_080B8EBC(ChickenFestivalMinigameCore *, u8, u32);
 void func_080BAC9C(ChickenFestivalMinigameCore *, u32);
-void func_080BB8EC(ChickenFestivalMinigameCore *, u32);
+void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore *, u32);
 void func_080BA1F4(void *);
 void func_080BA1F8(void *);
 void func_080BA1FC(void *);
@@ -1998,7 +1998,7 @@ asm_unified(
     ".Lchicken_festival_11be:\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x88]\n"
-    "bl func_080BB8EC\n"
+    "bl DrawChickenFestivalArenaSprites\n"
     "adds r0, r7, #0\n"
     "bl UpdateParticipantSlots__27ChickenFestivalMinigameCore\n"
     "movs r4, #0\n"
@@ -2617,16 +2617,16 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
     switch (core->unk_B3B[1])
     {
     case 1:
-        core->unk_B40[0] = 0;
-        core->unk_B40[1] = 1;
+        core->round_sprite_frames[0] = 0;
+        core->round_sprite_frames[1] = 1;
         break;
     case 2:
         core->slots[0].state = 0;
         core->slots[0].direction = 2;
         core->unk_B3B[0] = 0;
         core->slots[0].unk_1C = 0;
-        core->unk_B40[0] = 1;
-        core->unk_B40[1] = 1;
+        core->round_sprite_frames[0] = 1;
+        core->round_sprite_frames[1] = 1;
         core->music_players[2].StartIfChangedOrPaused(204);
         break;
     case 3:
@@ -2638,14 +2638,14 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         if (core->unk_B3B[0] <= 59)
         {
-            core->unk_B40[0] = 2;
+            core->round_sprite_frames[0] = 2;
             ++core->slots[0].unk_1C;
             core->slots[0].state = 5;
             core->slots[1].state = 3;
         }
         else if (core->unk_B3B[0] <= 179)
         {
-            core->unk_B40[0] = 1;
+            core->round_sprite_frames[0] = 1;
             core->slots[0].state = 1;
             core->slots[1].state = 1;
             core->slots[1].movement_step = core->unk_B64;
@@ -2682,14 +2682,14 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->music_players[2].Start(166);
         if (core->unk_B3B[0] <= 59)
         {
-            core->unk_B40[0] = 2;
+            core->round_sprite_frames[0] = 2;
             ++core->slots[0].unk_1C;
             core->slots[0].state = 5;
         }
         else if (core->unk_B3B[0] <= 179)
         {
             core->slots[0].state = 1;
-            core->unk_B40[0] = 1;
+            core->round_sprite_frames[0] = 1;
         }
         else
             core->unk_B3B[0] = 180;
@@ -2719,7 +2719,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         core->slots[0].direction = 2;
         core->slots[1].direction = 0;
-        core->unk_B40[0] = 0;
+        core->round_sprite_frames[0] = 0;
         break;
     }
     ++core->unk_B3B[0];
@@ -7953,7 +7953,7 @@ asm_unified(
     "bl StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs\n"
     "adds r0, r7, #0\n"
     "mov r1, sb\n"
-    "bl func_080B9B50\n"
+    "bl UpdateChickenFestivalAiAction\n"
     "b .Lchicken_festival_43c6\n"
     ".align 2, 0\n"
     ".Lchicken_festival_4394: .word 0x70c\n"
@@ -8497,7 +8497,7 @@ asm_unified(
     ".Lchicken_festival_479e:\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x98]\n"
-    "bl func_080BB8EC\n"
+    "bl DrawChickenFestivalArenaSprites\n"
     "movs r0, #0\n"
     "mov sb, r0\n"
     "ldr r1, .Lchicken_festival_47e8\n"
@@ -8675,8 +8675,8 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
         core->slots[index].unk_30 = 1;
         core->slots[index].unk_24[1] = 0;
         core->slots[index].unk_26 = 0;
-        core->slots[index].unk_27[0] = core->unk_B5B;
-        core->slots[index].unk_27[1] = 2;
+        core->slots[index].ai_turn_ticks = core->ai_turn_interval;
+        core->slots[index].ai_action_ticks = 2;
         core->slots[index].unk_29 = 1;
         core->slots[index].presentation.effect_active = 0;
     }
@@ -8687,8 +8687,8 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
 
     LoadChickenFestivalParticipantGraphic(core, 0);
     LoadChickenFestivalParticipantGraphic(core, 1);
-    core->unk_B40[0] = core->unk_B40[1] = 1;
-    core->unk_B50 = 0;
+    core->round_sprite_frames[0] = core->round_sprite_frames[1] = 1;
+    core->match_sprite_frame = 0;
 
     switch (core->round_index) {
     case 0:
@@ -8834,9 +8834,9 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                         break;
                     case 1:
                         music_players[3].Stop();
-                        unk_B40[0] = 0;
-                        unk_B40[1] = 1;
-                        unk_B50 = 0;
+                        round_sprite_frames[0] = 0;
+                        round_sprite_frames[1] = 1;
+                        match_sprite_frame = 0;
                         winner_message += gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix;
                         func_08050D8C(reinterpret_cast<void * const *>(dialogue.Get()), winner_message);
                         dialogue.Get()->DisableResume();
@@ -8860,7 +8860,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
             else
                 func_080B8EBC(this, i, participant_tile_index);
         }
-        func_080BB8EC(this, arena_tile_index);
+        DrawChickenFestivalArenaSprites(this, arena_tile_index);
         for (i32 i = 0; i < 10; ++i) {
             if (i < 8) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
@@ -9788,8 +9788,8 @@ void ChickenFestivalMinigameCore::UpdateParticipantSlots()
 }
 
 asm_unified(
-    "thumb_func_start func_080B9B50\n"
-    "func_080B9B50:\n"
+    "thumb_func_start UpdateChickenFestivalAiAction\n"
+    "UpdateChickenFestivalAiAction:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -10390,11 +10390,11 @@ extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
         if (self->slots[i].unk_2C[0] == 0)
             continue;
 
-        self->unk_B40[i] = 2;
+        self->round_sprite_frames[i] = 2;
 
         if (++self->slots[i].unk_26 > 0x3C)
         {
-            self->unk_B40[i] = 1;
+            self->round_sprite_frames[i] = 1;
             self->slots[i].unk_2C[0] = 0;
             self->slots[i].unk_26 = 0;
         }
@@ -10501,7 +10501,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             ++timer;
         if (timer == 120)
         {
-            core->unk_B50 = 1;
+            core->match_sprite_frame = 1;
             timer = 122;
             core->ui_state.Get()->EnableResume();
             func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
@@ -10516,7 +10516,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             ++timer;
         if (timer == 212)
         {
-            core->unk_B50 = 0;
+            core->match_sprite_frame = 0;
             timer = 121;
             core->ui_state.Get()->EnableResume();
             func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
@@ -10639,9 +10639,9 @@ extern "C" void func_080BA734(ChickenFestivalMinigameCore * self)
         self->slots[0].x_q8 += 0x300;
 
         self->phase = 3;
-        self->unk_B40[0] = 0;
-        self->unk_B40[1] = 3;
-        self->unk_B50 = 1;
+        self->round_sprite_frames[0] = 0;
+        self->round_sprite_frames[1] = 3;
+        self->match_sprite_frame = 1;
     }
     else if (static_cast<i32>(self->slots[1].unk_18) < 0)
     {
@@ -10653,9 +10653,9 @@ extern "C" void func_080BA734(ChickenFestivalMinigameCore * self)
         self->slots[1].x_q8 += 0x300;
 
         self->phase = 3;
-        self->unk_B40[1] = 1;
-        self->unk_B40[0] = 3;
-        self->unk_B50 = 1;
+        self->round_sprite_frames[1] = 1;
+        self->round_sprite_frames[0] = 3;
+        self->match_sprite_frame = 1;
     }
 }
 
@@ -12892,8 +12892,8 @@ u16 ChickenFestivalMinigameCore::GetSpriteAnimationIndex(i32 kind, u32 index, u3
 }
 
 asm_unified(
-    "thumb_func_start func_080BB8EC\n"
-    "func_080BB8EC:\n"
+    "thumb_func_start DrawChickenFestivalArenaSprites\n"
+    "DrawChickenFestivalArenaSprites:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
