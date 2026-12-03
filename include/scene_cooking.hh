@@ -10,6 +10,7 @@
 #include "obj_palette_pool.hh"
 #include "obj_tile_pool.hh"
 #include "ui_state.hh"
+#include "new_game_ui.hh"
 struct CookingSceneCore;
 
 struct CookingSceneCoreOwner {
@@ -36,6 +37,7 @@ struct CookingScene : AScene {
 // dialogue renderer. The item code is food index + 1 or article index + 0xAC.
 #pragma interface "scene_cooking.hh"
 struct CookingTextVariables : ScriptTextVariableStore {
+    inline CookingTextVariables();
     virtual ~CookingTextVariables() {}
     virtual inline UiTextSubstitution Lookup(u32 code);
 
@@ -50,16 +52,11 @@ struct CookingTextVariables : ScriptTextVariableStore {
 // The seven native sprite records have a 0x38-byte stride. The word at
 // +0x30 is not initialized by the constructor; its purpose remains unknown.
 struct CookingSpriteState {
+    inline CookingSpriteState(IndexedResourceProvider * provider, u32 index);
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
     u32 unk_30;
     u8 unk_34;
-};
-
-// Each recipe row keeps twenty by two 4bpp tiles after an unknown word.
-struct CookingRecipeLabelTiles {
-    u32 unk_00;
-    u32 tiles[20 * 2 * 8];
 };
 
 struct CookingSceneCore : GameSceneMenuCorePrefix {
@@ -68,12 +65,19 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     SceneTransitionOwner Run();
 
     GameStateSaveImage * image;
-    HardwareMusicPlayerSlot music_players[2];
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_2;
     IndexedResourceArchive archive_98;
     IndexedResourceArchive hand_cursor_archive;
     IndexedResourceArchive archive_F8;
     IndexedResourceArchive archive_128;
-    CookingSpriteState sprites[7];
+    CookingSpriteState previous_page;
+    CookingSpriteState next_page;
+    CookingSpriteState scroll_up;
+    CookingSpriteState scroll_down;
+    CookingSpriteState hand_cursor;
+    CookingSpriteState selection_marks;
+    CookingSpriteState seasoning_marks;
     ObjTileCollectionEntry tiles_2E0;
     ObjPaletteCollectionEntry palette_2E8;
     ObjTileCollectionEntry tiles_2F0;
@@ -98,7 +102,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 last_recipe_page;
     u8 recipe_count;
     u8 page_glyphs[5];
-    CookingRecipeLabelTiles recipe_labels[8];
+    NewGameTextTileBuffer<20> recipe_labels[8];
     // Zero selects the rucksack; 1..8 select refrigerator pages.
     u8 ingredient_page;
     // Runtime RAM between two verified fields. No use has yet established
