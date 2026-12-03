@@ -25,19 +25,14 @@ asm_unified(
 HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvestingSetup const & setup)
     : HardwareContext(),
       ui_state(new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
-#if defined(REGION_JP)
-      archive_41C(new IndexedResourceArchive(gUnk_084C4718)),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive_41C(new IndexedResourceArchive(gUnk_0873E5B0)),
-#endif
+      archive_41C(new IndexedResourceArchive(gMinigameStartBannerArchive)),
       archive_420(new IndexedResourceArchive(gUnk_0873DE44)),
 #if defined(REGION_JP)
       archive_424(new IndexedResourceArchive(gUnk_083ED9FC)),
-      archive_428(new IndexedResourceArchive(gUnk_084C6708)),
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
       archive_424(new IndexedResourceArchive(gUnk_086678A0)),
-      archive_428(new IndexedResourceArchive(gUnk_087405A0)),
 #endif
+      archive_428(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
       archive_42C(new IndexedResourceArchive(gActorIndexedResourceArchive)),
 #if defined(REGION_JP)
       archive_430(new IndexedResourceArchive(gUnk_084A3678)),

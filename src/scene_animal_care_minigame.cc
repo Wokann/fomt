@@ -501,18 +501,10 @@ asm_unified(
     "b .Lanimal_care_00_0448\n"
     ".align 2, 0\n"
     ".Lanimal_care_00_03d4: .word __vt_27HarvestSpriteAnimalCareCore\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_00_03d8: .word gUnk_084C4718\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_00_03d8: .word gUnk_0873E5B0\n"
-#endif
+    ".Lanimal_care_00_03d8: .word gMinigameStartBannerArchive\n"
     ".Lanimal_care_00_03dc: .word 0x41c\n"
     ".Lanimal_care_00_03e0: .word gUnk_0873DE44\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_00_03e4: .word gUnk_084C6708\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_00_03e4: .word gUnk_087405A0\n"
-#endif
+    ".Lanimal_care_00_03e4: .word gMinigameGoldenSwirlArchive\n"
     ".Lanimal_care_00_03e8: .word 0x424\n"
     ".Lanimal_care_00_03ec: .word gActorIndexedResourceArchive\n"
 #if defined(REGION_JP)

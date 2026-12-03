@@ -502,30 +502,14 @@ asm_unified(
     "    .align 2, 0\n"
     ".Lminigame_5_3: .word __vt_25HarvestSpriteWateringCore\n"
     ".Lminigame_5_4: .word 0x0000051c\n"
-#if defined(REGION_JP)
-    ".Lminigame_5_5: .word gUnk_084C4718\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_5: .word gUnk_0873E5B0\n"
-#endif
+    ".Lminigame_5_5: .word gMinigameStartBannerArchive\n"
     ".Lminigame_5_6: .word gUnk_0873DE44\n"
     ".Lminigame_5_7: .word 0x00000524\n"
-#if defined(REGION_JP)
-    ".Lminigame_5_8: .word gUnk_084C6708\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_8: .word gUnk_087405A0\n"
-#endif
+    ".Lminigame_5_8: .word gMinigameGoldenSwirlArchive\n"
     ".Lminigame_5_9: .word gActorIndexedResourceArchive\n"
     ".Lminigame_5_10: .word 0x0000052c\n"
-#if defined(REGION_JP)
-    ".Lminigame_5_11: .word gUnk_084C3764\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_11: .word gUnk_0873D5FC\n"
-#endif
-#if defined(REGION_JP)
-    ".Lminigame_5_12: .word gUnk_084C6A70\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_12: .word gUnk_08740908\n"
-#endif
+    ".Lminigame_5_11: .word gWateringMinigameSoilTileArchive\n"
+    ".Lminigame_5_12: .word gWateringMinigameSeedlingArchive\n"
     ".Lminigame_5_13: .word 0x00000534\n"
 #if defined(REGION_JP)
     ".Lminigame_5_14: .word gUnk_084A3678\n"

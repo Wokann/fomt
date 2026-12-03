@@ -8322,8 +8322,8 @@ gUnk_0873CF90:
     .global gUnk_0873D234
 gUnk_0873D234:
     .include "graphics/shared_resource_0873d234/archive.inc"
-    .global gUnk_084C3764
-gUnk_084C3764:
+    .global gWateringMinigameSoilTileArchive
+gWateringMinigameSoilTileArchive:
     .word (.LgUnk_084C3764_selections_end - .LgUnk_084C3764_selections) / 4
 .LgUnk_084C3764_selections:
     .hword 1, 0
@@ -8357,8 +8357,8 @@ gUnk_084C3840:
     .global gUnk_0873DE44
 gUnk_0873DE44:
     .include "graphics/shared_resource_0873de44/archive.inc"
-    .global gUnk_084C4718
-gUnk_084C4718:
+    .global gMinigameStartBannerArchive
+gMinigameStartBannerArchive:
     .include "graphics/shared_resource_0873e5b0/archive.inc"
     .global gUnk_0873ED1C
 gUnk_0873ED1C:
@@ -8381,11 +8381,11 @@ gUnk_087401A4:
     .global gUnk_084C65BC
 gUnk_084C65BC:
     .include "graphics/shared_resource_08740454/archive.inc"
-    .global gUnk_084C6708
-gUnk_084C6708:
+    .global gMinigameGoldenSwirlArchive
+gMinigameGoldenSwirlArchive:
     .include "graphics/shared_resource_087405a0/archive.inc"
-    .global gUnk_084C6A70
-gUnk_084C6A70:
+    .global gWateringMinigameSeedlingArchive
+gWateringMinigameSeedlingArchive:
     .word (.LgUnk_084C6A70_selections_end - .LgUnk_084C6A70_selections) / 4
 .LgUnk_084C6A70_selections:
     .hword 1, 0
@@ -17503,8 +17503,8 @@ gUnk_0873CF90:
 	.global gUnk_0873D234
 gUnk_0873D234:
 	.include "graphics/shared_resource_0873d234/archive.inc"
-	.global gUnk_0873D5FC
-gUnk_0873D5FC:
+	.global gWateringMinigameSoilTileArchive
+gWateringMinigameSoilTileArchive:
     .word (.LgUnk_0873D5FC_selections_end - .LgUnk_0873D5FC_selections) / 4
 .LgUnk_0873D5FC_selections:
     .hword 1, 0
@@ -17538,8 +17538,8 @@ gUnk_0873D6D8:
 	.global gUnk_0873DE44
 gUnk_0873DE44:
 	.include "graphics/shared_resource_0873de44/archive.inc"
-	.global gUnk_0873E5B0
-gUnk_0873E5B0:
+	.global gMinigameStartBannerArchive
+gMinigameStartBannerArchive:
 	.include "graphics/shared_resource_0873e5b0/archive.inc"
 	.global gUnk_0873ED1C
 gUnk_0873ED1C:
@@ -17562,11 +17562,11 @@ gUnk_087401A4:
 	.global gUnk_08740454
 gUnk_08740454:
 	.include "graphics/shared_resource_08740454/archive.inc"
-	.global gUnk_087405A0
-gUnk_087405A0:
+	.global gMinigameGoldenSwirlArchive
+gMinigameGoldenSwirlArchive:
 	.include "graphics/shared_resource_087405a0/archive.inc"
-	.global gUnk_08740908
-gUnk_08740908:
+	.global gWateringMinigameSeedlingArchive
+gWateringMinigameSeedlingArchive:
     .word (.LgUnk_08740908_selections_end - .LgUnk_08740908_selections) / 4
 .LgUnk_08740908_selections:
     .hword 1, 0
@@ -26938,7 +26938,7 @@ gUnk_0873CF90:
 gUnk_0873D234:
 	.include "graphics/shared_resource_0873d234/archive.inc"
 
-	non_de_asset_label gUnk_0873D5FC
+	non_de_asset_label gWateringMinigameSoilTileArchive
     .word (.LgUnk_0873D5FC_selections_end - .LgUnk_0873D5FC_selections) / 4
 .LgUnk_0873D5FC_selections:
     .hword 1, 0
@@ -26974,8 +26974,8 @@ gUnk_0873D6D8:
 gUnk_0873DE44:
 	.include "graphics/shared_resource_0873de44/archive.inc"
 
-	.global gUnk_0873E5B0
-gUnk_0873E5B0:
+	.global gMinigameStartBannerArchive
+gMinigameStartBannerArchive:
 	.include "graphics/shared_resource_0873e5b0/archive.inc"
 
 	.global gUnk_0873ED1C
@@ -27002,11 +27002,11 @@ gUnk_087401A4:
 gUnk_08740454:
 	.include "graphics/shared_resource_08740454/archive.inc"
 
-	.global gUnk_087405A0
-gUnk_087405A0:
+	.global gMinigameGoldenSwirlArchive
+gMinigameGoldenSwirlArchive:
 	.include "graphics/shared_resource_087405a0/archive.inc"
 
-	non_de_asset_label gUnk_08740908
+	non_de_asset_label gWateringMinigameSeedlingArchive
     .word (.LgUnk_08740908_selections_end - .LgUnk_08740908_selections) / 4
 .LgUnk_08740908_selections:
     .hword 1, 0

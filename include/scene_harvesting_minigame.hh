@@ -178,17 +178,15 @@ extern u16 const gUnk_080C0B58Values[7];
 
 extern u8 const gUnk_0873DE44[];
 extern u8 const gActorIndexedResourceArchive[];
+extern u8 const gMinigameStartBannerArchive[];
+extern u8 const gMinigameGoldenSwirlArchive[];
 #if defined(REGION_JP)
-extern u8 const gUnk_084C4718[];
 extern u8 const gUnk_083ED9FC[];
-extern u8 const gUnk_084C6708[];
 extern u8 const gUnk_084A3678[];
 extern u8 const gUnk_084B1FCC[];
 extern u8 const gUnk_084C3840[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_0873E5B0[];
 extern u8 const gUnk_086678A0[];
-extern u8 const gUnk_087405A0[];
 extern u8 const gUnk_0871D51C[];
 extern u8 const gUnk_0872BE64[];
 extern u8 const gUnk_0873D6D8[];
