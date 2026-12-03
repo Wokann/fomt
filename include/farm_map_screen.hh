@@ -123,8 +123,7 @@ struct FarmMapScreenIndoorMarkerOrigin
 
 struct FarmMapScreenBuildingPreview
 {
-    u8 const *primary_tilemap;
-    u8 const *alternate_tilemap;
+    u16 const * tilemaps[2]; // Regular and winter previews.
     u16 x;
     u16 y;
     u8 width;
@@ -141,20 +140,20 @@ struct FarmMapScreenExteriorStyleData
 extern u8 const gUiNavigationArrowArchive[];
 extern u8 const gFarmStatusMapIndexedResourceArchive[];
 
-extern u8 const gFarmMapCoopLevel1PrimaryTilemap[];
-extern u8 const gFarmMapCoopLevel0PrimaryTilemap[];
-extern u8 const gFarmMapHouseLevel2PrimaryTilemap[];
-extern u8 const gFarmMapHouseLevel1PrimaryTilemap[];
-extern u8 const gFarmMapHouseLevel0PrimaryTilemap[];
-extern u8 const gFarmMapBarnLevel1PrimaryTilemap[];
-extern u8 const gFarmMapBarnLevel0PrimaryTilemap[];
-extern u8 const gFarmMapCoopLevel1AlternateTilemap[];
-extern u8 const gFarmMapCoopLevel0AlternateTilemap[];
-extern u8 const gFarmMapHouseLevel2AlternateTilemap[];
-extern u8 const gFarmMapHouseLevel1AlternateTilemap[];
-extern u8 const gFarmMapHouseLevel0AlternateTilemap[];
-extern u8 const gFarmMapBarnLevel1AlternateTilemap[];
-extern u8 const gFarmMapBarnLevel0AlternateTilemap[];
+extern u16 const gFarmMapCoopLevel1PrimaryTilemap[];
+extern u16 const gFarmMapCoopLevel0PrimaryTilemap[];
+extern u16 const gFarmMapHouseLevel2PrimaryTilemap[];
+extern u16 const gFarmMapHouseLevel1PrimaryTilemap[];
+extern u16 const gFarmMapHouseLevel0PrimaryTilemap[];
+extern u16 const gFarmMapBarnLevel1PrimaryTilemap[];
+extern u16 const gFarmMapBarnLevel0PrimaryTilemap[];
+extern u16 const gFarmMapCoopLevel1AlternateTilemap[];
+extern u16 const gFarmMapCoopLevel0AlternateTilemap[];
+extern u16 const gFarmMapHouseLevel2AlternateTilemap[];
+extern u16 const gFarmMapHouseLevel1AlternateTilemap[];
+extern u16 const gFarmMapHouseLevel0AlternateTilemap[];
+extern u16 const gFarmMapBarnLevel1AlternateTilemap[];
+extern u16 const gFarmMapBarnLevel0AlternateTilemap[];
 
 extern FarmMapScreenIndoorMarkerOrigin const gFarmMapScreenIndoorMarkerOrigins[];
 extern u16 const gFarmMapScreenTileLookup[];

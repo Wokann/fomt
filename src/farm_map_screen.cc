@@ -3949,19 +3949,19 @@ u16 const gFarmMapScreenTileLookup[] = {
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenFarmHousePreviews[] = {
-    { gFarmMapHouseLevel0PrimaryTilemap, gFarmMapHouseLevel0AlternateTilemap, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
-    { gFarmMapHouseLevel1PrimaryTilemap, gFarmMapHouseLevel1AlternateTilemap, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
-    { gFarmMapHouseLevel2PrimaryTilemap, gFarmMapHouseLevel2AlternateTilemap, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
+    { { gFarmMapHouseLevel0PrimaryTilemap, gFarmMapHouseLevel0AlternateTilemap }, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
+    { { gFarmMapHouseLevel1PrimaryTilemap, gFarmMapHouseLevel1AlternateTilemap }, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
+    { { gFarmMapHouseLevel2PrimaryTilemap, gFarmMapHouseLevel2AlternateTilemap }, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenCoopPreviews[] = {
-    { gFarmMapCoopLevel0PrimaryTilemap, gFarmMapCoopLevel0AlternateTilemap, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
-    { gFarmMapCoopLevel1PrimaryTilemap, gFarmMapCoopLevel1AlternateTilemap, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
+    { { gFarmMapCoopLevel0PrimaryTilemap, gFarmMapCoopLevel0AlternateTilemap }, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
+    { { gFarmMapCoopLevel1PrimaryTilemap, gFarmMapCoopLevel1AlternateTilemap }, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenBarnPreviews[] = {
-    { gFarmMapBarnLevel0PrimaryTilemap, gFarmMapBarnLevel0AlternateTilemap, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
-    { gFarmMapBarnLevel1PrimaryTilemap, gFarmMapBarnLevel1AlternateTilemap, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
+    { { gFarmMapBarnLevel0PrimaryTilemap, gFarmMapBarnLevel0AlternateTilemap }, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
+    { { gFarmMapBarnLevel1PrimaryTilemap, gFarmMapBarnLevel1AlternateTilemap }, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
 };
 
 FarmMapScreenExteriorStyleData const gFarmMapScreenExteriorStyleData = {
