@@ -16,7 +16,13 @@ GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
       unk_DE0(gUnk_083ED9FC),
       unk_E10(gUnk_084A5068),
       unk_E40(gUnk_08480BDC),
-      unk_E70(gUnk_084A3678),
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+      unk_DE0(gUnk_086678A0),
+      unk_E10(gUnk_0871EF00),
+      unk_E40(gUnk_086FAA80),
+#endif
+      unk_E70(gCharacterEmotionBubbleArchive),
+#if defined(REGION_JP)
       snow_archive(gUnk_084A4F3C),
       rain_archive(gUnk_084A4E14),
       unk_F00(gUnk_083ED1BC),
@@ -26,10 +32,6 @@ GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
       unk_FC0(gUnk_084ABF08),
       unk_FF0(gUnk_08479108)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_DE0(gUnk_086678A0),
-      unk_E10(gUnk_0871EF00),
-      unk_E40(gUnk_086FAA80),
-      unk_E70(gUnk_0871D51C),
       snow_archive(gUnk_0871EDD4),
       rain_archive(gUnk_0871ECAC),
       unk_F00(gUnk_08667060),

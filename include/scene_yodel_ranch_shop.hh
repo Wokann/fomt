@@ -123,8 +123,8 @@ extern u8 const gUnk_08751B4C[];
 extern u16 const gUnk_08751BCC[];
 extern u8 const gUnk_0875320C[];
 extern u16 const gUnk_0875328C[];
-extern u8 const gUnk_0875254C[];
-extern u16 const gUnk_087525CC[];
+extern u8 const gAnimalAffectionHeartIconTiles[];
+extern u16 const gAnimalAffectionHeartIconPalette[];
 
 extern char const gText_LivestockShop_PageBreak[];
 extern char const gText_LivestockShop_StatusSick[];

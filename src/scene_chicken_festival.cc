@@ -544,17 +544,9 @@ asm_unified(
     ".Lchicken_festival_0478: .word gActorIndexedResourceArchive\n"
     ".Lchicken_festival_047c: .word 0x77c\n"
     ".Lchicken_festival_0480: .word gUnk_0873DE44\n"
-#if defined(REGION_JP)
-    ".Lchicken_festival_0484: .word gUnk_084A3678\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_0484: .word gUnk_0871D51C\n"
-#endif
+    ".Lchicken_festival_0484: .word gCharacterEmotionBubbleArchive\n"
     ".Lchicken_festival_0488: .word 0x784\n"
-#if defined(REGION_JP)
-    ".Lchicken_festival_048c: .word gUnk_084BE2AC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_048c: .word gUnk_08738144\n"
-#endif
+    ".Lchicken_festival_048c: .word gChickenFestivalRoundLabelArchive\n"
     ".Lchicken_festival_0490: .word gChickenFestivalRightFacingPortraitArchive\n"
     ".Lchicken_festival_0494: .word 0x78c\n"
     ".Lchicken_festival_0498: .word gChickenFestivalLeftFacingPortraitsArchive\n"

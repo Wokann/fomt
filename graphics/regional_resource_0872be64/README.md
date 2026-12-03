@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`gUnk_0872BE64` is a one-group `IndexedResourceArchive` with a byte-identical
+`gMinigameClearBannerArchive` is a one-group `IndexedResourceArchive` with a byte-identical
 JP/US/EU source domain and a distinct, larger DE domain:
 
 | Source domain | Regions | ROM offset(s) | Fixed length | Header counts | Drawable groups / tiles |

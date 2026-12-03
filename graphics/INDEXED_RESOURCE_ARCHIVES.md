@@ -78,7 +78,7 @@ by the exact complete payload, not by inventing a JP label.
 
 ## Confirmed region-local archives
 
-`gUnk_0871D51C` is the first archive intentionally kept outside the shared
+`gCharacterEmotionBubbleArchive` is the first archive intentionally kept outside the shared
 table. Code pointers and each native archive header independently establish
 the following fixed layouts. Each region's native tile atlas and palette are
 converted by the generic graphics rules and linked at the archive's original
@@ -113,7 +113,7 @@ The archive contains three drawable OAM groups, four 4bpp tiles, one BGR555
 palette, and four selection entries. Its native descriptor, OAM, palette and
 selection records remain in the archive, so no JSON layout sidecar is needed.
 
-`gUnk_0872BE64` has a shared JP/US/EU archive and a larger DE-specific one.
+`gMinigameClearBannerArchive` has a shared JP/US/EU archive and a larger DE-specific one.
 Both variants are directly linked from their native-order PNG tiles, one
 shared PAL source, and the original ordered tables in `archive.inc`. DE has
 one extra OAM record and eight extra tiles. The old group PNGs are reference
@@ -145,7 +145,7 @@ three additional native layout records and four additional 4bpp tiles. Its
 native records are retained as the only layout definition, not duplicated into
 a JSON sidecar.
 
-`gUnk_08738144` is a separate `0x994`-byte three-group archive in every
+`gChickenFestivalRoundLabelArchive` is a separate `0x994`-byte three-group archive in every
 region. Its tables and palette are identical, while JP, US/EU and DE have
 three distinct tile streams. The earlier US/EU offset for this entry referred
 to the preceding `gChickenFestivalLeftFacingPortraitsArchive` archive and was not this symbol's location.
@@ -160,7 +160,7 @@ All four archives expose three drawable OAM groups, 72 tiles and one BGR555
 palette. Native-order PNGs, one PAL and the original-order `archive.inc` now
 link directly; no independently maintained JSON description is introduced.
 
-`gUnk_0873A6E8` and `gUnk_0873D6D8` each expose one drawable OAM group. Both
+`gUnk_0873A6E8` and `gMinigameMissBannerArchive` each expose one drawable OAM group. Both
 use a byte-identical JP/US/EU source and a DE-specific source.
 
 | Archive / source domain | Regions | ROM offset(s) | Length | Header counts | SHA-256 |

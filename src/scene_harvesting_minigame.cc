@@ -34,15 +34,9 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
 #endif
       archive_428(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
       archive_42C(new IndexedResourceArchive(gActorIndexedResourceArchive)),
-#if defined(REGION_JP)
-      archive_430(new IndexedResourceArchive(gUnk_084A3678)),
-      archive_434(new IndexedResourceArchive(gUnk_084B1FCC)),
-      archive_438(new IndexedResourceArchive(gUnk_084C3840)),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive_430(new IndexedResourceArchive(gUnk_0871D51C)),
-      archive_434(new IndexedResourceArchive(gUnk_0872BE64)),
-      archive_438(new IndexedResourceArchive(gUnk_0873D6D8)),
-#endif
+      archive_430(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),
+      archive_434(new IndexedResourceArchive(gMinigameClearBannerArchive)),
+      archive_438(new IndexedResourceArchive(gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this)))),
       sprite_460_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_488_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),

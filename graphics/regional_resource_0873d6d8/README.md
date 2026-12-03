@@ -1,6 +1,6 @@
 # Regional resource `0873D6D8`
 
-`gUnk_0873D6D8` has one drawable OAM group per archive. JP, US, and EU are
+`gMinigameMissBannerArchive` has one drawable OAM group per archive. JP, US, and EU are
 byte-identical. DE adds one native layout record and eight 4bpp tiles, so it
 uses a larger archive with a separate native tile atlas.
 

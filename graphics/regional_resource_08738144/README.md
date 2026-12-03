@@ -1,6 +1,6 @@
 # Regional resource `08738144`
 
-`gUnk_08738144` is a `0x994`-byte IndexedResourceArchive in every region.
+`gChickenFestivalRoundLabelArchive` is a `0x994`-byte IndexedResourceArchive in every region.
 The selector, descriptor, OAM, palette, and final-index tables are identical;
 only the 72 native 4bpp tiles differ across three source domains:
 

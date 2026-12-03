@@ -7999,8 +7999,8 @@ gUnk_MapDataResource_278:
     .global gUnk_MapDataResource_279
 gUnk_MapDataResource_279:
     .incbin "graphics/maps/shared/map_46/layer_1.gbapal.lz"
-    .global gUnk_084A3678
-gUnk_084A3678:
+    .global gCharacterEmotionBubbleArchive
+gCharacterEmotionBubbleArchive:
     .word (.L084A3678_selections_end - .L084A3678_selections) / 4
 .L084A3678_selections:
     .hword 0x0001, 0x0000
@@ -8154,8 +8154,8 @@ gUnk_084AF4E4:
     .global gChickenFestivalMatchBackdropArchive
 gChickenFestivalMatchBackdropArchive:
     .include "graphics/shared_resource_08729460/archive.inc"
-    .global gUnk_084B1FCC
-gUnk_084B1FCC:
+    .global gMinigameClearBannerArchive
+gMinigameClearBannerArchive:
     .include "graphics/regional_resource_0872be64/archive.inc"
     .global gUiLayeredSceneAuxMap0
 gUiLayeredSceneAuxMap0:
@@ -8229,8 +8229,8 @@ gUiResourcePagePalette:
     .global gChickenFestivalLeftFacingPortraitsArchive
 gChickenFestivalLeftFacingPortraitsArchive:
     .include "graphics/shared_resource_08731b40/archive.inc"
-    .global gUnk_084BE2AC
-gUnk_084BE2AC:
+    .global gChickenFestivalRoundLabelArchive
+gChickenFestivalRoundLabelArchive:
     .include "graphics/regional_resource_08738144/archive.inc"
     .global gFrisbeeBackgroundTilemap
 gFrisbeeBackgroundTilemap:
@@ -8262,8 +8262,8 @@ gFrisbeeBackgroundAnimationTiles:
     .global gUnk_084C0850
 gUnk_084C0850:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
-    .global gUnk_084C0FBC
-gUnk_084C0FBC:
+    .global gAnimalCareFeedSpriteArchive
+gAnimalCareFeedSpriteArchive:
     .word (.LgUnk_084C0FBC_selections_end - .LgUnk_084C0FBC_selections) / 4
 .LgUnk_084C0FBC_selections:
     .hword 1, 0
@@ -8351,8 +8351,8 @@ gWateringMinigameSoilTileArchive:
 .LgUnk_084C3764_entries:
     .hword 0, 0
 .LgUnk_084C3764_entries_end:
-    .global gUnk_084C3840
-gUnk_084C3840:
+    .global gMinigameMissBannerArchive
+gMinigameMissBannerArchive:
     .include "graphics/regional_resource_0873d6d8/archive.inc"
     .global gUnk_0873DE44
 gUnk_0873DE44:
@@ -17178,8 +17178,8 @@ gUnk_MapDataResource_279:
 	.incbin "graphics/maps/shared/map_46/layer_1.gbapal.lz"
 
 	@ Direct DE archive payload labels, ordered by their native ROM offsets.
-	.global gUnk_0871D51C
-gUnk_0871D51C:
+	.global gCharacterEmotionBubbleArchive
+gCharacterEmotionBubbleArchive:
     .word (.L0871D51C_selections_end - .L0871D51C_selections) / 4
 .L0871D51C_selections:
     .hword 0x0001, 0x0000
@@ -17333,8 +17333,8 @@ gUnk_0872937C:
 gChickenFestivalMatchBackdropArchive:
 	.include "graphics/shared_resource_08729460/archive.inc"
 
-	.global gUnk_0872BE64
-gUnk_0872BE64:
+	.global gMinigameClearBannerArchive
+gMinigameClearBannerArchive:
 	.include "graphics/regional_resource_0872be64/archive.inc"
 	.global gUiLayeredSceneAuxMap0
 gUiLayeredSceneAuxMap0:
@@ -17410,8 +17410,8 @@ gUiResourcePagePalette:
 	.global gChickenFestivalLeftFacingPortraitsArchive
 gChickenFestivalLeftFacingPortraitsArchive:
     .include "graphics/shared_resource_08731b40/archive.inc"
-	.global gUnk_08738144
-gUnk_08738144:
+	.global gChickenFestivalRoundLabelArchive
+gChickenFestivalRoundLabelArchive:
     .include "graphics/regional_resource_08738144/archive.inc"
 	.global gFrisbeeBackgroundTilemap
 gFrisbeeBackgroundTilemap:
@@ -17442,8 +17442,8 @@ gFrisbeeBackgroundAnimationTiles:
 	.global gUnk_0873A6E8
 gUnk_0873A6E8:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
-	.global gUnk_0873AE54
-gUnk_0873AE54:
+	.global gAnimalCareFeedSpriteArchive
+gAnimalCareFeedSpriteArchive:
     .word (.LgUnk_0873AE54_selections_end - .LgUnk_0873AE54_selections) / 4
 .LgUnk_0873AE54_selections:
     .hword 1, 0
@@ -17532,8 +17532,8 @@ gWateringMinigameSoilTileArchive:
 .LgUnk_0873D5FC_entries:
     .hword 0, 0
 .LgUnk_0873D5FC_entries_end:
-	.global gUnk_0873D6D8
-gUnk_0873D6D8:
+	.global gMinigameMissBannerArchive
+gMinigameMissBannerArchive:
 	.include "graphics/regional_resource_0873d6d8/archive.inc"
 	.global gUnk_0873DE44
 gUnk_0873DE44:
@@ -26614,8 +26614,8 @@ gUnk_MapDataResource_279:
 	    .incbin "graphics/maps/shared/map_46/layer_1.gbapal.lz"
 	.endif
 	.ifndef REGION_DE
-	.global gUnk_0871D51C
-gUnk_0871D51C:
+	.global gCharacterEmotionBubbleArchive
+gCharacterEmotionBubbleArchive:
 	.endif
 	.ifdef REGION_DE
 	.else
@@ -26777,8 +26777,8 @@ gUiHandCursorArchive:
 	non_de_asset_label gChickenFestivalMatchBackdropArchive
 	    .include "graphics/shared_resource_08729460/archive.inc"
 
-	.global gUnk_0872BE64
-gUnk_0872BE64:
+	.global gMinigameClearBannerArchive
+gMinigameClearBannerArchive:
 	.include "graphics/regional_resource_0872be64/archive.inc"
 
 	non_de_asset_label gUiLayeredSceneAuxMap0
@@ -26848,7 +26848,7 @@ gUnk_0872EE78:
 	non_de_asset_label gChickenFestivalLeftFacingPortraitsArchive @ChickenPortraits
     .include "graphics/shared_resource_08731b40/archive.inc"
 
-	non_de_asset_label gUnk_08738144 @gCalendarFont?
+	non_de_asset_label gChickenFestivalRoundLabelArchive
     .include "graphics/regional_resource_08738144/archive.inc"
 
 	non_de_asset_label gFrisbeeBackgroundTilemap
@@ -26876,7 +26876,7 @@ gUnk_0872EE78:
 gUnk_0873A6E8:
     .include "graphics/regional_resource_0873a6e8/archive.inc"
 
-	non_de_asset_label gUnk_0873AE54
+	non_de_asset_label gAnimalCareFeedSpriteArchive
     .word (.LgUnk_0873AE54_selections_end - .LgUnk_0873AE54_selections) / 4
 .LgUnk_0873AE54_selections:
     .hword 1, 0
@@ -26966,8 +26966,8 @@ gUnk_0873D234:
 .LgUnk_0873D5FC_entries:
     .hword 0, 0
 .LgUnk_0873D5FC_entries_end:
-	.global gUnk_0873D6D8
-gUnk_0873D6D8:
+	.global gMinigameMissBannerArchive
+gMinigameMissBannerArchive:
 	.include "graphics/regional_resource_0873d6d8/archive.inc"
 
 	.global gUnk_0873DE44

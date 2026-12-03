@@ -73,12 +73,14 @@ extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gUnk_0873DE44[];
 extern u8 const gUnk_0873ED1C[];
 extern u8 const gMinigameStartBannerArchive[];
+extern u8 const gCharacterEmotionBubbleArchive[];
+extern u8 const gMinigameMissBannerArchive[];
 #if defined(REGION_JP)
-extern u8 const gUnk_084B3FAC[], gUnk_084C65BC[], gUnk_084C3840[];
-extern u8 const gUnk_083ED9FC[], gUnk_084C0850[], gUnk_084A3678[];
+extern u8 const gUnk_084B3FAC[], gUnk_084C65BC[];
+extern u8 const gUnk_083ED9FC[], gUnk_084C0850[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_0872DE44[], gUnk_08740454[], gUnk_0873D6D8[];
-extern u8 const gUnk_086678A0[], gUnk_0873A6E8[], gUnk_0871D51C[];
+extern u8 const gUnk_0872DE44[], gUnk_08740454[];
+extern u8 const gUnk_086678A0[], gUnk_0873A6E8[];
 #endif
 
 inline FrisbeeTextVariables::FrisbeeTextVariables() : article_id(0) {}
@@ -107,15 +109,15 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       unk_archive_050(gUnk_0872DE44), unk_archive_080(gUnk_08740454),
 #endif
       unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gUnk_0873DE44),
+      unk_archive_110(gMinigameMissBannerArchive),
 #if defined(REGION_JP)
-      unk_archive_110(gUnk_084C3840), unk_archive_140(gUnk_083ED9FC),
+      unk_archive_140(gUnk_083ED9FC),
       unk_archive_170(gUnk_084C0850), unk_archive_1A0(gUnk_0873ED1C),
-      unk_archive_1D0(gUnk_084A3678),
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_archive_110(gUnk_0873D6D8), unk_archive_140(gUnk_086678A0),
+      unk_archive_140(gUnk_086678A0),
       unk_archive_170(gUnk_0873A6E8), unk_archive_1A0(gUnk_0873ED1C),
-      unk_archive_1D0(gUnk_0871D51C),
 #endif
+      unk_archive_1D0(gCharacterEmotionBubbleArchive),
       sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 827),
       sprite_270(&unk_archive_050, 0), sprite_2A8(&unk_archive_080, 0),
       sprite_2E0(&actor_archive, 2330), sprite_318(&unk_archive_140, 201),

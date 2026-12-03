@@ -507,25 +507,12 @@ asm_unified(
     ".Lanimal_care_00_03e4: .word gMinigameGoldenSwirlArchive\n"
     ".Lanimal_care_00_03e8: .word 0x424\n"
     ".Lanimal_care_00_03ec: .word gActorIndexedResourceArchive\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_00_03f0: .word gUnk_084C0FBC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_00_03f0: .word gUnk_0873AE54\n"
-#endif
+    ".Lanimal_care_00_03f0: .word gAnimalCareFeedSpriteArchive\n"
     ".Lanimal_care_00_03f4: .word 0x42c\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_00_03f8: .word gUnk_084A3678\n"
-    ".Lanimal_care_00_03fc: .word gUnk_084B1FCC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_00_03f8: .word gUnk_0871D51C\n"
-    ".Lanimal_care_00_03fc: .word gUnk_0872BE64\n"
-#endif
+    ".Lanimal_care_00_03f8: .word gCharacterEmotionBubbleArchive\n"
+    ".Lanimal_care_00_03fc: .word gMinigameClearBannerArchive\n"
     ".Lanimal_care_00_0400: .word 0x434\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_00_0404: .word gUnk_084C3840\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_00_0404: .word gUnk_0873D6D8\n"
-#endif
+    ".Lanimal_care_00_0404: .word gMinigameMissBannerArchive\n"
     ".Lanimal_care_00_0408: .word __vt_19HardwareBlendObject\n"
     ".Lanimal_care_00_040c: .word 0x43c\n"
     ".Lanimal_care_00_0410: .word 0x7cc\n"

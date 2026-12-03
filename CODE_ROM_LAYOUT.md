@@ -1658,7 +1658,7 @@ JP `gUnk_084B3714`／海外 `gUnk_0872D5AC` 也是 16 色、32 字节的调色�
 
 ## 补齐内联七表归档的真实边界（1890–1898，2026-11-10）
 
-继续核查先前未列入派生计数清单的内联归档：JP gUnk_084A3678、海外 gUnk_0871D51C。GameSceneWorldData::unk_E70 的 IndexedResourceArchive 构造，以及飞盘、鸡祭和精灵小游戏中的相同构造调用，确认其仍是原生七表格式，并非无结构的图片字节。
+继续核查先前未列入派生计数清单的内联归档：JP gCharacterEmotionBubbleArchive、海外 gCharacterEmotionBubbleArchive。GameSceneWorldData::unk_E70 的 IndexedResourceArchive 构造，以及飞盘、鸡祭和精灵小游戏中的相同构造调用，确认其仍是原生七表格式，并非无结构的图片字节。
 
 | 版本 | 起点 | 终点（不含） | 字节 | 选择 / 组 / OAM / tile / 调色板 / 第六表 / 条目 |
 | --- | --- | --- | ---: | --- |
@@ -1685,7 +1685,7 @@ JP `gUnk_084B3714`／海外 `gUnk_0872D5AC` 也是 16 色、32 字节的调色�
 
 阶段 1886 的逐字段映射确认所有新头部表达式、原资源负载和对齐均与实际链接 ROM 相符。36 个帧流各有一处实际入向 ABS32 引用，均直接指向现有具名起点；没有帧流内的绝对指针字段。每版另外核对 53 个已有派生计数的七表归档，371 个表长字段与索引范围有效，225 处入向引用均为具名起点。本次对整个 gfx_data 的现有 ABS32 重定位盘点为 JP 1,220 处、其余各版 1,222 处，均落在具名起点；图形段内部没有 ABS32 指针。
 
-53 项不是全部图形归档的最终总数：边界扫描另发现一个仍使用原始数字计数的同类归档，JP 为 gUnk_084A3678，海外共同符号为 gUnk_0871D51C。GameSceneWorldData 的 IndexedResourceArchive 成员及多个小游戏的构造调用已确认其读取格式；四版分别为 4,760 / 4,748 / 4,748 / 5,052 字节，存在真实地区差异，下一组继续处理。指令构造地址、无重定位原始数据及编码引用仍须独立核查；不以现有 ABS32 清单归零宣布整个图形段或全 ROM 完成。
+53 项不是全部图形归档的最终总数：边界扫描另发现一个仍使用原始数字计数的同类归档，JP 为 gCharacterEmotionBubbleArchive，海外共同符号为 gCharacterEmotionBubbleArchive。GameSceneWorldData 的 IndexedResourceArchive 成员及多个小游戏的构造调用已确认其读取格式；四版分别为 4,760 / 4,748 / 4,748 / 5,052 字节，存在真实地区差异，下一组继续处理。指令构造地址、无重定位原始数据及编码引用仍须独立核查；不以现有 ABS32 清单归零宣布整个图形段或全 ROM 完成。
 
 最终正常 WSL make -j16 四版完整 8 MiB ROM 均与各自 baserom 逐字节及 SHA-1 一致，全局符号/字节核对和重定位映射通过。阶段 1880 只作中间结果，未用它验收遗漏 US 六入口前的修改；本组以完整的阶段 1886 结果验收。没有人为移址、插空或扩容试验。
 
@@ -8004,7 +8004,7 @@ US/EU/DE 162，主要是原有虚表子项。资源容器已按真实边界拆�
 
 | 归档标签（海外版名称） | JP | US | EU | DE |
 | --- | --- | --- | --- | --- |
-| `gUnk_0873AE54` | `084C0FBC–084C1130` | `0873AE54–0873AFC8` | `0873AEB0–0873B024` | `084C21C0–084C2334` |
+| `gAnimalCareFeedSpriteArchive` | `084C0FBC–084C1130` | `0873AE54–0873AFC8` | `0873AEB0–0873B024` | `084C21C0–084C2334` |
 | `gWateringMinigameSoilTileArchive` | `084C3764–084C3840` | `0873D5FC–0873D6D8` | `0873D658–0873D734` | `084C4968–084C4A44` |
 | `gWateringMinigameSeedlingArchive` | `084C6A70–084C6B4C` | `08740908–087409E4` | `08740964–08740A40` | `084C7D7C–084C7E58` |
 | `gIntroSceneSmallIndexedArchive` | `084D4CC4–084D4DDC` | `0874E530–0874E648` | `0874E58C–0874E6A4` | `084D599C–084D5AB4` |
@@ -33750,7 +33750,7 @@ JP `func_080AAE48`、`func_080ABDC0` 与 `func_080AC0AC`。所有 JP 调用点�
 引用这些物理入口，不再借用正常区域符号、`.set`/`.thumb_set` 别名或地址补偿。
 
 该块的资源 literal 已拆为原始数据流中的真实 JP 标签：
-`gUnk_083ED1BC`、`gUnk_08479108`、`gUnk_08480BDC`、`gUnk_084A3678`、
+`gUnk_083ED1BC`、`gUnk_08479108`、`gUnk_08480BDC`、`gCharacterEmotionBubbleArchive`、
 `gUnk_084A4E14`、`gUnk_084A4F3C`、`gUnk_084A5068`、`gUnk_084ABF08`、
 `gUnk_084ACE34`、`gUnk_084AD4D0` 与 `gUnk_084ADBDC`。这些标签只切分原
 `incbin` 数据边界，数据字节和物理地址均未改变。
@@ -33841,7 +33841,7 @@ JP、US、EU、DE 的完整构建均通过各自的 SHA-1 校验。
 `.thumb_set`；内部控制流均使用本地物理标签，外部调用和数据引用均为普通重定位。
 
 为消除这个构造函数原有的绝对资源地址，保留资源流已在真实物理起点拆出
-`gUnk_084B1FCC`、`gUnk_084C0FBC`、`gUnk_084C3840`、
+`gMinigameClearBannerArchive`、`gAnimalCareFeedSpriteArchive`、`gMinigameMissBannerArchive`、
 `gUnk_084C3FAC`、`gMinigameStartBannerArchive` 和 `gMinigameGoldenSwirlArchive`。虚表原有的 44 项抽象段
 之后也显式保留真实四槽尾部 `vtable_unk_080E7930`，因此构造函数不再通过偏移或
 别名伪造该地址。JP、US、EU、DE 的完整构建及各自 SHA-1 校验均已通过。
@@ -34126,7 +34126,7 @@ JP `0x080B36AC`–`0x080B36B7`，普通三区对应为 US `func_080B3C78`
 51 个跨函数 `BL` 均按相对位置、原 ROM 目标和最终链接地址核对，直接落到各区域的真实
 可重定位符号。JP 的空字符串指针已回到原始 `0x081073B8`，虚表字面量直接指向实际的
 `vtable_unk_080E794C`；六个此前位于大块 JP 资源 `.incbin` 内、被该代码直接引用的物理
-记录也已在其真实起点拆出 `gChickenFestivalMatchBackdropArchive`、`gChickenFestivalLeftFacingPortraitsArchive`、`gUnk_084BE2AC`、
+记录也已在其真实起点拆出 `gChickenFestivalMatchBackdropArchive`、`gChickenFestivalLeftFacingPortraitsArchive`、`gChickenFestivalRoundLabelArchive`、
 `gChickenFestivalRightFacingPortraitArchive`、`gChickenFestivalChickenIconArchive` 与 `gChickenFestivalVersusBadgeArchive` 标签。该范围没有代码
 `.incbin`、原始 `.byte`、`.set`、`.thumb_set` 或地址偏移伪匹配；JP、US、EU、DE 的完整构建、
 SHA-1 与基准 ROM 逐字节校验均已通过。
@@ -37337,7 +37337,7 @@ Make 规则及 `tools/fomt_lz.c` 生成 `.lz`，无需读取基准 ROM 或链接
 旧的分组 PNG 仍是供检查的预览图，不进入编译链；对应区域构建后四版
 ROM 均通过原版 SHA-1。
 
-## 地区归档 `gUnk_0871D51C`：原生图集直接链接
+## 地区归档 `gCharacterEmotionBubbleArchive`：原生图集直接链接
 
 这组归档的选择表、描述符、OAM 和最终索引表已位于原始汇编位置，不必
 另建整包生成器。现在各地区的 `full/native.png` 按 ROM 原生图块顺序
@@ -37396,7 +37396,7 @@ ROM 均通过原版 SHA-1。
 原有六张 `group_*.png` 是 OAM 合成参考图，不参与编译。四版完整构建
 及各自原版 SHA-1 比对均通过。
 
-## 地区 OAM 归档 `gUnk_0872BE64`：共用/德版布局直接链接
+## 地区 OAM 归档 `gMinigameClearBannerArchive`：共用/德版布局直接链接
 
 JP/US/EU 使用相同的 56 块图块和三条 OAM；DE 使用 64 块图块和四条
 OAM。两种布局的调色板字节相同，仅维护一份 `shared/full/native.pal`。
@@ -37451,7 +37451,7 @@ DE 使用相同的选择表、调色板及末尾索引，但描述符/OAM 不同
 原有 `group_*.png` 是 OAM 合成参考图，不参与编译；四版完整 ROM 的
 原版 SHA-1 校验均通过。
 
-## 地区 OAM 归档 `gUnk_08738144`：共用表和三种图块
+## 地区 OAM 归档 `gChickenFestivalRoundLabelArchive`：共用表和三种图块
 
 这是 `gChickenFestivalLeftFacingPortraitsArchive` 后紧接的一份独立 `0x994` 字节归档，并非 US/EU
 上一归档起点的别名。四版均有 3 个选择项、2 条 OAM、72 块图块及一组
@@ -37487,7 +37487,7 @@ JP/US/EU 的 `0x76C` 字节归档完全相同；DE 仅 56 块原生 4bpp 图块
 原有 `group_000.png` 是 OAM 合成参考图，不参与编译。四版完整 ROM
 构建及各自原版 SHA-1 比对均通过。
 
-## 地区 OAM 归档 `gUnk_0873D6D8`：德版增加 OAM 和图块
+## 地区 OAM 归档 `gMinigameMissBannerArchive`：德版增加 OAM 和图块
 
 JP/US/EU 的归档整包字节相同，长 `0x76C`，含 3 条 OAM 与 56 块图块；
 DE 长 `0x874`，含 4 条 OAM 与 64 块图块。选择表、调色板、末尾索引相同。

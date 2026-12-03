@@ -511,22 +511,10 @@ asm_unified(
     ".Lminigame_5_11: .word gWateringMinigameSoilTileArchive\n"
     ".Lminigame_5_12: .word gWateringMinigameSeedlingArchive\n"
     ".Lminigame_5_13: .word 0x00000534\n"
-#if defined(REGION_JP)
-    ".Lminigame_5_14: .word gUnk_084A3678\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_14: .word gUnk_0871D51C\n"
-#endif
-#if defined(REGION_JP)
-    ".Lminigame_5_15: .word gUnk_084B1FCC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_15: .word gUnk_0872BE64\n"
-#endif
+    ".Lminigame_5_14: .word gCharacterEmotionBubbleArchive\n"
+    ".Lminigame_5_15: .word gMinigameClearBannerArchive\n"
     ".Lminigame_5_16: .word 0x0000053c\n"
-#if defined(REGION_JP)
-    ".Lminigame_5_17: .word gUnk_084C3840\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lminigame_5_17: .word gUnk_0873D6D8\n"
-#endif
+    ".Lminigame_5_17: .word gMinigameMissBannerArchive\n"
     ".Lminigame_5_18: .word __vt_19HardwareBlendObject\n"
     ".Lminigame_5_19: .word 0x00000544\n"
     ".Lminigame_5_20: .word 0x0000061c\n"

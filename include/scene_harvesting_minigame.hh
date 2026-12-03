@@ -182,15 +182,12 @@ extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gMinigameGoldenSwirlArchive[];
 #if defined(REGION_JP)
 extern u8 const gUnk_083ED9FC[];
-extern u8 const gUnk_084A3678[];
-extern u8 const gUnk_084B1FCC[];
-extern u8 const gUnk_084C3840[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern u8 const gUnk_086678A0[];
-extern u8 const gUnk_0871D51C[];
-extern u8 const gUnk_0872BE64[];
-extern u8 const gUnk_0873D6D8[];
 #endif
+extern u8 const gCharacterEmotionBubbleArchive[];
+extern u8 const gMinigameClearBannerArchive[];
+extern u8 const gMinigameMissBannerArchive[];
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
 extern u8 const gUiScene080BCFACLayer0TilemapLz[];
