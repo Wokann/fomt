@@ -1,3 +1,9 @@
+## 鸡祭姓名图块与赛场资源装载（2026-12-03）
+
+`PrepareChickenFestivalNameDisplay` 准备姓名画面的背景，并将双方各三个姓名片段绘制并提交到对象图块。现有 C++ 复制例程按成对字节读入 `name_part`。`LoadChickenFestivalArenaSprites` 装载赛场的 5、2、1 组精灵资源，供教学演示和结果画面使用。
+
+日版姓名显示候选的图块索引与 DMA 扩容分支仍有机器码差异，保留原汇编。四版共 12 个完整关联对象通过装载段、符号和重定位核对。四版默认 ROM 与各自原版逐字节及 SHA-1 一致。鸡祭仍有 11 项普通汇编，四版各剩 266 项。
+
 ## 鸡祭对手动作与赛场精灵状态（2026-12-03）
 
 `UpdateChickenFestivalAiAction` 的两个字节计时分别控制转向与动作判断。`DrawChickenFestivalArenaSprites` 用实际的整字缓存帧比较回合与比赛的请求帧，变化时解析对应动画。两组回合帧和一组比赛帧均按原偏移命名。

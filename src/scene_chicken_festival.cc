@@ -12,7 +12,7 @@
 extern "C" {
 void func_080BC288(ChickenFestivalMinigameCore *, ObjPaletteCollectionEntry);
 void func_080B8EBC(ChickenFestivalMinigameCore *, u8, u32);
-void func_080BAC9C(ChickenFestivalMinigameCore *, u32);
+void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * core, u32 first_tile);
 void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore *, u32);
 void func_080BA1F4(void *);
 void func_080BA1F8(void *);
@@ -1679,7 +1679,7 @@ asm_unified(
     "str r0, [r2]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x88]\n"
-    "bl func_080BAC9C\n"
+    "bl LoadChickenFestivalArenaSprites\n"
     "movs r4, #0\n"
     "str r4, [sp, #0x98]\n"
     "subs r5, #0x30\n"
@@ -2915,7 +2915,7 @@ asm_unified(
     "bl SelectRoundOpponent__27ChickenFestivalMinigameCore\n"
     "ldr r0, [sp, #0x138]\n"
     "ldr r1, [sp, #0x13c]\n"
-    "bl func_080B7164\n"
+    "bl PrepareChickenFestivalNameDisplay\n"
     "mov r0, sp\n"
     "adds r0, #0x60\n"
     "str r0, [sp, #0x180]\n"
@@ -6101,8 +6101,8 @@ asm_unified(
     ".Lchicken_festival_34cc: .word 0xa84\n"
     ".Lchicken_festival_34d0: .word 0xb14\n"
     "\n"
-    "thumb_func_start func_080B7164\n"
-    "func_080B7164:\n"
+    "thumb_func_start PrepareChickenFestivalNameDisplay\n"
+    "PrepareChickenFestivalNameDisplay:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -6220,7 +6220,7 @@ asm_unified(
     "adds r2, r6, #0\n"
     "mov r3, sb\n"
     "adds r3, #0x9e\n"
-    "bl func_080BC254\n"
+    "bl CopyChickenFestivalNamePart\n"
     "adds r2, r0, #0\n"
     "mov r0, sb\n"
     "adds r1, r4, r0\n"
@@ -6442,7 +6442,7 @@ asm_unified(
     "movs r1, #2\n"
     "ldr r2, [sp, #0x58]\n"
     "ldr r3, [sp, #0x48]\n"
-    "bl func_080BC254\n"
+    "bl CopyChickenFestivalNamePart\n"
     "adds r2, r0, #0\n"
     "mov r0, sb\n"
     "adds r1, r4, r0\n"
@@ -8780,7 +8780,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     func_080BC288(this, result_palette);
     func_080B8EBC(this, 0, participant_tile_index);
     func_080B8EBC(this, 1, participant_tile_index);
-    func_080BAC9C(this, arena_tile_index);
+    LoadChickenFestivalArenaSprites(this, arena_tile_index);
     music_players[3].StartOrContinue(AUDIO_SEQUENCE_180);
 
     bool fading_out = false;
@@ -11305,8 +11305,8 @@ asm_unified(
     ".align 2, 0\n"
     ".Lchicken_festival_7008: .word 0x8d4\n"
     "\n"
-    "thumb_func_start func_080BAC9C\n"
-    "func_080BAC9C:\n"
+    "thumb_func_start LoadChickenFestivalArenaSprites\n"
+    "LoadChickenFestivalArenaSprites:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -14153,15 +14153,15 @@ asm_unified(
     "\n"
 );
 
-extern "C" u8 * func_080BC254(ChickenFestivalMinigameCore * self, i32 count,
-    i32 offset, u8 const * src)
+extern "C" u8 * CopyChickenFestivalNamePart(ChickenFestivalMinigameCore * self, i32 pair_count,
+    i32 pair_offset, u8 const * name)
 {
-    for (i32 i = 0; i < count * 2; i++)
+    for (i32 i = 0; i < pair_count * 2; i++)
     {
-        self->unk_B35[i] = src[offset * 2 + i];
+        self->name_part[i] = name[pair_offset * 2 + i];
     }
 
-    return self->unk_B35;
+    return self->name_part;
 }
 
 asm_unified(

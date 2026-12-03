@@ -209,7 +209,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u8 unk_B31;
     bool finished;
     u8 unk_B33[0xB35 - 0xB33];
-    u8 unk_B35[5];             /* +0xB35 */
+    u8 name_part[5];
     u8 unk_B3A;                /* +0xB3A */
     u8 unk_B3B[2];            /* +0xB3B */
     u8 opponent_indices[3];   /* +0xB3D */
