@@ -14,6 +14,22 @@
 struct WorldSpriteDrawBuffer;
 struct HardwareDmaQueue;
 
+enum WorldSpriteEffectKind
+{
+    WORLD_SPRITE_EFFECT_CUT_VEGETATION = 0,
+    WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER = 1,
+    WORLD_SPRITE_EFFECT_BREAK_LUMBER = 2,
+    WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE = 3,
+    WORLD_SPRITE_EFFECT_BREAK_BRANCH = 4,
+    WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK = 5,
+    WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE = 6,
+    WORLD_SPRITE_EFFECT_BREAK_STUMP = 7,
+    WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE = 8,
+    WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE = 9,
+    WORLD_SPRITE_EFFECT_COUNT,
+};
+
+
 struct WorldSpriteEffectFrames {
     // Allocated handles are released when every active instance expires.
     bool tiles_allocated;
@@ -51,7 +67,7 @@ struct WorldSpriteEffectsState {
     bool use_snow_resources;
     bool tiles_upload_pending;
     bool palette_upload_pending;
-    WorldSpriteEffectFrames frames[10];
+    WorldSpriteEffectFrames frames[WORLD_SPRITE_EFFECT_COUNT];
     GameScenePaletteIndices palettes;
     // Activation selects which cached frame supplies the next palette upload.
     u8 palette_source_kind;

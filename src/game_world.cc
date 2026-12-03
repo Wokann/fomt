@@ -8932,23 +8932,23 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
         switch (result) {
         case 3:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, 3);
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
             break;
         case 4:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, 1);
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER);
             break;
         case 5:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, 2);
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_LUMBER);
             break;
         case 7:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, 8);
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
             break;
         case 8:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, 6);
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
             break;
         case 0:
         case 1:
@@ -8976,10 +8976,10 @@ bool GameSceneWorld::UseHammerAtLocation(Location const & location, u32 level)
     if (result.removed) {
         switch (result.kind) {
         case GameSceneFieldItemToolResult::KIND_LARGE_STONE:
-            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, 6);
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
             break;
         case GameSceneFieldItemToolResult::KIND_HUGE_STONE:
-            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 24, result.y + 32, 9);
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 24, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE);
             break;
         default:
             return false;
@@ -9003,7 +9003,7 @@ bool GameSceneWorld::BreakMineRock(Location const & location, u32 & item_code)
             RefreshMineCellTiles(map, hit.tile_x, hit.tile_y, type, tilemap);
             if (was_rock)
                 SpawnWorldSpriteEffect(data.sprite_effects.Get(),
-                    hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, 5);
+                    hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK);
         }
         return was_rock;
     }
@@ -9089,12 +9089,12 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
         case 1:
             world.save->farm.method_08009B68(1);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 187, 4);
+                left * 16 + 280, top * 16 + 187, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
             break;
         case 2:
             world.save->farm.method_08009B68(6);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, 7);
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_STUMP);
             break;
         case 0:
         default:
@@ -9120,10 +9120,10 @@ bool GameSceneWorld::UseAxeAtLocation(Location const & location, u32 level)
         default:
             return false;
         case GameSceneFieldItemToolResult::KIND_STUMP:
-            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, 7);
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_STUMP);
             break;
         case GameSceneFieldItemToolResult::KIND_BRANCHES:
-            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 8, result.y + 11, 4);
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 8, result.y + 11, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
             break;
         }
     }
@@ -9342,7 +9342,7 @@ bool GameSceneWorld::UseSickleAtLocation(Location const & location)
             save->farm.barn.AddStoredBushels(1);
         case 2:
             if (vfunc_14() == MAP_FARM)
-                SpawnWorldSpriteEffect(data.sprite_effects.Get(), hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, 0);
+                SpawnWorldSpriteEffect(data.sprite_effects.Get(), hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
             if (vfunc_14() == location.GetMap()) {
                 Farm & farm = save->farm;
                 i32 column = hit.column;

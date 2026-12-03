@@ -1193,24 +1193,24 @@ void FarmingTutorialWorld::SpawnEffect(i32 x, i32 y, u32 kind)
     i32 offset_x = 0;
     i32 offset_y = 0;
     switch (kind) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case WORLD_SPRITE_EFFECT_CUT_VEGETATION:
+    case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
+    case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
+    case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
         offset_x = 8;
         offset_y = 16;
         break;
-    case 4:
+    case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
         offset_x = 8;
         offset_y = 11;
         break;
-    case 6:
-    case 7:
-    case 8:
+    case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
+    case WORLD_SPRITE_EFFECT_BREAK_STUMP:
+    case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
         offset_x = 16;
         offset_y = 32;
         break;
-    case 5:
+    case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
     default:
         break;
     }

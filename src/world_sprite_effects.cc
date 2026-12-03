@@ -533,7 +533,7 @@ asm_unified(
     "cmp r0, #0\n"
     "bne .Lworld_sprite_effects_after_destruction_00dc\n"
     "cmp r2, #9\n"
-    "bhi .Lworld_sprite_effects_after_destruction_0084\n"
+    "bhi .Lworld_effect_tile_size_small_debris\n"
     "lsls r0, r2, #2\n"
     "ldr r1, .Lworld_sprite_effects_after_destruction_0054\n"
     "adds r0, r0, r1\n"
@@ -542,29 +542,29 @@ asm_unified(
     ".align 2, 0\n"
     ".Lworld_sprite_effects_after_destruction_0054: .word .Lworld_sprite_effects_after_destruction_0058\n"
     ".Lworld_sprite_effects_after_destruction_0058:\n"
-    ".word .Lworld_sprite_effects_after_destruction_0084\n"
-    ".word .Lworld_sprite_effects_after_destruction_0080\n"
-    ".word .Lworld_sprite_effects_after_destruction_0080\n"
-    ".word .Lworld_sprite_effects_after_destruction_0084\n"
-    ".word .Lworld_sprite_effects_after_destruction_0084\n"
-    ".word .Lworld_sprite_effects_after_destruction_0084\n"
-    ".word .Lworld_sprite_effects_after_destruction_0088\n"
-    ".word .Lworld_sprite_effects_after_destruction_0088\n"
-    ".word .Lworld_sprite_effects_after_destruction_008c\n"
-    ".word .Lworld_sprite_effects_after_destruction_0090\n"
-    ".Lworld_sprite_effects_after_destruction_0080:\n"
+    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_CUT_VEGETATION
+    ".word .Lworld_effect_tile_size_lumber\n" // WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER
+    ".word .Lworld_effect_tile_size_lumber\n" // WORLD_SPRITE_EFFECT_BREAK_LUMBER
+    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE
+    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_BRANCH
+    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK
+    ".word .Lworld_effect_tile_size_large_stone_or_stump\n" // WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE
+    ".word .Lworld_effect_tile_size_large_stone_or_stump\n" // WORLD_SPRITE_EFFECT_BREAK_STUMP
+    ".word .Lworld_effect_tile_size_large_plot_stone\n" // WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE
+    ".word .Lworld_effect_tile_size_huge_stone\n" // WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE
+    ".Lworld_effect_tile_size_lumber:\n"
     "movs r1, #2\n"
     "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_sprite_effects_after_destruction_0084:\n"
+    ".Lworld_effect_tile_size_small_debris:\n"
     "movs r1, #3\n"
     "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_sprite_effects_after_destruction_0088:\n"
+    ".Lworld_effect_tile_size_large_stone_or_stump:\n"
     "movs r1, #5\n"
     "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_sprite_effects_after_destruction_008c:\n"
+    ".Lworld_effect_tile_size_large_plot_stone:\n"
     "movs r1, #4\n"
     "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_sprite_effects_after_destruction_0090:\n"
+    ".Lworld_effect_tile_size_huge_stone:\n"
     "movs r1, #6\n"
     ".Lworld_sprite_effects_after_destruction_0092:\n"
     "movs r0, #0x54\n"
