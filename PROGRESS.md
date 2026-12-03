@@ -1,3 +1,9 @@
+## 料理材料页与选择标记的共用入口（2026-12-03）
+
+`RefreshCookingIngredientPage` 更新背包或冰箱材料格、表头背景和可选槽位。`RenderCookingSelectionMarkers` 绘制当前器具、食材或调味料的选择标记。四版共用原有指令，材料图标按地区引用原归档。
+
+四版各一个完整料理对象通过装载段、符号及重定位对照，默认 ROM 与各自原版逐字节及 SHA-1 一致。两处仍为汇编，料理核心文件仍有十四项，四版各余 260 项，分布于各 85 个文件。
+
 ## 料理器具面板与选择标记的入口（2026-12-03）
 
 `InitializeCookingUtensilSelection` 初始化器具面板及调味料名称图块。`RenderCookingSelectionMarkers` 按所选器具、食材和当前模式绘制标记。更新调用和区域差异表中的入口名，两处原汇编继续保留。

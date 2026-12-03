@@ -521,7 +521,7 @@
 具名原生函数	src/scene_cooking.o::func_080958C0	JP / US=EU=DE	1216	1216	1216	1216
 具名原生函数	src/scene_cooking.o::func_08095D80	JP / US=EU=DE	1392	1392	1392	1392
 具名原生函数	src/scene_cooking.o::func_080962F0	JP / US=EU=DE	2164	2200	2200	2200
-具名原生函数	src/scene_cooking.o::func_08096B88	JP / US=EU=DE	864	864	864	864
+具名原生函数	src/scene_cooking.o::RefreshCookingIngredientPage	JP / US=EU=DE	864	864	864	864
 具名原生函数	src/scene_cooking.o::func_08096FB4	JP / US=EU=DE	352	352	352	352
 具名原生函数	src/scene_cooking.o::func_080972AC	JP / US=EU=DE	840	840	840	840
 具名原生函数	src/scene_cooking.o::func_08097D38	JP / US=EU=DE	724	724	724	724
