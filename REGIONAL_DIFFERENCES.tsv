@@ -518,8 +518,8 @@
 具名原生函数	src/scene_clinic_shop.o::Run__19ClinicShopSceneCore	JP / US=EU=DE	2236	2236	2236	2236
 具名原生函数	src/scene_cooking.o::__16CookingSceneCoreP18GameStateSaveImageUc	JP / US=EU=DE	1196	1196	1196	1196
 具名原生函数	src/scene_cooking.o::func_08095580	JP / US=EU=DE	844	832	832	832
-具名原生函数	src/scene_cooking.o::func_080958C0	JP / US=EU=DE	1216	1216	1216	1216
-具名原生函数	src/scene_cooking.o::func_08095D80	JP / US=EU=DE	1392	1392	1392	1392
+具名原生函数	src/scene_cooking.o::RunSelectedCookingRecipe	JP / US=EU=DE	1216	1216	1216	1216
+具名原生函数	src/scene_cooking.o::SelectCookingUtensils	JP / US=EU=DE	1392	1392	1392	1392
 具名原生函数	src/scene_cooking.o::func_080962F0	JP / US=EU=DE	2164	2200	2200	2200
 具名原生函数	src/scene_cooking.o::RefreshCookingIngredientPage	JP / US=EU=DE	864	864	864	864
 具名原生函数	src/scene_cooking.o::func_08096FB4	JP / US=EU=DE	352	352	352	352
