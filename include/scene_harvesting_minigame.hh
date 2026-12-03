@@ -180,11 +180,7 @@ extern u8 const gUnk_0873DE44[];
 extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gMinigameGoldenSwirlArchive[];
-#if defined(REGION_JP)
-extern u8 const gUnk_083ED9FC[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_086678A0[];
-#endif
+extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gCharacterEmotionBubbleArchive[];
 extern u8 const gMinigameClearBannerArchive[];
 extern u8 const gMinigameMissBannerArchive[];

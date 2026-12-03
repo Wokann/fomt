@@ -176,11 +176,7 @@ asm_unified(
     "bl GetIconId__C4Tool\n"
     "b .Lwon_shop_3_0116\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwon_shop_3_00fc: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwon_shop_3_00fc: .word gUnk_086678A0\n"
-#endif
+    ".Lwon_shop_3_00fc: .word gCommonIndexedResourceArchive\n"
     ".Lwon_shop_3_0100: .word gWonShopCatalog\n"
     ".Lwon_shop_3_0104:\n"
     "mov r4, sp\n"

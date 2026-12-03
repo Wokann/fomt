@@ -196,11 +196,7 @@ asm_unified(
     "str r0, [r7, #0x20]\n"
     "b .Lspecial_merchant_2_0210\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lspecial_merchant_2_0160: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lspecial_merchant_2_0160: .word gUnk_086678A0\n"
-#endif
+    ".Lspecial_merchant_2_0160: .word gCommonIndexedResourceArchive\n"
     ".Lspecial_merchant_2_0164: .word gSpecialMerchantShopCatalog\n"
     ".Lspecial_merchant_2_0168:\n"
     "mov r3, sp\n"

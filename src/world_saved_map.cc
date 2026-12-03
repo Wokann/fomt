@@ -1782,11 +1782,7 @@ asm_unified(
     "b .Lgame_map_after_animation_reset_0e80\n"
     ".align 2, 0\n"
     ".Lgame_map_after_animation_reset_0e6c: .word 0x0000214C\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_0e70: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_0e70: .word gUnk_086678A0\n"
-#endif
+    ".Lgame_map_after_animation_reset_0e70: .word gCommonIndexedResourceArchive\n"
     ".Lgame_map_after_animation_reset_0e74:\n"
     "cmp r0, #0x2f\n"
     "beq .Lgame_map_after_animation_reset_0e7e\n"
@@ -6224,11 +6220,7 @@ asm_unified(
     "b .Lgame_map_after_animation_reset_2fac\n"
     ".align 2, 0\n"
     ".Lgame_map_after_animation_reset_2f8c: .word 0x0000214C\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_animation_reset_2f90: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_animation_reset_2f90: .word gUnk_086678A0\n"
-#endif
+    ".Lgame_map_after_animation_reset_2f90: .word gCommonIndexedResourceArchive\n"
     ".Lgame_map_after_animation_reset_2f94:\n"
     "cmp r0, #0x2f\n"
     "beq .Lgame_map_after_animation_reset_2fa4\n"

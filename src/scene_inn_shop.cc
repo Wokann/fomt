@@ -317,11 +317,7 @@ asm_unified(
     "lsrs r1, r0, #0x10\n"
     "b .Linn_shop_4_020e\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Linn_shop_4_0204: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Linn_shop_4_0204: .word gUnk_086678A0\n"
-#endif
+    ".Linn_shop_4_0204: .word gCommonIndexedResourceArchive\n"
     ".Linn_shop_4_0208: .word gInnShopMenu\n"
     ".Linn_shop_4_020c:\n"
     "ldr r1, [sp, #0x18]\n"

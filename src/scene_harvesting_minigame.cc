@@ -27,11 +27,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       ui_state(new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
       archive_41C(new IndexedResourceArchive(gMinigameStartBannerArchive)),
       archive_420(new IndexedResourceArchive(gUnk_0873DE44)),
-#if defined(REGION_JP)
-      archive_424(new IndexedResourceArchive(gUnk_083ED9FC)),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      archive_424(new IndexedResourceArchive(gUnk_086678A0)),
-#endif
+      archive_424(new IndexedResourceArchive(gCommonIndexedResourceArchive)),
       archive_428(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
       archive_42C(new IndexedResourceArchive(gActorIndexedResourceArchive)),
       archive_430(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),

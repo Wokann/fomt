@@ -354,7 +354,9 @@ gActorIndexedResourceArchive:
     .global gUnk_083ED1BC
 gUnk_083ED1BC:
     .include "graphics/small_companion_archive/archive.inc"
-    .global gUnk_083ED9FC
+    .global gCommonIndexedResourceArchive
+gCommonIndexedResourceArchive:
+    @ fomtmap reads the legacy label immediately above this include.
 gUnk_083ED9FC:
     .include "graphics/common_resource_archive/archive.inc"
     .include "graphics/maps/shared/map_data.inc"
@@ -9471,7 +9473,9 @@ gActorIndexedResourceArchive:
 	.global gUnk_08667060
 gUnk_08667060:
     .include "graphics/small_companion_archive/archive.inc"
-	.global gUnk_086678A0
+	.global gCommonIndexedResourceArchive
+gCommonIndexedResourceArchive:
+	@ fomtmap reads the legacy label immediately above this include.
 gUnk_086678A0:
     .include "graphics/common_resource_archive/archive.inc"
 
@@ -18976,7 +18980,9 @@ gActorIndexedResourceArchive:
 	non_de_asset_label gUnk_08667060
     .include "graphics/small_companion_archive/archive.inc"
 
-	.global gUnk_086678A0
+	.global gCommonIndexedResourceArchive
+gCommonIndexedResourceArchive:
+	@ fomtmap reads the legacy label immediately above this include.
 gUnk_086678A0:
     .include "graphics/common_resource_archive/archive.inc"
     .include "graphics/maps/shared/map_data.inc"

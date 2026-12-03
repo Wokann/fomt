@@ -147,8 +147,7 @@ private:
 
 EXTERN_C
 extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gUnk_083ED9FC[];
-extern u8 const gUnk_086678A0[];
+extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gUnk_084A5068[];
 extern u8 const gUnk_0871EF00[];
 extern u8 const gUnk_08480BDC[];

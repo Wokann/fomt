@@ -1242,9 +1242,9 @@ void RucksackMenuCore::DiscardItem(i32 selection)
 void RucksackMenuCore::DrawTools(u32 count)
 {
 #if defined(REGION_JP)
-    u8 const * const archive = gUnk_083ED9FC;
+    u8 const * const archive = gCommonIndexedResourceArchive;
 #else
-    u8 const * const archive = gUnk_086678A0;
+    u8 const * const archive = gCommonIndexedResourceArchive;
 #endif
     u16 icon;
     u32 slot = 0;
@@ -1281,11 +1281,7 @@ void RucksackMenuCore::DrawItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_086678A0, icon, 1);
-#endif
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (IsHeldItemEmpty(held_item))
@@ -1295,22 +1291,14 @@ void RucksackMenuCore::DrawItems(u32 count)
         u16 icon = func_0800F20C(held_item).GetIconId();
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
-#endif
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         u16 icon = held_item->GetArticle().GetIconId();
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
-#endif
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_DOG:
@@ -1331,11 +1319,7 @@ void RucksackMenuCore::DrawItems(u32 count)
         break;
     }
     case HeldItem::KIND_BASKET:
-#if defined(REGION_JP)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
-#endif
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:
         break;

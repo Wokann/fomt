@@ -33413,7 +33413,7 @@ JP `func_0807AFF4` 与内部入口 `func_0807B038` 已提升为普通 Thumb 指�
 | `func_08083664` | `func_08083AEC` | `0x08083664`–`0x080836A3` | `0x08083AEC`–`0x08083B2B` | `0x08083B00`–`0x08083B3F` | `0x080839F4`–`0x08083A33` |
 | `func_080836A4` | `func_08083B2C` | `0x080836A4`–`0x0808374B` | `0x08083B2C`–`0x08083BD3` | `0x08083B40`–`0x08083BE7` | `0x08083A34`–`0x08083ADB` |
 
-木匠铺页面初始化的相邻三段也已提升。JP 的页面状态构造函数使用 `vtable_unk_080E7D04`，而普通区域使用 `vtable_unk_080E7D14`；大页面列表构建函数中的归档资源则是 JP 专有实际标签 `gUnk_083ED9FC`，页面绘制调用为 JP 实际函数 `func_0804ED28`。这些都是直接重定位符号，不使用别名或地址偏移。
+木匠铺页面初始化的相邻三段也已提升。JP 的页面状态构造函数使用 `vtable_unk_080E7D04`，而普通区域使用 `vtable_unk_080E7D14`；大页面列表构建函数中的归档资源则是 JP 专有实际标签 `gCommonIndexedResourceArchive`，页面绘制调用为 JP 实际函数 `func_0804ED28`。这些都是直接重定位符号，不使用别名或地址偏移。
 
 | JP 函数 | US 对应函数 | JP 物理范围 | US 物理范围 | EU 物理范围 | DE 物理范围 |
 | --- | --- | --- | --- | --- | --- |
@@ -33442,7 +33442,7 @@ JP `func_0807AFF4` 与内部入口 `func_0807B038` 已提升为普通 Thumb 指�
 | `func_08085EC4` | `func_08085EC4` | `0x08085A3C`–`0x08085A63` | `0x08085EC4`–`0x08085EEB` | `0x08085ED8`–`0x08085EFF` | `0x08085DCC`–`0x08085DF3` |
 | `func_08085EEC` | `func_08085EEC` | `0x08085A64`–`0x08085A7F` | `0x08085EEC`–`0x08085F07` | `0x08085F00`–`0x08085F1B` | `0x08085DF4`–`0x08085E0F` |
 
-审计同时确认旧宏还把两个独立入口吞入了前一函数：JP `0x080850FC` 起实际对应普通区域的 `func_08085584`，而 JP `0x080851B8` 起对应 `func_08085640`。二者现均已完整提升为 Thumb 指令：前者的基类构造调用真实 JP 目标 `func_080C797C`，其 vtable literal 也是 `vtable_unk_080E7D20` 而非普通区域的 `vtable_unk_080E7D30`；后者则直接重定位到 `gLivestockShopCatalog`、JP 实际资源 `gUnk_083ED9FC`、`func_0804ED28` 和既有的资源处理函数。`func_080850E0` 直接调用已独立的 `func_08084228`，`func_080851A4` 则直接重定位到 `vtable_unk_080E7D20` 及共同清理函数，全部不保留原始地址、`BL` 字节或 `.set` 别名。
+审计同时确认旧宏还把两个独立入口吞入了前一函数：JP `0x080850FC` 起实际对应普通区域的 `func_08085584`，而 JP `0x080851B8` 起对应 `func_08085640`。二者现均已完整提升为 Thumb 指令：前者的基类构造调用真实 JP 目标 `func_080C797C`，其 vtable literal 也是 `vtable_unk_080E7D20` 而非普通区域的 `vtable_unk_080E7D30`；后者则直接重定位到 `gLivestockShopCatalog`、JP 实际资源 `gCommonIndexedResourceArchive`、`func_0804ED28` 和既有的资源处理函数。`func_080850E0` 直接调用已独立的 `func_08084228`，`func_080851A4` 则直接重定位到 `vtable_unk_080E7D20` 及共同清理函数，全部不保留原始地址、`BL` 字节或 `.set` 别名。
 
 紧随其后的 `func_0808586C` 也已从 JP 原始块提升为完整 Thumb 指令。它保留原 ROM 的动物目录遍历、显示缓冲与动态分配流程；所有 `BL` 直接重定位到 JP 实际入口，资源 literal 则直接引用 JP 中实际位于 `0x084D7918`–`0x084D9238` 的 `gUnk_0875196C`、`gUnk_087519EC`、`gUnk_08751B4C`、`gUnk_08751BCC`、`gUnk_0875254C`、`gUnk_087525CC`、`gUnk_0875320C` 和 `gUnk_0875328C`。该范围内没有保留 `.incbin`、`.byte`、固定 ROM 地址或 `.set` 别名。后面的 `func_08085EC4` 与 `func_08085EEC` 也已按各自独立范围提升；JP `0x08085A80` 起的 `func_08085F08` 仍保持独立原始主体，待其较大的调用体完成审计后再处理。
 
@@ -33711,7 +33711,7 @@ NPC 运行时数据后的首段辅助函数原已在四版恢复实际 Thumb 指
 
 紧接着的地图界面/建筑运行时函数现也以直接 Thumb 指令表示。JP `0x080A6EC4`–`0x080A8FDB` 与正常区域 `0x080A748C`–`0x080A95A3` 长度同为 `0x2118`；JP 入口为其真实物理标签 `func_080A6EC4`，内部可调用入口为 `func_080A8B5A`，不借用正常区域名称建立别名。
 
-该函数读取的六个 JP 资源起点均已在原始数据流中拆出真实物理标签：`gUnk_083ED9FC`、`gUnk_0841DA7C`、`gUnk_0841EF70`、`gUnk_08420200`、`gUnk_0845B664` 与 `gUnk_0845C7F4`。它们保持原始 `incbin` 数据字节和地址，仅将原先不可重定位的字面量改为符号引用；未使用 `.set`、`.thumb_set` 或地址补偿伪匹配。
+该函数读取的六个 JP 资源起点均已在原始数据流中拆出真实物理标签：`gCommonIndexedResourceArchive`、`gUnk_0841DA7C`、`gUnk_0841EF70`、`gUnk_08420200`、`gUnk_0845B664` 与 `gUnk_0845C7F4`。它们保持原始 `incbin` 数据字节和地址，仅将原先不可重定位的字面量改为符号引用；未使用 `.set`、`.thumb_set` 或地址补偿伪匹配。
 
 JP 输出的整个区间已与基准 ROM 逐字节核对一致，源区间不含 `.incbin`、`.byte`、旧提升宏或别名；JP、US、EU、DE 四版完整构建均已通过各自的 SHA-1 校验。
 
@@ -34706,11 +34706,11 @@ JP 版本使用其实际布局中的 `vtable_unk_080E7CD8`，普通三区使用 
 并保留 `__22IndexedResourceArchivePCUc`、`ResolveIndexedResourceHandle`、`memcpy` 和
 `vtable_unk_080E5A28` 等真实引用；后续块从 `func_0808234C` 的真实入口继续解析。
 
-随后的 `func_0808234C` 已整体提升。其 JP 资源归档使用真实的 `gUnk_083ED9FC`，
-对应普通三区的 `gUnk_086678A0`；调用和本地跳转均为汇编符号，未保留固定 ROM 指针或原始代码字节。
+随后的 `func_0808234C` 已整体提升。其 JP 资源归档使用真实的 `gCommonIndexedResourceArchive`，
+对应普通三区的 `gCommonIndexedResourceArchive`；调用和本地跳转均为汇编符号，未保留固定 ROM 指针或原始代码字节。
 
 紧接的 `func_0808268C` 也已完成 JP 提升。JP 的调用目标实际为 `func_0804ED28`，
-并直接引用其物理资源标签 `gUnk_083ED9FC`、`gUnk_084D5354`、`gUnk_084D94D8` 和
+并直接引用其物理资源标签 `gCommonIndexedResourceArchive`、`gUnk_084D5354`、`gUnk_084D94D8` 和
 `gUnk_084DB100`；普通三区继续使用各自原有的真实符号。该段的所有本地分支、literal pool
 和 `gBlacksmithCatalog` 引用均已显式表达，没有遗留代码 `incbin`、匿名 `.byte`、`.set`
 别名或地址偏移伪匹配。
@@ -35098,7 +35098,7 @@ JP ToolChest 虚表辅助组 `0x0808E848`–`0x0808E8F7` 已提升为实际 Thum
 `func_0808E8F8`、`func_0808E90C`、`func_0808E9DC`、`func_0808EA70` 与
 `func_0808EA8C` 表示。所有原始分支均改为真实物理符号：
 `func_080CAB14`、`func_080CB300`、`func_080CE390`、`func_080CE3D0` 以及
-`gUnk_083ED9FC`；这些被调用的入口已在各自保留块中按物理地址拆出，未使用别名、
+`gCommonIndexedResourceArchive`；这些被调用的入口已在各自保留块中按物理地址拆出，未使用别名、
 固定地址跳转或 `symbol + offset`。四版完整构建均与基准 ROM 逐字节一致。
 
 紧邻的 JP ToolChest 选择/说明处理函数 `func_0808EF68`

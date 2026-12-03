@@ -107,7 +107,7 @@ asm_unified(
     "\tstr r0, [r7, #4]\n"
     "\tadd r4, sp, #0x2c\n"
     "\tadds r0, r4, #0\n"
-    "\tldr r1, .Ljp_0807AE38 @ =gUnk_083ED9FC\n"
+    "\tldr r1, .Ljp_0807AE38 @ =gCommonIndexedResourceArchive\n"
     "\tbl __22IndexedResourceArchivePCUc\n"
     "\tadd r0, sp, #0x5c\n"
     "\tstrh r5, [r0]\n"
@@ -163,11 +163,7 @@ asm_unified(
     "\tb .Ljp_0807AE4E\n"
     "\t.align 2, 0\n"
     ".Ljp_0807AE34: .word gPoultryShopCatalog\n"
-#if defined(REGION_JP)
-    ".Ljp_0807AE38: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_0807AE38: .word gUnk_086678A0\n"
-#endif
+    ".Ljp_0807AE38: .word gCommonIndexedResourceArchive\n"
     ".Ljp_0807AE3C:\n"
     "\tmov r4, sp\n"
     "\tadds r4, #0xd5\n"

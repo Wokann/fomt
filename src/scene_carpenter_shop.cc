@@ -432,11 +432,7 @@ asm_unified(
     "movs r1, #0x59\n"
     "b .Lcarpenter_2_0318\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lcarpenter_2_0308: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lcarpenter_2_0308: .word gUnk_086678A0\n"
-#endif
+    ".Lcarpenter_2_0308: .word gCommonIndexedResourceArchive\n"
     ".Lcarpenter_2_030c: .word gCarpenterCatalog\n"
     ".Lcarpenter_2_0310:\n"
     "mov r4, sp\n"

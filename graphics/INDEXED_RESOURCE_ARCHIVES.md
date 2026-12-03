@@ -73,7 +73,7 @@ regionally different. It is the coverage ledger for this staged pipeline.
 
 All forty-two complete native archive payloads are byte-identical across JP, US,
 EU, and DE. The common archive is the data currently exposed under
-`gUnk_086678A0` in non-JP regional assembly; the JP physical match was found
+`gCommonIndexedResourceArchive` in non-JP regional assembly; the JP physical match was found
 by the exact complete payload, not by inventing a JP label.
 
 ## Confirmed region-local archives

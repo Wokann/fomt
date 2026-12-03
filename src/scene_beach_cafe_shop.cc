@@ -241,11 +241,7 @@ asm_unified(
     "lsrs r1, r0, #0x10\n"
     "b .Lbeach_cafe_4_0186\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lbeach_cafe_4_017c: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lbeach_cafe_4_017c: .word gUnk_086678A0\n"
-#endif
+    ".Lbeach_cafe_4_017c: .word gCommonIndexedResourceArchive\n"
     ".Lbeach_cafe_4_0180: .word gBeachCafeShopMenu\n"
     ".Lbeach_cafe_4_0184:\n"
     "ldr r1, [sp, #0x18]\n"

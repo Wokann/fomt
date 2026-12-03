@@ -72,11 +72,7 @@ void UpdateMapClockStatusWidgetCalendar(MapClockStatusHudWidget const * widget,
     GameCalendar const & calendar, u8 show_colon);
 
 extern u8 const gUnk_0875B444[];
-#if defined(REGION_JP)
-extern u8 const gUnk_083ED9FC[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_086678A0[];
-#endif
+extern u8 const gCommonIndexedResourceArchive[];
 
 void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     HardwareSpriteBufferState * buffer, HardwareLinkedList * queue);

@@ -142,8 +142,7 @@ void ClearSpriteMenuCellIcon(GameMenuSpritePanel *, u32 index);
 void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel *, u32 quantity);
 void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel *);
 extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gUnk_083ED9FC[];
-extern u8 const gUnk_086678A0[];
+extern u8 const gCommonIndexedResourceArchive[];
 void SetSpriteMenuCellIconFromArchive(GameMenuSpritePanel *, u32 index, u8 const * archive,
     u16 icon, u32 quantity);
 void SetSpriteMenuCellIconFromData(GameMenuSpritePanel *, u32 index, IndexedResourceTileUnit const *,

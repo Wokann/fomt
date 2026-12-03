@@ -692,11 +692,7 @@ asm_unified(
     "ldr r0, [r0]\n"
     "mov pc, r0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lsupermarket_3_0504: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lsupermarket_3_0504: .word gUnk_086678A0\n"
-#endif
+    ".Lsupermarket_3_0504: .word gCommonIndexedResourceArchive\n"
     ".Lsupermarket_3_0508: .word gSupermarketCropSeedCatalog\n"
     ".Lsupermarket_3_050c: .word __vt_19HardwareBlendObject\n"
     ".Lsupermarket_3_0510: .word 0x889\n"
@@ -1919,11 +1915,7 @@ asm_unified(
     "bl memcpy\n"
     "b .Lsupermarket_9_03e0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lsupermarket_9_03b4: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lsupermarket_9_03b4: .word gUnk_086678A0\n"
-#endif
+    ".Lsupermarket_9_03b4: .word gCommonIndexedResourceArchive\n"
     ".Lsupermarket_9_03b8: .word 0x6a4\n"
     ".Lsupermarket_9_03bc: .word gSupermarketFoodCatalog\n"
     ".Lsupermarket_9_03c0: .word __vt_19HardwareBlendObject\n"

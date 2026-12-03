@@ -341,11 +341,7 @@ asm_unified(
     "ldr r0, [r0]\n"
     "mov pc, r0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwinery_2_028c: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwinery_2_028c: .word gUnk_086678A0\n"
-#endif
+    ".Lwinery_2_028c: .word gCommonIndexedResourceArchive\n"
     ".Lwinery_2_0290: .word gWineryShopCatalog\n"
     ".Lwinery_2_0294: .word __vt_19HardwareBlendObject\n"
     ".Lwinery_2_0298: .word 0x889\n"

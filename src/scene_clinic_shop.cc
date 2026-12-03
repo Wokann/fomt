@@ -401,11 +401,7 @@ asm_unified(
     "ldr r0, [r0]\n"
     "mov pc, r0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lclinic_3_02e8: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lclinic_3_02e8: .word gUnk_086678A0\n"
-#endif
+    ".Lclinic_3_02e8: .word gCommonIndexedResourceArchive\n"
     ".Lclinic_3_02ec: .word gClinicCatalog\n"
     ".Lclinic_3_02f0: .word __vt_19HardwareBlendObject\n"
     ".Lclinic_3_02f4: .word 0x889\n"

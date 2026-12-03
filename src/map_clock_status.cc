@@ -15,11 +15,7 @@ static inline u8 const * GetMapClockStatusGlyph(u32 index)
 
 inline MapClockStatusHudData::MapClockStatusHudData()
     : unk_archive_000(gUnk_0875B444),
-#if defined(REGION_JP)
-      unk_archive_030(gUnk_083ED9FC),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_archive_030(gUnk_086678A0),
-#endif
+      unk_archive_030(gCommonIndexedResourceArchive),
       palette_dirty(1), unk_selector(0), unk_state_2D0(2),
       unk_selector_dirty(1), unk_value_active(0), unk_state_314(2),
       unk_value_dirty(1), unk_state_338(2), unk_358(1)

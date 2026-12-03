@@ -44,11 +44,7 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-            SetMenuGridCellIconFromArchive(left_panel.value, slot, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetMenuGridCellIconFromArchive(left_panel.value, slot, gUnk_086678A0, icon, 1);
-#endif
+            SetMenuGridCellIconFromArchive(left_panel.value, slot, gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (IsHeldItemEmpty(held_item))
@@ -59,22 +55,14 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
         icon = func_0800F20C(held_item).GetIconId();
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, 1);
-#endif
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
         if (func_0800F294(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-#if defined(REGION_JP)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, 1);
-#endif
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_DOG:
@@ -95,11 +83,7 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
         break;
     }
     case HeldItem::KIND_BASKET:
-#if defined(REGION_JP)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, GAME_MENU_ICON_BASKET, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, GAME_MENU_ICON_BASKET, 1);
-#endif
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:
         break;
@@ -113,11 +97,7 @@ void ShelfSceneCore::DrawShelfPage(u32 page)
         ArticleStack stack = *shelf->GetArticleStackAt(page * 8 + slot);
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetArticle().GetIconId();
-#if defined(REGION_JP)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_083ED9FC, icon, stack.GetAmount());
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gUnk_086678A0, icon, stack.GetAmount());
-#endif
+            SetSpriteMenuCellIconFromArchive(right_panel.value, slot, gCommonIndexedResourceArchive, icon, stack.GetAmount());
         } else {
             ClearSpriteMenuCellIcon(right_panel.value, slot);
         }
@@ -213,11 +193,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                 if (!stack.IsEmpty()) {
                     func_0800F3E8(held_item, stack.GetArticle());
                     shelf->GetArticleStackAt(index)->SubtractAmount(1);
-#if defined(REGION_JP)
-                    left_panel->SetHeaderIcon(gUnk_083ED9FC, stack.GetArticle().GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    left_panel->SetHeaderIcon(gUnk_086678A0, stack.GetArticle().GetIconId(), 1);
-#endif
+                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                     if (tilemap.value->unk_BC == page) {
                         if (shelf->GetArticleStackAt(index)->IsEmpty())
                             right_panel->ClearCellIcon(GetItemIndex(selection, 0));
@@ -237,19 +213,14 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             ClearHeldItem(held_item);
                             func_0800F3E8(held_item, stack.GetArticle());
                             *shelf->GetArticleStackAt(index) = ArticleStack(held, 1);
-#if defined(REGION_JP)
-                            left_panel->SetHeaderIcon(gUnk_083ED9FC, stack.GetArticle().GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            left_panel->SetHeaderIcon(gUnk_086678A0, stack.GetArticle().GetIconId(), 1);
-#endif
+                            left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                             if (tilemap.value->unk_BC == page) {
 #if defined(REGION_JP)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gUnk_083ED9FC, held.GetIconId(), 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gUnk_086678A0, held.GetIconId(), 1);
 #endif
+                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             if (held.GetId() != stack.GetArticle().GetId()) {
@@ -266,11 +237,10 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             if (tilemap.value->unk_BC == page) {
 #if defined(REGION_JP)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gUnk_083ED9FC, held.GetIconId(), 1);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gUnk_086678A0, held.GetIconId(), 1);
 #endif
+                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
@@ -829,11 +799,7 @@ asm_unified(
     "mov r1, sb\n"
     "bl .Lshelf_8_0d28\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_04c4: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_04c4: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_04c4: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_04c8:\n"
     "ldr r5, [r7, #0x7c]\n"
     "adds r0, r7, #0\n"
@@ -1062,11 +1028,7 @@ asm_unified(
     "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_06d0: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_06d0: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_06d0: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_06d4:\n"
     "add r0, sp, #8\n"
     "bl GetAmount__C12ArticleStack\n"
@@ -1273,11 +1235,7 @@ asm_unified(
     "ldr r0, [r3]\n"
     "b .Lshelf_8_0db4\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_08a4: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_08a4: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_08a4: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_08a8:\n"
     "add r0, sp, #4\n"
     "bl IsEmpty__C12ArticleStack\n"
@@ -1382,11 +1340,7 @@ asm_unified(
     "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_0994: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_0994: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_0994: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_0998:\n"
     "movs r1, #0\n"
     "str r1, [sp, #0x40]\n"
@@ -1544,11 +1498,7 @@ asm_unified(
     "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_0af0: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_0af0: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_0af0: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_0af4:\n"
     "adds r2, r7, #0\n"
     "adds r2, #0x94\n"
@@ -1658,11 +1608,7 @@ asm_unified(
     "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0e76\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_0bf0: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_0bf0: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_0bf0: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_0bf4:\n"
     "mov r0, r8\n"
     "bl IsEmpty__C12ArticleStack\n"
@@ -1712,11 +1658,7 @@ asm_unified(
     "bl SetSpriteMenuCellIconFromArchive\n"
     "b .Lshelf_8_0d0c\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_0c68: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_0c68: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_0c68: .word gCommonIndexedResourceArchive\n"
     ".Lshelf_8_0c6c:\n"
     "add r0, sp, #4\n"
     "bl GetArticle__C12ArticleStack\n"
@@ -1951,11 +1893,7 @@ asm_unified(
     "pop {r1}\n"
     "bx r1\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshelf_8_0e8c: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshelf_8_0e8c: .word gUnk_086678A0\n"
-#endif
+    ".Lshelf_8_0e8c: .word gCommonIndexedResourceArchive\n"
     "\n"
 );
 
@@ -1978,28 +1916,16 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 ClearHeldItem(held_item);
                 func_0800F3E8(held_item, previous);
 
-#if defined(REGION_JP)
-                left_panel->SetHeaderIcon(gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                left_panel->SetHeaderIcon(gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-#if defined(REGION_JP)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_086678A0, item.GetIconId(), 1);
-#endif
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
             ClearHeldItem(held_item);
             left_panel->ClearHeaderIcon();
 
-#if defined(REGION_JP)
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_086678A0, item.GetIconId(), 1);
-#endif
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else if (source <= 8) {
         Article item = rucksack->GetItemAt(GetItemIndex(source, 0)).GetArticle();
@@ -2017,28 +1943,16 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
                 rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem(previous);
 
-#if defined(REGION_JP)
-                left_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                left_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                left_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-#if defined(REGION_JP)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_086678A0, item.GetIconId(), 1);
-#endif
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
             rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem();
             left_panel->ClearCellIcon(GetItemIndex(source, 0));
 
-#if defined(REGION_JP)
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_086678A0, item.GetIconId(), 1);
-#endif
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else {
         if (source == destination)
@@ -2054,19 +1968,11 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     func_0800F3E8(held_item, item);
                     *shelf->GetArticleStackAt(index) = ArticleStack(previous, 1);
 
-#if defined(REGION_JP)
-                    left_panel->SetHeaderIcon(gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    left_panel->SetHeaderIcon(gUnk_086678A0, item.GetIconId(), 1);
-#endif
+                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap.value->unk_BC;
                     if (visible_page == func_080CF054(sprite.value)) {
 
-#if defined(REGION_JP)
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -2076,11 +1982,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
 
-#if defined(REGION_JP)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         } else {
@@ -2091,19 +1993,11 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     rucksack->GetItemAt(GetItemIndex(destination, 0)) = RucksackItem(item);
                     *shelf->GetArticleStackAt(index) = ArticleStack(previous, 1);
 
-#if defined(REGION_JP)
-                    left_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_083ED9FC, item.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    left_panel->SetCellIcon(GetItemIndex(destination, 0), gUnk_086678A0, item.GetIconId(), 1);
-#endif
+                    left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap.value->unk_BC;
                     if (visible_page == func_080CF054(sprite.value)) {
 
-#if defined(REGION_JP)
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -2113,11 +2007,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
 
-#if defined(REGION_JP)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_083ED9FC, previous.GetIconId(), 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gUnk_086678A0, previous.GetIconId(), 1);
-#endif
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         }

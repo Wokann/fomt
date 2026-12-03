@@ -62,11 +62,7 @@ void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i16 y, u
 
 void BlacksmithShopSceneCore::DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y)
 {
-#if defined(REGION_JP)
-    IndexedResourceArchive archive(gUnk_083ED9FC);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    IndexedResourceArchive archive(gUnk_086678A0);
-#endif
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     IndexedResourceHandle & handle = sprite.handle;
@@ -482,11 +478,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "b .Lblacksmith_4_0366\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_4_02f8: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_4_02f8: .word gUnk_086678A0\n"
-#endif
+    ".Lblacksmith_4_02f8: .word gCommonIndexedResourceArchive\n"
     ".Lblacksmith_4_02fc:\n"
     "mov r4, sp\n"
     "adds r4, #0x41\n"
@@ -505,11 +497,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "b .Lblacksmith_4_0366\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_4_0320: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_4_0320: .word gUnk_086678A0\n"
-#endif
+    ".Lblacksmith_4_0320: .word gCommonIndexedResourceArchive\n"
     ".Lblacksmith_4_0324:\n"
     "ldr r0, [sp, #0xc]\n"
     "cmp r0, #4\n"

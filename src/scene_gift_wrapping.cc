@@ -34,11 +34,7 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
             Tool tool = stack.GetTool();
 #endif
             u16 icon = tool.GetIconId();
-#if defined(REGION_JP)
-            SetMenuGridCellIconFromArchive(left_panel.value, index, gUnk_083ED9FC, icon, stack.GetAmount());
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetMenuGridCellIconFromArchive(left_panel.value, index, gUnk_086678A0, icon, stack.GetAmount());
-#endif
+            SetMenuGridCellIconFromArchive(left_panel.value, index, gCommonIndexedResourceArchive, icon, stack.GetAmount());
         }
     }
     if (!held_tool->IsEmpty())
@@ -50,11 +46,7 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
         Tool tool = held_tool->GetTool();
 #endif
         u16 icon = tool.GetIconId();
-#if defined(REGION_JP)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_083ED9FC, icon, held_tool->GetAmount());
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetMenuGridHeaderIconFromArchive(left_panel.value, gUnk_086678A0, icon, held_tool->GetAmount());
-#endif
+        SetMenuGridHeaderIconFromArchive(left_panel.value, gCommonIndexedResourceArchive, icon, held_tool->GetAmount());
     }
 }
 
@@ -77,11 +69,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = 0x160;
-#if defined(REGION_JP)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, index, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuCellIconFromArchive(right_panel.value, index, gUnk_086678A0, icon, 1);
-#endif
+            SetSpriteMenuCellIconFromArchive(right_panel.value, index, gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (!IsHeldItemEmpty(held_item))
@@ -93,11 +81,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             u16 icon = func_0800F20C(held_item).GetIconId();
             if (func_0800F294(held_item).IsWrapped())
                 icon = 0x160;
-#if defined(REGION_JP)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
-#endif
+            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
             break;
         }
         case HeldItem::KIND_ARTICLE:
@@ -105,11 +89,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             u16 icon = held_item->GetArticle().GetIconId();
             if (func_0800F294(held_item).IsWrapped())
                 icon = 0x160;
-#if defined(REGION_JP)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, icon, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, icon, 1);
-#endif
+            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, icon, 1);
             break;
         }
         case HeldItem::KIND_DOG:
@@ -132,11 +112,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             break;
         }
         case HeldItem::KIND_BASKET:
-#if defined(REGION_JP)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, 0x35, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, 0x35, 1);
-#endif
+            SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, 0x35, 1);
             break;
         case HeldItem::KIND_ACTOR_GRAPHIC:
             break;
@@ -305,21 +281,13 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
     if (selection == 9)
     {
         func_0800F528(held_item);
-#if defined(REGION_JP)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_083ED9FC, 0x160, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gUnk_086678A0, 0x160, 1);
-#endif
+        SetSpriteMenuHeaderIconFromArchive(right_panel.value, gCommonIndexedResourceArchive, 0x160, 1);
     }
     else
     {
         rucksack->GetItemAt(GetItemIndex(selection, 0)).TryWrap();
         GameMenuSpritePanel * panel = right_panel.value;
-#if defined(REGION_JP)
-        SetSpriteMenuCellIconFromArchive(panel, GetItemIndex(selection, 0), gUnk_083ED9FC, 0x160, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        SetSpriteMenuCellIconFromArchive(panel, GetItemIndex(selection, 0), gUnk_086678A0, 0x160, 1);
-#endif
+        SetSpriteMenuCellIconFromArchive(panel, GetItemIndex(selection, 0), gCommonIndexedResourceArchive, 0x160, 1);
     }
     SubtractMoneyFromAccount(&save->money_account, 100);
     save->npcs.AddUnk00_6(1);

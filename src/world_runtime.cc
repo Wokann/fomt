@@ -12,12 +12,11 @@ inline WorldItemLandingGraphic::WorldItemLandingGraphic()
 
 GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
     : map(source), unk_194(0), actor_archive(gActorIndexedResourceArchive),
+      unk_DE0(gCommonIndexedResourceArchive),
 #if defined(REGION_JP)
-      unk_DE0(gUnk_083ED9FC),
       unk_E10(gUnk_084A5068),
       unk_E40(gUnk_08480BDC),
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_DE0(gUnk_086678A0),
       unk_E10(gUnk_0871EF00),
       unk_E40(gUnk_086FAA80),
 #endif

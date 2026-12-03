@@ -3263,7 +3263,7 @@ asm_unified(
     "    b .Lraw_code_0803EE94_109345_6\n"
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_109307_2: .word 0x00002BB0\n"
-    ".Lraw_code_0803EE94_109307_6: .word gUnk_083ED9FC\n"
+    ".Lraw_code_0803EE94_109307_6: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_109307_10:\n"
     "    mov r0, r8\n"
     "    bl GetArticle__C12RucksackItem\n"
@@ -3302,7 +3302,7 @@ asm_unified(
     "    b .Lraw_code_0803EE94_109345_6\n"
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_109312_14: .word 0x00002BB0\n"
-    ".Lraw_code_0803EE94_109313_2: .word gUnk_083ED9FC\n"
+    ".Lraw_code_0803EE94_109313_2: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_109313_6:\n"
     "    mov r0, sb\n"
     "    b .Lraw_code_0803EE94_109320_4\n"
@@ -4331,7 +4331,7 @@ asm_unified(
     "\tldr r1, [r5]\n"
     "\tstr r1, [r0]\n"
     "\tldr r0, [r7, #0x78]\n"
-    "\tldr r2, .L080968C0 @ =gUnk_086678A0\n"
+    "\tldr r2, .L080968C0 @ =gCommonIndexedResourceArchive\n"
     "\tmovs r1, #1\n"
     "\tstr r1, [sp]\n"
     "\tadds r1, r6, #0\n"
@@ -4342,7 +4342,7 @@ asm_unified(
     "\tb .L08096A80\n"
     "\t.align 2, 0\n"
     ".L080968BC: .word 0x00002BB0\n"
-    ".L080968C0: .word gUnk_086678A0\n"
+    ".L080968C0: .word gCommonIndexedResourceArchive\n"
     ".L080968C4:\n"
     "\tmov r0, r8\n"
     "\tbl GetArticle__C12RucksackItem\n"
@@ -4370,7 +4370,7 @@ asm_unified(
     "\tldr r1, [r2]\n"
     "\tstr r1, [r0]\n"
     "\tldr r0, [r7, #0x78]\n"
-    "\tldr r2, .L0809691C @ =gUnk_086678A0\n"
+    "\tldr r2, .L0809691C @ =gCommonIndexedResourceArchive\n"
     "\tmovs r1, #1\n"
     "\tstr r1, [sp]\n"
     "\tadds r1, r6, #0\n"
@@ -4381,7 +4381,7 @@ asm_unified(
     "\tb .L08096A80\n"
     "\t.align 2, 0\n"
     ".L08096918: .word 0x00002BB0\n"
-    ".L0809691C: .word gUnk_086678A0\n"
+    ".L0809691C: .word gCommonIndexedResourceArchive\n"
     ".L08096920:\n"
     "\tmov r0, sb\n"
     "\tb .L08096978\n"
@@ -4767,11 +4767,7 @@ asm_unified(
     "    bl SetSpriteMenuCellIconFromArchive\n"
     "    b .Lraw_code_0803EE94_109385_10\n"
     "    .align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lraw_code_0803EE94_109384_14: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lraw_code_0803EE94_109384_14: .word gUnk_086678A0\n"
-#endif
+    ".Lraw_code_0803EE94_109384_14: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_109385_2:\n"
     "    ldr r0, [r5, #0x7c]\n"
     "    adds r1, r6, #0\n"
@@ -7995,11 +7991,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     for (i32 i = 0; i < 8; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             SetMenuGridCellIconFromArchive(core->left_panel.value, i,
-#if defined(REGION_JP)
-                gUnk_083ED9FC,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                gUnk_086678A0,
-#endif
+                gCommonIndexedResourceArchive,
                 gCookingRecipeInventoryUtensilValues[i], 1);
         }
     }
@@ -8023,11 +8015,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
                 icon = Article(recipe.ingredients[i] - (ITEM_FOOD_NONE + 1)).GetIconId();
             }
             SetSpriteMenuCellIconFromArchive(core->right_panel.value, i,
-#if defined(REGION_JP)
-                gUnk_083ED9FC,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                gUnk_086678A0,
-#endif
+                gCommonIndexedResourceArchive,
                 icon, 1);
             core->ingredients[i] = item;
             if (SelectMatchingCookingIngredients(core, item) != -1)
@@ -8420,7 +8408,7 @@ asm_unified(
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_110725_0: .word gText_Cooking_Recipe_Utensils\n"
     ".Lraw_code_0803EE94_110726_0: .word gCookingRecipeInventoryUtensilValues\n"
-    ".Lraw_code_0803EE94_110727_0: .word gUnk_083ED9FC\n"
+    ".Lraw_code_0803EE94_110727_0: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_110727_4: .word 0x05000200\n"
     ".Lraw_code_0803EE94_110727_8: .word 0x06010000\n"
     ".Lraw_code_0803EE94_110728_0: .word gText_Cooking_Recipe_SelectionNames\n"
@@ -8544,7 +8532,7 @@ asm_unified(
     "\tldrh r3, [r5]\n"
     "\tstr r6, [sp]\n"
     "\tadds r1, r4, #0\n"
-    "\tldr r2, .L08098FE4 @ =gUnk_086678A0\n"
+    "\tldr r2, .L08098FE4 @ =gCommonIndexedResourceArchive\n"
     "\tbl SetMenuGridCellIconFromArchive\n"
     ".L08098DDC:\n"
     "\tadds r5, #2\n"
@@ -8792,7 +8780,7 @@ asm_unified(
     "\t.align 2, 0\n"
     ".L08098FDC: .word gText_Cooking_Recipe_Utensils\n"
     ".L08098FE0: .word gCookingRecipeInventoryUtensilValues\n"
-    ".L08098FE4: .word gUnk_086678A0\n"
+    ".L08098FE4: .word gCommonIndexedResourceArchive\n"
     ".L08098FE8: .word OBJ_PLTT\n"
     ".L08098FEC: .word OBJ_VRAM0\n"
     ".L08098FF0: .word gText_Cooking_Recipe_SelectionNames\n"
@@ -10048,7 +10036,7 @@ asm_unified(
     "    pop {r4, r5, r6, r7}\n"
     "    pop {r0}\n"
     "    bx r0\n"
-    ".Lraw_code_0803EE94_110979_10: .word gUnk_083ED9FC\n"
+    ".Lraw_code_0803EE94_110979_10: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_110981_0: .word gText_Cooking_Recipe_Empty\n"
     ".Lraw_code_0803EE94_110982_0: .word gUiNumberGlyphTiles\n"
     ".Lraw_code_0803EE94_110983_0: .word 0x06010000\n"
@@ -11276,7 +11264,7 @@ asm_unified(
     "\tmovs r1, #1\n"
     "\tstr r1, [sp]\n"
     "\tadds r1, r5, #0\n"
-    "\tldr r2, .L08099A94 @ =gUnk_086678A0\n"
+    "\tldr r2, .L08099A94 @ =gCommonIndexedResourceArchive\n"
     "\tbl SetMenuGridCellIconFromArchive\n"
     ".L0809976A:\n"
     "\tadds r4, #4\n"
@@ -11662,7 +11650,7 @@ asm_unified(
     "\tpop {r0}\n"
     "\tbx r0\n"
     "\t.align 2, 0\n"
-    ".L08099A94: .word gUnk_086678A0\n"
+    ".L08099A94: .word gCommonIndexedResourceArchive\n"
     ".L08099A98: .word gText_Cooking_Recipe_Empty\n"
     ".L08099A9C: .word gUiNumberGlyphTiles\n"
     ".L08099AA0: .word OBJ_VRAM0\n"

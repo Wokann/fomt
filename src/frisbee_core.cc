@@ -73,14 +73,15 @@ extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gUnk_0873DE44[];
 extern u8 const gUnk_0873ED1C[];
 extern u8 const gMinigameStartBannerArchive[];
+extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gCharacterEmotionBubbleArchive[];
 extern u8 const gMinigameMissBannerArchive[];
 #if defined(REGION_JP)
 extern u8 const gUnk_084B3FAC[], gUnk_084C65BC[];
-extern u8 const gUnk_083ED9FC[], gUnk_084C0850[];
+extern u8 const gUnk_084C0850[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern u8 const gUnk_0872DE44[], gUnk_08740454[];
-extern u8 const gUnk_086678A0[], gUnk_0873A6E8[];
+extern u8 const gUnk_0873A6E8[];
 #endif
 
 inline FrisbeeTextVariables::FrisbeeTextVariables() : article_id(0) {}
@@ -110,11 +111,10 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
 #endif
       unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gUnk_0873DE44),
       unk_archive_110(gMinigameMissBannerArchive),
+      unk_archive_140(gCommonIndexedResourceArchive),
 #if defined(REGION_JP)
-      unk_archive_140(gUnk_083ED9FC),
       unk_archive_170(gUnk_084C0850), unk_archive_1A0(gUnk_0873ED1C),
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_archive_140(gUnk_086678A0),
       unk_archive_170(gUnk_0873A6E8), unk_archive_1A0(gUnk_0873ED1C),
 #endif
       unk_archive_1D0(gCharacterEmotionBubbleArchive),

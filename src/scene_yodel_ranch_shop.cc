@@ -176,11 +176,7 @@ asm_unified(
     "b .Lyodel_ranch_2_0126\n"
     ".align 2, 0\n"
     ".Lyodel_ranch_2_010c: .word gLivestockShopCatalog\n"
-#if defined(REGION_JP)
-    ".Lyodel_ranch_2_0110: .word gUnk_083ED9FC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lyodel_ranch_2_0110: .word gUnk_086678A0\n"
-#endif
+    ".Lyodel_ranch_2_0110: .word gCommonIndexedResourceArchive\n"
     ".Lyodel_ranch_2_0114:\n"
     "mov r4, sp\n"
     "adds r4, #0xd5\n"
