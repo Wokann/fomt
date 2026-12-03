@@ -162,7 +162,7 @@ struct GameSceneWorld : GameObject {
     virtual void RedrawRucksackShelfAfterPurchase() asm("func_0801DE30");
     virtual void RedrawBlueFeatherShelfAfterPurchase() asm("func_0801DE3C");
     virtual void vfunc_104() asm("func_0801DE48");
-    virtual bool vfunc_108(Vec2 const & position) asm("func_0801DEB4");
+    virtual bool GrazeNearestMatureGrass(Vec2 const & position) asm("GrazeNearestMatureGrass");
     virtual void OpenDoor(MaryDoorIndex door_index) asm("SetWorldMapPatchFlag");
     virtual void CloseDoor(MaryDoorIndex door_index) asm("ClearWorldMapPatchFlag");
     virtual void vfunc_114() asm("CollectDailyShippingRevenue");
@@ -175,7 +175,7 @@ struct GameSceneWorld : GameObject {
     virtual AEntity * vfunc_12C(u32 id) asm("GetWorldEntity");
     virtual AEntity * vfunc_130(u32 id) asm("GetWorldEntityConst");
     virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) asm("FindNearestOverlappingWorldEntitySlot");
-    virtual void vfunc_138() asm("func_0801E084");
+    virtual void RecoverWorldEntitiesForNewDay() asm("RecoverWorldEntitiesForNewDay");
     virtual void QueueDogBallRemoval(u8 missing_terrain) asm("QueueWorldDogBallRemoval");
     virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind) asm("QueueWorldScript");
     virtual GameStateClock const * GetClock() asm("GetWorldClock");

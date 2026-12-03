@@ -114,7 +114,7 @@ struct GameObject : GameObjectBase
     virtual void RedrawRucksackShelfAfterPurchase() = 0;
     virtual void RedrawBlueFeatherShelfAfterPurchase() = 0;
     virtual void vfunc_104() = 0;
-    virtual bool vfunc_108(Vec2 const & position) = 0;
+    virtual bool GrazeNearestMatureGrass(Vec2 const & position) = 0;
     virtual void OpenDoor(MaryDoorIndex door_index) = 0;
     virtual void CloseDoor(MaryDoorIndex door_index) = 0;
     virtual void vfunc_114() = 0;
@@ -126,7 +126,7 @@ struct GameObject : GameObjectBase
     virtual AEntity * vfunc_12C(u32 id) = 0;
     virtual AEntity * vfunc_130(u32 id) = 0;
     virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds) = 0;
-    virtual void vfunc_138() = 0;
+    virtual void RecoverWorldEntitiesForNewDay() = 0;
     // Remove the dog ball on the next world update. Missing terrain skips the water effects.
     virtual void QueueDogBallRemoval(u8 missing_terrain) = 0;
     virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind) = 0;

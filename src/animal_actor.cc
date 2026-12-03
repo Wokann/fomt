@@ -4468,7 +4468,7 @@ void CowActor::Update(EntityUpdateContext const & context)
             && world.GetClock()->weather_today != 0 && !saved->IsUnhappy())
             saved->SetUnhappy();
         if (previous < 240 && current >= 240) {
-            if (world.vfunc_108(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
+            if (world.GrazeNearestMatureGrass(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
                 saved->SetFed();
         }
         if (previous < 300 && current >= 300 && world.GetClock()->weather_today == 0) {
@@ -4911,7 +4911,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
             && world.GetClock()->weather_today != 0 && !saved->IsUnhappy())
             saved->SetUnhappy();
         if (previous < 240 && current >= 240) {
-            if (world.vfunc_108(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
+            if (world.GrazeNearestMatureGrass(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
                 saved->SetFed();
         }
         if (previous < 300 && current >= 300 && world.GetClock()->weather_today == 0) {

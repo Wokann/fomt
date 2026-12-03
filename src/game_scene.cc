@@ -1888,7 +1888,7 @@ void GameScene::RebuildMapEntitiesForNewDay()
     current->game_object = nullptr;
     current->save->DayUpdate();
     current->game_object = CreateGameWorld(current->save, current->scene, false);
-    current->game_object.value->vfunc_138();
+    current->game_object.value->RecoverWorldEntitiesForNewDay();
     PlayerActor * player = static_cast<PlayerActor *>(current->game_object.value->GetEntity(ENTITY_PLAYER));
     GameScenePreservedPlayerLocation & preserved =
         gCurrentGameSceneScriptController->preserved_player_location;
