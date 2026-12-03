@@ -61,6 +61,22 @@ struct HarvestSpriteAnimalCareUiScene : AScene {
     HarvestSpriteAnimalCareCore * core;
 };
 
+enum AnimalCareChickenPhase {
+    ANIMAL_CARE_CHICKEN_IDLE = 0,
+    ANIMAL_CARE_CHICKEN_WAITING = 1,
+    ANIMAL_CARE_CHICKEN_HUNGRY = 2,
+    ANIMAL_CARE_CHICKEN_ENTERING = 3,
+    ANIMAL_CARE_CHICKEN_LEAVING = 4,
+    ANIMAL_CARE_CHICKEN_OUTSIDE = 5,
+    ANIMAL_CARE_CHICKEN_REENTRY_DELAY = 6,
+};
+
+enum AnimalCareFeedState {
+    ANIMAL_CARE_FEED_IDLE = 0,
+    ANIMAL_CARE_FEED_REQUESTED = 1,
+    ANIMAL_CARE_FEED_HIDDEN = 2,
+};
+
 // The native constructor calls HardwareContext, stores this class's vptr at
 // +4, and owns the resources declared below. Unrecovered RAM fields remain
 // explicit unknown storage. Owned members reproduce the native cleanup order.
@@ -130,18 +146,18 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 animations_paused;
     u32 unk_840;
     i32 selection_index;      /* +0x844, indexes the husbandry selection values */
-    u32 unk_848[5];           /* +0x848, five zeroed words */
+    AnimalCareChickenPhase chicken_phases[5];
     i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
-    u32 unk_870[5];           /* +0x870, five zeroed words */
+    AnimalCareFeedState feed_states[5];
     u32 match_index;          /* +0x884, husbandry match index (5 = none) */
     AnimalCareMinigameTileHandles tiles;
     u8 match_value;           /* +0x8E0, compared against the husbandry table */
-    u8 unk_8E1[5];
+    u8 chicken_y[5];
     u16 wait_intervals[5];
-    u16 unk_8F0[5];           /* +0x8F0, zeroed per slot */
+    u16 chicken_phase_frames[5];
     u8 unk_8FA;               /* +0x8FA */
     u8 unk_8FB;               /* +0x8FB */
-    u16 unk_8FC[5];           /* +0x8FC, zeroed per slot */
+    u16 chicken_reentry_frames[5];
     u8 counters[5];           /* +0x906, counts up to 0x3C */
     u8 seconds_remaining;
     u8 unk_90C;
@@ -151,7 +167,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 unk_910;
     u8 unk_914;               /* +0x914 */
     bool needs_wait_interval[5];
-    u8 unk_91A[0x91F - 0x91A];
+    u8 chicken_graphics_dirty[5];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
     u8 unk_924[5];
     u8 unk_929;
@@ -196,8 +212,8 @@ extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 
 extern "C" u16 func_080B3990(HarvestSpriteAnimalCareCore * self);
-extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0[3];
-extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1[5];
+extern u16 const gAnimalCareFeedResourceIndices[3];
+extern u16 const gAnimalCareChickenResourceIndices[5];
 extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2[3];
 extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3[7];
 

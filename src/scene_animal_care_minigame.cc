@@ -4540,7 +4540,7 @@ asm_unified(
     "ldr r4, [r0]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x60]\n"
-    "bl func_080B39D8\n"
+    "bl GetAnimalCareChickenResourceIndex\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -5026,7 +5026,7 @@ asm_unified(
     "ldr r4, [r0]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x60]\n"
-    "bl func_080B39BC\n"
+    "bl GetAnimalCareFeedResourceIndex\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -5569,15 +5569,15 @@ void HarvestSpriteAnimalCareCore::ResetState()
 {
     selection_index = 0;
     for (i32 i = 0; i < 5; ++i) {
-        unk_848[i] = 0;
-        unk_870[i] = 0;
+        chicken_phases[i] = ANIMAL_CARE_CHICKEN_IDLE;
+        feed_states[i] = ANIMAL_CARE_FEED_IDLE;
         timers[i] = 0;
-        unk_8E1[i] = 112;
-        unk_8F0[i] = 0;
+        chicken_y[i] = 112;
+        chicken_phase_frames[i] = 0;
         needs_wait_interval[i] = true;
-        unk_8FC[i] = 0;
+        chicken_reentry_frames[i] = 0;
         counters[i] = 0;
-        unk_91A[i] = 1;
+        chicken_graphics_dirty[i] = 1;
         phase_flags[i] = 1;
         unk_924[i] = 1;
     }
@@ -11369,16 +11369,16 @@ u16 func_080B3990(HarvestSpriteAnimalCareCore * self)
         self->sprite_variant * 0x54;
 }
 
-extern "C" u16 func_080B39BC(HarvestSpriteAnimalCareCore * core, u32 index)
+extern "C" u16 GetAnimalCareFeedResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
 {
-    u16 const * table = gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0;
-    return table[core->unk_870[index]];
+    u16 const * table = gAnimalCareFeedResourceIndices;
+    return table[core->feed_states[index]];
 }
 
-extern "C" u16 func_080B39D8(HarvestSpriteAnimalCareCore * core, u32 index)
+extern "C" u16 GetAnimalCareChickenResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
 {
-    u16 const * table = gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1;
-    return table[core->unk_848[index]];
+    u16 const * table = gAnimalCareChickenResourceIndices;
+    return table[core->chicken_phases[index]];
 }
 
 extern "C" u16 func_080B39F4(HarvestSpriteAnimalCareCore * core, u32 index)
@@ -11398,39 +11398,39 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
     func_080B34DC(core);
     core->selection_index = 3;
     core->unk_929 = 1;
-    if (core->unk_870[core->match_index] == 0) {
-        if (core->unk_848[core->match_index] == 1) {
-            core->unk_8F0[core->match_index] = 0;
+    if (core->feed_states[core->match_index] == ANIMAL_CARE_FEED_IDLE) {
+        if (core->chicken_phases[core->match_index] == ANIMAL_CARE_CHICKEN_WAITING) {
+            core->chicken_phase_frames[core->match_index] = 0;
             core->timers[core->match_index] = 1;
             ++core->unk_90D;
             core->phase_flags[core->match_index] = 1;
             core->counters[core->match_index] = 0;
             core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
         }
-    } else if (core->unk_870[core->match_index] == 1) {
+    } else if (core->feed_states[core->match_index] == ANIMAL_CARE_FEED_REQUESTED) {
         u32 feed_slot = core->match_index;
-        core->unk_870[feed_slot] = 0;
-        core->unk_8F0[feed_slot] = 0;
+        core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
+        core->chicken_phase_frames[feed_slot] = 0;
         core->needs_wait_interval[core->match_index] = true;
         u32 animation_slot = core->match_index;
-        core->unk_848[animation_slot] = 1;
+        core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_WAITING;
         core->timers[animation_slot] = 2;
-        core->unk_91A[animation_slot] = 1;
+        core->chicken_graphics_dirty[animation_slot] = 1;
         core->unk_924[core->match_index] = 1;
         core->phase_flags[core->match_index] = 1;
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
     } else {
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
         u32 feed_slot = core->match_index;
-        core->unk_870[feed_slot] = 0;
+        core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
         core->unk_924[feed_slot] = 1;
         u32 animation_slot = core->match_index;
-        if (core->unk_848[animation_slot] == 4) {
-            core->unk_848[animation_slot] = 3;
-            core->unk_91A[animation_slot] = 1;
-        } else if (core->unk_848[animation_slot] == 5) {
-            core->unk_848[animation_slot] = 6;
-            core->unk_91A[animation_slot] = 1;
+        if (core->chicken_phases[animation_slot] == ANIMAL_CARE_CHICKEN_LEAVING) {
+            core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_ENTERING;
+            core->chicken_graphics_dirty[animation_slot] = 1;
+        } else if (core->chicken_phases[animation_slot] == ANIMAL_CARE_CHICKEN_OUTSIDE) {
+            core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_REENTRY_DELAY;
+            core->chicken_graphics_dirty[animation_slot] = 1;
         }
     }
 }
@@ -11491,9 +11491,7 @@ u32 const gUnk_080B0BB8SecondValues[5] = {
 
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 
-// These fixed tables are read by the still-native Animal Husbandry minigame
-// code.  Their precise gameplay roles are not decoded yet; names retain the
-// known table access shape and owning minigame only.
+// Match positions for the five feeding slots.
 u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5] = {
     0x48, 0x60, 0x78, 0x90, 0xA8,
 };
@@ -11501,10 +11499,11 @@ u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5] = {
 u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[4] = {
     0x0424, 0x0422, 0x0423, 0x0428,
 };
-u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0[3] = {
+u16 const gAnimalCareFeedResourceIndices[3] = {
     1, 0, 0,
 };
-u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1[5] = {
+// The draw loop skips the outside and reentry-delay phases.
+u16 const gAnimalCareChickenResourceIndices[5] = {
     0x071D, 0x0725, 0x0731, 0x0721, 0x0720,
 };
 u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2[3] = {

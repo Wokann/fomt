@@ -34048,22 +34048,16 @@ EU、DE 的完整构建和 SHA-1 校验均已通过。
 字面量均一致。函数不含代码 `.incbin`、原始 `.byte`、`.set`、`.thumb_set` 或地址偏移
 伪匹配。JP、US、EU、DE 的完整构建、SHA-1 与基准 ROM 的逐字节校验均已通过。
 
-`func_080B39BC` 的 JP 物理范围已直接提升：JP 为
-`0x080B33F0`–`0x080B340B`（`0x1C` 字节），普通三区为 US
-`0x080B39BC`–`0x080B39D7`、EU `0x080B39A4`–`0x080B39BF`、DE
-`0x080B38D4`–`0x080B38EF`。函数保留既有的跨区逻辑符号名，入口本身直接位于 JP
-物理地址，不使用 `.set` 或别名。唯一的原始字节差异是索引值数组地址，现直接重定位
-到 `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0`；无代码 `.incbin`、原始
-`.byte`、`.set`、`.thumb_set` 或地址偏移伪匹配。JP、US、EU、DE 的完整构建、SHA-1
-与基准 ROM 的逐字节校验均已通过。
+`GetAnimalCareFeedResourceIndex`（旧名 `func_080B39BC`）覆盖 JP
+`0x080B33F0`–`0x080B340B`，US `0x080B39BC`–`0x080B39D7`，
+EU `0x080B39A4`–`0x080B39BF`，DE `0x080B38D4`–`0x080B38EF`。
+它用喂食状态查询 `gAnimalCareFeedResourceIndices`。
 
-`func_080B340C` 的 JP 索引值辅助函数已直接提升：JP 覆盖
-`0x080B340C`–`0x080B3427`（`0x1C` 字节），普通三区对应为 US
-`func_080B39D8`（`0x080B39D8`–`0x080B39F3`）、EU
-`0x080B39C0`–`0x080B39DB`、DE `0x080B38F0`–`0x080B390B`。唯一的跨区原始字节
-差异是第二个索引值数组的实际地址，现以
-`gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1` 的真实重定位表达；无代码
-`.incbin`、原始 `.byte`、`.set`、`.thumb_set` 或地址偏移伪匹配。
+`GetAnimalCareChickenResourceIndex`（旧名 `func_080B39D8`）覆盖 JP
+`0x080B340C`–`0x080B3427`，US `0x080B39D8`–`0x080B39F3`，
+EU `0x080B39C0`–`0x080B39DB`，DE `0x080B38F0`–`0x080B390B`。
+它用鸡只行动阶段查询 `gAnimalCareChickenResourceIndices`。绘制入口跳过场外和等待重入阶段。
+两个函数各为 `0x1C` 字节，跨区字节差异出自各版资源索引表地址。
 
 `func_080B3428` 的第三个 JP 索引值辅助函数也已直接提升：JP 覆盖
 `0x080B3428`–`0x080B3443`（`0x1C` 字节），普通三区对应为 US
