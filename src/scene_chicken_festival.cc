@@ -537,7 +537,7 @@ asm_unified(
     ".Lchicken_festival_0474: .word 0x73c\n"
     ".Lchicken_festival_0478: .word gActorIndexedResourceArchive\n"
     ".Lchicken_festival_047c: .word 0x77c\n"
-    ".Lchicken_festival_0480: .word gUnk_0873DE44\n"
+    ".Lchicken_festival_0480: .word gMinigamePauseBannerArchive\n"
     ".Lchicken_festival_0484: .word gCharacterEmotionBubbleArchive\n"
     ".Lchicken_festival_0488: .word 0x784\n"
     ".Lchicken_festival_048c: .word gChickenFestivalRoundLabelArchive\n"

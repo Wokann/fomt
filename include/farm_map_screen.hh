@@ -138,7 +138,7 @@ struct FarmMapScreenExteriorStyleData
     u8 mailbox[3][3];
 };
 
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 extern u8 const gFarmStatusMapIndexedResourceArchive[];
 
 extern u8 const gFarmMapCoopLevel1PrimaryTilemap[];

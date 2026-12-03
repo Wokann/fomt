@@ -4,8 +4,8 @@
 
     @ The JP archive is byte-identical to the three overseas archives.
     @ Share the existing tables and PNG/PAL build inputs, not raw ROM bytes.
-    .global gUnk_08527094
-gUnk_08527094:
+    .global gUiNavigationArrowArchive
+gUiNavigationArrowArchive:
     .include "graphics/shared_resource_08527094/archive.inc"
     .global gUnk_08527238
 gUnk_08527238:
@@ -8356,8 +8356,8 @@ gWateringMinigameSoilTileArchive:
     .global gMinigameMissBannerArchive
 gMinigameMissBannerArchive:
     .include "graphics/regional_resource_0873d6d8/archive.inc"
-    .global gUnk_0873DE44
-gUnk_0873DE44:
+    .global gMinigamePauseBannerArchive
+gMinigamePauseBannerArchive:
     .include "graphics/shared_resource_0873de44/archive.inc"
     .global gMinigameStartBannerArchive
 gMinigameStartBannerArchive:
@@ -8694,35 +8694,35 @@ gUnk_08751AAC:
     .global gUnk_08751B2C
 gUnk_08751B2C:
     .incbin "graphics/ui/animal_festival/shared/icon_03.gbapal"
-    .global gUnk_08751B4C
-gUnk_08751B4C:
+    .global gAdultCowIconTiles
+gAdultCowIconTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_04.4bpp"
-    .global gUnk_08751BCC
-gUnk_08751BCC:
+    .global gAdultCowIconPalette
+gAdultCowIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_04.gbapal"
-    .global gUnk_08751BEC
-gUnk_08751BEC:
+    .global gYoungCowIconTiles
+gYoungCowIconTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_05.4bpp"
-    .global gUnk_08751C6C
-gUnk_08751C6C:
+    .global gYoungCowIconPalette
+gYoungCowIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_05.gbapal"
-    .global gUnk_08751C8C
-gUnk_08751C8C:
+    .global gPregnantCowIconTiles
+gPregnantCowIconTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_06.4bpp"
-    .global gUnk_08751D0C
-gUnk_08751D0C:
+    .global gPregnantCowIconPalette
+gPregnantCowIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_06.gbapal"
-    .global gUnk_08751D2C
-gUnk_08751D2C:
+    .global gCalfIconTiles
+gCalfIconTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_07.4bpp"
-    .global gUnk_08751DAC
-gUnk_08751DAC:
+    .global gCalfIconPalette
+gCalfIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_07.gbapal"
-    .global gUnk_08751DCC
-gUnk_08751DCC:
+    .global gMilkedCowIconTiles
+gMilkedCowIconTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_08.4bpp"
-    .global gUnk_08751E4C
-gUnk_08751E4C:
+    .global gMilkedCowIconPalette
+gMilkedCowIconPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
     .global gUnk_08751E6C
 gUnk_08751E6C:
@@ -8907,29 +8907,29 @@ gUnk_0875316C:
     .global gUnk_087531EC
 gUnk_087531EC:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_14.gbapal"
-    .global gUnk_0875320C
-gUnk_0875320C:
+    .global gAdultSheepIconTiles
+gAdultSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.4bpp"
-    .global gUnk_0875328C
-gUnk_0875328C:
+    .global gAdultSheepIconPalette
+gAdultSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.gbapal"
-    .global gUnk_087532AC
-gUnk_087532AC:
+    .global gShearedSheepIconTiles
+gShearedSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.4bpp"
-    .global gUnk_0875332C
-gUnk_0875332C:
+    .global gShearedSheepIconPalette
+gShearedSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.gbapal"
-    .global gUnk_0875334C
-gUnk_0875334C:
+    .global gPregnantSheepIconTiles
+gPregnantSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.4bpp"
-    .global gUnk_087533CC
-gUnk_087533CC:
+    .global gPregnantSheepIconPalette
+gPregnantSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.gbapal"
-    .global gUnk_087533EC
-gUnk_087533EC:
+    .global gLambIconTiles
+gLambIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.4bpp"
-    .global gUnk_0875346C
-gUnk_0875346C:
+    .global gLambIconPalette
+gLambIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.gbapal"
     .global gUnk_0875348C
 gUnk_0875348C:
@@ -9128,8 +9128,8 @@ gUnk_UiSharedResourceData_001:
 @ Each address is recovered from a matched DE ROM pointer literal.  Keeping
 @ labels physical avoids synthetic .set aliases.
 	@ Direct DE farm-status preview resources in the original asset stream.
-	.global gUnk_08527094
-gUnk_08527094:
+	.global gUiNavigationArrowArchive
+gUiNavigationArrowArchive:
 	.include "graphics/shared_resource_08527094/archive.inc"
 	.global gUnk_08527238
 gUnk_08527238:
@@ -17539,8 +17539,8 @@ gWateringMinigameSoilTileArchive:
 	.global gMinigameMissBannerArchive
 gMinigameMissBannerArchive:
 	.include "graphics/regional_resource_0873d6d8/archive.inc"
-	.global gUnk_0873DE44
-gUnk_0873DE44:
+	.global gMinigamePauseBannerArchive
+gMinigamePauseBannerArchive:
 	.include "graphics/shared_resource_0873de44/archive.inc"
 	.global gMinigameStartBannerArchive
 gMinigameStartBannerArchive:
@@ -17878,35 +17878,35 @@ gUnk_08751AAC:
 	.global gUnk_08751B2C
 gUnk_08751B2C:
 	.incbin "graphics/ui/animal_festival/shared/icon_03.gbapal"
-	.global gUnk_08751B4C
-gUnk_08751B4C:
+	.global gAdultCowIconTiles
+gAdultCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_04.4bpp"
-	.global gUnk_08751BCC
-gUnk_08751BCC:
+	.global gAdultCowIconPalette
+gAdultCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_04.gbapal"
-	.global gUnk_08751BEC
-gUnk_08751BEC:
+	.global gYoungCowIconTiles
+gYoungCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_05.4bpp"
-	.global gUnk_08751C6C
-gUnk_08751C6C:
+	.global gYoungCowIconPalette
+gYoungCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_05.gbapal"
-	.global gUnk_08751C8C
-gUnk_08751C8C:
+	.global gPregnantCowIconTiles
+gPregnantCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_06.4bpp"
-	.global gUnk_08751D0C
-gUnk_08751D0C:
+	.global gPregnantCowIconPalette
+gPregnantCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_06.gbapal"
-	.global gUnk_08751D2C
-gUnk_08751D2C:
+	.global gCalfIconTiles
+gCalfIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_07.4bpp"
-	.global gUnk_08751DAC
-gUnk_08751DAC:
+	.global gCalfIconPalette
+gCalfIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_07.gbapal"
-	.global gUnk_08751DCC
-gUnk_08751DCC:
+	.global gMilkedCowIconTiles
+gMilkedCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.4bpp"
-	.global gUnk_08751E4C
-gUnk_08751E4C:
+	.global gMilkedCowIconPalette
+gMilkedCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
 	.global gUnk_08751E6C
 gUnk_08751E6C:
@@ -18089,29 +18089,29 @@ gUnk_0875316C:
 	.global gUnk_087531EC
 gUnk_087531EC:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_14.gbapal"
-	.global gUnk_0875320C
-gUnk_0875320C:
+	.global gAdultSheepIconTiles
+gAdultSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.4bpp"
-	.global gUnk_0875328C
-gUnk_0875328C:
+	.global gAdultSheepIconPalette
+gAdultSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.gbapal"
-	.global gUnk_087532AC
-gUnk_087532AC:
+	.global gShearedSheepIconTiles
+gShearedSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.4bpp"
-	.global gUnk_0875332C
-gUnk_0875332C:
+	.global gShearedSheepIconPalette
+gShearedSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.gbapal"
-	.global gUnk_0875334C
-gUnk_0875334C:
+	.global gPregnantSheepIconTiles
+gPregnantSheepIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.4bpp"
-	.global gUnk_087533CC
-gUnk_087533CC:
+	.global gPregnantSheepIconPalette
+gPregnantSheepIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.gbapal"
-	.global gUnk_087533EC
-gUnk_087533EC:
+	.global gLambIconTiles
+gLambIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.4bpp"
-	.global gUnk_0875346C
-gUnk_0875346C:
+	.global gLambIconPalette
+gLambIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.gbapal"
 	.global gUnk_0875348C
 gUnk_0875348C:
@@ -18303,8 +18303,8 @@ gUnk_UiSharedResourceData_001:
 	.endif
 	.endm
 	.ifndef REGION_DE
-    .global gUnk_08527094
-gUnk_08527094:
+    .global gUiNavigationArrowArchive
+gUiNavigationArrowArchive:
     .include "graphics/shared_resource_08527094/archive.inc"
 
     .global gUnk_08527238
@@ -26976,8 +26976,8 @@ gUnk_0873D234:
 gMinigameMissBannerArchive:
 	.include "graphics/regional_resource_0873d6d8/archive.inc"
 
-	.global gUnk_0873DE44
-gUnk_0873DE44:
+	.global gMinigamePauseBannerArchive
+gMinigamePauseBannerArchive:
 	.include "graphics/shared_resource_0873de44/archive.inc"
 
 	.global gMinigameStartBannerArchive
@@ -27361,35 +27361,35 @@ gUnk_08751AAC:
 	.global gUnk_08751B2C
 gUnk_08751B2C:
 	.incbin "graphics/ui/animal_festival/shared/icon_03.gbapal"
-	.global gUnk_08751B4C
-gUnk_08751B4C:
+	.global gAdultCowIconTiles
+gAdultCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_04.4bpp"
-	.global gUnk_08751BCC
-gUnk_08751BCC:
+	.global gAdultCowIconPalette
+gAdultCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_04.gbapal"
-	.global gUnk_08751BEC
-gUnk_08751BEC:
+	.global gYoungCowIconTiles
+gYoungCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_05.4bpp"
-	.global gUnk_08751C6C
-gUnk_08751C6C:
+	.global gYoungCowIconPalette
+gYoungCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_05.gbapal"
-	.global gUnk_08751C8C
-gUnk_08751C8C:
+	.global gPregnantCowIconTiles
+gPregnantCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_06.4bpp"
-	.global gUnk_08751D0C
-gUnk_08751D0C:
+	.global gPregnantCowIconPalette
+gPregnantCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_06.gbapal"
-	.global gUnk_08751D2C
-gUnk_08751D2C:
+	.global gCalfIconTiles
+gCalfIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_07.4bpp"
-	.global gUnk_08751DAC
-gUnk_08751DAC:
+	.global gCalfIconPalette
+gCalfIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_07.gbapal"
-	.global gUnk_08751DCC
-gUnk_08751DCC:
+	.global gMilkedCowIconTiles
+gMilkedCowIconTiles:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.4bpp"
-	.global gUnk_08751E4C
-gUnk_08751E4C:
+	.global gMilkedCowIconPalette
+gMilkedCowIconPalette:
 	.incbin "graphics/ui/animal_festival/shared/icon_08.gbapal"
 	.global gUnk_08751E6C
 gUnk_08751E6C:
@@ -27596,29 +27596,29 @@ gUnk_0875316C:
 	.global gUnk_087531EC
 gUnk_087531EC:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_14.gbapal"
-	.global gUnk_0875320C
-gUnk_0875320C:
+	.global gAdultSheepIconTiles
+gAdultSheepIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.4bpp"
-	.global gUnk_0875328C
-gUnk_0875328C:
+	.global gAdultSheepIconPalette
+gAdultSheepIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_15.gbapal"
-	.global gUnk_087532AC
-gUnk_087532AC:
+	.global gShearedSheepIconTiles
+gShearedSheepIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.4bpp"
-	.global gUnk_0875332C
-gUnk_0875332C:
+	.global gShearedSheepIconPalette
+gShearedSheepIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_16.gbapal"
-	.global gUnk_0875334C
-gUnk_0875334C:
+	.global gPregnantSheepIconTiles
+gPregnantSheepIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.4bpp"
-	.global gUnk_087533CC
-gUnk_087533CC:
+	.global gPregnantSheepIconPalette
+gPregnantSheepIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_17.gbapal"
-	.global gUnk_087533EC
-gUnk_087533EC:
+	.global gLambIconTiles
+gLambIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.4bpp"
-	.global gUnk_0875346C
-gUnk_0875346C:
+	.global gLambIconPalette
+gLambIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.gbapal"
 	.global gUnk_0875348C
 gUnk_0875348C:

@@ -358,7 +358,7 @@ extern u8 const gUnk_0872EE78[];
 extern u8 const gUnk_0873CCB4[];
 extern u8 const gUnk_0873D234[];
 extern u8 const gUnk_0873CF90[];
-extern u8 const gUnk_0873DE44[];
+extern u8 const gMinigamePauseBannerArchive[];
 extern u8 const gUnk_0873ED1C[];
 extern u8 const gUnk_087401A4[];
 extern u8 const gActorIndexedResourceArchive[];

@@ -503,7 +503,7 @@ asm_unified(
     ".Lanimal_care_00_03d4: .word __vt_27HarvestSpriteAnimalCareCore\n"
     ".Lanimal_care_00_03d8: .word gMinigameStartBannerArchive\n"
     ".Lanimal_care_00_03dc: .word 0x41c\n"
-    ".Lanimal_care_00_03e0: .word gUnk_0873DE44\n"
+    ".Lanimal_care_00_03e0: .word gMinigamePauseBannerArchive\n"
     ".Lanimal_care_00_03e4: .word gMinigameGoldenSwirlArchive\n"
     ".Lanimal_care_00_03e8: .word 0x424\n"
     ".Lanimal_care_00_03ec: .word gActorIndexedResourceArchive\n"

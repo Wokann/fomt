@@ -466,7 +466,7 @@ asm_unified(
     ".Lshop_common_03d0: .word 0x67c\n"
     ".Lshop_common_03d4: .word 0x434\n"
     ".Lshop_common_03d8: .word 0x4d4\n"
-    ".Lshop_common_03dc: .word gUnk_08527094\n"
+    ".Lshop_common_03dc: .word gUiNavigationArrowArchive\n"
     ".Lshop_common_03e0: .word 0x504\n"
     ".Lshop_common_03e4: .word gUiHandCursorArchive\n"
     ".Lshop_common_03e8: .word 0x534\n"

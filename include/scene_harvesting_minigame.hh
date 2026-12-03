@@ -176,7 +176,7 @@ extern u16 const gHarvestingSpriteAnimationOffsets[11];
 extern u16 const gUnk_080C0B58Values[7];
 
 
-extern u8 const gUnk_0873DE44[];
+extern u8 const gMinigamePauseBannerArchive[];
 extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gMinigameGoldenSwirlArchive[];

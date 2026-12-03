@@ -137,7 +137,7 @@ struct ReferencePageSceneCore : HardwareContext {
 
 EXTERN_C
 
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 
 void LoadReferencePageGraphics(ReferencePageSceneCore *);
 void InitializeReferenceBookList(ReferencePageSceneCore *);

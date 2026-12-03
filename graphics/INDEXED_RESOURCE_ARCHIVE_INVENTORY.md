@@ -20,7 +20,7 @@ as a shared payload.
 
 | Label | JP | US | EU | DE | Length | Header counts | Entries | Source status |
 | --- | --- | --- | --- | --- | ---: | --- | ---: | --- |
-| `gUnk_08527094` | `0x2AD1F0` | `0x527094` | `0x5270F0` | `0x2AE130` | `0x1A4` | 4, 8, 7, 4, 1, 0 | 8 | source-owned direct link, four-region shared: `graphics/shared_resource_08527094/` |
+| `gUiNavigationArrowArchive` | `0x2AD1F0` | `0x527094` | `0x5270F0` | `0x2AE130` | `0x1A4` | 4, 8, 7, 4, 1, 0 | 8 | source-owned direct link, four-region shared: `graphics/shared_resource_08527094/` |
 | `gWorldMapSpriteArchive` | `0x3ED1BC` | `0x667060` | `0x6670BC` | `0x3EE0FC` | `0x840` | 3, 16, 3, 52, 2, 0 | 16 | source-owned direct link, four-region shared: `graphics/small_companion_archive/` |
 | `gCommonIndexedResourceArchive` | `0x3ED9FC` | `0x6678A0` | `0x6678FC` | `0x3EE93C` | `0x12848` | 493, 500, 101, 1624, 342, 0 | 532 | source-owned direct link, four-region shared: `graphics/common_resource_archive/` |
 | `gWorldBeachHouseSpriteArchive` | `0x479108` | `0x6F2FAC` | `0x6F3008` | `0x47A048` | `0x31FC` | 4, 16, 2, 384, 4, 0 | 16 | source-owned direct link, four-region shared: `graphics/shared_resource_086f2fac/` |
@@ -52,7 +52,7 @@ as a shared payload.
 | `gUnk_0873D234` | `0x4C339C` | `0x73D234` | `0x73D290` | `0x4C45A0` | `0x3C8` | 3, 6, 1, 24, 1, 0 | 6 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873d234/` |
 | `gWateringMinigameSoilTileArchive` | `0x4C3764` | `0x73D5FC` | `0x73D658` | `0x4C4968` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0873d5fc/` |
 | `gMinigameMissBannerArchive` | `0x4C3840` | `0x73D6D8` | `0x73D734` | `0x4C4A44` | `0x874` | 1, 1, 4, 64, 1, 0 | 1 | source-owned direct link, common palette / DE-specific OAM and tiles: `graphics/regional_resource_0873d6d8/` |
-| `gUnk_0873DE44` | `0x4C3FAC` | `0x73DE44` | `0x73DEA0` | `0x4C52B8` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873de44/` |
+| `gMinigamePauseBannerArchive` | `0x4C3FAC` | `0x73DE44` | `0x73DEA0` | `0x4C52B8` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873de44/` |
 | `gMinigameStartBannerArchive` | `0x4C4718` | `0x73E5B0` | `0x73E60C` | `0x4C5A24` | `0x76C` | 1, 1, 3, 56, 1, 0 | 1 | native PNG + assembly tables, directly linked: `graphics/shared_resource_0873e5b0/` |
 | `gUnk_0873ED1C` | `0x4C4E84` | `0x73ED1C` | `0x73ED78` | `0x4C6190` | `0x6AC` | 3, 10, 11, 41, 2, 0 | 11 | native PNG/PAL + assembly tables, directly linked: `graphics/shared_resource_0873ed1c/` |
 | `gUnk_087401A4` | `0x4C630C` | `0x7401A4` | `0x740200` | `0x4C7618` | `0x2B0` | 1, 4, 4, 16, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087401a4/` |

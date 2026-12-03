@@ -18,13 +18,12 @@ The archive is byte-identical in all four retail FoMT ROMs:
 
 It has four selector descriptors, eight resource descriptors, seven OAM
 records, four native 4bpp tiles, one BGR555 palette, eight entries, and four
-native flipped OAM compositions. The original address remains the source name
-until a runtime purpose is independently established.
+native flipped OAM compositions. It supplies the four navigation arrows
+shown in the scroll menu, farm map, and guide pages.
 
-All four regional branches now include this same `archive.inc` and define
-`gUnk_08527094` directly at their own archive start. JP no longer keeps a
-second address-named definition or a raw byte copy of this archive. Every
-verified archive pointer, including three former JP literal-pool byte words,
-uses a real relocation to that definition rather than an alias or offset.
+All four regions include the same `archive.inc` and define
+`gUiNavigationArrowArchive` at their own archive start. The verified
+references, including three former JP literal-pool byte words, relocate
+directly to the archive definition.
 
 `preview/` is reference-only; compilation reads `full/native.png` only.

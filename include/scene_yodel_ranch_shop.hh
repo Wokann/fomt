@@ -119,10 +119,10 @@ extern char const gText_LivestockShop_SellCow[];
 extern char const gText_LivestockShop_SellSheep[];
 extern LivestockShopCatalogEntry const gLivestockShopCatalog[];
 
-extern u8 const gUnk_08751B4C[];
-extern u16 const gUnk_08751BCC[];
-extern u8 const gUnk_0875320C[];
-extern u16 const gUnk_0875328C[];
+extern u8 const gAdultCowIconTiles[];
+extern u16 const gAdultCowIconPalette[];
+extern u8 const gAdultSheepIconTiles[];
+extern u16 const gAdultSheepIconPalette[];
 extern u8 const gAnimalAffectionHeartIconTiles[];
 extern u16 const gAnimalAffectionHeartIconPalette[];
 

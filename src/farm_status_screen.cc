@@ -5,28 +5,28 @@
 #include <algorithm>
 #include "game_state.hh"
 #include "scroll_state.hh"
-extern "C" u8 const gUnk_08751B4C[];
-extern "C" u8 const gUnk_08751BCC[];
-extern "C" u8 const gUnk_08751BEC[];
-extern "C" u8 const gUnk_08751C6C[];
-extern "C" u8 const gUnk_08751C8C[];
-extern "C" u8 const gUnk_08751D0C[];
-extern "C" u8 const gUnk_08751D2C[];
-extern "C" u8 const gUnk_08751DAC[];
-extern "C" u8 const gUnk_08751DCC[];
-extern "C" u8 const gUnk_08751E4C[];
+extern "C" u8 const gAdultCowIconTiles[];
+extern "C" u8 const gAdultCowIconPalette[];
+extern "C" u8 const gYoungCowIconTiles[];
+extern "C" u8 const gYoungCowIconPalette[];
+extern "C" u8 const gPregnantCowIconTiles[];
+extern "C" u8 const gPregnantCowIconPalette[];
+extern "C" u8 const gCalfIconTiles[];
+extern "C" u8 const gCalfIconPalette[];
+extern "C" u8 const gMilkedCowIconTiles[];
+extern "C" u8 const gMilkedCowIconPalette[];
 extern "C" u8 const gAdultChickenIconTiles[];
 extern "C" u8 const gAdultChickenIconPalette[];
 extern "C" u8 const gUnk_0875272C[];
 extern "C" u8 const gUnk_087527AC[];
-extern "C" u8 const gUnk_0875320C[];
-extern "C" u8 const gUnk_0875328C[];
-extern "C" u8 const gUnk_087532AC[];
-extern "C" u8 const gUnk_0875332C[];
-extern "C" u8 const gUnk_0875334C[];
-extern "C" u8 const gUnk_087533CC[];
-extern "C" u8 const gUnk_087533EC[];
-extern "C" u8 const gUnk_0875346C[];
+extern "C" u8 const gAdultSheepIconTiles[];
+extern "C" u8 const gAdultSheepIconPalette[];
+extern "C" u8 const gShearedSheepIconTiles[];
+extern "C" u8 const gShearedSheepIconPalette[];
+extern "C" u8 const gPregnantSheepIconTiles[];
+extern "C" u8 const gPregnantSheepIconPalette[];
+extern "C" u8 const gLambIconTiles[];
+extern "C" u8 const gLambIconPalette[];
 
 inline GameStateSaveImage const * FarmStatusAnimalPage::GetSave() const
 {
@@ -5545,9 +5545,9 @@ asm_unified(
     "\tmov r5, sl\n"
     "\tstrh r0, [r5]\n"
     "\tstr r4, [r5, #4]\n"
-    "\tldr r0, .L080627B0 @ =gUnk_08751B4C\n"
+    "\tldr r0, .L080627B0 @ =gAdultCowIconTiles\n"
     "\tstr r0, [r5, #8]\n"
-    "\tldr r0, .L080627B4 @ =gUnk_08751BCC\n"
+    "\tldr r0, .L080627B4 @ =gAdultCowIconPalette\n"
     "\tstr r0, [r5, #0xc]\n"
     "\tldr r7, [sp, #0x1c4]\n"
     "\tldr r0, .L080627B8 @ =0x00000594\n"
@@ -5574,8 +5574,8 @@ asm_unified(
     "\tb .L08062892\n"
     "\t.align 2, 0\n"
     ".L080627AC: .word 0x0000058C\n"
-    ".L080627B0: .word gUnk_08751B4C\n"
-    ".L080627B4: .word gUnk_08751BCC\n"
+    ".L080627B0: .word gAdultCowIconTiles\n"
+    ".L080627B4: .word gAdultCowIconPalette\n"
     ".L080627B8: .word 0x00000594\n"
     ".L080627BC:\n"
     "\tmov sb, r1\n"
@@ -5928,9 +5928,9 @@ asm_unified(
     "\tmov r5, sl\n"
     "\tstrh r0, [r5]\n"
     "\tstr r4, [r5, #4]\n"
-    "\tldr r0, .L08062A74 @ =gUnk_0875320C\n"
+    "\tldr r0, .L08062A74 @ =gAdultSheepIconTiles\n"
     "\tstr r0, [r5, #8]\n"
-    "\tldr r0, .L08062A78 @ =gUnk_0875328C\n"
+    "\tldr r0, .L08062A78 @ =gAdultSheepIconPalette\n"
     "\tstr r0, [r5, #0xc]\n"
     "\tldr r7, [sp, #0x1c4]\n"
     "\tldr r0, .L08062A7C @ =0x00000594\n"
@@ -5954,8 +5954,8 @@ asm_unified(
     "\tb .L08062B50\n"
     "\t.align 2, 0\n"
     ".L08062A70: .word 0x0000058C\n"
-    ".L08062A74: .word gUnk_0875320C\n"
-    ".L08062A78: .word gUnk_0875328C\n"
+    ".L08062A74: .word gAdultSheepIconTiles\n"
+    ".L08062A78: .word gAdultSheepIconPalette\n"
     ".L08062A7C: .word 0x00000594\n"
     ".L08062A80:\n"
     "\tmov sb, r1\n"
@@ -9310,24 +9310,24 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
             u8 const * palette;
             switch (static_cast<u32>(cow->GetGrowthStage())) {
             case Cow::STAGE_2:
-                tiles = gUnk_08751B4C;
-                palette = gUnk_08751BCC;
+                tiles = gAdultCowIconTiles;
+                palette = gAdultCowIconPalette;
                 if (cow->IsPregnant()) {
-                    tiles = gUnk_08751C8C;
-                    palette = gUnk_08751D0C;
+                    tiles = gPregnantCowIconTiles;
+                    palette = gPregnantCowIconPalette;
                 } else if (cow->HasBeenMilked()) {
-                    tiles = gUnk_08751DCC;
-                    palette = gUnk_08751E4C;
+                    tiles = gMilkedCowIconTiles;
+                    palette = gMilkedCowIconPalette;
                 }
                 break;
             case Cow::STAGE_1:
-                tiles = gUnk_08751BEC;
-                palette = gUnk_08751C6C;
+                tiles = gYoungCowIconTiles;
+                palette = gYoungCowIconPalette;
                 break;
             case Cow::STAGE_0:
             default:
-                tiles = gUnk_08751D2C;
-                palette = gUnk_08751DAC;
+                tiles = gCalfIconTiles;
+                palette = gCalfIconPalette;
                 break;
             }
             AddAnimalRow(count, *cow, tiles, palette);
@@ -9350,20 +9350,20 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
             u8 const * palette;
             switch (sheep->GetGrowthStage()) {
             case Sheep::STAGE_1:
-                tiles = gUnk_0875320C;
-                palette = gUnk_0875328C;
+                tiles = gAdultSheepIconTiles;
+                palette = gAdultSheepIconPalette;
                 if (sheep->IsPregnant()) {
-                    tiles = gUnk_0875334C;
-                    palette = gUnk_087533CC;
+                    tiles = gPregnantSheepIconTiles;
+                    palette = gPregnantSheepIconPalette;
                 } else if (sheep->IsSheared()) {
-                    tiles = gUnk_087532AC;
-                    palette = gUnk_0875332C;
+                    tiles = gShearedSheepIconTiles;
+                    palette = gShearedSheepIconPalette;
                 }
                 break;
             case Sheep::STAGE_0:
             default:
-                tiles = gUnk_087533EC;
-                palette = gUnk_0875346C;
+                tiles = gLambIconTiles;
+                palette = gLambIconPalette;
                 break;
             }
             AddAnimalRow(count, *sheep, tiles, palette);
@@ -24020,24 +24020,24 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
             u8 const * palette;
             switch (static_cast<u32>(cow->GetGrowthStage())) {
             case Cow::STAGE_2:
-                tiles = gUnk_08751B4C;
-                palette = gUnk_08751BCC;
+                tiles = gAdultCowIconTiles;
+                palette = gAdultCowIconPalette;
                 if (cow->IsPregnant()) {
-                    tiles = gUnk_08751C8C;
-                    palette = gUnk_08751D0C;
+                    tiles = gPregnantCowIconTiles;
+                    palette = gPregnantCowIconPalette;
                 } else if (cow->HasBeenMilked()) {
-                    tiles = gUnk_08751DCC;
-                    palette = gUnk_08751E4C;
+                    tiles = gMilkedCowIconTiles;
+                    palette = gMilkedCowIconPalette;
                 }
                 break;
             case Cow::STAGE_1:
-                tiles = gUnk_08751BEC;
-                palette = gUnk_08751C6C;
+                tiles = gYoungCowIconTiles;
+                palette = gYoungCowIconPalette;
                 break;
             case Cow::STAGE_0:
             default:
-                tiles = gUnk_08751D2C;
-                palette = gUnk_08751DAC;
+                tiles = gCalfIconTiles;
+                palette = gCalfIconPalette;
                 break;
             }
             AddAnimalRow(count, *cow, tiles, palette);
@@ -24060,20 +24060,20 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
             u8 const * palette;
             switch (sheep->GetGrowthStage()) {
             case Sheep::STAGE_1:
-                tiles = gUnk_0875320C;
-                palette = gUnk_0875328C;
+                tiles = gAdultSheepIconTiles;
+                palette = gAdultSheepIconPalette;
                 if (sheep->IsPregnant()) {
-                    tiles = gUnk_0875334C;
-                    palette = gUnk_087533CC;
+                    tiles = gPregnantSheepIconTiles;
+                    palette = gPregnantSheepIconPalette;
                 } else if (sheep->IsSheared()) {
-                    tiles = gUnk_087532AC;
-                    palette = gUnk_0875332C;
+                    tiles = gShearedSheepIconTiles;
+                    palette = gShearedSheepIconPalette;
                 }
                 break;
             case Sheep::STAGE_0:
             default:
-                tiles = gUnk_087533EC;
-                palette = gUnk_0875346C;
+                tiles = gLambIconTiles;
+                palette = gLambIconPalette;
                 break;
             }
             AddAnimalRow(count, *sheep, tiles, palette);

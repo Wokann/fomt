@@ -26,7 +26,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
     : HardwareContext(),
       ui_state(new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
       archive_41C(new IndexedResourceArchive(gMinigameStartBannerArchive)),
-      archive_420(new IndexedResourceArchive(gUnk_0873DE44)),
+      archive_420(new IndexedResourceArchive(gMinigamePauseBannerArchive)),
       archive_424(new IndexedResourceArchive(gCommonIndexedResourceArchive)),
       archive_428(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
       archive_42C(new IndexedResourceArchive(gActorIndexedResourceArchive)),

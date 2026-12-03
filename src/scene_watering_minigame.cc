@@ -503,7 +503,7 @@ asm_unified(
     ".Lminigame_5_3: .word __vt_25HarvestSpriteWateringCore\n"
     ".Lminigame_5_4: .word 0x0000051c\n"
     ".Lminigame_5_5: .word gMinigameStartBannerArchive\n"
-    ".Lminigame_5_6: .word gUnk_0873DE44\n"
+    ".Lminigame_5_6: .word gMinigamePauseBannerArchive\n"
     ".Lminigame_5_7: .word 0x00000524\n"
     ".Lminigame_5_8: .word gMinigameGoldenSwirlArchive\n"
     ".Lminigame_5_9: .word gActorIndexedResourceArchive\n"

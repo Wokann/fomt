@@ -2676,7 +2676,7 @@ static inline void AddFarmMapActor(FarmMapScreenCore * map, Actor actor, u32 ent
 
 inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next)
     : save(image), continuation(next), scroll_y(0), scroll_x(0),
-      arrow_archive(gUnk_08527094),
+      arrow_archive(gUiNavigationArrowArchive),
       up_arrow(&arrow_archive, 0, 0x100), down_arrow(&arrow_archive, 1, 0x100),
       right_arrow(&arrow_archive, 2, 0x100), left_arrow(&arrow_archive, 3, 0x100),
       marker_archive(gFarmStatusMapIndexedResourceArchive)
@@ -3162,7 +3162,7 @@ asm_unified(
     "    .align 2, 0\n"
     ".Lscalar_6_11: .word __vt_18FarmMapScreenScene\n"
     ".Lscalar_6_12: .word __vt_17FarmMapScreenCore\n"
-    ".Lscalar_6_13: .word gUnk_08527094\n"
+    ".Lscalar_6_13: .word gUiNavigationArrowArchive\n"
     ".Lscalar_6_14: .word gFarmStatusMapIndexedResourceArchive\n"
     ".Lscalar_6_15: .word 0x00001bd8\n"
     ".Lscalar_6_16: .word 0x000003ff\n"

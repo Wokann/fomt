@@ -12,7 +12,7 @@
 #include "farm_house.hh"
 
 extern "C" {
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 extern u8 const gCookingSeasoningMarkArchive[];
 }
 
@@ -28,7 +28,7 @@ inline CookingTextVariables::CookingTextVariables()
 
 CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
     : GameSceneMenuCorePrefix(input), image(input),
-      music_player_0(0), music_player_2(2), archive_98(gUnk_08527094),
+      music_player_0(0), music_player_2(2), archive_98(gUiNavigationArrowArchive),
       hand_cursor_archive(gUiHandCursorArchive),
       archive_F8(gMenuSelectionHighlightArchive), archive_128(gCookingSeasoningMarkArchive),
       previous_page(&archive_98, 3), next_page(&archive_98, 2),

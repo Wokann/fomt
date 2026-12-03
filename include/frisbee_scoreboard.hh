@@ -25,7 +25,7 @@ extern char const gText_FrisbeeScoreboard_ContestantNames[FRISBEE_SCOREBOARD_CON
 extern u16 const gFrisbeeScoreboardCharacterCodes[];
 
 extern char const gText_Frisbee_TournamentScoreboard[];
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 struct GameStateSaveImage;
 
 // Each resource handle is followed by its native sprite parameters.

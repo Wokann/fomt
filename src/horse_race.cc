@@ -189,7 +189,7 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
       music_2(2),
       unk_archive_020(gUnk_0872EE78), unk_archive_050(gUnk_0873CCB4),
       unk_archive_080(gUnk_0873D234), unk_archive_0B0(gUnk_0873CF90),
-      unk_archive_0E0(gUnk_0873DE44), unk_archive_110(gUnk_0873ED1C),
+      unk_archive_0E0(gMinigamePauseBannerArchive), unk_archive_110(gUnk_0873ED1C),
       unk_archive_140(gUnk_087401A4), cursor_archive(gUiHandCursorArchive),
       actor_archive(gActorIndexedResourceArchive),
       lane_marker(&unk_archive_020, 0),

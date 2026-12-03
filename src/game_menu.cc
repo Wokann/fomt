@@ -1236,10 +1236,10 @@ void GameSceneMenuSelectionCore::Update()
     GameSceneMenuCorePrefix::Update();
 }
 
-extern "C" u8 const gUnk_08527094[];
+extern "C" u8 const gUiNavigationArrowArchive[];
 
 GameSceneMenuTilemapData::GameSceneMenuTilemapData(GameSceneMenuCorePrefix * owner)
-    : core(owner), unk_04(2), unk_0C(2), unk_14(), archive(gUnk_08527094),
+    : core(owner), unk_04(2), unk_0C(2), unk_14(), archive(gUiNavigationArrowArchive),
       first(&archive, 0, 0x100), second(&archive, 1, 0x100), unk_BC(0), commands()
 {
 }

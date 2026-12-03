@@ -70,7 +70,7 @@ extern u32 const gAnimalFestivalRewardArticleIds[] ALIGN(4) = {
 #include FOMT_TEXT_INCLUDE(frisbee_core.cc)
 
 extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gUnk_0873DE44[];
+extern u8 const gMinigamePauseBannerArchive[];
 extern u8 const gUnk_0873ED1C[];
 extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gCommonIndexedResourceArchive[];
@@ -100,7 +100,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       music_player_1(1), music_player_0(0), music_player_2(2),
       actor_archive(gActorIndexedResourceArchive),
       unk_archive_050(gFrisbeeInterfaceSpriteArchive), unk_archive_080(gFrisbeeDirectionArrowArchive),
-      unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gUnk_0873DE44),
+      unk_archive_0B0(gMinigameStartBannerArchive), unk_archive_0E0(gMinigamePauseBannerArchive),
       unk_archive_110(gMinigameMissBannerArchive),
       unk_archive_140(gCommonIndexedResourceArchive),
       unk_archive_170(gFrisbeeGoodBannerArchive), unk_archive_1A0(gUnk_0873ED1C),

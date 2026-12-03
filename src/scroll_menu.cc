@@ -6,13 +6,13 @@
 #include "ui_state.hh"
 #include "ui_text_window_border.hh"
 
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 
 inline ScrollMenuSprite::ScrollMenuSprite(IndexedResourceProvider * provider, u32 index, i16 x, i16 y)
     : x(x), y(y), handle(provider, index, 0x100), unk_34(0) {}
 
 ScrollMenu::ScrollMenu(u8 select_exit)
-    : HardwareContext(), page(nullptr), archive(gUnk_08527094),
+    : HardwareContext(), page(nullptr), archive(gUiNavigationArrowArchive),
       scroll_up(&archive, 0, 232, 24), scroll_down(&archive, 1, 232, 152),
       next_page(&archive, 2, 232, 8), previous_page(&archive, 3, 0, 8),
       allow_select_exit(select_exit)

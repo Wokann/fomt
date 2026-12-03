@@ -157,7 +157,7 @@ extern "C" HorseRaceMedalExchangeScene * __27HorseRaceMedalExchangeSceneG20Scene
     void * storage, SceneTransition ** next, GameStateSaveImage * image);
 
 
-extern u8 const gUnk_08527094[];
+extern u8 const gUiNavigationArrowArchive[];
 
 EXTERN_C
 void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core);
