@@ -255,12 +255,12 @@ void CheckPlayerCollectionEvents(PlayerActor const & player);
 Box GetActorInteractionBounds(AActorEntity const & actor, i32 facing);
 EXTERN_C_END
 
-struct EntityUiUnknownTableEntry
+struct PlayerToolActionParameters
 {
-    u16 unk_00;
-    u16 unk_02;
-    i8 unk_04;
-    i8 unk_05;
+    u16 animation;
+    u16 sound;
+    i8 stamina_delta;
+    i8 cursed_stamina_delta;
     u8 unk_06;
     u8 unk_07;
 };
@@ -268,8 +268,8 @@ struct EntityUiUnknownTableEntry
 extern "C" char const gText_NotAvailable[];
 extern "C" u32 const gPlayerCollisionEntitySlots[];
 extern "C" u32 const gRunningPlayerCollisionEntitySlots[];
-extern "C" u16 const gUnk_080F0FCC[6][7];
-extern "C" EntityUiUnknownTableEntry const gUnk_080F1020[6][7];
+extern "C" u16 const gPlayerToolChargeAnimations[6][7];
+extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[6][7];
 extern "C" AnimalInteractionPredicate const gAnimalToolHitPredicate;
 extern "C" u8 const gUnk_080F1178[];
 extern "C" u8 const gUnk_080F117F[];
