@@ -8151,8 +8151,8 @@ gUiHeartIndicatorArchive:
     .global gUnk_084AF4E4
 gUnk_084AF4E4:
     .include "graphics/shared_resource_0872937c/archive.inc"
-    .global gUnk_084AF5C8
-gUnk_084AF5C8:
+    .global gChickenFestivalMatchBackdropArchive
+gChickenFestivalMatchBackdropArchive:
     .include "graphics/shared_resource_08729460/archive.inc"
     .global gUnk_084B1FCC
 gUnk_084B1FCC:
@@ -8226,8 +8226,8 @@ gUiResourcePageTiles:
 gUiResourcePagePalette:
 	.incbin "graphics/ui/scene_080ae7d0/shared/palette_banks.gbapal"
 
-    .global gUnk_084B7CA8
-gUnk_084B7CA8:
+    .global gChickenFestivalLeftFacingPortraitsArchive
+gChickenFestivalLeftFacingPortraitsArchive:
     .include "graphics/shared_resource_08731b40/archive.inc"
     .global gUnk_084BE2AC
 gUnk_084BE2AC:
@@ -8295,8 +8295,8 @@ gUnk_084C0FBC:
     .hword 0, 0
     .hword 1, 0
 .LgUnk_084C0FBC_entries_end:
-    .global gUnk_084C1130
-gUnk_084C1130:
+    .global gChickenFestivalRightFacingPortraitArchive
+gChickenFestivalRightFacingPortraitArchive:
     .include "graphics/shared_resource_0873afc8/archive.inc"
     .global gUiScene080BCFACLayer0TilemapLz
 gUiScene080BCFACLayer0TilemapLz:
@@ -8313,8 +8313,8 @@ gUiScene080BCFACPalette:
     .global gUnk_0873CCB4
 gUnk_0873CCB4:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
-    .global gUnk_084C3014
-gUnk_084C3014:
+    .global gChickenFestivalChickenIconArchive
+gChickenFestivalChickenIconArchive:
     .include "graphics/shared_resource_0873ceac/archive.inc"
     .global gUnk_0873CF90
 gUnk_0873CF90:
@@ -8413,8 +8413,8 @@ gUnk_084C6A70:
 .LgUnk_084C6A70_entries:
     .hword 0, 0
 .LgUnk_084C6A70_entries_end:
-    .global gUnk_084C6B4C
-gUnk_084C6B4C:
+    .global gChickenFestivalVersusBadgeArchive
+gChickenFestivalVersusBadgeArchive:
     .include "graphics/shared_resource_087409e4/archive.inc"
 
     @ Twenty 32x20 BG tilemaps, loaded in BG3/BG2 frame pairs by
@@ -17329,8 +17329,8 @@ gUiHeartIndicatorArchive:
 	.global gUnk_0872937C
 gUnk_0872937C:
 	.include "graphics/shared_resource_0872937c/archive.inc"
-	.global gUnk_08729460
-gUnk_08729460:
+	.global gChickenFestivalMatchBackdropArchive
+gChickenFestivalMatchBackdropArchive:
 	.include "graphics/shared_resource_08729460/archive.inc"
 
 	.global gUnk_0872BE64
@@ -17407,8 +17407,8 @@ gUiResourcePageTiles:
 gUiResourcePagePalette:
 	.incbin "graphics/ui/scene_080ae7d0/shared/palette_banks.gbapal"
 
-	.global gUnk_08731B40
-gUnk_08731B40:
+	.global gChickenFestivalLeftFacingPortraitsArchive
+gChickenFestivalLeftFacingPortraitsArchive:
     .include "graphics/shared_resource_08731b40/archive.inc"
 	.global gUnk_08738144
 gUnk_08738144:
@@ -17475,8 +17475,8 @@ gUnk_0873AE54:
     .hword 0, 0
     .hword 1, 0
 .LgUnk_0873AE54_entries_end:
-	.global gUnk_0873AFC8
-gUnk_0873AFC8:
+	.global gChickenFestivalRightFacingPortraitArchive
+gChickenFestivalRightFacingPortraitArchive:
 	.include "graphics/shared_resource_0873afc8/archive.inc"
 
     .global gUiScene080BCFACLayer0TilemapLz
@@ -17494,8 +17494,8 @@ gUiScene080BCFACPalette:
 	.global gUnk_0873CCB4
 gUnk_0873CCB4:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
-	.global gUnk_0873CEAC
-gUnk_0873CEAC:
+	.global gChickenFestivalChickenIconArchive
+gChickenFestivalChickenIconArchive:
 	.include "graphics/shared_resource_0873ceac/archive.inc"
 	.global gUnk_0873CF90
 gUnk_0873CF90:
@@ -17594,8 +17594,8 @@ gUnk_08740908:
 .LgUnk_08740908_entries:
     .hword 0, 0
 .LgUnk_08740908_entries_end:
-	.global gUnk_087409E4
-gUnk_087409E4:
+	.global gChickenFestivalVersusBadgeArchive
+gChickenFestivalVersusBadgeArchive:
 	.include "graphics/shared_resource_087409e4/archive.inc"
 	@ These BG3/BG2 maps are addressed by gIntroStoryTilemapSources. They occupy
 	@ one physical DE stream, so expose direct labels at their native offsets
@@ -26774,7 +26774,7 @@ gUiHandCursorArchive:
 	non_de_asset_label gUnk_0872937C
 	    .include "graphics/shared_resource_0872937c/archive.inc"
 
-	non_de_asset_label gUnk_08729460
+	non_de_asset_label gChickenFestivalMatchBackdropArchive
 	    .include "graphics/shared_resource_08729460/archive.inc"
 
 	.global gUnk_0872BE64
@@ -26845,7 +26845,7 @@ gUnk_0872EE78:
 	non_de_asset_label gUiResourcePagePalette
 	.incbin "graphics/ui/scene_080ae7d0/shared/palette_banks.gbapal"
 
-	non_de_asset_label gUnk_08731B40 @ChickenPortraits
+	non_de_asset_label gChickenFestivalLeftFacingPortraitsArchive @ChickenPortraits
     .include "graphics/shared_resource_08731b40/archive.inc"
 
 	non_de_asset_label gUnk_08738144 @gCalendarFont?
@@ -26908,7 +26908,7 @@ gUnk_0873A6E8:
     .hword 0, 0
     .hword 1, 0
 .LgUnk_0873AE54_entries_end:
-	non_de_asset_label gUnk_0873AFC8
+	non_de_asset_label gChickenFestivalRightFacingPortraitArchive
 	    .include "graphics/shared_resource_0873afc8/archive.inc"
 
 	non_de_asset_label gUiScene080BCFACLayer0TilemapLz
@@ -26927,7 +26927,7 @@ gUnk_0873A6E8:
 gUnk_0873CCB4:
     .include "graphics/shared_resource_0873ccb4/archive.inc"
 
-	non_de_asset_label gUnk_0873CEAC
+	non_de_asset_label gChickenFestivalChickenIconArchive
 	    .include "graphics/shared_resource_0873ceac/archive.inc"
 
 	.global gUnk_0873CF90
@@ -27034,7 +27034,7 @@ gUnk_087405A0:
 .LgUnk_08740908_entries:
     .hword 0, 0
 .LgUnk_08740908_entries_end:
-	non_de_asset_label gUnk_087409E4
+	non_de_asset_label gChickenFestivalVersusBadgeArchive
 	.include "graphics/shared_resource_087409e4/archive.inc"
 	@ Ten BG3/BG2 frame pairs, each map containing twenty rows of 32 halfwords.
 	.global gIntroStoryFrame00Bg3Tilemap

@@ -18,7 +18,7 @@ stream at the original ROM position. JP and DE `group_*.png` files are old
 OAM-composited reference views, not build inputs.
 
 The previous US/EU build profile incorrectly used `0x731B40` / `0x731B9C`,
-which are the starts of the preceding 20-group `gUnk_08731B40` archive. Its
+which are the starts of the preceding 20-group `gChickenFestivalLeftFacingPortraitsArchive` archive. Its
 20 group PNGs and 20 previews here were exact duplicates of that archive and
 have been removed. The three-group US/EU archive starts *after* those `0x6604`
 bytes, at the offsets in the table above.

@@ -34126,8 +34126,8 @@ JP `0x080B36AC`–`0x080B36B7`，普通三区对应为 US `func_080B3C78`
 51 个跨函数 `BL` 均按相对位置、原 ROM 目标和最终链接地址核对，直接落到各区域的真实
 可重定位符号。JP 的空字符串指针已回到原始 `0x081073B8`，虚表字面量直接指向实际的
 `vtable_unk_080E794C`；六个此前位于大块 JP 资源 `.incbin` 内、被该代码直接引用的物理
-记录也已在其真实起点拆出 `gUnk_084AF5C8`、`gUnk_084B7CA8`、`gUnk_084BE2AC`、
-`gUnk_084C1130`、`gUnk_084C3014` 与 `gUnk_084C6B4C` 标签。该范围没有代码
+记录也已在其真实起点拆出 `gChickenFestivalMatchBackdropArchive`、`gChickenFestivalLeftFacingPortraitsArchive`、`gUnk_084BE2AC`、
+`gChickenFestivalRightFacingPortraitArchive`、`gChickenFestivalChickenIconArchive` 与 `gChickenFestivalVersusBadgeArchive` 标签。该范围没有代码
 `.incbin`、原始 `.byte`、`.set`、`.thumb_set` 或地址偏移伪匹配；JP、US、EU、DE 的完整构建、
 SHA-1 与基准 ROM 逐字节校验均已通过。
 
@@ -37433,7 +37433,7 @@ DE 使用相同的选择表、调色板及末尾索引，但描述符/OAM 不同
 原有 `group_*.png` 为 OAM 合成参考图，不参与编译。四版完整构建及
 各自原版 SHA-1 比对均通过。
 
-## 四区共用 OAM 归档 `gUnk_08731B40`：原生图块直接链接
+## 四区共用 OAM 归档 `gChickenFestivalLeftFacingPortraitsArchive`：原生图块直接链接
 
 四区的 `0x6604` 字节归档完全一致，含 20 个选择项、13 条 OAM、794 块
 4bpp 图块及三组 16 色调色板。`graphics/shared_resource_08731b40/full/native.png`
@@ -37453,7 +37453,7 @@ DE 使用相同的选择表、调色板及末尾索引，但描述符/OAM 不同
 
 ## 地区 OAM 归档 `gUnk_08738144`：共用表和三种图块
 
-这是 `gUnk_08731B40` 后紧接的一份独立 `0x994` 字节归档，并非 US/EU
+这是 `gChickenFestivalLeftFacingPortraitsArchive` 后紧接的一份独立 `0x994` 字节归档，并非 US/EU
 上一归档起点的别名。四版均有 3 个选择项、2 条 OAM、72 块图块及一组
 调色板；仅图块分为 JP、US/EU、DE 三种字节版本。三份 `full/native.png`
 按原生图块顺序维护，共用根目录的 `native.pal`；`archive.inc` 将共用表

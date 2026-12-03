@@ -148,7 +148,7 @@ a JSON sidecar.
 `gUnk_08738144` is a separate `0x994`-byte three-group archive in every
 region. Its tables and palette are identical, while JP, US/EU and DE have
 three distinct tile streams. The earlier US/EU offset for this entry referred
-to the preceding `gUnk_08731B40` archive and was not this symbol's location.
+to the preceding `gChickenFestivalLeftFacingPortraitsArchive` archive and was not this symbol's location.
 
 | Source domain | Regions | ROM offset(s) | Length | Header counts | Entries | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |

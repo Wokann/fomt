@@ -552,23 +552,15 @@ asm_unified(
     ".Lchicken_festival_0488: .word 0x784\n"
 #if defined(REGION_JP)
     ".Lchicken_festival_048c: .word gUnk_084BE2AC\n"
-    ".Lchicken_festival_0490: .word gUnk_084C1130\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lchicken_festival_048c: .word gUnk_08738144\n"
-    ".Lchicken_festival_0490: .word gUnk_0873AFC8\n"
 #endif
+    ".Lchicken_festival_0490: .word gChickenFestivalRightFacingPortraitArchive\n"
     ".Lchicken_festival_0494: .word 0x78c\n"
-#if defined(REGION_JP)
-    ".Lchicken_festival_0498: .word gUnk_084B7CA8\n"
-    ".Lchicken_festival_049c: .word gUnk_084C3014\n"
-    ".Lchicken_festival_04a0: .word gUnk_084AF5C8\n"
-    ".Lchicken_festival_04a4: .word gUnk_084C6B4C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_0498: .word gUnk_08731B40\n"
-    ".Lchicken_festival_049c: .word gUnk_0873CEAC\n"
-    ".Lchicken_festival_04a0: .word gUnk_08729460\n"
-    ".Lchicken_festival_04a4: .word gUnk_087409E4\n"
-#endif
+    ".Lchicken_festival_0498: .word gChickenFestivalLeftFacingPortraitsArchive\n"
+    ".Lchicken_festival_049c: .word gChickenFestivalChickenIconArchive\n"
+    ".Lchicken_festival_04a0: .word gChickenFestivalMatchBackdropArchive\n"
+    ".Lchicken_festival_04a4: .word gChickenFestivalVersusBadgeArchive\n"
     ".Lchicken_festival_04a8: .word 0x79c\n"
     ".Lchicken_festival_04ac: .word __vt_19HardwareBlendObject\n"
     ".Lchicken_festival_04b0: .word 0x7a4\n"
