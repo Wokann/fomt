@@ -109,7 +109,7 @@ struct GameMenuSpritePanel : GameMenuPanel {
         char const * heading, bool show_header);
     void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
         asm("SetSpriteMenuCellIconFromArchive");
-    GameMenuItemIcon * GetCellIcon(u32 index) asm("func_080CC70C");
+    GameMenuItemIcon * GetCellIcon(u32 index) asm("GetSpriteMenuCellIcon");
     void ClearCellIcon(u32 index) asm("ClearSpriteMenuCellIcon");
     void SetCellQuantity(u32 index, u32 quantity) asm("SetSpriteMenuCellQuantity");
     void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
@@ -172,9 +172,10 @@ void SetMenuItemIconData(GameMenuItemIcon *, IndexedResourceTileUnit const *,
     IndexedResourcePaletteBank const *, u32 quantity);
 void ClearMenuItemIcon(GameMenuItemIcon *);
 // index must refer to one of the panel's active icon entries.
-GameMenuItemIcon * GetMenuPanelItemIcon(GameMenuPanel *, u32 index);
-GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuPanel *);
-GameMenuItemIcon * func_080CC70C(GameMenuPanel *, u32 index);
+GameMenuItemIcon * GetMenuPanelItemIcon(GameMenuTilemapPanel *, u32 index);
+GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuTilemapPanel *);
+GameMenuItemIcon * GetSpriteMenuCellIcon(GameMenuSpritePanel *, u32 index);
+GameMenuItemIcon * GetSpriteMenuHeaderIcon(GameMenuSpritePanel *);
 }
 
 // Coordinate readers retain the native unused panel argument, without

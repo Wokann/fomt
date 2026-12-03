@@ -9,8 +9,6 @@ extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
 extern "C" u32 func_080CF054(GameSceneMenuSpriteData const *);
 extern "C" void func_080CE598(GameSceneMenuTilemapData *);
 
-extern "C" GameMenuItemIcon * func_080CC70C(GameMenuPanel *, u32);
-
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
@@ -558,7 +556,7 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
     else if (selection <= 8)
         icon = *GetMenuPanelItemIcon(left_panel.value, GetItemIndex(selection, 0));
     else
-        icon = *func_080CC70C(right_panel.value, GetItemIndex(selection, 0));
+        icon = *GetSpriteMenuCellIcon(right_panel.value, GetItemIndex(selection, 0));
 
     bool empty = icon.tiles == nullptr || icon.palette == nullptr;
     if (!empty) {

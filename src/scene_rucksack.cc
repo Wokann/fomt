@@ -11,8 +11,6 @@
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 
-extern "C" GameMenuItemIcon * func_080CC720(GameMenuPanel *);
-
 extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
 
 void * operator new(unsigned long);
@@ -99,7 +97,7 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                 case HeldItem::KIND_ARTICLE:
                 {
                     GameMenuItemIcon icon = *right_panel->GetCellIcon(GetItemIndex(selection, 0));
-                    GameMenuItemIcon held_icon = *func_080CC720(right_panel.value);
+                    GameMenuItemIcon held_icon = *GetSpriteMenuHeaderIcon(right_panel.value);
                     if (!IsMenuItemIconEmpty(&icon)) {
                         right_panel->SetHeaderIcon(icon.GetTiles(), icon.GetPalette(), 1);
                         right_panel->SetCellIcon(GetItemIndex(selection, 0), held_icon.GetTiles(), held_icon.GetPalette(), 1);
@@ -927,7 +925,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r4, #0\n"
-    "bl func_080CC70C\n"
+    "bl GetSpriteMenuCellIcon\n"
     "add r1, sp, #4\n"
     "ldm r0!, {r2, r3, r4}\n"
     "stm r1!, {r2, r3, r4}\n"
@@ -939,7 +937,7 @@ asm_unified(
     "bl GetItemIndex__C23GameSceneMenuCorePrefixii\n"
     "adds r1, r0, #0\n"
     "adds r0, r5, #0\n"
-    "bl func_080CC70C\n"
+    "bl GetSpriteMenuCellIcon\n"
     "ldm r0!, {r1, r2, r3}\n"
     "stm r4!, {r1, r2, r3}\n"
     "add r4, sp, #0x1c\n"
@@ -1182,7 +1180,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             break;
         }
     } else {
-        GameMenuItemIcon const & icon = *func_080CC70C(
+        GameMenuItemIcon const & icon = *GetSpriteMenuCellIcon(
             right_panel.value, GetItemIndex(selection, 0));
         if (IsMenuItemIconEmpty(&icon))
             return;

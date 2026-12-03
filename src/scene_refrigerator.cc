@@ -2285,7 +2285,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             phase = 3;
         }
     } else {
-        GameMenuItemIcon const & icon = *func_080CC70C(
+        GameMenuItemIcon const & icon = *GetSpriteMenuCellIcon(
             right_panel.value, GetItemIndex(selection, 0));
         if (IsMenuItemIconEmpty(&icon))
             return;

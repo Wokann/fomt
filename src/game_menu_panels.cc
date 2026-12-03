@@ -554,15 +554,15 @@ asm_unified(
     "\n"
 );
 
-GameMenuItemIcon * GetMenuPanelItemIcon(GameMenuPanel * panel, u32 index)
+GameMenuItemIcon * GetMenuPanelItemIcon(GameMenuTilemapPanel * panel, u32 index)
 {
-    GameMenuPanelState * s = &((GameMenuTilemapPanel *)panel)->state;
-    return &s->icons.items[index];
+    GameMenuPanelState * state = &panel->state;
+    return &state->icons.items[index];
 }
 
-GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuPanel * panel)
+GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuTilemapPanel * panel)
 {
-    return &((GameMenuTilemapPanel *)panel)->state.header_icon;
+    return &panel->state.header_icon;
 }
 
 extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32 index,
@@ -1495,15 +1495,15 @@ asm_unified(
     "\n"
 );
 
-extern "C" GameMenuItemIcon * func_080CC70C(GameMenuPanel * panel, u32 index)
+extern "C" GameMenuItemIcon * GetSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
 {
-    GameMenuPanelState * s = &((GameMenuTilemapPanel *)panel)->state;
-    return &s->icons.items[index];
+    GameMenuPanelState * state = &panel->state;
+    return &state->icons.items[index];
 }
 
-extern "C" GameMenuItemIcon * func_080CC720(GameMenuPanel * panel)
+extern "C" GameMenuItemIcon * GetSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
 {
-    return &((GameMenuTilemapPanel *)panel)->state.header_icon;
+    return &panel->state.header_icon;
 }
 
 asm_unified(
@@ -1610,11 +1610,7 @@ asm_unified(
 #endif
     ".Lmenu_2_6_00c4: .word gMenuGridTilePositions + 4\n"
     ".Lmenu_2_6_00c8: .word 0xffffff00\n"
-#if defined(REGION_JP)
-    ".Lmenu_2_6_00cc: .word 0x6010000\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lmenu_2_6_00cc: .word OBJ_VRAM0\n"
-#endif
     ".Lmenu_2_6_00d0:\n"
     "str r1, [sp, #0x48]\n"
     "movs r0, #1\n"
@@ -1768,11 +1764,7 @@ asm_unified(
     "str r0, [r6, #4]\n"
     "b .Lmenu_2_6_02b2\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lmenu_2_6_01e4: .word 0x5000200\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lmenu_2_6_01e4: .word OBJ_PLTT\n"
-#endif
     ".Lmenu_2_6_01e8:\n"
     "str r1, [sp, #0x50]\n"
     "movs r0, #1\n"
@@ -2063,11 +2055,7 @@ asm_unified(
     "str r7, [sp, #0x3c]\n"
     "b .Lmenu_2_10_0162\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lmenu_2_10_0088: .word 0x6010000\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lmenu_2_10_0088: .word OBJ_VRAM0\n"
-#endif
     ".Lmenu_2_10_008c:\n"
     "str r1, [sp, #0x40]\n"
     "movs r0, #1\n"

@@ -2180,7 +2180,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
         }
     } else {
         ArticleStack item = *shelf->GetArticleStackAt(GetItemIndex(selection, tilemap.value->unk_BC));
-        GameMenuItemIcon const & icon = *func_080CC70C(
+        GameMenuItemIcon const & icon = *GetSpriteMenuCellIcon(
             right_panel.value, GetItemIndex(selection, 0));
         if (IsMenuItemIconEmpty(&icon))
             return;
