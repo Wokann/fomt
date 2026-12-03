@@ -13,7 +13,7 @@
 #include "hardware_dma.hh"
 #include "hardware_display_state.hh"
 
-extern "C" void func_080AF814(HarvestSpriteAnimalCareCore *);
+extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore *);
 
 // Native implementations in physical ROM order. The owning class layout is
 // partially recovered; the individual methods still retain their instructions.
@@ -833,7 +833,7 @@ asm_unified(
     "adds r3, r5, #0\n"
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "adds r0, r7, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "ldr r1, .Lanimal_care_02_01d4\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -3480,8 +3480,8 @@ asm_unified(
     ".Lanimal_care_06_0f78: .word 0x6f4\n"
     ".Lanimal_care_06_0f7c: .word 0x8c8\n"
     "\n"
-    "thumb_func_start func_080AF814\n"
-    "func_080AF814:\n"
+    "thumb_func_start DrawAnimalCareMinigameFrame\n"
+    "DrawAnimalCareMinigameFrame:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -5882,7 +5882,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "ldr r6, .Lanimal_care_14_0198\n"
     "adds r0, r7, r6\n"
     "ldr r0, [r0]\n"
@@ -7495,7 +7495,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl AdvanceAnimalCareSlotCounters\n"
     "adds r0, r7, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "ldr r1, .Lanimal_care_14_0e7c\n"
     "adds r0, r7, r1\n"
     "@ Shared tail restores the caller's existing 0xb8-byte frame.\n"
@@ -7840,7 +7840,7 @@ asm_unified(
     ".Lanimal_care_15_01cc:\n"
 #endif
     "adds r0, r7, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
 #if defined(REGION_JP)
     "ldr r3, .Lanimal_care_15_01e0\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -7880,11 +7880,11 @@ void HarvestSpriteAnimalCareCore::WaitForStart()
     i32 frames = 0;
     GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    func_080AF814(this);
+    DrawAnimalCareMinigameFrame(this);
     music_players[2].Start(AUDIO_SFX_MINIGAME_TIME_UP);
     while (phase == 2) {
         UpdateHardwareFrame(this);
-        func_080AF814(this);
+        DrawAnimalCareMinigameFrame(this);
         if (++frames > 120)
             phase = 3;
     }
@@ -8289,7 +8289,7 @@ asm_unified(
     "str r0, [r2, #0xc]\n"
     ".Lanimal_care_17_02ec:\n"
     "adds r0, r6, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "ldr r3, .Lanimal_care_17_02f8\n"
     "adds r0, r6, r3\n"
     "b .Lanimal_care_17_0364\n"
@@ -8339,7 +8339,7 @@ asm_unified(
     "bl ToggleAnimalCareAnimationPause\n"
     ".Lanimal_care_17_035a:\n"
     "adds r0, r6, #0\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "ldr r1, .Lanimal_care_17_037c\n"
     "adds r0, r6, r1\n"
     ".Lanimal_care_17_0364:\n"
@@ -10149,7 +10149,7 @@ asm_unified(
     "movs r1, #0xcd\n"
     "bl SetVolume__23HardwareMusicPlayerSlotUsUs\n"
     "mov r0, sl\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     "movs r0, #0\n"
     "str r0, [sp, #0xf0]\n"
     "movs r1, #0\n"
@@ -10927,7 +10927,7 @@ asm_unified(
     "str r0, [r1]\n"
     ".Lanimal_care_18_13a0:\n"
     "mov r0, sl\n"
-    "bl func_080AF814\n"
+    "bl DrawAnimalCareMinigameFrame\n"
     ".Lanimal_care_18_13a6:\n"
     "ldr r0, .Lanimal_care_18_13c4\n"
     "add r0, sl\n"

@@ -784,7 +784,7 @@ asm_unified(
     "adds r3, r5, #0\n"
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_02_01e8\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -4727,8 +4727,8 @@ asm_unified(
     "bx r0\n"
     ".align 2, 0\n"
     "\n"
-    "thumb_func_start func_080C2D54\n"
-    "func_080C2D54:\n"
+    "thumb_func_start DrawWateringMinigameFrame\n"
+    "DrawWateringMinigameFrame:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -7087,7 +7087,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_11_0600\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -7130,7 +7130,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_11_0600\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -7659,7 +7659,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r4, .Lwatering_11_0a98\n"
     "adds r0, r7, r4\n"
     "ldr r0, [r0]\n"
@@ -7702,7 +7702,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r3, .Lwatering_11_0a98\n"
     "adds r0, r7, r3\n"
     "ldr r0, [r0]\n"
@@ -8342,7 +8342,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_11_1014\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -8385,7 +8385,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_11_1014\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
@@ -8934,7 +8934,7 @@ asm_unified(
     "str r5, [sp, #0x84]\n"
     ".Lwatering_11_1436:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_11_1464\n"
     "adds r0, r7, r1\n"
     ".Lwatering_11_1440:\n"
@@ -9484,7 +9484,7 @@ asm_unified(
 #endif
 #endif
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
 #if defined(REGION_JP)
     "ldr r3, .Lwatering_12_01f8\n"
     "adds r0, r7, r3\n"
@@ -9705,7 +9705,7 @@ asm_unified(
     "strh r1, [r3]\n"
     "strh r1, [r0]\n"
     "adds r0, r6, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_13_0188\n"
     "adds r0, r6, r1\n"
     "ldr r0, [r0]\n"
@@ -9884,7 +9884,7 @@ asm_unified(
     "str r0, [r1]\n"
     ".Lwatering_13_02a4:\n"
     "adds r0, r6, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r3, .Lwatering_13_02cc\n"
     "adds r0, r6, r3\n"
     "ldr r0, [r0]\n"
@@ -9906,7 +9906,7 @@ asm_unified(
     "\n"
 );
 
-extern "C" void func_080C2D54(HarvestSpriteWateringCore *);
+extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore *);
 
 void HarvestSpriteWateringCore::FinishRound()
 {
@@ -9923,14 +9923,14 @@ void HarvestSpriteWateringCore::FinishRound()
     cell_offset_x = 0;
     blend.object->Begin(0x889, 1, 1);
     GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
-    func_080C2D54(this);
+    DrawWateringMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
     while (phase == 3) {
         UpdateHardwareFrame(this);
         if (frames == 120)
             phase = 4;
         ++frames;
-        func_080C2D54(this);
+        DrawWateringMinigameFrame(this);
     }
 }
 
@@ -10329,7 +10329,7 @@ asm_unified(
     "str r0, [r2, #0xc]\n"
     ".Lwatering_15_02d0:\n"
     "adds r0, r6, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r3, .Lwatering_15_02dc\n"
     "adds r0, r6, r3\n"
     "b .Lwatering_15_0340\n"
@@ -10381,7 +10381,7 @@ asm_unified(
     "bl TogglePause__25HarvestSpriteWateringCore\n"
     ".Lwatering_15_0336:\n"
     "adds r0, r6, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r1, .Lwatering_15_0358\n"
     "adds r0, r6, r1\n"
     ".Lwatering_15_0340:\n"
@@ -10463,7 +10463,7 @@ asm_unified(
     "movs r0, #1\n"
     "strb r0, [r1]\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r4, .Lwatering_16_0074\n"
     "adds r0, r7, r4\n"
     "b .Lwatering_16_03d2\n"
@@ -11030,7 +11030,7 @@ asm_unified(
     "strb r0, [r1]\n"
     ".Lwatering_16_03c8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r3, .Lwatering_16_052c\n"
     "adds r0, r7, r3\n"
     ".Lwatering_16_03d2:\n"
@@ -11099,7 +11099,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl UpdateHardwareFrame\n"
     "adds r0, r7, #0\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "ldr r4, .Lwatering_16_0538\n"
     "adds r0, r7, r4\n"
     "ldr r0, [r0]\n"
@@ -13559,7 +13559,7 @@ asm_unified(
     "movs r1, #0xcd\n"
     "bl SetVolume__23HardwareMusicPlayerSlotUsUs\n"
     "mov r0, sl\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     "movs r0, #0\n"
     "str r0, [sp, #0xfc]\n"
     "movs r1, #0\n"
@@ -14389,7 +14389,7 @@ asm_unified(
     "str r0, [r1]\n"
     ".Lwatering_17_1620:\n"
     "mov r0, sl\n"
-    "bl func_080C2D54\n"
+    "bl DrawWateringMinigameFrame\n"
     ".Lwatering_17_1626:\n"
     "ldr r0, .Lwatering_17_1644\n"
     "add r0, sl\n"
