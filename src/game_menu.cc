@@ -455,144 +455,71 @@ i32 GameSceneMenuCursorData::MoveUp()
     return next;
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start MoveDown__23GameSceneMenuCursorData\n"
-    "MoveDown__23GameSceneMenuCursorData:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    adds r3, r0, #0\n"
-    "    ldr r1, [r3, #0]\n"
-    "    ldr r0, [r1, #120]\n"
-    "    movs r2, #166\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r0, r2\n"
-    "    ldr r0, [r0, #0]\n"
-    "    str r0, [r3, #12]\n"
-    "    ldr r0, [r1, #124]\n"
-    "    adds r0, r0, r2\n"
-    "    ldr r0, [r0, #0]\n"
-    "    adds r0, #9\n"
-    "    str r0, [r3, #16]\n"
-    "    ldr r1, .Lscalar_3_0\n"
-    "    ldr r2, [r3, #4]\n"
-    "    lsls r0, r2, #4\n"
-    "    adds r1, #4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0, #0]\n"
-    "    cmp r2, #0\n"
-    "    bne .Lscalar_3_1\n"
-    "    ldr r2, [r3, #8]\n"
-    "    cmp r2, #9\n"
-    "    beq .Lscalar_3_3\n"
-    "    subs r0, r2, #1\n"
-    "    b .Lscalar_3_2\n"
-    "    .align 2, 0\n"
-    ".Lscalar_3_0: .word gMenuGridNavigation\n"
-    ".Lscalar_3_1:\n"
-    "    cmp r2, #9\n"
-    "    bne .Lscalar_3_3\n"
-    "    ldr r2, [r3, #8]\n"
-    "    cmp r2, #0\n"
-    "    beq .Lscalar_3_3\n"
-    "    adds r0, r2, #0\n"
-    "    subs r0, #10\n"
-    ".Lscalar_3_2:\n"
-    "    subs r1, r2, #4\n"
-    "    cmp r0, #3\n"
-    "    bhi .Lscalar_3_3\n"
-    "    adds r1, r2, #0\n"
-    ".Lscalar_3_3:\n"
-    "    cmp r1, #8\n"
-    "    bgt .Lscalar_3_8\n"
-    "    ldr r2, [r3, #4]\n"
-    "    cmp r1, #0\n"
-    "    bne .Lscalar_3_4\n"
-    "    ldr r0, [r3, #0]\n"
-    "    ldr r0, [r0, #120]\n"
-    "    movs r4, #159\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r0, r4\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lscalar_3_4\n"
-    "    subs r1, r2, #4\n"
-    ".Lscalar_3_4:\n"
-    "    ldr r0, [r3, #12]\n"
-    "    cmp r1, r0\n"
-    "    ble .Lscalar_3_12\n"
-    "    ldr r5, .Lscalar_3_7\n"
-    "    adds r4, r0, #0\n"
-    ".Lscalar_3_5:\n"
-    "    lsls r0, r1, #4\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0]\n"
-    "    cmp r1, #0\n"
-    "    bne .Lscalar_3_6\n"
-    "    ldr r0, [r3, #0]\n"
-    "    ldr r0, [r0, #120]\n"
-    "    movs r6, #159\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r0, r6\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lscalar_3_6\n"
-    "    adds r1, r2, #0\n"
-    ".Lscalar_3_6:\n"
-    "    cmp r1, r4\n"
-    "    bgt .Lscalar_3_5\n"
-    "    b .Lscalar_3_12\n"
-    "    .align 2, 0\n"
-    ".Lscalar_3_7: .word gMenuGridNavigation + 4\n"
-    ".Lscalar_3_8:\n"
-    "    ldr r2, [r3, #4]\n"
-    "    cmp r1, #9\n"
-    "    bne .Lscalar_3_9\n"
-    "    ldr r0, [r3, #0]\n"
-    "    ldr r0, [r0, #124]\n"
-    "    movs r4, #159\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r0, r4\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lscalar_3_9\n"
-    "    subs r1, r2, #4\n"
-    ".Lscalar_3_9:\n"
-    "    ldr r0, [r3, #16]\n"
-    "    cmp r1, r0\n"
-    "    ble .Lscalar_3_12\n"
-    "    ldr r5, .Lscalar_3_14\n"
-    "    adds r4, r0, #0\n"
-    ".Lscalar_3_10:\n"
-    "    lsls r0, r1, #4\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0]\n"
-    "    cmp r1, #9\n"
-    "    bne .Lscalar_3_11\n"
-    "    ldr r0, [r3, #0]\n"
-    "    ldr r0, [r0, #124]\n"
-    "    movs r6, #159\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r0, r6\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lscalar_3_11\n"
-    "    adds r1, r2, #0\n"
-    ".Lscalar_3_11:\n"
-    "    cmp r1, r4\n"
-    "    bgt .Lscalar_3_10\n"
-    ".Lscalar_3_12:\n"
-    "    cmp r1, r2\n"
-    "    beq .Lscalar_3_13\n"
-    "    str r2, [r3, #8]\n"
-    "    str r1, [r3, #4]\n"
-    ".Lscalar_3_13:\n"
-    "    adds r0, r1, #0\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    ".Lscalar_3_14: .word gMenuGridNavigation + 4\n"
-);
+i32 GameSceneMenuCursorData::MoveDown()
+{
+    RefreshBounds();
+    i32 next = gMenuGridNavigation[selection].down;
+    if (selection == 0)
+    {
+        if (previous != 9)
+        {
+            u32 column = previous - 1;
+            next = previous - 4;
+            if (column <= 3)
+                next = previous;
+        }
+    }
+    else if (selection == 9 && previous != 0)
+    {
+        u32 column = previous - 10;
+        next = previous - 4;
+        if (column <= 3)
+            next = previous;
+    }
+    i32 old;
+    if (next <= 8)
+    {
+        old = selection;
+        if (next == 0)
+        {
+            u8 header = core->left_panel.value->state.show_header;
+            if (header == 0)
+                next = old - 4;
+        }
+        while (next > left_limit)
+        {
+            next = gMenuGridNavigation[next].down;
+            if (next == 0) {
+                GameMenuPanelState const & state = core->left_panel.value->state;
+                next = state.show_header ? 0 : old;
+            }
+        }
+    }
+    else
+    {
+        old = selection;
+        if (next == 9)
+        {
+            u8 header = core->right_panel.value->state.show_header;
+            if (header == 0)
+                next = old - 4;
+        }
+        while (next > right_limit)
+        {
+            next = gMenuGridNavigation[next].down;
+            if (next == 9) {
+                GameMenuPanelState const & state = core->right_panel.value->state;
+                next = state.show_header ? 9 : old;
+            }
+        }
+    }
+    if (next != old)
+    {
+        previous = old;
+        selection = next;
+    }
+    return next;
+}
 
 i32 GameSceneMenuCursorData::MoveLeft()
 {
