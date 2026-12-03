@@ -4073,7 +4073,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             if (page == 8) {
                 core->phase = 1;
             } else {
-                func_08050D5C(core->ui_state.Get());
+                OpenUiWindow(core->ui_state.Get());
                 if (page == 5) {
                     if (!core->blend.IsQueued()) {
                         core->blend.End(0x889, 1, 1);
@@ -4093,34 +4093,34 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
         case 3:
             switch (previous_state) {
             default:
-                func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+                CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
                 break;
             case 1:
                 switch (page) {
                 case 0:
-                    func_08050E30(core->ui_state.Get(),
+                    SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion,
                         gText_HarvestSpriteMiniGame_Harvest_Yes,
                         gText_HarvestSpriteMiniGame_Harvest_No, nullptr, nullptr, nullptr);
                     break;
                 case 1:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
                         gText_HarvestSpriteMiniGame_Harvest_Introduction);
                     ++page;
                     break;
                 case 2:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
                         gText_HarvestSpriteMiniGame_Harvest_Instructions);
                     ++page;
                     break;
                 case 3:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
                         gText_HarvestSpriteMiniGame_Harvest_FatigueWarning);
                     frame = 0;
                     ++page;
                     break;
                 case 4:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
                         gText_HarvestSpriteMiniGame_Harvest_RestInstructions);
                     core->ui_state.Get()->DisableResume();
                     frame = 0;
@@ -4128,7 +4128,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     core->instruction_fatigue_animation = 0;
                     break;
                 case 5:
-                    func_08050E30(core->ui_state.Get(),
+                    SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandQuestion,
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandYes,
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain, nullptr, nullptr, nullptr);
@@ -4140,7 +4140,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     frame = 0;
                     break;
                 case 7:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
                         gText_HarvestSpriteMiniGame_Harvest_Start);
                     ++page;
                     frame = 0;
@@ -4385,7 +4385,7 @@ asm_unified(
     "lsls r0, r0, #3\n"
     "adds r4, r7, r0\n"
     "ldr r0, [r4]\n"
-    "bl func_08050E5C\n"
+    "bl HideUiWindowPortrait\n"
     "ldr r4, [r4]\n"
     "mov sl, r4\n"
     "adds r0, r7, #0\n"
@@ -4542,7 +4542,7 @@ asm_unified(
     "lsls r1, r1, #3\n"
     "adds r0, r7, r1\n"
     "ldr r0, [r0]\n"
-    "bl func_08050D5C\n"
+    "bl OpenUiWindow\n"
 #if defined(REGION_JP)
     "b .Lharvesting_12_01aa\n"
     ".Lharvesting_12_018c:\n"
@@ -4562,7 +4562,7 @@ asm_unified(
     "adds r4, r7, r3\n"
     "ldr r0, [r4]\n"
     "add r1, sp, #0x34\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "ldr r0, [r4]\n"
     "bl DisableResume__C12UiStateOwner\n"
     "movs r0, #0\n"
@@ -4594,7 +4594,7 @@ asm_unified(
     "ldr r0, [r4]\n"
     "bl EnableResume__C12UiStateOwner\n"
     "ldr r0, [r4]\n"
-    "bl func_08050D74\n"
+    "bl CloseUiWindow\n"
 #if defined(REGION_JP)
     ".Lharvesting_12_01cc:\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -6855,7 +6855,7 @@ asm_unified(
     "lsls r0, r0, #3\n"
     "add r0, sl\n"
     "ldr r0, [r0]\n"
-    "bl func_08050D5C\n"
+    "bl OpenUiWindow\n"
     "b .Lharvesting_15_0ca8\n"
     ".Lharvesting_15_0c8a:\n"
     "cmp r7, #1\n"
@@ -6865,7 +6865,7 @@ asm_unified(
     "add r4, sl\n"
     "ldr r0, [r4]\n"
     "ldr r1, .Lharvesting_15_0cc0\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "ldr r0, [r4]\n"
     "bl DisableResume__C12UiStateOwner\n"
     "ldr r0, .Lharvesting_15_0cc4\n"

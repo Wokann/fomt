@@ -925,7 +925,7 @@ void CalendarSceneCore::UpdateDialogue()
     case 0:
         if (dialogue_phase == 0)
         {
-            func_08050D68(ui.Get());
+            OpenUiWindowImmediately(ui.Get());
             dialogue_phase = 3;
         }
         else
@@ -937,7 +937,7 @@ void CalendarSceneCore::UpdateDialogue()
     case 3:
         if (dialogue_phase == 5)
         {
-            func_08050D80(reinterpret_cast<void * const *>(ui.Get()));
+            CloseUiWindowImmediately(reinterpret_cast<void * const *>(ui.Get()));
             dialogue_phase = 1;
         }
         else if (dialogue_phase == 3)
@@ -946,87 +946,87 @@ void CalendarSceneCore::UpdateDialogue()
             switch (selected_event)
             {
             case 0:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_NewYearFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 1:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_SpringThanksgiving), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 2:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_SpringHorseRace), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 3:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_CookingFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 4:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_BeachDay), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 5:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_ChickenFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 6:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_CowFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 7:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_FireworksFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 8:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_MusicFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 9:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_HarvestFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 10:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_FullMoonFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 11:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_FallHorseRace), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 12:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_SheepFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 13:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_PumpkinFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 14:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_WinterThanksgiving), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 15:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_StarryNightFestival), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 16:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_YearEndGathering), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
@@ -1035,17 +1035,17 @@ void CalendarSceneCore::UpdateDialogue()
                     NpcCollection const & npcs = image->npcs;
                     text_variables.partner_name = npcs.GetCharacterName(npcs.GetPartnerCharacterId());
                 }
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_Marriage), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             case 18:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_WeddingAnniversary), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;
             default:
-                func_08050DC8(reinterpret_cast<void * const *>(ui.Get()),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
                     reinterpret_cast<u32>(gText_Calendar_Festival_NoPlans), 0,
                     reinterpret_cast<u32>(&text_variables));
                 break;

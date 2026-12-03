@@ -37,9 +37,9 @@ void GameCubeLinkUiCore::Run()
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), 32);
     FillHardwareDma3(0x03FF03FF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    func_08050D5C(&ui);
+    OpenUiWindow(&ui);
     ui.ShowPortrait(0x38);
-    func_08050E68(reinterpret_cast<void * const *>(&ui), save->npcs.GetCharacterName(CHARACTER_HARVEST_GODDESS));
+    SetUiWindowNameplate(reinterpret_cast<void * const *>(&ui), save->npcs.GetCharacterName(CHARACTER_HARVEST_GODDESS));
     ExchangeInterruptHandler(7, HandleJoyBusInterrupt);
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);
@@ -74,15 +74,15 @@ void GameCubeLinkUiCore::Run()
                 switch (GetResult()) {
                 case 0: break;
                 case 1:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     break;
                 case 2:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_OtherPlayerCanceled);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_OtherPlayerCanceled);
                     ui.ShowPortrait(0x3A);
                     break;
                 case 3:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_IncompatibleGameData);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_IncompatibleGameData);
                     ui.ShowPortrait(0x3A);
                     break;
                 }
@@ -93,7 +93,7 @@ void GameCubeLinkUiCore::Run()
         }
         switch (phase) {
         case 0:
-            func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_ExchangeRestriction);
+            SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_ExchangeRestriction);
             ui.ShowPortrait(0x38);
             SetPhase(1);
             break;
@@ -103,10 +103,10 @@ void GameCubeLinkUiCore::Run()
             break;
         case 2:
 #if defined(REGION_DE)
-            func_08050E30(&ui, gText_LinkCommunication_ActionQuestion,
+            SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_ActionYes, gText_LinkCommunication_ActionNo, nullptr, nullptr, nullptr);
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-            func_08050E30(&ui, gText_LinkCommunication_ActionQuestion,
+            SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No, nullptr, nullptr, nullptr);
 #endif
             ui.ShowPortrait(0x39);
@@ -119,7 +119,7 @@ void GameCubeLinkUiCore::Run()
                     SetPhase(4);
                     break;
                 case 2:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_Declined);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_Declined);
                     ui.ShowPortrait(0x3A);
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED;
@@ -144,7 +144,7 @@ void GameCubeLinkUiCore::Run()
             phase_changed = true;
             if (IsFinished()) {
                 if (GetResult() == 0) {
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_Complete);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_Complete);
                     ui.ShowPortrait(0x39);
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_SUCCESS;
@@ -168,13 +168,13 @@ void GameCubeLinkUiCore::Run()
             if (ui.GetState() == 3) {
                 switch (GetResult()) {
                 case 3:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA;
                     break;
                 case 2:
-                    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
+                    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     // fall through
                 default:
@@ -296,7 +296,7 @@ extern "C" u32 PollConfirmation__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
     case 0:
         if (core->ui.GetState() == 3) {
             core->dialogue_phase = 1;
-            func_08050E30(&core->ui, gText_LinkCommunication_ProceedQuestion,
+            SetUiWindowPromptChoices(&core->ui, gText_LinkCommunication_ProceedQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No,
                 nullptr, nullptr, nullptr);
         }

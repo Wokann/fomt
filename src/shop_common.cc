@@ -837,7 +837,7 @@ asm_unified(
     "lsls r1, r1, #2\n"
     "adds r0, r7, r1\n"
 #endif
-    "bl func_08050D5C\n"
+    "bl OpenUiWindow\n"
     "movs r4, #2\n"
     "movs r6, #0\n"
 #if defined(REGION_JP)

@@ -150,9 +150,9 @@ void GiftWrappingSceneCore::UpdateDescription(i32 selection)
         break;
     }
     if (text != nullptr)
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
     else
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_EmptyDescription), 0, 0);
 }
 
 void GiftWrappingSceneCore::BeginWrap(i32 selection)
@@ -163,7 +163,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else
         {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -176,7 +176,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else
         {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -194,14 +194,14 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         case HeldItem::KIND_FOOD:
             if (func_0800F388(held_item))
             {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
             }
             else
             {
-                func_08050E30(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
+                SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 1;
             }
@@ -209,33 +209,33 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         case HeldItem::KIND_ARTICLE:
             if (func_0800F388(held_item))
             {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
             }
             else if (!held_item->GetArticle().CanBeDiscarded())
             {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
             }
             else
             {
-                func_08050E30(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
+                SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 1;
             }
             break;
         case HeldItem::KIND_DOG:
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_DogWarning), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_DogWarning), 0, 0);
             ui.ShowPortrait(0x45);
             phase = 2;
             music.Start(0xC7);
             break;
         default:
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -249,27 +249,27 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else if (item.IsWrapped())
         {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
         }
         else if (item.GetKind() == RucksackItem::KIND_FOOD)
         {
-            func_08050E30(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
+            SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
             ui.ShowPortrait(0x43);
             phase = 1;
         }
         else if (!item.GetArticle().CanBeDiscarded())
         {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
         }
         else
         {
-            func_08050E30(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
+            SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
             ui.ShowPortrait(0x43);
             phase = 1;
         }
@@ -366,7 +366,7 @@ void GiftWrappingSceneCore::Run()
                     BeginWrap(cursor.value->selection);
                 else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
                 {
-                    func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Recommendation), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Recommendation), 0, 0);
                     ui.ShowPortrait(0x43);
                     leave = true;
                     phase = 2;
@@ -381,14 +381,14 @@ void GiftWrappingSceneCore::Run()
                 switch (ui.GetChoiceResult())
                 {
                 case 1:
-                    func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Complete), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Complete), 0, 0);
                     ui.ShowPortrait(0x43);
                     WrapItem(cursor.value->selection);
                     leave = true;
                     phase = 2;
                     break;
                 case 2:
-                    func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_SelectItem), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_SelectItem), 0, 0);
                     ui.ShowPortrait(0x43);
                     phase = 2;
                     break;
@@ -398,7 +398,7 @@ void GiftWrappingSceneCore::Run()
         case 2:
             if (unk_88 == 3)
             {
-                func_08050E5C(reinterpret_cast<void * const *>(&ui));
+                HideUiWindowPortrait(reinterpret_cast<void * const *>(&ui));
                 if (leave)
                 {
                     if (!blend.IsQueued())

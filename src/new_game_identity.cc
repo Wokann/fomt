@@ -1458,7 +1458,7 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
     case 0:
         if (core->unk_1A75 != 0)
             core->unk_1A74 = 1;
-        func_08050D5C(core->ui_state.Get());
+        OpenUiWindow(core->ui_state.Get());
         break;
     case 3:
         switch (state)
@@ -1467,10 +1467,10 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
         case 5:
             break;
         default:
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
             break;
         case 1:
-            func_08050E30(core->ui_state.Get(),
+            SetUiWindowPromptChoices(core->ui_state.Get(),
                 gText_NewGameIdentity_Confirm, gText_NewGameIdentity_Yes,
                 gText_NewGameIdentity_No, nullptr, nullptr, nullptr);
             break;

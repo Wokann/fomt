@@ -99,9 +99,9 @@ void ToolChestSceneCore::UpdateDescription(i32 selection)
         }
     }
     if (text)
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
     else
-        func_08050DC8(reinterpret_cast<void * const *>(&ui),
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
             reinterpret_cast<u32>(gText_ToolChest_EmptyDescription), 0, 0);
 }
 
@@ -124,7 +124,7 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
                 GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 ToolStack held = *held_tool;
                 if (IsCursedTool(held.GetTool())) {
-                    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                         reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
                     phase = 1;
                     success = false;
@@ -174,7 +174,7 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
                         right_panel->ClearCellIcon(GetItemIndex(selection, 0));
                 }
             } else if (IsCursedTool(held_tool->GetTool())) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
                 phase = 1;
                 success = false;
@@ -244,7 +244,7 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
             if (held_tool->IsEmpty()) {
                 ExchangeHeldTool(destination, tilemap.value->unk_BC);
             } else if (IsCursedTool(held.GetTool())) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
                 phase = 1;
                 success = false;
@@ -540,7 +540,7 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
 
     bool empty = icon.tiles == nullptr || icon.palette == nullptr;
     if (!empty) {
-        func_08050DC8(reinterpret_cast<void * const *>(&ui),
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
             reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
         phase = 1;
         music.Start(0xC7);

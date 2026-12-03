@@ -333,7 +333,7 @@ asm_unified(
     "ldr r1, .Lmenu_3_0_027c\n"
     "bl CopyHardwareDma3\n"
     "ldr r0, [sp, #0x48]\n"
-    "bl func_08050D5C\n"
+    "bl OpenUiWindow\n"
     "add sp, #0x58\n"
     "pop {r3, r4, r5}\n"
     "mov r8, r3\n"

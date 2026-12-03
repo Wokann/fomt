@@ -11,7 +11,7 @@ void SetShopMessageText(ShopScreenCore * core, char const * text)
     SetUiStateLowFlags(ui, 0x10);
     SetUiStateLowFlags(ui, 0x20);
 
-    func_08050D8C(reinterpret_cast<void * const *>(&ui), text);
+    SetUiWindowText(reinterpret_cast<void * const *>(&ui), text);
 }
 
 #include "ui_state.hh"
@@ -24,7 +24,7 @@ void SetShopDescriptionText(ShopScreenCore * core, char const * text)
     ClearUiStateLowFlags(ui, 2);
     ClearUiStateLowFlags(ui, 0x10);
     ClearUiStateLowFlags(ui, 0x20);
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(text), 0, 0);
 }
 

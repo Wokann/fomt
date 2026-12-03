@@ -197,7 +197,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
     switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
     case 0:
         if (core->dialogue_state == 0) {
-            func_08050D5C(core->ui_state.value);
+            OpenUiWindow(core->ui_state.value);
             core->dialogue_state = 3;
         } else {
             core->dialogue_state = 2;
@@ -205,7 +205,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
         break;
     case 3:
         if (core->dialogue_state == 5) {
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
             core->dialogue_state = 1;
         } else if (core->dialogue_state == 4) {
             u32 selection = core->ui_state.value->GetChoiceResult();
@@ -214,7 +214,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
             else if (selection == 2) core->dialogue_choice = 1;
         } else if (core->dialogue_state == 3) {
             core->dialogue_state = 5;
-            func_08050E30(core->ui_state.value, gText_NewGameBirthdayInput_Confirmation,
+            SetUiWindowPromptChoices(core->ui_state.value, gText_NewGameBirthdayInput_Confirmation,
                 gText_NewGameBirthdayInput_Yes, gText_NewGameBirthdayInput_No, nullptr, nullptr, nullptr);
             core->dialogue_state = 4;
         }

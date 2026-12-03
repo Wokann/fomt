@@ -242,7 +242,7 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
     case 0:
         if (core->dialogue_state == 0)
         {
-            func_08050D5C(core->ui_state.value);
+            OpenUiWindow(core->ui_state.value);
             core->dialogue_state = 3;
         }
         else
@@ -251,7 +251,7 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
     case 3:
         if (core->dialogue_state == 5)
         {
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
             core->dialogue_state = 1;
         }
         else if (core->dialogue_state == 4)
@@ -299,11 +299,11 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
                 core->dialogue_state = 4;
                 break;
             case 3:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_PrizeExchangeComeAgain,
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_PrizeExchangeComeAgain,
                     &core->text_variables);
                 break;
             case 4:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_PrizeExchangeTakeYourTime,
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_PrizeExchangeTakeYourTime,
                     &core->text_variables);
                 break;
             case 8:
@@ -313,11 +313,11 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
                 core->dialogue_state = 4;
                 break;
             case 10:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_PrizeExchangeLeaveConfirmation,
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_PrizeExchangeLeaveConfirmation,
                     &core->text_variables);
                 break;
             case 7:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_PrizeExchangeInsufficientMedals,
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_PrizeExchangeInsufficientMedals,
                     &core->text_variables);
                 break;
             }

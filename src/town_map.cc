@@ -237,7 +237,7 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
     if (text == nullptr)
         text = gText_TownMap_Empty;
     if (text != core->description_text) {
-        func_08050DC8(reinterpret_cast<void * const *>(&core->ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui), reinterpret_cast<u32>(text), 0, 0);
         core->description_text = text;
     }
 }
@@ -1319,7 +1319,7 @@ asm_unified(
     "\tbl SetMapClockStatusHudUnkSelector\n"
     "    adds r0, r7, #0\n"
     "    adds r0, #0x18\n"
-    "\tbl func_08050D68\n"
+    "\tbl OpenUiWindowImmediately\n"
     "    ldrh r0, [r5, #8]\n"
     "    movs r1, #0x40\n"
     "    orrs r0, r1\n"

@@ -1144,7 +1144,7 @@ asm_unified(
     "movs r2, #0xd2\n"
     "lsls r2, r2, #2\n"
     "adds r0, r7, r2\n"
-    "bl func_08050E5C\n"
+    "bl HideUiWindowPortrait\n"
     "movs r3, #0xe1\n"
     "lsls r3, r3, #3\n"
     "adds r1, r7, r3\n"

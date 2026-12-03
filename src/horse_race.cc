@@ -483,7 +483,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                 dialogue_state = 0;
                 if (!player_competes_this_round)
                 {
-                    func_08050E5C(reinterpret_cast<void * const *>(ui_state.value));
+                    HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
                     phase = 22;
                 }
                 else
@@ -505,7 +505,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             if (dialogue_state == 2)
             {
                 dialogue_state = 0;
-                func_08050E5C(reinterpret_cast<void * const *>(ui_state.value));
+                HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
                 ++phase;
             }
             break;
@@ -612,7 +612,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 29:
             if (!blend.IsQueued())
             {
-                func_08050E5C(reinterpret_cast<void * const *>(ui_state.value));
+                HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
                 dialogue_state = 0;
                 ++phase;
             }
@@ -743,7 +743,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
     case 0:
         if (core->dialogue_state == 0)
         {
-            func_08050D5C(core->ui_state.value);
+            OpenUiWindow(core->ui_state.value);
             core->dialogue_state = 3;
         }
         else
@@ -755,7 +755,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
     case 3:
         if (core->dialogue_state == 5)
         {
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
             core->dialogue_state = 1;
         }
         else if (core->dialogue_state == 4)
@@ -793,10 +793,10 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 core->dialogue_state = 4;
                 break;
             case 3:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ComeAgain, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ComeAgain, &core->text_variables);
                 break;
             case 4:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_TakeYourTime, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TakeYourTime, &core->text_variables);
                 break;
             case 7:
                 ShowUiTwoChoicePrompt(core->ui_state.value, gText_HorseRace_TicketPurchaseConfirmation,
@@ -805,16 +805,16 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 break;
             case 8:
                 if (!core->player_competes_this_round)
-                    func_08050DA0(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
+                    SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
 #if defined(REGION_JP)
-                    func_08050DA0(core->ui_state.value, gText_HorseRace_TicketPurchaseEncouragement, &core->text_variables);
+                    SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseEncouragement, &core->text_variables);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    func_08050DA0(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
+                    SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
 #endif
                 break;
             case 9:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ChangeMind, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ChangeMind, &core->text_variables);
                 break;
             case 14:
                 ShowUiTwoChoicePrompt(core->ui_state.value, gText_HorseRace_ExplanationQuestion,
@@ -822,29 +822,29 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 core->dialogue_state = 4;
                 break;
             case 15:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ExplanationBasics, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ExplanationBasics, &core->text_variables);
                 core->phase = 16;
                 core->dialogue_state = 3;
                 break;
             case 16:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ExplanationGreenStamina, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ExplanationGreenStamina, &core->text_variables);
                 core->phase = 17;
                 core->dialogue_state = 3;
                 break;
             case 17:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ExplanationYellowStamina, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ExplanationYellowStamina, &core->text_variables);
                 core->runners[2].stamina = 120;
                 core->phase = 18;
                 core->dialogue_state = 3;
                 break;
             case 18:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ExplanationRedStamina, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ExplanationRedStamina, &core->text_variables);
                 core->runners[2].stamina = 60;
                 core->phase = 19;
                 core->dialogue_state = 3;
                 break;
             case 19:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_ExplanationStaminaRecovery, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_ExplanationStaminaRecovery, &core->text_variables);
                 core->runners[2].stamina = 255;
                 core->phase = 20;
                 core->dialogue_state = 3;
@@ -856,19 +856,19 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 core->dialogue_state = 4;
                 break;
             case 21:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_StartRace, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_StartRace, &core->text_variables);
                 break;
             case 22:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_RaceStartAnnouncement, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_RaceStartAnnouncement, &core->text_variables);
                 break;
             case 26:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_RaceResults, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_RaceResults, &core->text_variables);
                 break;
             case 30:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_RacePayouts, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_RacePayouts, &core->text_variables);
                 break;
             case 33:
-                func_08050DA0(core->ui_state.value, gText_HorseRace_MedalExchangeExplanation, &core->text_variables);
+                SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_MedalExchangeExplanation, &core->text_variables);
                 break;
             }
         }

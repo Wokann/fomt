@@ -136,9 +136,9 @@ void ShelfSceneCore::UpdateDescription(i32 selection)
         }
     }
     if (text)
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
     else
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_EmptyDescription), 0, 0);
 }
 
 bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
@@ -224,7 +224,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             }
                         } else {
                             if (held.GetId() != stack.GetArticle().GetId()) {
-                                func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
+                                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
                                 phase = 1;
                             }
                             result = false;
@@ -243,7 +243,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                                     gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
-                            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
+                            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
                             phase = 1;
                             result = false;
                         }
@@ -402,7 +402,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_013c\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r1, #0x84\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"
@@ -483,7 +483,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_01f8\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r3, #0x84\n"
     "lsls r3, r3, #1\n"
     "adds r0, r7, r3\n"
@@ -833,7 +833,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_0520\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r1, #0x84\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"
@@ -944,7 +944,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_0620\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r3, #0x84\n"
     "lsls r3, r3, #1\n"
     "adds r0, r7, r3\n"
@@ -1046,7 +1046,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_070c\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r3, #0x84\n"
     "lsls r3, r3, #1\n"
     "adds r1, r7, r3\n"
@@ -1256,7 +1256,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_08e4\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r1, #0x84\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"
@@ -1403,7 +1403,7 @@ asm_unified(
     "ldr r1, .Lshelf_8_0a30\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r1, #0x84\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"
@@ -2029,7 +2029,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             break;
         case HeldItem::KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 4;
                 music.Start(0xC7);
@@ -2040,7 +2040,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             }
             break;
         default:
-            func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                 reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
             phase = 4;
             music.Start(0xC7);
@@ -2054,7 +2054,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.GetKind() == RucksackItem::KIND_ARTICLE) {
             if (!item.GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 4;
                 music.Start(0xC7);
@@ -2075,7 +2075,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
         if (IsMenuItemIconEmpty(&icon))
             return;
         if (!item.GetArticle().CanBeDiscarded()) {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                 reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
             phase = 4;
             music.Start(0xC7);
@@ -2262,7 +2262,7 @@ void ShelfSceneCore::Run()
         case 1:
             if (unk_88 == 3)
             {
-                func_08050E0C(&ui, gText_Shelf_Yes, gText_Shelf_No, nullptr, nullptr, nullptr, nullptr, nullptr);
+                SetUiWindowChoices(&ui, gText_Shelf_Yes, gText_Shelf_No, nullptr, nullptr, nullptr, nullptr, nullptr);
                 phase = 2;
             }
             break;

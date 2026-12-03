@@ -1102,7 +1102,7 @@ void UpdateNewGameMenuStatusText(NewGameMenuCore * core)
         break;
     }
     void * const * owner = reinterpret_cast<void * const *>(&core->ui_state);
-    func_08050DC8(owner,
+    SetUiWindowTextAtSpeedWithVariables(owner,
         reinterpret_cast<u32>(text != nullptr ? text : gText_NewGameMenu_Blank),
         0, 0);
 }
@@ -1118,7 +1118,7 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
             if (WriteGameStateSaveImage(core->current_save, &core->sram, offset) == 0) {
                 FormatNewGameSaveSlotSummary(core, core->save_slot_status[slot],
                     core->current_save);
-                func_08050DC8(reinterpret_cast<void * const *>(&core->ui_state),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
                     reinterpret_cast<u32>(core->save_slot_status[slot].Data()), 0, 0);
                 core->phase = NEW_GAME_MENU_NOTICE;
                 core->music_player_2.Start(0xC5);
@@ -1128,7 +1128,7 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
             }
         } while (--attempts != 0);
     }
-    func_08050DC8(reinterpret_cast<void * const *>(&core->ui_state),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
         reinterpret_cast<u32>(gText_NewGameSave_SaveFailed), 0, 0);
     core->phase = NEW_GAME_MENU_NOTICE;
     core->music_player_2.Start(0xC7);
@@ -1172,7 +1172,7 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
         ::operator delete(loaded.release());
     } while (--attempts != 0);
 
-    func_08050DC8(reinterpret_cast<void * const *>(&core->ui_state),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
         reinterpret_cast<u32>(gText_NewGameSave_LoadFailed), 0, 0);
     core->phase = NEW_GAME_MENU_NOTICE;
     core->music_player_2.Start(0xC7);
@@ -1681,7 +1681,7 @@ asm_unified(
     "    movs r1, #0x2c\n"
     "    bl ClearUiStateLowFlags\n"
     "    adds r0, r4, #0\n"
-    "    bl func_08050D68\n"
+    "    bl OpenUiWindowImmediately\n"
     "    adds r0, r6, #0\n"
     "    bl UpdateNewGameMenuUi\n"
     "    ldrh r0, [r5, #8]\n"
@@ -1946,7 +1946,7 @@ asm_unified(
     "    str r5, [sp]\n"
     "    str r5, [sp, #4]\n"
     "    str r5, [sp, #8]\n"
-    "    bl func_08050E30\n"
+    "    bl SetUiWindowPromptChoices\n"
     "    mov r0, sb\n"
     "    b .L08004B30\n"
     "    .align 2, 0\n"
@@ -1964,7 +1964,7 @@ asm_unified(
     "    ldr r1, .L08004860 @ =gText_NewGameStatus_NoSavedData\n"
     "    movs r2, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    movs r0, #3\n"
     "    mov r2, sl\n"
     "    str r0, [r2]\n"
@@ -1997,7 +1997,7 @@ asm_unified(
     "    str r4, [sp]\n"
     "    str r4, [sp, #4]\n"
     "    str r4, [sp, #8]\n"
-    "    bl func_08050E30\n"
+    "    bl SetUiWindowPromptChoices\n"
     "    mov r0, sl\n"
     "    str r7, [r0]\n"
     "    b .L08004674\n"

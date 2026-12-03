@@ -491,7 +491,7 @@ asm_unified(
     "    cmp r0, #3\n"
     "    beq .L080125E2\n"
     "    ldr r0, [r6]\n"
-    "    bl func_08050D5C\n"
+    "    bl OpenUiWindow\n"
     "    adds r1, r7, #0\n"
     "    adds r1, #0x9c\n"
     "    movs r0, #0xe\n"
@@ -519,7 +519,7 @@ void GameScene::TalkClose()
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        func_08050D74(reinterpret_cast<void * const *>(current->talk_window.Get()));
+        CloseUiWindow(reinterpret_cast<void * const *>(current->talk_window.Get()));
         ClearSceneDialogueNameplate(current);
         ClearSceneDialoguePortrait(current);
         HideSceneDialogueHeartIndicator(current);
@@ -531,7 +531,7 @@ void GameScene::TalkMessage(char const * text, u32 rate)
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        func_08050DC8(reinterpret_cast<void * const *>(current->talk_window.Get()),
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(current->talk_window.Get()),
             reinterpret_cast<u32>(text), static_cast<u16>(rate), reinterpret_cast<u32>(current->text_variables.value));
         current->script_state = 0x10;
     }
@@ -541,7 +541,7 @@ void GameScene::TalkTelevisionMessage(char const * text)
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        func_08050DC8(reinterpret_cast<void * const *>(current->talk_window.Get()),
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(current->talk_window.Get()),
             reinterpret_cast<u32>(text), 0x40, reinterpret_cast<u32>(current->text_variables.value));
         // Television uses a separate completion state, not slow dialogue.
         current->script_state = 0x11;
@@ -554,7 +554,7 @@ void GameScene::TalkSetNameplateCharacter(u32 id)
     UiStateOwner * window = current->talk_window.Get();
     if (window != nullptr && current->save->display_options.show_nameplate) {
         char const * name = current->save->npcs.GetCharacterName(id);
-        func_08050E68(reinterpret_cast<void * const *>(window), name);
+        SetUiWindowNameplate(reinterpret_cast<void * const *>(window), name);
     }
 }
 
@@ -563,14 +563,14 @@ void GameScene::TalkSetNameplateText(char const * text)
     GameSceneState * current = state;
     UiStateOwner * window = current->talk_window.Get();
     if (window != nullptr && current->save->display_options.show_nameplate)
-        func_08050E68(reinterpret_cast<void * const *>(window), text);
+        SetUiWindowNameplate(reinterpret_cast<void * const *>(window), text);
 }
 
 void GameScene::TalkClearNameplate()
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        func_08050E74(reinterpret_cast<void * const *>(window));
+        HideUiWindowNameplate(reinterpret_cast<void * const *>(window));
 }
 
 void GameScene::TalkSetPortrait(u32 id)
@@ -585,7 +585,7 @@ void GameScene::TalkClearPortrait()
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        func_08050E5C(reinterpret_cast<void * const *>(window));
+        HideUiWindowPortrait(reinterpret_cast<void * const *>(window));
 }
 
 void GameScene::TalkShowHeartIndicator(u32 id)
@@ -625,17 +625,17 @@ void GameScene::TalkPromptChoices(char const * prompt, char const * first, char 
     if (current->talk_window.Get() != nullptr && first != nullptr && second != nullptr) {
         if (third == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E30(current->talk_window.Get(),
+            SetUiWindowPromptChoices(current->talk_window.Get(),
                 prompt, first, second,
                 0, 0, variables);
         } else if (fourth == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E30(current->talk_window.Get(),
+            SetUiWindowPromptChoices(current->talk_window.Get(),
                 prompt, first, second,
                 third, 0, variables);
         } else {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E30(current->talk_window.Get(),
+            SetUiWindowPromptChoices(current->talk_window.Get(),
                 prompt, first, second,
                 third, fourth, variables);
         }
@@ -651,25 +651,25 @@ void GameScene::TalkChoices(char const * first, char const * second, char const 
     if (current->talk_window.Get() != nullptr && first != nullptr && second != nullptr) {
         if (third == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E0C(current->talk_window.Get(), first,
+            SetUiWindowChoices(current->talk_window.Get(), first,
                 second, 0, 0, 0, 0, variables);
         } else if (fourth == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E0C(current->talk_window.Get(), first,
+            SetUiWindowChoices(current->talk_window.Get(), first,
                 second, third, 0, 0, 0, variables);
         } else if (fifth == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E0C(current->talk_window.Get(), first,
+            SetUiWindowChoices(current->talk_window.Get(), first,
                 second, third, fourth,
                 0, 0, variables);
         } else if (sixth == nullptr) {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E0C(current->talk_window.Get(), first,
+            SetUiWindowChoices(current->talk_window.Get(), first,
                 second, third, fourth,
                 fifth, 0, variables);
         } else {
             ScriptTextVariableStore * variables = current->text_variables.value;
-            func_08050E0C(current->talk_window.Get(), first,
+            SetUiWindowChoices(current->talk_window.Get(), first,
                 second, third, fourth,
                 fifth, sixth, variables);
         }
@@ -2433,7 +2433,7 @@ asm_unified(
     "    adds r1, r4, #0\n"
     "    movs r2, #128\n"
     "    lsls r2, r2, #1\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    mov r1, sl\n"
     "    adds r1, #156\n"
     "    movs r0, #16\n"
@@ -3049,7 +3049,7 @@ asm_unified(
     "    adds r1, r4, #0\n"
     "    movs r2, #0x80\n"
     "    lsls r2, r2, #1\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    mov r1, sl\n"
     "    adds r1, #0x9c\n"
     "    movs r0, #0x10\n"
@@ -3530,7 +3530,7 @@ asm_unified(
     "    adds\tr1, r4, #0\n"
     "    movs\tr2, #128\n"
     "    lsls\tr2, r2, #1\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    mov\tr1, sl\n"
     "    adds\tr1, #156\n"
     "    movs\tr0, #16\n"
@@ -4108,7 +4108,7 @@ asm_unified(
     "    adds r1, r4, #0\n"
     "    movs r2, #0x80\n"
     "    lsls r2, r2, #1\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    mov r1, sl\n"
     "    adds r1, #0x9c\n"
     "    movs r0, #0x10\n"

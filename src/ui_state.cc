@@ -2251,44 +2251,44 @@ i32 UiStateOwner::Update(HardwareInputState * state,
     return value->Update(state, sprites, display, links, manager, music);
 }
 
-EC void func_08050D5C(UiStateOwner const * object)
+EC void OpenUiWindow(UiStateOwner const * object)
 {
     object->value->Open();
 }
 
-EC void func_08050D68(UiStateOwner const * object)
+EC void OpenUiWindowImmediately(UiStateOwner const * object)
 {
     object->value->OpenImmediately();
 }
 
-EC void func_08050D74(void * const * object)
+EC void CloseUiWindow(void * const * object)
 {
     SetUiObjectStateTwoIfNonzero(*object);
 }
 
-EC void func_08050D80(void * const * object)
+EC void CloseUiWindowImmediately(void * const * object)
 {
     ClearUiObjectStateIfNonzero(*object);
 }
 
-EC void func_08050D8C(void * const * object, char const * text)
+EC void SetUiWindowText(void * const * object, char const * text)
 {
     static_cast<UiStatePayload *>(*object)->SetText(
         text, 0x100, nullptr);
 }
 
-EC void func_08050DA0(UiStateOwner const * object, char const * text,
+EC void SetUiWindowTextWithVariables(UiStateOwner const * object, char const * text,
     ScriptTextVariableStore * variables)
 {
     object->value->SetText(text, 0x100, variables);
 }
 
-EC void func_08050DB4(UiStateOwner const * object, char const * text, u16 speed)
+EC void SetUiWindowTextAtSpeed(UiStateOwner const * object, char const * text, u16 speed)
 {
     object->value->SetText(text, speed, nullptr);
 }
 
-EC void func_08050DC8(void * const * object, u32 arg_r1, u16 arg_r2,
+EC void SetUiWindowTextAtSpeedWithVariables(void * const * object, u32 arg_r1, u16 arg_r2,
     u32 arg_r3)
 {
     static_cast<UiStatePayload *>(*object)->SetText(
@@ -2317,14 +2317,14 @@ u32 UiStateOwner::GetChoiceResult() const
     return value->choice_index;
 }
 
-EC void func_08050E0C(UiStateOwner const * object, char const * first, char const * second,
+EC void SetUiWindowChoices(UiStateOwner const * object, char const * first, char const * second,
     char const * third, char const * fourth, char const * fifth, char const * sixth,
     ScriptTextVariableStore * variables)
 {
     object->value->SetChoices(first, second, third, fourth, fifth, sixth, variables);
 }
 
-EC void func_08050E30(UiStateOwner const * object, char const * prompt, char const * first,
+EC void SetUiWindowPromptChoices(UiStateOwner const * object, char const * prompt, char const * first,
     char const * second, char const * third, char const * fourth,
     ScriptTextVariableStore * variables)
 {
@@ -2336,17 +2336,17 @@ void UiStateOwner::ShowPortrait(u32 index) const
     value->ShowPortrait(index);
 }
 
-EC void func_08050E5C(void * const * object)
+EC void HideUiWindowPortrait(void * const * object)
 {
     ClearUiActionStateFlag01DC(*object);
 }
 
-EC void func_08050E68(void * const * object, char const * text)
+EC void SetUiWindowNameplate(void * const * object, char const * text)
 {
     SetUiNameplateText(static_cast<UiStatePayload *>(*object), text);
 }
 
-EC void func_08050E74(void * const * object)
+EC void HideUiWindowNameplate(void * const * object)
 {
     ClearUiActionStateFlag01F0(*object);
 }

@@ -37,7 +37,7 @@ inline u32 GameCubeLinkUiCore::PollRetry()
     case 0:
         if (ui_state == 3) {
             dialogue_phase = 1;
-            func_08050E0C(&ui, gText_LinkCommunication_Yes,
+            SetUiWindowChoices(&ui, gText_LinkCommunication_Yes,
                 gText_LinkCommunication_No, nullptr, nullptr, nullptr, nullptr, nullptr);
         }
         break;
@@ -57,7 +57,7 @@ inline void GameCubeLinkUiCore::EnterRetry()
 {
     unk_3E0 = 0;
     dialogue_phase = 0;
-    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_DataExchangeFailed);
+    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_DataExchangeFailed);
     ui.ShowPortrait(0x3A);
 #if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     // PollRetry runs before Run refreshes this cached window state.
@@ -71,7 +71,7 @@ inline void GameCubeLinkUiCore::ActPayload()
 
 inline void GameCubeLinkUiCore::EnterPayload()
 {
-    func_08050D8C(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_NowSendingData);
+    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_NowSendingData);
     ui.ShowPortrait(0x38);
 }
 
@@ -83,7 +83,7 @@ inline u32 GameCubeLinkUiCore::PollDecision()
 
 inline void GameCubeLinkUiCore::EnterDecision()
 {
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(gText_LinkCommunication_WaitingForOtherPlayer), 0, 0);
     ui.ShowPortrait(0x38);
 }
@@ -99,7 +99,7 @@ inline u32 GameCubeLinkUiCore::PollConfirmation()
     case 0:
         if (ui.GetState() == 3) {
             dialogue_phase = 1;
-            func_08050E30(&ui, gText_LinkCommunication_ProceedQuestion,
+            SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ProceedQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No,
                 nullptr, nullptr, nullptr);
         }
@@ -120,21 +120,21 @@ inline void GameCubeLinkUiCore::EnterConfirmation()
 {
     unk_3E0 = 0;
     dialogue_phase = 0;
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(gText_LinkCommunication_CannotResendPreviousData), 0, 0);
     ui.ShowPortrait(0x3A);
 }
 
 inline void GameCubeLinkUiCore::EnterRecordCheck()
 {
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(gText_LinkCommunication_TestingConnection), 0, 0);
     ui.ShowPortrait(0x38);
 }
 
 inline void GameCubeLinkUiCore::EnterMetadata()
 {
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(gText_LinkCommunication_SendingGameData), 0, 0);
     ui.ShowPortrait(0x38);
 }
@@ -147,7 +147,7 @@ inline u32 GameCubeLinkUiCore::PollConnect()
 
 inline void GameCubeLinkUiCore::EnterConnect()
 {
-    func_08050DC8(reinterpret_cast<void * const *>(&ui),
+    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
         reinterpret_cast<u32>(gText_LinkCommunication_Waiting), 0, 0);
     ui.ShowPortrait(0x39);
 }

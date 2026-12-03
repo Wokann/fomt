@@ -827,16 +827,16 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
                 core->finished = 1;
                 strcpy(core->name, reinterpret_cast<char const *>(core->normalized_name));
             }
-            func_08050D5C(core->ui_state);
+            OpenUiWindow(core->ui_state);
             break;
         case 3:
             switch (previous_state) {
             default:
-                func_08050D74(reinterpret_cast<void * const *>(core->ui_state));
+                CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state));
                 break;
             case 1:
                 if (core->confirmation_active == 1) {
-                    func_08050E30(core->ui_state,
+                    SetUiWindowPromptChoices(core->ui_state,
                         gText_NewGameNameEntry_Confirm, gText_NewGameNameEntry_Yes,
                         gText_NewGameNameEntry_No, nullptr, nullptr, nullptr);
                 }

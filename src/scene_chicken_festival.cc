@@ -1778,7 +1778,7 @@ asm_unified(
     "lsls r5, r5, #3\n"
     "adds r0, r7, r5\n"
     "ldr r0, [r0]\n"
-    "bl func_08050D5C\n"
+    "bl OpenUiWindow\n"
     "b .Lchicken_festival_11be\n"
     ".Lchicken_festival_1036:\n"
     "mov r0, sl\n"
@@ -1798,7 +1798,7 @@ asm_unified(
     "lsls r2, r2, #3\n"
     "adds r0, r7, r2\n"
     "ldr r0, [r0]\n"
-    "bl func_08050D74\n"
+    "bl CloseUiWindow\n"
     "b .Lchicken_festival_1144\n"
     ".Lchicken_festival_105a:\n"
     "ldr r3, .Lchicken_festival_1074\n"
@@ -1811,7 +1811,7 @@ asm_unified(
     "adds r0, r7, r4\n"
     "ldr r0, [r0]\n"
     "ldr r1, .Lchicken_festival_1078\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "b .Lchicken_festival_1144\n"
     ".align 2, 0\n"
     ".Lchicken_festival_1074: .word 0xb18\n"
@@ -1824,7 +1824,7 @@ asm_unified(
     "adds r0, r7, r5\n"
     "ldr r0, [r0]\n"
     "ldr r1, .Lchicken_festival_1090\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "b .Lchicken_festival_1144\n"
     ".align 2, 0\n"
     ".Lchicken_festival_1090: .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement\n"
@@ -1844,7 +1844,7 @@ asm_unified(
     "str r4, [sp]\n"
     "str r4, [sp, #4]\n"
     "str r4, [sp, #8]\n"
-    "bl func_08050E30\n"
+    "bl SetUiWindowPromptChoices\n"
     "b .Lchicken_festival_1144\n"
     ".align 2, 0\n"
     ".Lchicken_festival_10b8: .word 0xb34\n"
@@ -1882,21 +1882,21 @@ asm_unified(
     ".Lchicken_festival_10fe:\n"
     "ldr r0, [r4]\n"
     "ldr r1, .Lchicken_festival_1108\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "b .Lchicken_festival_1124\n"
     ".align 2, 0\n"
     ".Lchicken_festival_1108: .word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart\n"
     ".Lchicken_festival_110c:\n"
     "ldr r0, [r4]\n"
     "ldr r1, .Lchicken_festival_1118\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "b .Lchicken_festival_1124\n"
     ".align 2, 0\n"
     ".Lchicken_festival_1118: .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart\n"
     ".Lchicken_festival_111c:\n"
     "ldr r0, [r4]\n"
     "ldr r1, .Lchicken_festival_1138\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     ".Lchicken_festival_1124:\n"
     "movs r1, #0xe3\n"
     "lsls r1, r1, #3\n"
@@ -1937,7 +1937,7 @@ asm_unified(
     "bl EnableResume__C12UiStateOwner\n"
     "ldr r0, [r4]\n"
     "ldr r1, .Lchicken_festival_12c8\n"
-    "bl func_08050D8C\n"
+    "bl SetUiWindowText\n"
     "ldr r0, [r4]\n"
     "bl DisableResume__C12UiStateOwner\n"
     ".Lchicken_festival_117c:\n"
@@ -1965,7 +1965,7 @@ asm_unified(
     "ldr r0, [r4]\n"
     "bl EnableResume__C12UiStateOwner\n"
     "ldr r0, [r4]\n"
-    "bl func_08050D74\n"
+    "bl CloseUiWindow\n"
     "ldr r2, .Lchicken_festival_12c4\n"
     "adds r0, r7, r2\n"
     "strb r5, [r0]\n"
@@ -8781,16 +8781,16 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                         finished = true;
                     }
                 } else {
-                    func_08050D5C(dialogue.Get());
+                    OpenUiWindow(dialogue.Get());
                 }
                 break;
             case 3:
                 if (previous_state != 1) {
-                    func_08050D74(reinterpret_cast<void * const *>(dialogue.Get()));
+                    CloseUiWindow(reinterpret_cast<void * const *>(dialogue.Get()));
                 } else {
                     switch (message_step) {
                     case 0:
-                        func_08050D8C(reinterpret_cast<void * const *>(dialogue.Get()),
+                        SetUiWindowText(reinterpret_cast<void * const *>(dialogue.Get()),
                             gText_HarvestSpriteMiniGame_ChickenFestival_Stop);
                         message_step = 1;
                         break;
@@ -8800,7 +8800,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                         round_sprite_frames[1] = 1;
                         match_sprite_frame = 0;
                         winner_message += gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix;
-                        func_08050D8C(reinterpret_cast<void * const *>(dialogue.Get()), winner_message);
+                        SetUiWindowText(reinterpret_cast<void * const *>(dialogue.Get()), winner_message);
                         dialogue.Get()->DisableResume();
                         resume_timer = 0;
                         ++message_step;
@@ -10382,14 +10382,14 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         {
             if (core->unk_B3B[1] == 3 && core->unk_B3B[0] <= 179)
                 break;
-            func_08050D5C(core->ui_state.Get());
+            OpenUiWindow(core->ui_state.Get());
         }
         break;
     case 3:
         switch (previous_state)
         {
         default:
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
             break;
         case 1:
             if (core->unk_B3B[1] == 4 && static_cast<i32>(core->slots[0].unk_18) > 0)
@@ -10402,7 +10402,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         case 5:
             ++core->unk_B3B[1];
             if (core->unk_B3B[1] == 6)
-                func_08050E30(core->ui_state.Get(),
+                SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
 #if defined(REGION_JP)
@@ -10419,7 +10419,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 switch (core->round_index)
                 {
                 case 0:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
                         gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak);
 #else
@@ -10427,7 +10427,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 #endif
                     break;
                 case 1:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
                         gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak);
 #else
@@ -10435,7 +10435,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 #endif
                     break;
                 case 2:
-                    func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
                         gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak);
 #else
@@ -10466,7 +10466,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             core->match_sprite_frame = 1;
             timer = 122;
             core->ui_state.Get()->EnableResume();
-            func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.Get()),
+            SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
                 gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak);
 #else
@@ -10481,7 +10481,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             core->match_sprite_frame = 0;
             timer = 121;
             core->ui_state.Get()->EnableResume();
-            func_08050D74(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
             core->unk_B33[0] = 0;
             core->unk_B33[1] = 1;
         }
@@ -10495,23 +10495,23 @@ void ShowChickenFestivalInstruction(ChickenFestivalMinigameCore * core, u32 inst
 {
     switch (instruction) {
     case 1:
-        func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.value),
+        SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.value),
             gText_HarvestSpriteMiniGame_ChickenFestival_Introduction);
         break;
     case 2:
-        func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.value),
+        SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.value),
             gText_HarvestSpriteMiniGame_ChickenFestival_Rules);
         break;
     case 3:
-        func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.value),
+        SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.value),
             gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement);
         break;
     case 4:
-        func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.value),
+        SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.value),
             gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge);
         break;
     case 5:
-        func_08050D8C(reinterpret_cast<void * const *>(core->ui_state.value),
+        SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.value),
             gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing);
         break;
     }

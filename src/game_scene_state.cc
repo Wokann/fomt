@@ -32,14 +32,14 @@ EC void ClearSceneDialoguePortrait(GameSceneState * state)
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        func_08050E5C(reinterpret_cast<void * const *>(window));
+        HideUiWindowPortrait(reinterpret_cast<void * const *>(window));
 }
 
 EC void ClearSceneDialogueNameplate(GameSceneState * state)
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        func_08050E74(reinterpret_cast<void * const *>(window));
+        HideUiWindowNameplate(reinterpret_cast<void * const *>(window));
 }
 
 void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,
@@ -1469,7 +1469,7 @@ asm_unified(
     "    movs r1, #2\n"
     "    bl _._17ObjTileCollection\n"
     "    ldr r0, [r6]\n"
-    "    bl func_08050D68\n"
+    "    bl OpenUiWindowImmediately\n"
     "    ldr r0, [r6]\n"
     "    ldr r1, .Lraw_code_linkonce_1085_0\n"
     "    ldr r2, .Lraw_code_linkonce_1086_0\n"
@@ -1480,7 +1480,7 @@ asm_unified(
     "    str r4, [sp, #4]\n"
     "    str r4, [sp, #8]\n"
     "    str r4, [sp, #0xc]\n"
-    "    bl func_08050E0C\n"
+    "    bl SetUiWindowChoices\n"
     ".Lraw_code_linkonce_1081_8:\n"
     "    ldr r1, .Lraw_code_linkonce_1089_0\n"
     "    add r1, sp\n"
@@ -2840,7 +2840,7 @@ asm_unified(
     "    movs r1, #2\n"
     "    bl _._17ObjTileCollection\n"
     "    ldr r0, [r6]\n"
-    "    bl func_08050D5C\n"
+    "    bl OpenUiWindow\n"
     "    movs r0, #0xc\n"
     "    bl .Lraw_code_linkonce_1759_4\n"
     "    .align 2, 0\n"
@@ -2864,7 +2864,7 @@ asm_unified(
     "    str r4, [sp, #4]\n"
     "    str r4, [sp, #8]\n"
     "    str r4, [sp, #0xc]\n"
-    "    bl func_08050E0C\n"
+    "    bl SetUiWindowChoices\n"
     "    movs r0, #6\n"
     "    bl .Lraw_code_linkonce_1807_6\n"
     ".Lraw_code_linkonce_1410_0: .word gText_HelpMenu_Crops\n"
@@ -2901,7 +2901,7 @@ asm_unified(
     "    bl .Lauto_080DA29A\n"
     ".Lraw_code_linkonce_1421_12:\n"
     "    ldr r0, [r4]\n"
-    "    bl func_08050D74\n"
+    "    bl CloseUiWindow\n"
     "    movs r0, #0xa\n"
     "    bl .Lraw_code_linkonce_1754_0\n"
     ".Lraw_code_linkonce_1422_8: .word 0x0000055C\n"
@@ -3157,7 +3157,7 @@ asm_unified(
     ".Lraw_code_linkonce_1475_0: .word __vt_23ReferencePageTransition\n"
     ".Lraw_code_linkonce_1476_0:\n"
     "    ldr r0, [r4]\n"
-    "    bl func_08050D74\n"
+    "    bl CloseUiWindow\n"
     "    movs r0, #0xa\n"
     "    bl .Lraw_code_linkonce_1754_0\n"
     ".Lraw_code_linkonce_1477_4:\n"
@@ -7202,7 +7202,7 @@ asm_unified(
     "\tmovs r1, #2\n"
     "\tbl _._17ObjTileCollection\n"
     "\tldr r0, [r6]\n"
-    "\tbl func_08050D68\n"
+    "\tbl OpenUiWindowImmediately\n"
     "\tldr r0, [r6]\n"
     "\tldr r1, .L080D8D8C @ =gText_HelpMenu_Crops\n"
     "\tldr r2, .L080D8D90 @ =gText_HelpMenu_Animals\n"
@@ -7213,7 +7213,7 @@ asm_unified(
     "\tstr r4, [sp, #4]\n"
     "\tstr r4, [sp, #8]\n"
     "\tstr r4, [sp, #0xc]\n"
-    "\tbl func_08050E0C\n"
+    "\tbl SetUiWindowChoices\n"
     ".L080D8D74:\n"
     "\tldr r1, .L080D8D9C @ =0x0000055C\n"
     "\tadd r1, sp\n"
@@ -8586,7 +8586,7 @@ asm_unified(
     "\tmovs r1, #2\n"
     "\tbl _._17ObjTileCollection\n"
     "\tldr r0, [r6]\n"
-    "\tbl func_08050D5C\n"
+    "\tbl OpenUiWindow\n"
     "\tmovs r0, #0xc\n"
     "\tbl .L080DA858\n"
     "\t.align 2, 0\n"
@@ -8610,7 +8610,7 @@ asm_unified(
     "\tstr r4, [sp, #4]\n"
     "\tstr r4, [sp, #8]\n"
     "\tstr r4, [sp, #0xc]\n"
-    "\tbl func_08050E0C\n"
+    "\tbl SetUiWindowChoices\n"
     "\tmovs r0, #6\n"
     "\tbl .L080DAABA\n"
     "\t.align 2, 0\n"
@@ -8648,7 +8648,7 @@ asm_unified(
     "\tbl .L080DAAE6\n"
     ".L080D99F0:\n"
     "\tldr r0, [r4]\n"
-    "\tbl func_08050D74\n"
+    "\tbl CloseUiWindow\n"
     "\tmovs r0, #0xa\n"
     "\tbl .L080DA804\n"
     "\t.align 2, 0\n"
@@ -8906,7 +8906,7 @@ asm_unified(
     ".L080D9C18: .word __vt_23ReferencePageTransition\n"
     ".L080D9C1C:\n"
     "\tldr r0, [r4]\n"
-    "\tbl func_08050D74\n"
+    "\tbl CloseUiWindow\n"
     "\tmovs r0, #0xa\n"
     "\tbl .L080DA804\n"
     ".L080D9C28:\n"

@@ -136,9 +136,9 @@ void RefrigeratorSceneCore::UpdateDescription(i32 selection)
         }
     }
     if (text)
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
     else
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_EmptyDescription), 0, 0);
 }
 
 bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
@@ -224,7 +224,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             }
                         } else {
                             if (held.GetId() != stack.GetFood().GetId()) {
-                                func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_WrappedGiftWarning), 0, 0);
+                                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_WrappedGiftWarning), 0, 0);
                                 phase = 1;
                             }
                             result = false;
@@ -243,7 +243,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                                     gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
-                            func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_WrappedGiftWarning), 0, 0);
+                            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Fridge_WrappedGiftWarning), 0, 0);
                             phase = 1;
                             result = false;
                         }
@@ -416,7 +416,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0154\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r1, #0x84\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"
@@ -499,7 +499,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0210\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r2, #0x84\n"
     "lsls r2, r2, #1\n"
     "adds r0, r7, r2\n"
@@ -866,7 +866,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0558\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r4, #0x84\n"
     "lsls r4, r4, #1\n"
     "adds r0, r7, r4\n"
@@ -1000,7 +1000,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0684\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r4, #0x84\n"
     "lsls r4, r4, #1\n"
     "adds r0, r7, r4\n"
@@ -1119,7 +1119,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0794\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r3, #0x84\n"
     "lsls r3, r3, #1\n"
     "adds r1, r7, r3\n"
@@ -1340,7 +1340,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0980\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r4, #0x84\n"
     "lsls r4, r4, #1\n"
     "adds r0, r7, r4\n"
@@ -1492,7 +1492,7 @@ asm_unified(
     "ldr r1, .Lrefrigerator_8_0ad4\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r4, #0x84\n"
     "lsls r4, r4, #1\n"
     "adds r0, r7, r4\n"
@@ -2131,7 +2131,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             break;
         case HeldItem::KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 4;
                 music.Start(0xC7);
@@ -2142,7 +2142,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             }
             break;
         default:
-            func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                 reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
             phase = 4;
             music.Start(0xC7);
@@ -2156,7 +2156,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.GetKind() == RucksackItem::KIND_ARTICLE) {
             if (!item.GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 4;
                 music.Start(0xC7);
@@ -2356,7 +2356,7 @@ void RefrigeratorSceneCore::Run()
         case 1:
             if (unk_88 == 3)
             {
-                func_08050E0C(&ui, gText_Fridge_Yes, gText_Fridge_No, nullptr, nullptr, nullptr, nullptr, nullptr);
+                SetUiWindowChoices(&ui, gText_Fridge_Yes, gText_Fridge_No, nullptr, nullptr, nullptr, nullptr, nullptr);
                 phase = 2;
             }
             break;

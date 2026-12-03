@@ -1530,7 +1530,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_108926_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    movs r7, #2\n"
     "    b .Lraw_code_0803EE94_108985_6\n"
     "    .align 2, 0\n"
@@ -1686,7 +1686,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_108960_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    movs r7, #9\n"
     "    b .Lraw_code_0803EE94_108985_6\n"
     ".Lraw_code_0803EE94_108959_6: .word 0x000033D2\n"
@@ -1824,7 +1824,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_108983_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    ldr r0, [sp]\n"
     "    ldr r1, .Lraw_code_0803EE94_108984_0\n"
     "    adds r0, #0xc\n"
@@ -2160,14 +2160,14 @@ asm_unified(
     ".Lraw_code_0803EE94_109061_8:\n"
     "    movs r2, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    b .Lraw_code_0803EE94_109065_0\n"
     ".Lraw_code_0803EE94_109063_0: .word gText_Cooking_SeasoningSet\n"
     ".Lraw_code_0803EE94_109064_0:\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109072_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     ".Lraw_code_0803EE94_109065_0:\n"
     "    adds r0, r6, #0\n"
     "    bl GetHardwarePressedKeys\n"
@@ -2278,7 +2278,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109092_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    b .Lraw_code_0803EE94_109154_4\n"
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_109092_0: .word gText_Cooking_Recipe_PageBreak\n"
@@ -2440,7 +2440,7 @@ asm_unified(
     "    adds r1, r5, #0\n"
     "    movs r2, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    movs r0, #4\n"
     "    mov sl, r0\n"
     "    b .Lraw_code_0803EE94_109154_4\n"
@@ -2471,7 +2471,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109146_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    movs r1, #1\n"
     "    str r1, [sp, #8]\n"
     "    movs r2, #5\n"
@@ -3137,13 +3137,13 @@ asm_unified(
     "    adds r1, r5, #0\n"
     "    movs r2, #0\n"
     "    movs r3, #0\n"
-    "    bl func_08050DC8\n"
+    "    bl SetUiWindowTextAtSpeedWithVariables\n"
     "    b .Lraw_code_0803EE94_109289_8\n"
     ".Lraw_code_0803EE94_109288_14:\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109298_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     ".Lraw_code_0803EE94_109289_8:\n"
     "    adds r0, r6, #0\n"
     "    bl GetHardwarePressedKeys\n"
@@ -3330,7 +3330,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109319_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x94\n"
     "    b .Lraw_code_0803EE94_109345_8\n"
@@ -3358,7 +3358,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109329_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    adds r0, r6, #0\n"
     "    adds r0, #0x94\n"
     "    movs r1, #0xc6\n"
@@ -3462,7 +3462,7 @@ asm_unified(
     "    ble .Lraw_code_0803EE94_109343_14\n"
     ".Lraw_code_0803EE94_109344_8:\n"
     "    adds r0, r2, #0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    movs r0, #1\n"
     "    str r0, [sp, #0xa0]\n"
     "    movs r1, #3\n"
@@ -4212,13 +4212,13 @@ asm_unified(
     "\tadds r1, r5, #0\n"
     "\tmovs r2, #0\n"
     "\tmovs r3, #0\n"
-    "\tbl func_08050DC8\n"
+    "\tbl SetUiWindowTextAtSpeedWithVariables\n"
     "\tb .L080967D0\n"
     ".L080967C6:\n"
     "\tadds r0, r7, #0\n"
     "\tadds r0, #0x80\n"
     "\tldr r1, .L08096838 @ =gText_Cooking_Recipe_PageBreak\n"
-    "\tbl func_08050D8C\n"
+    "\tbl SetUiWindowText\n"
     ".L080967D0:\n"
     "\tadds r0, r7, #0\n"
     "\tbl GetHardwarePressedKeys\n"
@@ -4409,7 +4409,7 @@ asm_unified(
     "\tadds r0, r7, #0\n"
     "\tadds r0, #0x80\n"
     "\tldr r1, .L08096970 @ =gText_Cooking_Recipe_PageBreak\n"
-    "\tbl func_08050D8C\n"
+    "\tbl SetUiWindowText\n"
     "\tadds r0, r7, #0\n"
     "\tadds r0, #0x94\n"
     "\tb .L08096A82\n"
@@ -4437,7 +4437,7 @@ asm_unified(
     "\tadds r0, r7, #0\n"
     "\tadds r0, #0x80\n"
     "\tldr r1, .L080969AC @ =gText_Cooking_Recipe_PageBreak\n"
-    "\tbl func_08050D8C\n"
+    "\tbl SetUiWindowText\n"
     "\tadds r0, r7, #0\n"
     "\tadds r0, #0x94\n"
     "\tmovs r1, #0xc6\n"
@@ -4543,7 +4543,7 @@ asm_unified(
     "\tble .L08096A68\n"
     ".L08096A72:\n"
     "\tadds r0, r2, #0\n"
-    "\tbl func_08050D8C\n"
+    "\tbl SetUiWindowText\n"
     "\tmovs r0, #1\n"
     "\tstr r0, [sp, #0xa8]\n"
     "\tmovs r1, #3\n"
@@ -5382,7 +5382,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109748_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    b .LConfirmAndCookDrawFrame\n"
     ".Lraw_code_0803EE94_109748_0: .word gText_Cooking_Recipe_PageBreak\n"
     ".LConfirmAndCookClosePreview:\n"
@@ -5528,7 +5528,7 @@ asm_unified(
     "    adds r0, r6, #0\n"
     "    adds r0, #0x80\n"
     "    ldr r1, .Lraw_code_0803EE94_109777_0\n"
-    "    bl func_08050D8C\n"
+    "    bl SetUiWindowText\n"
     "    movs r7, #7\n"
     "    b .LConfirmAndCookDrawFrame\n"
     "    .align 2, 0\n"
@@ -6135,7 +6135,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
             }
             break;
         case 2:
-            func_08050D8C(reinterpret_cast<void * const *>(&core->ui), gText_Cooking_Recipe_PageBreak);
+            SetUiWindowText(reinterpret_cast<void * const *>(&core->ui), gText_Cooking_Recipe_PageBreak);
             blend.object->blend.End(0x889, 1, 1);
             GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
             state = 3;
@@ -6194,13 +6194,13 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             core->dialogue_phase = 5;
             switch (core->dialogue_id) {
             case 0:
-                func_08050E0C(&core->ui, gText_Cooking_FollowRecipe,
+                SetUiWindowChoices(&core->ui, gText_Cooking_FollowRecipe,
                     gText_Cooking_ImproviseRecipe, gText_Cooking_MakeAnotherRecipe,
                     nullptr, nullptr, nullptr, nullptr);
                 core->dialogue_phase = 4;
                 break;
             case 1:
-                func_08050E30(&core->ui, gText_Cooking_NotEnoughIngredients,
+                SetUiWindowPromptChoices(&core->ui, gText_Cooking_NotEnoughIngredients,
 #if defined(REGION_JP)
                     gText_Cooking_ImproviseRecipe,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -6210,7 +6210,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 core->dialogue_phase = 4;
                 break;
             case 2:
-                func_08050E0C(&core->ui, gText_Cooking_UseTheseIngredients,
+                SetUiWindowChoices(&core->ui, gText_Cooking_UseTheseIngredients,
                     gText_Cooking_RestartIngredients, gText_Cooking_RestartUtensils,
                     nullptr, nullptr, nullptr, nullptr);
                 core->dialogue_phase = 4;
@@ -6219,28 +6219,28 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 char const * text = gText_Cooking_ResultFailure;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, 4);
-                func_08050DA0(&core->ui, text, &core->text_variables);
+                SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case 4: {
                 char const * text = gText_Cooking_ResultSuccessNewRecipe;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, 4);
-                func_08050DA0(&core->ui, text, &core->text_variables);
+                SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case 5: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, 4);
-                func_08050DA0(&core->ui, text, &core->text_variables);
+                SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case 6: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, 4);
-                func_08050DA0(&core->ui, text, &core->text_variables);
+                SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 core->dialogue_phase = 3;
                 core->dialogue_id = 7;
                 break;
@@ -6249,11 +6249,11 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 char const * text = gText_Cooking_ResultComparison;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, 4);
-                func_08050DA0(&core->ui, text, &core->text_variables);
+                SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case 8:
-                func_08050E0C(&core->ui, gText_Cooking_Recipe_MakeThis,
+                SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_MakeThis,
 #if defined(REGION_JP)
                     gText_Cooking_Recipe_LeavePreviousAsIs,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -6263,7 +6263,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 core->dialogue_phase = 4;
                 break;
             case 9:
-                func_08050E0C(&core->ui, gText_Cooking_Recipe_Rewrite,
+                SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_Rewrite,
 #if defined(REGION_JP)
                     gText_Cooking_Recipe_LeaveNewAsIs,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -6276,7 +6276,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 char const * text = gText_Cooking_Recipe_IngredientsRequired;
                 UiStateOwner & ui = core->ui;
                 ClearUiStateLowFlags(ui, 4);
-                func_08050DC8(reinterpret_cast<void * const *>(&core->ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui),
                     reinterpret_cast<u32>(text), 0, 0);
                 break;
             }

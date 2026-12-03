@@ -3635,7 +3635,7 @@ include/script_vm.hh 提供真正的 AScriptEngine::GetString inline 实现，sc
 
 原先误作为独立函数导出的 sub_080DFE84 实际没有自身栈帧和返回，而是调用寄存器里的目标后直接跳到整个回调的公共结束路径。镜头移动等分支以 BL 当作长跳转进入它；不能据此推断返回后会继续落入后面的等待分支。现由各真实世界虚函数调用和返回 0 表达，不保留假函数、别名或地址补偿。
 
-OnCall 与 Run 定义均使用实际 C++ inline，使原有 thunk 生成路径能够看见回调主体。已静态核对实际 cp 的 emit_thunk 与显式 inline 大函数规则，没有修改编译器来识别某个游戏函数。配套消息适配器 func_08050DB4 改用 UiStateOwner const*、char const* 和 u16 参数，移除其文本整数化；C 符号/寄存器 ABI 不变。func_080323F0 的真实声明归入 entity_actor.hh，不创建额外包装。当前 farming_tutorial.cc 已无内嵌汇编。
+OnCall 与 Run 定义均使用实际 C++ inline，使原有 thunk 生成路径能够看见回调主体。已静态核对实际 cp 的 emit_thunk 与显式 inline 大函数规则，没有修改编译器来识别某个游戏函数。配套消息适配器 SetUiWindowTextAtSpeed 改用 UiStateOwner const*、char const* 和 u16 参数，移除其文本整数化；C 符号/寄存器 ABI 不变。func_080323F0 的真实声明归入 entity_actor.hh，不创建额外包装。当前 farming_tutorial.cc 已无内嵌汇编。
 
 此批解决源码完整性及可见实现，不能预先声称编译器已经输出原版融合形态。GetString 的跨编译单元内联、旧独立 Error 对象的收回、潜在独立成员副本和完整函数/析构/表的顺序仍需继续核实；旧 Error 数据尚未盲删。farming-tutorial-callback-388-coverage.json 同时记录这些限制，54 个槽位覆盖不等于字节或运行验证。未执行 CPP、编译、汇编、链接或测试，未修改 LDS、编译器、预处理器，未提交或推送；完整静态阶段仍未结束。
 
@@ -16434,7 +16434,7 @@ graphics/intro_scene/shared/tilemaps/frame_00_bg2.tilemap
 对白协调状态尚不强行赋予完整枚举含义；主动画循环仍未全部恢复。
 三个借用播放器槽的总尺寸另有检查，更新调用显式传递其数组视图。
 
-带变量的文本适配入口 `func_08050DA0` 现在统一在 `ui_state.hh`
+带变量的文本适配入口 `SetUiWindowTextWithVariables` 现在统一在 `ui_state.hh`
 声明为 UI 拥有者、文本指针及 `ScriptTextVariableStore` 指针，
 实现不再把后两者视作整数地址。该入口与整个既有 `ui_state`
 对象的机器码、数据及重定位均不变，不计为新增覆盖。
@@ -25193,7 +25193,7 @@ C++（见本文件“两类路径上界查找”），不重复计入本节 136 
 
 第二项调用 `GameObject` 虚表 `+0x124` 后，将场景脚本状态设为
 2；接口仍用未知槽位名。后三项仅在对话窗口存在时，分别调用
-既有 `func_08050E8C`、`func_08050E5C`、`func_08050E74` 适配层。
+既有 `func_08050E8C`、`HideUiWindowPortrait`、`HideUiWindowNameplate` 适配层。
 本轮不改变这些底层实现，也不将空窗口分支删除。
 
 定义在 `src/game_scene.cc` 中按物理顺序位于转场工厂之前，
@@ -35098,7 +35098,7 @@ JP ToolChest 虚表辅助组 `0x0808E848`–`0x0808E8F7` 已提升为实际 Thum
 紧邻的 JP ToolChest 选择/说明处理函数 `func_0808EF68`
 （`0x0808EAA8`–`0x0808EBB9`）已提升为显式 Thumb 指令。它通过真实符号
 `IsEmpty__C9ToolStack`、`GetTool__C9ToolStack`、`GetToolAt__8RucksackUi`、
-`GetToolStackAt__9ToolChestUi`、`func_080CE184` 与 `func_08050DC8` 调用现有对象；
+`GetToolStackAt__9ToolChestUi`、`func_080CE184` 与 `SetUiWindowTextAtSpeedWithVariables` 调用现有对象；
 原先落在保留块中、被该函数直接分支到的物理入口 `0x080CE86C` 已拆出为
 `func_080CE86C`。末尾说明文本 literal 直接重定位至
 `gText_ToolChest_EmptyDescription`，并保留原 ROM 的两字节零填充。该组没有包装

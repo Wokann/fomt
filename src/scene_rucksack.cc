@@ -51,7 +51,7 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                 GameMenuItemIcon slot_icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 ToolStack previous = *held_tool;
                 if (IsCursedTool(previous.GetTool())) {
-                    func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
                     phase = 2;
                     success = false;
                 } else if (!IsMenuItemIconEmpty(&slot_icon)) {
@@ -265,7 +265,7 @@ asm_unified(
     "ldr r1, [r1]\n"
     "movs r2, #0\n"
     "movs r3, #0\n"
-    "bl func_08050DC8\n"
+    "bl SetUiWindowTextAtSpeedWithVariables\n"
     "movs r4, #0x84\n"
     "lsls r4, r4, #1\n"
     "adds r1, r7, r4\n"
@@ -1146,7 +1146,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         else
             icon = GetMenuPanelItemIcon(left_panel.value, GetItemIndex(selection, 0));
         if (!IsMenuItemIconEmpty(icon)) {
-            func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                 reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
             phase = 2;
             music.Start(0xC7);
@@ -1162,7 +1162,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             break;
         case HeldItem::KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 2;
                 music.Start(0xC7);
@@ -1173,7 +1173,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             }
             break;
         default:
-            func_08050DC8(reinterpret_cast<void * const *>(&ui),
+            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                 reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
             phase = 2;
             music.Start(0xC7);
@@ -1187,7 +1187,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.GetKind() == RucksackItem::KIND_ARTICLE) {
             if (!item.GetArticle().CanBeDiscarded()) {
-                func_08050DC8(reinterpret_cast<void * const *>(&ui),
+                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
                     reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
                 phase = 2;
                 music.Start(0xC7);
@@ -1353,9 +1353,9 @@ void RucksackMenuCore::UpdateDescription(i32 selection)
         break;
     }
     if (text)
-        func_08050DC8(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
     else
-        func_08050DC8(reinterpret_cast<void * const *>(&ui),
+        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
             reinterpret_cast<u32>(gText_HomeStorage_EmptyDescription), 0, 0);
 }
 
