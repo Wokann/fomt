@@ -364,9 +364,9 @@ asm_unified(
     "\tldr r4, [sp, #0x4c]\n"
     "\tlsls r0, r4, #3\n"
     "\tstrh r0, [r1]\n"
-    "\tldr r0, .Ljp_poultry_shop_B0E8 @ =gUnk_084D8638\n"
+    "\tldr r0, .Ljp_poultry_shop_B0E8 @ =gAdultChickenIconTiles\n"
     "\tstr r0, [sp, #0x14]\n"
-    "\tldr r0, .Ljp_poultry_shop_B0EC @ =gUnk_084D86B8\n"
+    "\tldr r0, .Ljp_poultry_shop_B0EC @ =gAdultChickenIconPalette\n"
     "\tstr r0, [sp, #0x18]\n"
     "\tmov r1, r8\n"
     "\tadds r1, #0x20\n"
@@ -517,16 +517,8 @@ asm_unified(
     "\tstr r1, [sp, #0x58]\n"
     "\tb .Ljp_poultry_shop_B1D8\n"
     "\t.align 2, 0\n"
-#if defined(REGION_JP)
-    ".Ljp_poultry_shop_B0E8: .word gUnk_084D8638\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_poultry_shop_B0E8: .word gUnk_0875268C\n"
-#endif
-#if defined(REGION_JP)
-    ".Ljp_poultry_shop_B0EC: .word gUnk_084D86B8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_poultry_shop_B0EC: .word gUnk_0875270C\n"
-#endif
+    ".Ljp_poultry_shop_B0E8: .word gAdultChickenIconTiles\n"
+    ".Ljp_poultry_shop_B0EC: .word gAdultChickenIconPalette\n"
     ".Ljp_poultry_shop_B0F0: .word gAnimalFestivalIcon01Tiles\n"
     ".Ljp_poultry_shop_B0F4: .word gAnimalFestivalIcon01Palette\n"
     ".Ljp_poultry_shop_B0F8:\n"
@@ -677,7 +669,7 @@ asm_unified(
     "\tlsls r0, r0, #1\n"
     "\tlsls r2, r0, #5\n"
     "\tadd r0, sp, #0x1c\n"
-    "\tldr r1, .Ljp_poultry_shop_B23C @ =gUnk_084D84F8\n"
+    "\tldr r1, .Ljp_poultry_shop_B23C @ =gAnimalAffectionHeartIconTiles\n"
     "\tmovs r3, #0xc0\n"
     "\tlsls r3, r3, #0x13\n"
     "\tadds r2, r2, r3\n"
@@ -703,11 +695,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .Ljp_poultry_shop_B30A\n"
     "\t.align 2, 0\n"
-#if defined(REGION_JP)
-    ".Ljp_poultry_shop_B23C: .word gUnk_084D84F8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_poultry_shop_B23C: .word gUnk_0875254C\n"
-#endif
+    ".Ljp_poultry_shop_B23C: .word gAnimalAffectionHeartIconTiles\n"
     ".Ljp_poultry_shop_B240:\n"
     "\tstr r1, [sp, #0x68]\n"
     "\tmovs r0, #1\n"
@@ -828,7 +816,7 @@ asm_unified(
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
     "\tadd r0, sp, #0x1c\n"
-    "\tldr r1, .Ljp_poultry_shop_B344 @ =gUnk_084D8578\n"
+    "\tldr r1, .Ljp_poultry_shop_B344 @ =gAnimalAffectionHeartIconPalette\n"
     "\tldr r2, .Ljp_poultry_shop_B348\n"
     "\tmovs r3, #0x20\n"
     "\tbl __21DmaTransferDescriptorPCvPvUi\n"
@@ -852,11 +840,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .Ljp_poultry_shop_B412\n"
     "\t.align 2, 0\n"
-#if defined(REGION_JP)
-    ".Ljp_poultry_shop_B344: .word gUnk_084D8578\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_poultry_shop_B344: .word gUnk_087525CC\n"
-#endif
+    ".Ljp_poultry_shop_B344: .word gAnimalAffectionHeartIconPalette\n"
     ".Ljp_poultry_shop_B348: .word BG_PLTT + PLTT_SIZE_4BPP\n"
     ".Ljp_poultry_shop_B34C:\n"
     "\tstr r1, [sp, #0x68]\n"

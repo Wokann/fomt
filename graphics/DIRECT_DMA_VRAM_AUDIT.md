@@ -30,7 +30,7 @@ different video-RAM locations.
 | `gUnk_08698E14` | `0x11E0` | Managed raw 4bpp field tail variant. |
 | `gUnk_0869A0A4` | `0x11E0` | Managed raw 4bpp field tail variant. |
 | `gUnk_0875196C` | `0x80` | Existing Animal Festival icon 01 source. |
-| `gUnk_0875254C` | `0x20` | Existing Farm Status UI icon record 03 source. |
+| `gAnimalAffectionHeartIconTiles` | `0x20` | Existing Farm Status UI icon record 03 source. |
 | `gUnk_08752F8C` | `0x80` | Existing Farm Status UI icon record 11 source. |
 | `gUnk_08750C4C` | `0x20` | Farm Status Harvest Sprite task UI tile PNG source; a complete 8x8 OBJ tile paired with `gUnk_08750C6C`. |
 | `gUnk_08750C6C` | `0x20` | Farm Status Harvest Sprite task UI tile BGR555 palette regenerated from the paired PNG source. |
@@ -69,9 +69,8 @@ remain native sources because their tile arrangement is not proven.
 
 | Palette source | Consumer relationship | State |
 | --- | --- | --- |
-| `gUnk_084D8578` | JP physical label for Farm Status UI icon record 03; immediately follows `gUnk_084D84F8`. | Managed by the Farm Status icon PNG pipeline. |
+| `gAnimalAffectionHeartIconPalette` | Palette for Farm Status UI icon record 03. | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_087519EC` | Immediately follows Animal Festival icon record 01 (`gUnk_0875196C`). | Managed by the Animal Festival icon PNG pipeline. |
-| `gUnk_087525CC` | Immediately follows Farm Status UI icon record 03 (`gUnk_0875254C`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875298C` | Immediately follows Farm Status UI icon record 09 (`gUnk_0875290C`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875300C` | Immediately follows Farm Status UI icon record 11 (`gUnk_08752F8C`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875314C` | Immediately follows Farm Status UI icon record 13 (`gUnk_087530CC`). | Managed by the Farm Status icon PNG pipeline. |

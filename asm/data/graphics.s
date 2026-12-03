@@ -8790,15 +8790,11 @@ gUnk_087524AC:
     .global gUnk_0875252C
 gUnk_0875252C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_02.gbapal"
-    .global gUnk_0875254C
-gUnk_0875254C:
-    .global gUnk_084D84F8
-gUnk_084D84F8:
+    .global gAnimalAffectionHeartIconTiles
+gAnimalAffectionHeartIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.4bpp"
-    .global gUnk_087525CC
-gUnk_087525CC:
-    .global gUnk_084D8578
-gUnk_084D8578:
+    .global gAnimalAffectionHeartIconPalette
+gAnimalAffectionHeartIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.gbapal"
     .global gUnk_087525EC
 gUnk_087525EC:
@@ -8806,15 +8802,11 @@ gUnk_087525EC:
     .global gUnk_0875266C
 gUnk_0875266C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_04.gbapal"
-    .global gUnk_0875268C
-gUnk_0875268C:
-    .global gUnk_084D8638
-gUnk_084D8638:
+    .global gAdultChickenIconTiles
+gAdultChickenIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.4bpp"
-    .global gUnk_0875270C
-gUnk_0875270C:
-    .global gUnk_084D86B8
-gUnk_084D86B8:
+    .global gAdultChickenIconPalette
+gAdultChickenIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.gbapal"
     .global gUnk_0875272C
 gUnk_0875272C:
@@ -17978,11 +17970,11 @@ gUnk_087524AC:
 	.global gUnk_0875252C
 gUnk_0875252C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_02.gbapal"
-	.global gUnk_0875254C
-gUnk_0875254C:
+	.global gAnimalAffectionHeartIconTiles
+gAnimalAffectionHeartIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.4bpp"
-	.global gUnk_087525CC
-gUnk_087525CC:
+	.global gAnimalAffectionHeartIconPalette
+gAnimalAffectionHeartIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.gbapal"
 	.global gUnk_087525EC
 gUnk_087525EC:
@@ -17990,11 +17982,11 @@ gUnk_087525EC:
 	.global gUnk_0875266C
 gUnk_0875266C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_04.gbapal"
-	.global gUnk_0875268C
-gUnk_0875268C:
+	.global gAdultChickenIconTiles
+gAdultChickenIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.4bpp"
-	.global gUnk_0875270C
-gUnk_0875270C:
+	.global gAdultChickenIconPalette
+gAdultChickenIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.gbapal"
 	.global gUnk_0875272C
 gUnk_0875272C:
@@ -27473,11 +27465,11 @@ gUnk_087524AC:
 	.global gUnk_0875252C
 gUnk_0875252C:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_02.gbapal"
-	.global gUnk_0875254C
-gUnk_0875254C:
+	.global gAnimalAffectionHeartIconTiles
+gAnimalAffectionHeartIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.4bpp"
-	.global gUnk_087525CC
-gUnk_087525CC:
+	.global gAnimalAffectionHeartIconPalette
+gAnimalAffectionHeartIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.gbapal"
 	.global gUnk_087525EC
 gUnk_087525EC:
@@ -27485,11 +27477,11 @@ gUnk_087525EC:
 	.global gUnk_0875266C
 gUnk_0875266C:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_04.gbapal"
-	.global gUnk_0875268C
-gUnk_0875268C:
+	.global gAdultChickenIconTiles
+gAdultChickenIconTiles:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.4bpp"
-	.global gUnk_0875270C
-gUnk_0875270C:
+	.global gAdultChickenIconPalette
+gAdultChickenIconPalette:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.gbapal"
 	.global gUnk_0875272C
 gUnk_0875272C:

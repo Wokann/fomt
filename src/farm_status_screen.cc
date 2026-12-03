@@ -15,8 +15,8 @@ extern "C" u8 const gUnk_08751D2C[];
 extern "C" u8 const gUnk_08751DAC[];
 extern "C" u8 const gUnk_08751DCC[];
 extern "C" u8 const gUnk_08751E4C[];
-extern "C" u8 const gUnk_0875268C[];
-extern "C" u8 const gUnk_0875270C[];
+extern "C" u8 const gAdultChickenIconTiles[];
+extern "C" u8 const gAdultChickenIconPalette[];
 extern "C" u8 const gUnk_0875272C[];
 extern "C" u8 const gUnk_087527AC[];
 extern "C" u8 const gUnk_0875320C[];
@@ -1765,7 +1765,7 @@ asm_unified(
     "\tldr r0, [r1]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .L08060B98 @ =gUnk_0875254C\n"
+    "\tldr r1, .L08060B98 @ =gAnimalAffectionHeartIconTiles\n"
     "\tmovs r3, #0x58\n"
     "\tlsls r2, r3, #5\n"
     "\tmovs r0, #0xc0\n"
@@ -1793,7 +1793,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .L08060C64\n"
     "\t.align 2, 0\n"
-    ".L08060B98: .word gUnk_0875254C\n"
+    ".L08060B98: .word gAnimalAffectionHeartIconTiles\n"
     ".L08060B9C:\n"
     "\tstr r1, [sp, #0x294]\n"
     "\tmovs r0, #1\n"
@@ -1912,7 +1912,7 @@ asm_unified(
     "\tldr r0, [r2]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .L08060C9C @ =gUnk_087525CC\n"
+    "\tldr r1, .L08060C9C @ =gAnimalAffectionHeartIconPalette\n"
     "\tadd r0, sp, #0x38\n"
     "\tldr r2, .L08060CA0\n"
     "\tmovs r3, #0x20\n"
@@ -1936,7 +1936,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .L08060D68\n"
     "\t.align 2, 0\n"
-    ".L08060C9C: .word gUnk_087525CC\n"
+    ".L08060C9C: .word gAnimalAffectionHeartIconPalette\n"
     ".L08060CA0: .word BG_PLTT + 2 * PLTT_SIZE_4BPP\n"
     ".L08060CA4:\n"
     "\tstr r1, [sp, #0x294]\n"
@@ -5163,9 +5163,9 @@ asm_unified(
     "\tstrh r0, [r3]\n"
     "\tmovs r0, #0x20\n"
     "\tstr r0, [r3, #4]\n"
-    "\tldr r0, .L080624E8 @ =gUnk_0875268C\n"
+    "\tldr r0, .L080624E8 @ =gAdultChickenIconTiles\n"
     "\tstr r0, [r3, #8]\n"
-    "\tldr r0, .L080624EC @ =gUnk_0875270C\n"
+    "\tldr r0, .L080624EC @ =gAdultChickenIconPalette\n"
     "\tstr r0, [r3, #0xc]\n"
     "\tldr r4, [sp, #0x1c4]\n"
     "\tldr r5, .L080624F0 @ =0x00000594\n"
@@ -5191,8 +5191,8 @@ asm_unified(
     "\tstr r4, [sp, #0x220]\n"
     "\tb .L080625CA\n"
     "\t.align 2, 0\n"
-    ".L080624E8: .word gUnk_0875268C\n"
-    ".L080624EC: .word gUnk_0875270C\n"
+    ".L080624E8: .word gAdultChickenIconTiles\n"
+    ".L080624EC: .word gAdultChickenIconPalette\n"
     ".L080624F0: .word 0x00000594\n"
     ".L080624F4:\n"
     "\tmov sb, r1\n"
@@ -8362,7 +8362,7 @@ asm_unified(
     "\tstr r0, [r7, #4]\n"
     "\tb .Ljp_08063A26\n"
     "\t.align 2, 0\n"
-    ".Ljp_08063954: .word gUnk_084D84F8\n"
+    ".Ljp_08063954: .word gAnimalAffectionHeartIconTiles\n"
     ".Ljp_08063958: .word 0x06000F00\n"
     ".Ljp_0806395C:\n"
     "\tstr r1, [sp, #0xec]\n"
@@ -8504,7 +8504,7 @@ asm_unified(
     "\tstr r0, [r7, #4]\n"
     "\tb .Ljp_08063B2A\n"
     "\t.align 2, 0\n"
-    ".Ljp_08063A58: .word gUnk_084D8578\n"
+    ".Ljp_08063A58: .word gAnimalAffectionHeartIconPalette\n"
     ".Ljp_08063A5C: .word BG_PLTT + 2 * PLTT_SIZE_4BPP\n"
     ".Ljp_08063A60:\n"
     "\tstr r1, [sp, #0xec]\n"
@@ -9281,8 +9281,8 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
             u8 const * palette;
             switch (chicken->GetGrowthStage()) {
             case Chicken::STAGE_1:
-                tiles = gUnk_0875268C;
-                palette = gUnk_0875270C;
+                tiles = gAdultChickenIconTiles;
+                palette = gAdultChickenIconPalette;
                 break;
             case Chicken::STAGE_0:
             default:
@@ -10163,7 +10163,7 @@ asm_unified(
     "\tldr r0, [r2]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .Ljp_08064B74 @ =gUnk_0875254C\n"
+    "\tldr r1, .Ljp_08064B74 @ =gAnimalAffectionHeartIconTiles\n"
     "\tmovs r3, #0x6c\n"
     "\tlsls r2, r3, #5\n"
     "\tmovs r0, #0xc0\n"
@@ -10192,7 +10192,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .Ljp_08064C3E\n"
     "\t.align 2, 0\n"
-    ".Ljp_08064B74: .word gUnk_0875254C\n"
+    ".Ljp_08064B74: .word gAnimalAffectionHeartIconTiles\n"
     ".Ljp_08064B78:\n"
     "\tmov sl, r1\n"
     "\tmovs r0, #1\n"
@@ -10311,7 +10311,7 @@ asm_unified(
     "\tldr r0, [r1]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .Ljp_08064C78 @ =gUnk_087525CC\n"
+    "\tldr r1, .Ljp_08064C78 @ =gAnimalAffectionHeartIconPalette\n"
     "\tadd r0, sp, #8\n"
     "\tldr r2, .Ljp_08064C7C\n"
     "\tmovs r3, #0x20\n"
@@ -10336,7 +10336,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .Ljp_08064D46\n"
     "\t.align 2, 0\n"
-    ".Ljp_08064C78: .word gUnk_087525CC\n"
+    ".Ljp_08064C78: .word gAnimalAffectionHeartIconPalette\n"
     ".Ljp_08064C7C: .word BG_PLTT + PLTT_SIZE_4BPP\n"
     ".Ljp_08064C80:\n"
     "\tmov sl, r1\n"
@@ -23041,7 +23041,7 @@ asm_unified(
     "\tstr r5, [r7, #4]\n"
     "\tstr r0, [r7, #0xc]\n"
     ".L08063BEA:\n"
-    "\tldr r1, .L08063C1C @ =gUnk_0875254C\n"
+    "\tldr r1, .L08063C1C @ =gAnimalAffectionHeartIconTiles\n"
     "\tadd r0, sp, #4\n"
     "\tldr r2, .L08063C20 @ =0x06001480\n"
     "\tmovs r3, #0x20\n"
@@ -23066,7 +23066,7 @@ asm_unified(
     "\tstr r0, [r7, #4]\n"
     "\tb .L08063CEE\n"
     "\t.align 2, 0\n"
-    ".L08063C1C: .word gUnk_0875254C\n"
+    ".L08063C1C: .word gAnimalAffectionHeartIconTiles\n"
     ".L08063C20: .word 0x06001480\n"
     ".L08063C24:\n"
     "\tstr r1, [sp, #0xec]\n"
@@ -23183,7 +23183,7 @@ asm_unified(
     "\tstr r5, [r7, #4]\n"
     "\tstr r0, [r7, #0xc]\n"
     ".L08063CEE:\n"
-    "\tldr r1, .L08063D20 @ =gUnk_087525CC\n"
+    "\tldr r1, .L08063D20 @ =gAnimalAffectionHeartIconPalette\n"
     "\tadd r0, sp, #4\n"
     "\tldr r2, .L08063D24\n"
     "\tmovs r3, #0x20\n"
@@ -23208,7 +23208,7 @@ asm_unified(
     "\tstr r0, [r7, #4]\n"
     "\tb .L08063DF2\n"
     "\t.align 2, 0\n"
-    ".L08063D20: .word gUnk_087525CC\n"
+    ".L08063D20: .word gAnimalAffectionHeartIconPalette\n"
     ".L08063D24: .word BG_PLTT + 2 * PLTT_SIZE_4BPP\n"
     ".L08063D28:\n"
     "\tstr r1, [sp, #0xec]\n"
@@ -23991,8 +23991,8 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
             u8 const * palette;
             switch (chicken->GetGrowthStage()) {
             case Chicken::STAGE_1:
-                tiles = gUnk_0875268C;
-                palette = gUnk_0875270C;
+                tiles = gAdultChickenIconTiles;
+                palette = gAdultChickenIconPalette;
                 break;
             case Chicken::STAGE_0:
             default:
@@ -24872,7 +24872,7 @@ asm_unified(
     "\tldr r0, [r2]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .L08064B74 @ =gUnk_0875254C\n"
+    "\tldr r1, .L08064B74 @ =gAnimalAffectionHeartIconTiles\n"
     "\tmovs r3, #0x6c\n"
     "\tlsls r2, r3, #5\n"
     "\tmovs r0, #0xc0\n"
@@ -24901,7 +24901,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .L08064C3E\n"
     "\t.align 2, 0\n"
-    ".L08064B74: .word gUnk_0875254C\n"
+    ".L08064B74: .word gAnimalAffectionHeartIconTiles\n"
     ".L08064B78:\n"
     "\tmov sl, r1\n"
     "\tmovs r0, #1\n"
@@ -25020,7 +25020,7 @@ asm_unified(
     "\tldr r0, [r1]\n"
     "\tbl GetHardwareDmaQueue\n"
     "\tadds r6, r0, #0\n"
-    "\tldr r1, .L08064C78 @ =gUnk_087525CC\n"
+    "\tldr r1, .L08064C78 @ =gAnimalAffectionHeartIconPalette\n"
     "\tadd r0, sp, #8\n"
     "\tldr r2, .L08064C7C\n"
     "\tmovs r3, #0x20\n"
@@ -25045,7 +25045,7 @@ asm_unified(
     "\tstr r0, [r6, #4]\n"
     "\tb .L08064D46\n"
     "\t.align 2, 0\n"
-    ".L08064C78: .word gUnk_087525CC\n"
+    ".L08064C78: .word gAnimalAffectionHeartIconPalette\n"
     ".L08064C7C: .word BG_PLTT + PLTT_SIZE_4BPP\n"
     ".L08064C80:\n"
     "\tmov sl, r1\n"
