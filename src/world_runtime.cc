@@ -53,83 +53,39 @@ GameSceneWorldData::~GameSceneWorldData()
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .cpu arm7tdmi\n"
-    "\n"
-    "    @ Native retained OBJ palette-bank acquisition.\n"
-    "\n"
-    "\n"
-    "    .global AcquirePaletteBank__21GameScenePaletteCacheUi\n"
-    "    .type AcquirePaletteBank__21GameScenePaletteCacheUi, %function\n"
-    "    .thumb_func\n"
-    "AcquirePaletteBank__21GameScenePaletteCacheUi:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tadds r4, r0, #0\n"
-    "\tadds r5, r1, #0\n"
-    "\tlsls r0, r5, #5\n"
-    "\tadds r0, r0, r5\n"
-    "\tlsls r0, r0, #2\n"
-    "\tadds r0, r4, r0\n"
-    "\tadds r6, r0, #0\n"
-    "\tadds r6, #0xa0\n"
-    "\tldrb r0, [r6]\n"
-    "\tmvns r0, r0\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tlsrs r7, r0, #0x1f\n"
-    "\tcmp r7, #0\n"
-    "\tbeq .L080AC9A4\n"
-    "\tmovs r2, #0\n"
-    "\tldrsb r2, [r6, r2]\n"
-    "\tldr r0, .L080AC9A0 @ =0x00000B78\n"
-    "\tadds r1, r4, r0\n"
-    "\tlsls r0, r2, #1\n"
-    "\tadds r0, r0, r2\n"
-    "\tlsls r0, r0, #2\n"
-    "\tadds r1, r1, r0\n"
-    ".L080AC99A:\n"
-    "\tldrb r0, [r1, #8]\n"
-    "\tb .L080AC9E4\n"
-    "\t.align 2, 0\n"
-    ".L080AC9A0: .word 0x00000B78\n"
-    ".L080AC9A4:\n"
-    "\tldr r0, .L080AC9D8 @ =0x00000C14\n"
-    "\tadds r2, r4, r0\n"
-    "\tldrb r3, [r2]\n"
-    "\tcmp r3, #0xd\n"
-    "\tbhs .L080AC9E0\n"
-    "\tadds r1, r3, #0\n"
-    "\tadds r0, r1, #1\n"
-    "\tstrb r0, [r2]\n"
-    "\tldr r0, .L080AC9DC @ =0x00000B78\n"
-    "\tadds r2, r4, r0\n"
-    "\tlsls r0, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tlsls r0, r0, #2\n"
-    "\tadds r1, r2, r0\n"
-    "\tmovs r0, #9\n"
-    "\tldrsb r0, [r1, r0]\n"
-    "\tcmp r0, r5\n"
-    "\tbeq .L080AC9CC\n"
-    "\tstrb r5, [r1, #9]\n"
-    "\tstrb r7, [r1, #0xa]\n"
-    ".L080AC9CC:\n"
-    "\tmovs r0, #0\n"
-    "\tldrsb r0, [r6, r0]\n"
-    "\tcmp r0, r3\n"
-    "\tbeq .L080AC99A\n"
-    "\tstrb r3, [r6]\n"
-    "\tb .L080AC99A\n"
-    "\t.align 2, 0\n"
-    ".L080AC9D8: .word 0x00000C14\n"
-    ".L080AC9DC: .word 0x00000B78\n"
-    ".L080AC9E0:\n"
-    "\tmovs r0, #1\n"
-    "\trsbs r0, r0, #0\n"
-    ".L080AC9E4:\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-);
+static inline bool HasRetainedPaletteSlot(GameScenePaletteResource const & resource)
+{
+    return resource.palette_slot >= 0;
+}
+
+static inline GameScenePaletteSlot & GetPaletteSlot(GameScenePaletteSlotPool & pool, u32 index)
+{
+    return pool.entries[index];
+}
+
+static inline u32 GetPaletteSlotCapacity(GameScenePaletteSlotPool const & pool)
+{
+    return ARRAY_COUNT(pool.entries);
+}
+
+i32 GameScenePaletteCache::AcquirePaletteBank(u32 index)
+{
+    GameScenePaletteResource * resource = resources;
+    std::advance(resource, index);
+    if (HasRetainedPaletteSlot(*resource))
+        return GetPaletteSlot(slot_pool, resource->palette_slot).palette_bank;
+    i32 occupied = used_slots;
+    if (static_cast<u32>(occupied) < GetPaletteSlotCapacity(slot_pool)) {
+        u8 slot_index = occupied;
+        used_slots = slot_index + 1;
+        GameScenePaletteSlot & slot = GetPaletteSlot(slot_pool, slot_index);
+        if (slot.resource_index != index) {
+            slot.resource_index = index;
+            slot.uploaded = false;
+        }
+        if (resource->palette_slot != occupied)
+            resource->palette_slot = occupied;
+        return slot.palette_bank;
+    }
+    return -1;
+}

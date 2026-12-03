@@ -59,7 +59,7 @@ struct GameScenePaletteCache {
     u8 used_slots;
     u8 previous_slots;
 
-    // Native implementation; returns a retained/new OBJ bank or -1.
+    // Returns a retained or newly assigned OBJ bank, or -1 when the pool is full.
     i32 AcquirePaletteBank(u32 index);
 
     u32 ResourceCount() const { return ARRAY_COUNT(resources); }
