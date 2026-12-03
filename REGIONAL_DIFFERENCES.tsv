@@ -128,12 +128,11 @@
 具名原生函数	src/farm_status_screen.o::__19FarmStatusToolsPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU=DE	6388	6384	6384	6384
 具名原生函数	src/farm_status_screen.o::__20FarmStatusAnimalPageP10ScrollMenuP18GameStateSaveImageUiPCc	JP / US=EU=DE	3932	3944	3944	3944
 具名原生函数	src/farm_status_screen.o::__22FarmStatusEarningsPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU / DE	8280	7928	7928	7928
-具名原生函数	src/farm_status_screen.o::__22FarmStatusOverviewPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU=DE	7916	7916	7916	7916
+具名原生函数	src/farm_status_screen.o::__22FarmStatusOverviewPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU=DE	12168	12168	12168	12168
 具名原生函数	src/farm_status_screen.o::__28FarmStatusHarvestSpritesPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU / DE	7772	7772	7772	7772
 具名原生函数	src/farm_status_screen.o::func_08063E04	JP / US=EU=DE	84	84	84	84
 具名原生函数	src/farm_status_screen.o::func_08063E8C	JP / US=EU=DE	44	44	44	44
 具名原生函数	src/farm_status_screen.o::func_08063EB8	JP / US=EU=DE	1120	1128	1128	1128
-具名原生函数	src/farm_status_screen.o::sub_08061E00	JP / US=EU=DE	4252	4252	4252	4252
 具名原生函数	src/farm_status_screen_lifetimes.o::Draw__22FarmStatusEarningsPage	JP / US=EU=DE	424	424	424	424
 具名原生函数	src/farm_status_screen_lifetimes.o::_._22FarmStatusEarningsPage	JP / US=EU=DE	88	88	88	88
 具名原生函数	src/farming_tutorial.o::Run__20FarmingTutorialScene	JP / US=EU=DE	2144	2164	2164	2164
