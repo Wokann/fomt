@@ -7,39 +7,44 @@
 #include "obj_tile_collection.hh"
 #include "obj_palette_collection.hh"
 
-// These tables are consumed only by the native Frisbee core below.
-extern u8 const gUnk_080FA246[] ALIGN(1) = {
-    0x00, 0x32, 0x64, 0x64, 0x64, 0x64, 0x00, 0x0A, 0x64, 0x64,
-    0x64, 0x64, 0x00, 0x00, 0x32, 0x64, 0x64, 0x64, 0x00, 0x00,
-    0x00, 0x32, 0x64, 0x64, 0x00, 0x00, 0x00, 0x00, 0x32, 0x64,
+// Rows are 50-point affection bands. Columns are daily throws capped at five.
+extern u8 const gFrisbeePracticeRefusalChance[5][6] ALIGN(1) = {
+    {   0,  50, 100, 100, 100, 100 },
+    {   0,  10, 100, 100, 100, 100 },
+    {   0,   0,  50, 100, 100, 100 },
+    {   0,   0,   0,  50, 100, 100 },
+    {   0,   0,   0,   0,  50, 100 },
 };
 
-extern u8 const gUnk_080FA264[] ALIGN(1) = {
-    0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x02,
-    0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x02, 0x02,
-    0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x02, 0x02,
-    0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x02, 0x02, 0x02,
-    0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x02, 0x02, 0x03, 0x03,
-    0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x02, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+// Rows are eight-pixel cursor bands. Columns are 25-point dog skill bands.
+extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11] ALIGN(1) = {
+    { 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3 },
+    { 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3 },
+    { 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3 },
+    { 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3 },
+    { 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3 },
+    { 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3 },
+    { 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
 };
 
-extern u8 const gUnk_080FA2E8[] ALIGN(1) = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x03, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11] ALIGN(1) = {
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 },
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2 },
+    { 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2 },
+    { 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3 },
+    { 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3 },
+    { 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
+    { 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
 };
 
 // Both native resource-selection readers load these IDs with LDRH.
@@ -134,7 +139,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     distance_flash_mask = 0;
     distance_flash_timer = 0;
     unk_2325 = 0;
-    dog_unknown = save->dog.unk_2D_2;
+    daily_throw_count = save->dog.unk_2D_2;
     unk_2321 = 0;
     unk_232C = 2;
 }
@@ -2283,7 +2288,7 @@ asm_unified(
     "    str r4, [r5]\n"
     ".Lraw_code_0803EE94_5554_4:\n"
     "    adds r0, r6, #0\n"
-    "    bl func_08054D34\n"
+    "    bl SelectFrisbeeThrowResult\n"
     "    ldr r4, .Lraw_code_0803EE94_5557_0\n"
     "    adds r1, r6, r4\n"
     "    strh r0, [r1]\n"
@@ -4339,9 +4344,9 @@ asm_unified(
     ".Lraw_code_0803EE94_6050_14: .word 0x00002268\n"
     ".Lraw_code_0803EE94_6051_2: .word 0x00002330\n"
     ".Lraw_code_0803EE94_6051_6: .word 0x0000042C\n"
-    "    .global func_08054D34\n"
+    "    .global SelectFrisbeeThrowResult\n"
     "    .thumb_func\n"
-    "func_08054D34:\n"
+    "SelectFrisbeeThrowResult:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, r8\n"
     "    push {r7}\n"
@@ -4399,7 +4404,7 @@ asm_unified(
     "    b .Lauto_08054CC4\n"
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_6109_2: .word 0x00002326\n"
-    ".Lraw_code_0803EE94_6110_0: .word gUnk_080FA246\n"
+    ".Lraw_code_0803EE94_6110_0: .word gFrisbeePracticeRefusalChance\n"
     "    .Lauto_08054B40:\n"
     "    ldr r2, .Lraw_code_0803EE94_6120_0\n"
     "    adds r1, r6, r2\n"
@@ -4491,7 +4496,7 @@ asm_unified(
     "    beq .Lraw_code_0803EE94_6189_6\n"
     "    b .Lraw_code_0803EE94_6189_10\n"
     "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6184_0: .word gUnk_080FA2E8\n"
+    ".Lraw_code_0803EE94_6184_0: .word gFrisbeeThrowPassedRollOutcomes\n"
     ".Lraw_code_0803EE94_6185_0:\n"
     "    cmp r0, #3\n"
     "    beq .Lraw_code_0803EE94_6186_4\n"
@@ -4570,7 +4575,7 @@ asm_unified(
     "    beq .Lraw_code_0803EE94_6207_6\n"
     "    b .Lraw_code_0803EE94_6207_10\n"
     "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6202_0: .word gUnk_080FA264\n"
+    ".Lraw_code_0803EE94_6202_0: .word gFrisbeeThrowFailedRollOutcomes\n"
     ".Lraw_code_0803EE94_6203_0:\n"
     "    cmp r0, #3\n"
     "    beq .Lraw_code_0803EE94_6204_4\n"

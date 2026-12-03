@@ -12,10 +12,10 @@
 #include "smart_ptr.hh"
 #include "item.hh"
 
-// Native core lookup tables. Unknown axes retain their existing labels.
-extern u8 const gUnk_080FA246[];
-extern u8 const gUnk_080FA264[];
-extern u8 const gUnk_080FA2E8[];
+// Native throw results indexed by the gauge and the dog's saved values.
+extern u8 const gFrisbeePracticeRefusalChance[5][6];
+extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11];
+extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11];
 extern u16 const gUnk_080FA36C[];
 extern u8 const gAnimalFestivalRewardChanceWeights[];
 extern u32 const gAnimalFestivalRewardArticleIds[];
@@ -155,9 +155,11 @@ struct FrisbeeCore : HardwareContext {
     u8 unk_225A[2];
     u32 unk_225C;
     u32 unk_2260;
-    u16 dog_gauge_limit;
-    u16 dog_affection;
-    u8 unk_2268[0x22C4 - 0x2268];
+    i16 dog_gauge_limit;
+    i16 dog_affection;
+    u8 unk_2268[0x2270 - 0x2268];
+    i32 throw_distance;
+    u8 unk_2274[0x22C4 - 0x2274];
     i16 best_distance;
     i16 last_distance;
     i16 first_throw_distance;
@@ -165,7 +167,9 @@ struct FrisbeeCore : HardwareContext {
     u8 visible_distance_flags;
     u8 distance_flash_mask;
     u8 distance_flash_timer;
-    u8 unk_22CF[0x22DC - 0x22CF];
+    u8 unk_22CF[0x22D8 - 0x22CF];
+    i16 power_gauge_cursor_y;
+    u8 unk_22DA[2];
     u8 power_gauge_endpoint_y;
     u8 unk_22DD[3];
     FrisbeeContestMarker contest_markers[16];
@@ -174,7 +178,7 @@ struct FrisbeeCore : HardwareContext {
     u8 unk_2322[2];
     bool contest;
     u8 unk_2325;
-    u8 dog_unknown;
+    u8 daily_throw_count;
     u8 unk_2327[5];
     u16 unk_232C;
     u8 unk_232E[6];
