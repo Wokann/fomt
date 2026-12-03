@@ -78,7 +78,11 @@ struct HardwareDisplayState {
     u16 matrix_a[4];
     u8 unk_28[8];
     u16 matrix_b[4];
-    u8 unk_38[0x14];
+    u8 unk_38[8];
+    u16 window_horizontal[2];
+    u16 window_vertical[2];
+    u16 window_inside;
+    u16 window_outside;
     u16 mosaic;
     u16 unk_4E;
     u16 blend_control;
