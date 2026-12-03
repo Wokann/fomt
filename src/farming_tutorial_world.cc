@@ -1138,9 +1138,8 @@ MapTerrainView FarmingTutorialWorld::GetMapTerrain(u32 map_id)
         FieldRenderTileAttributes const * attributes = active->tile_attributes;
         return MapTerrainView(attributes, indices, width, height);
     }
-    u8 const * indices = static_cast<u8 const *>(descriptor->terrain_map);
-    FieldRenderTileAttributes const * attributes =
-        static_cast<FieldRenderTileAttributes const *>(descriptor->terrain_data);
+    u8 const * indices = descriptor->GetTerrainIndices();
+    FieldRenderTileAttributes const * attributes = descriptor->terrain_attributes;
     return MapTerrainView(attributes, indices, width, height);
 }
 

@@ -3,6 +3,8 @@
 
 #include "prelude.h"
 
+union FieldRenderTileAttributes;
+
 extern "C" {
 
 struct MapData
@@ -10,12 +12,15 @@ struct MapData
     u8 const * tiles;
     u8 const * palettes[2];
     u8 const * tilemaps[3];
-    void const * terrain_data;
-    void const * terrain_map;
+    FieldRenderTileAttributes const * terrain_attributes;
+    void const * terrain_grid;
     u16 width;
     u16 height;
     u8 flags;
     u8 padding[3];
+
+    // Terrain grids retain their declared row width at the resource definition.
+    u8 const * GetTerrainIndices() const { return static_cast<u8 const *>(terrain_grid); }
 };
 
 

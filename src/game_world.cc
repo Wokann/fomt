@@ -4379,8 +4379,8 @@ MapTerrainView GameSceneWorld::GetMapTerrain(u32 map_id)
         indices = nullptr;
         attributes = active->tile_attributes;
     } else {
-        indices = static_cast<u8 const *>(data->terrain_map);
-        attributes = static_cast<FieldRenderTileAttributes const *>(data->terrain_data);
+        indices = data->GetTerrainIndices();
+        attributes = data->terrain_attributes;
     }
     return MapTerrainView(attributes, indices, width, height);
 }

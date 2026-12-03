@@ -244,12 +244,12 @@ void GameSceneWorldMap::RefreshAppearance(i32 period, u32 first_weight, u32 seco
 {
     map_data_id = SelectMapData();
     MapData const * data = GetMapData(map_data_id);
-    if (data->terrain_map != nullptr && data->terrain_data != nullptr) {
+    if (data->GetTerrainIndices() != nullptr && data->terrain_attributes != nullptr) {
         for (u32 row = 0; row < data->height; ++row) {
             for (u32 column = 0; column < data->width; ++column) {
                 u32 index = column + row * data->width;
-                u8 attribute = static_cast<u8 const *>(data->terrain_map)[index];
-                tile_attributes[index] = static_cast<FieldRenderTileAttributes const *>(data->terrain_data)[attribute];
+                u8 attribute = data->GetTerrainIndices()[index];
+                tile_attributes[index] = data->terrain_attributes[attribute];
             }
         }
     } else {

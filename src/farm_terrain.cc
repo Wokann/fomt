@@ -84,8 +84,7 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
     u32 width = data->width;
     u32 height = data->height;
     for (u32 index = 0; index < width * height; ++index)
-        destination[index] = static_cast<FieldRenderTileAttributes const *>(data->terrain_data)[
-            static_cast<u8 const *>(data->terrain_map)[index]];
+        destination[index] = data->terrain_attributes[data->GetTerrainIndices()[index]];
 
     for (u32 row = 0; row < Farm::FIELD_HEIGHT; ++row) {
         u32 y = row * 2 + 22;
