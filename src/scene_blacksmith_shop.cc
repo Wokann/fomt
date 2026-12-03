@@ -549,21 +549,9 @@ asm_unified(
     "bl AppendResourceRow__23BlacksmithShopSceneCoreUiisPCUc\n"
     "b .Lblacksmith_4_03c4\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lblacksmith_4_0370: .word gUnk_084D94D8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_4_0370: .word gUnk_0875352C\n"
-#endif
-#if defined(REGION_JP)
-    ".Lblacksmith_4_0374: .word gUnk_084D5354\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_4_0374: .word gUnk_0874EE38\n"
-#endif
-#if defined(REGION_JP)
-    ".Lblacksmith_4_0378: .word gUnk_084DB100\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_4_0378: .word gUnk_08755154\n"
-#endif
+    ".Lblacksmith_4_0370: .word gBlacksmithMayonnaiseMakerArchive\n"
+    ".Lblacksmith_4_0374: .word gBlacksmithCheeseMakerArchive\n"
+    ".Lblacksmith_4_0378: .word gBlacksmithYarnMakerArchive\n"
     ".Lblacksmith_4_037c:\n"
     "adds r0, r6, #0\n"
     "movs r1, #0\n"

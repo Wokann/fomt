@@ -279,11 +279,7 @@ asm_unified(
     ".align 2, 0\n"
     ".Lcalendar_0_0250: .word __vt_17CalendarSceneCore\n"
     ".Lcalendar_0_0254: .word gUnk_0874F34C\n"
-#if defined(REGION_JP)
-    ".Lcalendar_0_0258: .word gUnk_084D668C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lcalendar_0_0258: .word gUnk_087506E0\n"
-#endif
+    ".Lcalendar_0_0258: .word gCalendarMarkerIndexedResourceArchive\n"
     ".Lcalendar_0_025c: .word gUiHandCursorArchive\n"
     ".Lcalendar_0_0260: .word __vt_21CalendarTextVariables\n"
     ".Lcalendar_0_0264:\n"

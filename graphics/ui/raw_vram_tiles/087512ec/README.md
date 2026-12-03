@@ -14,6 +14,6 @@ domain are checked against all four retail ROMs.
 | `shared/palette.gbapal` | DE | `0x4D8808` | `0x20` | same |
 
 The former JP profile used `0x4D7F58`, but that address is
-`gUnk_084D7F58`: the start of `records_minigame/shared/task_01.4bpp`.
+`gRecordsMinigameTask01Tiles`: the start of `records_minigame/shared/task_01.4bpp`.
 Its first `0x20` bytes are not this palette. The actual JP palette has the
 same bytes as the other regions and is linked directly from the shared source.

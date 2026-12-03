@@ -139,11 +139,7 @@ struct FarmMapScreenExteriorStyleData
 };
 
 extern u8 const gUnk_08527094[];
-#if defined(REGION_JP)
-extern u8 const gUnk_084D977C[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_087537D0[];
-#endif
+extern u8 const gFarmStatusMapIndexedResourceArchive[];
 
 #if defined(REGION_JP)
 extern u8 const gUnk_082AFC74[];

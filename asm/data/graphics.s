@@ -8566,35 +8566,35 @@ gSharedSceneBackgroundPalette:
 .global gSharedSceneBackgroundLayer1Tilemap
 gSharedSceneBackgroundLayer1Tilemap:
     .incbin "graphics/ui/scene_08077810/jp/layer_1.tilemap.lz"
-    .global gUnk_084D5354
-gUnk_084D5354:
-    .word (.LgUnk_084D5354_selections_end - .LgUnk_084D5354_selections) / 4
-.LgUnk_084D5354_selections:
+    .global gBlacksmithCheeseMakerArchive
+gBlacksmithCheeseMakerArchive:
+    .word (.LgBlacksmithCheeseMakerArchive_selections_end - .LgBlacksmithCheeseMakerArchive_selections) / 4
+.LgBlacksmithCheeseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_084D5354_selections_end:
-    .word (.LgUnk_084D5354_groups_end - .LgUnk_084D5354_groups) / 16
-.LgUnk_084D5354_groups:
+.LgBlacksmithCheeseMakerArchive_selections_end:
+    .word (.LgBlacksmithCheeseMakerArchive_groups_end - .LgBlacksmithCheeseMakerArchive_groups) / 16
+.LgBlacksmithCheeseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_084D5354_groups_end:
-    .word (.LgUnk_084D5354_sprites_end - .LgUnk_084D5354_sprites) / 8
-.LgUnk_084D5354_sprites:
+.LgBlacksmithCheeseMakerArchive_groups_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sprites_end - .LgBlacksmithCheeseMakerArchive_sprites) / 8
+.LgBlacksmithCheeseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_084D5354_sprites_end:
-    .word (.LgUnk_084D5354_tiles_end - .LgUnk_084D5354_tiles) / 32
-.LgUnk_084D5354_tiles:
+.LgBlacksmithCheeseMakerArchive_sprites_end:
+    .word (.LgBlacksmithCheeseMakerArchive_tiles_end - .LgBlacksmithCheeseMakerArchive_tiles) / 32
+.LgBlacksmithCheeseMakerArchive_tiles:
     .incbin "graphics/shared_resource_0874ee38/full/group_000.4bpp"
-.LgUnk_084D5354_tiles_end:
-    .word (.LgUnk_084D5354_palettes_end - .LgUnk_084D5354_palettes) / 32
-.LgUnk_084D5354_palettes:
+.LgBlacksmithCheeseMakerArchive_tiles_end:
+    .word (.LgBlacksmithCheeseMakerArchive_palettes_end - .LgBlacksmithCheeseMakerArchive_palettes) / 32
+.LgBlacksmithCheeseMakerArchive_palettes:
     .incbin "graphics/shared_resource_0874ee38/full/group_000.gbapal"
-.LgUnk_084D5354_palettes_end:
-    .word (.LgUnk_084D5354_sixth_end - .LgUnk_084D5354_sixth) / 8
-.LgUnk_084D5354_sixth:
-.LgUnk_084D5354_sixth_end:
-    .word (.LgUnk_084D5354_entries_end - .LgUnk_084D5354_entries) / 4
-.LgUnk_084D5354_entries:
+.LgBlacksmithCheeseMakerArchive_palettes_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sixth_end - .LgBlacksmithCheeseMakerArchive_sixth) / 8
+.LgBlacksmithCheeseMakerArchive_sixth:
+.LgBlacksmithCheeseMakerArchive_sixth_end:
+    .word (.LgBlacksmithCheeseMakerArchive_entries_end - .LgBlacksmithCheeseMakerArchive_entries) / 4
+.LgBlacksmithCheeseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_084D5354_entries_end:
+.LgBlacksmithCheeseMakerArchive_entries_end:
     .global gUiSceneBackgroundLayer0Tilemap
 gUiSceneBackgroundLayer0Tilemap:
     .incbin "graphics/ui/scene_080a2ba4/shared/layer_0.tilemap.lz"
@@ -8618,8 +8618,8 @@ gUnk_084D5808:
     .global gUnk_0874F34C
 gUnk_0874F34C:
     .include "graphics/regional_resource_0874f34c/archive.inc"
-    .global gUnk_084D668C
-gUnk_084D668C:
+    .global gCalendarMarkerIndexedResourceArchive
+gCalendarMarkerIndexedResourceArchive:
     .include "graphics/shared_resource_087506e0/archive.inc"
     .global gUnk_08750C4C
 gUnk_08750C4C:
@@ -8730,47 +8730,47 @@ gUnk_08751EEC:
     .incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
     @ Records-screen minigame icon/palette boundaries.  The paired labels are
     @ preserved because records_screen.cc uses ordinary relocations.
-    .global gUnk_084D7EB8
-gUnk_084D7EB8:
+    .global gRecordsMinigameTask00Tiles
+gRecordsMinigameTask00Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_00.4bpp"
-    .global gUnk_084D7F38
-gUnk_084D7F38:
+    .global gRecordsMinigameTask00Palette
+gRecordsMinigameTask00Palette:
     .incbin "graphics/ui/records_minigame/shared/task_00.gbapal"
-    .global gUnk_084D7F58
-gUnk_084D7F58:
+    .global gRecordsMinigameTask01Tiles
+gRecordsMinigameTask01Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_01.4bpp"
-    .global gUnk_084D7FD8
-gUnk_084D7FD8:
+    .global gRecordsMinigameTask01Palette
+gRecordsMinigameTask01Palette:
     .incbin "graphics/ui/records_minigame/shared/task_01.gbapal"
-    .global gUnk_084D7FF8
-gUnk_084D7FF8:
+    .global gRecordsMinigameTask02Tiles
+gRecordsMinigameTask02Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_02.4bpp"
-    .global gUnk_084D8078
-gUnk_084D8078:
+    .global gRecordsMinigameTask02Palette
+gRecordsMinigameTask02Palette:
     .incbin "graphics/ui/records_minigame/shared/task_02.gbapal"
-    .global gUnk_084D8098
-gUnk_084D8098:
+    .global gRecordsMinigameTask03Tiles
+gRecordsMinigameTask03Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_03.4bpp"
-    .global gUnk_084D8118
-gUnk_084D8118:
+    .global gRecordsMinigameTask03Palette
+gRecordsMinigameTask03Palette:
     .incbin "graphics/ui/records_minigame/shared/task_03.gbapal"
-    .global gUnk_084D8138
-gUnk_084D8138:
+    .global gRecordsMinigameTask04Tiles
+gRecordsMinigameTask04Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_04.4bpp"
-    .global gUnk_084D81B8
-gUnk_084D81B8:
+    .global gRecordsMinigameTask04Palette
+gRecordsMinigameTask04Palette:
     .incbin "graphics/ui/records_minigame/shared/task_04.gbapal"
-    .global gUnk_084D81D8
-gUnk_084D81D8:
+    .global gRecordsMinigameTask05Tiles
+gRecordsMinigameTask05Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_05.4bpp"
-    .global gUnk_084D8258
-gUnk_084D8258:
+    .global gRecordsMinigameTask05Palette
+gRecordsMinigameTask05Palette:
     .incbin "graphics/ui/records_minigame/shared/task_05.gbapal"
-    .global gUnk_084D8278
-gUnk_084D8278:
+    .global gRecordsMinigameTask06Tiles
+gRecordsMinigameTask06Tiles:
     .incbin "graphics/ui/records_minigame/shared/task_06.4bpp"
-    .global gUnk_084D82F8
-gUnk_084D82F8:
+    .global gRecordsMinigameTask06Palette
+gRecordsMinigameTask06Palette:
     .incbin "graphics/ui/records_minigame/shared/task_06.gbapal"
     .global gUnk_0875236C
 gUnk_0875236C:
@@ -8943,69 +8943,69 @@ gUnk_0875348C:
     .global gUnk_0875350C
 gUnk_0875350C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_19.gbapal"
-    .global gUnk_084D94D8
-gUnk_084D94D8:
-    .word (.LgUnk_084D94D8_selections_end - .LgUnk_084D94D8_selections) / 4
-.LgUnk_084D94D8_selections:
+    .global gBlacksmithMayonnaiseMakerArchive
+gBlacksmithMayonnaiseMakerArchive:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_selections_end - .LgBlacksmithMayonnaiseMakerArchive_selections) / 4
+.LgBlacksmithMayonnaiseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_084D94D8_selections_end:
-    .word (.LgUnk_084D94D8_groups_end - .LgUnk_084D94D8_groups) / 16
-.LgUnk_084D94D8_groups:
+.LgBlacksmithMayonnaiseMakerArchive_selections_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_groups_end - .LgBlacksmithMayonnaiseMakerArchive_groups) / 16
+.LgBlacksmithMayonnaiseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_084D94D8_groups_end:
-    .word (.LgUnk_084D94D8_sprites_end - .LgUnk_084D94D8_sprites) / 8
-.LgUnk_084D94D8_sprites:
+.LgBlacksmithMayonnaiseMakerArchive_groups_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sprites_end - .LgBlacksmithMayonnaiseMakerArchive_sprites) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_084D94D8_sprites_end:
-    .word (.LgUnk_084D94D8_tiles_end - .LgUnk_084D94D8_tiles) / 32
-.LgUnk_084D94D8_tiles:
+.LgBlacksmithMayonnaiseMakerArchive_sprites_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_tiles_end - .LgBlacksmithMayonnaiseMakerArchive_tiles) / 32
+.LgBlacksmithMayonnaiseMakerArchive_tiles:
     .incbin "graphics/shared_resource_0875352c/full/group_000.4bpp"
-.LgUnk_084D94D8_tiles_end:
-    .word (.LgUnk_084D94D8_palettes_end - .LgUnk_084D94D8_palettes) / 32
-.LgUnk_084D94D8_palettes:
+.LgBlacksmithMayonnaiseMakerArchive_tiles_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_palettes_end - .LgBlacksmithMayonnaiseMakerArchive_palettes) / 32
+.LgBlacksmithMayonnaiseMakerArchive_palettes:
     .incbin "graphics/shared_resource_0875352c/full/group_000.gbapal"
-.LgUnk_084D94D8_palettes_end:
-    .word (.LgUnk_084D94D8_sixth_end - .LgUnk_084D94D8_sixth) / 8
-.LgUnk_084D94D8_sixth:
-.LgUnk_084D94D8_sixth_end:
-    .word (.LgUnk_084D94D8_entries_end - .LgUnk_084D94D8_entries) / 4
-.LgUnk_084D94D8_entries:
+.LgBlacksmithMayonnaiseMakerArchive_palettes_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sixth_end - .LgBlacksmithMayonnaiseMakerArchive_sixth) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sixth:
+.LgBlacksmithMayonnaiseMakerArchive_sixth_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_entries_end - .LgBlacksmithMayonnaiseMakerArchive_entries) / 4
+.LgBlacksmithMayonnaiseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_084D94D8_entries_end:
-    .global gUnk_084D95B4
-gUnk_084D95B4:
-    .word (.LgUnk_084D95B4_selections_end - .LgUnk_084D95B4_selections) / 4
-.LgUnk_084D95B4_selections:
+.LgBlacksmithMayonnaiseMakerArchive_entries_end:
+    .global gSpecialMerchantRecordPlayerArchive
+gSpecialMerchantRecordPlayerArchive:
+    .word (.LgSpecialMerchantRecordPlayerArchive_selections_end - .LgSpecialMerchantRecordPlayerArchive_selections) / 4
+.LgSpecialMerchantRecordPlayerArchive_selections:
     .hword 1, 0
-.LgUnk_084D95B4_selections_end:
-    .word (.LgUnk_084D95B4_groups_end - .LgUnk_084D95B4_groups) / 16
-.LgUnk_084D95B4_groups:
+.LgSpecialMerchantRecordPlayerArchive_selections_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_groups_end - .LgSpecialMerchantRecordPlayerArchive_groups) / 16
+.LgSpecialMerchantRecordPlayerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_084D95B4_groups_end:
-    .word (.LgUnk_084D95B4_sprites_end - .LgUnk_084D95B4_sprites) / 8
-.LgUnk_084D95B4_sprites:
+.LgSpecialMerchantRecordPlayerArchive_groups_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sprites_end - .LgSpecialMerchantRecordPlayerArchive_sprites) / 8
+.LgSpecialMerchantRecordPlayerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_084D95B4_sprites_end:
-    .word (.LgUnk_084D95B4_tiles_end - .LgUnk_084D95B4_tiles) / 32
-.LgUnk_084D95B4_tiles:
+.LgSpecialMerchantRecordPlayerArchive_sprites_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_tiles_end - .LgSpecialMerchantRecordPlayerArchive_tiles) / 32
+.LgSpecialMerchantRecordPlayerArchive_tiles:
     .incbin "graphics/shared_resource_08753608/full/group_000.4bpp"
-.LgUnk_084D95B4_tiles_end:
-    .word (.LgUnk_084D95B4_palettes_end - .LgUnk_084D95B4_palettes) / 32
-.LgUnk_084D95B4_palettes:
+.LgSpecialMerchantRecordPlayerArchive_tiles_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_palettes_end - .LgSpecialMerchantRecordPlayerArchive_palettes) / 32
+.LgSpecialMerchantRecordPlayerArchive_palettes:
     .incbin "graphics/shared_resource_08753608/full/group_000.gbapal"
-.LgUnk_084D95B4_palettes_end:
-    .word (.LgUnk_084D95B4_sixth_end - .LgUnk_084D95B4_sixth) / 8
-.LgUnk_084D95B4_sixth:
-.LgUnk_084D95B4_sixth_end:
-    .word (.LgUnk_084D95B4_entries_end - .LgUnk_084D95B4_entries) / 4
-.LgUnk_084D95B4_entries:
+.LgSpecialMerchantRecordPlayerArchive_palettes_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sixth_end - .LgSpecialMerchantRecordPlayerArchive_sixth) / 8
+.LgSpecialMerchantRecordPlayerArchive_sixth:
+.LgSpecialMerchantRecordPlayerArchive_sixth_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_entries_end - .LgSpecialMerchantRecordPlayerArchive_entries) / 4
+.LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
-.LgUnk_084D95B4_entries_end:
+.LgSpecialMerchantRecordPlayerArchive_entries_end:
     .global gUnk_084D9690
 gUnk_084D9690:
     .include "graphics/shared_resource_087536e4/archive.inc"
-    .global gUnk_084D977C
-gUnk_084D977C:
+    .global gFarmStatusMapIndexedResourceArchive
+gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
     .global gUnk_084DA620
 gUnk_084DA620:
@@ -9014,35 +9014,35 @@ gUnk_084DA620:
 gUnk_084DABB8:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
-    .global gUnk_084DB100
-gUnk_084DB100:
-    .word (.LgUnk_084DB100_selections_end - .LgUnk_084DB100_selections) / 4
-.LgUnk_084DB100_selections:
+    .global gBlacksmithYarnMakerArchive
+gBlacksmithYarnMakerArchive:
+    .word (.LgBlacksmithYarnMakerArchive_selections_end - .LgBlacksmithYarnMakerArchive_selections) / 4
+.LgBlacksmithYarnMakerArchive_selections:
     .hword 1, 0
-.LgUnk_084DB100_selections_end:
-    .word (.LgUnk_084DB100_groups_end - .LgUnk_084DB100_groups) / 16
-.LgUnk_084DB100_groups:
+.LgBlacksmithYarnMakerArchive_selections_end:
+    .word (.LgBlacksmithYarnMakerArchive_groups_end - .LgBlacksmithYarnMakerArchive_groups) / 16
+.LgBlacksmithYarnMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_084DB100_groups_end:
-    .word (.LgUnk_084DB100_sprites_end - .LgUnk_084DB100_sprites) / 8
-.LgUnk_084DB100_sprites:
+.LgBlacksmithYarnMakerArchive_groups_end:
+    .word (.LgBlacksmithYarnMakerArchive_sprites_end - .LgBlacksmithYarnMakerArchive_sprites) / 8
+.LgBlacksmithYarnMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_084DB100_sprites_end:
-    .word (.LgUnk_084DB100_tiles_end - .LgUnk_084DB100_tiles) / 32
-.LgUnk_084DB100_tiles:
+.LgBlacksmithYarnMakerArchive_sprites_end:
+    .word (.LgBlacksmithYarnMakerArchive_tiles_end - .LgBlacksmithYarnMakerArchive_tiles) / 32
+.LgBlacksmithYarnMakerArchive_tiles:
     .incbin "graphics/shared_resource_08755154/full/group_000.4bpp"
-.LgUnk_084DB100_tiles_end:
-    .word (.LgUnk_084DB100_palettes_end - .LgUnk_084DB100_palettes) / 32
-.LgUnk_084DB100_palettes:
+.LgBlacksmithYarnMakerArchive_tiles_end:
+    .word (.LgBlacksmithYarnMakerArchive_palettes_end - .LgBlacksmithYarnMakerArchive_palettes) / 32
+.LgBlacksmithYarnMakerArchive_palettes:
     .incbin "graphics/shared_resource_08755154/full/group_000.gbapal"
-.LgUnk_084DB100_palettes_end:
-    .word (.LgUnk_084DB100_sixth_end - .LgUnk_084DB100_sixth) / 8
-.LgUnk_084DB100_sixth:
-.LgUnk_084DB100_sixth_end:
-    .word (.LgUnk_084DB100_entries_end - .LgUnk_084DB100_entries) / 4
-.LgUnk_084DB100_entries:
+.LgBlacksmithYarnMakerArchive_palettes_end:
+    .word (.LgBlacksmithYarnMakerArchive_sixth_end - .LgBlacksmithYarnMakerArchive_sixth) / 8
+.LgBlacksmithYarnMakerArchive_sixth:
+.LgBlacksmithYarnMakerArchive_sixth_end:
+    .word (.LgBlacksmithYarnMakerArchive_entries_end - .LgBlacksmithYarnMakerArchive_entries) / 4
+.LgBlacksmithYarnMakerArchive_entries:
     .hword 0, 0
-.LgUnk_084DB100_entries_end:
+.LgBlacksmithYarnMakerArchive_entries_end:
     .global gTownMapNonWinterBaseTilemap
 gTownMapNonWinterBaseTilemap:
     .incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
@@ -17756,35 +17756,35 @@ gSharedSceneBackgroundLayer1Tilemap:
 gSharedSceneBackgroundLayer0Tilemap:
 	.incbin "graphics/ui/scene_08077810/shared/layer_0.tilemap.lz"
 	@ Position bounded by adjacent verified DE resources.
-	.global gUnk_0874EE38
-gUnk_0874EE38:
-    .word (.LgUnk_0874EE38_selections_end - .LgUnk_0874EE38_selections) / 4
-.LgUnk_0874EE38_selections:
+	.global gBlacksmithCheeseMakerArchive
+gBlacksmithCheeseMakerArchive:
+    .word (.LgBlacksmithCheeseMakerArchive_selections_end - .LgBlacksmithCheeseMakerArchive_selections) / 4
+.LgBlacksmithCheeseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_0874EE38_selections_end:
-    .word (.LgUnk_0874EE38_groups_end - .LgUnk_0874EE38_groups) / 16
-.LgUnk_0874EE38_groups:
+.LgBlacksmithCheeseMakerArchive_selections_end:
+    .word (.LgBlacksmithCheeseMakerArchive_groups_end - .LgBlacksmithCheeseMakerArchive_groups) / 16
+.LgBlacksmithCheeseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_0874EE38_groups_end:
-    .word (.LgUnk_0874EE38_sprites_end - .LgUnk_0874EE38_sprites) / 8
-.LgUnk_0874EE38_sprites:
+.LgBlacksmithCheeseMakerArchive_groups_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sprites_end - .LgBlacksmithCheeseMakerArchive_sprites) / 8
+.LgBlacksmithCheeseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_0874EE38_sprites_end:
-    .word (.LgUnk_0874EE38_tiles_end - .LgUnk_0874EE38_tiles) / 32
-.LgUnk_0874EE38_tiles:
+.LgBlacksmithCheeseMakerArchive_sprites_end:
+    .word (.LgBlacksmithCheeseMakerArchive_tiles_end - .LgBlacksmithCheeseMakerArchive_tiles) / 32
+.LgBlacksmithCheeseMakerArchive_tiles:
 	.incbin "graphics/shared_resource_0874ee38/full/group_000.4bpp"
-.LgUnk_0874EE38_tiles_end:
-    .word (.LgUnk_0874EE38_palettes_end - .LgUnk_0874EE38_palettes) / 32
-.LgUnk_0874EE38_palettes:
+.LgBlacksmithCheeseMakerArchive_tiles_end:
+    .word (.LgBlacksmithCheeseMakerArchive_palettes_end - .LgBlacksmithCheeseMakerArchive_palettes) / 32
+.LgBlacksmithCheeseMakerArchive_palettes:
 	.incbin "graphics/shared_resource_0874ee38/full/group_000.gbapal"
-.LgUnk_0874EE38_palettes_end:
-    .word (.LgUnk_0874EE38_sixth_end - .LgUnk_0874EE38_sixth) / 8
-.LgUnk_0874EE38_sixth:
-.LgUnk_0874EE38_sixth_end:
-    .word (.LgUnk_0874EE38_entries_end - .LgUnk_0874EE38_entries) / 4
-.LgUnk_0874EE38_entries:
+.LgBlacksmithCheeseMakerArchive_palettes_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sixth_end - .LgBlacksmithCheeseMakerArchive_sixth) / 8
+.LgBlacksmithCheeseMakerArchive_sixth:
+.LgBlacksmithCheeseMakerArchive_sixth_end:
+    .word (.LgBlacksmithCheeseMakerArchive_entries_end - .LgBlacksmithCheeseMakerArchive_entries) / 4
+.LgBlacksmithCheeseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_0874EE38_entries_end:
+.LgBlacksmithCheeseMakerArchive_entries_end:
 	.global gUiSceneBackgroundLayer0Tilemap
 gUiSceneBackgroundLayer0Tilemap:
     .incbin "graphics/ui/scene_080a2ba4/shared/layer_0.tilemap.lz"
@@ -17808,8 +17808,8 @@ gUnk_0874F2EC:
 	.global gUnk_0874F34C
 gUnk_0874F34C:
 	.include "graphics/regional_resource_0874f34c/archive.inc"
-	.global gUnk_087506E0
-gUnk_087506E0:
+	.global gCalendarMarkerIndexedResourceArchive
+gCalendarMarkerIndexedResourceArchive:
 	.include "graphics/shared_resource_087506e0/archive.inc"
 	.global gUnk_08750C4C
 gUnk_08750C4C:
@@ -17918,47 +17918,47 @@ gUnk_08751E6C:
 	.global gUnk_08751EEC
 gUnk_08751EEC:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
-	.global gUnk_08751F0C
-gUnk_08751F0C:
+	.global gRecordsMinigameTask00Tiles
+gRecordsMinigameTask00Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_00.4bpp"
-	.global gUnk_08751F8C
-gUnk_08751F8C:
+	.global gRecordsMinigameTask00Palette
+gRecordsMinigameTask00Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_00.gbapal"
-	.global gUnk_08751FAC
-gUnk_08751FAC:
+	.global gRecordsMinigameTask01Tiles
+gRecordsMinigameTask01Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_01.4bpp"
-	.global gUnk_0875202C
-gUnk_0875202C:
+	.global gRecordsMinigameTask01Palette
+gRecordsMinigameTask01Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_01.gbapal"
-	.global gUnk_0875204C
-gUnk_0875204C:
+	.global gRecordsMinigameTask02Tiles
+gRecordsMinigameTask02Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_02.4bpp"
-	.global gUnk_087520CC
-gUnk_087520CC:
+	.global gRecordsMinigameTask02Palette
+gRecordsMinigameTask02Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_02.gbapal"
-	.global gUnk_087520EC
-gUnk_087520EC:
+	.global gRecordsMinigameTask03Tiles
+gRecordsMinigameTask03Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_03.4bpp"
-	.global gUnk_0875216C
-gUnk_0875216C:
+	.global gRecordsMinigameTask03Palette
+gRecordsMinigameTask03Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_03.gbapal"
-	.global gUnk_0875218C
-gUnk_0875218C:
+	.global gRecordsMinigameTask04Tiles
+gRecordsMinigameTask04Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_04.4bpp"
-	.global gUnk_0875220C
-gUnk_0875220C:
+	.global gRecordsMinigameTask04Palette
+gRecordsMinigameTask04Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_04.gbapal"
-	.global gUnk_0875222C
-gUnk_0875222C:
+	.global gRecordsMinigameTask05Tiles
+gRecordsMinigameTask05Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_05.4bpp"
-	.global gUnk_087522AC
-gUnk_087522AC:
+	.global gRecordsMinigameTask05Palette
+gRecordsMinigameTask05Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_05.gbapal"
-	.global gUnk_087522CC
-gUnk_087522CC:
+	.global gRecordsMinigameTask06Tiles
+gRecordsMinigameTask06Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_06.4bpp"
-	.global gUnk_0875234C
-gUnk_0875234C:
+	.global gRecordsMinigameTask06Palette
+gRecordsMinigameTask06Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_06.gbapal"
 	.global gUnk_0875236C
 gUnk_0875236C:
@@ -18124,69 +18124,69 @@ gUnk_0875348C:
 gUnk_0875350C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_19.gbapal"
 	@ Position bounded by adjacent verified DE resources.
-	.global gUnk_0875352C
-gUnk_0875352C:
-    .word (.LgUnk_0875352C_selections_end - .LgUnk_0875352C_selections) / 4
-.LgUnk_0875352C_selections:
+	.global gBlacksmithMayonnaiseMakerArchive
+gBlacksmithMayonnaiseMakerArchive:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_selections_end - .LgBlacksmithMayonnaiseMakerArchive_selections) / 4
+.LgBlacksmithMayonnaiseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_0875352C_selections_end:
-    .word (.LgUnk_0875352C_groups_end - .LgUnk_0875352C_groups) / 16
-.LgUnk_0875352C_groups:
+.LgBlacksmithMayonnaiseMakerArchive_selections_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_groups_end - .LgBlacksmithMayonnaiseMakerArchive_groups) / 16
+.LgBlacksmithMayonnaiseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_0875352C_groups_end:
-    .word (.LgUnk_0875352C_sprites_end - .LgUnk_0875352C_sprites) / 8
-.LgUnk_0875352C_sprites:
+.LgBlacksmithMayonnaiseMakerArchive_groups_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sprites_end - .LgBlacksmithMayonnaiseMakerArchive_sprites) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_0875352C_sprites_end:
-    .word (.LgUnk_0875352C_tiles_end - .LgUnk_0875352C_tiles) / 32
-.LgUnk_0875352C_tiles:
+.LgBlacksmithMayonnaiseMakerArchive_sprites_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_tiles_end - .LgBlacksmithMayonnaiseMakerArchive_tiles) / 32
+.LgBlacksmithMayonnaiseMakerArchive_tiles:
 	.incbin "graphics/shared_resource_0875352c/full/group_000.4bpp"
-.LgUnk_0875352C_tiles_end:
-    .word (.LgUnk_0875352C_palettes_end - .LgUnk_0875352C_palettes) / 32
-.LgUnk_0875352C_palettes:
+.LgBlacksmithMayonnaiseMakerArchive_tiles_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_palettes_end - .LgBlacksmithMayonnaiseMakerArchive_palettes) / 32
+.LgBlacksmithMayonnaiseMakerArchive_palettes:
 	.incbin "graphics/shared_resource_0875352c/full/group_000.gbapal"
-.LgUnk_0875352C_palettes_end:
-    .word (.LgUnk_0875352C_sixth_end - .LgUnk_0875352C_sixth) / 8
-.LgUnk_0875352C_sixth:
-.LgUnk_0875352C_sixth_end:
-    .word (.LgUnk_0875352C_entries_end - .LgUnk_0875352C_entries) / 4
-.LgUnk_0875352C_entries:
+.LgBlacksmithMayonnaiseMakerArchive_palettes_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sixth_end - .LgBlacksmithMayonnaiseMakerArchive_sixth) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sixth:
+.LgBlacksmithMayonnaiseMakerArchive_sixth_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_entries_end - .LgBlacksmithMayonnaiseMakerArchive_entries) / 4
+.LgBlacksmithMayonnaiseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_0875352C_entries_end:
-	.global gUnk_08753608
-gUnk_08753608:
-    .word (.LgUnk_08753608_selections_end - .LgUnk_08753608_selections) / 4
-.LgUnk_08753608_selections:
+.LgBlacksmithMayonnaiseMakerArchive_entries_end:
+	.global gSpecialMerchantRecordPlayerArchive
+gSpecialMerchantRecordPlayerArchive:
+    .word (.LgSpecialMerchantRecordPlayerArchive_selections_end - .LgSpecialMerchantRecordPlayerArchive_selections) / 4
+.LgSpecialMerchantRecordPlayerArchive_selections:
     .hword 1, 0
-.LgUnk_08753608_selections_end:
-    .word (.LgUnk_08753608_groups_end - .LgUnk_08753608_groups) / 16
-.LgUnk_08753608_groups:
+.LgSpecialMerchantRecordPlayerArchive_selections_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_groups_end - .LgSpecialMerchantRecordPlayerArchive_groups) / 16
+.LgSpecialMerchantRecordPlayerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_08753608_groups_end:
-    .word (.LgUnk_08753608_sprites_end - .LgUnk_08753608_sprites) / 8
-.LgUnk_08753608_sprites:
+.LgSpecialMerchantRecordPlayerArchive_groups_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sprites_end - .LgSpecialMerchantRecordPlayerArchive_sprites) / 8
+.LgSpecialMerchantRecordPlayerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_08753608_sprites_end:
-    .word (.LgUnk_08753608_tiles_end - .LgUnk_08753608_tiles) / 32
-.LgUnk_08753608_tiles:
+.LgSpecialMerchantRecordPlayerArchive_sprites_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_tiles_end - .LgSpecialMerchantRecordPlayerArchive_tiles) / 32
+.LgSpecialMerchantRecordPlayerArchive_tiles:
 	.incbin "graphics/shared_resource_08753608/full/group_000.4bpp"
-.LgUnk_08753608_tiles_end:
-    .word (.LgUnk_08753608_palettes_end - .LgUnk_08753608_palettes) / 32
-.LgUnk_08753608_palettes:
+.LgSpecialMerchantRecordPlayerArchive_tiles_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_palettes_end - .LgSpecialMerchantRecordPlayerArchive_palettes) / 32
+.LgSpecialMerchantRecordPlayerArchive_palettes:
 	.incbin "graphics/shared_resource_08753608/full/group_000.gbapal"
-.LgUnk_08753608_palettes_end:
-    .word (.LgUnk_08753608_sixth_end - .LgUnk_08753608_sixth) / 8
-.LgUnk_08753608_sixth:
-.LgUnk_08753608_sixth_end:
-    .word (.LgUnk_08753608_entries_end - .LgUnk_08753608_entries) / 4
-.LgUnk_08753608_entries:
+.LgSpecialMerchantRecordPlayerArchive_palettes_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sixth_end - .LgSpecialMerchantRecordPlayerArchive_sixth) / 8
+.LgSpecialMerchantRecordPlayerArchive_sixth:
+.LgSpecialMerchantRecordPlayerArchive_sixth_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_entries_end - .LgSpecialMerchantRecordPlayerArchive_entries) / 4
+.LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
-.LgUnk_08753608_entries_end:
+.LgSpecialMerchantRecordPlayerArchive_entries_end:
 	.global gUnk_087536E4
 gUnk_087536E4:
 	.include "graphics/shared_resource_087536e4/archive.inc"
-	.global gUnk_087537D0
-gUnk_087537D0:
+	.global gFarmStatusMapIndexedResourceArchive
+gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
 	@ Position bounded by adjacent verified DE resources.
 	.global gUnk_08754674
@@ -18197,35 +18197,35 @@ gUnk_08754C0C:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
 	@ Position bounded by adjacent verified DE resources.
-	.global gUnk_08755154
-gUnk_08755154:
-    .word (.LgUnk_08755154_selections_end - .LgUnk_08755154_selections) / 4
-.LgUnk_08755154_selections:
+	.global gBlacksmithYarnMakerArchive
+gBlacksmithYarnMakerArchive:
+    .word (.LgBlacksmithYarnMakerArchive_selections_end - .LgBlacksmithYarnMakerArchive_selections) / 4
+.LgBlacksmithYarnMakerArchive_selections:
     .hword 1, 0
-.LgUnk_08755154_selections_end:
-    .word (.LgUnk_08755154_groups_end - .LgUnk_08755154_groups) / 16
-.LgUnk_08755154_groups:
+.LgBlacksmithYarnMakerArchive_selections_end:
+    .word (.LgBlacksmithYarnMakerArchive_groups_end - .LgBlacksmithYarnMakerArchive_groups) / 16
+.LgBlacksmithYarnMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_08755154_groups_end:
-    .word (.LgUnk_08755154_sprites_end - .LgUnk_08755154_sprites) / 8
-.LgUnk_08755154_sprites:
+.LgBlacksmithYarnMakerArchive_groups_end:
+    .word (.LgBlacksmithYarnMakerArchive_sprites_end - .LgBlacksmithYarnMakerArchive_sprites) / 8
+.LgBlacksmithYarnMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_08755154_sprites_end:
-    .word (.LgUnk_08755154_tiles_end - .LgUnk_08755154_tiles) / 32
-.LgUnk_08755154_tiles:
+.LgBlacksmithYarnMakerArchive_sprites_end:
+    .word (.LgBlacksmithYarnMakerArchive_tiles_end - .LgBlacksmithYarnMakerArchive_tiles) / 32
+.LgBlacksmithYarnMakerArchive_tiles:
 	.incbin "graphics/shared_resource_08755154/full/group_000.4bpp"
-.LgUnk_08755154_tiles_end:
-    .word (.LgUnk_08755154_palettes_end - .LgUnk_08755154_palettes) / 32
-.LgUnk_08755154_palettes:
+.LgBlacksmithYarnMakerArchive_tiles_end:
+    .word (.LgBlacksmithYarnMakerArchive_palettes_end - .LgBlacksmithYarnMakerArchive_palettes) / 32
+.LgBlacksmithYarnMakerArchive_palettes:
 	.incbin "graphics/shared_resource_08755154/full/group_000.gbapal"
-.LgUnk_08755154_palettes_end:
-    .word (.LgUnk_08755154_sixth_end - .LgUnk_08755154_sixth) / 8
-.LgUnk_08755154_sixth:
-.LgUnk_08755154_sixth_end:
-    .word (.LgUnk_08755154_entries_end - .LgUnk_08755154_entries) / 4
-.LgUnk_08755154_entries:
+.LgBlacksmithYarnMakerArchive_palettes_end:
+    .word (.LgBlacksmithYarnMakerArchive_sixth_end - .LgBlacksmithYarnMakerArchive_sixth) / 8
+.LgBlacksmithYarnMakerArchive_sixth:
+.LgBlacksmithYarnMakerArchive_sixth_end:
+    .word (.LgBlacksmithYarnMakerArchive_entries_end - .LgBlacksmithYarnMakerArchive_entries) / 4
+.LgBlacksmithYarnMakerArchive_entries:
     .hword 0, 0
-.LgUnk_08755154_entries_end:
+.LgBlacksmithYarnMakerArchive_entries_end:
 	.global gTownMapNonWinterBaseTilemap
 gTownMapNonWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"
@@ -27215,35 +27215,35 @@ gSharedSceneBackgroundLayer1Tilemap:
 gSharedSceneBackgroundLayer0Tilemap:
 	.incbin "graphics/ui/scene_08077810/shared/layer_0.tilemap.lz"
 
-	.global gUnk_0874EE38
-gUnk_0874EE38:
-    .word (.LgUnk_0874EE38_selections_end - .LgUnk_0874EE38_selections) / 4
-.LgUnk_0874EE38_selections:
+	.global gBlacksmithCheeseMakerArchive
+gBlacksmithCheeseMakerArchive:
+    .word (.LgBlacksmithCheeseMakerArchive_selections_end - .LgBlacksmithCheeseMakerArchive_selections) / 4
+.LgBlacksmithCheeseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_0874EE38_selections_end:
-    .word (.LgUnk_0874EE38_groups_end - .LgUnk_0874EE38_groups) / 16
-.LgUnk_0874EE38_groups:
+.LgBlacksmithCheeseMakerArchive_selections_end:
+    .word (.LgBlacksmithCheeseMakerArchive_groups_end - .LgBlacksmithCheeseMakerArchive_groups) / 16
+.LgBlacksmithCheeseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_0874EE38_groups_end:
-    .word (.LgUnk_0874EE38_sprites_end - .LgUnk_0874EE38_sprites) / 8
-.LgUnk_0874EE38_sprites:
+.LgBlacksmithCheeseMakerArchive_groups_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sprites_end - .LgBlacksmithCheeseMakerArchive_sprites) / 8
+.LgBlacksmithCheeseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_0874EE38_sprites_end:
-    .word (.LgUnk_0874EE38_tiles_end - .LgUnk_0874EE38_tiles) / 32
-.LgUnk_0874EE38_tiles:
+.LgBlacksmithCheeseMakerArchive_sprites_end:
+    .word (.LgBlacksmithCheeseMakerArchive_tiles_end - .LgBlacksmithCheeseMakerArchive_tiles) / 32
+.LgBlacksmithCheeseMakerArchive_tiles:
 	    .incbin "graphics/shared_resource_0874ee38/full/group_000.4bpp"
-.LgUnk_0874EE38_tiles_end:
-    .word (.LgUnk_0874EE38_palettes_end - .LgUnk_0874EE38_palettes) / 32
-.LgUnk_0874EE38_palettes:
+.LgBlacksmithCheeseMakerArchive_tiles_end:
+    .word (.LgBlacksmithCheeseMakerArchive_palettes_end - .LgBlacksmithCheeseMakerArchive_palettes) / 32
+.LgBlacksmithCheeseMakerArchive_palettes:
 	    .incbin "graphics/shared_resource_0874ee38/full/group_000.gbapal"
-.LgUnk_0874EE38_palettes_end:
-    .word (.LgUnk_0874EE38_sixth_end - .LgUnk_0874EE38_sixth) / 8
-.LgUnk_0874EE38_sixth:
-.LgUnk_0874EE38_sixth_end:
-    .word (.LgUnk_0874EE38_entries_end - .LgUnk_0874EE38_entries) / 4
-.LgUnk_0874EE38_entries:
+.LgBlacksmithCheeseMakerArchive_palettes_end:
+    .word (.LgBlacksmithCheeseMakerArchive_sixth_end - .LgBlacksmithCheeseMakerArchive_sixth) / 8
+.LgBlacksmithCheeseMakerArchive_sixth:
+.LgBlacksmithCheeseMakerArchive_sixth_end:
+    .word (.LgBlacksmithCheeseMakerArchive_entries_end - .LgBlacksmithCheeseMakerArchive_entries) / 4
+.LgBlacksmithCheeseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_0874EE38_entries_end:
+.LgBlacksmithCheeseMakerArchive_entries_end:
 	.global gUiSceneBackgroundLayer0Tilemap
 gUiSceneBackgroundLayer0Tilemap:
 	.incbin "graphics/ui/scene_080a2ba4/shared/layer_0.tilemap.lz"
@@ -27273,8 +27273,8 @@ gUnk_0874F2EC:
 gUnk_0874F34C:
 	.include "graphics/regional_resource_0874f34c/archive.inc"
 
-	.global gUnk_087506E0
-gUnk_087506E0:
+	.global gCalendarMarkerIndexedResourceArchive
+gCalendarMarkerIndexedResourceArchive:
 	.include "graphics/shared_resource_087506e0/archive.inc"
 
 	.global gUnk_08750C4C
@@ -27399,60 +27399,60 @@ gUnk_08751E6C:
 	.global gUnk_08751EEC
 gUnk_08751EEC:
 	.incbin "graphics/ui/animal_festival/shared/icon_09.gbapal"
-	.global gUnk_08751F0C
-gUnk_08751F0C:
+	.global gRecordsMinigameTask00Tiles
+gRecordsMinigameTask00Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_00.4bpp"
 
-	.global gUnk_08751F8C
-gUnk_08751F8C:
+	.global gRecordsMinigameTask00Palette
+gRecordsMinigameTask00Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_00.gbapal"
 
-	.global gUnk_08751FAC
-gUnk_08751FAC:
+	.global gRecordsMinigameTask01Tiles
+gRecordsMinigameTask01Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_01.4bpp"
 
-	.global gUnk_0875202C
-gUnk_0875202C:
+	.global gRecordsMinigameTask01Palette
+gRecordsMinigameTask01Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_01.gbapal"
 
-	.global gUnk_0875204C
-gUnk_0875204C:
+	.global gRecordsMinigameTask02Tiles
+gRecordsMinigameTask02Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_02.4bpp"
 
-	.global gUnk_087520CC
-gUnk_087520CC:
+	.global gRecordsMinigameTask02Palette
+gRecordsMinigameTask02Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_02.gbapal"
 
-	.global gUnk_087520EC
-gUnk_087520EC:
+	.global gRecordsMinigameTask03Tiles
+gRecordsMinigameTask03Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_03.4bpp"
 
-	.global gUnk_0875216C
-gUnk_0875216C:
+	.global gRecordsMinigameTask03Palette
+gRecordsMinigameTask03Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_03.gbapal"
 
-	.global gUnk_0875218C
-gUnk_0875218C:
+	.global gRecordsMinigameTask04Tiles
+gRecordsMinigameTask04Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_04.4bpp"
 
-	.global gUnk_0875220C
-gUnk_0875220C:
+	.global gRecordsMinigameTask04Palette
+gRecordsMinigameTask04Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_04.gbapal"
 
-	.global gUnk_0875222C
-gUnk_0875222C:
+	.global gRecordsMinigameTask05Tiles
+gRecordsMinigameTask05Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_05.4bpp"
 
-	.global gUnk_087522AC
-gUnk_087522AC:
+	.global gRecordsMinigameTask05Palette
+gRecordsMinigameTask05Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_05.gbapal"
 
-	.global gUnk_087522CC
-gUnk_087522CC:
+	.global gRecordsMinigameTask06Tiles
+gRecordsMinigameTask06Tiles:
 	.incbin "graphics/ui/records_minigame/shared/task_06.4bpp"
 
-	.global gUnk_0875234C
-gUnk_0875234C:
+	.global gRecordsMinigameTask06Palette
+gRecordsMinigameTask06Palette:
 	.incbin "graphics/ui/records_minigame/shared/task_06.gbapal"
 
 	.global gUnk_0875236C
@@ -27628,70 +27628,70 @@ gUnk_0875348C:
 	.global gUnk_0875350C
 gUnk_0875350C:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_19.gbapal"
-	.global gUnk_0875352C
-gUnk_0875352C:
-    .word (.LgUnk_0875352C_selections_end - .LgUnk_0875352C_selections) / 4
-.LgUnk_0875352C_selections:
+	.global gBlacksmithMayonnaiseMakerArchive
+gBlacksmithMayonnaiseMakerArchive:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_selections_end - .LgBlacksmithMayonnaiseMakerArchive_selections) / 4
+.LgBlacksmithMayonnaiseMakerArchive_selections:
     .hword 1, 0
-.LgUnk_0875352C_selections_end:
-    .word (.LgUnk_0875352C_groups_end - .LgUnk_0875352C_groups) / 16
-.LgUnk_0875352C_groups:
+.LgBlacksmithMayonnaiseMakerArchive_selections_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_groups_end - .LgBlacksmithMayonnaiseMakerArchive_groups) / 16
+.LgBlacksmithMayonnaiseMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_0875352C_groups_end:
-    .word (.LgUnk_0875352C_sprites_end - .LgUnk_0875352C_sprites) / 8
-.LgUnk_0875352C_sprites:
+.LgBlacksmithMayonnaiseMakerArchive_groups_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sprites_end - .LgBlacksmithMayonnaiseMakerArchive_sprites) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_0875352C_sprites_end:
-    .word (.LgUnk_0875352C_tiles_end - .LgUnk_0875352C_tiles) / 32
-.LgUnk_0875352C_tiles:
+.LgBlacksmithMayonnaiseMakerArchive_sprites_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_tiles_end - .LgBlacksmithMayonnaiseMakerArchive_tiles) / 32
+.LgBlacksmithMayonnaiseMakerArchive_tiles:
 	    .incbin "graphics/shared_resource_0875352c/full/group_000.4bpp"
-.LgUnk_0875352C_tiles_end:
-    .word (.LgUnk_0875352C_palettes_end - .LgUnk_0875352C_palettes) / 32
-.LgUnk_0875352C_palettes:
+.LgBlacksmithMayonnaiseMakerArchive_tiles_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_palettes_end - .LgBlacksmithMayonnaiseMakerArchive_palettes) / 32
+.LgBlacksmithMayonnaiseMakerArchive_palettes:
 	    .incbin "graphics/shared_resource_0875352c/full/group_000.gbapal"
-.LgUnk_0875352C_palettes_end:
-    .word (.LgUnk_0875352C_sixth_end - .LgUnk_0875352C_sixth) / 8
-.LgUnk_0875352C_sixth:
-.LgUnk_0875352C_sixth_end:
-    .word (.LgUnk_0875352C_entries_end - .LgUnk_0875352C_entries) / 4
-.LgUnk_0875352C_entries:
+.LgBlacksmithMayonnaiseMakerArchive_palettes_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_sixth_end - .LgBlacksmithMayonnaiseMakerArchive_sixth) / 8
+.LgBlacksmithMayonnaiseMakerArchive_sixth:
+.LgBlacksmithMayonnaiseMakerArchive_sixth_end:
+    .word (.LgBlacksmithMayonnaiseMakerArchive_entries_end - .LgBlacksmithMayonnaiseMakerArchive_entries) / 4
+.LgBlacksmithMayonnaiseMakerArchive_entries:
     .hword 0, 0
-.LgUnk_0875352C_entries_end:
-	.global gUnk_08753608
-gUnk_08753608:
-    .word (.LgUnk_08753608_selections_end - .LgUnk_08753608_selections) / 4
-.LgUnk_08753608_selections:
+.LgBlacksmithMayonnaiseMakerArchive_entries_end:
+	.global gSpecialMerchantRecordPlayerArchive
+gSpecialMerchantRecordPlayerArchive:
+    .word (.LgSpecialMerchantRecordPlayerArchive_selections_end - .LgSpecialMerchantRecordPlayerArchive_selections) / 4
+.LgSpecialMerchantRecordPlayerArchive_selections:
     .hword 1, 0
-.LgUnk_08753608_selections_end:
-    .word (.LgUnk_08753608_groups_end - .LgUnk_08753608_groups) / 16
-.LgUnk_08753608_groups:
+.LgSpecialMerchantRecordPlayerArchive_selections_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_groups_end - .LgSpecialMerchantRecordPlayerArchive_groups) / 16
+.LgSpecialMerchantRecordPlayerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_08753608_groups_end:
-    .word (.LgUnk_08753608_sprites_end - .LgUnk_08753608_sprites) / 8
-.LgUnk_08753608_sprites:
+.LgSpecialMerchantRecordPlayerArchive_groups_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sprites_end - .LgSpecialMerchantRecordPlayerArchive_sprites) / 8
+.LgSpecialMerchantRecordPlayerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_08753608_sprites_end:
-    .word (.LgUnk_08753608_tiles_end - .LgUnk_08753608_tiles) / 32
-.LgUnk_08753608_tiles:
+.LgSpecialMerchantRecordPlayerArchive_sprites_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_tiles_end - .LgSpecialMerchantRecordPlayerArchive_tiles) / 32
+.LgSpecialMerchantRecordPlayerArchive_tiles:
 	    .incbin "graphics/shared_resource_08753608/full/group_000.4bpp"
-.LgUnk_08753608_tiles_end:
-    .word (.LgUnk_08753608_palettes_end - .LgUnk_08753608_palettes) / 32
-.LgUnk_08753608_palettes:
+.LgSpecialMerchantRecordPlayerArchive_tiles_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_palettes_end - .LgSpecialMerchantRecordPlayerArchive_palettes) / 32
+.LgSpecialMerchantRecordPlayerArchive_palettes:
 	    .incbin "graphics/shared_resource_08753608/full/group_000.gbapal"
-.LgUnk_08753608_palettes_end:
-    .word (.LgUnk_08753608_sixth_end - .LgUnk_08753608_sixth) / 8
-.LgUnk_08753608_sixth:
-.LgUnk_08753608_sixth_end:
-    .word (.LgUnk_08753608_entries_end - .LgUnk_08753608_entries) / 4
-.LgUnk_08753608_entries:
+.LgSpecialMerchantRecordPlayerArchive_palettes_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_sixth_end - .LgSpecialMerchantRecordPlayerArchive_sixth) / 8
+.LgSpecialMerchantRecordPlayerArchive_sixth:
+.LgSpecialMerchantRecordPlayerArchive_sixth_end:
+    .word (.LgSpecialMerchantRecordPlayerArchive_entries_end - .LgSpecialMerchantRecordPlayerArchive_entries) / 4
+.LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
-.LgUnk_08753608_entries_end:
+.LgSpecialMerchantRecordPlayerArchive_entries_end:
 	.global gUnk_087536E4
 gUnk_087536E4:
 	.include "graphics/shared_resource_087536e4/archive.inc"
 
-	.global gUnk_087537D0
-gUnk_087537D0:
+	.global gFarmStatusMapIndexedResourceArchive
+gFarmStatusMapIndexedResourceArchive:
     .include "graphics/ui/farm_status/resource_archive/archive.inc"
 
 	.global gUnk_08754674
@@ -27702,35 +27702,35 @@ gUnk_08754674:
 gUnk_08754C0C:
 	.include "graphics/ui/small_resource_archive/archive.inc"
 
-	.global gUnk_08755154
-gUnk_08755154:
-    .word (.LgUnk_08755154_selections_end - .LgUnk_08755154_selections) / 4
-.LgUnk_08755154_selections:
+	.global gBlacksmithYarnMakerArchive
+gBlacksmithYarnMakerArchive:
+    .word (.LgBlacksmithYarnMakerArchive_selections_end - .LgBlacksmithYarnMakerArchive_selections) / 4
+.LgBlacksmithYarnMakerArchive_selections:
     .hword 1, 0
-.LgUnk_08755154_selections_end:
-    .word (.LgUnk_08755154_groups_end - .LgUnk_08755154_groups) / 16
-.LgUnk_08755154_groups:
+.LgBlacksmithYarnMakerArchive_selections_end:
+    .word (.LgBlacksmithYarnMakerArchive_groups_end - .LgBlacksmithYarnMakerArchive_groups) / 16
+.LgBlacksmithYarnMakerArchive_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_08755154_groups_end:
-    .word (.LgUnk_08755154_sprites_end - .LgUnk_08755154_sprites) / 8
-.LgUnk_08755154_sprites:
+.LgBlacksmithYarnMakerArchive_groups_end:
+    .word (.LgBlacksmithYarnMakerArchive_sprites_end - .LgBlacksmithYarnMakerArchive_sprites) / 8
+.LgBlacksmithYarnMakerArchive_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_08755154_sprites_end:
-    .word (.LgUnk_08755154_tiles_end - .LgUnk_08755154_tiles) / 32
-.LgUnk_08755154_tiles:
+.LgBlacksmithYarnMakerArchive_sprites_end:
+    .word (.LgBlacksmithYarnMakerArchive_tiles_end - .LgBlacksmithYarnMakerArchive_tiles) / 32
+.LgBlacksmithYarnMakerArchive_tiles:
 	.incbin "graphics/shared_resource_08755154/full/group_000.4bpp"
-.LgUnk_08755154_tiles_end:
-    .word (.LgUnk_08755154_palettes_end - .LgUnk_08755154_palettes) / 32
-.LgUnk_08755154_palettes:
+.LgBlacksmithYarnMakerArchive_tiles_end:
+    .word (.LgBlacksmithYarnMakerArchive_palettes_end - .LgBlacksmithYarnMakerArchive_palettes) / 32
+.LgBlacksmithYarnMakerArchive_palettes:
 	.incbin "graphics/shared_resource_08755154/full/group_000.gbapal"
-.LgUnk_08755154_palettes_end:
-    .word (.LgUnk_08755154_sixth_end - .LgUnk_08755154_sixth) / 8
-.LgUnk_08755154_sixth:
-.LgUnk_08755154_sixth_end:
-    .word (.LgUnk_08755154_entries_end - .LgUnk_08755154_entries) / 4
-.LgUnk_08755154_entries:
+.LgBlacksmithYarnMakerArchive_palettes_end:
+    .word (.LgBlacksmithYarnMakerArchive_sixth_end - .LgBlacksmithYarnMakerArchive_sixth) / 8
+.LgBlacksmithYarnMakerArchive_sixth:
+.LgBlacksmithYarnMakerArchive_sixth_end:
+    .word (.LgBlacksmithYarnMakerArchive_entries_end - .LgBlacksmithYarnMakerArchive_entries) / 4
+.LgBlacksmithYarnMakerArchive_entries:
     .hword 0, 0
-.LgUnk_08755154_entries_end:
+.LgBlacksmithYarnMakerArchive_entries_end:
 	.global gTownMapNonWinterBaseTilemap
 gTownMapNonWinterBaseTilemap:
 	.incbin "graphics/ui/seasonal_background/shared/bg_30.tilemap"

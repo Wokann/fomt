@@ -214,37 +214,20 @@ struct RecordsScreenTaskResourcePair
     u8 const *palette;
 };
 
-#if defined(REGION_JP)
-extern u8 const gUnk_084D7EB8[];
-extern u8 const gUnk_084D7F38[];
-extern u8 const gUnk_084D7F58[];
-extern u8 const gUnk_084D7FD8[];
-extern u8 const gUnk_084D7FF8[];
-extern u8 const gUnk_084D8078[];
-extern u8 const gUnk_084D8098[];
-extern u8 const gUnk_084D8118[];
-extern u8 const gUnk_084D8138[];
-extern u8 const gUnk_084D81B8[];
-extern u8 const gUnk_084D81D8[];
-extern u8 const gUnk_084D8258[];
-extern u8 const gUnk_084D8278[];
-extern u8 const gUnk_084D82F8[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern u8 const gUnk_08751F0C[];
-extern u8 const gUnk_08751F8C[];
-extern u8 const gUnk_08751FAC[];
-extern u8 const gUnk_0875202C[];
-extern u8 const gUnk_0875204C[];
-extern u8 const gUnk_087520CC[];
-extern u8 const gUnk_087520EC[];
-extern u8 const gUnk_0875216C[];
-extern u8 const gUnk_0875218C[];
-extern u8 const gUnk_0875220C[];
-extern u8 const gUnk_0875222C[];
-extern u8 const gUnk_087522AC[];
-extern u8 const gUnk_087522CC[];
-extern u8 const gUnk_0875234C[];
-#endif
+extern u8 const gRecordsMinigameTask00Tiles[];
+extern u8 const gRecordsMinigameTask00Palette[];
+extern u8 const gRecordsMinigameTask01Tiles[];
+extern u8 const gRecordsMinigameTask01Palette[];
+extern u8 const gRecordsMinigameTask02Tiles[];
+extern u8 const gRecordsMinigameTask02Palette[];
+extern u8 const gRecordsMinigameTask03Tiles[];
+extern u8 const gRecordsMinigameTask03Palette[];
+extern u8 const gRecordsMinigameTask04Tiles[];
+extern u8 const gRecordsMinigameTask04Palette[];
+extern u8 const gRecordsMinigameTask05Tiles[];
+extern u8 const gRecordsMinigameTask05Palette[];
+extern u8 const gRecordsMinigameTask06Tiles[];
+extern u8 const gRecordsMinigameTask06Palette[];
 
 extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[];
 

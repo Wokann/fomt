@@ -2679,11 +2679,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
       arrow_archive(gUnk_08527094),
       up_arrow(&arrow_archive, 0, 0x100), down_arrow(&arrow_archive, 1, 0x100),
       right_arrow(&arrow_archive, 2, 0x100), left_arrow(&arrow_archive, 3, 0x100),
-#if defined(REGION_JP)
-      marker_archive(gUnk_084D977C)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      marker_archive(gUnk_087537D0)
-#endif
+      marker_archive(gFarmStatusMapIndexedResourceArchive)
 {
     u32 count = arrow_archive.group_descriptor_count;
     for (u32 index = 0; index < count; ++index) {
@@ -3167,11 +3163,7 @@ asm_unified(
     ".Lscalar_6_11: .word __vt_18FarmMapScreenScene\n"
     ".Lscalar_6_12: .word __vt_17FarmMapScreenCore\n"
     ".Lscalar_6_13: .word gUnk_08527094\n"
-#if defined(REGION_JP)
-    ".Lscalar_6_14: .word gUnk_084D977C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lscalar_6_14: .word gUnk_087537D0\n"
-#endif
+    ".Lscalar_6_14: .word gFarmStatusMapIndexedResourceArchive\n"
     ".Lscalar_6_15: .word 0x00001bd8\n"
     ".Lscalar_6_16: .word 0x000003ff\n"
     ".Lscalar_6_17: .word 0x0000219c\n"

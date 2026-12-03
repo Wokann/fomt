@@ -789,7 +789,7 @@ asm_unified(
     "\tmovs r2, #0xce\n"
     "\tlsls r2, r2, #1\n"
     "\tadds r6, r7, r2\n"
-    "\tldr r1, .Ljp_08078A04 @ =gUnk_084D977C\n"
+    "\tldr r1, .Ljp_08078A04 @ =gFarmStatusMapIndexedResourceArchive\n"
     "\tadds r0, r6, #0\n"
     "\tbl __22IndexedResourceArchivePCUc\n"
     "\tmovs r3, #0xe6\n"
@@ -1115,11 +1115,7 @@ asm_unified(
     ".Ljp_080789F8: .word __vt_14TownMapUiScene\n"
     ".Ljp_080789FC: .word __vt_13TownMapUiCore\n"
     ".Ljp_08078A00: .word gUiHandCursorArchive\n"
-#if defined(REGION_JP)
-    ".Ljp_08078A04: .word gUnk_084D977C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Ljp_08078A04: .word gUnk_087537D0\n"
-#endif
+    ".Ljp_08078A04: .word gFarmStatusMapIndexedResourceArchive\n"
     ".Ljp_08078A08: .word gTownMapResourceIds\n"
     ".Ljp_08078A0C: .word gText_TownMap_PlayerFarmNameSuffix\n"
     ".Ljp_08078A10: .word gText_TownMap_PlayerFarmDescription\n"

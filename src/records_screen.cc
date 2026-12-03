@@ -18227,23 +18227,13 @@ extern "C" void AppendRecordsScreenMinigameSpriteRow(RecordsScreenPage * page, i
 // sixteen-colour BGR555 palette.  The physical resource order remains in ROM
 // order; this table is the runtime presentation order.
 RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[] = {
-#if defined(REGION_JP)
-    { gUnk_084D7EB8, gUnk_084D7F38 },
-    { gUnk_084D7FF8, gUnk_084D8078 },
-    { gUnk_084D8098, gUnk_084D8118 },
-    { gUnk_084D8138, gUnk_084D81B8 },
-    { gUnk_084D81D8, gUnk_084D8258 },
-    { gUnk_084D8278, gUnk_084D82F8 },
-    { gUnk_084D7F58, gUnk_084D7FD8 },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    { gUnk_08751F0C, gUnk_08751F8C },
-    { gUnk_0875204C, gUnk_087520CC },
-    { gUnk_087520EC, gUnk_0875216C },
-    { gUnk_0875218C, gUnk_0875220C },
-    { gUnk_0875222C, gUnk_087522AC },
-    { gUnk_087522CC, gUnk_0875234C },
-    { gUnk_08751FAC, gUnk_0875202C },
-#endif
+    { gRecordsMinigameTask00Tiles, gRecordsMinigameTask00Palette },
+    { gRecordsMinigameTask02Tiles, gRecordsMinigameTask02Palette },
+    { gRecordsMinigameTask03Tiles, gRecordsMinigameTask03Palette },
+    { gRecordsMinigameTask04Tiles, gRecordsMinigameTask04Palette },
+    { gRecordsMinigameTask05Tiles, gRecordsMinigameTask05Palette },
+    { gRecordsMinigameTask06Tiles, gRecordsMinigameTask06Palette },
+    { gRecordsMinigameTask01Tiles, gRecordsMinigameTask01Palette },
 };
 
 // Original runtime emission remains to be recovered.

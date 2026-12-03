@@ -61,16 +61,16 @@ as a shared payload.
 | `gUnk_08740908` | `0x4C6A70` | `0x740908` | `0x740964` | `0x4C7D7C` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08740908/` |
 | `gUnk_087409E4` | `0x4C6B4C` | `0x7409E4` | `0x740A40` | `0x4C7E58` | `0x1010` | 1, 3, 18, 120, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087409e4/` |
 | `gIntroSceneSmallIndexedArchive` | `0x4D4CC4` | `0x74E530` | `0x74E58C` | `0x4D599C` | `0x118` | 1, 3, 3, 4, 1, 0 | 4 | linked from indexed PNG, no baserom input or post-link patch: `graphics/intro_scene/small_indexed_archive/shared/` |
-| `gUnk_0874EE38` | `0x4D5354` | `0x74EE38` | `0x74EE94` | `0x4D62A4` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0874ee38/` |
+| `gBlacksmithCheeseMakerArchive` | `0x4D5354` | `0x74EE38` | `0x74EE94` | `0x4D62A4` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0874ee38/` |
 | `gUnk_0874F34C` | `0x4D5868` | `0x74F34C` | `0x74F3A8` | `0x4D67B8` | `0x1444` | 22, 22, 7, 140, 3, 0 | 22 | source-owned direct link, common selectors/palettes/index and regional descriptors/OAM/tiles: `graphics/regional_resource_0874f34c/` |
-| `gUnk_087506E0` | `0x4D668C` | `0x7506E0` | `0x75073C` | `0x4D7BFC` | `0x56C` | 4, 4, 10, 36, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087506e0/` |
-| `gUnk_0875352C` | `0x4D94D8` | `0x75352C` | `0x753588` | `0x4DAA48` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0875352c/` |
-| `gUnk_08753608` | `0x4D95B4` | `0x753608` | `0x753664` | `0x4DAB24` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08753608/` |
+| `gCalendarMarkerIndexedResourceArchive` | `0x4D668C` | `0x7506E0` | `0x75073C` | `0x4D7BFC` | `0x56C` | 4, 4, 10, 36, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087506e0/` |
+| `gBlacksmithMayonnaiseMakerArchive` | `0x4D94D8` | `0x75352C` | `0x753588` | `0x4DAA48` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_0875352c/` |
+| `gSpecialMerchantRecordPlayerArchive` | `0x4D95B4` | `0x753608` | `0x753664` | `0x4DAB24` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08753608/` |
 | `gUnk_087536E4` | `0x4D9690` | `0x7536E4` | `0x753740` | `0x4DAC00` | `0xEC` | 2, 4, 3, 2, 1, 0 | 4 | native PNG + assembly tables, directly linked: `graphics/shared_resource_087536e4/` |
-| `gUnk_087537D0` | `0x4D977C` | `0x7537D0` | `0x75382C` | `0x4DACEC` | `0xEA4` | 20, 40, 11, 73, 13, 0 | 40 | source-owned direct link, four-region shared: `graphics/ui/farm_status/resource_archive/` |
+| `gFarmStatusMapIndexedResourceArchive` | `0x4D977C` | `0x7537D0` | `0x75382C` | `0x4DACEC` | `0xEA4` | 20, 40, 11, 73, 13, 0 | 40 | source-owned direct link, four-region shared: `graphics/ui/farm_status/resource_archive/` |
 | `gUnk_08754674` | `0x4DA620` | `0x754674` | `0x7546D0` | `0x4DBB90` | `0x598` | 1, 3, 3, 40, 1, 0 | 4 | source-owned native PNG/PAL and tables, directly linked: `graphics/ui/cooking_resource_archive/` |
 | `gUnk_08754C0C` | `0x4DABB8` | `0x754C0C` | `0x754C68` | `0x4DC128` | `0x548` | 2, 4, 2, 36, 2, 0 | 5 | rebuild, four-region shared: `graphics/ui/small_resource_archive/` |
-| `gUnk_08755154` | `0x4DB100` | `0x755154` | `0x7551B0` | `0x4DC670` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08755154/` |
+| `gBlacksmithYarnMakerArchive` | `0x4DB100` | `0x755154` | `0x7551B0` | `0x4DC670` | `0xDC` | 1, 1, 1, 4, 1, 0 | 1 | linked from indexed PNG, no baserom input or post-link patch: `graphics/shared_resource_08755154/` |
 | `gUnk_0875B444` | `0x4E07CC` | `0x75B444` | `0x75B4A0` | `0x4E2960` | `0x3D4` | 6, 6, 1, 24, 1, 0 | 6 | source-owned direct link, JP/overseas assets: `graphics/regional_resource_0875b444/` |
 
 Generated records: 51 (42 rebuilt shared, 9 rebuilt regional, 0 unmanaged but four-region identical, 0 regionally different).
