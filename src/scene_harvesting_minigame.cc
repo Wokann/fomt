@@ -1,3 +1,4 @@
+#include <iterator>
 #include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
@@ -7606,193 +7607,63 @@ void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
     }
 }
 
-asm_unified(
-    "thumb_func_start SelectHarvestingSpriteAnimation\n"
-    "SelectHarvestingSpriteAnimation:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r4, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_0030\n"
-    "cmp r0, #3\n"
-    "beq .Lharvesting_17_00a8\n"
-    "ldr r2, .Lharvesting_17_0028\n"
-    "ldr r3, .Lharvesting_17_002c\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2, #6]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_0028: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_002c: .word 0x614\n"
-    ".Lharvesting_17_0030:\n"
-    "ldr r1, .Lharvesting_17_004c\n"
-    "adds r0, r4, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_0058\n"
-    "ldr r2, .Lharvesting_17_0050\n"
-    "ldr r3, .Lharvesting_17_0054\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_004c: .word 0x612\n"
-    ".Lharvesting_17_0050: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_0054: .word 0x614\n"
-    ".Lharvesting_17_0058:\n"
-    "ldr r1, .Lharvesting_17_0074\n"
-    "adds r0, r4, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_0080\n"
-    "ldr r2, .Lharvesting_17_0078\n"
-    "ldr r3, .Lharvesting_17_007c\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2, #4]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_0074: .word 0x611\n"
-    ".Lharvesting_17_0078: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_007c: .word 0x614\n"
-    ".Lharvesting_17_0080:\n"
-    "ldr r2, .Lharvesting_17_009c\n"
-    "ldr r1, .Lharvesting_17_00a0\n"
-    "adds r0, r4, r1\n"
-    "ldrb r1, [r0]\n"
-    "lsls r1, r1, #2\n"
-    "ldr r3, .Lharvesting_17_00a4\n"
-    "adds r0, r4, r3\n"
-    "ldr r0, [r0]\n"
-    "adds r0, #3\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #1\n"
-    "adds r1, r1, r2\n"
-    "b .Lharvesting_17_015e\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_009c: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_00a0: .word 0x609\n"
-    ".Lharvesting_17_00a4: .word 0x5ac\n"
-    ".Lharvesting_17_00a8:\n"
-    "ldr r3, .Lharvesting_17_00c8\n"
-    "adds r0, r4, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_00d4\n"
-    "cmp r0, #1\n"
-    "beq .Lharvesting_17_00f8\n"
-    "ldr r2, .Lharvesting_17_00cc\n"
-    "ldr r1, .Lharvesting_17_00d0\n"
-    "adds r0, r4, r1\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2, #6]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_00c8: .word 0x5a4\n"
-    ".Lharvesting_17_00cc: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_00d0: .word 0x614\n"
-    ".Lharvesting_17_00d4:\n"
-    "ldr r2, .Lharvesting_17_00f0\n"
-    "ldr r3, .Lharvesting_17_00f4\n"
-    "adds r0, r4, r3\n"
-    "ldrb r1, [r0]\n"
-    "lsls r1, r1, #2\n"
-    "subs r3, #0x5d\n"
-    "adds r0, r4, r3\n"
-    "ldr r0, [r0]\n"
-    "adds r0, #3\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #1\n"
-    "adds r1, r1, r2\n"
-    "b .Lharvesting_17_015e\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_00f0: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_00f4: .word 0x609\n"
-    ".Lharvesting_17_00f8:\n"
-    "ldr r3, .Lharvesting_17_0118\n"
-    "adds r1, r4, r3\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_0124\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r2, .Lharvesting_17_011c\n"
-    "ldr r1, .Lharvesting_17_0120\n"
-    "adds r0, r4, r1\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2, #6]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_0118: .word 0x60f\n"
-    ".Lharvesting_17_011c: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_0120: .word 0x614\n"
-    ".Lharvesting_17_0124:\n"
-    "ldr r2, .Lharvesting_17_0140\n"
-    "adds r0, r4, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lharvesting_17_014c\n"
-    "ldr r2, .Lharvesting_17_0144\n"
-    "ldr r3, .Lharvesting_17_0148\n"
-    "adds r0, r4, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r1, r0\n"
-    "ldrh r2, [r2]\n"
-    "adds r0, r0, r2\n"
-    "b .Lharvesting_17_016c\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_0140: .word 0x60a\n"
-    ".Lharvesting_17_0144: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_0148: .word 0x614\n"
-    ".Lharvesting_17_014c:\n"
-    "bl rand\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x1f\n"
-    "ldr r0, .Lharvesting_17_0178\n"
-    "adds r1, #1\n"
-    "lsls r1, r1, #1\n"
-    "adds r1, r1, r0\n"
-    ".Lharvesting_17_015e:\n"
-    "ldr r2, .Lharvesting_17_017c\n"
-    "adds r0, r4, r2\n"
-    "ldr r2, [r0]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r2, r0\n"
-    "ldrh r1, [r1]\n"
-    "adds r0, r0, r1\n"
-    ".Lharvesting_17_016c:\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lharvesting_17_0178: .word gHarvestingSpriteAnimationOffsets\n"
-    ".Lharvesting_17_017c: .word 0x614\n"
-    "\n"
-);
+enum {
+    HARVEST_SPRITE_ANIMATION_STRIDE = 84,
+    HARVEST_ANIMATION_SUCCESS = 0,
+    HARVEST_ANIMATION_ALTERNATE_FIRST = 1,
+    HARVEST_ANIMATION_FATIGUE = 2,
+    HARVEST_ANIMATION_ACTION_FIRST = 3,
+    HARVEST_ANIMATION_ACTION_STAGES = 4,
+};
+
+extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & core)
+{
+    switch (core.phase) {
+    case 0: {
+        if (core.instruction_success_animation != 0)
+            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
+                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        if (core.instruction_fatigue_animation != 0)
+            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_FATIGUE]
+                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        u16 const * offset = gHarvestingSpriteAnimationOffsets;
+        i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
+        i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
+        std::advance(offset, row + column);
+        return *offset + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+    }
+    case 3:
+        switch (core.activity_state) {
+        case 0: {
+            u16 const * offset = gHarvestingSpriteAnimationOffsets;
+            i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
+            i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
+            std::advance(offset, row + column);
+            return *offset + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        }
+        case 1: {
+            if (core.force_idle_animation != 0) {
+                core.force_idle_animation = 0;
+                return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+                    + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+            }
+            if (core.harvest_succeeded != 0)
+                return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
+                    + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+            u32 alternate = static_cast<u16>(rand()) >> 15;
+            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ALTERNATE_FIRST + alternate]
+                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        }
+        default:
+            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        }
+    default:
+        return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+            + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+    }
+}
+
 
 extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * core)
 {
