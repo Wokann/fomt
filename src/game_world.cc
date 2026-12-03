@@ -657,7 +657,7 @@ asm_unified(
 GameSceneWorld::~GameSceneWorld()
 {
     if (dog_ball_removal_pending != 0) {
-        func_0800ED2C(save->farmer);
+        save->farmer.ClearDogBallOwnership();
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
             FindWorldExitSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
@@ -707,7 +707,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
     if (dog_ball_removal_pending != 0) {
         dog_ball_removal_pending = 0;
         RemoveEntity(ENTITY_BALL);
-        func_0800ED2C(save->farmer);
+        save->farmer.ClearDogBallOwnership();
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
             FindWorldUpdateSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
@@ -5751,7 +5751,7 @@ asm_unified(
     "    ldr r0, [r4]\n"
     "    ldr r1, .L0801AD64\n"
     "    adds r0, r0, r1\n"
-    "    bl func_0800E940\n"
+    "    bl HasDogBall__C6Farmer\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    bne .L0801ACE0\n"
@@ -5826,7 +5826,7 @@ asm_unified(
     "    ldr r0, [r7]\n"
     "    ldr r1, .L0801ADC4\n"
     "    adds r0, r0, r1\n"
-    "    bl func_0800E934\n"
+    "    bl HasShippingBasket__C6Farmer\n"
     "    lsls r0, r0, #0x18\n"
     "    cmp r0, #0\n"
     "    bne .L0801AD8A\n"
@@ -10634,7 +10634,7 @@ asm_unified(
     "    ldr r0, [r0]\n"
     "    ldr r1, .LworldActorFarmerOffset\n"
     "    adds r0, r0, r1\n"
-    "    bl func_0800ED2C\n"
+    "    bl ClearDogBallOwnership__6Farmer\n"
     "    .Lauto_0801E3C4:\n"
     "    ldr r2, [sp, #0x48]\n"
     "    adds r2, #1\n"
@@ -11565,7 +11565,7 @@ asm_unified(
     "    ldr r0, [r0]\n"
     "    ldr r1, .Lraw_game_state_9728_8\n"
     "    adds r0, r0, r1\n"
-    "    bl func_0800ED2C\n"
+    "    bl ClearDogBallOwnership__6Farmer\n"
     ".L0801E630:\n"
     "    ldr r2, [sp, #0x48]\n"
     "    adds r2, #1\n"

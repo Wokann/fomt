@@ -44,6 +44,11 @@ struct Farmer
     char const * GetSpouseNickname() const;
     GameDate GetBirthday() const;
     Tool GetUpgradedTool(Tool tool) const;
+    bool HasShippingBasket() const;
+    bool HasDogBall() const;
+    void MarkShippingBasketOwned();
+    void MarkDogBallOwned();
+    void ClearDogBallOwnership();
     u32 GetStepCount() const;
     void RecordPedometerStep();
     // The limit is twelve encoded bytes, not twelve Unicode characters.
@@ -56,8 +61,8 @@ struct Farmer
     ToolLevel unk_2C[6]; /* tool level */
     u32 num_power_berries : 4;
     bool unk_44_04 : 1; /* ate_mysterious_berry? */
-    bool unk_44_05 : 1;
-    bool unk_44_06 : 1;
+    bool owns_shipping_basket : 1;
+    bool owns_dog_ball : 1;
     u32 stamina : 8;
     u32 unk_44_0F : 8; /* fatigue? */
     u32 unk_44_17 : 8;
@@ -82,8 +87,6 @@ EC unsigned int func_0800E51C(Farmer const & self);
 EC unsigned int func_0800E530(Farmer const & self);
 EC bool func_0800E53C(Farmer const & self);
 EC Farmer::ToolLevel const & func_0800E548(Farmer const & self, unsigned int idx);
-EC bool func_0800E934(Farmer const & self);
-EC bool func_0800E940(Farmer const & self);
 EC unsigned int func_0800E94C(Farmer const & self);
 EC unsigned int func_0800E970(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
@@ -103,9 +106,6 @@ EC unsigned int func_0800EB3C(Farmer & self);
 EC unsigned int func_0800EBC4(Farmer & self);
 EC unsigned int func_0800EC4C(Farmer & self);
 EC unsigned int func_0800ECB0(Farmer & self);
-EC void func_0800ED14(Farmer & self);
-EC void func_0800ED20(Farmer & self);
-EC void func_0800ED2C(Farmer & self);
 EC void func_0800ED3C(Farmer & self, unsigned int arg_1);
 EC void func_0800ED54(Farmer & self, int arg_1);
 EC bool func_0800EE2C(Farmer & self);

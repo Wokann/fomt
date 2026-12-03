@@ -1216,8 +1216,8 @@ void RucksackMenuCore::DiscardItem(i32 selection)
         {
             Article article = this->held_item->GetArticle();
 
-            if (article.GetId() == 0x35)
-                func_0800ED2C(this->save->farmer);
+            if (article.GetId() == ITEM_ARTICLE_BALL)
+                this->save->farmer.ClearDogBallOwnership();
         }
 
         ClearHeldItem(this->held_item);
@@ -1232,8 +1232,8 @@ void RucksackMenuCore::DiscardItem(i32 selection)
         {
             Article article = item.GetArticle();
 
-            if (article.GetId() == 0x35)
-                func_0800ED2C(this->save->farmer);
+            if (article.GetId() == ITEM_ARTICLE_BALL)
+                this->save->farmer.ClearDogBallOwnership();
         }
 
         ClearSpriteMenuCellIcon(this->right_panel.value,

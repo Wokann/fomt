@@ -6,8 +6,8 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       location(Location(2, 0, 0), 0),
       num_power_berries(0),
       unk_44_04(0),
-      unk_44_05(0),
-      unk_44_06(0),
+      owns_shipping_basket(0),
+      owns_dog_ball(0),
       stamina(150),
       unk_44_0F(0),
       unk_44_17(0),
@@ -187,14 +187,14 @@ ActorLocation Farmer::GetLocation() const
     return location;
 }
 
-EC bool func_0800E934(Farmer const & self)
+bool Farmer::HasShippingBasket() const
 {
-    return self.unk_44_05;
+    return owns_shipping_basket;
 }
 
-EC bool func_0800E940(Farmer const & self)
+bool Farmer::HasDogBall() const
 {
-    return self.unk_44_06;
+    return owns_dog_ball;
 }
 
 EC unsigned int func_0800E94C(Farmer const & self)
@@ -412,19 +412,19 @@ EC unsigned int func_0800ECB0(Farmer & self)
     return num_cycles;
 }
 
-EC void func_0800ED14(Farmer & self)
+void Farmer::MarkShippingBasketOwned()
 {
-    self.unk_44_05 = true;
+    owns_shipping_basket = true;
 }
 
-EC void func_0800ED20(Farmer & self)
+void Farmer::MarkDogBallOwned()
 {
-    self.unk_44_06 = true;
+    owns_dog_ball = true;
 }
 
-EC void func_0800ED2C(Farmer & self)
+void Farmer::ClearDogBallOwnership()
 {
-    self.unk_44_06 = false;
+    owns_dog_ball = false;
 }
 
 EC void func_0800ED3C(Farmer & self, unsigned int arg_1)

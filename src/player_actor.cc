@@ -7879,7 +7879,7 @@ void PlayerActor::ClearHeldItem()
     if (!IsHeldItemEmpty(&held)) {
         if (held.GetKind() == HeldItem::KIND_ARTICLE
             && held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
-            func_0800ED2C(*farmer);
+            farmer->ClearDogBallOwnership();
         ::ClearHeldItem(&farmer->held_item);
         HideHeldGraphic();
     }
@@ -17810,7 +17810,7 @@ asm_unified(
     "    cmp r0, #0x35\n"
     "    bne .LPlayerAction_2F11C\n"
     "    ldr r0, [r7, #0x38]\n"
-    "    bl func_0800ED2C\n"
+    "    bl ClearDogBallOwnership__6Farmer\n"
     ".LPlayerAction_2F11C:\n"
     "    mov r1, sl\n"
     "    ldr r0, [r1, #0x38]\n"
@@ -18531,7 +18531,7 @@ asm_unified(
     "    bne .LPlayerAction_2F6F8\n"
     "    mov r3, sl\n"
     "    ldr r0, [r3, #0x38]\n"
-    "    bl func_0800ED2C\n"
+    "    bl ClearDogBallOwnership__6Farmer\n"
     ".LPlayerAction_2F6F8:\n"
     "    mov r0, sl\n"
     "    bl HideHeldGraphic__11PlayerActor\n"

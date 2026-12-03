@@ -5129,11 +5129,11 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
         && !save->event_state.fall_festival_horse_race_player_entry_selected)
         AddFarmMapActor(this, *horse, 4);
 
-    if (func_0800E934(player)
+    if (player.HasShippingBasket()
         && (IsHeldItemEmpty(&player.held_item) || player.held_item.GetKind() != HeldItem::KIND_BASKET))
         AddFarmMapLocation(this, save->more_items.GetLocation(), 3);
 
-    if (func_0800E940(player)
+    if (player.HasDogBall()
         && (IsHeldItemEmpty(&player.held_item)
             || player.held_item.GetKind() != HeldItem::KIND_ARTICLE
             || player.held_item.GetArticle().GetId() != ITEM_ARTICLE_BALL)
@@ -5464,7 +5464,7 @@ asm_unified(
     "    bl AddLocationMarker__17FarmMapScreenCoreUiiiUi\n"
     ".Lscalar_6_6:\n"
     "    mov r0, r8\n"
-    "    bl func_0800E934\n"
+    "    bl HasShippingBasket__C6Farmer\n"
     "    lsls r0, r0, #24\n"
     "    cmp r0, #0\n"
     "    beq .Lscalar_6_8\n"
@@ -5512,7 +5512,7 @@ asm_unified(
     "    bl AddLocationMarker__17FarmMapScreenCoreUiiiUi\n"
     ".Lscalar_6_8:\n"
     "    mov r0, r8\n"
-    "    bl func_0800E940\n"
+    "    bl HasDogBall__C6Farmer\n"
     "    lsls r0, r0, #24\n"
     "    cmp r0, #0\n"
     "    beq .Lscalar_6_23\n"
