@@ -351,8 +351,8 @@ gPortraitIndexedResourceArchive:
     .global gActorIndexedResourceArchive
 gActorIndexedResourceArchive:
     .include "graphics/sprites/actor_archive/archive.inc"
-    .global gUnk_083ED1BC
-gUnk_083ED1BC:
+    .global gWorldMapSpriteArchive
+gWorldMapSpriteArchive:
     .include "graphics/small_companion_archive/archive.inc"
     .global gCommonIndexedResourceArchive
 gCommonIndexedResourceArchive:
@@ -6489,8 +6489,8 @@ gUnk_FarmHouseVisualResource_014:
     .global gUnk_FarmHouseVisualResource_017
 gUnk_FarmHouseVisualResource_017:
     .incbin "graphics/farm_house_visual/shared/palettes/palette_02_buffer_1.gbapal"
-    .global gUnk_08479108
-gUnk_08479108:
+    .global gWorldBeachHouseSpriteArchive
+gWorldBeachHouseSpriteArchive:
     .include "graphics/shared_resource_086f2fac/archive.inc"
     .global gUnk_FieldRenderResource_114
 gUnk_FieldRenderResource_114:
@@ -7728,8 +7728,8 @@ gUnk_FarmHouseTilePatchResource_017:
     .byte 0x08, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .byte 0x80, 0x00, 0x00, 0x00
 .LFarmHouseTilePatchResource_017_frames_end:
-    .global gUnk_08480BDC
-gUnk_08480BDC:
+    .global gWorldFireplaceSpriteArchive
+gWorldFireplaceSpriteArchive:
     .include "graphics/shared_resource_086faa80/archive.inc"
     .global gUiScene080B55D0MainTilesLz
 gUiScene080B55D0MainTilesLz:
@@ -8118,27 +8118,27 @@ gCharacterEmotionBubbleArchive:
     .global gMainMenuSpriteResourceArchive
 gMainMenuSpriteResourceArchive:
     .include "graphics/ui/menu_resource_archive/archive.inc"
-    .global gUnk_084A4E14
-gUnk_084A4E14:
+    .global gWorldRainSpriteArchive
+gWorldRainSpriteArchive:
 	.include "graphics/shared_resource_0871ecac/archive.inc"
-    .global gUnk_084A4F3C
-gUnk_084A4F3C:
+    .global gWorldSnowSpriteArchive
+gWorldSnowSpriteArchive:
 	.include "graphics/shared_resource_0871edd4/archive.inc"
 
-    .global gUnk_084A5068
-gUnk_084A5068:
+    .global gWorldTelevisionProgramArchive
+gWorldTelevisionProgramArchive:
     .include "graphics/large_resource_archive/archive.inc"
-    .global gUnk_084ABF08
-gUnk_084ABF08:
+    .global gEventScrollingSpriteArchive
+gEventScrollingSpriteArchive:
     .include "graphics/shared_resource_08725da0/archive.inc"
-    .global gUnk_084ACE34
-gUnk_084ACE34:
+    .global gMoonViewingSpriteArchive
+gMoonViewingSpriteArchive:
     .include "graphics/shared_resource_08726ccc/archive.inc"
-    .global gUnk_084AD4D0
-gUnk_084AD4D0:
+    .global gEventStarSparkleSpriteArchive
+gEventStarSparkleSpriteArchive:
     .include "graphics/shared_resource_08727368/archive.inc"
-    .global gUnk_084ADBDC
-gUnk_084ADBDC:
+    .global gNewYearSunriseSpriteArchive
+gNewYearSunriseSpriteArchive:
     .include "graphics/shared_resource_08727a74/archive.inc"
 
     @ Native UI archive records, each labeled at byte zero for relocations.
@@ -9470,8 +9470,8 @@ gPortraitIndexedResourceArchive:
 	.global gActorIndexedResourceArchive
 gActorIndexedResourceArchive:
     .include "graphics/sprites/actor_archive/archive.inc"
-	.global gUnk_08667060
-gUnk_08667060:
+	.global gWorldMapSpriteArchive
+gWorldMapSpriteArchive:
     .include "graphics/small_companion_archive/archive.inc"
 	.global gCommonIndexedResourceArchive
 gCommonIndexedResourceArchive:
@@ -15675,8 +15675,8 @@ gUnk_FarmHouseVisualResource_014:
 	.global gUnk_FarmHouseVisualResource_017
 gUnk_FarmHouseVisualResource_017:
 	.incbin "graphics/farm_house_visual/shared/palettes/palette_02_buffer_1.gbapal"
-	.global gUnk_086F2FAC
-gUnk_086F2FAC:
+	.global gWorldBeachHouseSpriteArchive
+gWorldBeachHouseSpriteArchive:
     .include "graphics/shared_resource_086f2fac/archive.inc"
 	.global gUnk_FieldRenderResource_114
 gUnk_FieldRenderResource_114:
@@ -16907,8 +16907,8 @@ gUnk_FarmHouseTilePatchResource_017:
 	.byte 0x08, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x80, 0x00, 0x00, 0x00
 .LFarmHouseTilePatchResource_017_frames_end:
-	.global gUnk_086FAA80
-gUnk_086FAA80:
+	.global gWorldFireplaceSpriteArchive
+gWorldFireplaceSpriteArchive:
 	.include "graphics/shared_resource_086faa80/archive.inc"
 	.global gUnk_MapDataResource_014
 gUnk_MapDataResource_014:
@@ -17302,27 +17302,27 @@ gCharacterEmotionBubbleArchive:
 	.global gMainMenuSpriteResourceArchive
 gMainMenuSpriteResourceArchive:
 	.include "graphics/ui/menu_resource_archive/archive.inc"
-	.global gUnk_0871ECAC
-gUnk_0871ECAC:
+	.global gWorldRainSpriteArchive
+gWorldRainSpriteArchive:
 	.include "graphics/shared_resource_0871ecac/archive.inc"
-	.global gUnk_0871EDD4
-gUnk_0871EDD4:
+	.global gWorldSnowSpriteArchive
+gWorldSnowSpriteArchive:
 	.include "graphics/shared_resource_0871edd4/archive.inc"
 
-	.global gUnk_0871EF00
-gUnk_0871EF00:
+	.global gWorldTelevisionProgramArchive
+gWorldTelevisionProgramArchive:
 	.include "graphics/large_resource_archive/archive.inc"
-	.global gUnk_08725DA0
-gUnk_08725DA0:
+	.global gEventScrollingSpriteArchive
+gEventScrollingSpriteArchive:
 	.include "graphics/shared_resource_08725da0/archive.inc"
-	.global gUnk_08726CCC
-gUnk_08726CCC:
+	.global gMoonViewingSpriteArchive
+gMoonViewingSpriteArchive:
 	.include "graphics/shared_resource_08726ccc/archive.inc"
-	.global gUnk_08727368
-gUnk_08727368:
+	.global gEventStarSparkleSpriteArchive
+gEventStarSparkleSpriteArchive:
 	.include "graphics/shared_resource_08727368/archive.inc"
-	.global gUnk_08727A74
-gUnk_08727A74:
+	.global gNewYearSunriseSpriteArchive
+gNewYearSunriseSpriteArchive:
 	.include "graphics/shared_resource_08727a74/archive.inc"
 	.global gUiHandCursorArchive
 gUiHandCursorArchive:
@@ -18977,7 +18977,7 @@ gActorIndexedResourceArchive:
     .include "graphics/sprites/actor_archive/archive.inc"
 	.endif
 
-	non_de_asset_label gUnk_08667060
+	non_de_asset_label gWorldMapSpriteArchive
     .include "graphics/small_companion_archive/archive.inc"
 
 	.global gCommonIndexedResourceArchive
@@ -25104,7 +25104,7 @@ gUnk_FarmHouseVisualResource_014:
 gUnk_FarmHouseVisualResource_017:
 	    .incbin "graphics/farm_house_visual/shared/palettes/palette_02_buffer_1.gbapal"
 
-	non_de_asset_label gUnk_086F2FAC
+	non_de_asset_label gWorldBeachHouseSpriteArchive
     .include "graphics/shared_resource_086f2fac/archive.inc"
     .global gUnk_FieldRenderResource_114
 gUnk_FieldRenderResource_114:
@@ -26343,7 +26343,7 @@ gUnk_FarmHouseTilePatchResource_017:
 	    .byte 0x80, 0x00, 0x00, 0x00
 .LFarmHouseTilePatchResource_017_frames_end:
 
-	non_de_asset_label gUnk_086FAA80
+	non_de_asset_label gWorldFireplaceSpriteArchive
 	.include "graphics/shared_resource_086faa80/archive.inc"
 
 	non_de_asset_label gUiScene080B55D0MainTilesLz
@@ -26749,25 +26749,25 @@ gCharacterEmotionBubbleArchive:
 	non_de_asset_label gMainMenuSpriteResourceArchive
 	.include "graphics/ui/menu_resource_archive/archive.inc"
 
-	non_de_asset_label gUnk_0871ECAC
+	non_de_asset_label gWorldRainSpriteArchive
 	.include "graphics/shared_resource_0871ecac/archive.inc"
 
-	non_de_asset_label gUnk_0871EDD4
+	non_de_asset_label gWorldSnowSpriteArchive
 	.include "graphics/shared_resource_0871edd4/archive.inc"
 
-	non_de_asset_label gUnk_0871EF00
+	non_de_asset_label gWorldTelevisionProgramArchive
 	.include "graphics/large_resource_archive/archive.inc"
 
-	non_de_asset_label gUnk_08725DA0
+	non_de_asset_label gEventScrollingSpriteArchive
 	.include "graphics/shared_resource_08725da0/archive.inc"
 
-	non_de_asset_label gUnk_08726CCC
+	non_de_asset_label gMoonViewingSpriteArchive
 	.include "graphics/shared_resource_08726ccc/archive.inc"
 
-	non_de_asset_label gUnk_08727368
+	non_de_asset_label gEventStarSparkleSpriteArchive
 	.include "graphics/shared_resource_08727368/archive.inc"
 
-	non_de_asset_label gUnk_08727A74
+	non_de_asset_label gNewYearSunriseSpriteArchive
 	.include "graphics/shared_resource_08727a74/archive.inc"
 
 	.global gUiHandCursorArchive

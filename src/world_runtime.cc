@@ -13,33 +13,17 @@ inline WorldItemLandingGraphic::WorldItemLandingGraphic()
 GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
     : map(source), unk_194(0), actor_archive(gActorIndexedResourceArchive),
       unk_DE0(gCommonIndexedResourceArchive),
-#if defined(REGION_JP)
-      unk_E10(gUnk_084A5068),
-      unk_E40(gUnk_08480BDC),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      unk_E10(gUnk_0871EF00),
-      unk_E40(gUnk_086FAA80),
-#endif
+      unk_E10(gWorldTelevisionProgramArchive),
+      unk_E40(gWorldFireplaceSpriteArchive),
       unk_E70(gCharacterEmotionBubbleArchive),
-#if defined(REGION_JP)
-      snow_archive(gUnk_084A4F3C),
-      rain_archive(gUnk_084A4E14),
-      unk_F00(gUnk_083ED1BC),
-      unk_F30(gUnk_084ADBDC),
-      unk_F60(gUnk_084ACE34),
-      unk_F90(gUnk_084AD4D0),
-      unk_FC0(gUnk_084ABF08),
-      unk_FF0(gUnk_08479108)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-      snow_archive(gUnk_0871EDD4),
-      rain_archive(gUnk_0871ECAC),
-      unk_F00(gUnk_08667060),
-      unk_F30(gUnk_08727A74),
-      unk_F60(gUnk_08726CCC),
-      unk_F90(gUnk_08727368),
-      unk_FC0(gUnk_08725DA0),
-      unk_FF0(gUnk_086F2FAC)
-#endif
+      snow_archive(gWorldSnowSpriteArchive),
+      rain_archive(gWorldRainSpriteArchive),
+      unk_F00(gWorldMapSpriteArchive),
+      unk_F30(gNewYearSunriseSpriteArchive),
+      unk_F60(gMoonViewingSpriteArchive),
+      unk_F90(gEventStarSparkleSpriteArchive),
+      unk_FC0(gEventScrollingSpriteArchive),
+      unk_FF0(gWorldBeachHouseSpriteArchive)
 {
     std::fill(entities, EntitiesEnd(), static_cast<AEntity *>(nullptr));
 }

@@ -21,19 +21,19 @@ as a shared payload.
 | Label | JP | US | EU | DE | Length | Header counts | Entries | Source status |
 | --- | --- | --- | --- | --- | ---: | --- | ---: | --- |
 | `gUnk_08527094` | `0x2AD1F0` | `0x527094` | `0x5270F0` | `0x2AE130` | `0x1A4` | 4, 8, 7, 4, 1, 0 | 8 | source-owned direct link, four-region shared: `graphics/shared_resource_08527094/` |
-| `gUnk_08667060` | `0x3ED1BC` | `0x667060` | `0x6670BC` | `0x3EE0FC` | `0x840` | 3, 16, 3, 52, 2, 0 | 16 | source-owned direct link, four-region shared: `graphics/small_companion_archive/` |
+| `gWorldMapSpriteArchive` | `0x3ED1BC` | `0x667060` | `0x6670BC` | `0x3EE0FC` | `0x840` | 3, 16, 3, 52, 2, 0 | 16 | source-owned direct link, four-region shared: `graphics/small_companion_archive/` |
 | `gCommonIndexedResourceArchive` | `0x3ED9FC` | `0x6678A0` | `0x6678FC` | `0x3EE93C` | `0x12848` | 493, 500, 101, 1624, 342, 0 | 532 | source-owned direct link, four-region shared: `graphics/common_resource_archive/` |
-| `gUnk_086F2FAC` | `0x479108` | `0x6F2FAC` | `0x6F3008` | `0x47A048` | `0x31FC` | 4, 16, 2, 384, 4, 0 | 16 | source-owned direct link, four-region shared: `graphics/shared_resource_086f2fac/` |
-| `gUnk_086FAA80` | `0x480BDC` | `0x6FAA80` | `0x6FAADC` | `0x481B1C` | `0x584` | 3, 9, 1, 36, 1, 0 | 9 | source-owned direct link, four-region shared: `graphics/shared_resource_086faa80/` |
+| `gWorldBeachHouseSpriteArchive` | `0x479108` | `0x6F2FAC` | `0x6F3008` | `0x47A048` | `0x31FC` | 4, 16, 2, 384, 4, 0 | 16 | source-owned direct link, four-region shared: `graphics/shared_resource_086f2fac/` |
+| `gWorldFireplaceSpriteArchive` | `0x480BDC` | `0x6FAA80` | `0x6FAADC` | `0x481B1C` | `0x584` | 3, 9, 1, 36, 1, 0 | 9 | source-owned direct link, four-region shared: `graphics/shared_resource_086faa80/` |
 | `gCharacterEmotionBubbleArchive` | `0x4A3678` | `0x71D51C` | `0x71D578` | `0x4A45B8` | `0x13BC` | 11, 33, 1, 132, 1, 0 | 47 | source-owned direct link, region-local: `graphics/regional_resource_0871d51c/` |
 | `gUnk_0871E7A8` | `0x4A4910` | `0x71E7A8` | `0x71E804` | `0x4A5974` | `0x504` | 8, 8, 1, 32, 1, 0 | 8 | rebuild, four-region shared: `graphics/ui/menu_resource_archive/` |
-| `gUnk_0871ECAC` | `0x4A4E14` | `0x71ECAC` | `0x71ED08` | `0x4A5E78` | `0x128` | 1, 5, 1, 4, 1, 0 | 4 | rebuild, four-region shared: `graphics/shared_resource_0871ecac/` |
-| `gUnk_0871EDD4` | `0x4A4F3C` | `0x71EDD4` | `0x71EE30` | `0x4A5FA0` | `0x12C` | 1, 5, 1, 4, 1, 0 | 5 | rebuild, four-region shared: `graphics/shared_resource_0871edd4/` |
-| `gUnk_0871EF00` | `0x4A5068` | `0x71EF00` | `0x71EF5C` | `0x4A60CC` | `0x6EA0` | 27, 102, 1, 768, 46, 0 | 124 | source-owned direct link, four-region shared: `graphics/large_resource_archive/` |
-| `gUnk_08725DA0` | `0x4ABF08` | `0x725DA0` | `0x725DFC` | `0x4ACF6C` | `0xF2C` | 6, 6, 20, 109, 2, 0 | 6 | source-owned direct link, four-region shared: `graphics/shared_resource_08725da0/` |
-| `gUnk_08726CCC` | `0x4ACE34` | `0x726CCC` | `0x726D28` | `0x4ADE98` | `0x69C` | 1, 1, 9, 48, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_08726ccc/` |
-| `gUnk_08727368` | `0x4AD4D0` | `0x727368` | `0x7273C4` | `0x4AE534` | `0x70C` | 3, 21, 68, 22, 1, 0 | 37 | source-owned direct link, four-region shared: `graphics/shared_resource_08727368/` |
-| `gUnk_08727A74` | `0x4ADBDC` | `0x727A74` | `0x727AD0` | `0x4AEC40` | `0x794` | 1, 1, 36, 49, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_08727a74/` |
+| `gWorldRainSpriteArchive` | `0x4A4E14` | `0x71ECAC` | `0x71ED08` | `0x4A5E78` | `0x128` | 1, 5, 1, 4, 1, 0 | 4 | rebuild, four-region shared: `graphics/shared_resource_0871ecac/` |
+| `gWorldSnowSpriteArchive` | `0x4A4F3C` | `0x71EDD4` | `0x71EE30` | `0x4A5FA0` | `0x12C` | 1, 5, 1, 4, 1, 0 | 5 | rebuild, four-region shared: `graphics/shared_resource_0871edd4/` |
+| `gWorldTelevisionProgramArchive` | `0x4A5068` | `0x71EF00` | `0x71EF5C` | `0x4A60CC` | `0x6EA0` | 27, 102, 1, 768, 46, 0 | 124 | source-owned direct link, four-region shared: `graphics/large_resource_archive/` |
+| `gEventScrollingSpriteArchive` | `0x4ABF08` | `0x725DA0` | `0x725DFC` | `0x4ACF6C` | `0xF2C` | 6, 6, 20, 109, 2, 0 | 6 | source-owned direct link, four-region shared: `graphics/shared_resource_08725da0/` |
+| `gMoonViewingSpriteArchive` | `0x4ACE34` | `0x726CCC` | `0x726D28` | `0x4ADE98` | `0x69C` | 1, 1, 9, 48, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_08726ccc/` |
+| `gEventStarSparkleSpriteArchive` | `0x4AD4D0` | `0x727368` | `0x7273C4` | `0x4AE534` | `0x70C` | 3, 21, 68, 22, 1, 0 | 37 | source-owned direct link, four-region shared: `graphics/shared_resource_08727368/` |
+| `gNewYearSunriseSpriteArchive` | `0x4ADBDC` | `0x727A74` | `0x727AD0` | `0x4AEC40` | `0x794` | 1, 1, 36, 49, 1, 0 | 1 | source-owned direct link, four-region shared: `graphics/shared_resource_08727a74/` |
 | `gUiHandCursorArchive` | `0x4AE370` | `0x728208` | `0x728264` | `0x4AF3D4` | `0x118` | 1, 3, 3, 4, 1, 0 | 4 | source-owned direct link, JP/overseas assets: `graphics/regional_resource_08728208/` |
 | `gUnk_08728320` | `0x4AE488` | `0x728320` | `0x72837C` | `0x4AF4EC` | `0x105C` | 7, 21, 32, 107, 1, 0 | 21 | source-owned direct link, four-region shared: `graphics/shared_resource_08728320/` |
 | `gUnk_0872937C` | `0x4AF4E4` | `0x72937C` | `0x7293D8` | `0x4B0548` | `0xE4` | 1, 3, 1, 3, 1, 0 | 3 | rebuild, four-region shared: `graphics/shared_resource_0872937c/` |

@@ -17630,7 +17630,7 @@ ROM 的逐字节与 SHA-1 比对相同，所有原符号地址不变。每版 8 
 入口调用均有真实符号重定位；全 ROM 未发现指向入口或函数内部的
 地址字节串，也没有真实的外部中途跳入。DE `0x080AC7AC` 的低半字
 模式看似跳向函数内部，但该位置具有 ELF `$d` 数据标记和指向
-`gUnk_08727368` 的 `R_ARM_ABS32` 重定位，实际为资源指针常量
+`gEventStarSparkleSpriteArchive` 的 `R_ARM_ABS32` 重定位，实际为资源指针常量
 `0x084AE534`，不是执行中的分支，原样保留。
 
 既有 `map_data` 分配段及另外 236 个既有对象的字节／重定位签名
@@ -33750,9 +33750,9 @@ JP `func_080AAE48`、`func_080ABDC0` 与 `func_080AC0AC`。所有 JP 调用点�
 引用这些物理入口，不再借用正常区域符号、`.set`/`.thumb_set` 别名或地址补偿。
 
 该块的资源 literal 已拆为原始数据流中的真实 JP 标签：
-`gUnk_083ED1BC`、`gUnk_08479108`、`gUnk_08480BDC`、`gCharacterEmotionBubbleArchive`、
-`gUnk_084A4E14`、`gUnk_084A4F3C`、`gUnk_084A5068`、`gUnk_084ABF08`、
-`gUnk_084ACE34`、`gUnk_084AD4D0` 与 `gUnk_084ADBDC`。这些标签只切分原
+`gWorldMapSpriteArchive`、`gWorldBeachHouseSpriteArchive`、`gWorldFireplaceSpriteArchive`、`gCharacterEmotionBubbleArchive`、
+`gWorldRainSpriteArchive`、`gWorldSnowSpriteArchive`、`gWorldTelevisionProgramArchive`、`gEventScrollingSpriteArchive`、
+`gMoonViewingSpriteArchive`、`gEventStarSparkleSpriteArchive` 与 `gNewYearSunriseSpriteArchive`。这些标签只切分原
 `incbin` 数据边界，数据字节和物理地址均未改变。
 
 此范围还确认了两个实际嵌在既有虚表数据中的四槽子表：JP
@@ -37362,7 +37362,7 @@ ROM 均通过原版 SHA-1。
 
 ## 大型共用 OAM 归档：同一源码在四区原位链接
 
-`gUnk_0871EF00` 的四区完整归档字节一致，包含 768 块原生 4bpp 图块、
+`gWorldTelevisionProgramArchive` 的四区完整归档字节一致，包含 768 块原生 4bpp 图块、
 46 组调色板及原生表。`graphics/large_resource_archive/archive.inc` 只保留
 一份物理表顺序；`full/native.png` 保存图块，三份 `.pal` 按 16＋16＋14
 组连续保存调色板，通用规则生成源码旁 `.4bpp/.gbapal`。汇编在四区的
@@ -37378,7 +37378,7 @@ ROM 均通过原版 SHA-1。
 原有 102 张 `group_*.png` 是 OAM 合成视图，不参与编译。四版完整构建
 及各自原版 SHA-1 比对均通过。
 
-## 共用 OAM 归档 `gUnk_08725DA0`：原生图块与调色板直接链接
+## 共用 OAM 归档 `gEventScrollingSpriteArchive`：原生图块与调色板直接链接
 
 这组归档在四区字节相同，含 109 块原生 4bpp 图块和两组调色板。
 `graphics/shared_resource_08725da0/full/native.png` 按 ROM 顺序保存图块；

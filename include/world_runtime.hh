@@ -148,27 +148,17 @@ private:
 EXTERN_C
 extern u8 const gActorIndexedResourceArchive[];
 extern u8 const gCommonIndexedResourceArchive[];
-extern u8 const gUnk_084A5068[];
-extern u8 const gUnk_0871EF00[];
-extern u8 const gUnk_08480BDC[];
-extern u8 const gUnk_086FAA80[];
+extern u8 const gWorldTelevisionProgramArchive[];
+extern u8 const gWorldFireplaceSpriteArchive[];
 extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gUnk_084A4F3C[];
-extern u8 const gUnk_0871EDD4[];
-extern u8 const gUnk_084A4E14[];
-extern u8 const gUnk_0871ECAC[];
-extern u8 const gUnk_083ED1BC[];
-extern u8 const gUnk_08667060[];
-extern u8 const gUnk_084ADBDC[];
-extern u8 const gUnk_08727A74[];
-extern u8 const gUnk_084ACE34[];
-extern u8 const gUnk_08726CCC[];
-extern u8 const gUnk_084AD4D0[];
-extern u8 const gUnk_08727368[];
-extern u8 const gUnk_084ABF08[];
-extern u8 const gUnk_08725DA0[];
-extern u8 const gUnk_08479108[];
-extern u8 const gUnk_086F2FAC[];
+extern u8 const gWorldSnowSpriteArchive[];
+extern u8 const gWorldRainSpriteArchive[];
+extern u8 const gWorldMapSpriteArchive[];
+extern u8 const gNewYearSunriseSpriteArchive[];
+extern u8 const gMoonViewingSpriteArchive[];
+extern u8 const gEventStarSparkleSpriteArchive[];
+extern u8 const gEventScrollingSpriteArchive[];
+extern u8 const gWorldBeachHouseSpriteArchive[];
 EXTERN_C_END
 
 #endif // WORLD_RUNTIME_HH
