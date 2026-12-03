@@ -5,6 +5,7 @@
 #include "fomt_constants.hh"
 
 #include "scene.hh"
+#include "gotz.hh"
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
@@ -76,15 +77,13 @@ EXTERN_C_END
 #pragma interface "scene_carpenter_shop.hh"
 
 
-// The original directory contains twenty fixed-width construction options.
-// option_id values remain raw until the underlying construction enum is
-// decompiled, while the pointer and cost fields reflect their ROM layout.
+// The catalog includes stock, construction jobs and remodel menu entries.
 struct CarpenterCatalogEntry
 {
     char const * menu_text;
     u32 gold_cost;
     u32 lumber_cost;
-    u32 option_id;
+    Gotz::Construction construction;
     char const * detail_text;
 };
 

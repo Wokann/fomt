@@ -5,7 +5,7 @@
 Gotz::Gotz(ActorLocation const & location)
     : Npc(location)
 {
-    construction = 0;
+    construction = CONSTRUCTION_NONE;
     days_remaining = 0;
     ordered_today = false;
     at_construction_worksite = false;
@@ -18,12 +18,12 @@ u32 Gotz::GetConstruction() const
 
 bool Gotz::IsConstructionComplete() const
 {
-    return construction != 0 && days_remaining == 0;
+    return construction != CONSTRUCTION_NONE && days_remaining == 0;
 }
 
 bool Gotz::IsConstructionOrderedToday() const
 {
-    return construction != 0 && days_remaining != 0 && ordered_today;
+    return construction != CONSTRUCTION_NONE && days_remaining != 0 && ordered_today;
 }
 
 void Gotz::OrderConstruction(u32 type)
@@ -36,7 +36,7 @@ void Gotz::OrderConstruction(u32 type)
 
 void Gotz::FinishConstruction()
 {
-    construction = 0;
+    construction = CONSTRUCTION_NONE;
     at_construction_worksite = false;
 }
 

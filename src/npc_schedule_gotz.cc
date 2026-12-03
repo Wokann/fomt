@@ -14,30 +14,30 @@ extern "C" u32 SelectGotzSchedule(GameStateSaveImage const * context)
 
     u32 weather = save.clock.weather_today;
     Gotz const & carpenter = save.npcs.gotz;
-    if (carpenter.GetConstruction() != 0 && !carpenter.IsConstructionComplete()
+    if (carpenter.GetConstruction() != Gotz::CONSTRUCTION_NONE && !carpenter.IsConstructionComplete()
         && !carpenter.IsConstructionOrderedToday()
         && (weather < WEATHER_TYPHOON || weather > WEATHER_SNOWSTORM)) {
         switch (carpenter.GetConstruction()) {
-        case 0: break;
-        case 1:
+        case Gotz::CONSTRUCTION_NONE: break;
+        case Gotz::CONSTRUCTION_UPGRADE_FARMHOUSE:
             switch (save.farm.farm_house.GetUpgradeLevel()) {
             case FARMHOUSE_UPGRADE_ORIGINAL: return 6;
             case FARMHOUSE_UPGRADE_FIRST_EXTENSION: return 7;
             case FARMHOUSE_UPGRADE_SECOND_EXTENSION: return 13;
             }
             break;
-        case 2: return 8;
-        case 3: return 9;
-        case 4: return 14;
-        case 5:
-        case 6:
-        case 7: return 10;
-        case 8:
-        case 9:
-        case 10: return 11;
-        case 11:
-        case 12:
-        case 13: return 12;
+        case Gotz::CONSTRUCTION_UPGRADE_COOP: return 8;
+        case Gotz::CONSTRUCTION_UPGRADE_BARN: return 9;
+        case Gotz::CONSTRUCTION_BUILD_TOWN_COTTAGE: return 14;
+        case Gotz::CONSTRUCTION_WINDOW_WITH_SHUTTERS:
+        case Gotz::CONSTRUCTION_WINDOW_WITHOUT_SHUTTERS:
+        case Gotz::CONSTRUCTION_ROUND_WINDOW: return 10;
+        case Gotz::CONSTRUCTION_RED_MAILBOX:
+        case Gotz::CONSTRUCTION_BLUE_MAILBOX:
+        case Gotz::CONSTRUCTION_STRANGE_MAILBOX: return 11;
+        case Gotz::CONSTRUCTION_RED_DOGHOUSE:
+        case Gotz::CONSTRUCTION_BLUE_DOGHOUSE:
+        case Gotz::CONSTRUCTION_STRANGE_DOGHOUSE: return 12;
         }
     }
     switch (weekday) {
