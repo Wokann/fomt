@@ -10031,76 +10031,29 @@ EC void DrawFrisbeeDistanceInterface(FrisbeeCore * core)
         core->visible_distance_flags ^= core->distance_flash_mask;
 }
 
-asm_unified(
-    "    thumb_func_start DrawFrisbeeDistance\n"
-    "DrawFrisbeeDistance:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #4\n"
-    "    str r0, [sp]\n"
-    "    adds r5, r1, #0\n"
-    "    mov sl, r2\n"
-    "    mov sb, r3\n"
-    "    ldr r1, [sp, #0x24]\n"
-    "    movs r6, #0x64\n"
-    "    movs r3, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_10062_0\n"
-    "    movs r3, #0xc\n"
-    ".Lraw_code_0803EE94_10062_0:\n"
-    "    movs r0, #8\n"
-    "    cmp r1, #0\n"
-    "    bne .Lraw_code_0803EE94_10062_8\n"
-    "    movs r0, #0x10\n"
-    ".Lraw_code_0803EE94_10062_8:\n"
-    "    mov r8, r3\n"
-    "    adds r7, r0, #0\n"
-    ".Lraw_code_0803EE94_10062_12:\n"
-    "    mov r0, sb\n"
-    "    adds r1, r6, #0\n"
-    "    bl __divsi3\n"
-    "    adds r4, r0, #0\n"
-    "    mov r0, r8\n"
-    "    adds r3, r4, r0\n"
-    "    ldr r0, [sp]\n"
-    "    adds r1, r5, #0\n"
-    "    mov r2, sl\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    adds r5, r5, r7\n"
-    "    adds r0, r4, #0\n"
-    "    muls r0, r6, r0\n"
-    "    mov r1, sb\n"
-    "    subs r1, r1, r0\n"
-    "    mov sb, r1\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xa\n"
-    "    bl __divsi3\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r6, #1\n"
-    "    bne .Lraw_code_0803EE94_10070_0\n"
-    "    ldr r0, [sp]\n"
-    "    adds r1, r5, #0\n"
-    "    mov r3, sl\n"
-    "    adds r2, r3, r7\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0xa\n"
-    "    bl DrawFrisbeeInterfaceSprite\n"
-    "    adds r5, #8\n"
-    ".Lraw_code_0803EE94_10070_0:\n"
-    "    cmp r6, #0\n"
-    "    bgt .Lraw_code_0803EE94_10062_12\n"
-    "    add sp, #4\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-);
+EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 compact)
+{
+    i32 divisor = 100;
+    struct DigitLayout {
+        u32 first_digit;
+        i32 advance;
+    };
+    const DigitLayout layout = { compact ? 12 : 0, compact == 0 ? 16 : 8 };
+    const u32 first_digit = layout.first_digit;
+    const i32 advance = layout.advance;
+
+    do {
+        const i32 digit = distance / divisor;
+        DrawFrisbeeInterfaceSprite(core, x, y, digit + first_digit);
+        x += advance;
+        distance -= digit * divisor;
+        divisor /= 10;
+        if (divisor == 1) {
+            DrawFrisbeeInterfaceSprite(core, x, y + advance, first_digit + 10);
+            x += 8;
+        }
+    } while (divisor > 0);
+}
 
 EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index)
 {
