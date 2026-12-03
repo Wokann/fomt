@@ -194,7 +194,7 @@ The respective native-order PNGs retain 92, 134 and 140 4bpp tiles. One
 the original-order tables and generic graphics products directly, without
 a ROM-template rebuild, post-link patch, or JSON sidecar.
 
-`gUnk_0875B444` has the same six-descriptor native layout in every region, but
+`gMapClockStatusHudSpriteArchive` has the same six-descriptor native layout in every region, but
 JP is byte-distinct while US/EU/DE share one payload. Both source domains use
 the same source-owned table layout and are linked at their original positions.
 

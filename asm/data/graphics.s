@@ -7,28 +7,28 @@
     .global gUiNavigationArrowArchive
 gUiNavigationArrowArchive:
     .include "graphics/shared_resource_08527094/archive.inc"
-    .global gUnk_08527238
-gUnk_08527238:
+    .global gFarmMapBg3TilemapLz
+gFarmMapBg3TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_00.tilemap.lz"
-    .global gUnk_08527348
-gUnk_08527348:
+    .global gFarmMapBg2TilemapLz
+gFarmMapBg2TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_01.tilemap.lz"
-    .global gUnk_08527520
-gUnk_08527520:
+    .global gFarmMapBg1TilemapLz
+gFarmMapBg1TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_02.tilemap.lz"
 
     @ Farm-status screen: the native stream expands to an 8bpp tile grid and
     @ is paired with its 256-colour background palette.  Keep these labels
     @ stable for the common screen code while sourcing their payloads from the
     @ verified editable graphics path.
-    .global gUnk_085275D0
-gUnk_085275D0:
+    .global gFarmMapBackgroundTilesLz
+gFarmMapBackgroundTilesLz:
     .incbin "graphics/ui/farm_status/shared/base_tiles.4bpp.lz"
-    .global gUnk_08529794
-gUnk_08529794:
+    .global gFarmMapBackgroundPalette
+gFarmMapBackgroundPalette:
     .incbin "graphics/ui/farm_status/shared/base_palettes.gbapal"
-    .global gUnk_08529994
-gUnk_08529994:
+    .global gFarmMapDoghouseStyleTiles
+gFarmMapDoghouseStyleTiles:
     .hword (.L08529994_frame_1 - .L08529994_frame_0) / 32
     .hword (.L08529994_frames_end - .L08529994_frame_0) / (.L08529994_frame_1 - .L08529994_frame_0)
 .L08529994_frame_0:
@@ -46,8 +46,8 @@ gFarmMapCoopLevel1PrimaryTilemap:
     .global gFarmMapCoopLevel0PrimaryTilemap
 gFarmMapCoopLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
-    .global gUnk_08529BA8
-gUnk_08529BA8:
+    .global gFarmMapMailboxStyleTiles
+gFarmMapMailboxStyleTiles:
     .hword (.L08529BA8_frame_1 - .L08529BA8_frame_0) / 32
     .hword (.L08529BA8_frames_end - .L08529BA8_frame_0) / (.L08529BA8_frame_1 - .L08529BA8_frame_0)
 .L08529BA8_frame_0:
@@ -65,8 +65,8 @@ gFarmMapHouseLevel1PrimaryTilemap:
     .global gFarmMapHouseLevel0PrimaryTilemap
 gFarmMapHouseLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
-    .global gUnk_08529DA4
-gUnk_08529DA4:
+    .global gFarmMapWindowStyleTiles
+gFarmMapWindowStyleTiles:
     .hword (.L08529DA4_frame_1 - .L08529DA4_frame_0) / 32
     .hword (.L08529DA4_frames_end - .L08529DA4_frame_0) / (.L08529DA4_frame_1 - .L08529DA4_frame_0)
 .L08529DA4_frame_0:
@@ -82,20 +82,20 @@ gFarmMapBarnLevel1PrimaryTilemap:
     .global gFarmMapBarnLevel0PrimaryTilemap
 gFarmMapBarnLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
-    .global gUnk_0852A6D8
-gUnk_0852A6D8:
+    .global gFarmMapWinterBg3TilemapLz
+gFarmMapWinterBg3TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_03.tilemap.lz"
-    .global gUnk_0852A7EC
-gUnk_0852A7EC:
+    .global gFarmMapWinterBg2TilemapLz
+gFarmMapWinterBg2TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_04.tilemap.lz"
-    .global gUnk_0852A9BC
-gUnk_0852A9BC:
+    .global gFarmMapWinterBg1TilemapLz
+gFarmMapWinterBg1TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_05.tilemap.lz"
-    .global gUnk_0852AA6C
-gUnk_0852AA6C:
+    .global gFarmMapWinterBackgroundTilesLz
+gFarmMapWinterBackgroundTilesLz:
     .incbin "graphics/ui/farm_status/winter/shared/winter_tiles.4bpp.lz"
-    .global gUnk_0852CA40
-gUnk_0852CA40:
+    .global gFarmMapWinterBackgroundPalette
+gFarmMapWinterBackgroundPalette:
     .hword 0x03E0, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x6737, 0x6F79, 0x73BA, 0x77BA, 0x7BDB, 0x7FFD, 0x7FFE
@@ -128,8 +128,8 @@ gUnk_0852CA40:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-    .global gUnk_0852CC40
-gUnk_0852CC40:
+    .global gFarmMapWinterDoghouseStyleTiles
+gFarmMapWinterDoghouseStyleTiles:
     .hword (.L0852CC40_frame_1 - .L0852CC40_frame_0) / 32
     .hword (.L0852CC40_frames_end - .L0852CC40_frame_0) / (.L0852CC40_frame_1 - .L0852CC40_frame_0)
 .L0852CC40_frame_0:
@@ -167,8 +167,8 @@ gFarmMapCoopLevel1AlternateTilemap:
     .global gFarmMapCoopLevel0AlternateTilemap
 gFarmMapCoopLevel0AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
-    .global gUnk_0852CE54
-gUnk_0852CE54:
+    .global gFarmMapWinterMailboxStyleTiles
+gFarmMapWinterMailboxStyleTiles:
     .hword (.L0852CE54_frame_1 - .L0852CE54_frame_0) / 32
     .hword (.L0852CE54_frames_end - .L0852CE54_frame_0) / (.L0852CE54_frame_1 - .L0852CE54_frame_0)
 .L0852CE54_frame_0:
@@ -197,8 +197,8 @@ gFarmMapHouseLevel1AlternateTilemap:
     .global gFarmMapHouseLevel0AlternateTilemap
 gFarmMapHouseLevel0AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
-    .global gUnk_0852D050
-gUnk_0852D050:
+    .global gFarmMapWinterWindowStyleTiles
+gFarmMapWinterWindowStyleTiles:
     .hword (.L0852D050_frame_1 - .L0852D050_frame_0) / 32
     .hword (.L0852D050_frames_end - .L0852D050_frame_0) / (.L0852D050_frame_1 - .L0852D050_frame_0)
 .L0852D050_frame_0:
@@ -9097,8 +9097,8 @@ gTownMapTownCottageWinterTilemap:
 gMapClockStatusGlyphTiles:
     .incbin "graphics/ui/clock_font/jp/glyph_indices.4bpp"
 
-    .global gUnk_0875B444
-gUnk_0875B444:
+    .global gMapClockStatusHudSpriteArchive
+gMapClockStatusHudSpriteArchive:
     .include "graphics/regional_resource_0875b444/archive.inc"
 
     @ Shared UI resource payloads.  These direct labels let the ui_state
@@ -9131,23 +9131,23 @@ gUnk_UiSharedResourceData_001:
 	.global gUiNavigationArrowArchive
 gUiNavigationArrowArchive:
 	.include "graphics/shared_resource_08527094/archive.inc"
-	.global gUnk_08527238
-gUnk_08527238:
+	.global gFarmMapBg3TilemapLz
+gFarmMapBg3TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_00.tilemap.lz"
-	.global gUnk_08527348
-gUnk_08527348:
+	.global gFarmMapBg2TilemapLz
+gFarmMapBg2TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_01.tilemap.lz"
-	.global gUnk_08527520
-gUnk_08527520:
+	.global gFarmMapBg1TilemapLz
+gFarmMapBg1TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_02.tilemap.lz"
-	.global gUnk_085275D0
-gUnk_085275D0:
+	.global gFarmMapBackgroundTilesLz
+gFarmMapBackgroundTilesLz:
 	.incbin "graphics/ui/farm_status/shared/base_tiles.4bpp.lz"
-	.global gUnk_08529794
-gUnk_08529794:
+	.global gFarmMapBackgroundPalette
+gFarmMapBackgroundPalette:
 	.incbin "graphics/ui/farm_status/shared/base_palettes.gbapal"
-	.global gUnk_08529994
-gUnk_08529994:
+	.global gFarmMapDoghouseStyleTiles
+gFarmMapDoghouseStyleTiles:
     .hword (.L08529994_frame_1 - .L08529994_frame_0) / 32
     .hword (.L08529994_frames_end - .L08529994_frame_0) / (.L08529994_frame_1 - .L08529994_frame_0)
 .L08529994_frame_0:
@@ -9162,8 +9162,8 @@ gFarmMapCoopLevel1PrimaryTilemap:
 	.global gFarmMapCoopLevel0PrimaryTilemap
 gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
-	.global gUnk_08529BA8
-gUnk_08529BA8:
+	.global gFarmMapMailboxStyleTiles
+gFarmMapMailboxStyleTiles:
     .hword (.L08529BA8_frame_1 - .L08529BA8_frame_0) / 32
     .hword (.L08529BA8_frames_end - .L08529BA8_frame_0) / (.L08529BA8_frame_1 - .L08529BA8_frame_0)
 .L08529BA8_frame_0:
@@ -9181,8 +9181,8 @@ gFarmMapHouseLevel1PrimaryTilemap:
 	.global gFarmMapHouseLevel0PrimaryTilemap
 gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
-	.global gUnk_08529DA4
-gUnk_08529DA4:
+	.global gFarmMapWindowStyleTiles
+gFarmMapWindowStyleTiles:
     .hword (.L08529DA4_frame_1 - .L08529DA4_frame_0) / 32
     .hword (.L08529DA4_frames_end - .L08529DA4_frame_0) / (.L08529DA4_frame_1 - .L08529DA4_frame_0)
 .L08529DA4_frame_0:
@@ -9198,20 +9198,20 @@ gFarmMapBarnLevel1PrimaryTilemap:
 	.global gFarmMapBarnLevel0PrimaryTilemap
 gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
-	.global gUnk_0852A6D8
-gUnk_0852A6D8:
+	.global gFarmMapWinterBg3TilemapLz
+gFarmMapWinterBg3TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_03.tilemap.lz"
-	.global gUnk_0852A7EC
-gUnk_0852A7EC:
+	.global gFarmMapWinterBg2TilemapLz
+gFarmMapWinterBg2TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_04.tilemap.lz"
-	.global gUnk_0852A9BC
-gUnk_0852A9BC:
+	.global gFarmMapWinterBg1TilemapLz
+gFarmMapWinterBg1TilemapLz:
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_05.tilemap.lz"
-	.global gUnk_0852AA6C
-gUnk_0852AA6C:
+	.global gFarmMapWinterBackgroundTilesLz
+gFarmMapWinterBackgroundTilesLz:
 	.incbin "graphics/ui/farm_status/winter/shared/winter_tiles.4bpp.lz"
-	.global gUnk_0852CA40
-gUnk_0852CA40:
+	.global gFarmMapWinterBackgroundPalette
+gFarmMapWinterBackgroundPalette:
     .hword 0x03E0, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x6737, 0x6F79, 0x73BA, 0x77BA, 0x7BDB, 0x7FFD, 0x7FFE
@@ -9244,8 +9244,8 @@ gUnk_0852CA40:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	.global gUnk_0852CC40
-gUnk_0852CC40:
+	.global gFarmMapWinterDoghouseStyleTiles
+gFarmMapWinterDoghouseStyleTiles:
     .hword (.L0852CC40_frame_1 - .L0852CC40_frame_0) / 32
     .hword (.L0852CC40_frames_end - .L0852CC40_frame_0) / (.L0852CC40_frame_1 - .L0852CC40_frame_0)
 .L0852CC40_frame_0:
@@ -9283,8 +9283,8 @@ gFarmMapCoopLevel1AlternateTilemap:
 	.global gFarmMapCoopLevel0AlternateTilemap
 gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
-	.global gUnk_0852CE54
-gUnk_0852CE54:
+	.global gFarmMapWinterMailboxStyleTiles
+gFarmMapWinterMailboxStyleTiles:
     .hword (.L0852CE54_frame_1 - .L0852CE54_frame_0) / 32
     .hword (.L0852CE54_frames_end - .L0852CE54_frame_0) / (.L0852CE54_frame_1 - .L0852CE54_frame_0)
 .L0852CE54_frame_0:
@@ -9313,8 +9313,8 @@ gFarmMapHouseLevel1AlternateTilemap:
 	.global gFarmMapHouseLevel0AlternateTilemap
 gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
-	.global gUnk_0852D050
-gUnk_0852D050:
+	.global gFarmMapWinterWindowStyleTiles
+gFarmMapWinterWindowStyleTiles:
     .hword (.L0852D050_frame_1 - .L0852D050_frame_0) / 32
     .hword (.L0852D050_frames_end - .L0852D050_frame_0) / (.L0852D050_frame_1 - .L0852D050_frame_0)
 .L0852D050_frame_0:
@@ -18281,8 +18281,8 @@ gTownMapTownCottageWinterTilemap:
 gMapClockStatusGlyphTiles:
 	.incbin "graphics/ui/clock_font/de/glyph_indices.4bpp"
 	.incbin "graphics/ui/clock_font/shared/tail.bin"
-	.global gUnk_0875B444
-gUnk_0875B444:
+	.global gMapClockStatusHudSpriteArchive
+gMapClockStatusHudSpriteArchive:
     .include "graphics/regional_resource_0875b444/archive.inc"
 	.global gUnk_UiSharedResourceData_000
 gUnk_UiSharedResourceData_000:
@@ -18307,29 +18307,29 @@ gUnk_UiSharedResourceData_001:
 gUiNavigationArrowArchive:
     .include "graphics/shared_resource_08527094/archive.inc"
 
-    .global gUnk_08527238
-gUnk_08527238:
+    .global gFarmMapBg3TilemapLz
+gFarmMapBg3TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_00.tilemap.lz"
 
-    .global gUnk_08527348
-gUnk_08527348:
+    .global gFarmMapBg2TilemapLz
+gFarmMapBg2TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_01.tilemap.lz"
 
-    .global gUnk_08527520
-gUnk_08527520:
+    .global gFarmMapBg1TilemapLz
+gFarmMapBg1TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_02.tilemap.lz"
 
-    .global gUnk_085275D0
-gUnk_085275D0:
+    .global gFarmMapBackgroundTilesLz
+gFarmMapBackgroundTilesLz:
     .incbin "graphics/ui/farm_status/shared/base_tiles.4bpp.lz"
 
-    .global gUnk_08529794
-gUnk_08529794:
+    .global gFarmMapBackgroundPalette
+gFarmMapBackgroundPalette:
     .incbin "graphics/ui/farm_status/shared/base_palettes.gbapal"
 
     .ifdef REGION_EU
-	.global gUnk_08529994
-gUnk_08529994:
+	.global gFarmMapDoghouseStyleTiles
+gFarmMapDoghouseStyleTiles:
     .hword (.L08529994_frame_1 - .L08529994_frame_0) / 32
     .hword (.L08529994_frames_end - .L08529994_frame_0) / (.L08529994_frame_1 - .L08529994_frame_0)
 .L08529994_frame_0:
@@ -18344,8 +18344,8 @@ gFarmMapCoopLevel1PrimaryTilemap:
 	.global gFarmMapCoopLevel0PrimaryTilemap
 gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
-	.global gUnk_08529BA8
-gUnk_08529BA8:
+	.global gFarmMapMailboxStyleTiles
+gFarmMapMailboxStyleTiles:
     .hword (.L08529BA8_frame_1 - .L08529BA8_frame_0) / 32
     .hword (.L08529BA8_frames_end - .L08529BA8_frame_0) / (.L08529BA8_frame_1 - .L08529BA8_frame_0)
 .L08529BA8_frame_0:
@@ -18363,8 +18363,8 @@ gFarmMapHouseLevel1PrimaryTilemap:
 	.global gFarmMapHouseLevel0PrimaryTilemap
 gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
-	.global gUnk_08529DA4
-gUnk_08529DA4:
+	.global gFarmMapWindowStyleTiles
+gFarmMapWindowStyleTiles:
     .hword (.L08529DA4_frame_1 - .L08529DA4_frame_0) / 32
     .hword (.L08529DA4_frames_end - .L08529DA4_frame_0) / (.L08529DA4_frame_1 - .L08529DA4_frame_0)
 .L08529DA4_frame_0:
@@ -18380,20 +18380,20 @@ gFarmMapBarnLevel1PrimaryTilemap:
 	.global gFarmMapBarnLevel0PrimaryTilemap
 gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
-	.global gUnk_0852A6D8
-gUnk_0852A6D8:
+	.global gFarmMapWinterBg3TilemapLz
+gFarmMapWinterBg3TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_03.tilemap.lz"
-	.global gUnk_0852A7EC
-gUnk_0852A7EC:
+	.global gFarmMapWinterBg2TilemapLz
+gFarmMapWinterBg2TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_04.tilemap.lz"
-	.global gUnk_0852A9BC
-gUnk_0852A9BC:
+	.global gFarmMapWinterBg1TilemapLz
+gFarmMapWinterBg1TilemapLz:
     .incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_05.tilemap.lz"
-	.global gUnk_0852AA6C
-gUnk_0852AA6C:
+	.global gFarmMapWinterBackgroundTilesLz
+gFarmMapWinterBackgroundTilesLz:
     .incbin "graphics/ui/farm_status/winter/shared/winter_tiles.4bpp.lz"
-	.global gUnk_0852CA40
-gUnk_0852CA40:
+	.global gFarmMapWinterBackgroundPalette
+gFarmMapWinterBackgroundPalette:
     .hword 0x03E0, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x03E0, 0x6737, 0x6F79, 0x73BA
@@ -18427,8 +18427,8 @@ gUnk_0852CA40:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000
-	.global gUnk_0852CC40
-gUnk_0852CC40:
+	.global gFarmMapWinterDoghouseStyleTiles
+gFarmMapWinterDoghouseStyleTiles:
     .hword (.L0852CC40_frame_1 - .L0852CC40_frame_0) / 32
     .hword (.L0852CC40_frames_end - .L0852CC40_frame_0) / (.L0852CC40_frame_1 - .L0852CC40_frame_0)
 .L0852CC40_frame_0:
@@ -18466,8 +18466,8 @@ gFarmMapCoopLevel1AlternateTilemap:
 	.global gFarmMapCoopLevel0AlternateTilemap
 gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
-	.global gUnk_0852CE54
-gUnk_0852CE54:
+	.global gFarmMapWinterMailboxStyleTiles
+gFarmMapWinterMailboxStyleTiles:
     .hword (.L0852CE54_frame_1 - .L0852CE54_frame_0) / 32
     .hword (.L0852CE54_frames_end - .L0852CE54_frame_0) / (.L0852CE54_frame_1 - .L0852CE54_frame_0)
 .L0852CE54_frame_0:
@@ -18496,8 +18496,8 @@ gFarmMapHouseLevel1AlternateTilemap:
 	.global gFarmMapHouseLevel0AlternateTilemap
 gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
-	.global gUnk_0852D050
-gUnk_0852D050:
+	.global gFarmMapWinterWindowStyleTiles
+gFarmMapWinterWindowStyleTiles:
     .hword (.L0852D050_frame_1 - .L0852D050_frame_0) / 32
     .hword (.L0852D050_frames_end - .L0852D050_frame_0) / (.L0852D050_frame_1 - .L0852D050_frame_0)
 .L0852D050_frame_0:
@@ -18649,7 +18649,7 @@ gPortraitIndexedResourceArchive:
     .include "graphics/portraits/shared/archive.inc"
 	.else
 
-	non_de_asset_label gUnk_08529994
+	non_de_asset_label gFarmMapDoghouseStyleTiles
     .hword (.L08529994_frame_1 - .L08529994_frame_0) / 32
     .hword (.L08529994_frames_end - .L08529994_frame_0) / (.L08529994_frame_1 - .L08529994_frame_0)
 .L08529994_frame_0:
@@ -18665,7 +18665,7 @@ gFarmMapCoopLevel1PrimaryTilemap:
 gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
 
-	non_de_asset_label gUnk_08529BA8
+	non_de_asset_label gFarmMapMailboxStyleTiles
     .hword (.L08529BA8_frame_1 - .L08529BA8_frame_0) / 32
     .hword (.L08529BA8_frames_end - .L08529BA8_frame_0) / (.L08529BA8_frame_1 - .L08529BA8_frame_0)
 .L08529BA8_frame_0:
@@ -18684,7 +18684,7 @@ gFarmMapHouseLevel1PrimaryTilemap:
 gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
 
-	non_de_asset_label gUnk_08529DA4
+	non_de_asset_label gFarmMapWindowStyleTiles
     .hword (.L08529DA4_frame_1 - .L08529DA4_frame_0) / 32
     .hword (.L08529DA4_frames_end - .L08529DA4_frame_0) / (.L08529DA4_frame_1 - .L08529DA4_frame_0)
 .L08529DA4_frame_0:
@@ -18701,19 +18701,19 @@ gFarmMapBarnLevel1PrimaryTilemap:
 gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
 
-	non_de_asset_label gUnk_0852A6D8
+	non_de_asset_label gFarmMapWinterBg3TilemapLz
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_03.tilemap.lz"
 
-	non_de_asset_label gUnk_0852A7EC
+	non_de_asset_label gFarmMapWinterBg2TilemapLz
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_04.tilemap.lz"
 
-	non_de_asset_label gUnk_0852A9BC
+	non_de_asset_label gFarmMapWinterBg1TilemapLz
 	.incbin "graphics/ui/farm_status/shared/secondary_tilemaps/secondary_05.tilemap.lz"
 
-	non_de_asset_label gUnk_0852AA6C
+	non_de_asset_label gFarmMapWinterBackgroundTilesLz
 	.incbin "graphics/ui/farm_status/winter/shared/winter_tiles.4bpp.lz"
 
-	non_de_asset_label gUnk_0852CA40
+	non_de_asset_label gFarmMapWinterBackgroundPalette
     .hword 0x03E0, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x03E0, 0x6737, 0x6F79, 0x73BA, 0x77BA, 0x7BDB, 0x7FFD, 0x7FFE
@@ -18747,7 +18747,7 @@ gFarmMapBarnLevel0PrimaryTilemap:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 
-	non_de_asset_label gUnk_0852CC40
+	non_de_asset_label gFarmMapWinterDoghouseStyleTiles
     .hword (.L0852CC40_frame_1 - .L0852CC40_frame_0) / 32
     .hword (.L0852CC40_frames_end - .L0852CC40_frame_0) / (.L0852CC40_frame_1 - .L0852CC40_frame_0)
 .L0852CC40_frame_0:
@@ -18786,7 +18786,7 @@ gFarmMapCoopLevel1AlternateTilemap:
 gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
 
-	non_de_asset_label gUnk_0852CE54
+	non_de_asset_label gFarmMapWinterMailboxStyleTiles
     .hword (.L0852CE54_frame_1 - .L0852CE54_frame_0) / 32
     .hword (.L0852CE54_frames_end - .L0852CE54_frame_0) / (.L0852CE54_frame_1 - .L0852CE54_frame_0)
 .L0852CE54_frame_0:
@@ -18816,7 +18816,7 @@ gFarmMapHouseLevel1AlternateTilemap:
 gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
 
-	non_de_asset_label gUnk_0852D050
+	non_de_asset_label gFarmMapWinterWindowStyleTiles
     .hword (.L0852D050_frame_1 - .L0852D050_frame_0) / 32
     .hword (.L0852D050_frames_end - .L0852D050_frame_0) / (.L0852D050_frame_1 - .L0852D050_frame_0)
 .L0852D050_frame_0:
@@ -27806,8 +27806,8 @@ gMapClockStatusGlyphTiles:
 	.incbin "graphics/ui/clock_font/us_eu/glyph_indices.4bpp"
 	.incbin "graphics/ui/clock_font/shared/tail.bin"
 
-	.global gUnk_0875B444
-gUnk_0875B444:
+	.global gMapClockStatusHudSpriteArchive
+gMapClockStatusHudSpriteArchive:
     .include "graphics/regional_resource_0875b444/archive.inc"
 
 	@ These labels designate the exact payload bytes consumed by the typed

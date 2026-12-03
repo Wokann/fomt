@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`gUnk_0875B444` has one fixed `IndexedResourceArchive` layout in every retail
+`gMapClockStatusHudSpriteArchive` has one fixed `IndexedResourceArchive` layout in every retail
 FoMT region: six selection records, six group descriptors, one BGR555 palette,
 twenty-four 4bpp tiles, and six drawable OAM groups.  The complete JP payload
 is distinct; US, EU, and DE share the other complete payload.  The source

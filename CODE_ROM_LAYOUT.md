@@ -1697,12 +1697,12 @@ JP `gChickenFestivalArenaPaletteBank7`／海外 `gChickenFestivalArenaPaletteBan
 
 | 对象 | JP 范围 | US 范围 | EU 范围 | DE 范围 | 字节 | tile/帧 × 帧数 |
 | --- | --- | --- | --- | --- | ---: | --- |
-| gUnk_08529994 | 0x082AFAF0–0x082AFC74 | 0x08529994–0x08529B18 | 0x085299F0–0x08529B74 | 0x082B0A30–0x082B0BB4 | 388 | 4 × 3 |
-| gUnk_08529BA8 | 0x082AFD04–0x082AFDC8 | 0x08529BA8–0x08529C6C | 0x08529C04–0x08529CC8 | 0x082B0C44–0x082B0D08 | 196 | 2 × 3 |
-| gUnk_08529DA4 | 0x082AFF00–0x082B0744 | 0x08529DA4–0x0852A5E8 | 0x08529E00–0x0852A644 | 0x082B0E40–0x082B1684 | 2116 | 22 × 3 |
-| gUnk_0852CC40 | 0x082B2D9C–0x082B2F20 | 0x0852CC40–0x0852CDC4 | 0x0852CC9C–0x0852CE20 | 0x082B3CDC–0x082B3E60 | 388 | 4 × 3 |
-| gUnk_0852CE54 | 0x082B2FB0–0x082B3074 | 0x0852CE54–0x0852CF18 | 0x0852CEB0–0x0852CF74 | 0x082B3EF0–0x082B3FB4 | 196 | 2 × 3 |
-| gUnk_0852D050 | 0x082B31AC–0x082B39F0 | 0x0852D050–0x0852D894 | 0x0852D0AC–0x0852D8F0 | 0x082B40EC–0x082B4930 | 2116 | 22 × 3 |
+| gFarmMapDoghouseStyleTiles | 0x082AFAF0–0x082AFC74 | 0x08529994–0x08529B18 | 0x085299F0–0x08529B74 | 0x082B0A30–0x082B0BB4 | 388 | 4 × 3 |
+| gFarmMapMailboxStyleTiles | 0x082AFD04–0x082AFDC8 | 0x08529BA8–0x08529C6C | 0x08529C04–0x08529CC8 | 0x082B0C44–0x082B0D08 | 196 | 2 × 3 |
+| gFarmMapWindowStyleTiles | 0x082AFF00–0x082B0744 | 0x08529DA4–0x0852A5E8 | 0x08529E00–0x0852A644 | 0x082B0E40–0x082B1684 | 2116 | 22 × 3 |
+| gFarmMapWinterDoghouseStyleTiles | 0x082B2D9C–0x082B2F20 | 0x0852CC40–0x0852CDC4 | 0x0852CC9C–0x0852CE20 | 0x082B3CDC–0x082B3E60 | 388 | 4 × 3 |
+| gFarmMapWinterMailboxStyleTiles | 0x082B2FB0–0x082B3074 | 0x0852CE54–0x0852CF18 | 0x0852CEB0–0x0852CF74 | 0x082B3EF0–0x082B3FB4 | 196 | 2 × 3 |
+| gFarmMapWinterWindowStyleTiles | 0x082B31AC–0x082B39F0 | 0x0852D050–0x0852D894 | 0x0852D0AC–0x0852D8F0 | 0x082B40EC–0x082B4930 | 2116 | 22 × 3 |
 | gUnk_FarmHouseTilePatchResource_020 | 0x08462CE0–0x08462DA4 | 0x086DCB84–0x086DCC48 | 0x086DCBE0–0x086DCCA4 | 0x08463C20–0x08463CE4 | 196 | 2 × 3 |
 | gUnk_FarmHouseTilePatchResource_018 | 0x08462E04–0x08463008 | 0x086DCCA8–0x086DCEAC | 0x086DCD04–0x086DCF08 | 0x08463D44–0x08463F48 | 516 | 4 × 4 |
 | gUnk_FarmHouseTilePatchResource_019 | 0x08463008–0x084637EC | 0x086DCEAC–0x086DD690 | 0x086DCF08–0x086DD6EC | 0x08463F48–0x0846472C | 2020 | 21 × 3 |
@@ -15863,7 +15863,7 @@ JP 仅清空时间第 7 槽，海外还清空第 3 槽；DE 的三个固定标�
 存储及 ABI 填充均不擅自补零。
 
 构造器每版两处调用已保持真实符号。JP 原始归档字 `0x084E07CC`
-现在由现有真实符号 `gUnk_0875B444` 引用，四区的归档与字形资源
+现在由现有真实符号 `gMapClockStatusHudSpriteArchive` 引用，四区的归档与字形资源
 仍使用原位标签，不增加别名或重复资源。海外三个看似指向构造器
 内部的字均落在独立构建的 `map_51/layer_4.tilemap.lz` 第 126 字节，
 完整 444 字节压缩产物与 ROM 一致，未误作指针。Mary 载荷检索前排除。
@@ -30683,7 +30683,7 @@ PNG 往返、从 PNG 重新生成的全部二十份压缩流、四区 WSL `-j4`
 农场冬季完整流实际也存在于 JP 的 `0x082B0BC8–0x082B2B9C`，
 先前文档称其“海外独有”不正确。该处 8148 字节原始 `.byte`
 已逐字节核对后改为包含共享生成的 `winter_tiles.4bpp.lz`；
-真实 `gUnk_0852AA6C` 与下一标签 `gUnk_0852CA40` 保持不变，
+真实 `gFarmMapWinterBackgroundTilesLz` 与下一标签 `gFarmMapWinterBackgroundPalette` 保持不变，
 没有引入别名或将标签移向其他地址。四版引用均达到相同资源层级；
 EU 的真实八字节头部／载荷边界仍保留，但读取完整生成余部。
 
@@ -32010,7 +32010,7 @@ ROM 镜像 LMA、启动复制符号及末尾填充也不变。四区 WSL `-j4`
 
 | 源文件 | 实际资源符号 | JP 起点 | US 起点 | EU 起点 | DE 起点 | 源大小 / 压缩大小 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `graphics/ui/farm_status/shared/secondary_tilemaps/secondary_00.tilemap` | `gUnk_08527238` | `0x082AD394` | `0x08527238` | `0x0852729C` | `0x082AE2D4` | 5632 / 272 字节 |
+| `graphics/ui/farm_status/shared/secondary_tilemaps/secondary_00.tilemap` | `gFarmMapBg3TilemapLz` | `0x082AD394` | `0x08527238` | `0x0852729C` | `0x082AE2D4` | 5632 / 272 字节 |
 | `graphics/maps/shared/map_40/layer_5.tilemap` | `gUnk_MapDataResource_246` | `0x08410710` | `0x0868A5B4` | `0x0868A610` | `0x08411650` | 1680 / 136 字节 |
 
 第一份使用 `encode-huff4-lz3 3,8,12 0 --tie=heap`。堆从当前输入的

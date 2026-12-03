@@ -103,7 +103,7 @@ by the retail animation tables.  Every referenced descriptor has a checked-in
 complete PNG source.  The other 46 descriptor slots have no retail animation
 caller and remain preserved native data rather than invented source images.
 
-The Farm Status screen has a separate winter tile stream (`gUnk_0852AA6C` in
+The Farm Status screen has a separate winter tile stream (`gFarmMapWinterBackgroundTilesLz` in
 the overseas layouts). Its US/EU/DE bytes and decoded 4bpp tile data are
 verified identical and now rebuild from one editable tile grid. The selected
 palette is shared only by US/DE; EU has its own archive-wrapped palette

@@ -45,7 +45,7 @@ Every regional entry names the actual compressed-stream start. The adjacent
 from the tile stream.
 The stream is byte-identical at JP 0x2B0BC8, US 0x52AA6C, EU 0x52AAC8,
 and DE 0x2B1B08. JP's original 8148-byte `.byte` block now includes the same
-generated resource at its actual `gUnk_0852AA6C` label. The earlier statement
+generated resource at its actual `gFarmMapWinterBackgroundTilesLz` label. The earlier statement
 that this stream was absent from JP was incorrect.
 
 All fourteen payloads were verified byte-identical in JP, US, EU and DE.
@@ -112,4 +112,4 @@ the complete linked layout and byte content.
 that EU had a different palette behind an eight-byte header was caused by a
 misplaced label: the actual 512-byte palette is identical in all four ROMs.
 Those preview exports are not authoritative build inputs. The corrected
-entry is the shared `gUnk_0852CA40` symbol, with no regional +8 adjustment.
+entry is the shared `gFarmMapWinterBackgroundPalette` symbol, with no regional +8 adjustment.
