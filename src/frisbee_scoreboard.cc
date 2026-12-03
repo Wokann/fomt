@@ -1,5 +1,6 @@
 #include "frisbee_scoreboard.hh"
 #include "game_state.hh"
+#include "new_game_ui.hh"
 
 FrisbeeScoreboardCore::FrisbeeScoreboardCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)),
@@ -1505,54 +1506,41 @@ asm_unified(
     ".L08051D2C: .word 0x00000A74\n"
     "\n"
 #endif
-    "\tthumb_func_start WriteFrisbeeScoreboardGlyphTiles\n"
-    "WriteFrisbeeScoreboardGlyphTiles:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-#if defined(REGION_JP)
-    "\tlsls r3, r3, #2\n"
-#else
-    "\tlsls r3, r3, #1\n"
-#endif
-    "\tmovs r4, #0x83\n"
-    "\tlsls r4, r4, #6\n"
-    "\tadds r6, r3, r4\n"
-    "\tmovs r5, #0\n"
-    "\tlsls r4, r2, #6\n"
-    "\tldr r7, .LscoreboardGlyphLowerRowBase\n"
-    "\tadds r3, r3, r7\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r4, #0xf8\n"
-    "\tadds r4, r1, r4\n"
-    "\tadds r4, r4, r0\n"
-    "\tlsls r2, r2, #6\n"
-    "\tadds r2, #0xb8\n"
-    "\tadds r1, r1, r2\n"
-    "\tadds r1, r1, r0\n"
-    ".LwriteScoreboardGlyphColumn:\n"
-    "\tadds r0, r6, r5\n"
-    "\tstrh r0, [r1]\n"
-    "\tstrh r3, [r4]\n"
-    "\tadds r3, #1\n"
-    "\tadds r4, #2\n"
-    "\tadds r1, #2\n"
-    "\tadds r5, #1\n"
-#if defined(REGION_JP)
-    "\tcmp r5, #1\n"
-#else
-    "\tcmp r5, #0\n"
-#endif
-    "\tble .LwriteScoreboardGlyphColumn\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-#if defined(REGION_JP)
-    ".LscoreboardGlyphLowerRowBase: .word 0x000020C2\n"
-#else
-    ".LscoreboardGlyphLowerRowBase: .word 0x000020C1\n"
-#endif
-    "\n"
 );
+
+extern "C" void WriteFrisbeeScoreboardGlyphTiles(FrisbeeScoreboardCore * core,
+    unsigned x, unsigned y, unsigned glyph)
+{
+    enum {
+        FontPalette = 2 << 12,
+        FontFirstTile = 0xC0,
+        UpperRowBase = FontPalette + FontFirstTile,
+        LowerRowBase = UpperRowBase + UiSpriteGlyphBuffer::TileWidth
+    };
+    u32 tile_offset = glyph * UiSpriteGlyphBuffer::TileCount;
+    u32 upper_tile = UpperRowBase + tile_offset;
+    i32 column = 0;
+
+    enum { TilemapOffset = offsetof(FrisbeeScoreboardCore, tilemap) };
+    size_t const row_bytes = sizeof(core->tilemap[0]);
+    size_t lower_offset = (y + 1) * row_bytes;
+    u32 lower_tile = LowerRowBase + tile_offset;
+    size_t column_offset = x * sizeof(u16);
+    lower_offset += TilemapOffset;
+    uptr storage = reinterpret_cast<uptr>(core);
+    u16 * lower = reinterpret_cast<u16 *>((column_offset + lower_offset) + storage);
+    size_t upper_offset = y * row_bytes + TilemapOffset;
+    u16 * upper = reinterpret_cast<u16 *>((column_offset + upper_offset) + storage);
+
+    do {
+        *upper = upper_tile + column;
+        *lower = lower_tile;
+        ++lower_tile;
+        ++lower;
+        ++upper;
+        ++column;
+    } while (column < UiSpriteGlyphBuffer::TileWidth);
+}
 
 void FrisbeeScoreboardCore::UpdateArrows()
 {
