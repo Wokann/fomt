@@ -3949,55 +3949,19 @@ u16 const gFarmMapScreenTileLookup[] = {
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenFarmHousePreviews[] = {
-#if defined(REGION_JP)
-    { gUnk_082AFED0, gUnk_082B317C, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
-    { gUnk_082AFE70, gUnk_082B311C, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
-    { gUnk_082AFDC8, gUnk_082B3074, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
-#elif defined(REGION_EU)
-    { gUnk_08529D74, gUnk_0852D020, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
-    { gUnk_08529D14, gUnk_0852CFC0, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
-    { gUnk_08529C6C, gUnk_0852CF18, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
-#elif defined(REGION_DE)
-    { gUnk_082B0E10, gUnk_082B40BC, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
-    { gUnk_082B0DB0, gUnk_082B405C, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
-    { gUnk_082B0D08, gUnk_082B3FB4, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
-#elif defined(REGION_US)
-    { gUnk_08529D74, gUnk_0852D020, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
-    { gUnk_08529D14, gUnk_0852CFC0, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
-    { gUnk_08529C6C, gUnk_0852CF18, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
-#endif
+    { gFarmMapHouseLevel0PrimaryTilemap, gFarmMapHouseLevel0AlternateTilemap, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
+    { gFarmMapHouseLevel1PrimaryTilemap, gFarmMapHouseLevel1AlternateTilemap, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
+    { gFarmMapHouseLevel2PrimaryTilemap, gFarmMapHouseLevel2AlternateTilemap, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenCoopPreviews[] = {
-#if defined(REGION_JP)
-    { gUnk_082AFCD4, gUnk_082B2F80, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
-    { gUnk_082AFC74, gUnk_082B2F20, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
-#elif defined(REGION_EU)
-    { gUnk_08529B78, gUnk_0852CE24, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
-    { gUnk_08529B18, gUnk_0852CDC4, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
-#elif defined(REGION_DE)
-    { gUnk_082B0C14, gUnk_082B3EC0, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
-    { gUnk_082B0BB4, gUnk_082B3E60, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
-#elif defined(REGION_US)
-    { gUnk_08529B78, gUnk_0852CE24, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
-    { gUnk_08529B18, gUnk_0852CDC4, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
-#endif
+    { gFarmMapCoopLevel0PrimaryTilemap, gFarmMapCoopLevel0AlternateTilemap, 0x0007, 0x001A, 0x04, 0x06, 0x0000 },
+    { gFarmMapCoopLevel1PrimaryTilemap, gFarmMapCoopLevel1AlternateTilemap, 0x0007, 0x001A, 0x08, 0x06, 0x0000 },
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenBarnPreviews[] = {
-#if defined(REGION_JP)
-    { gUnk_082B07E0, gUnk_082B3A8C, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
-    { gUnk_082B0744, gUnk_082B39F0, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
-#elif defined(REGION_EU)
-    { gUnk_0852A684, gUnk_0852D930, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
-    { gUnk_0852A5E8, gUnk_0852D894, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
-#elif defined(REGION_DE)
-    { gUnk_082B1720, gUnk_082B49CC, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
-    { gUnk_082B1684, gUnk_082B4930, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
-#elif defined(REGION_US)
-    { gUnk_0852A684, gUnk_0852D930, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
-    { gUnk_0852A5E8, gUnk_0852D894, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
-#endif
+    { gFarmMapBarnLevel0PrimaryTilemap, gFarmMapBarnLevel0AlternateTilemap, 0x001D, 0x0001, 0x06, 0x07, 0x0000 },
+    { gFarmMapBarnLevel1PrimaryTilemap, gFarmMapBarnLevel1AlternateTilemap, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
 };
 
 FarmMapScreenExteriorStyleData const gFarmMapScreenExteriorStyleData = {

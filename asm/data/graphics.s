@@ -40,11 +40,11 @@ gUnk_08529994:
 
     @ Farm Status preview tilemap labels.  Every table entry selects one raw
     @ BG map; the non-map spans between them stay native ROM data.
-    .global gUnk_082AFC74
-gUnk_082AFC74:
+    .global gFarmMapCoopLevel1PrimaryTilemap
+gFarmMapCoopLevel1PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_primary.tilemap"
-    .global gUnk_082AFCD4
-gUnk_082AFCD4:
+    .global gFarmMapCoopLevel0PrimaryTilemap
+gFarmMapCoopLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
     .global gUnk_08529BA8
 gUnk_08529BA8:
@@ -56,14 +56,14 @@ gUnk_08529BA8:
     .incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_01.4bpp"
     .incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_02.4bpp"
 .L08529BA8_frames_end:
-    .global gUnk_082AFDC8
-gUnk_082AFDC8:
+    .global gFarmMapHouseLevel2PrimaryTilemap
+gFarmMapHouseLevel2PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_primary.tilemap"
-    .global gUnk_082AFE70
-gUnk_082AFE70:
+    .global gFarmMapHouseLevel1PrimaryTilemap
+gFarmMapHouseLevel1PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_primary.tilemap"
-    .global gUnk_082AFED0
-gUnk_082AFED0:
+    .global gFarmMapHouseLevel0PrimaryTilemap
+gFarmMapHouseLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
     .global gUnk_08529DA4
 gUnk_08529DA4:
@@ -75,12 +75,12 @@ gUnk_08529DA4:
     .incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_01.4bpp"
     .incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_02.4bpp"
 .L08529DA4_frames_end:
-    .global gUnk_082B0744
-gUnk_082B0744:
+    .global gFarmMapBarnLevel1PrimaryTilemap
+gFarmMapBarnLevel1PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_primary.tilemap"
     .align 2, 0
-    .global gUnk_082B07E0
-gUnk_082B07E0:
+    .global gFarmMapBarnLevel0PrimaryTilemap
+gFarmMapBarnLevel0PrimaryTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
     .global gUnk_0852A6D8
 gUnk_0852A6D8:
@@ -161,11 +161,11 @@ gUnk_0852CC40:
     .byte 0x9C, 0xAB, 0x00, 0x00, 0xCB, 0xA9, 0x00, 0x00, 0xA9, 0xA6, 0x00, 0x00, 0x6A, 0x9A, 0x00, 0x00
     .byte 0x89, 0x09, 0x00, 0x00
 .L0852CC40_frames_end:
-    .global gUnk_082B2F20
-gUnk_082B2F20:
+    .global gFarmMapCoopLevel1AlternateTilemap
+gFarmMapCoopLevel1AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_alternate.tilemap"
-    .global gUnk_082B2F80
-gUnk_082B2F80:
+    .global gFarmMapCoopLevel0AlternateTilemap
+gFarmMapCoopLevel0AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
     .global gUnk_0852CE54
 gUnk_0852CE54:
@@ -188,14 +188,14 @@ gUnk_0852CE54:
     .byte 0x00, 0x47, 0x47, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .byte 0x00, 0x00, 0x00, 0x00
 .L0852CE54_frames_end:
-    .global gUnk_082B3074
-gUnk_082B3074:
+    .global gFarmMapHouseLevel2AlternateTilemap
+gFarmMapHouseLevel2AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_alternate.tilemap"
-    .global gUnk_082B311C
-gUnk_082B311C:
+    .global gFarmMapHouseLevel1AlternateTilemap
+gFarmMapHouseLevel1AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_alternate.tilemap"
-    .global gUnk_082B317C
-gUnk_082B317C:
+    .global gFarmMapHouseLevel0AlternateTilemap
+gFarmMapHouseLevel0AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
     .global gUnk_0852D050
 gUnk_0852D050:
@@ -338,12 +338,12 @@ gUnk_0852D050:
     .byte 0x99, 0xB9, 0xBB, 0x0A, 0x99, 0x99, 0x99, 0x09, 0xCC, 0xB2, 0xAB, 0x09, 0x45, 0x25, 0xA2, 0x08
     .byte 0x44, 0x22, 0x22, 0x08
 .L0852D050_frames_end:
-    .global gUnk_082B39F0
-gUnk_082B39F0:
+    .global gFarmMapBarnLevel1AlternateTilemap
+gFarmMapBarnLevel1AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_alternate.tilemap"
     .align 2, 0
-    .global gUnk_082B3A8C
-gUnk_082B3A8C:
+    .global gFarmMapBarnLevel0AlternateTilemap
+gFarmMapBarnLevel0AlternateTilemap:
     .incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_alternate.tilemap"
     .global gPortraitIndexedResourceArchive
 gPortraitIndexedResourceArchive:
@@ -9156,11 +9156,11 @@ gUnk_08529994:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_02.4bpp"
 .L08529994_frames_end:
-	.global gUnk_082B0BB4
-gUnk_082B0BB4:
+	.global gFarmMapCoopLevel1PrimaryTilemap
+gFarmMapCoopLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_primary.tilemap"
-	.global gUnk_082B0C14
-gUnk_082B0C14:
+	.global gFarmMapCoopLevel0PrimaryTilemap
+gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
 	.global gUnk_08529BA8
 gUnk_08529BA8:
@@ -9172,14 +9172,14 @@ gUnk_08529BA8:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_02.4bpp"
 .L08529BA8_frames_end:
-	.global gUnk_082B0D08
-gUnk_082B0D08:
+	.global gFarmMapHouseLevel2PrimaryTilemap
+gFarmMapHouseLevel2PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_primary.tilemap"
-	.global gUnk_082B0DB0
-gUnk_082B0DB0:
+	.global gFarmMapHouseLevel1PrimaryTilemap
+gFarmMapHouseLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_primary.tilemap"
-	.global gUnk_082B0E10
-gUnk_082B0E10:
+	.global gFarmMapHouseLevel0PrimaryTilemap
+gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
 	.global gUnk_08529DA4
 gUnk_08529DA4:
@@ -9191,12 +9191,12 @@ gUnk_08529DA4:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_02.4bpp"
 .L08529DA4_frames_end:
-	.global gUnk_082B1684
-gUnk_082B1684:
+	.global gFarmMapBarnLevel1PrimaryTilemap
+gFarmMapBarnLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_primary.tilemap"
     .align 2, 0
-	.global gUnk_082B1720
-gUnk_082B1720:
+	.global gFarmMapBarnLevel0PrimaryTilemap
+gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
 	.global gUnk_0852A6D8
 gUnk_0852A6D8:
@@ -9277,11 +9277,11 @@ gUnk_0852CC40:
 	.byte 0x9C, 0xAB, 0x00, 0x00, 0xCB, 0xA9, 0x00, 0x00, 0xA9, 0xA6, 0x00, 0x00, 0x6A, 0x9A, 0x00, 0x00
 	.byte 0x89, 0x09, 0x00, 0x00
 .L0852CC40_frames_end:
-	.global gUnk_082B3E60
-gUnk_082B3E60:
+	.global gFarmMapCoopLevel1AlternateTilemap
+gFarmMapCoopLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_alternate.tilemap"
-	.global gUnk_082B3EC0
-gUnk_082B3EC0:
+	.global gFarmMapCoopLevel0AlternateTilemap
+gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
 	.global gUnk_0852CE54
 gUnk_0852CE54:
@@ -9304,14 +9304,14 @@ gUnk_0852CE54:
 	.byte 0x00, 0x47, 0x47, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00
 .L0852CE54_frames_end:
-	.global gUnk_082B3FB4
-gUnk_082B3FB4:
+	.global gFarmMapHouseLevel2AlternateTilemap
+gFarmMapHouseLevel2AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_alternate.tilemap"
-	.global gUnk_082B405C
-gUnk_082B405C:
+	.global gFarmMapHouseLevel1AlternateTilemap
+gFarmMapHouseLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_alternate.tilemap"
-	.global gUnk_082B40BC
-gUnk_082B40BC:
+	.global gFarmMapHouseLevel0AlternateTilemap
+gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
 	.global gUnk_0852D050
 gUnk_0852D050:
@@ -9454,12 +9454,12 @@ gUnk_0852D050:
 	.byte 0x99, 0xB9, 0xBB, 0x0A, 0x99, 0x99, 0x99, 0x09, 0xCC, 0xB2, 0xAB, 0x09, 0x45, 0x25, 0xA2, 0x08
 	.byte 0x44, 0x22, 0x22, 0x08
 .L0852D050_frames_end:
-	.global gUnk_082B4930
-gUnk_082B4930:
+	.global gFarmMapBarnLevel1AlternateTilemap
+gFarmMapBarnLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_alternate.tilemap"
     .align 2, 0
-	.global gUnk_082B49CC
-gUnk_082B49CC:
+	.global gFarmMapBarnLevel0AlternateTilemap
+gFarmMapBarnLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_alternate.tilemap"
 	.global gPortraitIndexedResourceArchive
 gPortraitIndexedResourceArchive:
@@ -18338,11 +18338,11 @@ gUnk_08529994:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_02.4bpp"
 .L08529994_frames_end:
-	.global gUnk_08529B18
-gUnk_08529B18:
+	.global gFarmMapCoopLevel1PrimaryTilemap
+gFarmMapCoopLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_primary.tilemap"
-	.global gUnk_08529B78
-gUnk_08529B78:
+	.global gFarmMapCoopLevel0PrimaryTilemap
+gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
 	.global gUnk_08529BA8
 gUnk_08529BA8:
@@ -18354,14 +18354,14 @@ gUnk_08529BA8:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_02.4bpp"
 .L08529BA8_frames_end:
-	.global gUnk_08529C6C
-gUnk_08529C6C:
+	.global gFarmMapHouseLevel2PrimaryTilemap
+gFarmMapHouseLevel2PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_primary.tilemap"
-	.global gUnk_08529D14
-gUnk_08529D14:
+	.global gFarmMapHouseLevel1PrimaryTilemap
+gFarmMapHouseLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_primary.tilemap"
-	.global gUnk_08529D74
-gUnk_08529D74:
+	.global gFarmMapHouseLevel0PrimaryTilemap
+gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
 	.global gUnk_08529DA4
 gUnk_08529DA4:
@@ -18373,12 +18373,12 @@ gUnk_08529DA4:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_02.4bpp"
 .L08529DA4_frames_end:
-	.global gUnk_0852A5E8
-gUnk_0852A5E8:
+	.global gFarmMapBarnLevel1PrimaryTilemap
+gFarmMapBarnLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_primary.tilemap"
     .align 2, 0
-	.global gUnk_0852A684
-gUnk_0852A684:
+	.global gFarmMapBarnLevel0PrimaryTilemap
+gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
 	.global gUnk_0852A6D8
 gUnk_0852A6D8:
@@ -18460,11 +18460,11 @@ gUnk_0852CC40:
 	.byte 0xA6, 0x1A, 0x00, 0x00, 0xBC, 0x9B, 0x00, 0x00, 0x9C, 0xAB, 0x00, 0x00, 0xCB, 0xA9, 0x00, 0x00
 	.byte 0xA9, 0xA6, 0x00, 0x00, 0x6A, 0x9A, 0x00, 0x00, 0x89, 0x09, 0x00, 0x00
 .L0852CC40_frames_end:
-	.global gUnk_0852CDC4
-gUnk_0852CDC4:
+	.global gFarmMapCoopLevel1AlternateTilemap
+gFarmMapCoopLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_alternate.tilemap"
-	.global gUnk_0852CE24
-gUnk_0852CE24:
+	.global gFarmMapCoopLevel0AlternateTilemap
+gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
 	.global gUnk_0852CE54
 gUnk_0852CE54:
@@ -18487,14 +18487,14 @@ gUnk_0852CE54:
 	.byte 0x90, 0xCC, 0xBC, 0x4A, 0x00, 0xB4, 0xAA, 0x04, 0x00, 0x47, 0x47, 0x04, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 .L0852CE54_frames_end:
-	.global gUnk_0852CF18
-gUnk_0852CF18:
+	.global gFarmMapHouseLevel2AlternateTilemap
+gFarmMapHouseLevel2AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_alternate.tilemap"
-	.global gUnk_0852CFC0
-gUnk_0852CFC0:
+	.global gFarmMapHouseLevel1AlternateTilemap
+gFarmMapHouseLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_alternate.tilemap"
-	.global gUnk_0852D020
-gUnk_0852D020:
+	.global gFarmMapHouseLevel0AlternateTilemap
+gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
 	.global gUnk_0852D050
 gUnk_0852D050:
@@ -18637,12 +18637,12 @@ gUnk_0852D050:
 	.byte 0x76, 0x37, 0x33, 0x03, 0x66, 0x96, 0xBA, 0x08, 0x99, 0xB9, 0xBB, 0x0A, 0x99, 0x99, 0x99, 0x09
 	.byte 0xCC, 0xB2, 0xAB, 0x09, 0x45, 0x25, 0xA2, 0x08, 0x44, 0x22, 0x22, 0x08
 .L0852D050_frames_end:
-	.global gUnk_0852D894
-gUnk_0852D894:
+	.global gFarmMapBarnLevel1AlternateTilemap
+gFarmMapBarnLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_alternate.tilemap"
     .align 2, 0
-	.global gUnk_0852D930
-gUnk_0852D930:
+	.global gFarmMapBarnLevel0AlternateTilemap
+gFarmMapBarnLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_alternate.tilemap"
 	.global gPortraitIndexedResourceArchive
 gPortraitIndexedResourceArchive:
@@ -18658,11 +18658,11 @@ gPortraitIndexedResourceArchive:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_02.4bpp"
 .L08529994_frames_end:
-	.global gUnk_08529B18
-gUnk_08529B18:
+	.global gFarmMapCoopLevel1PrimaryTilemap
+gFarmMapCoopLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_primary.tilemap"
-	.global gUnk_08529B78
-gUnk_08529B78:
+	.global gFarmMapCoopLevel0PrimaryTilemap
+gFarmMapCoopLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_primary.tilemap"
 
 	non_de_asset_label gUnk_08529BA8
@@ -18674,14 +18674,14 @@ gUnk_08529B78:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/mailbox/style_02.4bpp"
 .L08529BA8_frames_end:
-	.global gUnk_08529C6C
-gUnk_08529C6C:
+	.global gFarmMapHouseLevel2PrimaryTilemap
+gFarmMapHouseLevel2PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_primary.tilemap"
-	.global gUnk_08529D14
-gUnk_08529D14:
+	.global gFarmMapHouseLevel1PrimaryTilemap
+gFarmMapHouseLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_primary.tilemap"
-	.global gUnk_08529D74
-gUnk_08529D74:
+	.global gFarmMapHouseLevel0PrimaryTilemap
+gFarmMapHouseLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_primary.tilemap"
 
 	non_de_asset_label gUnk_08529DA4
@@ -18693,12 +18693,12 @@ gUnk_08529D74:
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_01.4bpp"
 	.incbin "graphics/ui/farm_status/shared/exterior_styles/window/style_02.4bpp"
 .L08529DA4_frames_end:
-	.global gUnk_0852A5E8
-gUnk_0852A5E8:
+	.global gFarmMapBarnLevel1PrimaryTilemap
+gFarmMapBarnLevel1PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_primary.tilemap"
     .align 2, 0
-	.global gUnk_0852A684
-gUnk_0852A684:
+	.global gFarmMapBarnLevel0PrimaryTilemap
+gFarmMapBarnLevel0PrimaryTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_primary.tilemap"
 
 	non_de_asset_label gUnk_0852A6D8
@@ -18779,11 +18779,11 @@ gUnk_0852A684:
 	        .byte 0x9C, 0xAB, 0x00, 0x00, 0xCB, 0xA9, 0x00, 0x00, 0xA9, 0xA6, 0x00, 0x00, 0x6A, 0x9A, 0x00, 0x00
 	        .byte 0x89, 0x09, 0x00, 0x00
 .L0852CC40_frames_end:
-	.global gUnk_0852CDC4
-gUnk_0852CDC4:
+	.global gFarmMapCoopLevel1AlternateTilemap
+gFarmMapCoopLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_1_alternate.tilemap"
-	.global gUnk_0852CE24
-gUnk_0852CE24:
+	.global gFarmMapCoopLevel0AlternateTilemap
+gFarmMapCoopLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/coop_level_0_alternate.tilemap"
 
 	non_de_asset_label gUnk_0852CE54
@@ -18806,14 +18806,14 @@ gUnk_0852CE24:
 	        .byte 0x00, 0x47, 0x47, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	        .byte 0x00, 0x00, 0x00, 0x00
 .L0852CE54_frames_end:
-	.global gUnk_0852CF18
-gUnk_0852CF18:
+	.global gFarmMapHouseLevel2AlternateTilemap
+gFarmMapHouseLevel2AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_2_alternate.tilemap"
-	.global gUnk_0852CFC0
-gUnk_0852CFC0:
+	.global gFarmMapHouseLevel1AlternateTilemap
+gFarmMapHouseLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_1_alternate.tilemap"
-	.global gUnk_0852D020
-gUnk_0852D020:
+	.global gFarmMapHouseLevel0AlternateTilemap
+gFarmMapHouseLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/farm_house_level_0_alternate.tilemap"
 
 	non_de_asset_label gUnk_0852D050
@@ -18956,12 +18956,12 @@ gUnk_0852D020:
 	        .byte 0x99, 0xB9, 0xBB, 0x0A, 0x99, 0x99, 0x99, 0x09, 0xCC, 0xB2, 0xAB, 0x09, 0x45, 0x25, 0xA2, 0x08
 	        .byte 0x44, 0x22, 0x22, 0x08
 .L0852D050_frames_end:
-	.global gUnk_0852D894
-gUnk_0852D894:
+	.global gFarmMapBarnLevel1AlternateTilemap
+gFarmMapBarnLevel1AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_1_alternate.tilemap"
     .align 2, 0
-	.global gUnk_0852D930
-gUnk_0852D930:
+	.global gFarmMapBarnLevel0AlternateTilemap
+gFarmMapBarnLevel0AlternateTilemap:
 	.incbin "graphics/ui/farm_status/shared/tilemaps/barn_level_0_alternate.tilemap"
 
 	.global gPortraitIndexedResourceArchive
