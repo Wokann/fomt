@@ -57,6 +57,18 @@ struct FixedStr
         return *this;
     }
 
+    void AppendByte(char value)
+    {
+        if (value != '\0') {
+            u32 used = strlen(m_data);
+            u32 next = used + 1;
+            if (next <= MaxLen) {
+                m_data[used] = value;
+                m_data[next] = '\0';
+            }
+        }
+    }
+
     char & operator[](unsigned int idx) { return m_data[idx]; }
 
     operator char const *() const { return m_data; }
