@@ -41,7 +41,7 @@ inline void PlayerSpriteSlots::Push(PlayerSpriteSlot const & slot)
 // Native callers establish the widths and offsets below; unresolved fields keep
 // their original gUnk names instead of receiving speculative game meanings.
 
-extern "C" u32 const gUnk_080F0E88[] ALIGN(4) = {
+extern "C" u32 const gPlayerCollisionEntitySlots[] ALIGN(4) = {
     0x00000001, 0x00000002, 0x00000003, 0x00000004, 0x00000005,
     0x00000006, 0x00000007, 0x00000008, 0x00000009, 0x0000000A,
     0x0000000B, 0x0000000C, 0x0000000D, 0x0000000E, 0x0000000F,
@@ -56,7 +56,7 @@ extern "C" u32 const gUnk_080F0E88[] ALIGN(4) = {
     0x00000049, 0x0000004A, 0x00000058, 0x00000059, 0x0000005A,
 };
 
-extern "C" u32 const gUnk_080F0F78[] ALIGN(1) = {
+extern "C" u32 const gRunningPlayerCollisionEntitySlots[] ALIGN(1) = {
     0x0000002C, 0x00000036, 0x00000037, 0x00000038, 0x00000039,
     0x0000003A, 0x0000003B, 0x0000003C, 0x0000003D, 0x0000003E,
     0x0000003F, 0x00000040, 0x00000041, 0x00000042, 0x00000043,
@@ -594,7 +594,7 @@ enum { NO_SELECTED_ANIMAL = 100 };
 
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
-      action_state(0), unk_3D(0), unk_3E(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
+      action_state(0), unk_3D(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), unk_78(0), unk_79(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
@@ -686,7 +686,7 @@ void PlayerActor::ResumeNormalUpdates()
 void PlayerActor::vfunc_A4()
 {
     action_state = 0;
-    unk_3E = 0;
+    movement_mode = 0;
     unk_A6 = 0;
 }
 
@@ -13215,15 +13215,15 @@ asm_unified(
     "    beq .Ljp_0802CC7C\n"
     "    movs r3, #0x3c\n"
     "    str r3, [sp, #0x68]\n"
-    "    ldr r4, .Ljp_0802CC78 @ =gUnk_080F0E88\n"
+    "    ldr r4, .Ljp_0802CC78 @ =gPlayerCollisionEntitySlots\n"
     "    str r4, [sp, #0x6c]\n"
     "    b .Ljp_0802CC84\n"
     "    .align 2, 0\n"
-    ".Ljp_0802CC78: .word gUnk_080F0E88\n"
+    ".Ljp_0802CC78: .word gPlayerCollisionEntitySlots\n"
     ".Ljp_0802CC7C:\n"
     "    movs r5, #0x15\n"
     "    str r5, [sp, #0x68]\n"
-    "    ldr r6, .Ljp_0802CDA4 @ =gUnk_080F0F78\n"
+    "    ldr r6, .Ljp_0802CDA4 @ =gRunningPlayerCollisionEntitySlots\n"
     "    str r6, [sp, #0x6c]\n"
     ".Ljp_0802CC84:\n"
     "    movs r0, #0\n"
@@ -13372,7 +13372,7 @@ asm_unified(
     "    mov r8, r2\n"
     "    b .Ljp_0802CDBE\n"
     "    .align 2, 0\n"
-    ".Ljp_0802CDA4: .word gUnk_080F0F78\n"
+    ".Ljp_0802CDA4: .word gRunningPlayerCollisionEntitySlots\n"
     ".Ljp_0802CDA8:\n"
     "    ldr r3, [sp, #0x54]\n"
     "    ldr r0, [r3]\n"

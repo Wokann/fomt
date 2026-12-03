@@ -165,7 +165,7 @@ struct PlayerActor : PlayerActorBase {
 
     u8 action_state;
     u8 unk_3D;
-    u8 unk_3E;
+    u8 movement_mode;
     u8 tool_action_kind;
     u8 tool_charge_level;
     u8 tool_charge_count;
@@ -180,7 +180,9 @@ struct PlayerActor : PlayerActorBase {
     u16 tool_icon_override;
     u8 unk_7E[2];
     i32 action_move_speed_q16;
-    u8 unk_84[4];
+    // Destination along the facing axis for the farm-field jump.
+    i16 field_jump_landing_pixel;
+    u8 unk_86[2];
     PlayerHeldGraphic held_graphic;
     u8 unk_A4;
     u8 unk_A5;
@@ -264,8 +266,8 @@ struct EntityUiUnknownTableEntry
 };
 
 extern "C" char const gText_NotAvailable[];
-extern "C" u32 const gUnk_080F0E88[];
-extern "C" u32 const gUnk_080F0F78[];
+extern "C" u32 const gPlayerCollisionEntitySlots[];
+extern "C" u32 const gRunningPlayerCollisionEntitySlots[];
 extern "C" u16 const gUnk_080F0FCC[6][7];
 extern "C" EntityUiUnknownTableEntry const gUnk_080F1020[6][7];
 extern "C" AnimalInteractionPredicate const gAnimalToolHitPredicate;
