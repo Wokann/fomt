@@ -6178,270 +6178,75 @@ void GameScene::SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex
     }
 }
 
-asm_unified(
-    ".text\n"
-    "\n"
-    "    thumb_func_start ClearContestAnimal__9GameScene14MaryAnimalKind\n"
-    "ClearContestAnimal__9GameScene14MaryAnimalKind:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, r8\n"
-    "    push {r7}\n"
-    "    sub sp, #8\n"
-    "    ldr r6, [r0, #4]\n"
-    "    cmp r1, #(.LclearContestHorse - .LclearContestHandlers) / 4 - 1\n"
-    "    bls .L080168E4\n"
-    "    b .LclearContestDone\n"
-    ".L080168E4:\n"
-    "    lsls r0, r1, #2\n"
-    "    ldr r1, .L080168F0 @ =.LclearContestHandlers\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L080168F0: .word .LclearContestHandlers\n"
-    ".LclearContestHandlers: @ jump table\n"
-    "    .word .LclearContestHorse @ ANIMAL_KIND_HORSE\n"
-    "    .word .LclearContestBarn @ ANIMAL_KIND_COW\n"
-    "    .word .LclearContestBarn @ ANIMAL_KIND_SHEEP\n"
-    "    .word .LclearContestChicken @ ANIMAL_KIND_CHICKEN\n"
-    "    .word .LclearContestDog @ ANIMAL_KIND_DOG\n"
-    ".LclearContestHorse:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0xa8\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801691E\n"
-    "    b .LclearContestDone\n"
-    ".L0801691E:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x38]\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .L08016956\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x28]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L08016956\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    ".L08016956:\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801695C\n"
-    "    b .LclearContestDone\n"
-    ".L0801695C:\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    movs r2, #0xbc\n"
-    "    lsls r2, r2, #2\n"
-    "    movs r3, #0x84\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    b .LclearContestDone\n"
-    ".LclearContestBarn:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x8c\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetContestAnimalIndex__C4Barn\n"
-    "    adds r7, r0, #0\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    mov r8, r4\n"
-    "    cmp r7, r0\n"
-    "    bne .L0801698A\n"
-    "    b .LclearContestDone\n"
-    ".L0801698A:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl ClearContestAnimalIndex__4Barn\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #0x36\n"
-    "    adds r4, #0x1c\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x38]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r5, r0, #0\n"
-    "    cmp r5, #0\n"
-    "    beq .L080169D4\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    ldr r1, [r0, #0x28]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L080169D4\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    ".L080169D4:\n"
-    "    mov r0, r8\n"
-    "    ldr r1, [r0]\n"
-    "    movs r0, #0xbe\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r1, r1, r0\n"
-    "    mov r4, sp\n"
-    "    mov r0, sp\n"
-    "    adds r2, r7, #0\n"
-    "    bl method_0800D074__C4BarnUi\n"
-    "    cmp r5, #0\n"
-    "    bne .L080169EE\n"
-    "    b .LclearContestDone\n"
-    ".L080169EE:\n"
-    "    mov r0, sp\n"
-    "    movs r1, #0\n"
-    "    ldrsh r2, [r0, r1]\n"
-    "    movs r0, #2\n"
-    "    ldrsh r3, [r4, r0]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x25\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    b .LclearContestDone\n"
-    ".LclearContestChicken:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x8c\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetContestAnimalIndex__C4Coop\n"
-    "    adds r7, r0, #0\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    mov r8, r4\n"
-    "    cmp r7, r0\n"
-    "    beq .LclearContestDone\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl ClearContestAnimalIndex__4Coop\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #0x2e\n"
-    "    adds r4, #0x1c\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x38]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .L08016A68\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x28]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L08016A68\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    ".L08016A68:\n"
-    "    mov r0, r8\n"
-    "    ldr r1, [r0]\n"
-    "    movs r0, #0x82\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r1, r1, r0\n"
-    "    add r5, sp, #4\n"
-    "    adds r0, r5, #0\n"
-    "    adds r2, r7, #0\n"
-    "    bl method_0800C6F0__C4CoopUi\n"
-    "    cmp r4, #0\n"
-    "    beq .LclearContestDone\n"
-    "    movs r1, #0\n"
-    "    ldrsh r2, [r5, r1]\n"
-    "    movs r0, #2\n"
-    "    ldrsh r3, [r5, r0]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x11\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    b .LclearContestDone\n"
-    ".LclearContestDog:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0xa8\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x2b\n"
-    "    bl _call_via_r2\n"
-    "    cmp r0, #0\n"
-    "    bne .LclearContestDone\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x38]\n"
-    "    movs r1, #0x2b\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x2b\n"
-    "    bl _call_via_r2\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .L08016ADE\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x28]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L08016ADE\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    ".L08016ADE:\n"
-    "    cmp r4, #0\n"
-    "    beq .LclearContestDone\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    movs r2, #0xbf\n"
-    "    lsls r2, r2, #1\n"
-    "    movs r3, #0x52\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    ".LclearContestDone:\n"
-    "    add sp, #8\n"
-    "    pop {r3}\n"
-    "    mov r8, r3\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
+static inline AEntity * SuspendRefreshedContestAnimal(AEntity * entity)
+{
+    if (entity != nullptr && !entity->IsNormalUpdateSuspended())
+        entity->SuspendNormalUpdates();
+    return entity;
+}
+
+static inline AEntity * RefreshMissingContestAnimal(GameSceneWorldOwner & world, u32 id)
+{
+    if (world->GetEntity(id) != nullptr)
+        return nullptr;
+    // Refresh can replace the world instance. Re-read the owner afterwards.
+    world->vfunc_38(id);
+    return SuspendRefreshedContestAnimal(world->GetEntity(id));
+}
+
+static inline void PlaceReturnedFarmAnimal(AEntity * animal, i32 x, i32 y)
+{
+    if (animal != nullptr)
+        animal->SetLocation(MAP_FARM, x, y);
+}
+
+void GameScene::ClearContestAnimal(MaryAnimalKind animal_kind)
+{
+    GameSceneState * current = state;
+    switch (animal_kind) {
+    case ANIMAL_KIND_HORSE: {
+        GameSceneWorldOwner & world = current->game_object;
+        AEntity * horse = RefreshMissingContestAnimal(world, ENTITY_FARM_HORSE);
+        PlaceReturnedFarmAnimal(horse, 752, 132);
+        break;
+    }
+    case ANIMAL_KIND_COW:
+    case ANIMAL_KIND_SHEEP: {
+        i32 slot = current->GetSave()->farm.barn.GetContestAnimalIndex();
+        if (slot == ANIMAL_SLOT_NOT_SELECTED)
+            break;
+        current->GetSave()->farm.barn.ClearContestAnimalIndex();
+        u32 entity_id = ENTITY_BARN_ANIMAL_SLOT_1 + slot;
+        GameSceneWorldOwner & world = current->game_object;
+        world->vfunc_38(entity_id);
+        AEntity * animal = SuspendRefreshedContestAnimal(world->GetEntity(entity_id));
+        Vec2 position = current->GetSave()->farm.barn.method_0800D074(slot);
+        if (animal != nullptr)
+            animal->SetLocation(MAP_BARN, position.x, position.y);
+        break;
+    }
+    case ANIMAL_KIND_CHICKEN: {
+        i32 slot = current->GetSave()->farm.coop.GetContestAnimalIndex();
+        if (slot == ANIMAL_SLOT_NOT_SELECTED)
+            break;
+        current->GetSave()->farm.coop.ClearContestAnimalIndex();
+        u32 entity_id = ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot;
+        GameSceneWorldOwner & world = current->game_object;
+        world->vfunc_38(entity_id);
+        AEntity * chicken = SuspendRefreshedContestAnimal(world->GetEntity(entity_id));
+        Vec2 position = current->GetSave()->farm.coop.method_0800C6F0(slot);
+        if (chicken != nullptr)
+            chicken->SetLocation(MAP_CHICKEN_COOP, position.x, position.y);
+        break;
+    }
+    case ANIMAL_KIND_DOG: {
+        GameSceneWorldOwner & world = current->game_object;
+        AEntity * dog = RefreshMissingContestAnimal(world, ENTITY_FARM_DOG);
+        PlaceReturnedFarmAnimal(dog, 382, 82);
+        break;
+    }
+    }
+}
 
 MaryAnimalSlotIndex GameScene::GetContestAnimalIndex(MaryAnimalKind animal_kind)
 {
