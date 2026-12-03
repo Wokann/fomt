@@ -523,58 +523,21 @@ asm_unified(
     ".L080779B0: .word 0x00000804\n"
     "\n"
 #endif
-    "thumb_func_start ClearStaffCreditsText\n"
-    "ClearStaffCreditsText:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    sub sp, #4\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r1, .Lcredits_clear_screen_base\n"
-    "    movs r2, #0xe0\n"
-    "    lsls r2, r2, #4\n"
-    "    movs r0, #0\n"
-    "    bl FillHardwareDma3\n"
-    "    mov r5, sp\n"
-    "    movs r0, #0x1c\n"
-    "    mov sb, r0\n"
-    "    movs r0, #2\n"
-    "    mov r8, r0\n"
-    "    adds r4, #0x14\n"
-    "    ldr r7, .Lcredits_clear_text_base\n"
-    "    movs r6, #8\n"
-    ".Lcredits_clear_row:\n"
-    "    mov r0, sb\n"
-    "    strh r0, [r5]\n"
-    "    mov r0, r8\n"
-    "    strh r0, [r5, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0\n"
-    "    bl Clear2DGfxBuffer\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r7, #0\n"
-    "    movs r2, #0xe0\n"
-    "    lsls r2, r2, #3\n"
-    "    bl CopyHardwareDma3\n"
-    "    movs r0, #0xe0\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r7, r7, r0\n"
-    "    subs r6, #1\n"
-    "    cmp r6, #0\n"
-    "    bge .Lcredits_clear_row\n"
-    "    add sp, #4\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lcredits_clear_screen_base: .word 0x06000C00\n"
-    ".Lcredits_clear_text_base: .word 0x06001A00\n"
 );
+
+extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
+{
+    typedef NewGameTextTileBuffer<28> TextBuffer;
+    typedef u32 TextTileRow[TextBuffer::TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 96 * TILE_SIZE_4BPP),
+        2 * sizeof(TextTileRow));
+    TextTileRow * rows = reinterpret_cast<TextTileRow *>(
+        BG_CHAR_ADDR(0) + 208 * TILE_SIZE_4BPP);
+    for (i32 row = 0; row < 9; ++row) {
+        core->text_buffer.Clear();
+        CopyHardwareDma3(core->text_buffer.TileData(), rows[row], sizeof(rows[row]));
+    }
+}
 
 extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
 {
