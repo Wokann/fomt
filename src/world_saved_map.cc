@@ -8357,11 +8357,7 @@ asm_unified(
     "mov r8, r0\n"
     "b .Lgame_map_after_flag_updates_01ac\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_01a4: .word gUnk_08462DE4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_01a4: .word gUnk_086DCC88\n"
-#endif
+    ".Lgame_map_after_flag_updates_01a4: .word gMothersHillMiddleLargeStoneTilemap\n"
     ".Lgame_map_after_flag_updates_01a8:\n"
     "ldr r1, .Lgame_map_after_flag_updates_01b8\n"
     "mov r8, r1\n"
@@ -8373,11 +8369,7 @@ asm_unified(
     "ldr r0, .Lgame_map_after_flag_updates_01bc\n"
     "b .Lgame_map_after_flag_updates_028a\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_01b8: .word gUnk_08463F48\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_01b8: .word gUnk_086DDDEC\n"
-#endif
+    ".Lgame_map_after_flag_updates_01b8: .word gMothersHillMiddleWinterLargeStoneTilemap\n"
     ".Lgame_map_after_flag_updates_01bc: .word 0x000003CB\n"
     ".Lgame_map_after_flag_updates_01c0:\n"
     "movs r5, #1\n"
@@ -8400,30 +8392,18 @@ asm_unified(
     "mov r8, r1\n"
     "b .Lgame_map_after_flag_updates_0200\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_01e4: .word gUnk_084626D8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_01e4: .word gUnk_086DC57C\n"
-#endif
+    ".Lgame_map_after_flag_updates_01e4: .word gMothersHillMiddleBranchesTilemap\n"
     ".Lgame_map_after_flag_updates_01e8:\n"
     "ldr r0, .Lgame_map_after_flag_updates_01ec\n"
     "b .Lgame_map_after_flag_updates_01fe\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_01ec: .word gUnk_0846383C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_01ec: .word gUnk_086DD6E0\n"
-#endif
+    ".Lgame_map_after_flag_updates_01ec: .word gMothersHillMiddleWinterBranchesTilemap\n"
     ".Lgame_map_after_flag_updates_01f0:\n"
     "ldr r1, .Lgame_map_after_flag_updates_01f8\n"
     "mov r8, r1\n"
     "b .Lgame_map_after_flag_updates_0200\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_01f8: .word gUnk_08470E38\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_01f8: .word gUnk_086EACDC\n"
-#endif
+    ".Lgame_map_after_flag_updates_01f8: .word gForestBranchesTilemap\n"
     ".Lgame_map_after_flag_updates_01fc:\n"
     "ldr r0, .Lgame_map_after_flag_updates_020c\n"
     ".Lgame_map_after_flag_updates_01fe:\n"
@@ -8435,11 +8415,7 @@ asm_unified(
     "str r0, [sp, #0xc]\n"
     "b .Lgame_map_after_flag_updates_028c\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_020c: .word gUnk_08470EE0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_020c: .word gUnk_086EAD84\n"
-#endif
+    ".Lgame_map_after_flag_updates_020c: .word gForestWinterBranchesTilemap\n"
     ".Lgame_map_after_flag_updates_0210:\n"
     "movs r5, #1\n"
     "ldr r0, [r6, #4]\n"
@@ -8461,30 +8437,18 @@ asm_unified(
     "mov r8, r1\n"
     "b .Lgame_map_after_flag_updates_0250\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_0234: .word gUnk_084637EC\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_0234: .word gUnk_086DD690\n"
-#endif
+    ".Lgame_map_after_flag_updates_0234: .word gMothersHillMiddleStumpTilemap\n"
     ".Lgame_map_after_flag_updates_0238:\n"
     "ldr r0, .Lgame_map_after_flag_updates_023c\n"
     "b .Lgame_map_after_flag_updates_024e\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_023c: .word gUnk_08464950\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_023c: .word gUnk_086DE7F4\n"
-#endif
+    ".Lgame_map_after_flag_updates_023c: .word gMothersHillMiddleWinterStumpTilemap\n"
     ".Lgame_map_after_flag_updates_0240:\n"
     "ldr r1, .Lgame_map_after_flag_updates_0248\n"
     "mov r8, r1\n"
     "b .Lgame_map_after_flag_updates_0250\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_0248: .word gUnk_08470EC0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_0248: .word gUnk_086EAD64\n"
-#endif
+    ".Lgame_map_after_flag_updates_0248: .word gForestStumpTilemap\n"
     ".Lgame_map_after_flag_updates_024c:\n"
     "ldr r0, .Lgame_map_after_flag_updates_0260\n"
     ".Lgame_map_after_flag_updates_024e:\n"
@@ -8499,11 +8463,7 @@ asm_unified(
     "str r1, [sp, #0x10]\n"
     "b .Lgame_map_after_flag_updates_028c\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_0260: .word gUnk_08470EE8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_0260: .word gUnk_086EAD8C\n"
-#endif
+    ".Lgame_map_after_flag_updates_0260: .word gForestWinterStumpTilemap\n"
     ".Lgame_map_after_flag_updates_0264:\n"
     "movs r5, #1\n"
     "ldr r0, [r6, #4]\n"
@@ -8517,11 +8477,7 @@ asm_unified(
     "mov r8, r0\n"
     "b .Lgame_map_after_flag_updates_0280\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_0278: .word gUnk_084626A8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_0278: .word gUnk_086DC54C\n"
-#endif
+    ".Lgame_map_after_flag_updates_0278: .word gMothersHillMiddleHugeStoneTilemap\n"
     ".Lgame_map_after_flag_updates_027c:\n"
     "ldr r1, .Lgame_map_after_flag_updates_0338\n"
     "mov r8, r1\n"
@@ -8624,11 +8580,7 @@ asm_unified(
     "blo .Lgame_map_after_flag_updates_02cc\n"
     "b .Lgame_map_after_flag_updates_03b0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lgame_map_after_flag_updates_0338: .word gUnk_0846380C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lgame_map_after_flag_updates_0338: .word gUnk_086DD6B0\n"
-#endif
+    ".Lgame_map_after_flag_updates_0338: .word gMothersHillMiddleWinterHugeStoneTilemap\n"
     ".Lgame_map_after_flag_updates_033c: .word 0x000003C9\n"
     ".Lgame_map_after_flag_updates_0340:\n"
     "movs r5, #0\n"
