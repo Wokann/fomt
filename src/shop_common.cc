@@ -470,11 +470,7 @@ asm_unified(
     ".Lshop_common_03e0: .word 0x504\n"
     ".Lshop_common_03e4: .word gUiHandCursorArchive\n"
     ".Lshop_common_03e8: .word 0x534\n"
-#if defined(REGION_JP)
-    ".Lshop_common_03ec: .word gUnk_084D9690\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_03ec: .word gUnk_087536E4\n"
-#endif
+    ".Lshop_common_03ec: .word gShopQuantityArrowArchive\n"
     ".Lshop_common_03f0: .word 0x564\n"
     ".Lshop_common_03f4: .word 0x59c\n"
     ".Lshop_common_03f8: .word 0x5d4\n"

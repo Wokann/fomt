@@ -8180,8 +8180,8 @@ gUiTwoLayerBackgroundMap1:
     .global gUiTwoLayerBackgroundTiles
 gUiTwoLayerBackgroundTiles:
     .incbin "graphics/ui/scene_080b7164/shared/tiles.4bpp.lz"
-    .global gUnk_084B3F4C
-gUnk_084B3F4C:
+    .global gChickenFestivalNameEntryBackgroundPalette
+gChickenFestivalNameEntryBackgroundPalette:
     @ Three palette banks end at the archive start, 0x60 bytes later.
     .incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
     .global gUnk_084B3FAC
@@ -9001,8 +9001,8 @@ gSpecialMerchantRecordPlayerArchive:
 .LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
 .LgSpecialMerchantRecordPlayerArchive_entries_end:
-    .global gUnk_084D9690
-gUnk_084D9690:
+    .global gShopQuantityArrowArchive
+gShopQuantityArrowArchive:
     .include "graphics/shared_resource_087536e4/archive.inc"
     .global gFarmStatusMapIndexedResourceArchive
 gFarmStatusMapIndexedResourceArchive:
@@ -17369,8 +17369,8 @@ gUiTwoLayerBackgroundMap1:
 	.global gUiTwoLayerBackgroundTiles
 gUiTwoLayerBackgroundTiles:
 	.incbin "graphics/ui/scene_080b7164/shared/tiles.4bpp.lz"
-	.global gUnk_0872DDE4
-gUnk_0872DDE4:
+	.global gChickenFestivalNameEntryBackgroundPalette
+gChickenFestivalNameEntryBackgroundPalette:
 	.incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
 	.global gUnk_0872DE44
 gUnk_0872DE44:
@@ -18182,8 +18182,8 @@ gSpecialMerchantRecordPlayerArchive:
 .LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
 .LgSpecialMerchantRecordPlayerArchive_entries_end:
-	.global gUnk_087536E4
-gUnk_087536E4:
+	.global gShopQuantityArrowArchive
+gShopQuantityArrowArchive:
 	.include "graphics/shared_resource_087536e4/archive.inc"
 	.global gFarmStatusMapIndexedResourceArchive
 gFarmStatusMapIndexedResourceArchive:
@@ -26811,7 +26811,7 @@ gUnk_0872BE64:
 	non_de_asset_label gUiTwoLayerBackgroundTiles
 	.incbin "graphics/ui/scene_080b7164/shared/tiles.4bpp.lz"
 
-	non_de_asset_label gUnk_0872DDE4
+	non_de_asset_label gChickenFestivalNameEntryBackgroundPalette
 	@ Three palette banks end at the archive-start label, 0x60 bytes later.
 	.incbin "graphics/ui/scene_080b7164/shared/palettes.gbapal"
 
@@ -27686,8 +27686,8 @@ gSpecialMerchantRecordPlayerArchive:
 .LgSpecialMerchantRecordPlayerArchive_entries:
     .hword 0, 0
 .LgSpecialMerchantRecordPlayerArchive_entries_end:
-	.global gUnk_087536E4
-gUnk_087536E4:
+	.global gShopQuantityArrowArchive
+gShopQuantityArrowArchive:
 	.include "graphics/shared_resource_087536e4/archive.inc"
 
 	.global gFarmStatusMapIndexedResourceArchive

@@ -30,7 +30,7 @@ regions:
 | DE | `0x4B48A0` | `0x4B49AC` |
 
 Immediately after these unpack operations, the function copies `0x200` bytes
-from `gUnk_0872DDE4` to BG palette RAM (`0x05000000`). The copy length is not
+from `gChickenFestivalNameEntryBackgroundPalette` to BG palette RAM (`0x05000000`). The copy length is not
 the ownership length: the two tilemaps select only palette banks 0, 1 and 2.
 Those three banks occupy the first `0x60` bytes. At `+0x60`, the next indexed
 resource archive begins; the remaining `0x1A0` copied bytes belong to that

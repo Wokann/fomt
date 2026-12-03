@@ -6290,11 +6290,7 @@ asm_unified(
     ".Lchicken_festival_3664: .word 0x600f800\n"
     ".Lchicken_festival_3668: .word gUiTwoLayerBackgroundTiles\n"
     ".Lchicken_festival_366c: .word 0x600bfe0\n"
-#if defined(REGION_JP)
-    ".Lchicken_festival_3670: .word gUnk_084B3F4C\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lchicken_festival_3670: .word gUnk_0872DDE4\n"
-#endif
+    ".Lchicken_festival_3670: .word gChickenFestivalNameEntryBackgroundPalette\n"
     ".Lchicken_festival_3674: .word 0x1f41\n"
     ".Lchicken_festival_3678: .word 0x1e42\n"
     ".Lchicken_festival_367c: .word OBJ_PLTT\n"
