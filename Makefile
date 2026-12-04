@@ -15,6 +15,13 @@ INCLUDE_DIRS := \
 
 SRC_DIR = src
 BUILD_DIR = build/$(REGION_DIR)
+DATA_ASM_SUBDIR = data
+SONG_SUBDIR = sound/songs/m4a
+MID_SUBDIR = sound/songs/midi
+
+DATA_ASM_BUILDDIR = $(BUILD_DIR)/$(DATA_ASM_SUBDIR)
+SONG_BUILDDIR = $(BUILD_DIR)/$(SONG_SUBDIR)
+MID_BUILDDIR = $(BUILD_DIR)/$(MID_SUBDIR)
 
 # ====================
 # = TOOL DEFINITIONS =
@@ -102,10 +109,19 @@ C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 CXX_SRCS := $(filter-out $(SRC_DIR)/reference_guide.cc,$(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc))
 CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 
-ASM_SRCS := $(wildcard $(SRC_DIR)/*.s) sound/sound_data.s
-ASM_OBJS := $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
+C_ASM_SRCS := $(wildcard $(SRC_DIR)/*.s)
+C_ASM_OBJS := $(C_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 
-ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)
+DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
+DATA_ASM_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(DATA_ASM_BUILDDIR)/%.o,$(DATA_ASM_SRCS))
+
+SONG_SRCS := $(wildcard $(SONG_SUBDIR)/*.s)
+SONG_OBJS := $(patsubst $(SONG_SUBDIR)/%.s,$(SONG_BUILDDIR)/%.o,$(SONG_SRCS))
+
+MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
+MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
+
+ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS) $(SONG_OBJS) $(MID_OBJS)
 ALL_DEPS := $(ALL_OBJS:%.o=%.d)
 
 include graphics_file_rules.mk
@@ -146,7 +162,7 @@ $(REGION_CLEAN_TARGETS): clean_%:
 $(LEGACY_REGION_TARGETS): fomt_%: compare_%
 
 clean_all: $(REGION_CLEAN_TARGETS)
-	@rm -f $(MIDI_INCLUDES) $(DIRECT_SOUND_BINS)
+	@rm -f $(MID_ASM) $(DIRECT_SOUND_BINS)
 
 # Check the selected build against its original ROM checksum.
 
@@ -342,7 +358,7 @@ $(BUILD_DIR)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 # authored source. Nested include edits also update the dependency graph.
 $(BUILD_DIR)/%.d: %.s $(SCANINC) Makefile config.mk
 	@mkdir -p $(dir $@)
-	@$(SCANINC) -M $@ $(SCANINC_DEFINES) $(INCFLAGS) -I . -I include $<
+	@$(SCANINC) -M $@ $(SCANINC_DEFINES) $(INCFLAGS) -I . -I include -I sound $<
 
 # ASM object
 $(BUILD_DIR)/%.o: %.s $(BUILD_DIR)/%.d

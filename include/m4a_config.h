@@ -6,8 +6,6 @@ extern char _M4aMaxLines[];
 
 #define MAX_LINES ((u32) _M4aMaxLines)
 
-#define M4A_TRACKS_PER_PLAYER 8
-
 #define SOUND_MODE \
     (10 << SOUND_MODE_MAXCHN_SHIFT) | \
     (11 << SOUND_MODE_MASVOL_SHIFT) | \

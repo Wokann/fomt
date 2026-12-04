@@ -6,6 +6,7 @@ charmap_jp.txt whitespace=-trailing-space
 graphics/**/*.map binary
 *.bin binary
 *.mid binary
+*.pcm binary
 *.wav binary
 sound/songs/midi/midi.cfg text eol=lf
 *.pal text eol=crlf

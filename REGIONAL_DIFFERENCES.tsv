@@ -14043,7 +14043,6 @@
 原生目标数据	src/script_engine.o(.rodata)	JP / US=EU=DE	13	13	13	13
 原生目标数据	src/scroll_menu.o(.rodata)	JP / US=EU=DE	30	30	30	30
 原生目标数据	src/shop_common.o(.rodata)	JP / US=EU / DE	64	64	64	64
-原生目标数据	sound/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
 原生目标数据	src/staff_credits.o(.rodata)	JP / US=EU / DE	1372	1568	1568	1568
 原生目标数据	src/town_map.o(.rodata)	JP / US=EU / DE	4604	4700	4700	4772
 原生目标数据	src/wedding_date.o(.rodata)	JP / US=EU=DE	35	37	37	37
@@ -15963,26 +15962,25 @@
 链接输入大小	src/scroll_menu.o(.text)	JP / US=EU=DE	5448	5484	5484	5484
 链接输入大小	src/shop_common.o(.text)	JP / US=EU=DE	9700	10264	10264	10264
 链接输入大小	src/shop_resource_slots.o(.text)	US=EU=DE / 缺 JP	—	856	856	856
-链接输入大小	sound/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
 链接输入大小	src/staff_credits.o(.rodata)	JP / US=EU=DE	1372	1568	1568	1568
 链接输入大小	src/staff_credits.o(.text)	JP / US=EU=DE	2120	2296	2296	2296
 链接输入大小	src/town_map.o(.rodata)	JP / US=EU / DE	4604	4700	4700	4772
 链接输入大小	src/ui_quantity_selector.o(.text)	JP / US=EU=DE	1104	1072	1072	1072
 链接输入大小	src/wedding_date.o(.rodata)	JP / US=EU=DE	35	37	37	37
 链接输出段	.pad	JP / US / EU / DE	4 B @ 0877FE58	4 B @ 0875C240	4 B @ 0875C29C	4 B @ 0874C684
-链接输出段	.rodata	JP / US / EU / DE	351680 B @ 080E4E0C	344252 B @ 080E59CC	344264 B @ 080E5A18	352728 B @ 080E5930
+链接输出段	.rodata	JP / US / EU / DE	1806452 B @ 080E4E0C	1799024 B @ 080E59CC	1799036 B @ 080E5A18	1807500 B @ 080E5930
 链接输出段	.text	JP / US / EU / DE	937484 B @ 08000000	940492 B @ 08000000	940568 B @ 08000000	940336 B @ 08000000
 链接输出段	font_data	JP / US / EU / DE	188360 B @ 087515A8	188360 B @ 084F90CC	188360 B @ 084F9128	188360 B @ 0871DDD4
 链接输出段	gfx_data	JP / US / EU / DE	2308848 B @ 082AD1F0	2312388 B @ 08527094	2312388 B @ 085270F0	2313540 B @ 082AE130
 链接输出段	lib_rodata	JP / US / EU / DE	160 B @ 0877F570	160 B @ 0875B958	160 B @ 0875B9B4	160 B @ 0874BD9C
 链接输出段	script_data	JP / US / EU / DE	2558152 B @ 084E0CE0	2412572 B @ 082AC0B0	2412576 B @ 082AC108	2338656 B @ 084E2E74
-链接输出段	song_data	JP / US / EU / DE	1517092 B @ 0813ABCC	1517096 B @ 08139A88	1517096 B @ 08139AE0	1517096 B @ 0813BB08
+链接输出段	song_data	JP / US / EU / DE	62320 B @ 0829DE80	62324 B @ 0829CD3C	62324 B @ 0829CD94	62324 B @ 0829EDBC
 地区条件位置	Makefile	行号 148,150,152	—	—	—	—
 地区条件位置	asm/data/graphics.s	行号 3,9128,9131,18304,18309,18334,18978,26548,26624,26628,26683,26692,26750,27110,27117,27119,27125,27819,27826	—	—	—	—
 地区条件位置	charmap.txt	行号 177,193	—	—	—	—
 地区条件位置	config.mk	行号 25,34,43,52	—	—	—	—
-地区条件位置	sound/songs/record_summer_memories.inc	行号 8	—	—	—	—
-地区条件位置	sound/songs/audio_183.inc	行号 56,160,219,321	—	—	—	—
+地区条件位置	sound/songs/m4a/record_summer_memories.s	行号 12	—	—	—	—
+地区条件位置	sound/songs/m4a/audio_183.s	行号 60,164,223,325	—	—	—	—
 地区条件位置	graphics/regional_resource_08728208/archive.inc	行号 25,34	—	—	—	—
 地区条件位置	graphics/regional_resource_0872be64/archive.inc	行号 3	—	—	—	—
 地区条件位置	graphics/regional_resource_0872de44/archive.inc	行号 36,94	—	—	—	—

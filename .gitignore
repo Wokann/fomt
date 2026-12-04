@@ -18,7 +18,7 @@ graphics/**/*.4bpp
 graphics/**/*.8bpp
 graphics/**/*.gbapal
 # Generated audio sequences and waveforms.
-sound/songs/midi/*.inc
+sound/songs/midi/*.s
 sound/direct_sound_samples/*.bin
 tools/mid2agb/mid2agb
 tools/mid2agb/mid2agb.exe

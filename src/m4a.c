@@ -73,11 +73,6 @@ extern void ply_xswee(struct MusicPlayer *, struct MusicPlayerTrack *);
 
 SECTION(".bss") ALIGN(4) u8 SoundMainRam[0x400] = { 0 };
 
-EWRAM_DATA struct MusicPlayerTrack gMusicPlayerTrackA[M4A_TRACKS_PER_PLAYER] = { 0 };
-EWRAM_DATA struct MusicPlayerTrack gMusicPlayerTrackB[M4A_TRACKS_PER_PLAYER] = { 0 };
-EWRAM_DATA struct MusicPlayerTrack gMusicPlayerTrackC[M4A_TRACKS_PER_PLAYER] = { 0 };
-EWRAM_DATA struct MusicPlayerTrack gMusicPlayerTrackD[M4A_TRACKS_PER_PLAYER] = { 0 };
-EWRAM_DATA struct MusicPlayerTrack gMusicPlayerTrackE[M4A_TRACKS_PER_PLAYER] = { 0 };
 EWRAM_DATA struct SoundInfo gSoundInfo = { 0 };
 EWRAM_DATA MPlayFunc gMPlayJumpTable[36] = { 0 };
 EWRAM_DATA struct CgbChannel gCgbChans[4] = { 0 };
@@ -231,12 +226,6 @@ XcmdFunc const gXcmdTable[] = {
     ply_xleng,
     ply_xswee,
 };
-
-#include "sound/voice_groups.inc"
-#include "sound/programmable_wave_data.inc"
-#include "sound/music_player_table.inc"
-#include "sound/song_table.inc"
-
 
 u32 MidiKeyToFreq(struct WaveData * wav, u8 key, u8 fine_adjust)
 {
