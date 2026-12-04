@@ -26,7 +26,7 @@ void GameEventState::RegisterEventVariable(u16 value)
     {
         u16 const * const value_pointer = &value;
         u32 const old_count = registered_variables.count;
-        if (old_count <= 2)
+        if (old_count < ARRAY_COUNT(registered_variables.values))
         {
             u16 * const entry = registered_variables.values + old_count;
             if (entry != nullptr)

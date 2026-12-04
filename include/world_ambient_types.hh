@@ -14,10 +14,8 @@ struct WorldAmbientSavedState {
     u8 unk_09[3];
 };
 
-// Three 16-byte records follow CursedToolState in the saved actor state.
-// Initialization clears only each record's low nibble, not the other words.
-// The ambient controller owns three of these 16-byte saved records.
-// Only kind is initialized; unused bits and other fields retain their bytes.
+// Each ambient actor saves its kind and location state. Empty entries
+// initialize only the kind field.
 struct GameStateActorRecord {
     GameStateActorRecord() : kind(0) {}
 
@@ -26,6 +24,11 @@ struct GameStateActorRecord {
     /* +04 */ WorldAmbientSavedState state;
 };
 
+
+struct WorldAmbientSavedRecords {
+    enum { COUNT = 3 };
+    GameStateActorRecord entries[COUNT];
+};
 
 // The selector uses a five-byte stride: four seasonal weights, then its count
 // parameter. A parameter above 1 produces 1 + RandomBelow(parameter - 1).
@@ -40,7 +43,7 @@ struct WorldAmbientEntity;
 // The controller embeds a count-prefixed container. Its unused capacity
 // is storage; only the counted owners are constructed and destroyed.
 struct WorldAmbientSpriteOwners {
-    enum { CAPACITY = 3 };
+    enum { CAPACITY = WorldAmbientSavedRecords::COUNT };
     typedef SmartPtr<WorldAmbientSprite> Owner;
 
     WorldAmbientSpriteOwners() : count(0) {}

@@ -179,13 +179,12 @@ struct GameStateSaveImage {
     /* 0x2C80 */ FishingRecords fishing_records;
     /* 0x2E58 */ MineFloorState mine_floor;
     /* 0x3480 */ CursedToolState cursed_tools;
-    /* 0x3494 */ GameStateActorRecord actor_records[3];
+    /* 0x3494 */ WorldAmbientSavedRecords ambient_records;
     // Event-control mode also gates player stamina/fatigue action paths.
     /* 0x34C4 */ u8 scripted_npc_control;
     /* 0x34C5 */ u8 shooting_star_shipping_bonus;
-    // The native initializer places this member at the next word boundary.
-    // The two bytes after the preceding flags are padding, not array data.
-    /* 0x34C8 */ FieldItemState field_items ALIGN(4);
+    // Two alignment bytes follow the preceding flags.
+    /* 0x34C8 */ FieldItemState field_items;
     /* 0x34D8 */ MapPatchFlags map_patch_flags;
     /* 0x34DC */ WildDogRuntimeData wild_dog;
 };

@@ -25,7 +25,7 @@ struct WorldAmbientSpriteController : EntityVisualController {
     typedef WorldAmbientSpriteOwners::Owner SpriteOwner;
 
     inline WorldAmbientSpriteController(WorldAmbientEntity * owner);
-    inline WorldAmbientSpriteController(WorldAmbientEntity * owner, GameStateActorRecord * saved);
+    inline WorldAmbientSpriteController(WorldAmbientEntity * owner, WorldAmbientSavedRecords & saved);
     virtual ~WorldAmbientSpriteController();
     virtual void Update();
     virtual void Draw(EntityDrawContext const & context);
@@ -634,13 +634,13 @@ struct WorldAmbientBrownInsect : WorldAmbientSprite {
 // World slot 84 saves exactly three ambient records. The flag chooses between
 // restoring those records and generating a fresh set after vfunc_14.
 struct WorldAmbientEntity : AEntity {
-    inline WorldAmbientEntity(GameObject * world, GameStateActorRecord * records);
+    inline WorldAmbientEntity(GameObject * world, WorldAmbientSavedRecords * records);
 
     virtual ~WorldAmbientEntity();
     virtual void vfunc_14();
     virtual EntityVisualController * CreateVisualController();
 
-    /* +18 */ GameStateActorRecord * records;
+    /* +18 */ WorldAmbientSavedRecords * records;
     /* +1C */ bool restore_saved_records;
 };
 

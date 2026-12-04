@@ -16,10 +16,11 @@ struct PACKED FieldItemAvailabilityByte
 };
 
 // Save image +0x34C8: 56 availability bits, then fifteen packed 3-bit values.
-// The last three bits and final alignment byte are not initialized by Reset.
+// Reset leaves the three spare bits and the tail padding untouched.
+// Save-image copies preserve the entire word-aligned record.
 // Hits with the appropriate tool reduce the resource values of stones and stumps.
 // Their u32 base type also preserves the native cross-byte write operations.
-struct PACKED ALIGN(2) FieldItemState
+struct PACKED ALIGN(4) FieldItemState
 {
     FieldItemState(); // Intentionally does not initialize storage; Reset is separate.
     void Reset();

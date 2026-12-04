@@ -165,7 +165,7 @@ WorldAmbientEntity::~WorldAmbientEntity()
 {
     WorldAmbientSpriteController * controller = static_cast<WorldAmbientSpriteController *>(unk_10.Get());
     if (controller != nullptr) {
-        GameStateActorRecord * record = records;
+        GameStateActorRecord * record = records->entries;
         u32 i = 0;
         u32 count = controller->sprites.count;
         for (; i < count; ++i) {
@@ -184,12 +184,12 @@ void WorldAmbientEntity::vfunc_14()
 }
 
 inline WorldAmbientSpriteController::WorldAmbientSpriteController(
-    WorldAmbientEntity * owner, GameStateActorRecord * saved)
+    WorldAmbientEntity * owner, WorldAmbientSavedRecords & saved)
     : EntityVisualController(owner), sprites()
 {
     GameObject * world = GetGameWorld(*owner);
     for (u32 i = 0; i < WorldAmbientSpriteOwners::CAPACITY; ++i) {
-        GameStateActorRecord & record = saved[i];
+        GameStateActorRecord & record = saved.entries[i];
         switch (record.kind) {
         case WorldAmbientSquirrel::KIND:
             sprites.Append(new WorldAmbientSquirrel(world, record.state));
@@ -246,7 +246,7 @@ EntityVisualController * WorldAmbientEntity::CreateVisualController()
 {
     WorldAmbientSpriteController * result = nullptr;
     if (restore_saved_records)
-        result = new WorldAmbientSpriteController(this, records);
+        result = new WorldAmbientSpriteController(this, *records);
     else
         result = new WorldAmbientSpriteController(this);
     return result;
