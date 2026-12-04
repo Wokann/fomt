@@ -17,6 +17,13 @@ graphics/**/*.1bpp
 graphics/**/*.4bpp
 graphics/**/*.8bpp
 graphics/**/*.gbapal
+# Generated audio sequences and waveforms.
+sound/songs/midi/*.inc
+sound/direct_sound_samples/*.bin
+tools/mid2agb/mid2agb
+tools/mid2agb/mid2agb.exe
+tools/wav2agb/wav2agb
+tools/wav2agb/wav2agb.exe
 tools/verify-gfx-range
 tools/verify-gfx-range.exe
 tools/scaninc/scaninc

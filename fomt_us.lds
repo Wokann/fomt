@@ -672,7 +672,7 @@ SECTIONS
         src/m4a.o(.rodata);
         _M4aNumMusicPlayers = ABSOLUTE((gMusicPlayerTableEnd - gMusicPlayerTable) / 12);
         _M4aNumSongs = ABSOLUTE((gSongTableEnd - gSongTable) / 8);
-        src/sound_data.o(.rodata);
+        sound/sound_data.o(.rodata);
     } > ROM = 0
 
     script_data :

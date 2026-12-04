@@ -8990,7 +8990,10 @@ VSync、帧命令链表和声音主程序。构造时检查 DMA1 的使能位，
 | EU | 0829CD94–082AC108 | 0xF374 |
 | DE | 0829EDBC–082AE130 | 0xF374 |
 
-四版通过 `data/sound/songs.inc` 按原顺序包含 `data/sound/songs/` 下的 144 份 M4A 音序，每份保留自己的轨道、音色表引用和歌曲头。每版的轨道内有
+四版通过 `sound/song_sequences.inc` 按原顺序包含 144 份 M4A 音序。44 份由
+`sound/songs/midi/` 下的 MIDI 生成，其余 100 份保留在 `sound/songs/` 下。
+106 份 Direct Sound 采样由 `sound/direct_sound_samples/` 下的 WAV 生成。
+音轨、音色表引用和歌曲头均保留原结构。每版的轨道内有
 1,392 次模式调用（`PATT`）和 149 次跳转（`GOTO`），共指向 561 个本轨
 命令入口。操作数紧随操作码，允许从非四字节边界读取。真实的 JP 差异仅在
 唱片 Summer Memories 的第 1 轨，以及 183 号曲的第 1、2 轨。

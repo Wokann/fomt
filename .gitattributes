@@ -5,6 +5,9 @@ charmap_jp.txt whitespace=-trailing-space
 *.4bpp binary
 graphics/**/*.map binary
 *.bin binary
+*.mid binary
+*.wav binary
+sound/songs/midi/midi.cfg text eol=lf
 *.pal text eol=crlf
 
 # Compiler patches retain verbatim upstream whitespace and LF context lines.

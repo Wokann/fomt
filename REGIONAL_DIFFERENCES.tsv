@@ -14043,7 +14043,7 @@
 原生目标数据	src/script_engine.o(.rodata)	JP / US=EU=DE	13	13	13	13
 原生目标数据	src/scroll_menu.o(.rodata)	JP / US=EU=DE	30	30	30	30
 原生目标数据	src/shop_common.o(.rodata)	JP / US=EU / DE	64	64	64	64
-原生目标数据	src/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
+原生目标数据	sound/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
 原生目标数据	src/staff_credits.o(.rodata)	JP / US=EU / DE	1372	1568	1568	1568
 原生目标数据	src/town_map.o(.rodata)	JP / US=EU / DE	4604	4700	4700	4772
 原生目标数据	src/wedding_date.o(.rodata)	JP / US=EU=DE	35	37	37	37
@@ -15963,7 +15963,7 @@
 链接输入大小	src/scroll_menu.o(.text)	JP / US=EU=DE	5448	5484	5484	5484
 链接输入大小	src/shop_common.o(.text)	JP / US=EU=DE	9700	10264	10264	10264
 链接输入大小	src/shop_resource_slots.o(.text)	US=EU=DE / 缺 JP	—	856	856	856
-链接输入大小	src/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
+链接输入大小	sound/sound_data.o(.rodata)	JP / US=EU=DE	1510948	1510952	1510952	1510952
 链接输入大小	src/staff_credits.o(.rodata)	JP / US=EU=DE	1372	1568	1568	1568
 链接输入大小	src/staff_credits.o(.text)	JP / US=EU=DE	2120	2296	2296	2296
 链接输入大小	src/town_map.o(.rodata)	JP / US=EU / DE	4604	4700	4700	4772
@@ -15981,8 +15981,8 @@
 地区条件位置	asm/data/graphics.s	行号 3,9128,9131,18304,18309,18334,18978,26548,26624,26628,26683,26692,26750,27110,27117,27119,27125,27819,27826	—	—	—	—
 地区条件位置	charmap.txt	行号 177,193	—	—	—	—
 地区条件位置	config.mk	行号 25,34,43,52	—	—	—	—
-地区条件位置	data/sound/songs/record_summer_memories.inc	行号 8	—	—	—	—
-地区条件位置	data/sound/songs/audio_183.inc	行号 56,160,219,321	—	—	—	—
+地区条件位置	sound/songs/record_summer_memories.inc	行号 8	—	—	—	—
+地区条件位置	sound/songs/audio_183.inc	行号 56,160,219,321	—	—	—	—
 地区条件位置	graphics/regional_resource_08728208/archive.inc	行号 25,34	—	—	—	—
 地区条件位置	graphics/regional_resource_0872be64/archive.inc	行号 3	—	—	—	—
 地区条件位置	graphics/regional_resource_0872de44/archive.inc	行号 36,94	—	—	—	—

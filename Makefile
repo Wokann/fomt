@@ -102,13 +102,14 @@ C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 CXX_SRCS := $(filter-out $(SRC_DIR)/reference_guide.cc,$(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc))
 CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 
-ASM_SRCS := $(wildcard $(SRC_DIR)/*.s)
+ASM_SRCS := $(wildcard $(SRC_DIR)/*.s) sound/sound_data.s
 ASM_OBJS := $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 
 ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)
 ALL_DEPS := $(ALL_OBJS:%.o=%.d)
 
 include graphics_file_rules.mk
+include audio_rules.mk
 
 SUBDIRS := $(sort $(dir $(ALL_OBJS)))
 $(shell mkdir -p $(SUBDIRS))
