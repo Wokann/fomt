@@ -75,7 +75,7 @@ void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination)
 
 #include "world_map.hh"
 #include "map_data.hh"
-u8 GetWorldMapDataFlags(GameSceneWorldMap * map)
+u8 GetWorldMapEnvironment(GameSceneWorldMap * map)
 {
-    return GetMapData(map->map_data_id)->flags;
+    return GetMapData(map->map_data_id)->environment;
 }

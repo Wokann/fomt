@@ -456,7 +456,7 @@ asm_unified(
     "ldr r0, [r7, #4]\n"
     "ldr r0, [r0, #4]\n"
     "bl GetMapData\n"
-    "adds r0, #36\n"
+    "adds r0, #36 @ MapData::environment\n"
     "ldrb r0, [r0, #0]\n"
     "cmp r0, #0\n"
     "bne .Lgame_world_ctor_2FA\n"
@@ -676,7 +676,7 @@ bool GameSceneWorld::IsTimePaused() const
 {
     GameSceneWorld const & world = *this;
     if (world.updates_suspended == 0
-        && GetMapData(world.data.map.value->map_data_id)->flags == 0)
+        && GetMapData(world.data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
         return false;
     return true;
 }
@@ -724,10 +724,10 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
 
     PlayerActor * player = static_cast<PlayerActor *>(GetEntity(ENTITY_PLAYER));
     data.map->Update();
-    u32 map_flags = GetMapData(data.map.value->map_data_id)->flags;
+    u32 environment = GetMapData(data.map.value->map_data_id)->environment;
     u32 current_map = data.map.value->map;
     bool minute_advanced = false;
-    if (!updates_suspended && !save->scripted_npc_control && map_flags == 0 && !player->IsClockPausedByAction()) {
+    if (!updates_suspended && !save->scripted_npc_control && environment == MAP_ENVIRONMENT_OUTDOOR_RULES && !player->IsClockPausedByAction()) {
         if (calendar.Tick(25)) {
             GameCalendar current = calendar.Value();
             u32 hour = current.time.clock_hour;
@@ -761,7 +761,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
         if (value != nullptr) {
             if (value->IsNormalUpdateSuspended())
                 value->UpdateWhileSuspended(context);
-            else if (map_flags == 0 || current_map == value->GetMap())
+            else if (environment == MAP_ENVIRONMENT_OUTDOOR_RULES || current_map == value->GetMap())
                 value->Update(context);
         }
     }
@@ -3508,7 +3508,7 @@ asm_unified(
     "    ldr r0, [r3, #4]\n"
     "    ldr r0, [r0, #4]\n"
     "    bl GetMapData\n"
-    "    adds r0, #0x24\n"
+    "    adds r0, #0x24 @ MapData::environment\n"
     "    ldrb r1, [r0]\n"
     "    movs r0, #1\n"
     "    movs r4, #0xce\n"
@@ -3902,7 +3902,7 @@ void GameSceneWorld::RefreshMapTimeOfDayPalette()
     GameSceneWorld & world = *this;
     world.data.map.value->RefreshAppearance(world.time_of_day_period,
         world.time_palette_blend, 30 - world.time_palette_blend);
-    if (GetMapData(world.data.map.value->map_data_id)->flags == 0) {
+    if (GetMapData(world.data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
         GameCalendar const & calendar = *world.calendar;
         UpdateWorldTimeOfDayPalettes(world, calendar.time.clock_hour,
             calendar.time.clock_minute, 1);
@@ -4152,7 +4152,7 @@ asm_unified(
     "    ldr r0, [r7, #4]\n"
     "    ldr r0, [r0, #4]\n"
     "    bl GetMapData\n"
-    "    adds r0, #0x24\n"
+    "    adds r0, #0x24 @ MapData::environment\n"
     "    ldrb r0, [r0]\n"
     "    cmp r0, #0\n"
     "    bne .L08019E52\n"
@@ -4283,7 +4283,7 @@ asm_unified(
     "    ldr r0, [r7, #4]\n"
     "    ldr r0, [r0, #4]\n"
     "    bl GetMapData\n"
-    "    adds r0, #0x24\n"
+    "    adds r0, #0x24 @ MapData::environment\n"
     "    ldrb r0, [r0]\n"
     "    cmp r0, #0\n"
     "    bne .L08019F16\n"
@@ -4319,7 +4319,7 @@ asm_unified(
 bool GameSceneWorld::vfunc_120(Location const & location)
 {
     GameSceneWorld & world = *this;
-    if (GetMapData(world.data.map.value->map_data_id)->flags != 0
+    if (GetMapData(world.data.map.value->map_data_id)->environment != MAP_ENVIRONMENT_OUTDOOR_RULES
         || (GetCalendarEffectiveSeason(world.save->clock.calendar) != SEASON_WINTER
             && !func_080A5EB8(world.data.map.value, location)))
         return false;
@@ -6900,7 +6900,7 @@ asm_unified(
     "    ldr r0, [r7, #4]\n"
     "    ldr r0, [r0, #4]\n"
     "    bl GetMapData\n"
-    "    adds r0, #0x24\n"
+    "    adds r0, #0x24 @ MapData::environment\n"
     "    ldrb r0, [r0]\n"
     "    cmp r0, #0\n"
     "    beq .Lraw_game_state_2129_2\n"
@@ -9798,15 +9798,15 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
     u32 position_count;
     i32 map_data_id = world.data.map.value->map_data_id;
     switch (map_data_id) {
-    case 41:
+    case MAP_DATA_FARMHOUSE:
         positions = gFarmHouseOriginalRelocationPositions;
         position_count = 5;
         break;
-    case 42:
+    case MAP_DATA_FARMHOUSE_UPGRADE_1:
         positions = gFarmHouseFirstExtensionRelocationPositions;
         position_count = 6;
         break;
-    case 43:
+    case MAP_DATA_FARMHOUSE_UPGRADE_2:
         positions = gFarmHouseSecondExtensionRelocationPositions;
         position_count = 6;
         break;
@@ -10324,7 +10324,7 @@ asm_unified(
     "    ldr r0, [r7, #4]\n"
     "    ldr r0, [r0, #4]\n"
     "    bl GetMapData\n"
-    "    adds r0, #0x24\n"
+    "    adds r0, #0x24 @ MapData::environment\n"
     "    ldrb r0, [r0]\n"
     "    cmp r0, #0\n"
     "    bne .Lworld_clock_eda2\n"

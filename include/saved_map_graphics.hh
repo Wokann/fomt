@@ -22,7 +22,7 @@ EXTERN_C
 u16 GetSavedMapRecordResourceGroupId(u32 record_index, u8 variant);
 u32 SelectSavedWorldMapData(GameSceneSavedMap * map);
 void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination);
-u8 GetWorldMapDataFlags(GameSceneWorldMap * map);
+u8 GetWorldMapEnvironment(GameSceneWorldMap * map);
 EXTERN_C_END
 
 #endif // SAVED_MAP_GRAPHICS_HH

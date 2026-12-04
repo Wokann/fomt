@@ -2,10 +2,17 @@
 #define MAP_DATA_HH
 
 #include "prelude.h"
+#include "map_selection.h"
 
 union FieldRenderTileAttributes;
 
 extern "C" {
+
+enum MapEnvironment
+{
+    MAP_ENVIRONMENT_OUTDOOR_RULES,
+    MAP_ENVIRONMENT_INDOOR_RULES,
+};
 
 struct MapData
 {
@@ -16,18 +23,14 @@ struct MapData
     void const * terrain_grid;
     u16 width;
     u16 height;
-    u8 flags;
+    // Tutorial fields and mine entrances also use indoor rules.
+    u8 environment;
     u8 padding[3];
 
     // Terrain grids retain their declared row width at the resource definition.
     u8 const * GetTerrainIndices() const { return static_cast<u8 const *>(terrain_grid); }
 };
 
-
-enum
-{
-    MAP_DATA_COUNT = 66,
-};
 
 extern MapData const gMapData[MAP_DATA_COUNT];
 
