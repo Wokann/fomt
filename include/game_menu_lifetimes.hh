@@ -44,13 +44,13 @@ struct GameMenuSpritePanelOwner {
 };
 
 struct GameSceneMenuResourceState {
-    u16 unk_00;
-    u16 unk_02;
+    u16 x;
+    u16 y;
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_34;
+    u8 visible;
     GameSceneMenuResourceState(IndexedResourceProvider * provider, u32 index, i32 delta)
-        : unk_00(0), unk_02(0), handle(provider, index, delta), parameters(), unk_34(0) {}
+        : x(0), y(0), handle(provider, index, delta), parameters(), visible(0) {}
 };
 #pragma interface "game_menu_lifetimes.hh"
 struct GameSceneMenuCorePrefix : HardwareContext {
@@ -75,13 +75,13 @@ public:
 // The menu owns its tilemap resources and the queued hardware commands.
 struct GameSceneMenuTilemapData {
     GameSceneMenuCorePrefix * core;
-    ObjTileCollectionEntry unk_04;
-    ObjTileCollectionEntry unk_0C;
-    ObjPaletteCollectionEntry unk_14;
+    ObjTileCollectionEntry upper_arrow_tiles;
+    ObjTileCollectionEntry lower_arrow_tiles;
+    ObjPaletteCollectionEntry arrow_palette;
     IndexedResourceArchive archive;
-    GameSceneMenuResourceState first;
-    GameSceneMenuResourceState second;
-    u32 unk_BC;
+    GameSceneMenuResourceState upper_arrow;
+    GameSceneMenuResourceState lower_arrow;
+    u32 page_index;
     GameSceneMenuCommandQueue commands;
     explicit GameSceneMenuTilemapData(GameSceneMenuCorePrefix * owner)
         asm("ConstructMenuTilemapData");

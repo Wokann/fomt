@@ -89,6 +89,10 @@ char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedS
 void UpdateMenuCursorRendering(GameSceneMenuCursorData *);
 void UpdateMenuSpriteRendering(GameSceneMenuSpriteData *);
 void UpdateMenuTilemapRendering(GameSceneMenuTilemapData *);
+void InitializeStorageMenuPageDisplay(GameSceneMenuTilemapData *);
+void SetStorageMenuPage(GameSceneMenuTilemapData *, u32 page_index);
+u32 AdvanceStorageMenuPage(GameSceneMenuTilemapData *);
+u32 RetreatStorageMenuPage(GameSceneMenuTilemapData *);
 }
 
 

@@ -1239,8 +1239,10 @@ void GameSceneMenuSelectionCore::Update()
 extern "C" u8 const gUiNavigationArrowArchive[];
 
 GameSceneMenuTilemapData::GameSceneMenuTilemapData(GameSceneMenuCorePrefix * owner)
-    : core(owner), unk_04(2), unk_0C(2), unk_14(), archive(gUiNavigationArrowArchive),
-      first(&archive, 0, 0x100), second(&archive, 1, 0x100), unk_BC(0), commands()
+    : core(owner),
+      upper_arrow_tiles(2), lower_arrow_tiles(2), arrow_palette(),
+      archive(gUiNavigationArrowArchive),
+      upper_arrow(&archive, 0, 0x100), lower_arrow(&archive, 1, 0x100), page_index(0), commands()
 {
 }
 
@@ -1272,8 +1274,8 @@ extern "C" void QueueMenuTilemapDecimal(GameSceneMenuTilemapData * data, u32 val
 
 asm_unified(
     ".text\n"
-    "thumb_func_start func_080CE598\n"
-    "func_080CE598:\n"
+    "thumb_func_start InitializeStorageMenuPageDisplay\n"
+    "InitializeStorageMenuPageDisplay:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -1544,73 +1546,73 @@ asm_unified(
 
 extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
 {
-    data->first.unk_34 = 1;
-    data->second.unk_34 = 1;
+    data->upper_arrow.visible = 1;
+    data->lower_arrow.visible = 1;
     IndexedResourceSpriteParameters parameters;
-    if (data->first.unk_34) {
+    if (data->upper_arrow.visible) {
         if (data->core->unk_88 == 3)
-            UpdateIndexedResourceHandle(&data->first.handle);
-        IndexedResourceGroupResult group = data->first.handle.GetGroupData();
-        parameters = data->first.parameters;
-        parameters.x = data->first.unk_00;
-        parameters.y = data->first.unk_02;
+            UpdateIndexedResourceHandle(&data->upper_arrow.handle);
+        IndexedResourceGroupResult group = data->upper_arrow.handle.GetGroupData();
+        parameters = data->upper_arrow.parameters;
+        parameters.x = data->upper_arrow.x;
+        parameters.y = data->upper_arrow.y;
         parameters.priority = 1;
-        parameters.palette_offset = data->unk_14.GetIndex();
-        parameters.tile_offset = data->unk_04.GetTileIndex();
+        parameters.palette_offset = data->arrow_palette.GetIndex();
+        parameters.tile_offset = data->upper_arrow_tiles.GetTileIndex();
         parameters.mosaic = 1;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)), group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + data->unk_04.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            reinterpret_cast<void *>(OBJ_VRAM0 + data->upper_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
-    if (data->second.unk_34) {
+    if (data->lower_arrow.visible) {
         if (data->core->unk_88 == 3)
-            UpdateIndexedResourceHandle(&data->second.handle);
-        IndexedResourceGroupResult group = data->second.handle.GetGroupData();
-        parameters = data->second.parameters;
-        parameters.x = data->second.unk_00;
-        parameters.y = data->second.unk_02;
+            UpdateIndexedResourceHandle(&data->lower_arrow.handle);
+        IndexedResourceGroupResult group = data->lower_arrow.handle.GetGroupData();
+        parameters = data->lower_arrow.parameters;
+        parameters.x = data->lower_arrow.x;
+        parameters.y = data->lower_arrow.y;
         parameters.priority = 1;
-        parameters.palette_offset = data->unk_14.GetIndex();
-        parameters.tile_offset = data->unk_0C.GetTileIndex();
+        parameters.palette_offset = data->arrow_palette.GetIndex();
+        parameters.tile_offset = data->lower_arrow_tiles.GetTileIndex();
         parameters.mosaic = 1;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)), group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + data->unk_0C.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            reinterpret_cast<void *>(OBJ_VRAM0 + data->lower_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
 }
 
 
-extern "C" void func_080CEB5C(GameSceneMenuTilemapData * data, u32 frame)
+extern "C" void SetStorageMenuPage(GameSceneMenuTilemapData * data, u32 page_index)
 {
-    data->unk_BC = frame;
+    data->page_index = page_index;
 
-    QueueMenuTilemapDecimal(data, frame + 1, (u16 *)0x0600F0F6, 32, 0, 32);
+    QueueMenuTilemapDecimal(data, page_index + 1, (u16 *)0x0600F0F6, 32, 0, 32);
 }
 
-extern "C" u32 func_080CEB80(GameSceneMenuTilemapData * data)
+extern "C" u32 AdvanceStorageMenuPage(GameSceneMenuTilemapData * data)
 {
-    if (data->unk_BC <= 6)
-        data->unk_BC++;
+    if (data->page_index <= 6)
+        data->page_index++;
     else
-        data->unk_BC = 0;
+        data->page_index = 0;
 
-    QueueMenuTilemapDecimal(data, data->unk_BC + 1, (u16 *)0x0600F0F6, 32, 0, 32);
+    QueueMenuTilemapDecimal(data, data->page_index + 1, (u16 *)0x0600F0F6, 32, 0, 32);
 
-    return data->unk_BC;
+    return data->page_index;
 }
 
-extern "C" u32 func_080CEBC0(GameSceneMenuTilemapData * data)
+extern "C" u32 RetreatStorageMenuPage(GameSceneMenuTilemapData * data)
 {
-    if (data->unk_BC != 0)
-        data->unk_BC--;
+    if (data->page_index != 0)
+        data->page_index--;
     else
-        data->unk_BC = 7;
+        data->page_index = 7;
 
-    QueueMenuTilemapDecimal(data, data->unk_BC + 1, (u16 *)0x0600F0F6, 32, 0, 32);
+    QueueMenuTilemapDecimal(data, data->page_index + 1, (u16 *)0x0600F0F6, 32, 0, 32);
 
-    return data->unk_BC;
+    return data->page_index;
 }
 
 GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner)
@@ -1624,15 +1626,15 @@ GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner
 void GameSceneMenuSpriteData::Show(i32 selection, u32 page)
 {
     highlight_visible = 1;
-    sprite.unk_34 = 1;
+    sprite.visible = 1;
     // Wait until the current animation wraps.
     for (;;) {
         if (UpdateIndexedResourceHandle(&sprite.handle).flags.wrapped)
             break;
     }
     MenuGridPosition position = core->GetCursorPosition(selection);
-    sprite.unk_00 = position.x + 8;
-    sprite.unk_02 = position.y;
+    sprite.x = position.x + 8;
+    sprite.y = position.y;
     highlighted_slot = selection;
     highlighted_page = page;
 }
@@ -1640,7 +1642,7 @@ void GameSceneMenuSpriteData::Show(i32 selection, u32 page)
 void GameSceneMenuSpriteData::Hide()
 {
     highlight_visible = 0;
-    sprite.unk_34 = 0;
+    sprite.visible = 0;
     highlighted_slot = 18;
     highlighted_page = 0;
 }
