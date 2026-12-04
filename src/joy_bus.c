@@ -33,13 +33,13 @@ void StartJoyBusCommunication(void)
     JoyBusCommand command;
     if (context->state == 0) {
         context->state = 1;
-        context->unk_14 = 0;
-        context->unk_18 = 0;
-        context->unk_1C = 0;
-        context->unk_20 = 1;
+        context->active_operation = 0;
+        context->completed_result = 0;
+        context->reported_halfwords = 0;
+        context->total_halfwords = 1;
         context->result = 0;
-        context->unk_184 = 0;
-        context->unk_17C = 0;
+        context->transferred_halfwords = 0;
+        context->handling_suspended = 0;
         context->register_retry_ticks = 0;
         context->command_timeout_ticks = 0;
         // The native initializer sets only kind; do not zero the payload.
@@ -62,14 +62,14 @@ void StopJoyBusCommunication(void)
 void UpdateJoyBusCommunication(void)
 {
     if (gJoyBusContext->state != 0) {
-        gJoyBusContext->unk_1C = gJoyBusContext->unk_184;
+        gJoyBusContext->reported_halfwords = gJoyBusContext->transferred_halfwords;
         if (gCurrentJoyBusCommand->kind == 0) {
             if (!IsJoyBusCommandQueueEmpty() && gJoyBusContext->result == 0) {
                 AdvanceJoyBusCommandQueue();
                 gJoyBusContext->command_timeout_ticks = 0;
-            } else if (gJoyBusContext->unk_14 != 0) {
-                gJoyBusContext->unk_14 = 0;
-                gJoyBusContext->unk_18 = gJoyBusContext->result;
+            } else if (gJoyBusContext->active_operation != 0) {
+                gJoyBusContext->active_operation = 0;
+                gJoyBusContext->completed_result = gJoyBusContext->result;
                 gJoyBusContext->result = 0;
                 ClearJoyBusCommandQueue();
             }
@@ -88,8 +88,8 @@ void UpdateJoyBusCommunication(void)
         if (gCurrentJoyBusCommand->kind > 1
             && gJoyBusContext->command_timeout_ticks > 180) {
             func_080D0A94(11);
-            gJoyBusContext->unk_14 = 0;
-            gJoyBusContext->unk_18 = 10;
+            gJoyBusContext->active_operation = 0;
+            gJoyBusContext->completed_result = 10;
             gJoyBusContext->result = 0;
             ClearJoyBusCommandQueue();
         }
@@ -108,7 +108,7 @@ void func_080D0454(u32 mode)
 {
     JoyBusCommand command;
 
-    gJoyBusContext->unk_14 = 1;
+    gJoyBusContext->active_operation = 1;
     command.kind = 1;
     EnqueueJoyBusCommand(&command);
 
@@ -122,7 +122,7 @@ void func_080D0454(u32 mode)
 void QueueJoyBusSend(void const * buffer, u32 size)
 {
     JoyBusCommand command;
-    gJoyBusContext->unk_14 = 2;
+    gJoyBusContext->active_operation = 2;
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
@@ -135,15 +135,15 @@ void QueueJoyBusSend(void const * buffer, u32 size)
     command.halfword_count = size;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
-    gJoyBusContext->unk_1C = 0;
-    gJoyBusContext->unk_20 = size;
-    gJoyBusContext->unk_184 = 0;
+    gJoyBusContext->reported_halfwords = 0;
+    gJoyBusContext->total_halfwords = size;
+    gJoyBusContext->transferred_halfwords = 0;
 }
 
 void QueueJoyBusReceive(void * buffer, u32 size)
 {
     JoyBusCommand command;
-    gJoyBusContext->unk_14 = 3;
+    gJoyBusContext->active_operation = 3;
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
@@ -156,9 +156,9 @@ void QueueJoyBusReceive(void * buffer, u32 size)
     command.halfword_count = size;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
-    gJoyBusContext->unk_1C = 0;
-    gJoyBusContext->unk_20 = size;
-    gJoyBusContext->unk_184 = 0;
+    gJoyBusContext->reported_halfwords = 0;
+    gJoyBusContext->total_halfwords = size;
+    gJoyBusContext->transferred_halfwords = 0;
 }
 
 
@@ -167,7 +167,7 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     void * incoming, u32 incoming_size)
 {
     JoyBusCommand command;
-    gJoyBusContext->unk_14 = 4;
+    gJoyBusContext->active_operation = 4;
     command.kind = 4;
     command.buffer = &gJoyBusContext->unk_24;
     command.halfword_count = 2;
@@ -187,9 +187,9 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     command.halfword_count = outgoing_size;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
-    gJoyBusContext->unk_1C = 0;
-    gJoyBusContext->unk_20 = outgoing_size + incoming_size;
-    gJoyBusContext->unk_184 = 0;
+    gJoyBusContext->reported_halfwords = 0;
+    gJoyBusContext->total_halfwords = outgoing_size + incoming_size;
+    gJoyBusContext->transferred_halfwords = 0;
 }
 
 #if defined(REGION_JP)
@@ -197,7 +197,7 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
 void func_080D05DC(void)
 {
     JoyBusCommand command;
-    gJoyBusContext->unk_14 = 5;
+    gJoyBusContext->active_operation = 5;
     if (gJoyBusContext->unk_30 != 0)
     {
         command.kind = 1;
@@ -245,19 +245,19 @@ void func_080D06A8(void)
 
 u32 func_080D06B4(void)
 {
-    return gJoyBusContext->unk_14 == 0;
+    return gJoyBusContext->active_operation == 0;
 }
 
 u32 func_080D06D0(void)
 {
-    return gJoyBusContext->unk_18;
+    return gJoyBusContext->completed_result;
 }
 
 static u32 func_080CFF60(void)
 {
-    if (gJoyBusContext->unk_20 == 0)
+    if (gJoyBusContext->total_halfwords == 0)
         return 0;
-    return gJoyBusContext->unk_1C * 100 / gJoyBusContext->unk_20;
+    return gJoyBusContext->reported_halfwords * 100 / gJoyBusContext->total_halfwords;
 }
 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -265,7 +265,7 @@ static u32 func_080CFF60(void)
 void func_080D05DC(void)
 {
     JoyBusCommand command;
-    gJoyBusContext->unk_14 = 5;
+    gJoyBusContext->active_operation = 5;
     if (gJoyBusContext->unk_30 != 0)
     {
         command.kind = 1;
@@ -313,19 +313,19 @@ void func_080D06A8(void)
 
 u32 func_080D06B4(void)
 {
-    return gJoyBusContext->unk_14 == 0;
+    return gJoyBusContext->active_operation == 0;
 }
 
 u32 func_080D06D0(void)
 {
-    return gJoyBusContext->unk_18;
+    return gJoyBusContext->completed_result;
 }
 
 static u32 func_080CFF60(void)
 {
-    if (gJoyBusContext->unk_20 == 0)
+    if (gJoyBusContext->total_halfwords == 0)
         return 0;
-    return gJoyBusContext->unk_1C * 100 / gJoyBusContext->unk_20;
+    return gJoyBusContext->reported_halfwords * 100 / gJoyBusContext->total_halfwords;
 }
 
 #endif
@@ -339,7 +339,7 @@ void HandleJoyBusInterrupt(void)
     };
     u32 result = 0;
     u32 events = REG_JOYCNT;
-    if (gJoyBusContext->unk_17C == 0) {
+    if (gJoyBusContext->handling_suspended == 0) {
         if (events & JOY_BUS_RECEIVE_EVENT) {
             u32 received = REG_JOY_RECV;
             result = HandleJoyBusReceivedPacket(&received);
@@ -712,11 +712,11 @@ asm_unified(
 void HandleJoyBusResetSignal(void)
 {
     JoyBusCommand * command = gCurrentJoyBusCommand;
-    if (command->kind == 1 && command->unk_04 <= 2) {
+    if (command->kind == 1 && command->phase <= 2) {
         (void)REG_JOY_RECV;
         REG_JOY_TRANS = gJoyBusContext->local_code;
         REG_JOYSTAT = 0x20;
-        ++command->unk_04;
+        ++command->phase;
     }
 }
 
@@ -736,18 +736,18 @@ void ResetJoyBusCommandResult(void)
 
 void func_080D0A94(u32 result)
 {
-    gJoyBusContext->unk_17C = 1;
+    gJoyBusContext->handling_suspended = 1;
     FinishJoyBusCommand(result);
-    gJoyBusContext->unk_17C = 0;
+    gJoyBusContext->handling_suspended = 0;
 }
 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 
 void func_080D0A94(u32 result)
 {
-    gJoyBusContext->unk_17C = 1;
+    gJoyBusContext->handling_suspended = 1;
     FinishJoyBusCommand(result);
-    gJoyBusContext->unk_17C = 0;
+    gJoyBusContext->handling_suspended = 0;
 }
 
 #endif
@@ -806,8 +806,8 @@ void EnqueueJoyBusCommand(JoyBusCommand * command)
 {
     JoyBusContext * context = gJoyBusContext;
     context->write_index = (context->write_index + 1) % JOY_BUS_COMMAND_SLOT_COUNT;
-    command->unk_04 = 0;
-    command->unk_08 = 0;
+    command->phase = 0;
+    command->halfword_index = 0;
     context->commands[context->write_index] = *command;
 }
 

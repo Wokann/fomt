@@ -10,8 +10,8 @@ typedef struct JoyBusContext JoyBusContext;
 
 struct JoyBusCommand {
     u32 kind;
-    u32 unk_04;
-    u32 unk_08;
+    u32 phase;
+    u32 halfword_index;
     u32 unk_0C;
     void const * buffer;
     u32 unk_14;
@@ -28,10 +28,10 @@ struct JoyBusContext {
     u32 remote_code;
     volatile u32 register_retry_ticks;
     volatile u32 command_timeout_ticks;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
+    u32 active_operation;
+    u32 completed_result;
+    u32 reported_halfwords; // Main-loop snapshot of transferred_halfwords.
+    u32 total_halfwords;
     u32 unk_24;
     /* +28 */ u8 unk_28[4];   // byte-ordered command payload
     u8 unk_2C[4];             // byte-ordered response payload
@@ -39,9 +39,9 @@ struct JoyBusContext {
     u32 read_index;
     u32 write_index;
     JoyBusCommand commands[JOY_BUS_COMMAND_SLOT_COUNT];
-    u32 unk_17C;
+    u32 handling_suspended;
     u32 result;
-    u32 unk_184;
+    u32 transferred_halfwords;
 };
 
 EXTERN_C
@@ -59,7 +59,7 @@ void DisableJoyBusInterrupt(void);
 void ResetJoyBusCommandQueue(void);
 
 // The native ring has ten slots, but does not test for a full queue here.
-// Enqueue also clears unk_04/unk_08 in the caller's command before copying it.
+// Enqueue also clears phase/halfword_index in the caller's command before copying it.
 void EnqueueJoyBusCommand(JoyBusCommand * command);
 void AdvanceJoyBusCommandQueue(void);
 u32 IsJoyBusCommandQueueEmpty(void);
