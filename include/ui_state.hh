@@ -30,27 +30,6 @@ EXTERN_C
 extern u8 const gUiHeartIndicatorArchive[];
 EXTERN_C_END
 
-// Verified views of the state fields consumed by the native UI adapters.
-struct UiObjectState
-{
-    u8 unknown_00[8];
-    i32 state;
-};
-
-struct UiActionStateFlags
-{
-    u8 active : 1;
-    u8 unknown_01 : 7;
-};
-
-struct UiActionState
-{
-    u8 unknown_00[0x1DC];
-    UiActionStateFlags flags_01dc;
-    u8 unknown_01e0[0x10];
-    UiActionStateFlags flags_01f0;
-};
-
 struct UiStateOwner;
 
 EXTERN_C
@@ -148,10 +127,10 @@ int GetUiTextOutputPhysicalRow(UiTextRowOutput const * object, int index);
 UiTextRow * func_080512C8(UiTextRowOutput const * object, u32 index);
 UiTextRow * func_080512D0(UiTextRowOutput const * object, u32 index);
 
-extern "C" void SetUiObjectStateTwoIfNonzero(void * object);
-extern "C" void ClearUiObjectStateIfNonzero(void * object);
-extern "C" void ClearUiActionStateFlag01DC(void * object);
-extern "C" void ClearUiActionStateFlag01F0(void * object);
+extern "C" void BeginUiWindowClose(UiStatePayload * payload);
+extern "C" void CloseUiWindowPayloadImmediately(UiStatePayload * payload);
+extern "C" void HideUiPortrait(UiStatePayload * payload);
+extern "C" void HideUiNameplate(UiStatePayload * payload);
 EC void CloseUiWindowImmediately(void * const * object);
 EC void SetUiWindowText(void * const * object, char const * text);
 
@@ -242,8 +221,8 @@ extern UiTextLayoutPositionTable const gUiTextLayoutPositionTable;
 
 // These adjacent objects are loaded independently by the native UI callers.
 // Keep their physical order in ui_state.cc; each has its own real relocation.
-extern u8 const gUnk_UiSharedResourceData_000[];
-extern u8 const gUnk_UiSharedResourceData_001[];
+extern u8 const gUiSharedTileData[];
+extern u8 const gUiSharedPaletteData[];
 extern u8 const * const gUiSharedTiles;
 extern u32 const gUiSharedTileByteCount;
 extern u8 const * const gUiSharedPalette;

@@ -1776,23 +1776,19 @@ void UiStatePayload::OpenImmediately()
     unk_0c = 9;
 }
 
-extern "C" void SetUiObjectStateTwoIfNonzero(void * object)
+extern "C" void BeginUiWindowClose(UiStatePayload * payload)
 {
-    UiObjectState * state = (UiObjectState *)object;
-
-    if (state->state != 0)
+    if (payload->state != 0)
     {
-        state->state = 2;
+        payload->state = 2;
     }
 }
 
-extern "C" void ClearUiObjectStateIfNonzero(void * object)
+extern "C" void CloseUiWindowPayloadImmediately(UiStatePayload * payload)
 {
-    UiObjectState * state = (UiObjectState *)object;
-
-    if (state->state != 0)
+    if (payload->state != 0)
     {
-        state->state = 0;
+        payload->state = 0;
     }
 }
 
@@ -2113,7 +2109,7 @@ asm_unified(
     "    blo .Ljp_0805087E\n"
     ".Ljp_08050876:\n"
     "    adds r0, r4, #0\n"
-    "    bl ClearUiActionStateFlag01DC\n"
+    "    bl HideUiPortrait\n"
     "    b .Ljp_080508C2\n"
     ".Ljp_0805087E:\n"
     "    movs r0, #0xee\n"
@@ -2157,18 +2153,16 @@ asm_unified(
     "    bx r0\n"
 );
 
-extern "C" void ClearUiActionStateFlag01DC(void * object)
+extern "C" void HideUiPortrait(UiStatePayload * payload)
 {
-    UiActionState * state = (UiActionState *)object;
-
-    state->flags_01dc.active = 0;
+    payload->portrait_flags.active = 0;
 }
 
 void SetUiNameplateText(UiStatePayload * payload, char const * text)
 {
     u32 remaining = text != nullptr ? strlen(text) : 0;
     if (remaining - 1 > UI_NAMEPLATE_TEXT_MAX_BYTES - 1) {
-        ClearUiActionStateFlag01F0(payload);
+        HideUiNameplate(payload);
         return;
     }
     char const * cursor = text;
@@ -2190,11 +2184,9 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
     payload->nameplate_flags.changed = 1;
 }
 
-extern "C" void ClearUiActionStateFlag01F0(void * object)
+extern "C" void HideUiNameplate(UiStatePayload * payload)
 {
-    UiActionState * state = (UiActionState *)object;
-
-    state->flags_01f0.active = 0;
+    payload->nameplate_flags.active = 0;
 }
 
 void UiStatePayload::ShowHeartIndicator(u32 level)
@@ -2263,12 +2255,12 @@ EC void OpenUiWindowImmediately(UiStateOwner const * object)
 
 EC void CloseUiWindow(void * const * object)
 {
-    SetUiObjectStateTwoIfNonzero(*object);
+    BeginUiWindowClose(static_cast<UiStatePayload *>(*object));
 }
 
 EC void CloseUiWindowImmediately(void * const * object)
 {
-    ClearUiObjectStateIfNonzero(*object);
+    CloseUiWindowPayloadImmediately(static_cast<UiStatePayload *>(*object));
 }
 
 EC void SetUiWindowText(void * const * object, char const * text)
@@ -2338,7 +2330,7 @@ void UiStateOwner::ShowPortrait(u32 index) const
 
 EC void HideUiWindowPortrait(void * const * object)
 {
-    ClearUiActionStateFlag01DC(*object);
+    HideUiPortrait(static_cast<UiStatePayload *>(*object));
 }
 
 EC void SetUiWindowNameplate(void * const * object, char const * text)
@@ -2348,7 +2340,7 @@ EC void SetUiWindowNameplate(void * const * object, char const * text)
 
 EC void HideUiWindowNameplate(void * const * object)
 {
-    ClearUiActionStateFlag01F0(*object);
+    HideUiNameplate(static_cast<UiStatePayload *>(*object));
 }
 
 void UiStateOwner::ShowHeartIndicator(u32 level) const
@@ -2394,7 +2386,7 @@ UiTextLayoutPositionTable const gUiTextLayoutPositionTable = {
     },
 };
 
-u8 const * const gUiSharedTiles = gUnk_UiSharedResourceData_000;
+u8 const * const gUiSharedTiles = gUiSharedTileData;
 u32 const gUiSharedTileByteCount = UI_SHARED_TILE_BYTES;
-u8 const * const gUiSharedPalette = gUnk_UiSharedResourceData_001;
+u8 const * const gUiSharedPalette = gUiSharedPaletteData;
 u32 const gUiSharedPaletteByteCount = UI_SHARED_PALETTE_BYTES;

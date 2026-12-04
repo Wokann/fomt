@@ -9581,9 +9581,9 @@ gMapClockStatusHudSpriteArchive:
     @ Shared UI resource payloads.  These direct labels let the ui_state
     @ table retain ordinary relocations without a synthetic base-plus-offset
     @ alias.  The first payload is 0x120 bytes by its typed table entry.
-    .global gUnk_UiSharedResourceData_000
-gUnk_UiSharedResourceData_000:
+    .global gUiSharedTileData
+gUiSharedTileData:
     .incbin "graphics/ui/shared_resource/shared_resource.4bpp"
-    .global gUnk_UiSharedResourceData_001
-gUnk_UiSharedResourceData_001:
+    .global gUiSharedPaletteData
+gUiSharedPaletteData:
     .incbin "graphics/ui/shared_resource/shared_resource.gbapal"
