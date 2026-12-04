@@ -4026,11 +4026,11 @@ Barn::Barn(Barn const & other)
       pregnancy_stall_bushels(other.pregnancy_stall_bushels),
       has_contest_animal(other.has_contest_animal),
       contest_animal_index(other.contest_animal_index),
-      unk_cow_age(other.unk_cow_age),
-      unk_sheep_age(other.unk_sheep_age),
+      longest_lived_cow_age(other.longest_lived_cow_age),
+      longest_lived_sheep_age(other.longest_lived_sheep_age),
       pregnancy_stall_ent_idx(const_cast<Barn &>(other).pregnancy_stall_ent_idx),
-      unk_cow_name(other.unk_cow_name),
-      unk_sheep_name(other.unk_sheep_name),
+      longest_lived_cow_name(other.longest_lived_cow_name),
+      longest_lived_sheep_name(other.longest_lived_sheep_name),
       ent(const_cast<Barn &>(other).ent)
 {
 }
@@ -4042,8 +4042,8 @@ Coop::Coop(Coop const & other)
       unk_001_4(other.unk_001_4),
       has_contest_animal(other.has_contest_animal),
       contest_animal_index(other.contest_animal_index),
-      unk_003_0(other.unk_003_0),
-      unk_chicken_name(other.unk_chicken_name),
+      longest_lived_chicken_age(other.longest_lived_chicken_age),
+      longest_lived_chicken_name(other.longest_lived_chicken_name),
       ent(const_cast<Coop &>(other).ent),
       egg(const_cast<Coop &>(other).egg),
       incubator(const_cast<Coop &>(other).incubator)

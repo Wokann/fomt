@@ -137,16 +137,16 @@ EXTERN_C
 extern u8 const gUiHandCursorArchive[];
 extern u8 const gDialogueChoiceCursorArchive[];
 
-u8 func_08050F70(UnkUiSelectionData const * object);
-void func_08050F74(UnkUiSelectionData * object, u32 arg_1, u32 arg_2);
+u8 IsUiTextOutputUploadPending(UiTextRowOutput const * object);
+void SetUiTextOutputCursor(UiTextRowOutput * object, u32 arg_1, u32 arg_2);
 
 // Emit the three visible rows, retaining OAM affine coefficients.
-void DrawUiTextRows(UnkUiSelectionData * object, HardwareSpriteBufferState * sprites);
+void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState * sprites);
 
-void func_080510E8(UnkUiSelectionData * object);
-int func_080512B8(UnkUiSelectionData const * object, int index);
-UnkUiSelectionRow * func_080512C8(UnkUiSelectionData const * object, u32 index);
-UnkUiSelectionRow * func_080512D0(UnkUiSelectionData const * object, u32 index);
+void UploadUiTextRows(UiTextRowOutput * object);
+int GetUiTextOutputPhysicalRow(UiTextRowOutput const * object, int index);
+UiTextRow * func_080512C8(UiTextRowOutput const * object, u32 index);
+UiTextRow * func_080512D0(UiTextRowOutput const * object, u32 index);
 
 extern "C" void SetUiObjectStateTwoIfNonzero(void * object);
 extern "C" void ClearUiObjectStateIfNonzero(void * object);
@@ -299,7 +299,7 @@ struct UiStatePayload
     HardwareLinkedList commands;
     UiDmaTransferQueue records;
     UiDmaTransferCommand records_command;
-    UnkUiSelectionData output;
+    UiTextRowOutput output;
     UiTextStream text;
     UiTextOutputUploadCommand output_command;
     UiTextTileCopyCommand tile_copy;
@@ -315,7 +315,7 @@ struct UiStatePayload
     UiPortraitGroupOwner portrait;
     ObjPaletteCollectionEntry portrait_palette;
     UiResourceChangeFlags nameplate_flags;
-    UnkUiSelectionTileBuffer nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
+    UiTextTileBuffer4x2 nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
     u8 heart_indicator_visible;
     IndexedResourceArchive heart_indicator_archive;
     IndexedResourceHandle heart_indicator_handle;

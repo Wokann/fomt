@@ -17,23 +17,23 @@ inline UiDmaTransferCommand::UiDmaTransferCommand(UiDmaTransferQueue & value) : 
 {
 }
 
-inline UiTextOutputUploadCommand::UiTextOutputUploadCommand(UnkUiSelectionData * const & value) : output(value)
+inline UiTextOutputUploadCommand::UiTextOutputUploadCommand(UiTextRowOutput * const & value) : output(value)
 {
 }
 
 
-static inline void SetUiChoiceOutputPosition(UnkUiSelectionData * object, u32 column, u32 row)
+static inline void SetUiChoiceOutputPosition(UiTextRowOutput * object, u32 column, u32 row)
 {
     u32 second_index = row;
     if (second_index > 2)
         second_index %= 3;
-    object->unk_16 = second_index;
+    object->cursor_row = second_index;
 
     u32 first_index = column;
     if (first_index > 27)
         first_index %= 28;
-    object->unk_14 = first_index;
-    object->unk_19 = 0;
+    object->cursor_column = first_index;
+    object->pause_for_upload = 0;
 }
 
 
@@ -56,15 +56,15 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
 }
 
 
-static inline void ClearUiNameplateBuffer(UnkUiSelectionTileBuffer * buffer)
+static inline void ClearUiNameplateBuffer(UiTextTileBuffer4x2 * buffer)
 {
-    UnkUiSelectionDimensions size(4, 2);
+    UiTextTileDimensions size(4, 2);
     Clear2DGfxBuffer(reinterpret_cast<u32 const &>(size), buffer->tiles, 0);
 }
 
-static inline void DrawUiNameplateBuffer(UnkUiSelectionTileBuffer * buffer, char const * text)
+static inline void DrawUiNameplateBuffer(UiTextTileBuffer4x2 * buffer, char const * text)
 {
-    UnkUiSelectionDimensions size(4, 2);
+    UiTextTileDimensions size(4, 2);
     DrawStringTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), buffer->tiles,
         0, 0, reinterpret_cast<u8 const *>(text));
 }
@@ -80,64 +80,64 @@ inline UiTextTileCopyCommand::UiTextTileCopyCommand(u32 const * source, u32 * de
 {
 }
 
-EC inline UnkUiSelectionRow * func_080512D0(UnkUiSelectionData const * object, u32 index)
+EC inline UiTextRow * func_080512D0(UiTextRowOutput const * object, u32 index)
 {
     return object->rows[index].Get();
 }
 
-EC inline UnkUiSelectionRow * func_080512C8(UnkUiSelectionData const * object, u32 index)
+EC inline UiTextRow * func_080512C8(UiTextRowOutput const * object, u32 index)
 {
     return object->rows[index].Get();
 }
 
-EC inline int func_080512B8(UnkUiSelectionData const * object, int index)
+EC inline int GetUiTextOutputPhysicalRow(UiTextRowOutput const * object, int index)
 {
-    int result = index + object->unk_18;
+    int result = index + object->top_row;
     if (result > 2)
         result -= 3;
     return result;
 }
 
-inline UnkUiSelectionData::UnkUiSelectionData(ObjPaletteCollectionEntry * palette,
+inline UiTextRowOutput::UiTextRowOutput(ObjPaletteCollectionEntry * palette,
     ObjTileCollection const & state)
-    : palette(palette), unk_14(0), unk_16(0), unk_18(0), unk_19(0), unk_1a(0), unk_1b(0)
+    : palette(palette), cursor_column(0), cursor_row(0), top_row(0), pause_for_upload(0), upload_pending(0), page_has_text(0)
 {
     for (int row = 0; row <= 2; ++row)
     {
-        rows[row] = new UnkUiSelectionRow;
+        rows[row] = new UiTextRow;
         for (int column = 0; column <= 6; ++column)
         {
-            UnkUiSelectionEntry * entry = &GetUiTextEntry(*this, row, column);
+            UiTextRowEntry * entry = &GetUiTextEntry(*this, row, column);
             entry->state = state.Get(3);
             bool available = HasUiSelectionState(entry->state);
             if (available)
             {
-                UnkUiSelectionTileBuffer * const buffer = entry->pixels.value;
-                UnkUiSelectionDimensions dimensions(4, 2);
+                UiTextTileBuffer4x2 * const buffer = entry->pixels.value;
+                UiTextTileDimensions dimensions(4, 2);
                 Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), buffer->tiles, 0);
                 available = true;
             }
             entry->changed = available;
         }
     }
-    unk_1a = 1;
+    upload_pending = 1;
 }
 
-EC inline void func_080510E8(UnkUiSelectionData * object)
+EC inline void UploadUiTextRows(UiTextRowOutput * object)
 {
     UploadUiTextOutput(object);
 }
 
-inline void DrawUiTextRows(UnkUiSelectionData * object, HardwareSpriteBufferState * sprites)
+inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState * sprites)
 {
     i32 palette = GetObjPaletteBank(object->palette, object->palette->handle);
     if (palette >= 0) {
         for (int row = 0, y = 107; row <= 2; ++row, y += 17) {
-            int index = row + object->unk_18;
+            int index = row + object->top_row;
             if (index > 2) index -= 3;
-            UnkUiSelectionRow * line = object->rows[index].Get();
+            UiTextRow * line = object->rows[index].Get();
             for (int column = 0, x = 8; column <= 6; ++column, x += 32) {
-                UnkUiSelectionEntry & entry = line->Entry(column);
+                UiTextRowEntry & entry = line->Entry(column);
                 HardwareSpriteOamRecord attributes = {};
                 attributes.mosaic = 1;
                 attributes.shape = 1;
@@ -152,15 +152,15 @@ inline void DrawUiTextRows(UnkUiSelectionData * object, HardwareSpriteBufferStat
     }
 }
 
-EC inline void func_08050F74(UnkUiSelectionData * object, u32 const arg_1,
+EC inline void SetUiTextOutputCursor(UiTextRowOutput * object, u32 const arg_1,
     u32 const arg_2)
 {
     SetUiChoiceOutputPosition(object, arg_1, arg_2);
 }
 
-EC inline u8 func_08050F70(UnkUiSelectionData const * object)
+EC inline u8 IsUiTextOutputUploadPending(UiTextRowOutput const * object)
 {
-    return object->unk_1a;
+    return object->upload_pending;
 }
 
 inline UiTextInputAdapter::UiTextInputAdapter(u32 const & pressed, u8 allow_resume)
@@ -2173,7 +2173,7 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
     }
     char const * cursor = text;
     for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
-        UnkUiSelectionTileBuffer * buffer = payload->nameplate_tiles + index;
+        UiTextTileBuffer4x2 * buffer = payload->nameplate_tiles + index;
         ClearUiNameplateBuffer(buffer);
         if (remaining != 0) {
             char part[UI_NAMEPLATE_CHUNK_BYTE_COUNT + 1];

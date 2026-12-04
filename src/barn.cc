@@ -14,8 +14,8 @@ Barn::Barn()
       stall_bushels(0),
       pregnancy_stall_bushels(0),
       has_contest_animal(false),
-      unk_cow_age(0),
-      unk_sheep_age(0)
+      longest_lived_cow_age(0),
+      longest_lived_sheep_age(0)
 {
     fill_n_inl(pregnancy_stall_ent_idx, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
 }
@@ -250,24 +250,24 @@ Vec2 Barn::method_0800D1D8(u32 pregnancy_stall_idx) const
     return vec;
 }
 
-u32 Barn::GetUnkCowAge() const
+u32 Barn::GetLongestLivedCowAge() const
 {
-    return unk_cow_age;
+    return longest_lived_cow_age;
 }
 
-char const * Barn::GetUnkCowName() const
+char const * Barn::GetLongestLivedCowName() const
 {
-    return unk_cow_name;
+    return longest_lived_cow_name;
 }
 
-u32 Barn::GetUnkSheepAge() const
+u32 Barn::GetLongestLivedSheepAge() const
 {
-    return unk_sheep_age;
+    return longest_lived_sheep_age;
 }
 
-char const * Barn::GetUnkSheepName() const
+char const * Barn::GetLongestLivedSheepName() const
 {
-    return unk_sheep_name;
+    return longest_lived_sheep_name;
 }
 
 void Barn::Upgrade()
@@ -388,7 +388,7 @@ void Barn::Remove(u32 ent_idx)
     ent[ent_idx].Remove();
 }
 
-void Barn::RemoveAndRememberUnk(u32 ent_idx)
+void Barn::RemoveAndRecordLifespan(u32 ent_idx)
 {
     // for some reason variables here a duplicated
 
@@ -402,18 +402,18 @@ void Barn::RemoveAndRememberUnk(u32 ent_idx)
 
         if (GetCow(ent_idx) != nullptr)
         {
-            if (unk_cow_age < age)
+            if (longest_lived_cow_age < age)
             {
-                unk_cow_age = age;
-                unk_cow_name = barn_animal->GetName();
+                longest_lived_cow_age = age;
+                longest_lived_cow_name = barn_animal->GetName();
             }
         }
         else
         {
-            if (unk_sheep_age < age_2)
+            if (longest_lived_sheep_age < age_2)
             {
-                unk_sheep_age = age_2;
-                unk_sheep_name = barn_animal_2->GetName();
+                longest_lived_sheep_age = age_2;
+                longest_lived_sheep_name = barn_animal_2->GetName();
             }
         }
 

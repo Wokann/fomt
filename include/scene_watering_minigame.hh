@@ -119,7 +119,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
     NewGameTextTileBuffer<4> timer_tiles;
-    UnkUiSelectionTileBuffer result_tiles[4];
+    UiTextTileBuffer4x2 result_tiles[4];
     GameSceneTalkWindowOwner ui_state;
     WateringMinigameArchiveOwner archive_520;
     WateringMinigameArchiveOwner archive_524;

@@ -5427,16 +5427,16 @@ void HarvestSpriteAnimalCareCore::ResetState()
         phase_flags[i] = 1;
         unk_924[i] = 1;
     }
-    match_value = 120;
+    feed_cursor_x = 120;
     seconds_remaining = 60;
-    unk_8FA = 0;
+    feed_action_frames = 0;
     unk_90C = 0;
     unk_90D = 0;
-    match_index = 2;
+    feed_slot_index = 2;
     phase = 0;
     animations_paused = 0;
     unk_840 = 0;
-    unk_914 = 1;
+    feed_action_ready = 1;
     unk_929 = 1;
     unk_92A = 0;
     unk_92B = 0;
@@ -6720,7 +6720,7 @@ asm_unified(
     "movs r6, #0\n"
     "strb r1, [r0]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B34DC\n"
+    "bl UpdateAnimalCareFeedSlotIndex\n"
     "ldr r2, .Lanimal_care_14_0990\n"
     "adds r0, r7, r2\n"
     "ldr r0, [r0]\n"
@@ -6760,7 +6760,7 @@ asm_unified(
     "movs r4, #0\n"
     "strb r0, [r1]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B34DC\n"
+    "bl UpdateAnimalCareFeedSlotIndex\n"
     "ldr r6, .Lanimal_care_14_09fc\n"
     "adds r1, r7, r6\n"
     "ldr r0, [r1]\n"
@@ -7226,7 +7226,7 @@ asm_unified(
     "movs r6, #0\n"
     "strb r0, [r1]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B34DC\n"
+    "bl UpdateAnimalCareFeedSlotIndex\n"
     "ldr r3, .Lanimal_care_14_0d98\n"
     "adds r1, r7, r3\n"
     "ldr r2, [sp, #0x7c]\n"
@@ -7254,7 +7254,7 @@ asm_unified(
     "movs r4, #0\n"
     "strb r0, [r1]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B34DC\n"
+    "bl UpdateAnimalCareFeedSlotIndex\n"
     "ldr r0, .Lanimal_care_14_0dd4\n"
     "adds r1, r7, r0\n"
     "ldr r2, [sp, #0x7c]\n"
@@ -10795,19 +10795,19 @@ asm_unified(
     "\n"
 );
 
-extern "C" void func_080B34DC(HarvestSpriteAnimalCareCore * self)
+extern "C" void UpdateAnimalCareFeedSlotIndex(HarvestSpriteAnimalCareCore * self)
 {
     for (i32 i = 0; i <= 4; i++)
     {
-        if (self->match_value
-            == gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[i])
+        if (self->feed_cursor_x
+            == gAnimalCareFeedSlotXPositions[i])
         {
-            self->match_index = i;
+            self->feed_slot_index = i;
             return;
         }
     }
 
-    self->match_index = 5;
+    self->feed_slot_index = 5;
 }
 
 extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
@@ -10821,8 +10821,8 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
         {
             u32 horizontal = held & (DPAD_LEFT | DPAD_RIGHT);
             if (horizontal == 0) {
-                func_080B34DC(core);
-                if (core->match_index != 5) {
+                UpdateAnimalCareFeedSlotIndex(core);
+                if (core->feed_slot_index != 5) {
                     core->selection_index = 0;
                     core->unk_929 = 1;
                 }
@@ -10836,7 +10836,7 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
         }
         break;
     case 0:
-        if ((held & A_BUTTON) && core->unk_914)
+        if ((held & A_BUTTON) && core->feed_action_ready)
             ApplyAnimalCareFeedAction(core);
         if (core->selection_index == 0) {
             if (held & DPAD_LEFT) {
@@ -10849,21 +10849,21 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
         }
         break;
     case 3:
-        if (++core->unk_8FA > 30) {
+        if (++core->feed_action_frames > 30) {
             core->selection_index = 0;
             core->unk_929 = 1;
-            core->unk_8FA = 0;
+            core->feed_action_frames = 0;
             if (held & A_BUTTON)
-                core->unk_914 = 0;
+                core->feed_action_ready = 0;
         }
         break;
     }
-    if (core->unk_914 == 0 && (held & A_BUTTON) == 0)
-        core->unk_914 = 1;
-    if (core->selection_index == 1 && core->match_value > 73)
-        core->match_value -= 2;
-    else if (core->selection_index == 2 && core->match_value <= 166)
-        core->match_value += 2;
+    if (core->feed_action_ready == 0 && (held & A_BUTTON) == 0)
+        core->feed_action_ready = 1;
+    if (core->selection_index == 1 && core->feed_cursor_x > 73)
+        core->feed_cursor_x -= 2;
+    else if (core->selection_index == 2 && core->feed_cursor_x <= 166)
+        core->feed_cursor_x += 2;
     if (pressed & START_BUTTON)
         ToggleAnimalCareAnimationPause(core);
 }
@@ -11241,36 +11241,36 @@ extern "C" u16 GetAnimalCareInstructionsPortrait(HarvestSpriteAnimalCareCore con
 
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
 {
-    func_080B34DC(core);
+    UpdateAnimalCareFeedSlotIndex(core);
     core->selection_index = 3;
     core->unk_929 = 1;
-    if (core->feed_states[core->match_index] == ANIMAL_CARE_FEED_IDLE) {
-        if (core->chicken_phases[core->match_index] == ANIMAL_CARE_CHICKEN_WAITING) {
-            core->chicken_phase_frames[core->match_index] = 0;
-            core->timers[core->match_index] = 1;
+    if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_IDLE) {
+        if (core->chicken_phases[core->feed_slot_index] == ANIMAL_CARE_CHICKEN_WAITING) {
+            core->chicken_phase_frames[core->feed_slot_index] = 0;
+            core->timers[core->feed_slot_index] = 1;
             ++core->unk_90D;
-            core->phase_flags[core->match_index] = 1;
-            core->counters[core->match_index] = 0;
+            core->phase_flags[core->feed_slot_index] = 1;
+            core->counters[core->feed_slot_index] = 0;
             core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
         }
-    } else if (core->feed_states[core->match_index] == ANIMAL_CARE_FEED_REQUESTED) {
-        u32 feed_slot = core->match_index;
+    } else if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_REQUESTED) {
+        u32 feed_slot = core->feed_slot_index;
         core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
         core->chicken_phase_frames[feed_slot] = 0;
-        core->needs_wait_interval[core->match_index] = true;
-        u32 animation_slot = core->match_index;
+        core->needs_wait_interval[core->feed_slot_index] = true;
+        u32 animation_slot = core->feed_slot_index;
         core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_WAITING;
         core->timers[animation_slot] = 2;
         core->chicken_graphics_dirty[animation_slot] = 1;
-        core->unk_924[core->match_index] = 1;
-        core->phase_flags[core->match_index] = 1;
+        core->unk_924[core->feed_slot_index] = 1;
+        core->phase_flags[core->feed_slot_index] = 1;
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
     } else {
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
-        u32 feed_slot = core->match_index;
+        u32 feed_slot = core->feed_slot_index;
         core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
         core->unk_924[feed_slot] = 1;
-        u32 animation_slot = core->match_index;
+        u32 animation_slot = core->feed_slot_index;
         if (core->chicken_phases[animation_slot] == ANIMAL_CARE_CHICKEN_LEAVING) {
             core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_ENTERING;
             core->chicken_graphics_dirty[animation_slot] = 1;
@@ -11337,8 +11337,8 @@ u32 const gUnk_080B0BB8SecondValues[5] = {
 
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 
-// Match positions for the five feeding slots.
-u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5] = {
+// Horizontal positions of the five feeding slots.
+u8 const gAnimalCareFeedSlotXPositions[5] = {
     0x48, 0x60, 0x78, 0x90, 0xA8,
 };
 

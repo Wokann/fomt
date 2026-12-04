@@ -92,7 +92,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
     NewGameTextTileBuffer<4> timer_tiles;
-    UnkUiSelectionTileBuffer result_tiles[3];
+    UiTextTileBuffer4x2 result_tiles[3];
     GameSceneTalkWindowOwner ui_state;
     AnimalCareMinigameArchiveOwner archive_41C;
     AnimalCareMinigameArchiveOwner archive_420;
@@ -149,13 +149,13 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareChickenPhase chicken_phases[5];
     i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
     AnimalCareFeedState feed_states[5];
-    u32 match_index;          /* +0x884, husbandry match index (5 = none) */
+    u32 feed_slot_index;          /* +0x884, feeding slot index (5 = none) */
     AnimalCareMinigameTileHandles tiles;
-    u8 match_value;           /* +0x8E0, compared against the husbandry table */
+    u8 feed_cursor_x;           /* +0x8E0, horizontal position of the feeding cursor */
     u8 chicken_y[5];
     u16 wait_intervals[5];
     u16 chicken_phase_frames[5];
-    u8 unk_8FA;               /* +0x8FA */
+    u8 feed_action_frames;               /* +0x8FA */
     u8 unk_8FB;               /* +0x8FB */
     u16 chicken_reentry_frames[5];
     u8 counters[5];           /* +0x906, counts up to 0x3C */
@@ -165,7 +165,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 unk_90E;
     u8 unk_90F;
     u32 unk_910;
-    u8 unk_914;               /* +0x914 */
+    u8 feed_action_ready;               /* +0x914 */
     bool needs_wait_interval[5];
     u8 chicken_graphics_dirty[5];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
@@ -201,7 +201,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[
 #endif
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
-extern u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5];
+extern u8 const gAnimalCareFeedSlotXPositions[5];
 extern u16 const gAnimalCareSpriteSelectionResourceIndices[4];
 
 extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);

@@ -34,11 +34,11 @@ bool UiTextTileCopyCommand::Run()
     return false;
 }
 
-bool UnkUiSelectionData::Emit(u32 code)
+bool UiTextRowOutput::Emit(u32 code)
 {
-    u32 column = unk_14;
-    UnkUiSelectionRow * row = rows[GetUiTextPhysicalRow(this, unk_16)].Get();
-    UnkUiSelectionEntry * entry = &row->Entry(column >> 2);
+    u32 column = cursor_column;
+    UiTextRow * row = rows[GetUiTextPhysicalRow(this, cursor_row)].Get();
+    UiTextRowEntry * entry = &row->Entry(column >> 2);
     u32 advanced = DrawUiTextEntry(entry, code, column & 3);
     if (advanced == 0)
         return false;
@@ -47,57 +47,57 @@ bool UnkUiSelectionData::Emit(u32 code)
     u32 next = column + advanced;
     if (next > 27)
         next %= 28;
-    unk_14 = next;
+    cursor_column = next;
     if (code != 0x20 && code != 0x8140)
-        unk_1b = 1;
-    unk_1a = 1;
+        page_has_text = 1;
+    upload_pending = 1;
     return true;
 }
 
-void UnkUiSelectionData::CarriageReturn()
+void UiTextRowOutput::CarriageReturn()
 {
-    unk_14 = 0;
+    cursor_column = 0;
 }
 
-void UnkUiSelectionData::LineFeed()
+void UiTextRowOutput::LineFeed()
 {
-    if (unk_16 <= 1)
-        ++unk_16;
+    if (cursor_row <= 1)
+        ++cursor_row;
     else {
-        if (++unk_18 > 2)
-            unk_18 = 0;
+        if (++top_row > 2)
+            top_row = 0;
         int row = GetUiTextPhysicalRow(this, 2);
-        UnkUiSelectionRow * row_buffer = rows[row].Get();
+        UiTextRow * row_buffer = rows[row].Get();
         for (int column = 0; column <= 6; ++column) {
-            UnkUiSelectionEntry * entry = &row_buffer->Entry(column);
-            UnkUiSelectionTileBuffer * pixels = entry->pixels.value;
-            UnkUiSelectionDimensions dimensions(4, 2);
+            UiTextRowEntry * entry = &row_buffer->Entry(column);
+            UiTextTileBuffer4x2 * pixels = entry->pixels.value;
+            UiTextTileDimensions dimensions(4, 2);
             Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), pixels->tiles, 0);
             entry->changed = entry->state.handle != 0;
         }
-        unk_19 = 1;
-        unk_1a = 1;
+        pause_for_upload = 1;
+        upload_pending = 1;
     }
 }
 
-void UnkUiSelectionData::NextPage()
+void UiTextRowOutput::NextPage()
 {
     for (int row = 0; row <= 2; ++row) {
         for (int column = 0; column <= 6; ++column) {
-            UnkUiSelectionEntry * entry = &GetUiTextEntry(*this, row, column);
+            UiTextRowEntry * entry = &GetUiTextEntry(*this, row, column);
             ClearUiTextEntry(entry);
         }
     }
-    unk_16 = 0;
-    unk_14 = 0;
-    unk_19 = 1;
-    unk_1a = 1;
-    unk_1b = 0;
+    cursor_row = 0;
+    cursor_column = 0;
+    pause_for_upload = 1;
+    upload_pending = 1;
+    page_has_text = 0;
 }
 
-u8 UnkUiSelectionData::ShouldStop()
+u8 UiTextRowOutput::ShouldStop()
 {
-    return unk_19;
+    return pause_for_upload;
 }
 
 bool UiTextInputAdapter::Fast()

@@ -3950,7 +3950,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x081070B0`–`0x081070CB` | `src/field_render_runtime_data.o(.rodata)` | [数据] | `src/field_render_runtime_data.cc`<br>`include/field_render_runtime_data.hh` | `gUnk_080B09B0IndexValues` |
 | `0x081070CC`–`0x081070F3` | `src/field_render_runtime_data.o(.rodata)` | [数据] | `src/field_render_runtime_data.cc`<br>`include/field_render_runtime_data.hh` | `gUnk_080B0BB8FirstValues`, `gUnk_080B0BB8SecondValues` |
 | `0x081070F4`–`0x0810737A` | `src/harvest_sprite.o(.rodata)` | [嵌入文本] | `src/harvest_sprite.cc`<br>`data/text/jp/harvest_sprite_1.cc` | 文本 `14` 项（详见下方索引） |
-| `0x0810737B`–`0x0810737F` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues` |
+| `0x0810737B`–`0x0810737F` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gAnimalCareFeedSlotXPositions` |
 | `0x08107380`–`0x081073AB` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3` |
 | `0x081073AC`–`0x081073B5` | `src/harvest_sprite.o(.rodata)` | [嵌入文本] | `src/harvest_sprite.cc`<br>`data/text/jp/harvest_sprite_2.cc` | `gCppRuntimeBadAlloc_HarvestSpriteMiniGameAnimalHusbandry` |
 | `0x081073B6`–`0x081073B8` | `src/harvest_sprite.o(.rodata)` | [嵌入文本] | `src/harvest_sprite.cc`<br>`data/text/jp/harvest_sprite_2.cc` | `gText_HarvestSpriteMiniGameAnimalHusbandryEmpty`（两个显式 `00` 与字符串终止 `00`） |
@@ -5780,7 +5780,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x0810756C`–`0x08107587` | `src/field_render_runtime_data.o(.rodata)` | [数据] | `src/field_render_runtime_data.cc`<br>`include/field_render_runtime_data.hh` | `gUnk_080B09B0IndexValues` |
 | `0x08107588`–`0x081075AF` | `src/field_render_runtime_data.o(.rodata)` | [数据] | `src/field_render_runtime_data.cc`<br>`include/field_render_runtime_data.hh` | `gUnk_080B0BB8FirstValues`, `gUnk_080B0BB8SecondValues` |
 | `0x081075B0`–`0x0810787B` | `src/harvest_sprite.o(.rodata)` | [嵌入文本] | `src/harvest_sprite.cc`<br>`data/text/us/harvest_sprite_1.cc` | 文本 `15` 项（详见下方索引） |
-| `0x0810787C`–`0x08107880` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues` |
+| `0x0810787C`–`0x08107880` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gAnimalCareFeedSlotXPositions` |
 | `0x08107881`–`0x08107881` | `src/harvest_sprite.o(.rodata)` | [对象内填充] | `src/harvest_sprite.cc` | 对象内对齐填充字节 `00`，1 字节 |
 | `0x08107882`–`0x081078AD` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues0`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues1`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2`, `gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3` |
 | `0x081078AE`–`0x081078AF` | `src/harvest_sprite.o(.rodata)` | [对象内填充] | `src/harvest_sprite.cc` | 对象内对齐填充字节 `00`，2 字节 |

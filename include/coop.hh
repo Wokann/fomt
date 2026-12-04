@@ -89,8 +89,8 @@ struct Coop
     Vec2 method_0800C6F0(u32 ent_idx) const;
     bool ShouldHatch(u32 incubator_idx) SHOULD_BE(const);
     Vec2 method_0800C748(u32 incubator_idx) const;
-    u32 GetUnkAge() const;
-    char const * GetUnkName() const;
+    u32 GetLongestLivedChickenAge() const;
+    char const * GetLongestLivedChickenName() const;
     void Upgrade();
     void AddStoredBushels(u32 amount);
     void SubtractStoredBushels(u32 amount);
@@ -100,7 +100,7 @@ struct Coop
     Chicken * GetChicken(u32 ent_idx);
     int InsertChicken(Chicken const & to_copy);
     void Remove(u32 ent_idx);
-    void RemoveAndRememberUnk(u32 ent_idx);
+    void RemoveAndRecordLifespan(u32 ent_idx);
     void BeginIncubation(u32 incubator_idx);
     void method_0800C9B8(u32 ent_idx);
     void DayUpdate();
@@ -114,8 +114,8 @@ struct Coop
     /* +001 */ u32 unk_001_4 : MAX_CAPACITY; // feed
     /* +002 */ bool has_contest_animal : 1;
     /* +002 */ u32 contest_animal_index : 3;
-    /* +003 */ u32 unk_003_0 : 10; // unk chicken age
-    /* +008 */ FixedStr<12> unk_chicken_name;
+    /* +003 */ u32 longest_lived_chicken_age : 10;
+    /* +008 */ FixedStr<12> longest_lived_chicken_name;
     /* +018 */ Ent ent[MAX_CAPACITY];
     /* +198 */ Egg egg[MAX_CAPACITY];
     /* +1D8 */ Incubator incubator[MAX_INCUBATOR_CAPACITY];

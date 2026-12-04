@@ -20,47 +20,46 @@ struct UiDmaTransferQueue;
 // variable-store implementations still have additional native storage.
 
 // Plain inline storage types precede the explicit virtual interface.
-// Native selection storage: three owned rows, each with seven 16-byte
-// entries. The buffer prefix and scalar control fields remain unknown.
-struct UnkUiSelectionTileBuffer
+// The dialogue text output owns three rows with seven glyph buffers each.
+struct UiTextTileBuffer4x2
 {
     // Buffers intentionally start uninitialized, including the inline array.
-    UnkUiSelectionTileBuffer() {}
+    UiTextTileBuffer4x2() {}
     u32 unk_00;
     u32 tiles[64];
 };
 
-struct UnkUiSelectionPixels
+struct UiTextTileBufferOwner
 {
-    UnkUiSelectionTileBuffer * value;
-    UnkUiSelectionPixels() : value(new UnkUiSelectionTileBuffer) {}
-    ~UnkUiSelectionPixels() { delete value; }
+    UiTextTileBuffer4x2 * value;
+    UiTextTileBufferOwner() : value(new UiTextTileBuffer4x2) {}
+    ~UiTextTileBufferOwner() { delete value; }
 };
 
-struct UnkUiSelectionEntry
+struct UiTextRowEntry
 {
-    UnkUiSelectionPixels pixels;
+    UiTextTileBufferOwner pixels;
     ObjTileCollectionEntry state;
     bool changed;
-    UnkUiSelectionEntry() : changed(false) {}
+    UiTextRowEntry() : changed(false) {}
 };
 
-struct UnkUiSelectionRow
+struct UiTextRow
 {
-    UnkUiSelectionEntry entries[7];
-    UnkUiSelectionEntry & Entry(unsigned index) { return entries[index]; }
+    UiTextRowEntry entries[7];
+    UiTextRowEntry & Entry(unsigned index) { return entries[index]; }
 };
 
-struct UnkUiSelectionRowOwner
+struct UiTextRowOwner
 {
-    UnkUiSelectionRow * value;
-    UnkUiSelectionRowOwner() : value(nullptr) {}
-    ~UnkUiSelectionRowOwner() { delete value; }
-    UnkUiSelectionRow * Get() const { return value; }
-    UnkUiSelectionRow * operator->() const { return value; }
-    UnkUiSelectionRowOwner & operator=(UnkUiSelectionRow * input)
+    UiTextRow * value;
+    UiTextRowOwner() : value(nullptr) {}
+    ~UiTextRowOwner() { delete value; }
+    UiTextRow * Get() const { return value; }
+    UiTextRow * operator->() const { return value; }
+    UiTextRowOwner & operator=(UiTextRow * input)
     {
-        UnkUiSelectionRow * const previous = value;
+        UiTextRow * const previous = value;
         if (input != previous && previous != nullptr)
             delete previous;
         value = input;
@@ -69,11 +68,11 @@ struct UnkUiSelectionRowOwner
 };
 
 
-struct UnkUiSelectionDimensions
+struct UiTextTileDimensions
 {
     u16 width;
     u16 height;
-    UnkUiSelectionDimensions(u16 first, u16 second) : width(first), height(second) {}
+    UiTextTileDimensions(u16 first, u16 second) : width(first), height(second) {}
 };
 
 
@@ -145,9 +144,9 @@ struct UiTextTileCopyCommand : HardwareLinkBase
 };
 
 #pragma interface "ui_text_commands.hh"
-struct UnkUiSelectionData : UiTextOutput
+struct UiTextRowOutput : UiTextOutput
 {
-    UnkUiSelectionData(ObjPaletteCollectionEntry *, ObjTileCollection const &);
+    UiTextRowOutput(ObjPaletteCollectionEntry *, ObjTileCollection const &);
     virtual bool Emit(u32);
     virtual void CarriageReturn();
     virtual void LineFeed();
@@ -155,13 +154,13 @@ struct UnkUiSelectionData : UiTextOutput
     // Return the stored byte unchanged; do not normalize it to a C++ bool.
     virtual u8 ShouldStop();
     ObjPaletteCollectionEntry * palette;
-    UnkUiSelectionRowOwner rows[3];
-    u16 unk_14;
-    u16 unk_16;
-    u8 unk_18;
-    u8 unk_19;
-    u8 unk_1a;
-    u8 unk_1b;
+    UiTextRowOwner rows[3];
+    u16 cursor_column;
+    u16 cursor_row;
+    u8 top_row;
+    u8 pause_for_upload;
+    u8 upload_pending;
+    u8 page_has_text;
 };
 
 // The native UI update copies input.pressed into this word-sized snapshot.
@@ -199,20 +198,20 @@ static inline u32 UiSelectionTileIndex(ObjTileCollectionEntry & state)
     return GetObjTileIndex(&state, state.handle);
 }
 
-static inline UnkUiSelectionEntry & GetUiTextEntry(UnkUiSelectionData & object,
+static inline UiTextRowEntry & GetUiTextEntry(UiTextRowOutput & object,
     int row, int column)
 {
     return object.rows[row]->Entry(column);
 }
 
-static inline void UploadUiTextOutput(UnkUiSelectionData * object)
+static inline void UploadUiTextOutput(UiTextRowOutput * object)
 {
     for (int row = 0; row <= 2; ++row)
     {
         int column = 0;
         for (; column <= 6; ++column)
         {
-            UnkUiSelectionEntry & entry = GetUiTextEntry(*object, row, column);
+            UiTextRowEntry & entry = GetUiTextEntry(*object, row, column);
             if (entry.changed)
             {
                 if (HasUiSelectionState(entry.state))
@@ -225,18 +224,18 @@ static inline void UploadUiTextOutput(UnkUiSelectionData * object)
             }
         }
     }
-    if (object->unk_19)
-        object->unk_19 = 0;
-    if (object->unk_1a)
-        object->unk_1a = 0;
+    if (object->pause_for_upload)
+        object->pause_for_upload = 0;
+    if (object->upload_pending)
+        object->upload_pending = 0;
 }
 
 #pragma interface "ui_text_commands.hh"
 struct UiTextOutputUploadCommand : HardwareLinkBase
 {
-    inline UiTextOutputUploadCommand(UnkUiSelectionData * const & value);
+    inline UiTextOutputUploadCommand(UiTextRowOutput * const & value);
     virtual inline bool Run();
-    UnkUiSelectionData * output;
+    UiTextRowOutput * output;
 };
 
 // One-shot window setup: a background screen block, border tile index,
@@ -280,12 +279,12 @@ static inline void FillUiFastWords(u32 value, void * destination, u32 count)
 }
 
 
-static inline u32 DrawUiTextEntry(UnkUiSelectionEntry * entry, u32 code, u32 column)
+static inline u32 DrawUiTextEntry(UiTextRowEntry * entry, u32 code, u32 column)
 {
     if (column <= 3) {
-        UnkUiSelectionTileBuffer * buffer = entry->pixels.value;
+        UiTextTileBuffer4x2 * buffer = entry->pixels.value;
         u32 x = (column & 3) * 8;
-        UnkUiSelectionDimensions dimensions(4, 2);
+        UiTextTileDimensions dimensions(4, 2);
         u32 result = DrawCharacterGlyphTo2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions),
             buffer->tiles, x, 0, code);
         if (result == 1 || result == 2)
@@ -295,17 +294,17 @@ static inline u32 DrawUiTextEntry(UnkUiSelectionEntry * entry, u32 code, u32 col
     return 0;
 }
 
-static inline void ClearUiTextEntry(UnkUiSelectionEntry * entry)
+static inline void ClearUiTextEntry(UiTextRowEntry * entry)
 {
-    UnkUiSelectionTileBuffer * buffer = entry->pixels.value;
-    UnkUiSelectionDimensions dimensions(4, 2);
+    UiTextTileBuffer4x2 * buffer = entry->pixels.value;
+    UiTextTileDimensions dimensions(4, 2);
     Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), buffer->tiles, 0);
     entry->changed = HasUiSelectionState(entry->state);
 }
 
-static inline int GetUiTextPhysicalRow(UnkUiSelectionData const * object, int row)
+static inline int GetUiTextPhysicalRow(UiTextRowOutput const * object, int row)
 {
-    int result = row + object->unk_18;
+    int result = row + object->top_row;
     if (result > 2)
         result -= 3;
     return result;

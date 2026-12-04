@@ -1965,7 +1965,7 @@ static inline void RemoveDeadLivestock(GameSceneState * state, MaryLivestockLife
         Chicken * chicken = state->save->farm.coop.GetChicken(slot);
         if (chicken != nullptr && chicken->GetLifeState() == life_state) {
             state->game_object->RemoveEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot);
-            state->save->farm.coop.RemoveAndRememberUnk(slot);
+            state->save->farm.coop.RemoveAndRecordLifespan(slot);
         }
     }
 
@@ -1980,7 +1980,7 @@ static inline void RemoveDeadLivestock(GameSceneState * state, MaryLivestockLife
         BarnAnimal * animal = state->save->farm.barn.GetBarnAnimal(slot);
         if (animal != nullptr && animal->GetLifeState() == life_state) {
             state->game_object->RemoveEntity(ENTITY_BARN_ANIMAL_SLOT_1 + slot);
-            state->save->farm.barn.RemoveAndRememberUnk(slot);
+            state->save->farm.barn.RemoveAndRecordLifespan(slot);
         }
     }
 }

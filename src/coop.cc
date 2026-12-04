@@ -6,7 +6,7 @@
 #include <algorithm>
 
 Coop::Coop()
-    : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), has_contest_animal(false), unk_003_0(0)
+    : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), has_contest_animal(false), longest_lived_chicken_age(0)
 {
 }
 
@@ -139,14 +139,14 @@ Vec2 Coop::method_0800C748(u32 incubator_idx) const
     return Vec2(40, 152 - 32 * incubator_idx);
 }
 
-u32 Coop::GetUnkAge() const
+u32 Coop::GetLongestLivedChickenAge() const
 {
-    return unk_003_0;
+    return longest_lived_chicken_age;
 }
 
-char const * Coop::GetUnkName() const
+char const * Coop::GetLongestLivedChickenName() const
 {
-    return unk_chicken_name;
+    return longest_lived_chicken_name;
 }
 
 void Coop::Upgrade()
@@ -218,7 +218,7 @@ void Coop::Remove(u32 ent_idx)
     }
 }
 
-void Coop::RemoveAndRememberUnk(u32 ent_idx)
+void Coop::RemoveAndRecordLifespan(u32 ent_idx)
 {
     Chicken * chicken = GetChicken(ent_idx);
 
@@ -226,10 +226,10 @@ void Coop::RemoveAndRememberUnk(u32 ent_idx)
     {
         u32 age = chicken->GetAge();
 
-        if (unk_003_0 < age)
+        if (longest_lived_chicken_age < age)
         {
-            unk_003_0 = age;
-            unk_chicken_name = chicken->GetName();
+            longest_lived_chicken_age = age;
+            longest_lived_chicken_name = chicken->GetName();
         }
 
         Remove(ent_idx);

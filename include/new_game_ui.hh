@@ -45,41 +45,41 @@ struct NewGameTextTileBuffer {
 
     void Clear()
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         Clear2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles, 0);
     }
 
     void ClearRect(u32 x, u32 y, u32 width, u32 height, u32 color)
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         Clear2DGfxBufferRect(reinterpret_cast<u32 const &>(size), tiles,
             x, y, width, height, color);
     }
 
     void DrawString(i32 x, i32 y, char const * text)
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         DrawStringTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
             x, y, reinterpret_cast<u8 const *>(text));
     }
 
     void DrawStringExt(i32 x, i32 y, char const * text, i32 background, i32 foreground)
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
             x, y, reinterpret_cast<u8 const *>(text), background, foreground);
     }
 
     void DrawCharacter(i32 x, i32 y, i32 character)
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         DrawCharacterGlyphTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
             x, y, character);
     }
 
     void DrawCharacterExt(i32 x, i32 y, i32 character, i32 background, i32 foreground)
     {
-        UnkUiSelectionDimensions size(Width, Height);
+        UiTextTileDimensions size(Width, Height);
         DrawCharacterGlyphTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
             x, y, character, background, foreground);
     }
