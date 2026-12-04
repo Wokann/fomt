@@ -36,24 +36,24 @@ extern u8 const gCoopLevel1PatchTilemapLayer2[];
 extern u8 const gCoopLevel1WinterPatchTilemapLayer0[];
 extern u8 const gCoopLevel1WinterPatchTilemapLayer1[];
 extern u8 const gCoopLevel1WinterPatchTilemapLayer2[];
-extern u8 const gUnk_FieldRenderResource_046[];
-extern u8 const gUnk_FieldRenderResource_047[];
-extern u8 const gUnk_FieldRenderResource_050[];
-extern u8 const gUnk_FieldRenderResource_051[];
-extern u8 const gUnk_FieldRenderResource_054[];
-extern u8 const gUnk_FieldRenderResource_055[];
-extern u8 const gUnk_FieldRenderResource_058[];
-extern u8 const gUnk_FieldRenderResource_059[];
-extern u8 const gUnk_FieldRenderResource_062[];
-extern u8 const gUnk_FieldRenderResource_063[];
-extern u8 const gUnk_FieldRenderResource_066[];
-extern u8 const gUnk_FieldRenderResource_067[];
+extern u8 const gFarmhouseClockMenuTilemapLayer1[];
+extern u8 const gFarmhouseClockMenuTilemapLayer2[];
+extern u8 const gFarmhouseClockRestoreTilemapLayer1[];
+extern u8 const gFarmhouseClockRestoreTilemapLayer2[];
+extern u8 const gFarmhouseCookingMenuTilemapLayer0[];
+extern u8 const gFarmhouseCookingMenuTilemapLayer1[];
+extern u8 const gFarmhouseCookingRestoreTilemapLayer0[];
+extern u8 const gFarmhouseCookingRestoreTilemapLayer1[];
+extern u8 const gFarmhouseRecipeMenuTilemapLayer0[];
+extern u8 const gFarmhouseRecipeMenuTilemapLayer1[];
+extern u8 const gFarmhouseRecipeRestoreTilemapLayer0[];
+extern u8 const gFarmhouseRecipeRestoreTilemapLayer1[];
 extern u8 const gUnk_FieldRenderResource_070[];
 extern u8 const gUnk_FieldRenderResource_071[];
-extern u8 const gUnk_FieldRenderResource_074[];
-extern u8 const gUnk_FieldRenderResource_075[];
-extern u8 const gUnk_FieldRenderResource_078[];
-extern u8 const gUnk_FieldRenderResource_079[];
+extern u8 const gFarmhouseRecordPlayerWithAlbumTilemapLayer1[];
+extern u8 const gFarmhouseRecordPlayerWithAlbumTilemapLayer2[];
+extern u8 const gFarmhouseRecordPlayerEmptyTilemapLayer1[];
+extern u8 const gFarmhouseRecordPlayerEmptyTilemapLayer2[];
 extern u8 const gUnk_FieldRenderResource_082[];
 extern u8 const gUnk_FieldRenderResource_083[];
 extern u8 const gUnk_FieldRenderResource_086[];
@@ -70,8 +70,8 @@ extern u8 const gUnk_FieldRenderResource_110[];
 extern u8 const gUnk_FieldRenderResource_111[];
 extern u8 const gUnk_FieldRenderResource_114[];
 extern u8 const gUnk_FieldRenderResource_115[];
-extern u8 const gUnk_FieldRenderResource_118[];
-extern u8 const gUnk_FieldRenderResource_119[];
+extern u8 const gBarnFeedTroughTilemapLayer1[];
+extern u8 const gCoopFeedTroughTilemapLayer1[];
 extern u8 const gUnk_FieldRenderResource_122[];
 extern u8 const gUnk_FieldRenderResource_123[];
 extern u8 const gUnk_FieldRenderResource_126[];
@@ -127,7 +127,7 @@ extern u8 const gUnk_FieldRenderResource_223[];
 extern u8 const gUnk_FieldRenderResource_224[];
 extern u8 const gUnk_FieldRenderResource_225[];
 extern u8 const gUnk_FieldRenderResource_226[];
-extern u8 const gUnk_FieldRenderResource_227[];
+extern u8 const gCoopIncubatorTilemapLayer1[];
 
 
 // Building variants are independent objects, not indexed runtime IDs.
@@ -231,41 +231,41 @@ FieldRenderRectDescriptor const gCoopLevel1WinterPatch = {
 
 // Remaining patch records retain their relative array order.
 FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DESCRIPTOR_COUNT] = {
-    /* 0x00 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU */ {
         0x04, 0x06,
-        { nullptr, gUnk_FieldRenderResource_046, gUnk_FieldRenderResource_047 },
-        gUnk_FieldRenderResource_048,
-        gUnk_FieldRenderResource_049[0],
+        { nullptr, gFarmhouseClockMenuTilemapLayer1, gFarmhouseClockMenuTilemapLayer2 },
+        gFarmhouseClockMenuTerrainAttributes,
+        gFarmhouseClockMenuTerrainGrid[0],
     },
-    /* 0x01 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE */ {
         0x04, 0x06,
-        { nullptr, gUnk_FieldRenderResource_050, gUnk_FieldRenderResource_051 },
-        gUnk_FieldRenderResource_052,
-        gUnk_FieldRenderResource_053[0],
+        { nullptr, gFarmhouseClockRestoreTilemapLayer1, gFarmhouseClockRestoreTilemapLayer2 },
+        gFarmhouseClockRestoreTerrainAttributes,
+        gFarmhouseClockRestoreTerrainGrid[0],
     },
-    /* 0x02 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_COOKING_MENU */ {
         0x04, 0x06,
-        { gUnk_FieldRenderResource_054, gUnk_FieldRenderResource_055, nullptr },
-        gUnk_FieldRenderResource_056,
-        gUnk_FieldRenderResource_057[0],
+        { gFarmhouseCookingMenuTilemapLayer0, gFarmhouseCookingMenuTilemapLayer1, nullptr },
+        gFarmhouseCookingMenuTerrainAttributes,
+        gFarmhouseCookingMenuTerrainGrid[0],
     },
-    /* 0x03 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE */ {
         0x04, 0x06,
-        { gUnk_FieldRenderResource_058, gUnk_FieldRenderResource_059, nullptr },
-        gUnk_FieldRenderResource_060,
-        gUnk_FieldRenderResource_061[0],
+        { gFarmhouseCookingRestoreTilemapLayer0, gFarmhouseCookingRestoreTilemapLayer1, nullptr },
+        gFarmhouseCookingRestoreTerrainAttributes,
+        gFarmhouseCookingRestoreTerrainGrid[0],
     },
-    /* 0x04 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_MENU */ {
         0x04, 0x07,
-        { gUnk_FieldRenderResource_062, gUnk_FieldRenderResource_063, nullptr },
-        gUnk_FieldRenderResource_064,
-        gUnk_FieldRenderResource_065[0],
+        { gFarmhouseRecipeMenuTilemapLayer0, gFarmhouseRecipeMenuTilemapLayer1, nullptr },
+        gFarmhouseRecipeMenuTerrainAttributes,
+        gFarmhouseRecipeMenuTerrainGrid[0],
     },
-    /* 0x05 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE */ {
         0x04, 0x07,
-        { gUnk_FieldRenderResource_066, gUnk_FieldRenderResource_067, nullptr },
-        gUnk_FieldRenderResource_068,
-        gUnk_FieldRenderResource_069[0],
+        { gFarmhouseRecipeRestoreTilemapLayer0, gFarmhouseRecipeRestoreTilemapLayer1, nullptr },
+        gFarmhouseRecipeRestoreTerrainAttributes,
+        gFarmhouseRecipeRestoreTerrainGrid[0],
     },
     /* 0x06 */ {
         0x04, 0x03,
@@ -273,17 +273,17 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         gUnk_FieldRenderResource_072,
         gUnk_FieldRenderResource_073[0],
     },
-    /* 0x07 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM */ {
         0x04, 0x03,
-        { nullptr, gUnk_FieldRenderResource_074, gUnk_FieldRenderResource_075 },
-        gUnk_FieldRenderResource_076,
-        gUnk_FieldRenderResource_077[0],
+        { nullptr, gFarmhouseRecordPlayerWithAlbumTilemapLayer1, gFarmhouseRecordPlayerWithAlbumTilemapLayer2 },
+        gFarmhouseRecordPlayerWithAlbumTerrainAttributes,
+        gFarmhouseRecordPlayerWithAlbumTerrainGrid[0],
     },
-    /* 0x08 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY */ {
         0x04, 0x03,
-        { nullptr, gUnk_FieldRenderResource_078, gUnk_FieldRenderResource_079 },
-        gUnk_FieldRenderResource_080,
-        gUnk_FieldRenderResource_081[0],
+        { nullptr, gFarmhouseRecordPlayerEmptyTilemapLayer1, gFarmhouseRecordPlayerEmptyTilemapLayer2 },
+        gFarmhouseRecordPlayerEmptyTerrainAttributes,
+        gFarmhouseRecordPlayerEmptyTerrainGrid[0],
     },
     /* 0x09 */ {
         0x0A, 0x0F,
@@ -357,15 +357,15 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         gUnk_FieldRenderResource_116,
         gUnk_FieldRenderResource_117[0],
     },
-    /* 0x15 */ {
+    /* FIELD_RENDER_PATCH_BARN_FEED_TROUGH */ {
         0x02, 0x02,
-        { nullptr, gUnk_FieldRenderResource_118, nullptr },
+        { nullptr, gBarnFeedTroughTilemapLayer1, nullptr },
         nullptr,
         nullptr,
     },
-    /* 0x16 */ {
+    /* FIELD_RENDER_PATCH_COOP_FEED_TROUGH */ {
         0x02, 0x02,
-        { nullptr, gUnk_FieldRenderResource_119, nullptr },
+        { nullptr, gCoopFeedTroughTilemapLayer1, nullptr },
         nullptr,
         nullptr,
     },
@@ -633,9 +633,9 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         nullptr,
         nullptr,
     },
-    /* 0x43 */ {
+    /* FIELD_RENDER_PATCH_COOP_INCUBATOR */ {
         0x02, 0x02,
-        { nullptr, gUnk_FieldRenderResource_227, nullptr },
+        { nullptr, gCoopIncubatorTilemapLayer1, nullptr },
         nullptr,
         nullptr,
     },

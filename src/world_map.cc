@@ -606,12 +606,12 @@ EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x24:
     case 0x25:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[22],
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH],
             gFieldRenderPatchArgumentData.coop_feed_x[index], 8);
         break;
     case 0x40:
     {
-        FieldRenderRectDescriptor const & patch = gFieldRenderRectDescriptors[22];
+        FieldRenderRectDescriptor const & patch = gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH];
         u8 const * coordinates = gFieldRenderPatchArgumentData.tutorial_coop_feed_x;
         ApplyMapTilePatch(map, patch,
             coordinates[index], 4);
@@ -724,13 +724,13 @@ EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[0], 0x19, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x19, 0xF);
         break;
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[0], 0x28, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x28, 0xF);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[0], 0x36, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x36, 0xF);
         break;
     }
     map->view_changed = true;
@@ -740,13 +740,13 @@ EC void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[1], 0x19, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x19, 0xF);
         break;
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[1], 0x28, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x28, 0xF);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[1], 0x36, 0xF);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x36, 0xF);
         break;
     }
     map->view_changed = true;
@@ -756,10 +756,10 @@ EC void PrepareWorldMapCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[2], 0xB, 3);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_MENU], 0xB, 3);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[2], 0x13, 3);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_MENU], 0x13, 3);
         break;
     }
     map->view_changed = true;
@@ -769,10 +769,10 @@ EC void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[3], 0xB, 3);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE], 0xB, 3);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[3], 0x13, 3);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE], 0x13, 3);
         break;
     }
     map->view_changed = true;
@@ -782,10 +782,10 @@ EC void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[4], 0xF, 2);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_MENU], 0xF, 2);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[4], 0x17, 2);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_MENU], 0x17, 2);
         break;
     }
     map->view_changed = true;
@@ -795,26 +795,26 @@ EC void RestoreWorldMapAfterRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[5], 0xF, 2);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE], 0xF, 2);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[5], 0x17, 2);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE], 0x17, 2);
         break;
     }
     map->view_changed = true;
 }
 
-EC void func_080A6300(GameSceneWorldMap * map)
+EC void ShowWorldMapEmptyRecordPlayer(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[8], 1, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 1, 0x11);
         break;
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[8], 0x10, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 0x10, 0x11);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[8], 0x18, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 0x18, 0x11);
         break;
     default:
         return;
@@ -822,17 +822,17 @@ EC void func_080A6300(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A635C(GameSceneWorldMap * map)
+EC void ShowWorldMapRecordPlayerWithAlbum(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[7], 1, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 1, 0x11);
         break;
     case 0x2A:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[7], 0x10, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 0x10, 0x11);
         break;
     case 0x2B:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[7], 0x18, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 0x18, 0x11);
         break;
     default:
         return;
@@ -840,17 +840,17 @@ EC void func_080A635C(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A63B8(GameSceneWorldMap * map, u32 unk)
+EC void RefreshWorldMapCoopIncubator(GameSceneWorldMap * map, u32 incubator)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x40:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[67], 1, 0xD);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, 0xD);
         break;
     case 0x24:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[67], 1, 0x11);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, 0x11);
         break;
     case 0x25:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[67], 1, unk == 0 ? 0x11 : 0xD);
+        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, incubator == 0 ? 0x11 : 0xD);
         break;
     default:
         return;

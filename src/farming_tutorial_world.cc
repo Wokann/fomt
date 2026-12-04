@@ -1229,18 +1229,18 @@ void FarmingTutorialWorld::SetPlot(i32 x, i32 y, FieldPlot const & plot)
 
 void FarmingTutorialWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator)
 {
-    func_080A63B8(data.map.value, incubator);
+    RefreshWorldMapCoopIncubator(data.map.value, incubator);
 }
 
 MaryItemArticleId FarmingTutorialWorld::SwapRecordPlayerAlbum(MaryItemArticleId article)
 {
-    func_080A635C(data.map.value);
+    ShowWorldMapRecordPlayerWithAlbum(data.map.value);
     return (MaryItemArticleId)0;
 }
 
 MaryItemArticleId FarmingTutorialWorld::RemoveRecordPlayerAlbum()
 {
-    func_080A6300(data.map.value);
+    ShowWorldMapEmptyRecordPlayer(data.map.value);
     return (MaryItemArticleId)0;
 }
 

@@ -8783,7 +8783,7 @@ MaryItemArticleId GameSceneWorld::RemoveRecordPlayerAlbum()
 {
     GameSceneWorld & world = *this;
     RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
-    func_080A6300(world.data.map.value);
+    ShowWorldMapEmptyRecordPlayer(world.data.map.value);
     ArticleStack album = record_player->RemoveAlbum();
     UpdateWorldBackgroundAudio(world);
     return static_cast<MaryItemArticleId>(album.GetArticle().GetId());
@@ -8803,10 +8803,10 @@ void GameSceneWorld::CloseDoor(MaryDoorIndex index)
     RefreshWorldMapPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
 }
 
-void GameSceneWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex unk)
+void GameSceneWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator)
 {
     GameSceneWorld & world = *this;
-    func_080A63B8(world.data.map.value, unk);
+    RefreshWorldMapCoopIncubator(world.data.map.value, incubator);
 }
 
 void GameSceneWorld::RedrawRucksackShelfAfterPurchase()
@@ -8831,7 +8831,7 @@ MaryItemArticleId GameSceneWorld::SwapRecordPlayerAlbum(MaryItemArticleId articl
 {
     GameSceneWorld & world = *this;
     RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
-    func_080A635C(world.data.map.value);
+    ShowWorldMapRecordPlayerWithAlbum(world.data.map.value);
     ArticleStack album = record_player->SetAlbum(Article(article_id));
     UpdateWorldBackgroundAudio(world);
     return static_cast<MaryItemArticleId>(album.GetArticle().GetId());

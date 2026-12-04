@@ -2573,34 +2573,34 @@ u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
     { 1, 1, 1, 1 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_080[] = {
+FieldRenderTileAttributes const gFarmhouseRecordPlayerEmptyTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x015F } },
 };
 
-u8 const gUnk_FieldRenderResource_081[][4] ALIGN(4) = {
+u8 const gFarmhouseRecordPlayerEmptyTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_076[] = {
+FieldRenderTileAttributes const gFarmhouseRecordPlayerWithAlbumTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x015F } },
 };
 
-u8 const gUnk_FieldRenderResource_077[][4] ALIGN(4) = {
+u8 const gFarmhouseRecordPlayerWithAlbumTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_060[] = {
+FieldRenderTileAttributes const gFarmhouseCookingRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0160 } },
 };
 
-u8 const gUnk_FieldRenderResource_061[][4] ALIGN(4) = {
+u8 const gFarmhouseCookingRestoreTerrainGrid[][4] ALIGN(4) = {
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
@@ -2609,12 +2609,12 @@ u8 const gUnk_FieldRenderResource_061[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_056[] = {
+FieldRenderTileAttributes const gFarmhouseCookingMenuTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
 };
 
-u8 const gUnk_FieldRenderResource_057[][4] ALIGN(4) = {
+u8 const gFarmhouseCookingMenuTerrainGrid[][4] ALIGN(4) = {
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
@@ -2623,12 +2623,12 @@ u8 const gUnk_FieldRenderResource_057[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_068[] = {
+FieldRenderTileAttributes const gFarmhouseRecipeRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0161 } },
 };
 
-u8 const gUnk_FieldRenderResource_069[][4] ALIGN(4) = {
+u8 const gFarmhouseRecipeRestoreTerrainGrid[][4] ALIGN(4) = {
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
     { 1, 1, 1, 1 },
@@ -2638,11 +2638,11 @@ u8 const gUnk_FieldRenderResource_069[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_064[] = {
+FieldRenderTileAttributes const gFarmhouseRecipeMenuTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
 };
 
-u8 const gUnk_FieldRenderResource_065[][4] ALIGN(4) = {
+u8 const gFarmhouseRecipeMenuTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
@@ -2715,12 +2715,12 @@ u8 const gMapFarmhouseTerrainGrid[][30] ALIGN(4) = {
     { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_052[] = {
+FieldRenderTileAttributes const gFarmhouseClockRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0165 } },
 };
 
-u8 const gUnk_FieldRenderResource_053[][4] ALIGN(4) = {
+u8 const gFarmhouseClockRestoreTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
@@ -2729,12 +2729,12 @@ u8 const gUnk_FieldRenderResource_053[][4] ALIGN(4) = {
     { 1, 1, 1, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_048[] = {
+FieldRenderTileAttributes const gFarmhouseClockMenuTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
 };
 
-u8 const gUnk_FieldRenderResource_049[][4] ALIGN(4) = {
+u8 const gFarmhouseClockMenuTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
