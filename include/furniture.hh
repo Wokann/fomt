@@ -73,19 +73,19 @@ struct Shelf
     /* +00 */ ArticleStack contents[CAPACITY];
 };
 
-struct Unk_0800BC58
+struct FarmMailbox
 {
-    Unk_0800BC58();
+    FarmMailbox();
 
-    void method_0800BCB0(u32 unk);
-    void method_0800BCD0(u32 unk);
-    bool method_0800BD14(u32 unk) const;
-    bool method_0800BD40(u32 unk) const;
-    u32 method_0800BD6C() const;
-    u32 method_0800BDEC() const;
+    void DeliverLetter(u32 letter_id);
+    void MarkLetterRead(u32 letter_id);
+    bool IsLetterWaiting(u32 letter_id) const;
+    bool HasReceivedLetter(u32 letter_id) const;
+    u32 GetWaitingLetterCount() const;
+    u32 GetSavedLetterCount() const;
 
-    /* +00 */ BitArray<60> bit_array_00;
-    /* +08 */ BitArray<60> bit_array_08;
+    /* +00 */ BitArray<60> waiting_letters;
+    /* +08 */ BitArray<60> read_letters;
 };
 
 #endif // FURNITURE_HH

@@ -187,7 +187,7 @@ struct GameStateSaveImage {
     // The two bytes after the preceding flags are padding, not array data.
     /* 0x34C8 */ FieldItemState field_items ALIGN(4);
     /* 0x34D8 */ MapPatchFlags map_patch_flags;
-    /* 0x34DC */ Unk_Actor_0809BFE8 wild_dog;
+    /* 0x34DC */ WildDogRuntimeData wild_dog;
 };
 
 

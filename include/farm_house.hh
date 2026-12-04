@@ -99,7 +99,7 @@ struct FarmHouse
     /* +108 */ Shelf shelf;
     /* +188 */ RecordPlayer record_player;
     /* +18C */ ToolChest tool_chest;
-    /* +20C */ Unk_0800BC58 unk;
+    /* +20C */ FarmMailbox mailbox;
 };
 
 // PlacePlayerAtFarmhouseBed indexes this by the current house upgrade level.

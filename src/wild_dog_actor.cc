@@ -71,7 +71,7 @@ static inline Vec2 GetWildDogBoundaryPosition(u32 south)
 
 void WildDogState1::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
-    Unk_Actor_0809BFE8 * saved = actor->saved_model;
+    WildDogRuntimeData * saved = actor->saved_model;
     WildDogDepartureState & state = saved->departure;
     u32 remaining = state.retarget_frames;
     if (remaining != 0)
@@ -109,9 +109,9 @@ u32 WildDogState1::GetMotion(WildDogActor const * actor) const
 
 static inline void SelectNextWildDogState(WildDogActor * actor)
 {
-    Unk_Actor_0809BFE8 * saved = actor->saved_model;
+    WildDogRuntimeData * saved = actor->saved_model;
     u32 target = 100;
-    if (func_0809C060(*saved) != 0)
+    if (GetWildDogAttackStamina(*saved) != 0)
         target = FindNearestWildDogTarget(GetGameWorld(*actor), actor->GetMap(),
             actor->GetQ16X() >> 16, actor->GetQ16Y() >> 16);
     else
@@ -139,7 +139,7 @@ static inline void SelectNextWildDogState(WildDogActor * actor)
 
 void WildDogState2::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
-    Unk_Actor_0809BFE8 * saved = actor->saved_model;
+    WildDogRuntimeData * saved = actor->saved_model;
     WildDogChaseState & state = saved->chase;
     GameObject * world = GetGameWorld(*actor);
     u32 attempts = state.attempts_remaining;
@@ -187,7 +187,7 @@ void WildDogState2::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 
 void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
-    Unk_Actor_0809BFE8 * saved = actor->saved_model;
+    WildDogRuntimeData * saved = actor->saved_model;
     WildDogAttackState & state = saved->attack;
     u32 remaining = state.frames_remaining;
     if (remaining != 0)
@@ -208,7 +208,7 @@ void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
                 if (abs(target_x - x) <= 15 && abs(target_y - y) <= 15)
                     animal->ReactToDogAttack();
             }
-            func_0809C068(*saved, 4);
+            ReduceWildDogAttackStamina(*saved, 4);
             SelectNextWildDogState(actor);
             return;
         }
@@ -266,7 +266,7 @@ u32 WildDogState4::GetMotion(WildDogActor const * actor) const
     return 2;
 }
 
-WildDogActor::WildDogActor(GameObject * world, Unk_Actor_0809BFE8 * saved)
+WildDogActor::WildDogActor(GameObject * world, WildDogRuntimeData * saved)
     : AnimalActor(world, Actor(*saved).location, 0x9C7), saved_model(saved)
 {
     behaviors[0] = new WildDogState0();
@@ -396,7 +396,7 @@ void WildDogActor::ReactToToolHit()
     payload.bits.retarget_frames = 0;
 
     SetWildDogReactionState(*saved_model, payload);
-    func_0809C068(*saved_model, 15);
+    ReduceWildDogAttackStamina(*saved_model, 15);
 
     StartActorSpriteEffect(*this, 2, false);
 
@@ -416,7 +416,7 @@ void WildDogActor::ReactToDogAttack()
     payload.bits.retarget_frames = 0;
 
     SetWildDogReactionState(*saved_model, payload);
-    func_0809C068(*saved_model, 4);
+    ReduceWildDogAttackStamina(*saved_model, 4);
 
     StartActorSpriteEffect(*this, 2, false);
 

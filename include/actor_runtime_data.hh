@@ -53,14 +53,14 @@ union WildDogDeparturePayload
     } fields;
 };
 
-struct Unk_Actor_0809BFE8 : Actor
+struct WildDogRuntimeData : Actor
 {
-    Unk_Actor_0809BFE8();
+    WildDogRuntimeData();
 
-    u32 unk_08_0 : 7;
+    u32 attack_stamina : 7;
     u32 behavior_state;
     union {
-        u32 unk_10;
+        u32 behavior_payload_word;
         WildDogChaseState chase;
         WildDogDepartureState departure;
         WildDogAttackState attack;
@@ -70,17 +70,16 @@ struct Unk_Actor_0809BFE8 : Actor
 
 
 extern "C" {
-unsigned int func_0809C060(Unk_Actor_0809BFE8 const & self);
-void func_0809C068(Unk_Actor_0809BFE8 & self, int amount);
-void SetWildDogInactiveState(Unk_Actor_0809BFE8 & self, u32 const & value);
-void SetWildDogDepartureState(Unk_Actor_0809BFE8 & self, WildDogDeparturePayload const & value);
-void SetWildDogChaseState(Unk_Actor_0809BFE8 & self, WildDogChaseState const & value);
-void SetWildDogAttackState(Unk_Actor_0809BFE8 & self, WildDogAttackPayload const & value);
-void SetWildDogReactionState(Unk_Actor_0809BFE8 & self, AnimalReactionPayload const & value);
+unsigned int GetWildDogAttackStamina(WildDogRuntimeData const & self);
+void ReduceWildDogAttackStamina(WildDogRuntimeData & self, int amount);
+void SetWildDogInactiveState(WildDogRuntimeData & self, u32 const & value);
+void SetWildDogDepartureState(WildDogRuntimeData & self, WildDogDeparturePayload const & value);
+void SetWildDogChaseState(WildDogRuntimeData & self, WildDogChaseState const & value);
+void SetWildDogAttackState(WildDogRuntimeData & self, WildDogAttackPayload const & value);
+void SetWildDogReactionState(WildDogRuntimeData & self, AnimalReactionPayload const & value);
 
-// Reset the location to MAP_NONE at (0, 0), select state 0, and restore the
-// low seven-bit value to 100. Other payload words and high bits are retained.
-void ResetActorRuntimeState(Unk_Actor_0809BFE8 & self);
+// Reset the location, inactive state and attack stamina.
+void ResetWildDogRuntimeState(WildDogRuntimeData & self);
 }
 
 

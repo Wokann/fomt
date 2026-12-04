@@ -6477,7 +6477,7 @@ asm_unified(
     "\tadds r0, r2, r3\n"
     "\tldr r0, [r0]\n"
     "\tadds r0, #0x14\n"
-    "\tbl GetUnk10__C4Farm\n"
+    "\tbl GetStoredLumberCount__C4Farm\n"
     "\tldr r4, [sp, #0x1cc]\n"
     "\tldr r1, [r4, #0x18]\n"
     "\tldr r5, [sp, #0x220]\n"

@@ -136,11 +136,11 @@ EC bool func_080174C8(Farm & farm, FieldItemState & items, u32 index, i32 season
     result.y = record.y;
     switch (record.kind) {
     case FIELD_ITEM_STUMP:
-        farm.method_08009B68(6);
+        farm.AddStoredLumber(6);
         result.kind = GameSceneFieldItemToolResult::KIND_STUMP;
         break;
     case FIELD_ITEM_BRANCHES:
-        farm.method_08009B68(1);
+        farm.AddStoredLumber(1);
         result.kind = GameSceneFieldItemToolResult::KIND_BRANCHES;
         break;
     case FIELD_ITEM_LARGE_STONE:
@@ -6497,7 +6497,7 @@ asm_unified(
     "    ldr r1, .L0801B38C\n"
     "    adds r2, r2, r1\n"
     "    adds r1, r6, #0\n"
-    "    bl __12WildDogActorP10GameObjectP18Unk_Actor_0809BFE8\n"
+    "    bl __12WildDogActorP10GameObjectP18WildDogRuntimeData\n"
     "    b .LuseCreatedEntity\n"
     "    .align 2, 0\n"
     ".L0801B388: .word 0x00001038\n"
@@ -8184,12 +8184,12 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
     if (world.vfunc_14() == MAP_FARM) {
         switch (result) {
         case 1:
-            world.save->farm.method_08009B68(1);
+            world.save->farm.AddStoredLumber(1);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 280, top * 16 + 187, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
             break;
         case 2:
-            world.save->farm.method_08009B68(6);
+            world.save->farm.AddStoredLumber(6);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_STUMP);
             break;
@@ -8238,7 +8238,7 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
                 u32 effect = saveData->farm.field.PlotAt(column, row).method_0800A33C(power);
                 if (effect == 1 || effect == 2)
-                    saveData->farm.method_08009B68(1);
+                    saveData->farm.AddStoredLumber(1);
                 hit |= effect != 0;
             }
         }

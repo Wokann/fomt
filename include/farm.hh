@@ -18,7 +18,7 @@ struct Farm
     enum { FIELD_WIDTH = 43 };
     enum { FIELD_HEIGHT = 25 };
 
-    enum { MAX_UNK_0010_0 = 999 };
+    enum { MAX_STORED_LUMBER = 999 };
 
     // clang-format on
 
@@ -32,25 +32,25 @@ struct Farm
     static Vec2 GetCoopExitPosition();
 
     char const * GetName() const;
-    u32 GetUnk10() const;
+    u32 GetStoredLumberCount() const;
     Horse const * GetHorse() const;
-    bool GetUnkFlag11() const;
+    bool HasBeehiveHoney() const;
     bool HasGoldenLumber() const;
     bool GetUnkFlag12() const;
 
-    void method_08009B68(u32 added);
-    void method_08009BAC(u32 taken);
+    void AddStoredLumber(u32 added);
+    void SubtractStoredLumber(u32 taken);
     void SetHorse(Horse const & horse);
     Horse * GetHorse();
     void RemoveHorse();
-    void method_08009C60();
+    void ClearBeehiveHoney();
     void DayUpdate(int weather, GameDate const & date);
     void method_08009F80();
 
     /* +0000 */ FixedStr<12> name;
-    /* +0010 */ u32 unk_0010_0 : 10;
+    /* +0010 */ u32 stored_lumber_count : 10;
     /* +0010 */ bool has_horse : 1;
-    /* +0010 */ bool unk_0010_11 : 1;
+    /* +0010 */ bool beehive_honey_available : 1;
     /* +0010 */ bool unk_0010_12 : 1;
     /* +0014 */ HorseStorage horse_storage;
     /* +0040 */ ShippingBin shipping_bin;

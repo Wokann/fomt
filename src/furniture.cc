@@ -1,42 +1,42 @@
 #include "furniture.hh"
 
-Unk_0800BC58::Unk_0800BC58() {}
+FarmMailbox::FarmMailbox() {}
 
-void Unk_0800BC58::method_0800BCB0(u32 unk)
+void FarmMailbox::DeliverLetter(u32 letter_id)
 {
-    u32 unk_2 = unk - 0x4D;
+    u32 letter_index = letter_id - 0x4D;
 
-    bit_array_00.Set(unk_2);
+    waiting_letters.Set(letter_index);
 }
 
-void Unk_0800BC58::method_0800BCD0(u32 unk)
+void FarmMailbox::MarkLetterRead(u32 letter_id)
 {
-    u32 unk_2 = unk - 0x4D;
+    u32 letter_index = letter_id - 0x4D;
 
-    bit_array_00.Clear(unk_2);
-    bit_array_08.Set(unk_2);
+    waiting_letters.Clear(letter_index);
+    read_letters.Set(letter_index);
 }
 
-bool Unk_0800BC58::method_0800BD14(u32 unk) const
+bool FarmMailbox::IsLetterWaiting(u32 letter_id) const
 {
-    u32 unk_2 = unk - 0x4D;
+    u32 letter_index = letter_id - 0x4D;
 
-    return bit_array_00.Test(unk_2);
+    return waiting_letters.Test(letter_index);
 }
 
-bool Unk_0800BC58::method_0800BD40(u32 unk) const
+bool FarmMailbox::HasReceivedLetter(u32 letter_id) const
 {
-    u32 unk_2 = unk - 0x4D;
+    u32 letter_index = letter_id - 0x4D;
 
-    return bit_array_08.Test(unk_2);
+    return read_letters.Test(letter_index);
 }
 
-u32 Unk_0800BC58::method_0800BD6C() const
+u32 FarmMailbox::GetWaitingLetterCount() const
 {
-    return bit_array_00.Count();
+    return waiting_letters.Count();
 }
 
-u32 Unk_0800BC58::method_0800BDEC() const
+u32 FarmMailbox::GetSavedLetterCount() const
 {
-    return bit_array_08.Count();
+    return read_letters.Count();
 }

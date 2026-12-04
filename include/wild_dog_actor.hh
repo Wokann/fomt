@@ -8,7 +8,7 @@ struct GameObject;
 struct EntityUpdateContext;
 struct EntityVisualController;
 struct ActorMovementBounds;
-struct Unk_Actor_0809BFE8;
+struct WildDogRuntimeData;
 struct WildDogActor;
 
 // Behavior objects only contain their vptr. Native ownership frees them
@@ -23,7 +23,7 @@ struct WildDogBehavior {
 // The visiting dog shares the animal interface. It borrows the saved model
 // and owns its five behavior objects.
 struct WildDogActor : AnimalActor {
-    WildDogActor(GameObject * world, Unk_Actor_0809BFE8 * saved);
+    WildDogActor(GameObject * world, WildDogRuntimeData * saved);
     virtual ~WildDogActor();
     virtual void Update(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
@@ -32,7 +32,7 @@ struct WildDogActor : AnimalActor {
     virtual void ReactToDogAttack();
     virtual void PauseMovement(u32 frames);
 
-    Unk_Actor_0809BFE8 * saved_model;
+    WildDogRuntimeData * saved_model;
     SmartPtr<WildDogBehavior> behaviors[5];
     u32 cached_motion;
     u32 cached_facing;

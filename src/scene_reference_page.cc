@@ -435,7 +435,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
     else
     {
         for (i32 page = 77; page <= 136; ++page)
-            if (core->save->farm.farm_house.unk.method_0800BD40(page))
+            if (core->save->farm.farm_house.mailbox.HasReceivedLetter(page))
             {
                 core->entry_ids[core->entry_count] = page;
                 ++core->entry_count;

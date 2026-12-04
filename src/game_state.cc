@@ -678,7 +678,7 @@ asm_unified(
     "    bl Reset__14FieldItemState\n"
     "    ldr r5, .Ljp_080113E8 @ =0x000034DC\n"
     "    adds r0, r6, r5\n"
-    "    bl ResetActorRuntimeState\n"
+    "    bl ResetWildDogRuntimeState\n"
     "    ldrb r1, [r6, #3]\n"
     "    movs r0, #0x7f\n"
     "    ands r0, r1\n"

@@ -4002,9 +4002,9 @@ NpcCollection::NpcCollection(NpcCollection const & other)
 // This initializes only the destination storage; the source remains read-only.
 Farm::Farm(Farm const & other)
     : name(other.name),
-      unk_0010_0(other.unk_0010_0),
+      stored_lumber_count(other.stored_lumber_count),
       has_horse(other.has_horse),
-      unk_0010_11(other.unk_0010_11),
+      beehive_honey_available(other.beehive_honey_available),
       unk_0010_12(other.unk_0010_12),
       horse_storage(const_cast<HorseStorage &>(other.horse_storage)),
       shipping_bin(other.shipping_bin),

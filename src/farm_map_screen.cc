@@ -2770,7 +2770,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
             }
         }
     }
-    if (save->farm.GetUnkFlag11())
+    if (save->farm.HasBeehiveHoney())
         AddLocationMarker(MAP_FARM, 0x88, 0x168, 18);
     for (u32 building = 0; building < ARRAY_COUNT(indoor_markers); ++building)
         AddIndoorMarkers(building);
@@ -3686,7 +3686,7 @@ asm_unified(
     ".Lscalar_6_47:\n"
     "    ldr r0, [r7, #8]\n"
     "    adds r0, #20\n"
-    "    bl GetUnkFlag11__C4Farm\n"
+    "    bl HasBeehiveHoney__C4Farm\n"
     "    lsls r0, r0, #24\n"
     "    cmp r0, #0\n"
     "    beq .Lscalar_6_48\n"

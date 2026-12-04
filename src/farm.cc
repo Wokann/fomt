@@ -3,7 +3,7 @@
 #include <algorithm>
 
 Farm::Farm(char const * name)
-    : name(name), unk_0010_0(0), has_horse(false), unk_0010_11(true), unk_0010_12(false)
+    : name(name), stored_lumber_count(0), has_horse(false), beehive_honey_available(true), unk_0010_12(false)
 {
 }
 
@@ -23,9 +23,9 @@ char const * Farm::GetName() const
     return name;
 }
 
-u32 Farm::GetUnk10() const
+u32 Farm::GetStoredLumberCount() const
 {
-    return unk_0010_0;
+    return stored_lumber_count;
 }
 
 Horse const * Farm::GetHorse() const
@@ -33,9 +33,9 @@ Horse const * Farm::GetHorse() const
     return has_horse ? reinterpret_cast<Horse const *>(&horse_storage) : nullptr;
 }
 
-bool Farm::GetUnkFlag11() const
+bool Farm::HasBeehiveHoney() const
 {
-    return unk_0010_11;
+    return beehive_honey_available;
 }
 
 bool Farm::HasGoldenLumber() const
@@ -61,20 +61,20 @@ bool Farm::GetUnkFlag12() const
     return unk_0010_12;
 }
 
-void Farm::method_08009B68(u32 added)
+void Farm::AddStoredLumber(u32 added)
 {
-    unk_0010_0 = std::min<u32>(MAX_UNK_0010_0, unk_0010_0 + added);
+    stored_lumber_count = std::min<u32>(MAX_STORED_LUMBER, stored_lumber_count + added);
 }
 
-void Farm::method_08009BAC(u32 taken)
+void Farm::SubtractStoredLumber(u32 taken)
 {
-    if (unk_0010_0 <= taken)
+    if (stored_lumber_count <= taken)
     {
-        unk_0010_0 = 0;
+        stored_lumber_count = 0;
     }
     else
     {
-        unk_0010_0 = unk_0010_0 - taken;
+        stored_lumber_count = stored_lumber_count - taken;
     }
 }
 
@@ -101,14 +101,14 @@ void Farm::RemoveHorse()
     has_horse = false;
 }
 
-void Farm::method_08009C60()
+void Farm::ClearBeehiveHoney()
 {
-    unk_0010_11 = 0;
+    beehive_honey_available = 0;
 }
 
 void Farm::DayUpdate(int weather, GameDate const & date)
 {
-    unk_0010_11 = true;
+    beehive_honey_available = true;
 
     Horse * horse = GetHorse();
 
