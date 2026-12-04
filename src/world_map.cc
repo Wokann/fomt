@@ -583,18 +583,36 @@ EC void StartWorldMapTilePatchCountdown(GameSceneWorldMap * map)
     map->tile_patch_countdown = 0x14;
 }
 
+struct PACKED FeedTroughTilePosition
+{
+    u8 x;
+    u8 y;
+};
+
+struct FieldRenderPatchArgumentData
+{
+    u8 coop_feed_x[8];
+    u8 tutorial_coop_feed_x[4];
+    FeedTroughTilePosition barn_pregnancy_feed[16];
+    // The basic and expanded barns use 16 positions starting at entries 0 and 8.
+    FeedTroughTilePosition barn_feed[24];
+    u8 spring_mine_entrance_feed_x[4];
+};
+
+extern FieldRenderPatchArgumentData const gFieldRenderPatchArgumentData;
+
 EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x24:
     case 0x25:
         ApplyMapTilePatch(map, gFieldRenderRectDescriptors[22],
-            gFieldRenderPatchArgumentData.values_00[index], 8);
+            gFieldRenderPatchArgumentData.coop_feed_x[index], 8);
         break;
     case 0x40:
     {
         FieldRenderRectDescriptor const & patch = gFieldRenderRectDescriptors[22];
-        u8 const * coordinates = gFieldRenderPatchArgumentData.values_08;
+        u8 const * coordinates = gFieldRenderPatchArgumentData.tutorial_coop_feed_x;
         ApplyMapTilePatch(map, patch,
             coordinates[index], 4);
         break;
@@ -702,7 +720,7 @@ asm_unified(
     ".Lgame_map_barn_feed_00b8: .word gFieldRenderPatchArgumentData + 0x5C\n"
 );
 
-EC void func_080A6138(GameSceneWorldMap * map)
+EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
@@ -718,7 +736,7 @@ EC void func_080A6138(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A6194(GameSceneWorldMap * map)
+EC void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x29:
@@ -734,7 +752,7 @@ EC void func_080A6194(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A61F0(GameSceneWorldMap * map)
+EC void PrepareWorldMapCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
@@ -747,7 +765,7 @@ EC void func_080A61F0(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A6234(GameSceneWorldMap * map)
+EC void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
@@ -760,7 +778,7 @@ EC void func_080A6234(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A6278(GameSceneWorldMap * map)
+EC void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
@@ -773,7 +791,7 @@ EC void func_080A6278(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080A62BC(GameSceneWorldMap * map)
+EC void RestoreWorldMapAfterRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case 0x2A:
@@ -912,12 +930,12 @@ FieldRenderPatchArgumentData const gFieldRenderPatchArgumentData = {
             { 0x00, 0x00 },
         },
         {
-            0x1A, 0x08, 0x1F, 0x08, 0x24, 0x08, 0x29, 0x08,
-            0x1A, 0x14, 0x1F, 0x14, 0x24, 0x14, 0x29, 0x14,
-            0x1A, 0x08, 0x1F, 0x08, 0x24, 0x08, 0x29, 0x08,
-            0x1A, 0x14, 0x1F, 0x14, 0x24, 0x14, 0x29, 0x14,
-            0x38, 0x08, 0x3D, 0x08, 0x42, 0x08, 0x47, 0x08,
-            0x38, 0x14, 0x3D, 0x14, 0x42, 0x14, 0x47, 0x14,
+            { 0x1A, 0x08 }, { 0x1F, 0x08 }, { 0x24, 0x08 }, { 0x29, 0x08 },
+            { 0x1A, 0x14 }, { 0x1F, 0x14 }, { 0x24, 0x14 }, { 0x29, 0x14 },
+            { 0x1A, 0x08 }, { 0x1F, 0x08 }, { 0x24, 0x08 }, { 0x29, 0x08 },
+            { 0x1A, 0x14 }, { 0x1F, 0x14 }, { 0x24, 0x14 }, { 0x29, 0x14 },
+            { 0x38, 0x08 }, { 0x3D, 0x08 }, { 0x42, 0x08 }, { 0x47, 0x08 },
+            { 0x38, 0x14 }, { 0x3D, 0x14 }, { 0x42, 0x14 }, { 0x47, 0x14 },
         },
         { 0x14, 0x19, 0x03, 0x00 },
     };

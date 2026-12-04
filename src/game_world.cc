@@ -8728,37 +8728,37 @@ void GameSceneWorld::vfunc_114()
 void GameSceneWorld::PrepareClockMenuTransition()
 {
     GameSceneWorld & world = *this;
-    func_080A6138(world.data.map.value);
+    PrepareWorldMapClockMenu(world.data.map.value);
 }
 
 void GameSceneWorld::RestoreAfterClockMenu()
 {
     GameSceneWorld & world = *this;
-    func_080A6194(world.data.map.value);
+    RestoreWorldMapAfterClockMenu(world.data.map.value);
 }
 
 void GameSceneWorld::PrepareCookingMenuTransition()
 {
     GameSceneWorld & world = *this;
-    func_080A61F0(world.data.map.value);
+    PrepareWorldMapCookingMenu(world.data.map.value);
 }
 
 void GameSceneWorld::RestoreAfterCookingMenu()
 {
     GameSceneWorld & world = *this;
-    func_080A6234(world.data.map.value);
+    RestoreWorldMapAfterCookingMenu(world.data.map.value);
 }
 
 void GameSceneWorld::PrepareRecipeMenuTransition()
 {
     GameSceneWorld & world = *this;
-    func_080A6278(world.data.map.value);
+    PrepareWorldMapRecipeMenu(world.data.map.value);
 }
 
 void GameSceneWorld::RestoreAfterRecipeMenu()
 {
     GameSceneWorld & world = *this;
-    func_080A62BC(world.data.map.value);
+    RestoreWorldMapAfterRecipeMenu(world.data.map.value);
 }
 
 void GameSceneWorld::RefreshBarnFeedTrough(MaryBarnFeedTroughIndex index)

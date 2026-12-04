@@ -1256,32 +1256,32 @@ void FarmingTutorialWorld::RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough)
 
 void FarmingTutorialWorld::RestoreAfterRecipeMenu()
 {
-    func_080A62BC(data.map.value);
+    RestoreWorldMapAfterRecipeMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::PrepareRecipeMenuTransition()
 {
-    func_080A6278(data.map.value);
+    PrepareWorldMapRecipeMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::RestoreAfterCookingMenu()
 {
-    func_080A6234(data.map.value);
+    RestoreWorldMapAfterCookingMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::PrepareCookingMenuTransition()
 {
-    func_080A61F0(data.map.value);
+    PrepareWorldMapCookingMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::RestoreAfterClockMenu()
 {
-    func_080A6194(data.map.value);
+    RestoreWorldMapAfterClockMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::PrepareClockMenuTransition()
 {
-    func_080A6138(data.map.value);
+    PrepareWorldMapClockMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::StartShipmentBoxDepositAnimation()

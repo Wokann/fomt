@@ -130,12 +130,12 @@ void StartWorldMapTilePatchCountdown(GameSceneWorldMap * map);
 void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index);
 // This barn dispatcher retains its native implementation and unchecked index.
 void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 index);
-void func_080A6138(GameSceneWorldMap * map);
-void func_080A6194(GameSceneWorldMap * map);
-void func_080A61F0(GameSceneWorldMap * map);
-void func_080A6234(GameSceneWorldMap * map);
-void func_080A6278(GameSceneWorldMap * map);
-void func_080A62BC(GameSceneWorldMap * map);
+void PrepareWorldMapClockMenu(GameSceneWorldMap * map);
+void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map);
+void PrepareWorldMapCookingMenu(GameSceneWorldMap * map);
+void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map);
+void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map);
+void RestoreWorldMapAfterRecipeMenu(GameSceneWorldMap * map);
 void func_080A6300(GameSceneWorldMap * map);
 void func_080A635C(GameSceneWorldMap * map);
 void func_080A63B8(GameSceneWorldMap * map, u32 unk);
@@ -198,22 +198,12 @@ inline void MapTilePatchAnimationState::ResetFrame()
     update_pending = false;
 }
 
-struct FieldRenderPatchArgumentData
-{
-    u8 values_00[8];
-    u8 values_08[4];
-    u8 values_0C[16][2];
-    u8 overlapping_values_2C[0x30];
-    u8 values_5C[4];
-};
-
 // One independently addressed table for each viewport configuration field.
 extern u32 const gWorldMapViewportScreenBlocks[3];
 extern u32 const gWorldMapViewportPriorities[3];
 extern volatile u16 * const gWorldMapViewportControlRegisters[3];
 extern volatile u16 * const gWorldMapViewportHorizontalScrollRegisters[3];
 extern volatile u16 * const gWorldMapViewportVerticalScrollRegisters[3];
-extern FieldRenderPatchArgumentData const gFieldRenderPatchArgumentData;
 
 
 
