@@ -93,7 +93,7 @@ void HardwareLinkedList::Swap(HardwareLinkedList * other)
     *other_tail = end;
 }
 
-u32 func_080099EC(struct HardwareLinkedList * list)
+u32 IsHardwareLinkedListEmpty(struct HardwareLinkedList * list)
 {
     return list->first == &list->sentinel;
 }

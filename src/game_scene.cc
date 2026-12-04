@@ -134,10 +134,10 @@ void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferSt
     HardwareDmaQueueCommand dma(&state->dma_queue);
     HardwareLinkedList commands;
 
-    func_08009940(&commands, &state->links);
-    func_08009940(&commands, &display);
-    func_08009940(&commands, &dma);
-    func_08009940(&commands, &sprite);
+    AppendHardwareLink(&commands, &state->links);
+    AppendHardwareLink(&commands, &display);
+    AppendHardwareLink(&commands, &dma);
+    AppendHardwareLink(&commands, &sprite);
 
     HardwareManagerOwner * manager = &state->manager;
     GetHardwareManagerFrameCommands(manager)->Append(&commands);

@@ -88,7 +88,7 @@ asm_unified(
     "    bl WaitForHardwareVBlank\n"
     "    mov r0, sp\n"
     "    movs r1, #2\n"
-    "    bl func_080098AC\n"
+    "    bl DestroyHardwareLinkBase\n"
     "    add sp, #16\n"
     "    pop {r4}\n"
     "    pop {r0}\n"
@@ -125,7 +125,7 @@ asm_unified(
     "    bl WaitForHardwareVBlank\n"
     "    mov r0, sp\n"
     "    movs r1, #2\n"
-    "    bl func_080098AC\n"
+    "    bl DestroyHardwareLinkBase\n"
     "    add sp, #16\n"
     "    pop {r4}\n"
     "    pop {r0}\n"
@@ -143,10 +143,10 @@ void UpdateHardwareFrame(struct HardwareContext * owner)
     HardwareDmaQueueCommand dma(&state->dma_queue);
     HardwareLinkedList commands;
 
-    func_08009940(&commands, &state->links);
-    func_08009940(&commands, &display);
-    func_08009940(&commands, &dma);
-    func_08009940(&commands, &sprite);
+    AppendHardwareLink(&commands, &state->links);
+    AppendHardwareLink(&commands, &display);
+    AppendHardwareLink(&commands, &dma);
+    AppendHardwareLink(&commands, &sprite);
 
     HardwareManagerOwner * manager = &state->manager;
     GetHardwareManagerFrameCommands(manager)->Append(&commands);

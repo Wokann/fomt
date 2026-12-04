@@ -31,11 +31,11 @@ struct HardwareLinkBase {
     struct HardwareLinkBase ** previous_slot;
     struct HardwareLinkBase * next;
 #ifdef __cplusplus
-    HardwareLinkBase() asm("func_08009A38");
-    u32 IsLinked() const asm("func_08009A2C");
+    HardwareLinkBase() asm("InitializeHardwareLinkBase");
+    u32 IsLinked() const asm("IsHardwareLinkAttached");
     // The native list consumes the boolean result from the low byte.
     virtual bool Run() = 0;
-    virtual ~HardwareLinkBase() asm("func_080098AC");
+    virtual ~HardwareLinkBase() asm("DestroyHardwareLinkBase");
 #else
     void ** vtable;
 #endif
@@ -51,7 +51,7 @@ struct HardwareLink
     struct HardwareLinkBase * next;
     void ** vtable;
 #else
-    virtual bool Run() asm("func_080098D8");
+    virtual bool Run() asm("RunHardwareSentinelLink");
 #endif
 };
 
@@ -68,14 +68,14 @@ struct HardwareLinkedList
     struct HardwareLinkBase * first;
     struct HardwareLink sentinel;
 #ifdef __cplusplus
-    HardwareLinkedList() asm("func_08009A04");
-    virtual bool Run() asm("func_08009908");
-    virtual ~HardwareLinkedList() asm("func_080098DC");
-    virtual void Append(HardwareLinkBase * link) asm("func_08009940");
-    virtual void Remove(HardwareLinkBase * link) asm("func_08009968");
-    virtual void Clear() asm("func_08009984");
-    virtual void Splice(HardwareLinkedList * source) asm("func_080099B0");
-    virtual void Swap(HardwareLinkedList * other) asm("func_080099D4");
+    HardwareLinkedList() asm("InitializeHardwareLinkedList");
+    virtual bool Run() asm("RunHardwareLinkedList");
+    virtual ~HardwareLinkedList() asm("DestroyHardwareLinkedList");
+    virtual void Append(HardwareLinkBase * link) asm("AppendHardwareLink");
+    virtual void Remove(HardwareLinkBase * link) asm("RemoveHardwareLink");
+    virtual void Clear() asm("ClearHardwareLinkedList");
+    virtual void Splice(HardwareLinkedList * source) asm("SpliceHardwareLinkedLists");
+    virtual void Swap(HardwareLinkedList * other) asm("SwapHardwareLinkedLists");
 #endif
 };
 
@@ -84,18 +84,18 @@ EXTERN_C
 typedef void (*HardwareLinkVirtualFunction)(void);
 
 // Direct native entry points for the remaining C and assembly callers.
-void func_080098AC(void * object, u32 flags);
-u32 func_080098D8(void);
-void func_080098DC(void * object, u32 flags);
-u32 func_08009908(struct HardwareLinkedList * list);
-void func_08009940(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
-void func_08009968(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
-void func_08009984(struct HardwareLinkedList * list);
-void func_080099B0(struct HardwareLinkedList * destination, struct HardwareLinkedList * source);
-void func_080099D4(struct HardwareLinkedList * first, struct HardwareLinkedList * second);
-u32 func_080099EC(struct HardwareLinkedList * list);
-u32 func_08009A2C(struct HardwareLinkBase * link);
-void func_08009A38(struct HardwareLinkBase * link);
+void DestroyHardwareLinkBase(void * object, u32 flags);
+u32 RunHardwareSentinelLink(void);
+void DestroyHardwareLinkedList(void * object, u32 flags);
+u32 RunHardwareLinkedList(struct HardwareLinkedList * list);
+void AppendHardwareLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
+void RemoveHardwareLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
+void ClearHardwareLinkedList(struct HardwareLinkedList * list);
+void SpliceHardwareLinkedLists(struct HardwareLinkedList * destination, struct HardwareLinkedList * source);
+void SwapHardwareLinkedLists(struct HardwareLinkedList * first, struct HardwareLinkedList * second);
+u32 IsHardwareLinkedListEmpty(struct HardwareLinkedList * list);
+u32 IsHardwareLinkAttached(struct HardwareLinkBase * link);
+void InitializeHardwareLinkBase(struct HardwareLinkBase * link);
 
 EXTERN_C_END
 
