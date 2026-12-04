@@ -79,10 +79,15 @@ char const * const gHorseRaceTicketControls[] = {
     gText_HorseRace_TicketControls_DPadUpDown,
     gText_HorseRace_TicketControls_SelectHorse,
     gText_HorseRace_TicketControls_DPadLeftRight,
+#if defined(REGION_DE)
+    gText_HorseRace_TicketControls_DPadLeftRight_2,
+#endif
     gText_HorseRace_TicketControls_ChangeQuantity,
     gText_HorseRace_TicketControls_LRButtons,
     gText_HorseRace_TicketControls_ChangeQuantityByTen,
-    gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation,
+#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    gText_HorseRace_TicketControls_ChangeQuantityByTen_2,
+#endif
     gText_HorseRace_TicketControls_MoveCursorToConfirm,
     gText_HorseRace_TicketControls_Buy,
     gText_HorseRace_TicketControls_Cancel,

@@ -1,6 +1,6 @@
 ## 四版文本归属同步与整版验收（2026-11-10）
 
-海外文本已按实际包含位置与 JP 模块归属同步，保留各语言原文及版本专有布局。DE 的 `gText_AnimalMemorial_DeathFarmPrefix` 与前一条 `DeathHeader` 连续维护于 `data/text/de/game_scene.cc`，由 `src/game_scene.cc` 包含，外部声明统一在 `include/game_scene.hh`；不再跨到 animal_data。运行库 `bad_alloc` 继续由正常 C++ 依赖生成。
+海外文本已按实际包含位置与 JP 模块归属同步，保留各语言原文及版本专有布局。DE 的 `gText_AnimalMemorial_FarmPrefix_2` 与前一条 `gText_AnimalMemorial_Header_2` 连续维护于 `text/de/game_scene.cc`，由 `src/game_scene.cc` 包含，外部声明统一在 `include/game_scene.hh`；不再跨到 animal_data。运行库 `bad_alloc` 继续由正常 C++ 依赖生成。
 
 同一份源码的 WSL `make -j16` 阶段 1721 已使 JP、US、EU、DE 全部 8 MiB 与各自 baserom 逐字节及 SHA-1 一致。未处理汉化，未进行移址试验；这次验收不替代剩余原始指针和容量限制的后续审计。
 
@@ -4822,7 +4822,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FA7B8` | `gText_HorseRace_TicketControls_ChangeQuantity` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
 | `0x080FA7D4` | `gText_HorseRace_TicketControls_LRButtons` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
 | `0x080FA7E8` | `gText_HorseRace_TicketControls_ChangeQuantityByTen` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
-| `0x080FA808` | `gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
+| `0x080FA808` | `gText_HorseRace_TicketControls_ChangeQuantityByTen_2` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
 | `0x080FA80C` | `gText_HorseRace_TicketControls_MoveCursorToConfirm` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
 | `0x080FA828` | `gText_HorseRace_TicketControls_Buy` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
 | `0x080FA848` | `gText_HorseRace_TicketControls_Cancel` | `data/text/jp/horse_race_2.cc` | `src/horse_race.o(.rodata)` |
@@ -6643,7 +6643,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FAF28` | `gText_HorseRace_TicketControls_ChangeQuantity` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
 | `0x080FAF44` | `gText_HorseRace_TicketControls_LRButtons` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
 | `0x080FAF54` | `gText_HorseRace_TicketControls_ChangeQuantityByTen` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
-| `0x080FAF70` | `gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
+| `0x080FAF70` | `gText_HorseRace_TicketControls_ChangeQuantityByTen_2` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
 | `0x080FAF7C` | `gText_HorseRace_TicketControls_MoveCursorToConfirm` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
 | `0x080FAF94` | `gText_HorseRace_TicketControls_Buy` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
 | `0x080FAFAC` | `gText_HorseRace_TicketControls_Cancel` | `data/text/us/horse_race_data_3.cc` | `src/horse_race_data.o(.rodata)` |
@@ -7158,7 +7158,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x08100360` | `gText_BlacksmithUpgrade_WorkOrderGoldSuffix` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
 | `0x08100368` | `gText_BlacksmithUpgrade_WorkOrderDaysPrefix` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
 | `0x0810037C` | `gText_BlacksmithUpgrade_WorkOrderDaysSuffix` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
-| `0x08100388` | `gText_BlacksmithUpgrade_WorkOrderQuestion` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
+| `0x08100388` | `gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
 | `0x08100398` | `gText_BlacksmithUpgrade_InsufficientGoldPageBreak` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
 | `0x0810039C` | `gText_BlacksmithUpgrade_InsufficientGold` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |
 | `0x081003DC` | `gText_BlacksmithUpgrade_ResultYes` | `data/text/us/blacksmith_upgrade_data.cc` | `src/blacksmith_upgrade_data.o(.rodata)` |

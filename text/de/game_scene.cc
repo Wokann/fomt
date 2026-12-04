@@ -30,8 +30,8 @@ char const gText_AnimalMemorial_PrayerIntro[] =
 char const gText_AnimalMemorial_PrayerEnding[] =
     "ewigen Frieden beten.";
 
-char const gText_AnimalMemorial_DeathHeader[] =
+char const gText_AnimalMemorial_Header_2[] =
     "Heute starb/en ein Tier/";
 
-char const gText_AnimalMemorial_DeathFarmPrefix[] =
+char const gText_AnimalMemorial_FarmPrefix_2[] =
     "Tiere Farm.";

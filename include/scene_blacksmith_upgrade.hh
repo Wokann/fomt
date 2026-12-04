@@ -78,7 +78,7 @@ extern char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[];
 #endif
 extern char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[];
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_BlacksmithUpgrade_WorkOrderQuestion[];
+extern char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2[];
 #endif
 extern char const gText_BlacksmithUpgrade_InsufficientGoldPageBreak[];
 extern char const gText_BlacksmithUpgrade_InsufficientGold[];

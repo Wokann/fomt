@@ -684,11 +684,11 @@
 具名文本对象	gText_AnimalDataFallbackNone	JP / US=EU=DE	5	5	5	5
 具名文本对象	gText_AnimalFestival_LivestockContestantNames	JP / US=EU=DE	520	520	520	520
 具名文本对象	gText_AnimalMemorialFallbackNone	JP / US=EU=DE	5	5	5	5
-具名文本对象	gText_AnimalMemorial_DeathFarmPrefix	DE / 缺 JP,US,EU	—	—	—	12
-具名文本对象	gText_AnimalMemorial_DeathHeader	DE / 缺 JP,US,EU	—	—	—	25
 具名文本对象	gText_AnimalMemorial_FarmPrefix	JP / US=EU / DE	13	6	6	10
+具名文本对象	gText_AnimalMemorial_FarmPrefix_2	DE / 缺 JP,US,EU	—	—	—	12
 具名文本对象	gText_AnimalMemorial_FarmSuffix	US=EU / DE / 缺 JP	—	6	6	1
 具名文本对象	gText_AnimalMemorial_Header	JP / US=EU / DE	5	25	25	24
+具名文本对象	gText_AnimalMemorial_Header_2	DE / 缺 JP,US,EU	—	—	—	25
 具名文本对象	gText_AnimalMemorial_NamesIntro	JP / US=EU / DE	27	23	23	22
 具名文本对象	gText_AnimalMemorial_PassedAway	JP / US=EU / DE	19	13	13	16
 具名文本对象	gText_AnimalMemorial_PassedNaturalLife	JP / 缺 US,EU,DE	25	—	—	—
@@ -733,9 +733,9 @@
 具名文本对象	gText_BlacksmithUpgrade_Tools	JP / US=EU / DE	5	7	7	9
 具名文本对象	gText_BlacksmithUpgrade_WorkOrderDaysPrefix	US=EU / DE / 缺 JP	—	18	18	15
 具名文本对象	gText_BlacksmithUpgrade_WorkOrderDaysSuffix	JP / US=EU / DE	30	9	9	9
+具名文本对象	gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2	US=EU / DE / 缺 JP	—	15	15	13
 具名文本对象	gText_BlacksmithUpgrade_WorkOrderGoldSuffix	JP / US=EU=DE	5	6	6	6
 具名文本对象	gText_BlacksmithUpgrade_WorkOrderPrefix	JP / US=EU / DE	15	14	14	18
-具名文本对象	gText_BlacksmithUpgrade_WorkOrderQuestion	US=EU / DE / 缺 JP	—	15	15	13
 具名文本对象	gText_Blacksmith_CannotChangeMind	JP / US=EU / DE	52	43	43	39
 具名文本对象	gText_Blacksmith_CostAdamantite	JP / US=EU / DE	83	54	54	46
 具名文本对象	gText_Blacksmith_CostOrichalc	JP / US=EU / DE	83	51	51	43
@@ -2888,12 +2888,13 @@
 具名文本对象	gText_HorseRace_TakeYourTime	JP / US=EU / DE	25	18	18	17
 具名文本对象	gText_HorseRace_TicketControls_Buy	JP / US=EU / DE	30	23	23	19
 具名文本对象	gText_HorseRace_TicketControls_Cancel	JP / US=EU / DE	24	26	26	22
-具名文本对象	gText_HorseRace_TicketControls_ChangeQuantity	JP / US=EU / DE	26	28	28	14
-具名文本对象	gText_HorseRace_TicketControls_ChangeQuantityByTen	JP / US=EU / DE	30	27	27	12
-具名文本对象	gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation	JP / US=EU / DE	2	10	10	29
+具名文本对象	gText_HorseRace_TicketControls_ChangeQuantity	JP / US=EU / DE	26	28	28	22
+具名文本对象	gText_HorseRace_TicketControls_ChangeQuantityByTen	JP / US=EU / DE	30	27	27	29
+具名文本对象	gText_HorseRace_TicketControls_ChangeQuantityByTen_2	JP / US=EU / 缺 DE	2	10	10	—
 具名文本对象	gText_HorseRace_TicketControls_DPadLeftRight	JP / US=EU / DE	16	24	24	18
+具名文本对象	gText_HorseRace_TicketControls_DPadLeftRight_2	DE / 缺 JP,US,EU	—	—	—	14
 具名文本对象	gText_HorseRace_TicketControls_DPadUpDown	JP / US=EU / DE	16	21	21	29
-具名文本对象	gText_HorseRace_TicketControls_LRButtons	JP / US=EU / DE	20	13	13	22
+具名文本对象	gText_HorseRace_TicketControls_LRButtons	JP / US=EU / DE	20	13	13	12
 具名文本对象	gText_HorseRace_TicketControls_MoveCursorToConfirm	JP / US=EU / DE	26	23	23	26
 具名文本对象	gText_HorseRace_TicketControls_SelectHorse	JP / US=EU / DE	28	28	28	26
 具名文本对象	gText_HorseRace_TicketPurchaseApproval	JP / US=EU / DE	39	37	37	27

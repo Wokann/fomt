@@ -335,8 +335,8 @@ EXTERN_C_END
 extern char const gText_AnimalMemorial_FarmSuffix[];
 #endif
 #if defined(REGION_DE)
-extern char const gText_AnimalMemorial_DeathHeader[];
-extern char const gText_AnimalMemorial_DeathFarmPrefix[];
+extern char const gText_AnimalMemorial_Header_2[];
+extern char const gText_AnimalMemorial_FarmPrefix_2[];
 #endif
 
 #endif // GAME_SCENE_HH

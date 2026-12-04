@@ -144,7 +144,7 @@ char const gText_HorseRace_TicketControls_LRButtons[] =
 char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     "  Change number of tickets";
 
-char const gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[] =
     "  by ten.";
 
 char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =

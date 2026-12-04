@@ -59,7 +59,7 @@ char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[] =
 char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[] =
     " days.\r\n";
 
-char const gText_BlacksmithUpgrade_WorkOrderQuestion[] =
+char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2[] =
     "Is that okay?{Press}";
 
 char const gText_BlacksmithUpgrade_InsufficientGoldPageBreak[] =

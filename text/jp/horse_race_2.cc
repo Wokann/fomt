@@ -150,7 +150,7 @@ char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     " 　…チケット１０枚ずつ変える";
 
 // JP keeps the whole “by ten” instruction in the preceding UI field.
-char const gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[] =
     " ";
 
 char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =

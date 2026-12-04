@@ -1912,7 +1912,7 @@ asm_unified(
     ".Lblacksmith_upgrade_9_0dec: .word gText_BlacksmithUpgrade_WorkOrderDaysSuffix\n"
 #if defined(REGION_JP)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lblacksmith_upgrade_9_0df0: .word gText_BlacksmithUpgrade_WorkOrderQuestion\n"
+    ".Lblacksmith_upgrade_9_0df0: .word gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2\n"
 #endif
     ".Lblacksmith_upgrade_9_0df4: .word 0x1aa8\n"
     ".Lblacksmith_upgrade_9_0df8: .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak\n"

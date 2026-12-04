@@ -138,16 +138,16 @@ char const gText_HorseRace_TicketControls_SelectHorse[] =
 char const gText_HorseRace_TicketControls_DPadLeftRight[] =
     "Steuerkreuz nach ";
 
-char const gText_HorseRace_TicketControls_ChangeQuantity[] =
+char const gText_HorseRace_TicketControls_DPadLeftRight_2[] =
     "Links/Rechts:";
 
-char const gText_HorseRace_TicketControls_LRButtons[] =
+char const gText_HorseRace_TicketControls_ChangeQuantity[] =
     "  Ticketanzahl ändern";
 
-char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
+char const gText_HorseRace_TicketControls_LRButtons[] =
     "Knöpfe L/R:";
 
-char const gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     "  Ticketanzahl um 10 ändern.";
 
 char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =

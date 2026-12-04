@@ -70,10 +70,15 @@ extern char const gText_HorseRace_TicketPurchaseMedalsToWin[];
 extern char const gText_HorseRace_TicketControls_DPadUpDown[];
 extern char const gText_HorseRace_TicketControls_SelectHorse[];
 extern char const gText_HorseRace_TicketControls_DPadLeftRight[];
+#if defined(REGION_DE)
+extern char const gText_HorseRace_TicketControls_DPadLeftRight_2[];
+#endif
 extern char const gText_HorseRace_TicketControls_ChangeQuantity[];
 extern char const gText_HorseRace_TicketControls_LRButtons[];
 extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen[];
-extern char const gText_HorseRace_TicketControls_ChangeQuantityByTenContinuation[];
+#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[];
+#endif
 extern char const gText_HorseRace_TicketControls_MoveCursorToConfirm[];
 extern char const gText_HorseRace_TicketControls_Buy[];
 extern char const gText_HorseRace_TicketControls_Cancel[];
