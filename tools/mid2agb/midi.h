@@ -32,6 +32,14 @@ enum class MidiFormat
 enum class EventType
 {
     EndOfTie = 0x01,
+    M4aLabel,
+    M4aCall,
+    M4aReturn,
+    M4aJump,
+    M4aEndOfTie,
+    M4aResume,
+    M4aTie,
+    M4aTrackEnd,
     Label = 0x11,
     LoopEnd = 0x12,
     LoopEndBegin = 0x13,
@@ -46,6 +54,7 @@ enum class EventType
     PitchBend = 0x23,
     KeyShift = 0x31,
     InitialVolume = 0x32,
+    M4aTimeline = 0x33,
     Note = 0x40,
     TimeSplit = 0xFE,
     EndOfTrack = 0xFF,
@@ -59,7 +68,7 @@ struct Event
     std::uint8_t param1;
     std::int32_t param2;
 
-    bool operator==(const Event& other)
+    bool operator==(const Event& other) const
     {
         return (time == other.time
             && type == other.type
@@ -68,7 +77,7 @@ struct Event
             && param2 == other.param2);
     }
 
-    bool operator!=(const Event& other)
+    bool operator!=(const Event& other) const
     {
         return !(*this == other);
     }
@@ -83,6 +92,11 @@ extern std::int32_t g_initialWait;
 inline bool IsPatternBoundary(EventType type)
 {
     return type == EventType::EndOfTrack || (int)type <= 0x17;
+}
+
+inline bool IsM4aControl(EventType type)
+{
+    return type >= EventType::M4aLabel && type <= EventType::M4aEndOfTie;
 }
 
 #endif // MIDI_H

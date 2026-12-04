@@ -16,11 +16,9 @@ INCLUDE_DIRS := \
 SRC_DIR = src
 BUILD_DIR = build/$(REGION_DIR)
 DATA_ASM_SUBDIR = data
-SONG_SUBDIR = sound/songs/m4a
 MID_SUBDIR = sound/songs/midi
 
 DATA_ASM_BUILDDIR = $(BUILD_DIR)/$(DATA_ASM_SUBDIR)
-SONG_BUILDDIR = $(BUILD_DIR)/$(SONG_SUBDIR)
 MID_BUILDDIR = $(BUILD_DIR)/$(MID_SUBDIR)
 
 # ====================
@@ -115,15 +113,12 @@ C_ASM_OBJS := $(C_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
 DATA_ASM_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(DATA_ASM_BUILDDIR)/%.o,$(DATA_ASM_SRCS))
 
-SONG_SRCS := $(wildcard $(SONG_SUBDIR)/*.s)
-SONG_OBJS := $(patsubst $(SONG_SUBDIR)/%.s,$(SONG_BUILDDIR)/%.o,$(SONG_SRCS))
-
 MID_REGION := $(if $(filter JP,$(GAME_REGION)),jp,us-eu-de)
 MID_SRCS := $(filter-out %.jp.mid %.us-eu-de.mid,$(wildcard $(MID_SUBDIR)/*.mid))
 MID_SRCS += $(wildcard $(MID_SUBDIR)/*.$(MID_REGION).mid)
 MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
 
-ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS) $(SONG_OBJS) $(MID_OBJS)
+ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS) $(MID_OBJS)
 ALL_DEPS := $(ALL_OBJS:%.o=%.d)
 
 include graphics_file_rules.mk

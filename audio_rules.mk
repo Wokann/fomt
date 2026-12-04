@@ -12,10 +12,6 @@ $(MID2AGB): $(wildcard tools/mid2agb/*.cpp tools/mid2agb/*.h) tools/mid2agb/Make
 $(WAV2AGB): $(wildcard tools/wav2agb/*.cpp tools/wav2agb/*.h) tools/wav2agb/Makefile
 	@$(MAKE) -C tools/wav2agb $(notdir $@)
 
-$(SONG_BUILDDIR)/%.o: $(SONG_SUBDIR)/%.s $(SONG_BUILDDIR)/%.d
-	@echo "AS $<"
-	@$(AS) $(ASFLAGS) -I sound -o $@ $<
-
 $(MID_BUILDDIR)/%.o: $(MID_ASM_DIR)/%.s $(MID_BUILDDIR)/%.d
 	@echo "AS $<"
 	@$(AS) $(ASFLAGS) -I sound -o $@ $<

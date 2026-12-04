@@ -230,7 +230,7 @@ void PrintEndOfTieOp(const Event& event)
     if (!noteChanged || !s_noteChanged)
         s_lastOpName = "";
 
-    if (!noteChanged && g_compressionEnabled)
+    if (!noteChanged && g_compressionEnabled && !event.param1)
     {
         PrintOp(event.time, "EOT   ", nullptr);
     }
@@ -481,10 +481,28 @@ void PrintAgbTrack(std::vector<Event>& events)
 
         switch (event.type)
         {
+        case EventType::M4aLabel:
+            std::fprintf(g_outputFile, "%s_%u_M%u:\n", g_asmLabel.c_str(), g_agbTrack, event.param2);
+            ResetTrackVars();
+            PrintWait(event.time);
+            break;
+        case EventType::M4aCall:
+        case EventType::M4aJump:
+            PrintByte(event.type == EventType::M4aCall ? "PATT" : "GOTO");
+            PrintWord("%s_%u_M%u", g_asmLabel.c_str(), g_agbTrack, event.param2);
+            if (event.type == EventType::M4aCall)
+                ResetTrackVars();
+            PrintWait(event.time);
+            break;
+        case EventType::M4aReturn:
+            PrintByte("PEND");
+            PrintWait(event.time);
+            break;
         case EventType::Note:
             PrintNote(event);
             break;
         case EventType::EndOfTie:
+        case EventType::M4aEndOfTie:
             PrintEndOfTieOp(event);
             break;
         case EventType::Label:

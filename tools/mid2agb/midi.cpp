@@ -19,11 +19,14 @@
 // THE SOFTWARE.
 
 #include <cstdio>
+#include <cstdlib>
 #include <cassert>
 #include <string>
 #include <vector>
 #include <algorithm>
 #include <memory>
+#include <map>
+#include <set>
 #include "midi.h"
 #include "main.h"
 #include "error.h"
@@ -235,7 +238,7 @@ void MakeBlockEvent(Event& event, EventType type)
 
 std::string ReadEventText()
 {
-    char buffer[sizeof(s_initialVolumeMarker) - 1];
+    char buffer[31];
     std::uint32_t length = ReadVLQ();
     if (length == 0)
         return {};
@@ -260,8 +263,52 @@ bool ReadM4aMarker(const std::string& text, Event& event)
         event.type = EventType::TimeSplit;
     else if (text == s_initialVolumeMarker)
         event.type = EventType::InitialVolume;
+    else if (text == "M4A:explicit-timing")
+        event.type = EventType::M4aTimeline;
+    else if (text == "M4A:resume")
+        event.type = EventType::M4aResume;
+    else if (text == "M4A:return")
+        event.type = EventType::M4aReturn;
+    else if (text == "M4A:end")
+        event.type = EventType::M4aTrackEnd;
     else
+    {
+        static const struct
+        {
+            const char* prefix;
+            EventType type;
+            bool pitch;
+            bool explicitKey;
+        } markers[] = {
+            {"M4A:label ",   EventType::M4aLabel,    false, false},
+            {"M4A:call ",    EventType::M4aCall,     false, false},
+            {"M4A:jump ",    EventType::M4aJump,     false, false},
+            {"M4A:tie ",     EventType::M4aTie,      true,  false},
+            {"M4A:eot ",     EventType::M4aEndOfTie, true,  false},
+            {"M4A:eot-key ", EventType::M4aEndOfTie, true,  true},
+        };
+        for (const auto& marker : markers)
+        {
+            const auto length = std::char_traits<char>::length(marker.prefix);
+            if (text.compare(0, length, marker.prefix) != 0)
+                continue;
+            const char* start = text.c_str() + length;
+            char* end = nullptr;
+            long value = std::strtol(start, &end, 10);
+            if (*start < '0' || *start > '9' || *end || value > (marker.pitch ? 127 : 65535))
+                RaiseError("Invalid M4A marker: %s", text.c_str());
+            event.type = marker.type;
+            if (marker.pitch)
+            {
+                event.note = value;
+                event.param1 = marker.explicitKey;
+            }
+            else
+                event.param2 = value;
+            return true;
+        }
         return false;
+    }
     return true;
 }
 
@@ -587,8 +634,8 @@ bool EventCompare(const Event& event1, const Event& event2)
     if (event1.time > event2.time)
         return false;
 
-    unsigned event1Type = (unsigned)event1.type;
-    unsigned event2Type = (unsigned)event2.type;
+    unsigned event1Type = IsM4aControl(event1.type) ? (unsigned)EventType::M4aLabel : (unsigned)event1.type;
+    unsigned event2Type = IsM4aControl(event2.type) ? (unsigned)EventType::M4aLabel : (unsigned)event2.type;
 
     if (event1.type == EventType::Note)
         event1Type += event1.note;
@@ -661,7 +708,7 @@ std::unique_ptr<std::vector<Event>> MergeEvents()
     return events;
 }
 
-void ConvertTimes(std::vector<Event>& events)
+void ConvertTimes(std::vector<Event>& events, bool m4aTimeline)
 {
     for (Event& event : events)
     {
@@ -671,10 +718,14 @@ void ConvertTimes(std::vector<Event>& events)
         {
             event.param1 = g_noteVelocityLUT[event.param1];
 
+            if (event.param2 < 0)
+                continue;
             std::uint32_t duration = (24 * g_clocksPerBeat * event.param2) / g_midiTimeDiv;
 
             if (duration == 0)
                 duration = 1;
+            if (m4aTimeline && duration > 96)
+                RaiseError("M4A track %d: notes longer than 96 ticks require an explicit tie", g_agbTrack);
 
             if (!g_exactGateTime && duration < 96)
                 duration = g_noteDurationLUT[duration];
@@ -682,6 +733,127 @@ void ConvertTimes(std::vector<Event>& events)
             event.param2 = duration;
         }
     }
+}
+
+void SelectM4aTies(std::vector<Event>& events)
+{
+    for (auto it = events.begin(); it != events.end(); ++it)
+    {
+        if (it->type != EventType::M4aTie)
+            continue;
+        auto note = it + 1;
+        while (note != events.end() && note->time == it->time)
+        {
+            if (note->type == EventType::Note && note->note == it->note && note->param2 >= 0)
+                break;
+            ++note;
+        }
+        if (note == events.end() || note->time != it->time)
+            RaiseError("M4A:tie at tick %d has no matching note in track %d", it->time, g_agbTrack);
+        note->param2 = -1;
+    }
+}
+
+bool IsM4aPlaybackEvent(EventType type)
+{
+    return type == EventType::Note || type == EventType::Controller
+        || type == EventType::InstrumentChange || type == EventType::PitchBend
+        || type == EventType::Tempo;
+}
+
+std::vector<Event> M4aPlaybackEvents(const std::vector<Event>& events, std::size_t begin, std::size_t end)
+{
+    std::vector<Event> result;
+    for (std::size_t i = begin + 1; i < end; ++i)
+    {
+        if (!IsM4aPlaybackEvent(events[i].type))
+            continue;
+        Event event = events[i];
+        event.time -= events[begin].time;
+        result.push_back(event);
+    }
+    return result;
+}
+
+void FoldM4aPatterns(std::vector<Event>& events)
+{
+    SelectM4aTies(events);
+    std::map<int, std::pair<std::size_t, std::size_t>> patterns;
+    std::set<int> labels;
+    std::size_t label = events.size();
+    for (std::size_t i = 0; i < events.size(); ++i)
+    {
+        if (events[i].type == EventType::M4aLabel)
+        {
+            label = i;
+            if (!labels.insert(events[i].param2).second)
+                RaiseError("Duplicate M4A label %d in track %d", events[i].param2, g_agbTrack);
+        }
+        else if (events[i].type == EventType::M4aReturn)
+        {
+            if (label == events.size())
+                RaiseError("M4A:return without a label in track %d", g_agbTrack);
+            patterns.emplace(events[label].param2, std::make_pair(label, i));
+            label = events.size();
+        }
+    }
+
+    int shift = 0;
+    int end = -1;
+    std::vector<Event> output;
+    output.reserve(events.size());
+    for (std::size_t i = 0; i < events.size(); ++i)
+    {
+        Event event = events[i];
+        event.time -= shift;
+        switch (event.type)
+        {
+        case EventType::M4aTie:
+            continue;
+        case EventType::M4aTrackEnd:
+            end = event.time;
+            continue;
+        case EventType::M4aResume:
+            RaiseError("M4A:resume without a call in track %d", g_agbTrack);
+        case EventType::M4aJump:
+            if (labels.count(event.param2) == 0)
+                RaiseError("Unknown M4A jump target %d in track %d", event.param2, g_agbTrack);
+            break;
+        case EventType::M4aCall:
+        {
+            const auto pattern = patterns.find(event.param2);
+            if (pattern == patterns.end())
+                RaiseError("Unknown M4A pattern %d in track %d", event.param2, g_agbTrack);
+            const std::size_t call = i;
+            while (++i < events.size() && events[i].type != EventType::M4aResume)
+            {
+                if (events[i].type == EventType::M4aCall)
+                    RaiseError("Nested M4A markers in the playback copy of pattern %d", event.param2);
+            }
+            if (i == events.size())
+                RaiseError("Missing M4A:resume for pattern %d", event.param2);
+            const auto range = pattern->second;
+            int duration = events[i].time - events[call].time;
+            if (duration != events[range.second].time - events[range.first].time
+                || M4aPlaybackEvents(events, call, i) != M4aPlaybackEvents(events, range.first, range.second))
+                RaiseError("MIDI playback copy differs from M4A pattern %d in track %d", event.param2, g_agbTrack);
+            shift += duration;
+            break;
+        }
+        case EventType::EndOfTrack:
+            if (end >= 0)
+            {
+                if (!output.empty() && end < output.back().time)
+                    RaiseError("M4A:end precedes commands in track %d", g_agbTrack);
+                event.time = end;
+            }
+            break;
+        default:
+            break;
+        }
+        output.push_back(event);
+    }
+    events.swap(output);
 }
 
 std::unique_ptr<std::vector<Event>> InsertTimingEvents(std::vector<Event>& inEvents)
@@ -979,9 +1151,17 @@ void ReadMidiTracks()
                     s_seqEvents.erase(it, s_seqEvents.end());
                 }
 
-                ConvertTimes(*events);
-                events = InsertTimingEvents(*events);
-                events = CreateTies(*events);
+                const bool m4aTimeline = std::any_of(events->begin(), events->end(), [](const Event& event) {
+                    return event.type == EventType::M4aTimeline;
+                });
+                if (m4aTimeline)
+                    FoldM4aPatterns(*events);
+                ConvertTimes(*events, m4aTimeline);
+                if (!m4aTimeline)
+                {
+                    events = InsertTimingEvents(*events);
+                    events = CreateTies(*events);
+                }
                 std::stable_sort(events->begin(), events->end(), EventCompare);
                 events = SplitTime(*events);
                 CalculateWaits(*events);
