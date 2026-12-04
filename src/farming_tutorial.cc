@@ -1,28 +1,31 @@
 #pragma implementation "farming_tutorial_scene_base.hh"
 #include "farming_tutorial.hh"
 
-// Native scene callbacks, adjustment entries and ABI tables remain together.
-// OnCall includes its AScriptEngine adjustment in the native entry; a second
-// wrapper would adjust this twice. Destruction uses the normal C++ lifetimes.
+// The secondary vtables enter with a base subobject and the original
+// destructor flags. Adjust through the declared inheritance before forwarding.
+extern "C" void DestroyFarmingTutorialScene(FarmingTutorialScene * scene, u32 flags)
+    asm("_._20FarmingTutorialScene");
+
+extern "C" void DestroyFarmingTutorialSceneFromHardware(HardwareContext & base, u32 flags)
+    asm("__thunk_4__._20FarmingTutorialScene");
+
+void DestroyFarmingTutorialSceneFromHardware(HardwareContext & base, u32 flags)
+{
+    DestroyFarmingTutorialScene(&static_cast<FarmingTutorialScene &>(base), flags);
+}
+
+extern "C" void DestroyFarmingTutorialSceneFromScript(AScriptEngine & base, u32 flags)
+    asm("__thunk_12__._20FarmingTutorialScene");
+
+void DestroyFarmingTutorialSceneFromScript(AScriptEngine & base, u32 flags)
+{
+    DestroyFarmingTutorialScene(&static_cast<FarmingTutorialScene &>(base), flags);
+}
+
+// The native OnCall entry includes its AScriptEngine adjustment.
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
-    ".align 2, 0\n"
-    "thumb_func_start __thunk_4__._20FarmingTutorialScene\n"
-    "__thunk_4__._20FarmingTutorialScene:\n"
-    "push {lr}\n"
-    "subs r0, #4\n"
-    "bl _._20FarmingTutorialScene\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    "thumb_func_start __thunk_12__._20FarmingTutorialScene\n"
-    "__thunk_12__._20FarmingTutorialScene:\n"
-    "push {lr}\n"
-    "subs r0, #12\n"
-    "bl _._20FarmingTutorialScene\n"
-    "pop {r0}\n"
-    "bx r0\n"
     ".align 2, 0\n"
     "thumb_func_start __thunk_12_OnCall__20FarmingTutorialScenei\n"
     "__thunk_12_OnCall__20FarmingTutorialScenei:\n"
