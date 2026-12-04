@@ -196,19 +196,19 @@ bool operator==(HarvestSpriteWorkTarget const & left, HarvestSpriteWorkTarget co
     if (kind != right.kind)
         return false;
     switch (kind) {
-    case 0:
+    case HARVEST_SPRITE_TARGET_NONE:
         return true;
-    case 1:
-    case 2:
+    case HARVEST_SPRITE_TARGET_WATER_PLOT:
+    case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
         return left.x_or_index == right.x_or_index && left.y == right.y;
-    case 3:
-    case 4:
-    case 6:
-    case 7:
-    case 8:
+    case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
+    case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
+    case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
+    case HARVEST_SPRITE_TARGET_CHICKEN:
+    case HARVEST_SPRITE_TARGET_EGG:
         return left.x_or_index == right.x_or_index;
     default:
-        // Preserve the native non-equality of kind 5 and out-of-range kinds.
+        // The native comparison excludes pregnancy-stall troughs.
         return false;
     }
 }

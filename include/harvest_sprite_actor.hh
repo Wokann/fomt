@@ -55,8 +55,8 @@ extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * tar
 extern "C" Vec2 GetHarvestSpriteTargetEntityPosition(GameObject const * world, u32 entity_id);
 extern "C" bool RollHarvestSpriteWorkChance(u32 friendship);
 
-// Convert task experience to the native fixed-point value; exact use remains unnamed.
-extern "C" u32 func_08033914(u32 task_experience);
+// Movement speed in Q16 pixels per frame while traveling to a work target.
+extern "C" u32 GetHarvestSpriteWorkMovementSpeed(u32 task_experience);
 
 // Test the selected work entry before and after its shared result calculation.
 extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state);

@@ -69,9 +69,9 @@ asm_unified(
     ".text\n"
     "    .align 2, 0\n"
     ".include \"asm/macro.inc\"\n"
-    "    .global func_08032BB4\n"
+    "    .global SelectHarvestSpriteAnimalWorkTarget\n"
     "    .thumb_func\n"
-    "func_08032BB4:\n"
+    "SelectHarvestSpriteAnimalWorkTarget:\n"
     "    push\t{r4, r5, r6, r7, lr}\n"
     "    mov\tr7, sl\n"
     "    mov\tr6, r9\n"
@@ -1120,7 +1120,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #2\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r3}\n"
@@ -1191,7 +1191,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #17\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r6}\n"
@@ -1229,7 +1229,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #37\t@ 0x25\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r3}\n"
@@ -1253,7 +1253,7 @@ asm_unified(
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #2\n"
     ".Ljp_08033240:\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r6}\n"
@@ -1277,7 +1277,7 @@ asm_unified(
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #17\n"
     ".Ljp_08033270:\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r3, r4}\n"
@@ -1295,7 +1295,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #17\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r3}\n"
@@ -1317,7 +1317,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #2\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r3, r6}\n"
@@ -1340,7 +1340,7 @@ asm_unified(
     "    adds\tr1, r5, #0\n"
     "    adds\tr2, r7, #0\n"
     "    movs\tr3, #37\t@ 0x25\n"
-    "    bl func_08032BB4\n"
+    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
     "    add\tr1, sp, #12\n"
     "    adds\tr0, r4, #0\n"
     "    ldmia\tr0!, {r2, r3}\n"
@@ -1612,23 +1612,23 @@ extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * tar
 {
     u32 entity_id;
     switch (target->kind) {
-    case HARVEST_SPRITE_TARGET_01:
-    case HARVEST_SPRITE_TARGET_02:
+    case HARVEST_SPRITE_TARGET_WATER_PLOT:
+    case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
         return MAP_FARM;
-    case HARVEST_SPRITE_TARGET_03:
+    case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
         return MAP_CHICKEN_COOP;
-    case HARVEST_SPRITE_TARGET_04:
-    case HARVEST_SPRITE_TARGET_05:
+    case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
+    case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
         return MAP_BARN;
-    case HARVEST_SPRITE_TARGET_06:
+    case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
         entity_id = target->x_or_index;
         entity_id += ENTITY_BARN_ANIMAL_SLOT_1;
         break;
-    case HARVEST_SPRITE_TARGET_07:
+    case HARVEST_SPRITE_TARGET_CHICKEN:
         entity_id = target->x_or_index;
         entity_id += ENTITY_ANIMAL_CHICKEN_SLOT_1;
         break;
-    case HARVEST_SPRITE_TARGET_08:
+    case HARVEST_SPRITE_TARGET_EGG:
         entity_id = target->x_or_index;
         entity_id += 76;
         break;
@@ -1657,22 +1657,22 @@ extern "C" Vec2 GetHarvestSpriteWorkTargetPosition(
     default:
     case HARVEST_SPRITE_TARGET_NONE:
         return Vec2(0, 0);
-    case HARVEST_SPRITE_TARGET_01:
-    case HARVEST_SPRITE_TARGET_02:
+    case HARVEST_SPRITE_TARGET_WATER_PLOT:
+    case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
         return Vec2(target->x_or_index * 16 + 280, target->y * 16 + 184);
-    case HARVEST_SPRITE_TARGET_03:
+    case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
         return farm->coop.method_0800C6F0(target->x_or_index);
-    case HARVEST_SPRITE_TARGET_04:
+    case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
         return farm->barn.method_0800D074(target->x_or_index);
-    case HARVEST_SPRITE_TARGET_05:
+    case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
         return farm->barn.method_0800D0C0(target->x_or_index);
-    case HARVEST_SPRITE_TARGET_06:
+    case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
         return GetHarvestSpriteTargetEntityPosition(world,
             ENTITY_BARN_ANIMAL_SLOT_1 + target->x_or_index);
-    case HARVEST_SPRITE_TARGET_07:
+    case HARVEST_SPRITE_TARGET_CHICKEN:
         return GetHarvestSpriteTargetEntityPosition(world,
             ENTITY_ANIMAL_CHICKEN_SLOT_1 + target->x_or_index);
-    case HARVEST_SPRITE_TARGET_08:
+    case HARVEST_SPRITE_TARGET_EGG:
         return GetHarvestSpriteTargetEntityPosition(world, 76 + target->x_or_index);
     }
 }
@@ -1689,7 +1689,7 @@ extern "C" bool RollHarvestSpriteWorkChance(u32 friendship)
 
 
 
-extern "C" u32 func_08033914(u32 task_experience)
+extern "C" u32 GetHarvestSpriteWorkMovementSpeed(u32 task_experience)
 {
     u32 scale = 0xC0;
     scale <<= 9;
@@ -1732,7 +1732,7 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
     case 3: {
         behavior = 1;
         HarvestSprite * sprite = harvest_sprite;
-        speed = func_08033914(sprite->GetTaskExp(sprite->GetCurrentTask()));
+        speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
         break;
     }
     case 1:
@@ -2358,7 +2358,7 @@ asm_unified(
     "    adds r1, r0, #0\n"
     "    mov r0, r8\n"
     "    bl GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task\n"
-    "    bl func_08033914\n"
+    "    bl GetHarvestSpriteWorkMovementSpeed\n"
     "    adds r6, r0, #0\n"
     "    add r4, sp, #88\n"
     "    movs r3, #0\n"
