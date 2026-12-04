@@ -53,8 +53,8 @@ void LoadSavedWorldMapTilemaps(GameSceneSavedMap * map);
 void LoadSavedWorldMapTimeOfDayPalette(GameSceneSavedMap * map, i32 period,
     u32 buffer_index);
 void RefreshWorldDoorPatch(GameSceneSavedMap * map, u32 index);
-void func_080AA89C(GameSceneWorldMap * map);
-void func_080AA8BC(GameSceneWorldMap * map);
+void ClearSupermarketRucksackDisplay(GameSceneWorldMap * map);
+void ClearSupermarketBlueFeatherDisplay(GameSceneWorldMap * map);
 void QueueFarmhouseStockingTileRefresh(GameSceneSavedMap * map);
 bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map);
 void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,

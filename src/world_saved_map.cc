@@ -657,10 +657,10 @@ asm_unified(
     "beq .Lgame_map_after_animation_reset_0560\n"
     "bl .Lgame_map_after_animation_reset_0e0e\n"
     ".Lgame_map_after_animation_reset_0550:\n"
-    "ldr r1, .Lgame_map_after_animation_reset_0554\n"
+    "ldr r1, .Lsupermarket_empty_item_display_patch\n"
     "b .Lgame_map_after_animation_reset_0562\n"
     ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_0554: .word gFieldRenderRectDescriptors + 0x348\n"
+    ".Lsupermarket_empty_item_display_patch: .word gFieldRenderRectDescriptors + 0x348\n"
     ".Lgame_map_after_animation_reset_0558:\n"
     "ldr r1, .Lgame_map_after_animation_reset_055c\n"
     "b .Lgame_map_after_animation_reset_0562\n"
@@ -8217,15 +8217,15 @@ EC void RefreshWorldDoorPatch(GameSceneSavedMap * map, u32 index)
     map->view_changed = true;
 }
 
-EC void func_080AA89C(GameSceneWorldMap * map)
+EC void ClearSupermarketRucksackDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[34], 0x21, 0x14);
+    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY], 0x21, 0x14);
     map->view_changed = true;
 }
 
-EC void func_080AA8BC(GameSceneWorldMap * map)
+EC void ClearSupermarketBlueFeatherDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[34], 0x21, 0x17);
+    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY], 0x21, 0x17);
     map->view_changed = true;
 }
 
@@ -8354,11 +8354,11 @@ asm_unified(
     "mov sl, r0\n"
     "movs r1, #4\n"
     "str r1, [sp, #0xc]\n"
-    "ldr r0, .Lgame_map_after_flag_updates_01bc\n"
+    "ldr r0, .Lfield_item_large_stone_inspect_script\n"
     "b .Lgame_map_after_flag_updates_028a\n"
     ".align 2, 0\n"
     ".Lgame_map_after_flag_updates_01b8: .word gMothersHillMiddleWinterLargeStoneTilemap\n"
-    ".Lgame_map_after_flag_updates_01bc: .word 0x000003CB\n"
+    ".Lfield_item_large_stone_inspect_script: .word 0x000003CB @ EventScript_0971_LocationInteraction_InspectUnbreakableStone\n"
     ".Lgame_map_after_flag_updates_01c0:\n"
     "movs r5, #1\n"
     "ldr r0, [r6, #4]\n"
@@ -8446,7 +8446,7 @@ asm_unified(
     "mov sl, r1\n"
     "movs r0, #4\n"
     "str r0, [sp, #0xc]\n"
-    "movs r1, #0xf3\n"
+    "movs r1, #0xf3 @ EventScript_0972_LocationInteraction_InspectUncuttableStump / 4\n"
     "lsls r1, r1, #2\n"
     "str r1, [sp, #0x10]\n"
     "b .Lgame_map_after_flag_updates_028c\n"
@@ -8474,7 +8474,7 @@ asm_unified(
     "mov sl, r0\n"
     "movs r1, #4\n"
     "str r1, [sp, #0xc]\n"
-    "ldr r0, .Lgame_map_after_flag_updates_033c\n"
+    "ldr r0, .Lfield_item_huge_stone_inspect_script\n"
     ".Lgame_map_after_flag_updates_028a:\n"
     "str r0, [sp, #0x10]\n"
     ".Lgame_map_after_flag_updates_028c:\n"
@@ -8569,7 +8569,7 @@ asm_unified(
     "b .Lgame_map_after_flag_updates_03b0\n"
     ".align 2, 0\n"
     ".Lgame_map_after_flag_updates_0338: .word gMothersHillMiddleWinterHugeStoneTilemap\n"
-    ".Lgame_map_after_flag_updates_033c: .word 0x000003C9\n"
+    ".Lfield_item_huge_stone_inspect_script: .word 0x000003C9 @ EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer\n"
     ".Lgame_map_after_flag_updates_0340:\n"
     "movs r5, #0\n"
     "adds r1, r6, #0\n"

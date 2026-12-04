@@ -8812,13 +8812,13 @@ void GameSceneWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex i
 void GameSceneWorld::RedrawRucksackShelfAfterPurchase()
 {
     GameSceneWorld & world = *this;
-    func_080AA89C(world.data.map.value);
+    ClearSupermarketRucksackDisplay(world.data.map.value);
 }
 
 void GameSceneWorld::RedrawBlueFeatherShelfAfterPurchase()
 {
     GameSceneWorld & world = *this;
-    func_080AA8BC(world.data.map.value);
+    ClearSupermarketBlueFeatherDisplay(world.data.map.value);
 }
 
 void GameSceneWorld::vfunc_104()

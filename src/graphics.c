@@ -2134,7 +2134,7 @@ const u16 gMapSupermarketBackRoomDoorOpenTilemap[] ALIGN(4) = {
     0x6019, 0x601A, 0x601B, 0x601C, 0x601D,
 };
 
-const u16 gUnk_FieldRenderResource_157[] ALIGN(4) = {
+const u16 gSupermarketEmptyItemDisplayTilemap[] ALIGN(4) = {
     0x03FF, 0x03FF,
     0x03FF, 0x03FF, 0x03FF, 0x03FF,
 };

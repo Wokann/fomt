@@ -93,7 +93,7 @@ extern u8 const gUnk_FieldRenderResource_149[];
 extern u8 const gUnk_FieldRenderResource_150[];
 extern u8 const gUnk_FieldRenderResource_151[];
 extern u8 const gUnk_FieldRenderResource_154[];
-extern u8 const gUnk_FieldRenderResource_157[];
+extern u16 const gSupermarketEmptyItemDisplayTilemap[];
 extern u8 const gUnk_FieldRenderResource_160[];
 extern u8 const gUnk_FieldRenderResource_163[];
 extern u8 const gUnk_FieldRenderResource_166[];
@@ -435,9 +435,9 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         gUnk_FieldRenderResource_155,
         gUnk_FieldRenderResource_156[0],
     },
-    /* 0x22 */ {
+    /* FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY */ {
         0x02, 0x03,
-        { nullptr, gUnk_FieldRenderResource_157, nullptr },
+        { nullptr, gSupermarketEmptyItemDisplayTilemap, nullptr },
         gFieldRenderBlockedTileAttributes,
         gFieldRenderBlockedPatchIndices[0],
     },
