@@ -127,7 +127,7 @@ struct GameObject : GameObjectBase
     virtual void vfunc_114() = 0;
     virtual void SetTelevisionProgram(MaryTelevisionProgramId program) = 0;
     virtual void EndTelevisionProgram() = 0;
-    virtual bool vfunc_120(Location const & location) = 0;
+    virtual bool CanLeaveFootprints(Location const & location) = 0;
     virtual void SuspendUpdates() = 0;
     virtual void ResumeUpdates() = 0;
     virtual AEntity * vfunc_12C(u32 id) = 0;

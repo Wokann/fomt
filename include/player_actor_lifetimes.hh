@@ -138,8 +138,8 @@ struct PlayerSpriteController : EntitySpriteController {
     virtual void Draw(EntityDrawContext const & context);
 
     GameSceneIndexedSprite held_actor_sprite;
-    PlayerSpriteSlots slots;
-    u8 next_slot;
+    PlayerSpriteSlots footprints;
+    u8 next_footprint;
     u8 palette_refresh_requested;
 };
 

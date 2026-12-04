@@ -542,7 +542,7 @@ void GameSceneWorldMap::LoadTiles(HardwareDmaQueue &)
     Unpack(data->tiles, reinterpret_cast<void *>(BG_VRAM));
 }
 
-EC bool func_080A5EB8(GameSceneWorldMap * map, Location const & location)
+EC bool CanLeaveBeachFootprints(GameSceneWorldMap * map, Location const & location)
 {
     if (location.GetMap() != MAP_MINERAL_BEACH || map->map != MAP_MINERAL_BEACH
         || map->map_data_id != MAP_DATA_MINERAL_BEACH)

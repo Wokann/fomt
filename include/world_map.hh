@@ -148,7 +148,7 @@ i32 GetWorldMapViewX(GameSceneWorldMap const * map);
 void QueueMapTilePatch(GameSceneWorldMap * map,
     FarmHouseTilePatchDescriptor const & patch, u32 frame, HardwareDmaQueue & queue);
 // Native overrides keep real symbol entries while their bodies remain assembly.
-bool func_080A5EB8(GameSceneWorldMap * map, Location const & location);
+bool CanLeaveBeachFootprints(GameSceneWorldMap * map, Location const & location);
 void SetWorldMapTimeOfDayPalette(GameSceneWorldMap & map, i32 period);
 void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
     Vec2 const & position, u32 width, u32 height);

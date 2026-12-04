@@ -169,7 +169,7 @@ struct GameSceneWorld : GameObject {
     virtual void vfunc_114() asm("CollectDailyShippingRevenue");
     virtual void SetTelevisionProgram(MaryTelevisionProgramId program) asm("func_0801DC24");
     virtual void EndTelevisionProgram() asm("func_0801DCA8");
-    virtual bool vfunc_120(Location const & location) asm("func_08019F38");
+    virtual bool CanLeaveFootprints(Location const & location);
     virtual void SuspendUpdates() asm("SuspendWorldUpdates");
     virtual void ResumeUpdates() asm("ResumeWorldUpdates");
     // Separate native bridges dispatch to the non-const and const GetEntity slots.

@@ -4316,12 +4316,12 @@ asm_unified(
 );
 
 
-bool GameSceneWorld::vfunc_120(Location const & location)
+bool GameSceneWorld::CanLeaveFootprints(Location const & location)
 {
     GameSceneWorld & world = *this;
     if (GetMapData(world.data.map.value->map_data_id)->environment != MAP_ENVIRONMENT_OUTDOOR_RULES
         || (GetCalendarEffectiveSeason(world.save->clock.calendar) != SEASON_WINTER
-            && !func_080A5EB8(world.data.map.value, location)))
+            && !CanLeaveBeachFootprints(world.data.map.value, location)))
         return false;
     return true;
 }

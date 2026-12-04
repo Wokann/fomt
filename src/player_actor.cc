@@ -10945,11 +10945,11 @@ PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
     : EntitySpriteController(player, 6, gPlayerSpritePaletteKinds, 3,
           ENTITY_AUX_RENDER_DEFAULT, 0, 1, true),
       held_actor_sprite(player->game_object->vfunc_64(), 0, player->GetGameObject(), 2, 1, false),
-      slots(), palette_refresh_requested(0)
+      footprints(), palette_refresh_requested(0)
 {
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
-        slots.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), GetGameWorld(*player)));
-    next_slot = 0;
+        footprints.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), GetGameWorld(*player)));
+    next_footprint = 0;
 }
 
 inline bool PlayerActor::IsHoldingActorGraphic() const
@@ -10971,7 +10971,7 @@ void PlayerSpriteController::Update()
     if (player->IsHoldingActorGraphic())
         held_actor_sprite.UpdateAnimation();
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
-        slots[i].Update();
+        footprints[i].Update();
 }
 
 asm_unified(
@@ -16718,7 +16718,7 @@ asm_unified(
     "    strb r0, [r2]\n"
     "    ldr r6, [r7]\n"
     "    ldr r4, [r6]\n"
-    "    movs r2, #0x90\n"
+    "    movs r2, #0x90 @ GameObject::CanLeaveFootprints\n"
     "    lsls r2, r2, #1\n"
     "    adds r4, r4, r2\n"
     "    add r5, sp, #4\n"
