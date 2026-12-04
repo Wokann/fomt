@@ -146,9 +146,6 @@ $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_06.4bpp: GFX_TILE_COUNT 
 # The first physical MapData run is assembled from source-adjacent packed
 # streams. Read its incbin list instead of duplicating 42 paths in make.
 MAP_DATA_SOURCE_DIR := graphics/common/map
-MAP_DATA_PALETTE_OUTPUTS := $(patsubst %.pal,%.gbapal,$(wildcard $(MAP_DATA_SOURCE_DIR)/*/layer_*.pal))
-$(MAP_DATA_PALETTE_OUTPUTS): GFX_PALETTE_COLORS := 240
-
 MAP_STATE_PALETTE_SOURCE_DIR := graphics/common/map/state_palettes
 $(MAP_STATE_PALETTE_SOURCE_DIR)/fallback_00.gbapal.lz: FOMT_LZ3_ARGS := 145
 $(MAP_STATE_PALETTE_SOURCE_DIR)/fallback_01.gbapal.lz: FOMT_LZ3_ARGS := 147
