@@ -28,14 +28,14 @@ void SetShopDescriptionText(ShopScreenCore * core, char const * text)
         reinterpret_cast<u32>(text), 0, 0);
 }
 
-u8 func_080CAC3C(ShopScreenCore const * core)
+u8 IsShopCancelReady(ShopScreenCore const * core)
 {
-    return core->unk_6A3;
+    return core->cancel_ready;
 }
 
-u8 func_080CAC48(ShopScreenCore const * core)
+u8 IsShopConfirmReady(ShopScreenCore const * core)
 {
-    return core->unk_6A1;
+    return core->confirm_ready;
 }
 
 void SetVCountCompareRegister(void * receiver, u16 line)

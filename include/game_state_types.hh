@@ -127,9 +127,9 @@ struct GameStateSaveImage {
     bool GetFlag3() const;
     bool AllAnimalsHaveHighAffection() const;
     bool GetFlag4() const;
-    u32 GetUnknown13() const;
-    u32 GetUnknown18() const;
-    u32 GetUnknown25() const;
+    u32 GetHarvestingMinigameRecord() const;
+    u32 GetAnimalCareMinigameRecord() const;
+    u32 GetWateringMinigameRecord() const;
     void SetFlag0();
     void SetFlag1();
     void SetFlag2();
@@ -139,9 +139,9 @@ struct GameStateSaveImage {
     void SetFlag4();
     // Native updates bound the argument at 99 before comparing, then store
     // only the field's original five, seven or six bits. Do not widen them.
-    bool UpdateUnknown13(u32 value);
-    bool UpdateUnknown18(u32 value);
-    bool UpdateUnknown25(u32 value);
+    bool UpdateHarvestingMinigameRecord(u32 value);
+    bool UpdateAnimalCareMinigameRecord(u32 value);
+    bool UpdateWateringMinigameRecord(u32 value);
 
     // The three cottage bits are script variables 17 through 19. Offering a
     // small fish in fishing area 4 sets bit 4, which gates the first squid catch.

@@ -7980,7 +7980,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
         if ((core->owned_utensils >> i) & 1) {
             SetMenuGridCellIconFromArchive(core->left_panel.value, i,
                 gCommonIndexedResourceArchive,
-                gCookingRecipeInventoryUtensilValues[i], 1);
+                gCookingRecipeUtensilIconIds[i], 1);
         }
     }
     core->right_panel = nullptr;
@@ -8395,7 +8395,7 @@ asm_unified(
     "    bx r0\n"
     "    .align 2, 0\n"
     ".Lraw_code_0803EE94_110725_0: .word gText_Cooking_Recipe_Utensils\n"
-    ".Lraw_code_0803EE94_110726_0: .word gCookingRecipeInventoryUtensilValues\n"
+    ".Lraw_code_0803EE94_110726_0: .word gCookingRecipeUtensilIconIds\n"
     ".Lraw_code_0803EE94_110727_0: .word gCommonIndexedResourceArchive\n"
     ".Lraw_code_0803EE94_110727_4: .word 0x05000200\n"
     ".Lraw_code_0803EE94_110727_8: .word 0x06010000\n"
@@ -8505,7 +8505,7 @@ asm_unified(
     "\tadds r1, #0x50\n"
     "\tstr r1, [sp, #0xa4]\n"
     "\tmovs r6, #1\n"
-    "\tldr r5, .L08098FE0 @ =gCookingRecipeInventoryUtensilValues\n"
+    "\tldr r5, .L08098FE0 @ =gCookingRecipeUtensilIconIds\n"
     ".L08098DBC:\n"
     "\tmovs r0, #0xcc\n"
     "\tlsls r0, r0, #2\n"
@@ -8767,7 +8767,7 @@ asm_unified(
     "\tbx r0\n"
     "\t.align 2, 0\n"
     ".L08098FDC: .word gText_Cooking_Recipe_Utensils\n"
-    ".L08098FE0: .word gCookingRecipeInventoryUtensilValues\n"
+    ".L08098FE0: .word gCookingRecipeUtensilIconIds\n"
     ".L08098FE4: .word gCommonIndexedResourceArchive\n"
     ".L08098FE8: .word OBJ_PLTT\n"
     ".L08098FEC: .word OBJ_VRAM0\n"
@@ -12877,9 +12877,8 @@ SceneTransitionOwner CookingScene::Run()
 
 #include FOMT_TEXT_INCLUDE(scene_cooking_1.cc)
 
-// The recipe screen walks the eight utensil flags in order and passes the
-// corresponding value to its native display helper.
-u16 const gCookingRecipeInventoryUtensilValues[] = {
+// Icon IDs in the common archive, in utensil flag order.
+u16 const gCookingRecipeUtensilIconIds[] = {
     0x0109,
     0x00CC,
     0x015A,

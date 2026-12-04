@@ -30,7 +30,7 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
 // Text and tables follow their original read-only order.
 #include FOMT_TEXT_INCLUDE(horse_race_1.cc)
 
-extern u8 const gAnimalFestivalLivestockContestantValues[][4] = {
+extern u8 const gHorseRaceContestantBoostProbabilities[][4] = {
     { 70, 80, 40, 90 },
     { 30, 20, 40, 40 },
     { 20, 20, 20, 20 },
@@ -1730,7 +1730,7 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
             }
             else
                 for (i32 byte = 0; byte < 4; ++byte)
-                    runner->boost_probabilities[byte] = gAnimalFestivalLivestockContestantValues[runner->contestant_name_id][byte];
+                    runner->boost_probabilities[byte] = gHorseRaceContestantBoostProbabilities[runner->contestant_name_id][byte];
         }
     }
 }

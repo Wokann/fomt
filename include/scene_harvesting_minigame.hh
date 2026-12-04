@@ -60,7 +60,7 @@ struct HarvestSpriteHarvestingUiScene : AScene {
     virtual ~HarvestSpriteHarvestingUiScene();
     virtual SceneTransitionOwner Run();
     bool Succeeded();
-    u32 GetUnkRecordValue();
+    u32 GetScore();
     HarvestSpriteHarvestingCore * core;
 };
 
@@ -132,9 +132,9 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 seconds_remaining;
     u8 harvested_count;
     u8 mistake_count;
-    u8 unk_600;
+    u8 target_score;
     u8 unk_601[3];
-    u32 unk_604;
+    u32 score;
     u8 result_sprite_x;
     u8 action_active;
     u8 harvest_succeeded;

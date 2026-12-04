@@ -6194,22 +6194,22 @@ void HarvestSpriteWateringCore::ConfigureDifficulty()
     HarvestSpriteMinigameOrder order = gWateringMinigameSpriteOrder;
     unk_984 = order.indices[sprite_variant];
     if (experience <= 2)
-        unk_8B0 = 0;
+        difficulty_index = 0;
     else if (experience >= 3 && experience <= 5)
-        unk_8B0 = 1;
+        difficulty_index = 1;
     else if (experience >= 6 && experience <= 8)
-        unk_8B0 = 2;
+        difficulty_index = 2;
     else if (experience >= 9 && experience <= 10)
-        unk_8B0 = 3;
+        difficulty_index = 3;
     else if (experience >= 11 && experience <= 13)
-        unk_8B0 = 4;
+        difficulty_index = 4;
     else if (experience >= 14 && experience <= 16)
-        unk_8B0 = 5;
+        difficulty_index = 5;
     else if (experience >= 17 && experience <= 19)
-        unk_8B0 = 6;
+        difficulty_index = 6;
     else
-        unk_8B0 = 7;
-    unk_97C = gWateringMinigameDifficulties[unk_8B0].plant_count * 3;
+        difficulty_index = 7;
+    target_score = gWateringMinigameDifficulties[difficulty_index].plant_count * 3;
 }
 
 
@@ -14366,7 +14366,7 @@ void HarvestSpriteWateringCore::UpdateMotion()
             direction_changed = 1;
             if (keys.value & A_BUTTON)
                 input_enabled = 0;
-            if (watered_count == gWateringMinigameDifficulties[unk_8B0].plant_count) {
+            if (watered_count == gWateringMinigameDifficulties[difficulty_index].plant_count) {
                 watered_count = 0;
                 phase = 5;
                 music_player_0.SetTempo(256);
@@ -14529,9 +14529,9 @@ bool HarvestSpriteWateringUiScene::Succeeded()
     return core->Succeeded();
 }
 
-u32 HarvestSpriteWateringUiScene::GetUnkRecordValue()
+u32 HarvestSpriteWateringUiScene::GetScore()
 {
-    return core->unk_974;
+    return core->score;
 }
 
 SceneTransitionOwner HarvestSpriteWateringUiScene::Run()

@@ -31,7 +31,7 @@ enum
 extern char const gText_AnimalFestival_LivestockContestantNames[ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT][ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_WIDTH];
 
 // Four boost probabilities per contestant, selected by position and gap.
-extern u8 const gAnimalFestivalLivestockContestantValues[][4];
+extern u8 const gHorseRaceContestantBoostProbabilities[][4];
 #include "font_decimal.hh"
 
 #include "horse_race_medal_exchange.hh"

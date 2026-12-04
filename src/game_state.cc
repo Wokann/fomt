@@ -116,9 +116,9 @@ bool GameStateSaveImage::AllAnimalsHaveHighAffection() const
 }
 
 bool GameStateSaveImage::GetFlag4() const { return offered_small_fish_at_beach; }
-u32 GameStateSaveImage::GetUnknown13() const { return sprite_harvesting_record; }
-u32 GameStateSaveImage::GetUnknown18() const { return sprite_animal_care_record; }
-u32 GameStateSaveImage::GetUnknown25() const { return sprite_watering_record; }
+u32 GameStateSaveImage::GetHarvestingMinigameRecord() const { return sprite_harvesting_record; }
+u32 GameStateSaveImage::GetAnimalCareMinigameRecord() const { return sprite_animal_care_record; }
+u32 GameStateSaveImage::GetWateringMinigameRecord() const { return sprite_watering_record; }
 void GameStateSaveImage::SetFlag0() { owns_mountain_cottage = true; }
 void GameStateSaveImage::SetFlag1() { owns_town_cottage = true; }
 void GameStateSaveImage::SetFlag2() { owns_seaside_cottage = true; }
@@ -719,7 +719,7 @@ bool GameStateSaveImage::CollectShippingRevenue()
 
 void GameStateSaveImage::SetFlag4() { offered_small_fish_at_beach = true; }
 
-bool GameStateSaveImage::UpdateUnknown13(u32 value)
+bool GameStateSaveImage::UpdateHarvestingMinigameRecord(u32 value)
 {
     if (value > 99) value = 99;
     if (sprite_harvesting_record < value) {
@@ -729,7 +729,7 @@ bool GameStateSaveImage::UpdateUnknown13(u32 value)
     return false;
 }
 
-bool GameStateSaveImage::UpdateUnknown18(u32 value)
+bool GameStateSaveImage::UpdateAnimalCareMinigameRecord(u32 value)
 {
     if (value > 99) value = 99;
     if (sprite_animal_care_record < value) {
@@ -739,7 +739,7 @@ bool GameStateSaveImage::UpdateUnknown18(u32 value)
     return false;
 }
 
-bool GameStateSaveImage::UpdateUnknown25(u32 value)
+bool GameStateSaveImage::UpdateWateringMinigameRecord(u32 value)
 {
     if (value > 99) value = 99;
     if (sprite_watering_record < value) {

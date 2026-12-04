@@ -144,7 +144,7 @@ EXTERN_C
 
 // The recipe screen indexes all eight utensil flags.
 extern char const gText_Cooking_Recipe_PageBreak[];
-extern u16 const gCookingRecipeInventoryUtensilValues[8];
+extern u16 const gCookingRecipeUtensilIconIds[8];
 
 // Direct reference to the actual GCC 2.9 continuation-slot constructor ABI.
 CookingScene * __12CookingSceneG20SceneTransitionOwnerP18GameStateSaveImageUc(

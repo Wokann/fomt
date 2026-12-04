@@ -112,10 +112,10 @@ struct ShopScreenCore : HardwareContext {
     ShopScreenSprite sprite_60C;
     ShopScreenCursor cursor;
     UiPurchaseQuantitySelector quantity_selector;
-    u8 unk_6A0;
-    u8 unk_6A1;
-    u8 unk_6A2;
-    u8 unk_6A3;
+    u8 confirm_pending;
+    u8 confirm_ready;
+    u8 cancel_pending;
+    u8 cancel_ready;
 };
 
 

@@ -70,7 +70,7 @@ struct HarvestSpriteWateringUiScene : AScene {
     virtual ~HarvestSpriteWateringUiScene();
     virtual SceneTransitionOwner Run();
     bool Succeeded();
-    u32 GetUnkRecordValue();
+    u32 GetScore();
     HarvestSpriteWateringCore * core;
 };
 
@@ -183,7 +183,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u32 animations_paused;
     u32 unk_8A8;
     u32 unk_8AC;
-    u32 unk_8B0;
+    u32 difficulty_index;
     u8 sprite_x;
     u8 sprite_y;
     u8 cursor_column;
@@ -208,12 +208,12 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 watering_attempt_count;
     u8 ordered_watering_count;
     u8 unk_971[3];
-    u32 unk_974;
+    u32 score;
     u8 mistake_count;
     u8 watering_frame;
     u8 miss_frame;
     u8 seconds_remaining;
-    u8 unk_97C;
+    u8 target_score;
     u8 unk_97D;
     u8 unk_97E;
     u8 watered_count;

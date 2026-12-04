@@ -5393,21 +5393,21 @@ void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
     HarvestSpriteMinigameOrder order = gAnimalCareMinigameSpriteOrder;
     unk_934 = order.indices[sprite_variant];
     if (experience <= 2)
-        unk_90E = 10;
+        target_score = 10;
     else if (experience >= 3 && experience <= 5)
-        unk_90E = 15;
+        target_score = 15;
     else if (experience >= 6 && experience <= 8)
-        unk_90E = 20;
+        target_score = 20;
     else if (experience >= 9 && experience <= 10)
-        unk_90E = 30;
+        target_score = 30;
     else if (experience >= 11 && experience <= 13)
-        unk_90E = 35;
+        target_score = 35;
     else if (experience >= 14 && experience <= 16)
-        unk_90E = 45;
+        target_score = 45;
     else if (experience >= 17 && experience <= 19)
-        unk_90E = 55;
+        target_score = 55;
     else
-        unk_90E = 60;
+        target_score = 60;
 }
 
 
@@ -11316,9 +11316,9 @@ bool HarvestSpriteAnimalCareUiScene::Succeeded()
     return core->Succeeded();
 }
 
-u32 HarvestSpriteAnimalCareUiScene::GetUnkRecordValue()
+u32 HarvestSpriteAnimalCareUiScene::GetScore()
 {
-    return core->unk_910;
+    return core->score;
 }
 
 // These value groups are copied directly by still-native callers.  Their

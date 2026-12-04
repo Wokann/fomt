@@ -57,7 +57,7 @@ struct HarvestSpriteAnimalCareUiScene : AScene {
     virtual ~HarvestSpriteAnimalCareUiScene();
     virtual SceneTransitionOwner Run();
     bool Succeeded();
-    u32 GetUnkRecordValue();
+    u32 GetScore();
     HarvestSpriteAnimalCareCore * core;
 };
 
@@ -162,9 +162,9 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 seconds_remaining;
     u8 unk_90C;
     u8 unk_90D;
-    u8 unk_90E;
+    u8 target_score;
     u8 unk_90F;
-    u32 unk_910;
+    u32 score;
     u8 feed_action_ready;               /* +0x914 */
     bool needs_wait_interval[5];
     u8 chicken_graphics_dirty[5];

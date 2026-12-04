@@ -42,7 +42,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       sprite_528_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_550_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       music_player_0(0), music_player_1(1), music_player_2(2), music_player_3(3),
-      unk_604(0), sprite_variant(setup.sprite_variant), experience(setup.experience)
+      score(0), sprite_variant(setup.sprite_variant), experience(setup.experience)
 {
 }
 
@@ -3829,21 +3829,21 @@ void HarvestSpriteHarvestingCore::ConfigureDifficulty()
     HarvestSpriteMinigameOrder order = gHarvestingMinigameSpriteOrder;
     unk_618 = order.indices[sprite_variant];
     if (experience <= 2)
-        unk_600 = 2;
+        target_score = 2;
     else if (experience >= 3 && experience <= 5)
-        unk_600 = 3;
+        target_score = 3;
     else if (experience >= 6 && experience <= 8)
-        unk_600 = 4;
+        target_score = 4;
     else if (experience >= 9 && experience <= 10)
-        unk_600 = 5;
+        target_score = 5;
     else if (experience >= 11 && experience <= 13)
-        unk_600 = 7;
+        target_score = 7;
     else if (experience >= 14 && experience <= 16)
-        unk_600 = 9;
+        target_score = 9;
     else if (experience >= 17 && experience <= 19)
-        unk_600 = 10;
+        target_score = 10;
     else
-        unk_600 = 11;
+        target_score = 11;
 }
 
 
@@ -7591,9 +7591,9 @@ bool HarvestSpriteHarvestingUiScene::Succeeded()
     return core->Succeeded();
 }
 
-u32 HarvestSpriteHarvestingUiScene::GetUnkRecordValue()
+u32 HarvestSpriteHarvestingUiScene::GetScore()
 {
-    return core->unk_604;
+    return core->score;
 }
 
 SceneTransitionOwner HarvestSpriteHarvestingUiScene::Run()

@@ -16,13 +16,13 @@ struct __attribute__((packed)) FieldRenderSeasonalRecordRange
 };
 
 extern FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASONS];
-extern u16 const gUnk_FieldRenderLookupValues[18][2];
+extern u16 const gSavedMapRecordResourceGroupIds[18][2];
 
 EXTERN_C
-u16 func_080AAF28(u32 record_index, u8 variant);
+u16 GetSavedMapRecordResourceGroupId(u32 record_index, u8 variant);
 u32 SelectSavedWorldMapData(GameSceneSavedMap * map);
-void func_080AAF9C(GameSceneWorldMap * map, u32 enabled);
-u8 func_080AAFB8(GameSceneWorldMap * map);
+void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination);
+u8 GetWorldMapDataFlags(GameSceneWorldMap * map);
 EXTERN_C_END
 
 #endif // SAVED_MAP_GRAPHICS_HH

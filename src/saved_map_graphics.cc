@@ -8,10 +8,8 @@ FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASON
         { FIELD_ITEM_RECORD_WINTER_BEGIN, FIELD_ITEM_RECORD_WINTER_END },
     };
 
-// func_080AAF28 indexes this as [native_record_index][variant].  The two
-// columns are both consumed by the native field-render path, but their
-// gameplay roles remain undecoded.
-u16 const gUnk_FieldRenderLookupValues[18][2] = {
+// Resource group selected for each saved map record and graphics variant.
+u16 const gSavedMapRecordResourceGroupIds[18][2] = {
         { 0x0032, 0x0033 },
         { 0x0135, 0x0136 },
         { 0x0132, 0x0133 },
@@ -47,9 +45,9 @@ asm_unified(
     ".include \"asm/gba.inc\"\n"
 );
 
-u16 func_080AAF28(u32 record_index, u8 variant)
+u16 GetSavedMapRecordResourceGroupId(u32 record_index, u8 variant)
 {
-    return gUnk_FieldRenderLookupValues[record_index][variant];
+    return gSavedMapRecordResourceGroupIds[record_index][variant];
 }
 
 EC u32 SelectSavedWorldMapData(GameSceneSavedMap * map)
@@ -66,18 +64,18 @@ asm_unified(
 );
 
 #include "hardware_dma.hh"
-void func_080AAF9C(GameSceneWorldMap * map, u32 enabled)
+void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination)
 {
-    if (enabled == 0)
+    if (destination == 0)
         return;
-    if (map->map != 2)
+    if (map->map != MAP_FARM)
         return;
-    CopyHardwareDma3(map->tile_attributes, (void *)enabled, 0xB000);
+    CopyHardwareDma3(map->tile_attributes, (void *)destination, 0xB000);
 }
 
 #include "world_map.hh"
 #include "map_data.hh"
-u8 func_080AAFB8(GameSceneWorldMap * map)
+u8 GetWorldMapDataFlags(GameSceneWorldMap * map)
 {
     return GetMapData(map->map_data_id)->flags;
 }
