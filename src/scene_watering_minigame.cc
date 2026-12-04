@@ -599,237 +599,78 @@ bool HarvestSpriteWateringCore::Succeeded()
     return succeeded;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__25HarvestSpriteWateringCore\n"
-    "Run__25HarvestSpriteWateringCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x2c\n"
-    "str r0, [sp, #0x1c]\n"
-    "adds r7, r1, #0\n"
-    "adds r0, r7, #0\n"
-    "bl PrepareDisplay__25HarvestSpriteWateringCore\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "ldr r0, .Lwatering_02_009c\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lwatering_02_00a0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "adds r0, r7, #0\n"
-    "bl ConfigureDifficulty__25HarvestSpriteWateringCore\n"
-    "adds r0, r7, #0\n"
-    "bl ResetState__25HarvestSpriteWateringCore\n"
-    "adds r0, r7, #0\n"
-    "bl LoadWateringMinigameGraphics\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeWateringMinigameDisplay\n"
-    "movs r1, #0x81\n"
-    "lsls r1, r1, #4\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x22\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r1, .Lwatering_02_00a4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "mov r1, sp\n"
-    "adds r1, #0x10\n"
-    "str r1, [sp, #0x24]\n"
-    "adds r1, #4\n"
-    "str r1, [sp, #0x28]\n"
-    "cmp r0, #7\n"
-    "beq .Lwatering_02_0108\n"
-    ".Lwatering_02_0080:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, .Lwatering_02_00a4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #6\n"
-    "bhi .Lwatering_02_00fe\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lwatering_02_00a8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lwatering_02_009c: .word 0x544\n"
-    ".Lwatering_02_00a0: .word 0x889\n"
-    ".Lwatering_02_00a4: .word 0x89c\n"
-    ".Lwatering_02_00a8: .word .Lwatering_02_00ac\n"
-#if defined(REGION_JP)
-    ".Lwatering_02_00ac: .word .Lwatering_02_00c8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_02_00ac:\n"
-    ".word .Lwatering_02_00c8\n"
-#endif
-    ".word .Lwatering_02_00d0\n"
-    ".word .Lwatering_02_00d8\n"
-    ".word .Lwatering_02_00e0\n"
-    ".word .Lwatering_02_00e8\n"
-    ".word .Lwatering_02_00f0\n"
-    ".word .Lwatering_02_00f8\n"
-    ".Lwatering_02_00c8:\n"
-    "adds r0, r7, #0\n"
-    "bl RunWateringMinigameInstructions\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00d0:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowWateringMinigameTargetScore\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00d8:\n"
-    "adds r0, r7, #0\n"
-    "bl RunWateringMinigameDemonstration\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00e0:\n"
-    "adds r0, r7, #0\n"
-    "bl FinishRound__25HarvestSpriteWateringCore\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00e8:\n"
-    "adds r0, r7, #0\n"
-    "bl RunWateringMinigameRound\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00f0:\n"
-    "adds r0, r7, #0\n"
-    "bl RunWateringMinigameTimeUp\n"
-    "b .Lwatering_02_00fe\n"
-    ".Lwatering_02_00f8:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowWateringMinigameResults\n"
-    ".Lwatering_02_00fe:\n"
-    "ldr r1, .Lwatering_02_01e4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #7\n"
-    "bne .Lwatering_02_0080\n"
-    ".Lwatering_02_0108:\n"
-    "ldr r0, .Lwatering_02_01e8\n"
-    "adds r4, r7, r0\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lwatering_02_0136\n"
-    "ldr r1, .Lwatering_02_01ec\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lwatering_02_0136:\n"
-    "ldr r0, [r4]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "bge .Lwatering_02_01aa\n"
-    "ldr r1, .Lwatering_02_01f0\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #0x20]\n"
-    "ldr r0, .Lwatering_02_01f4\n"
-    "adds r0, r0, r7\n"
-    "mov sl, r0\n"
-    ".Lwatering_02_014e:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, [sp, #0x20]\n"
-    "ldr r1, [r1]\n"
-    "mov sb, r1\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "mov r0, sl\n"
-    "str r0, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "adds r0, r7, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r1, .Lwatering_02_01e8\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "blt .Lwatering_02_014e\n"
-    ".Lwatering_02_01aa:\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r1, [sp, #0x14]\n"
-    "ldr r1, [sp, #0x28]\n"
-    "str r0, [r1, #4]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x1c]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_02_01d0\n"
-    "ldr r0, [r1]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lwatering_02_01d0:\n"
-    "ldr r0, [sp, #0x1c]\n"
-    "add sp, #0x2c\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lwatering_02_01e4: .word 0x89c\n"
-    ".Lwatering_02_01e8: .word 0x544\n"
-    ".Lwatering_02_01ec: .word 0x889\n"
-    ".Lwatering_02_01f0: .word 0x51c\n"
-    ".Lwatering_02_01f4: .word 0x814\n"
-    "\n"
-);
+extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core);
+extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * core);
+extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core);
+extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core);
+extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core);
+extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * core);
+extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core);
+extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core);
+extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * core);
+
+SceneTransitionOwner HarvestSpriteWateringCore::Run()
+{
+    PrepareDisplay();
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
+    display->SetBlendControl(control);
+    blend.object->Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    ConfigureDifficulty();
+    ResetState();
+    LoadWateringMinigameGraphics(this);
+    InitializeWateringMinigameDisplay(this);
+    music_player_0.Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
+    while (phase != 7) {
+        UpdateHardwareFrame(this);
+        switch (phase) {
+        case 0:
+            RunWateringMinigameInstructions(this);
+            break;
+        case 1:
+            ShowWateringMinigameTargetScore(this);
+            break;
+        case 2:
+            RunWateringMinigameDemonstration(this);
+            break;
+        case 3:
+            FinishRound();
+            break;
+        case 4:
+            RunWateringMinigameRound(this);
+            break;
+        case 5:
+            RunWateringMinigameTimeUp(this);
+            break;
+        case 6:
+            ShowWateringMinigameResults(this);
+            break;
+        }
+    }
+    if (!blend.object->IsLinked()) {
+        {
+            HardwareBlendObject & fade = *blend.object;
+            i16 step = 0x889;
+            fade.blend.End(step, 1, 1);
+        }
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    }
+    while (blend.IsQueued()) {
+        GameSceneTalkWindowOwner const & window_owner = ui_state;
+        HardwareMusicPlayerSlot & music = music_player_1;
+        UpdateHardwareFrame(this);
+        UiStateOwner * window = window_owner.Get();
+        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        window->Update(input, sprites, display, commands, interrupts, &music);
+        DrawWateringMinigameFrame(this);
+    }
+    return SceneTransitionOwner();
+}
 
 void HarvestSpriteWateringCore::PrepareDisplay()
 {

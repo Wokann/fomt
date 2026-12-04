@@ -51,228 +51,69 @@ bool HarvestSpriteHarvestingCore::Succeeded()
     return succeeded;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__27HarvestSpriteHarvestingCore\n"
-    "Run__27HarvestSpriteHarvestingCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x2c\n"
-    "str r0, [sp, #0x1c]\n"
-    "adds r7, r1, #0\n"
-    "adds r0, r7, #0\n"
-    "bl PrepareDisplay__27HarvestSpriteHarvestingCore\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "ldr r0, .Lharvesting_02_00a0\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lharvesting_02_00a4\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "adds r0, r7, #0\n"
-    "bl ConfigureDifficulty__27HarvestSpriteHarvestingCore\n"
-    "adds r0, r7, #0\n"
-    "bl ResetState__27HarvestSpriteHarvestingCore\n"
-    "adds r0, r7, #0\n"
-    "bl LoadHarvestingMinigameGraphics\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeHarvestingMinigameDisplay\n"
-    "movs r1, #0xaf\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x22\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "mov r1, sp\n"
-    "adds r1, #0x10\n"
-    "str r1, [sp, #0x24]\n"
-    "adds r1, #4\n"
-    "str r1, [sp, #0x28]\n"
-    "cmp r0, #5\n"
-    "beq .Lharvesting_02_00f2\n"
-    ".Lharvesting_02_0082:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bhi .Lharvesting_02_00e6\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lharvesting_02_00a8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lharvesting_02_00a0: .word 0x43c\n"
-    ".Lharvesting_02_00a4: .word 0x889\n"
-    ".Lharvesting_02_00a8: .word .Lharvesting_02_00ac\n"
-#if defined(REGION_JP)
-    ".Lharvesting_02_00ac: .word .Lharvesting_02_00c0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lharvesting_02_00ac:\n"
-    ".word .Lharvesting_02_00c0\n"
-#endif
-    ".word .Lharvesting_02_00c8\n"
-    ".word .Lharvesting_02_00d0\n"
-    ".word .Lharvesting_02_00d8\n"
-    ".word .Lharvesting_02_00e0\n"
-    ".Lharvesting_02_00c0:\n"
-    "adds r0, r7, #0\n"
-    "bl RunHarvestingMinigameInstructions\n"
-    "b .Lharvesting_02_00e6\n"
-    ".Lharvesting_02_00c8:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowHarvestingMinigameTargetScore\n"
-    "b .Lharvesting_02_00e6\n"
-    ".Lharvesting_02_00d0:\n"
-    "adds r0, r7, #0\n"
-    "bl WaitForStart__27HarvestSpriteHarvestingCore\n"
-    "b .Lharvesting_02_00e6\n"
-    ".Lharvesting_02_00d8:\n"
-    "adds r0, r7, #0\n"
-    "bl RunHarvestingMinigameRound\n"
-    "b .Lharvesting_02_00e6\n"
-    ".Lharvesting_02_00e0:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowHarvestingMinigameResults\n"
-    ".Lharvesting_02_00e6:\n"
-    "movs r1, #0xb4\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #5\n"
-    "bne .Lharvesting_02_0082\n"
-    ".Lharvesting_02_00f2:\n"
-    "ldr r0, .Lharvesting_02_01d0\n"
-    "adds r4, r7, r0\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lharvesting_02_0120\n"
-    "ldr r1, .Lharvesting_02_01d4\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lharvesting_02_0120:\n"
-    "ldr r0, [r4]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "bge .Lharvesting_02_0196\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #0x20]\n"
-    "ldr r0, .Lharvesting_02_01d8\n"
-    "adds r0, r0, r7\n"
-    "mov sl, r0\n"
-    ".Lharvesting_02_013a:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, [sp, #0x20]\n"
-    "ldr r1, [r1]\n"
-    "mov sb, r1\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "mov r0, sl\n"
-    "str r0, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "adds r0, r7, #0\n"
-    "bl DrawHarvestingMinigameFrame\n"
-    "ldr r1, .Lharvesting_02_01d0\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "blt .Lharvesting_02_013a\n"
-    ".Lharvesting_02_0196:\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r1, [sp, #0x14]\n"
-    "ldr r1, [sp, #0x28]\n"
-    "str r0, [r1, #4]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x1c]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "cmp r1, #0\n"
-    "beq .Lharvesting_02_01bc\n"
-    "ldr r0, [r1]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lharvesting_02_01bc:\n"
-    "ldr r0, [sp, #0x1c]\n"
-    "add sp, #0x2c\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lharvesting_02_01d0: .word 0x43c\n"
-    ".Lharvesting_02_01d4: .word 0x889\n"
-    ".Lharvesting_02_01d8: .word 0x57c\n"
-    "\n"
-);
+extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
+extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore * core);
+extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * core);
+extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core);
+extern "C" void RunHarvestingMinigameRound(HarvestSpriteHarvestingCore * core);
+extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core);
+
+SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
+{
+    PrepareDisplay();
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
+    display->SetBlendControl(control);
+    blend.object->Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    ConfigureDifficulty();
+    ResetState();
+    LoadHarvestingMinigameGraphics(this);
+    InitializeHarvestingMinigameDisplay(this);
+    music_player_0.Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
+    while (phase != 5) {
+        UpdateHardwareFrame(this);
+        switch (phase) {
+        case 0:
+            RunHarvestingMinigameInstructions(this);
+            break;
+        case 1:
+            ShowHarvestingMinigameTargetScore(this);
+            break;
+        case 2:
+            WaitForStart();
+            break;
+        case 3:
+            RunHarvestingMinigameRound(this);
+            break;
+        case 4:
+            ShowHarvestingMinigameResults(this);
+            break;
+        }
+    }
+    if (!blend.object->IsLinked()) {
+        {
+            HardwareBlendObject & fade = *blend.object;
+            i16 step = 0x889;
+            fade.blend.End(step, 1, 1);
+        }
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    }
+    while (blend.IsQueued()) {
+        GameSceneTalkWindowOwner const & window_owner = ui_state;
+        HardwareMusicPlayerSlot & music = music_player_1;
+        UpdateHardwareFrame(this);
+        UiStateOwner * window = window_owner.Get();
+        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        window->Update(input, sprites, display, commands, interrupts, &music);
+        DrawHarvestingMinigameFrame(this);
+    }
+    return SceneTransitionOwner();
+}
 
 void HarvestSpriteHarvestingCore::PrepareDisplay()
 {

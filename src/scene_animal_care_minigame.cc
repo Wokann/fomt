@@ -660,223 +660,69 @@ bool HarvestSpriteAnimalCareCore::Succeeded()
     return succeeded;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__27HarvestSpriteAnimalCareCore\n"
-    "Run__27HarvestSpriteAnimalCareCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x2c\n"
-    "str r0, [sp, #0x1c]\n"
-    "adds r7, r1, #0\n"
-    "adds r0, r7, #0\n"
-    "bl func_080AE6C0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "ldr r0, .Lanimal_care_02_0098\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lanimal_care_02_009c\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "adds r0, r7, #0\n"
-    "bl ConfigureDifficulty__27HarvestSpriteAnimalCareCore\n"
-    "adds r0, r7, #0\n"
-    "bl ResetState__27HarvestSpriteAnimalCareCore\n"
-    "adds r0, r7, #0\n"
-    "bl LoadAnimalCareMinigameGraphics\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeAnimalCareMinigameDisplay\n"
-    "ldr r1, .Lanimal_care_02_00a0\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x22\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r1, .Lanimal_care_02_00a4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "mov r1, sp\n"
-    "adds r1, #0x10\n"
-    "str r1, [sp, #0x24]\n"
-    "adds r1, #4\n"
-    "str r1, [sp, #0x28]\n"
-    "cmp r0, #5\n"
-    "beq .Lanimal_care_02_00f0\n"
-    ".Lanimal_care_02_007e:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, .Lanimal_care_02_00a4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bhi .Lanimal_care_02_00e6\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lanimal_care_02_00a8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_02_0098: .word 0x43c\n"
-    ".Lanimal_care_02_009c: .word 0x889\n"
-    ".Lanimal_care_02_00a0: .word 0x80c\n"
-    ".Lanimal_care_02_00a4: .word 0x838\n"
-    ".Lanimal_care_02_00a8: .word .Lanimal_care_02_00ac\n"
-    ".Lanimal_care_02_00ac:\n"
-    ".word .Lanimal_care_02_00c0\n"
-    ".word .Lanimal_care_02_00c8\n"
-    ".word .Lanimal_care_02_00d0\n"
-    ".word .Lanimal_care_02_00d8\n"
-    ".word .Lanimal_care_02_00e0\n"
-    ".Lanimal_care_02_00c0:\n"
-    "adds r0, r7, #0\n"
-    "bl RunInstructions__27HarvestSpriteAnimalCareCore\n"
-    "b .Lanimal_care_02_00e6\n"
-    ".Lanimal_care_02_00c8:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowAnimalCareMinigameTargetScore\n"
-    "b .Lanimal_care_02_00e6\n"
-    ".Lanimal_care_02_00d0:\n"
-    "adds r0, r7, #0\n"
-    "bl WaitForStart__27HarvestSpriteAnimalCareCore\n"
-    "b .Lanimal_care_02_00e6\n"
-    ".Lanimal_care_02_00d8:\n"
-    "adds r0, r7, #0\n"
-    "bl RunAnimalCareMinigameRound\n"
-    "b .Lanimal_care_02_00e6\n"
-    ".Lanimal_care_02_00e0:\n"
-    "adds r0, r7, #0\n"
-    "bl ShowAnimalCareMinigameResults\n"
-    ".Lanimal_care_02_00e6:\n"
-    "ldr r1, .Lanimal_care_02_01d0\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #5\n"
-    "bne .Lanimal_care_02_007e\n"
-    ".Lanimal_care_02_00f0:\n"
-    "ldr r0, .Lanimal_care_02_01d4\n"
-    "adds r4, r7, r0\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lanimal_care_02_011e\n"
-    "ldr r1, .Lanimal_care_02_01d8\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lanimal_care_02_011e:\n"
-    "ldr r0, [r4]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "bge .Lanimal_care_02_0196\n"
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #0x20]\n"
-    "movs r0, #0x81\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, r0, r7\n"
-    "mov sl, r0\n"
-    ".Lanimal_care_02_013a:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, [sp, #0x20]\n"
-    "ldr r1, [r1]\n"
-    "mov sb, r1\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "mov r0, sl\n"
-    "str r0, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "adds r0, r7, #0\n"
-    "bl DrawAnimalCareMinigameFrame\n"
-    "ldr r1, .Lanimal_care_02_01d4\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r2, r0, #0\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "blt .Lanimal_care_02_013a\n"
-    ".Lanimal_care_02_0196:\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r1, [sp, #0x14]\n"
-    "ldr r1, [sp, #0x28]\n"
-    "str r0, [r1, #4]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x1c]\n"
-    "str r0, [r1]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "cmp r1, #0\n"
-    "beq .Lanimal_care_02_01bc\n"
-    "ldr r0, [r1]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lanimal_care_02_01bc:\n"
-    "ldr r0, [sp, #0x1c]\n"
-    "add sp, #0x2c\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_02_01d0: .word 0x838\n"
-    ".Lanimal_care_02_01d4: .word 0x43c\n"
-    ".Lanimal_care_02_01d8: .word 0x889\n"
-    "\n"
-);
+extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);
+extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore * core);
+extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core);
+extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core);
+extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core);
+extern "C" void func_080AE6C0(HardwareContext * context);
+
+SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
+{
+    func_080AE6C0(this);
+    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
+    display->SetBlendControl(control);
+    blend.object->Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    ConfigureDifficulty();
+    ResetState();
+    LoadAnimalCareMinigameGraphics(this);
+    InitializeAnimalCareMinigameDisplay(this);
+    music_players[0].Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
+    while (phase != 5) {
+        UpdateHardwareFrame(this);
+        switch (phase) {
+        case 0:
+            RunInstructions();
+            break;
+        case 1:
+            ShowAnimalCareMinigameTargetScore(this);
+            break;
+        case 2:
+            WaitForStart();
+            break;
+        case 3:
+            RunAnimalCareMinigameRound(this);
+            break;
+        case 4:
+            ShowAnimalCareMinigameResults(this);
+            break;
+        }
+    }
+    if (!blend.object->IsLinked()) {
+        {
+            HardwareBlendObject & fade = *blend.object;
+            i16 step = 0x889;
+            fade.blend.End(step, 1, 1);
+        }
+        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    }
+    while (blend.IsQueued()) {
+        GameSceneTalkWindowOwner const & window_owner = ui_state;
+        HardwareMusicPlayerSlot & music = music_players[1];
+        UpdateHardwareFrame(this);
+        UiStateOwner * window = window_owner.Get();
+        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        window->Update(input, sprites, display, commands, interrupts, &music);
+        DrawAnimalCareMinigameFrame(this);
+    }
+    return SceneTransitionOwner();
+}
 
 extern "C" void func_080AE6C0(struct HardwareContext * context)
 {
