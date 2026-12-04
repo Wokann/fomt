@@ -4053,8 +4053,8 @@ Coop::Coop(Coop const & other)
 Dog & Dog::operator=(Dog const & other)
 {
     Pet::operator=(other);
-    unk_20 = other.unk_20;
-    unk_24 = other.unk_24;
+    state = other.state;
+    state_data = other.state_data;
     frisbee_record = other.frisbee_record;
     unk_2D_2 = other.unk_2D_2;
     frisbee_gauge_limit = other.frisbee_gauge_limit;

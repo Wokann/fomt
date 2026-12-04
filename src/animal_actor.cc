@@ -236,9 +236,9 @@ asm_unified(
 
 DogActor::DogActor(GameObject * world, Dog * saved, Location * ball_location)
     : AnimalActor(world, Actor(*saved).location, ANIMATION_ID_0832),
-      dog(saved), ball_location(ball_location), unk_40(false)
+      dog(saved), ball_location(ball_location), jump_in_progress(false)
 {
-    if (saved->unk_20 == 5) {
+    if (saved->state == Dog::STATE_RETURN_BALL) {
         DogBallEntity * ball = static_cast<DogBallEntity *>(world->GetEntity(ENTITY_BALL));
         if (ball != 0) {
             if (ball->GetMap() == GetMap())
@@ -253,9 +253,9 @@ DogActor::DogActor(GameObject * world, Dog * saved, Location * ball_location)
 
 DogActor::~DogActor()
 {
-    if (unk_40) {
-        x_q16 = saved_x * 65536;
-        y_q16 = saved_y * 65536;
+    if (jump_in_progress) {
+        x_q16 = jump_target_x * 65536;
+        y_q16 = jump_target_y * 65536;
     }
     dog->SetLocation(GetLocation());
 }
@@ -263,18 +263,18 @@ DogActor::~DogActor()
 
 void DogActor::PauseMovement(u32 frames)
 {
-    if (dog->unk_20 == 5)
+    if (dog->state == Dog::STATE_RETURN_BALL)
         DropBall();
-    UnkBarnAnimal2C command;
-    command.unk_00 = frames;
-    command.unk_02 = 0;
-    dog->method_0809BB48(&command);
+    DogMovementState command;
+    command.frames_remaining = frames;
+    command.behavior = 0;
+    dog->SetMovementState(&command);
     SetBehavior(0, facing);
 }
 
 bool IsDogActorCarryingBall(DogActor const * actor)
 {
-    return actor->dog->unk_20 == 5;
+    return actor->dog->state == Dog::STATE_RETURN_BALL;
 }
 
 void DogActor::Update(EntityUpdateContext const & context)
@@ -928,7 +928,7 @@ asm_unified(
     "    ands r0, r2\n"
     "    str r0, [r1]\n"
     "    mov r0, sl\n"
-    "    bl method_0809BB9C__3DogPC15UnkBarnAnimal2C\n"
+    "    bl SetAttackState__3DogPC14DogAttackState\n"
     "    b .Ljp_08020D6A\n"
     "    .align 2, 0\n"
     ".Ljp_08020754: .word 0xFFFF0000\n"
@@ -1355,7 +1355,7 @@ asm_unified(
     "    orrs r2, r0\n"
     "    str r2, [r1]\n"
     "    mov r0, sl\n"
-    "    bl method_0809BB80__3DogPC15UnkBarnAnimal2C\n"
+    "    bl SetBallPickupState__3DogPC18DogBallPickupState\n"
     "    b .Ljp_08020D6A\n"
     "    .align 2, 0\n"
     ".Ljp_08020A98: .word 0xFFFF0000\n"
@@ -1426,7 +1426,7 @@ asm_unified(
     "    lsrs r0, r0, #0x10\n"
     "    str r0, [r1]\n"
     "    ldr r0, [r6, #0x34]\n"
-    "    bl method_0809BB8C__3DogPC18UnkBarnAnimal2C_x2\n"
+    "    bl SetBallReturnState__3DogPC21AnimalApproachPayload\n"
     "    adds r0, r6, #0\n"
     "    bl GetBehavior__C8DogActor\n"
     "    adds r1, r0, #0\n"
@@ -1720,7 +1720,7 @@ asm_unified(
     "    str r2, [r1]\n"
     ".Ljp_08020D64:\n"
     "    mov r0, sl\n"
-    "    bl method_0809BB48__3DogPC15UnkBarnAnimal2C\n"
+    "    bl SetMovementState__3DogPC16DogMovementState\n"
     ".Ljp_08020D6A:\n"
     "    adds r0, r6, #0\n"
     "    bl GetBehavior__C8DogActor\n"
@@ -1811,7 +1811,7 @@ asm_unified(
     "    ands r0, r2\n"
     "    str r0, [r1]\n"
     "    mov r0, sl\n"
-    "    bl method_0809BB48__3DogPC15UnkBarnAnimal2C\n"
+    "    bl SetMovementState__3DogPC16DogMovementState\n"
     "    adds r0, r6, #0\n"
     "    bl GetBehavior__C8DogActor\n"
     "    adds r1, r0, #0\n"
@@ -1927,7 +1927,7 @@ i32 DogActor::GetBehaviorMoveSpeed(u32 behavior) const
 
 void DogActor::SetBehavior(u32 behavior, u32 direction)
 {
-    if (behavior != 12 && unk_40)
+    if (behavior != 12 && jump_in_progress)
         behavior = 12;
     SetAnimIfChanged(GetBehaviorAnimation(behavior));
     SetFacingIfChanged(direction);
@@ -1946,19 +1946,19 @@ void DogActor::SetBehavior(u32 behavior, u32 direction)
 
 u32 DogActor::GetBehavior() const
 {
-    switch (dog->unk_20) {
+    switch (dog->state) {
     default:
-    case 4:
+    case Dog::STATE_PICK_UP_BALL:
         return 3;
-    case 0:
-        return dog->unk_24.a.unk_02;
-    case 1:
-    case 2:
-    case 3:
-    case 5:
+    case Dog::STATE_MOVEMENT:
+        return dog->state_data.movement.behavior;
+    case Dog::STATE_APPROACH:
+    case Dog::STATE_REACTION:
+    case Dog::STATE_CHASE_BALL:
+    case Dog::STATE_RETURN_BALL:
         return 2;
-    case 6: {
-        return dog->unk_24.a.unk_02 ? 11 : 2;
+    case Dog::STATE_ATTACK: {
+        return dog->state_data.attack.attack_animation_active ? 11 : 2;
     }
     }
 }
@@ -2006,15 +2006,15 @@ void DogActor::DropBall()
 
 bool DogActor::CanBeHit() const
 {
-    return !unk_40;
+    return !jump_in_progress;
 }
 
 
 void DogActor::ReactToToolHit()
 {
-    if (unk_40)
+    if (jump_in_progress)
         return;
-    if (dog->unk_20 == 5)
+    if (dog->state == Dog::STATE_RETURN_BALL)
         DropBall();
     AnimalReactionPayload command;
     command.bits.frames_remaining = 240 + RandomBelow(120);
@@ -2031,7 +2031,7 @@ void DogActor::ReactToToolHit()
 
 void DogActor::RespondToCall(Location const & origin)
 {
-    if (origin.GetMap() == GetMap() && dog->unk_20 != 5) {
+    if (origin.GetMap() == GetMap() && dog->state != Dog::STATE_RETURN_BALL) {
         u32 affection = dog->GetAffection();
         i32 radius = CalculateAnimalResponseRadius(affection);
         i32 pixel_x = GetQ16X() >> 16;
@@ -2039,13 +2039,13 @@ void DogActor::RespondToCall(Location const & origin)
         i32 pixel_y = GetQ16Y() >> 16;
         i32 dy = origin.GetY() - pixel_y;
         if (dx * dx + dy * dy <= radius * radius) {
-            if (dog->unk_20 == 5)
+            if (dog->state == Dog::STATE_RETURN_BALL)
                 DropBall();
             AnimalApproachPayload command;
             command.frames_remaining = static_cast<u16>(480 + affection * 960 / 251);
             command.retarget_frames = 0;
             dog->SetApproachState(&command);
-            if (!unk_40)
+            if (!jump_in_progress)
                 SetBehavior(GetBehavior(), facing);
             dog->SetHasTalkedToday();
         }
@@ -2064,13 +2064,13 @@ extern "C" void NotifyDogActorBallLanded(DogActor * actor, Location const & orig
         i32 dy = origin.GetY() - pixel_y;
         if (dx * dx + dy * dy <= radius * radius) {
             actor->RequestSound(AUDIO_SFX_DOG_BARK);
-            if (actor->dog->unk_20 == 5)
+            if (actor->dog->state == Dog::STATE_RETURN_BALL)
                 actor->DropBall();
             AnimalApproachPayload command;
             command.frames_remaining = static_cast<u16>(480 + adequacy * 960 / 251);
             command.retarget_frames = 0;
             actor->dog->SetBallChaseState(&command);
-            if (!actor->unk_40)
+            if (!actor->jump_in_progress)
                 actor->SetBehavior(actor->GetBehavior(), actor->facing);
             actor->dog->SetHasPlayedToday();
         }

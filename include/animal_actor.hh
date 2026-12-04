@@ -79,9 +79,9 @@ struct DogActor : AnimalActor {
 
     Dog * dog;
     Location * ball_location;
-    i16 saved_x;
-    i16 saved_y;
-    bool unk_40;
+    i16 jump_target_x;
+    i16 jump_target_y;
+    bool jump_in_progress;
     u8 last_behavior;
     u8 unk_42[2];
 };

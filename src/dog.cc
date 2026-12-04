@@ -3,23 +3,23 @@
 Dog::Dog(char const * name)
     : Pet(name, ActorLocation(Location(2, 0x17E, 0x52), 0), 1)
 {
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
     frisbee_record = 0;
     unk_2D_2 = 0;
     frisbee_gauge_limit = 10;
-    unk_24.a.unk_00 = 0;
-    unk_24.a.unk_02 = 0;
+    state_data.movement.frames_remaining = 0;
+    state_data.movement.behavior = 0;
 }
 
 Dog::Dog()
     : Pet(ActorLocation(Location(2, 0x17E, 0x52), 0), 1)
 {
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
     frisbee_record = 0;
     unk_2D_2 = 0;
     frisbee_gauge_limit = 0;
-    unk_24.a.unk_00 = 0;
-    unk_24.a.unk_02 = 0;
+    state_data.movement.frames_remaining = 0;
+    state_data.movement.behavior = 0;
 }
 
 Dog::GrowthStage Dog::GetGrowthStage() const
@@ -27,46 +27,46 @@ Dog::GrowthStage Dog::GetGrowthStage() const
     return GetAge() < 60 ? STAGE_0 : STAGE_1;
 }
 
-void Dog::method_0809BB48(UnkBarnAnimal2C const * param)
+void Dog::SetMovementState(DogMovementState const * param)
 {
-    unk_24.a = *param;
-    unk_20 = 0;
+    state_data.movement = *param;
+    state = STATE_MOVEMENT;
 }
 
 void Dog::SetApproachState(AnimalApproachPayload const * param)
 {
-    approach = *param;
-    unk_20 = 1;
+    state_data.approach = *param;
+    state = STATE_APPROACH;
 }
 
 void Dog::SetReaction(AnimalReactionPayload const * param)
 {
-    reaction = *param;
-    unk_20 = 2;
+    state_data.reaction = *param;
+    state = STATE_REACTION;
 }
 
 void Dog::SetBallChaseState(AnimalApproachPayload const * param)
 {
-    approach = *param;
-    unk_20 = 3;
+    state_data.approach = *param;
+    state = STATE_CHASE_BALL;
 }
 
-void Dog::method_0809BB80(UnkBarnAnimal2C const * param)
+void Dog::SetBallPickupState(DogBallPickupState const * param)
 {
-    unk_24.a = *param;
-    unk_20 = 4;
+    state_data.ball_pickup = *param;
+    state = STATE_PICK_UP_BALL;
 }
 
-void Dog::method_0809BB8C(UnkBarnAnimal2C_x2 const * param)
+void Dog::SetBallReturnState(AnimalApproachPayload const * param)
 {
-    unk_24 = *param;
-    unk_20 = 5;
+    state_data.approach = *param;
+    state = STATE_RETURN_BALL;
 }
 
-void Dog::method_0809BB9C(UnkBarnAnimal2C const * param)
+void Dog::SetAttackState(DogAttackState const * param)
 {
-    unk_24.a = *param;
-    unk_20 = 6;
+    state_data.attack = *param;
+    state = STATE_ATTACK;
 }
 
 void Dog::DayUpdate()
