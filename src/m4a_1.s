@@ -1,7 +1,7 @@
     .include "asm/macro.inc"
     .include "asm/gba.inc"
 
-    .include "asm/m4a.s"
+    .include "asm/m4a.inc"
 
     .syntax unified
 

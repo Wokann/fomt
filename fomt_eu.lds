@@ -39,7 +39,7 @@ SECTIONS
     .text :
     ALIGN(4)
     {
-        asm/crt0.o(.text);
+        src/crt0.o(.text);
         src/main.o(.text);
         src/sram_image.o(.text);
         src/interrupt.o(.text);
@@ -260,15 +260,15 @@ SECTIONS
         src/joy_bus.o(.text);
         src/link_communication_value.o(.text);
         src/font.o(.text);
-        asm/hardware_dma.o(.text);
-        asm/integer_division.o(.text);
+        src/hardware_dma_registers.o(.text);
+        src/integer_division.o(.text);
         src/interrupt_table.o(.text);
-        asm/compression.o(.text);
+        src/compression.o(.text);
         src/libc_random.o(.text);
-        asm/compression_packets.o(.text);
-        asm/m4a_1.o(.text);
+        src/compression_packets.o(.text);
+        src/m4a_1.o(.text);
         src/m4a.o(.text);
-        asm/gbasvc.o(.text);
+        src/gbasvc.o(.text);
         src/libsram.o(.text);
         *libgcc.a:_call_via_rX.o(.text);
         src/libc_string.o(.text);
@@ -708,7 +708,7 @@ SECTIONS
         src/hardware_sprite_buffer.o(.rodata);
         src/scene_sprite.o(.iwram);
         src/font.o(.iwram);
-        asm/interrupt_dispatch.o(.iwram);
+        src/interrupt_dispatch.o(.iwram);
         src/libc_random.o(.data);
         src/iwram_sort.o(.text);
         src/hardware_blend.o(.iwram);

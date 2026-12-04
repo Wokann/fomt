@@ -3,7 +3,7 @@
 #include "gbaio.h"
 #include "gbasvc.h"
 
-#include "data/m4a_config.h"
+#include "m4a_config.h"
 
 // m4a_1
 extern u32 MultByQ32(u32 multiplier, u32 multiplicand);

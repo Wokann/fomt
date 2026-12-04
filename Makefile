@@ -14,7 +14,6 @@ INCLUDE_DIRS := \
   tools/libagbc++
 
 SRC_DIR = src
-ASM_DIR = asm
 BUILD_DIR = build/$(REGION_DIR)
 
 # ====================
@@ -103,7 +102,7 @@ C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 CXX_SRCS := $(filter-out $(SRC_DIR)/reference_guide.cc,$(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc))
 CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 
-ASM_SRCS := $(wildcard $(SRC_DIR)/*.s $(ASM_DIR)/*.s)
+ASM_SRCS := $(wildcard $(SRC_DIR)/*.s)
 ASM_OBJS := $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 
 ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)
