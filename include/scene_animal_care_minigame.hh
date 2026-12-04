@@ -176,7 +176,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     bool succeeded;
     u8 unk_92D[0x930 - 0x92D];
     u32 sprite_variant;
-    u32 unk_934;
+    u32 instruction_portrait_index;
     u8 experience;
 };
 
@@ -215,7 +215,7 @@ extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * se
 extern u16 const gAnimalCareFeedResourceIndices[3];
 extern u16 const gAnimalCareChickenResourceIndices[5];
 extern u16 const gAnimalCareTimerResourceIndices[3];
-extern u16 const gAnimalCareInstructionsPortraits[7];
+extern u16 const gAnimalCareInstructionPortraits[7];
 
 
 extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);

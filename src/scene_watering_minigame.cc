@@ -13,7 +13,7 @@
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
 
-extern HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder;
+extern HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder;
 
 asm_unified(
     ".text\n"
@@ -6191,8 +6191,8 @@ extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 fr
 
 void HarvestSpriteWateringCore::ConfigureDifficulty()
 {
-    HarvestSpriteMinigameOrder order = gWateringMinigameSpriteOrder;
-    unk_984 = order.indices[sprite_variant];
+    HarvestSpriteInstructionPortraitOrder order = gWateringInstructionPortraitOrder;
+    instruction_portrait_index = order.by_sprite_variant[sprite_variant];
     if (experience <= 2)
         difficulty_index = 0;
     else if (experience >= 3 && experience <= 5)
@@ -6319,7 +6319,7 @@ asm_unified(
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "ldr r4, [r6, r7]\n"
     "adds r0, r7, #0\n"
-    "bl GetWateringInstructionsPortrait\n"
+    "bl GetWateringInstructionPortrait\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -14402,9 +14402,9 @@ extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core)
     return (u16)(core->sprite_variant * 0x54 + value);
 }
 
-extern "C" u16 GetWateringInstructionsPortrait(HarvestSpriteWateringCore * core)
+extern "C" u16 GetWateringInstructionPortrait(HarvestSpriteWateringCore * core)
 {
-    return gWateringInstructionsPortraits[core->unk_984];
+    return gWateringInstructionPortraits[core->instruction_portrait_index];
 }
 
 WateringMinigameCellPosition HarvestSpriteWateringCore::GetCellPosition(u8 index)
@@ -14541,7 +14541,7 @@ SceneTransitionOwner HarvestSpriteWateringUiScene::Run()
 
 
 
-HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder = {
+HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = {
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
@@ -14552,6 +14552,12 @@ u16 const gWateringSpriteMotionResourceIndices[10] = {
         0x03E7, 0x03E5, 0x03E4, 0x03F0, 0x03E1,
     };
 
-u16 const gWateringInstructionsPortraits[7] = {
-        0x2A, 0x36, 0x2C, 0x2E, 0x30, 0x32, 0x34,
-    };
+u16 const gWateringInstructionPortraits[7] = {
+    TALK_PORTRAIT_STAID_NORMAL,
+    TALK_PORTRAIT_TIMID_NORMAL,
+    TALK_PORTRAIT_NAPPY_NORMAL,
+    TALK_PORTRAIT_BOLD_NORMAL,
+    TALK_PORTRAIT_CHEF_NORMAL,
+    TALK_PORTRAIT_AQUA_NORMAL,
+    TALK_PORTRAIT_HOGGY_NORMAL,
+};

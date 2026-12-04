@@ -17,7 +17,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore *);
 
 // Native implementations in physical ROM order. The owning class layout is
 // partially recovered; the individual methods still retain their instructions.
-extern HarvestSpriteMinigameOrder const gAnimalCareMinigameSpriteOrder;
+extern HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder;
 
 asm_unified(
     ".text\n"
@@ -5390,8 +5390,8 @@ extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 
 void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
 {
-    HarvestSpriteMinigameOrder order = gAnimalCareMinigameSpriteOrder;
-    unk_934 = order.indices[sprite_variant];
+    HarvestSpriteInstructionPortraitOrder order = gAnimalCareInstructionPortraitOrder;
+    instruction_portrait_index = order.by_sprite_variant[sprite_variant];
     if (experience <= 2)
         target_score = 10;
     else if (experience >= 3 && experience <= 5)
@@ -5554,7 +5554,7 @@ asm_unified(
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "ldr r4, [r6]\n"
     "adds r0, r7, #0\n"
-    "bl GetAnimalCareInstructionsPortrait\n"
+    "bl GetAnimalCareInstructionPortrait\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -11233,10 +11233,10 @@ extern "C" u16 GetAnimalCareTimerResourceIndex(HarvestSpriteAnimalCareCore * cor
     return table[core->timers[index]];
 }
 
-extern "C" u16 GetAnimalCareInstructionsPortrait(HarvestSpriteAnimalCareCore const * core)
+extern "C" u16 GetAnimalCareInstructionPortrait(HarvestSpriteAnimalCareCore const * core)
 {
-    u16 const * table = gAnimalCareInstructionsPortraits;
-    return table[core->unk_934];
+    u16 const * table = gAnimalCareInstructionPortraits;
+    return table[core->instruction_portrait_index];
 }
 
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
@@ -11324,7 +11324,7 @@ u32 HarvestSpriteAnimalCareUiScene::GetScore()
 // These value groups are copied directly by still-native callers.  Their
 // high-level gameplay roles remain unknown, so the names identify only the
 // consuming function and their fixed layout.
-HarvestSpriteMinigameOrder const gAnimalCareMinigameSpriteOrder = {
+HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder = {
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
@@ -11355,6 +11355,12 @@ u16 const gAnimalCareChickenResourceIndices[5] = {
 u16 const gAnimalCareTimerResourceIndices[3] = {
     0, 0, 5,
 };
-u16 const gAnimalCareInstructionsPortraits[7] = {
-    0x2A, 0x36, 0x2C, 0x2E, 0x30, 0x32, 0x34,
+u16 const gAnimalCareInstructionPortraits[7] = {
+    TALK_PORTRAIT_STAID_NORMAL,
+    TALK_PORTRAIT_TIMID_NORMAL,
+    TALK_PORTRAIT_NAPPY_NORMAL,
+    TALK_PORTRAIT_BOLD_NORMAL,
+    TALK_PORTRAIT_CHEF_NORMAL,
+    TALK_PORTRAIT_AQUA_NORMAL,
+    TALK_PORTRAIT_HOGGY_NORMAL,
 };

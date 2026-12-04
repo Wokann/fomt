@@ -15,7 +15,7 @@
 
 extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore *);
 
-extern HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder;
+extern HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder;
 
 asm_unified(
     ".include \"asm/macro.inc\"\n"
@@ -3826,8 +3826,8 @@ extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i3
 
 void HarvestSpriteHarvestingCore::ConfigureDifficulty()
 {
-    HarvestSpriteMinigameOrder order = gHarvestingMinigameSpriteOrder;
-    unk_618 = order.indices[sprite_variant];
+    HarvestSpriteInstructionPortraitOrder order = gHarvestingInstructionPortraitOrder;
+    instruction_portrait_index = order.by_sprite_variant[sprite_variant];
     if (experience <= 2)
         target_score = 2;
     else if (experience >= 3 && experience <= 5)
@@ -7493,7 +7493,7 @@ extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & cor
 
 extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * core)
 {
-    return gUnk_080C0B58Values[core->unk_618];
+    return gHarvestingInstructionPortraits[core->instruction_portrait_index];
 }
 
 extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore * core)
@@ -7603,7 +7603,7 @@ SceneTransitionOwner HarvestSpriteHarvestingUiScene::Run()
 
 
 
-HarvestSpriteMinigameOrder const gHarvestingMinigameSpriteOrder = {
+HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder = {
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
@@ -7618,6 +7618,12 @@ u16 const gHarvestingSpriteAnimationOffsets[11] ALIGN(1) = {
         0x0412, 0x03FA, 0x0416, 0x041A, 0x041E,
     };
 
-u16 const gUnk_080C0B58Values[7] ALIGN(2) = {
-        0x2A, 0x36, 0x2C, 0x2E, 0x30, 0x32, 0x34,
-    };
+u16 const gHarvestingInstructionPortraits[7] ALIGN(2) = {
+    TALK_PORTRAIT_STAID_NORMAL,
+    TALK_PORTRAIT_TIMID_NORMAL,
+    TALK_PORTRAIT_NAPPY_NORMAL,
+    TALK_PORTRAIT_BOLD_NORMAL,
+    TALK_PORTRAIT_CHEF_NORMAL,
+    TALK_PORTRAIT_AQUA_NORMAL,
+    TALK_PORTRAIT_HOGGY_NORMAL,
+};

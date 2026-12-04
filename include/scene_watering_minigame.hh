@@ -218,7 +218,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 unk_97E;
     u8 watered_count;
     u32 sprite_variant;
-    u32 unk_984;
+    u32 instruction_portrait_index;
     u8 experience;
 };
 
@@ -249,7 +249,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
 extern u16 const gWateringSpriteMotionResourceIndices[10];
-extern u16 const gWateringInstructionsPortraits[7];
+extern u16 const gWateringInstructionPortraits[7];
 
 extern u8 const gMinigamePauseBannerArchive[];
 

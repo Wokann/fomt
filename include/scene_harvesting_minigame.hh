@@ -148,7 +148,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 instruction_success_animation;
     u8 unk_613;
     u32 sprite_variant;
-    u32 unk_618;
+    u32 instruction_portrait_index;
     u8 experience;
 };
 
@@ -173,7 +173,7 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
 extern u16 const gHarvestingSpriteAnimationOffsets[11];
-extern u16 const gUnk_080C0B58Values[7];
+extern u16 const gHarvestingInstructionPortraits[7];
 
 
 extern u8 const gMinigamePauseBannerArchive[];

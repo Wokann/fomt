@@ -4,8 +4,8 @@
 #include "scene.hh"
 #include "fomt_constants.hh"
 
-struct HarvestSpriteMinigameOrder {
-    u32 indices[7];
+struct HarvestSpriteInstructionPortraitOrder {
+    u32 by_sprite_variant[7];
 };
 
 struct GameStateSaveImage;
