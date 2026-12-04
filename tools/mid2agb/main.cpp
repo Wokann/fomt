@@ -59,6 +59,7 @@ bool g_compressionEnabled = true;
         "            -X  48 clocks/beat (default:24 clocks/beat)\n"
         "            -E  exact gate-time\n"
         "            -N  no compression\n"
+        "\nMIDI marker M4A:wait splits a wait without resetting the running state.\n"
     );
     std::exit(1);
 }

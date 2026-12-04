@@ -53,6 +53,7 @@ static int s_blockCount = 0;
 static int s_minNote;
 static int s_maxNote;
 static int s_runningStatus;
+static const char s_waitMarker[] = "M4A:wait";
 
 void Seek(long offset)
 {
@@ -233,12 +234,14 @@ void MakeBlockEvent(Event& event, EventType type)
 
 std::string ReadEventText()
 {
-    char buffer[2];
+    char buffer[sizeof(s_waitMarker) - 1];
     std::uint32_t length = ReadVLQ();
+    if (length == 0)
+        return {};
 
-    if (length <= 2)
+    if (length <= sizeof(buffer))
     {
-        if (fread(buffer, length, 1, g_inputFile) != 1)
+        if (fread(buffer, 1, length, g_inputFile) != length)
             RaiseError("failed to read event text");
     }
     else
@@ -292,6 +295,8 @@ bool ReadSeqEvent(Event& event)
             MakeBlockEvent(event, EventType::LoopEnd);
         else if (text == ":")
             MakeBlockEvent(event, EventType::Label);
+        else if (metaEventType == 6 && text == s_waitMarker)
+            event.type = EventType::TimeSplit;
         else
             return false;
     }
@@ -447,7 +452,7 @@ void FindNoteEnd(Event& event)
     s_runningStatus = savedRunningStatus;
 }
 
-bool ReadTrackEvent(Event& event)
+bool ReadTrackEvent(Event& event, bool readWaitMarkers)
 {
     s_absoluteTime += ReadVLQ();
     event.time = s_absoluteTime;
@@ -523,6 +528,13 @@ bool ReadTrackEvent(Event& event)
     if (category == MidiEventCategory::Meta)
     {
         int metaEventType = ReadInt8();
+        if (metaEventType == 6 && readWaitMarkers)
+        {
+            if (ReadEventText() != s_waitMarker)
+                return false;
+            event.type = EventType::TimeSplit;
+            return true;
+        }
         SkipEventData();
 
         if (metaEventType == 0x2F)
@@ -539,7 +551,7 @@ bool ReadTrackEvent(Event& event)
     RaiseError("invalid event");
 }
 
-void ReadTrackEvents()
+void ReadTrackEvents(bool readWaitMarkers)
 {
     StartTrack();
 
@@ -552,7 +564,7 @@ void ReadTrackEvents()
     {
         Event event = {};
 
-        if (ReadTrackEvent(event))
+        if (ReadTrackEvent(event, readWaitMarkers))
         {
             s_trackEvents.push_back(event);
 
@@ -944,7 +956,8 @@ void ReadMidiTracks()
 
         for (g_midiChan = 0; g_midiChan < 16; g_midiChan++)
         {
-            ReadTrackEvents();
+            // The first track's markers were already read as sequence events.
+            ReadTrackEvents(midiTrack != 0);
 
             if (s_minNote != 0xFF)
             {
