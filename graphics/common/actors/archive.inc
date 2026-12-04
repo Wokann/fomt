@@ -10375,23 +10375,29 @@
 .Lsprites_actor_archive_sprites_end:
     .word (.Lsprites_actor_archive_tiles_end - .Lsprites_actor_archive_tiles) / 32
 .Lsprites_actor_archive_tiles:
-    .incbin "graphics/common/actors/tiles.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_00.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_01.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_02.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_03.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_04.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_05.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_06.4bpp"
 
     @ Table 5: 162 records, 32 bytes each.
 .Lsprites_actor_archive_tiles_end:
     .word (.Lsprites_actor_archive_palettes_end - .Lsprites_actor_archive_palettes) / 32
 .Lsprites_actor_archive_palettes:
-    .incbin "graphics/common/actors/palettes_000_015.gbapal"
-    .incbin "graphics/common/actors/palettes_016_031.gbapal"
-    .incbin "graphics/common/actors/palettes_032_047.gbapal"
-    .incbin "graphics/common/actors/palettes_048_063.gbapal"
-    .incbin "graphics/common/actors/palettes_064_079.gbapal"
-    .incbin "graphics/common/actors/palettes_080_095.gbapal"
-    .incbin "graphics/common/actors/palettes_096_111.gbapal"
-    .incbin "graphics/common/actors/palettes_112_127.gbapal"
-    .incbin "graphics/common/actors/palettes_128_143.gbapal"
-    .incbin "graphics/common/actors/palettes_144_159.gbapal"
-    .incbin "graphics/common/actors/palettes_160_161.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_000_015.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_016_031.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_032_047.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_048_063.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_064_079.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_080_095.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_096_111.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_112_127.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_128_143.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_144_159.gbapal"
+    .incbin "graphics/common/actors/actor_animation_palettes_160_161.gbapal"
 
     @ Table 6: 0 records, 8 bytes each.
 .Lsprites_actor_archive_palettes_end:

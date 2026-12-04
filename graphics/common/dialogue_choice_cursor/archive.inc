@@ -18,14 +18,14 @@
 .Lshared_resource_0872937c_sprites_end:
     .word (.Lshared_resource_0872937c_tiles_end - .Lshared_resource_0872937c_tiles) / 32
 .Lshared_resource_0872937c_tiles:
-    .incbin "graphics/common/dialogue_choice_cursor/group_000.4bpp"
-    .incbin "graphics/common/dialogue_choice_cursor/group_001.4bpp"
-    .incbin "graphics/common/dialogue_choice_cursor/group_002.4bpp"
+    .incbin "graphics/common/dialogue_choice_cursor/dialogue_choice_cursor_000.4bpp"
+    .incbin "graphics/common/dialogue_choice_cursor/dialogue_choice_cursor_001.4bpp"
+    .incbin "graphics/common/dialogue_choice_cursor/dialogue_choice_cursor_002.4bpp"
 
 .Lshared_resource_0872937c_tiles_end:
     .word (.Lshared_resource_0872937c_palettes_end - .Lshared_resource_0872937c_palettes) / 32
 .Lshared_resource_0872937c_palettes:
-    .incbin "graphics/common/dialogue_choice_cursor/group_000.gbapal"
+    .incbin "graphics/common/dialogue_choice_cursor/dialogue_choice_cursor_000.gbapal"
 
 .Lshared_resource_0872937c_palettes_end:
     .word (.Lshared_resource_0872937c_sixth_end - .Lshared_resource_0872937c_sixth) / 8

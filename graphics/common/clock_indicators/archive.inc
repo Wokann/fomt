@@ -28,28 +28,28 @@
     .word (.Lregional_resource_0875b444_tiles_end - .Lregional_resource_0875b444_tiles) / 32
 .Lregional_resource_0875b444_tiles:
     .ifdef REGION_JP
-    .incbin "graphics/jp/clock_indicators/group_000.4bpp"
-    .incbin "graphics/jp/clock_indicators/group_001.4bpp"
-    .incbin "graphics/jp/clock_indicators/group_002.4bpp"
-    .incbin "graphics/jp/clock_indicators/group_003.4bpp"
-    .incbin "graphics/jp/clock_indicators/group_004.4bpp"
-    .incbin "graphics/jp/clock_indicators/group_005.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_000.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_001.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_002.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_003.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_004.4bpp"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_005.4bpp"
     .else
-    .incbin "graphics/us/clock_indicators/group_000.4bpp"
-    .incbin "graphics/us/clock_indicators/group_001.4bpp"
-    .incbin "graphics/us/clock_indicators/group_002.4bpp"
-    .incbin "graphics/us/clock_indicators/group_003.4bpp"
-    .incbin "graphics/us/clock_indicators/group_004.4bpp"
-    .incbin "graphics/us/clock_indicators/group_005.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_000.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_001.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_002.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_003.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_004.4bpp"
+    .incbin "graphics/us/clock_indicators/clock_indicators_005.4bpp"
     .endif
 
 .Lregional_resource_0875b444_tiles_end:
     .word (.Lregional_resource_0875b444_palettes_end - .Lregional_resource_0875b444_palettes) / 32
 .Lregional_resource_0875b444_palettes:
     .ifdef REGION_JP
-    .incbin "graphics/jp/clock_indicators/group_000.gbapal"
+    .incbin "graphics/jp/clock_indicators/clock_indicators_000.gbapal"
     .else
-    .incbin "graphics/us/clock_indicators/group_000.gbapal"
+    .incbin "graphics/us/clock_indicators/clock_indicators_000.gbapal"
     .endif
 
 .Lregional_resource_0875b444_palettes_end:

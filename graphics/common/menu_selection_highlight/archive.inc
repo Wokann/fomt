@@ -22,15 +22,15 @@
 .Lui_small_resource_archive_sprites_end:
     .word (.Lui_small_resource_archive_tiles_end - .Lui_small_resource_archive_tiles) / 32
 .Lui_small_resource_archive_tiles:
-    .incbin "graphics/common/menu_selection_highlight/group_000.4bpp"
-    .incbin "graphics/common/menu_selection_highlight/group_001.4bpp"
-    .incbin "graphics/common/menu_selection_highlight/group_002.4bpp"
+    .incbin "graphics/common/menu_selection_highlight/menu_selection_highlight_000.4bpp"
+    .incbin "graphics/common/menu_selection_highlight/menu_selection_highlight_001.4bpp"
+    .incbin "graphics/common/menu_selection_highlight/menu_selection_highlight_002.4bpp"
 
 .Lui_small_resource_archive_tiles_end:
     .word (.Lui_small_resource_archive_palettes_end - .Lui_small_resource_archive_palettes) / 32
 .Lui_small_resource_archive_palettes:
-    .incbin "graphics/common/menu_selection_highlight/group_000.gbapal"
-    .incbin "graphics/common/menu_selection_highlight/group_001.gbapal"
+    .incbin "graphics/common/menu_selection_highlight/menu_selection_highlight_000.gbapal"
+    .incbin "graphics/common/menu_selection_highlight/menu_selection_highlight_001.gbapal"
 
 .Lui_small_resource_archive_palettes_end:
     .word (.Lui_small_resource_archive_sixth_end - .Lui_small_resource_archive_sixth) / 8

@@ -18,12 +18,12 @@
 .Lshared_resource_087405a0_sprites_end:
     .word (.Lshared_resource_087405a0_tiles_end - .Lshared_resource_087405a0_tiles) / 32
 .Lshared_resource_087405a0_tiles:
-    .incbin "graphics/common/golden_swirl/tiles.4bpp"
+    .incbin "graphics/common/golden_swirl/golden_swirl_tiles.4bpp"
 
 .Lshared_resource_087405a0_tiles_end:
     .word (.Lshared_resource_087405a0_palettes_end - .Lshared_resource_087405a0_palettes) / 32
 .Lshared_resource_087405a0_palettes:
-    .incbin "graphics/common/golden_swirl/palettes.gbapal"
+    .incbin "graphics/common/golden_swirl/golden_swirl_palettes.gbapal"
 
 .Lshared_resource_087405a0_palettes_end:
     .word (.Lshared_resource_087405a0_sixth_end - .Lshared_resource_087405a0_sixth) / 8

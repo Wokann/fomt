@@ -21,15 +21,15 @@
 .Lshared_resource_0871edd4_sprites_end:
     .word (.Lshared_resource_0871edd4_tiles_end - .Lshared_resource_0871edd4_tiles) / 32
 .Lshared_resource_0871edd4_tiles:
-    .incbin "graphics/common/weather_snow/group_000.4bpp"
-    .incbin "graphics/common/weather_snow/group_001.4bpp"
-    .incbin "graphics/common/weather_snow/group_002.4bpp"
-    .incbin "graphics/common/weather_snow/group_003.4bpp"
+    .incbin "graphics/common/weather_snow/weather_snow_000.4bpp"
+    .incbin "graphics/common/weather_snow/weather_snow_001.4bpp"
+    .incbin "graphics/common/weather_snow/weather_snow_002.4bpp"
+    .incbin "graphics/common/weather_snow/weather_snow_003.4bpp"
 
 .Lshared_resource_0871edd4_tiles_end:
     .word (.Lshared_resource_0871edd4_palettes_end - .Lshared_resource_0871edd4_palettes) / 32
 .Lshared_resource_0871edd4_palettes:
-    .incbin "graphics/common/weather_snow/group_000.gbapal"
+    .incbin "graphics/common/weather_snow/weather_snow_000.gbapal"
 
 .Lshared_resource_0871edd4_palettes_end:
     .word (.Lshared_resource_0871edd4_sixth_end - .Lshared_resource_0871edd4_sixth) / 8

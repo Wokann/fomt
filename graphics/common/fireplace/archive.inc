@@ -26,12 +26,12 @@
 .Lshared_resource_086faa80_sprites_end:
     .word (.Lshared_resource_086faa80_tiles_end - .Lshared_resource_086faa80_tiles) / 32
 .Lshared_resource_086faa80_tiles:
-    .incbin "graphics/common/fireplace/tiles.4bpp"
+    .incbin "graphics/common/fireplace/fireplace_tiles.4bpp"
 
 .Lshared_resource_086faa80_tiles_end:
     .word (.Lshared_resource_086faa80_palettes_end - .Lshared_resource_086faa80_palettes) / 32
 .Lshared_resource_086faa80_palettes:
-    .incbin "graphics/common/fireplace/palettes.gbapal"
+    .incbin "graphics/common/fireplace/fireplace_palettes.gbapal"
 
 .Lshared_resource_086faa80_palettes_end:
     .word (.Lshared_resource_086faa80_sixth_end - .Lshared_resource_086faa80_sixth) / 8

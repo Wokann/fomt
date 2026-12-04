@@ -22,15 +22,15 @@
 .Lshared_resource_0871ecac_sprites_end:
     .word (.Lshared_resource_0871ecac_tiles_end - .Lshared_resource_0871ecac_tiles) / 32
 .Lshared_resource_0871ecac_tiles:
-    .incbin "graphics/common/weather_rain/group_000.4bpp"
-    .incbin "graphics/common/weather_rain/group_001.4bpp"
-    .incbin "graphics/common/weather_rain/group_002.4bpp"
-    .incbin "graphics/common/weather_rain/group_003.4bpp"
+    .incbin "graphics/common/weather_rain/weather_rain_000.4bpp"
+    .incbin "graphics/common/weather_rain/weather_rain_001.4bpp"
+    .incbin "graphics/common/weather_rain/weather_rain_002.4bpp"
+    .incbin "graphics/common/weather_rain/weather_rain_003.4bpp"
 
 .Lshared_resource_0871ecac_tiles_end:
     .word (.Lshared_resource_0871ecac_palettes_end - .Lshared_resource_0871ecac_palettes) / 32
 .Lshared_resource_0871ecac_palettes:
-    .incbin "graphics/common/weather_rain/group_000.gbapal"
+    .incbin "graphics/common/weather_rain/weather_rain_000.gbapal"
 
 .Lshared_resource_0871ecac_palettes_end:
     .word (.Lshared_resource_0871ecac_sixth_end - .Lshared_resource_0871ecac_sixth) / 8

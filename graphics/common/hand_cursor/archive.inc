@@ -23,18 +23,18 @@
     .word (.Lui_hand_tiles_end - .Lui_hand_tiles) / 32
 .Lui_hand_tiles:
     .ifdef REGION_JP
-    .incbin "graphics/jp/hand_cursor/group_000.4bpp"
+    .incbin "graphics/jp/hand_cursor/hand_cursor.4bpp"
     .else
-    .incbin "graphics/us/hand_cursor/group_000.4bpp"
+    .incbin "graphics/us/hand_cursor/hand_cursor.4bpp"
     .endif
 .Lui_hand_tiles_end:
 
     .word (.Lui_hand_palettes_end - .Lui_hand_palettes) / 32
 .Lui_hand_palettes:
     .ifdef REGION_JP
-    .incbin "graphics/jp/hand_cursor/group_000.gbapal"
+    .incbin "graphics/jp/hand_cursor/hand_cursor.gbapal"
     .else
-    .incbin "graphics/us/hand_cursor/group_000.gbapal"
+    .incbin "graphics/us/hand_cursor/hand_cursor.gbapal"
     .endif
 .Lui_hand_palettes_end:
 

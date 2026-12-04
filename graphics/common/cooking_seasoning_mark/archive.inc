@@ -20,12 +20,12 @@
 .Lui_cooking_resource_archive_sprites_end:
     .word (.Lui_cooking_resource_archive_tiles_end - .Lui_cooking_resource_archive_tiles) / 32
 .Lui_cooking_resource_archive_tiles:
-    .incbin "graphics/common/cooking_seasoning_mark/tiles.4bpp"
+    .incbin "graphics/common/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp"
 
 .Lui_cooking_resource_archive_tiles_end:
     .word (.Lui_cooking_resource_archive_palettes_end - .Lui_cooking_resource_archive_palettes) / 32
 .Lui_cooking_resource_archive_palettes:
-    .incbin "graphics/common/cooking_seasoning_mark/palettes.gbapal"
+    .incbin "graphics/common/cooking_seasoning_mark/cooking_seasoning_mark_palettes.gbapal"
 
 .Lui_cooking_resource_archive_palettes_end:
     .word (.Lui_cooking_resource_archive_sixth_end - .Lui_cooking_resource_archive_sixth) / 8

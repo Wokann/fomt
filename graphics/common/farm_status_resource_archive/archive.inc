@@ -84,13 +84,13 @@
 .Lui_farm_status_resource_archive_sprites_end:
     .word (.Lui_farm_status_resource_archive_tiles_end - .Lui_farm_status_resource_archive_tiles) / 32
 .Lui_farm_status_resource_archive_tiles:
-    .incbin "graphics/common/farm_status_resource_archive/tiles_0.4bpp"
-    .incbin "graphics/common/farm_status_resource_archive/tiles_1.4bpp"
+    .incbin "graphics/common/farm_status_resource_archive/resource_archive_tiles_0.4bpp"
+    .incbin "graphics/common/farm_status_resource_archive/farm_status_resource_archive_tiles_1.4bpp"
 
 .Lui_farm_status_resource_archive_tiles_end:
     .word (.Lui_farm_status_resource_archive_palettes_end - .Lui_farm_status_resource_archive_palettes) / 32
 .Lui_farm_status_resource_archive_palettes:
-    .incbin "graphics/common/farm_status_resource_archive/palettes.gbapal"
+    .incbin "graphics/common/farm_status_resource_archive/farm_status_resource_archive_palettes.gbapal"
 
 .Lui_farm_status_resource_archive_palettes_end:
     .word (.Lui_farm_status_resource_archive_sixth_end - .Lui_farm_status_resource_archive_sixth) / 8

@@ -1425,16 +1425,18 @@
 .Lportraits_shared_sprites_end:
     .word (.Lportraits_shared_tiles_end - .Lportraits_shared_tiles) / 32
 .Lportraits_shared_tiles:
-    .incbin "graphics/common/dialogue_portraits/tiles.4bpp"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_tiles_00.4bpp"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_tiles_01.4bpp"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_tiles_02.4bpp"
 
     @ Table 5: 52 records, 32 bytes each.
 .Lportraits_shared_tiles_end:
     .word (.Lportraits_shared_palettes_end - .Lportraits_shared_palettes) / 32
 .Lportraits_shared_palettes:
-    .incbin "graphics/common/dialogue_portraits/palettes_00_15.gbapal"
-    .incbin "graphics/common/dialogue_portraits/palettes_16_31.gbapal"
-    .incbin "graphics/common/dialogue_portraits/palettes_32_47.gbapal"
-    .incbin "graphics/common/dialogue_portraits/palettes_48_51.gbapal"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_palettes_00_15.gbapal"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_palettes_16_31.gbapal"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_palettes_32_47.gbapal"
+    .incbin "graphics/common/dialogue_portraits/dialogue_portrait_palettes_48_51.gbapal"
 
     @ Table 6: 0 records, 8 bytes each.
 .Lportraits_shared_palettes_end:

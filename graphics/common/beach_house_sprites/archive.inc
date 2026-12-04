@@ -36,12 +36,12 @@
 .Lshared_resource_086f2fac_sprites_end:
     .word (.Lshared_resource_086f2fac_tiles_end - .Lshared_resource_086f2fac_tiles) / 32
 .Lshared_resource_086f2fac_tiles:
-    .incbin "graphics/common/beach_house_sprites/tiles.4bpp"
+    .incbin "graphics/common/beach_house_sprites/beach_house_sprites_tiles.4bpp"
 
 .Lshared_resource_086f2fac_tiles_end:
     .word (.Lshared_resource_086f2fac_palettes_end - .Lshared_resource_086f2fac_palettes) / 32
 .Lshared_resource_086f2fac_palettes:
-    .incbin "graphics/common/beach_house_sprites/palettes.gbapal"
+    .incbin "graphics/common/beach_house_sprites/beach_house_sprites_palettes.gbapal"
 
 .Lshared_resource_086f2fac_palettes_end:
     .word (.Lshared_resource_086f2fac_sixth_end - .Lshared_resource_086f2fac_sixth) / 8

@@ -32,12 +32,12 @@
 .Lshared_resource_08527094_sprites_end:
     .word (.Lshared_resource_08527094_tiles_end - .Lshared_resource_08527094_tiles) / 32
 .Lshared_resource_08527094_tiles:
-    .incbin "graphics/common/navigation_arrow/tiles.4bpp"
+    .incbin "graphics/common/navigation_arrow/navigation_arrow_tiles.4bpp"
 
 .Lshared_resource_08527094_tiles_end:
     .word (.Lshared_resource_08527094_palettes_end - .Lshared_resource_08527094_palettes) / 32
 .Lshared_resource_08527094_palettes:
-    .incbin "graphics/common/navigation_arrow/palettes.gbapal"
+    .incbin "graphics/common/navigation_arrow/navigation_arrow_palettes.gbapal"
 
 .Lshared_resource_08527094_palettes_end:
     .word (.Lshared_resource_08527094_sixth_end - .Lshared_resource_08527094_sixth) / 8

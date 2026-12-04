@@ -58,17 +58,29 @@ void ReadBmp(char *path, struct Image *image)
     image->width = width;
     image->height = height;
 
-    // The GBA tiles use the BMP's indexes as-is. Their display colors come from PAL files.
+    // An 8-bit authoring image can display one palette bank per 4bpp tile.
+    // The tile stores the low nibble; the game selects the palette at runtime.
+    bool banked = sourceDepth == 8 && image->bitDepth == 4;
     image->hasPalette = true;
     for (uint32_t y = 0; y < height; y++) {
         uint32_t bmpY = bottomUp ? height - 1 - y : y;
         const unsigned char *source = data + pixelsOffset + bmpY * bmpRowBytes;
+        uint32_t tileY = y & ~7u;
+        uint32_t bmpTileY = bottomUp ? height - 1 - tileY : tileY;
+        const unsigned char *tileTop = data + pixelsOffset + bmpTileY * bmpRowBytes;
         unsigned char *destination = image->pixels + y * tileRowBytes;
         for (uint32_t x = 0; x < width; x++) {
             size_t sourceBit = (size_t)x * sourceDepth;
             unsigned int index = (source[sourceBit / 8] >> (8 - sourceDepth - sourceBit % 8))
                 & ((1u << sourceDepth) - 1);
-            if (index >= colors || index >= 1u << image->bitDepth)
+            if (index >= colors)
+                FATAL_ERROR("\"%s\" uses an undefined BMP palette index.\n", path);
+            if (banked) {
+                if (index >> 4 != tileTop[x & ~7u] >> 4)
+                    FATAL_ERROR("\"%s\" mixes palette banks within tile (%u, %u).\n", path, x / 8, y / 8);
+                index &= 0xF;
+            }
+            if (index >= 1u << image->bitDepth)
                 FATAL_ERROR("\"%s\" has an out-of-range palette index for %dbpp.\n", path, image->bitDepth);
             size_t bit = (size_t)x * image->bitDepth;
             destination[bit / 8] |= index << (8 - image->bitDepth - bit % 8);

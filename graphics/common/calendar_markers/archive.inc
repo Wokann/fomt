@@ -31,12 +31,12 @@
 .Lshared_resource_087506e0_sprites_end:
     .word (.Lshared_resource_087506e0_tiles_end - .Lshared_resource_087506e0_tiles) / 32
 .Lshared_resource_087506e0_tiles:
-    .incbin "graphics/common/calendar_markers/tiles.4bpp"
+    .incbin "graphics/common/calendar_markers/calendar_markers_tiles.4bpp"
 
 .Lshared_resource_087506e0_tiles_end:
     .word (.Lshared_resource_087506e0_palettes_end - .Lshared_resource_087506e0_palettes) / 32
 .Lshared_resource_087506e0_palettes:
-    .incbin "graphics/common/calendar_markers/palettes.gbapal"
+    .incbin "graphics/common/calendar_markers/calendar_markers_palettes.gbapal"
 
 .Lshared_resource_087506e0_palettes_end:
     .word (.Lshared_resource_087506e0_sixth_end - .Lshared_resource_087506e0_sixth) / 8

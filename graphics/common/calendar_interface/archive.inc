@@ -60,7 +60,7 @@
 .Lregional_resource_0874f34c_sprites_end:
     .word (.Lregional_resource_0874f34c_tiles_end - .Lregional_resource_0874f34c_tiles) / 32
 .Lregional_resource_0874f34c_tiles:
-    .incbin "graphics/jp/calendar_interface/tiles.4bpp"
+    .incbin "graphics/jp/calendar_interface/calendar_interface_tiles.4bpp"
     .else
     .ifdef REGION_DE
     @ de: descriptor, OAM, and native tile tables
@@ -102,7 +102,7 @@
 .Lregional_resource_0874f34c_sprites_end:
     .word (.Lregional_resource_0874f34c_tiles_end - .Lregional_resource_0874f34c_tiles) / 32
 .Lregional_resource_0874f34c_tiles:
-    .incbin "graphics/de/calendar_interface/tiles.4bpp"
+    .incbin "graphics/de/calendar_interface/calendar_interface_tiles.4bpp"
     .else
     @ us_eu: descriptor, OAM, and native tile tables
 .Lregional_resource_0874f34c_selections_end:
@@ -145,7 +145,7 @@
 .Lregional_resource_0874f34c_sprites_end:
     .word (.Lregional_resource_0874f34c_tiles_end - .Lregional_resource_0874f34c_tiles) / 32
 .Lregional_resource_0874f34c_tiles:
-    .incbin "graphics/us/calendar_interface/tiles.4bpp"
+    .incbin "graphics/us/calendar_interface/calendar_interface_tiles.4bpp"
     .endif
     .endif
 
@@ -153,7 +153,7 @@
 .Lregional_resource_0874f34c_tiles_end:
     .word (.Lregional_resource_0874f34c_palettes_end - .Lregional_resource_0874f34c_palettes) / 32
 .Lregional_resource_0874f34c_palettes:
-    .incbin "graphics/common/calendar_interface/palettes.gbapal"
+    .incbin "graphics/common/calendar_interface/calendar_interface_palettes.gbapal"
 .Lregional_resource_0874f34c_palettes_end:
     .word (.Lregional_resource_0874f34c_sixth_end - .Lregional_resource_0874f34c_sixth) / 8
 .Lregional_resource_0874f34c_sixth:

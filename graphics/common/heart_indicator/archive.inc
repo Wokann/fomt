@@ -73,12 +73,12 @@
 .Lshared_resource_08728320_sprites_end:
     .word (.Lshared_resource_08728320_tiles_end - .Lshared_resource_08728320_tiles) / 32
 .Lshared_resource_08728320_tiles:
-    .incbin "graphics/common/heart_indicator/tiles.4bpp"
+    .incbin "graphics/common/heart_indicator/heart_indicator_tiles.4bpp"
 
 .Lshared_resource_08728320_tiles_end:
     .word (.Lshared_resource_08728320_palettes_end - .Lshared_resource_08728320_palettes) / 32
 .Lshared_resource_08728320_palettes:
-    .incbin "graphics/common/heart_indicator/palettes.gbapal"
+    .incbin "graphics/common/heart_indicator/heart_indicator_palettes.gbapal"
 
 .Lshared_resource_08728320_palettes_end:
     .word (.Lshared_resource_08728320_sixth_end - .Lshared_resource_08728320_sixth) / 8

@@ -37,12 +37,12 @@
 .Lshared_resource_0873ed1c_sprites_end:
     .word (.Lshared_resource_0873ed1c_tiles_end - .Lshared_resource_0873ed1c_tiles) / 32
 .Lshared_resource_0873ed1c_tiles:
-    .incbin "graphics/common/dust_puff/tiles.4bpp"
+    .incbin "graphics/common/dust_puff/dust_puff_tiles.4bpp"
 
 .Lshared_resource_0873ed1c_tiles_end:
     .word (.Lshared_resource_0873ed1c_palettes_end - .Lshared_resource_0873ed1c_palettes) / 32
 .Lshared_resource_0873ed1c_palettes:
-    .incbin "graphics/common/dust_puff/palettes.gbapal"
+    .incbin "graphics/common/dust_puff/dust_puff_palettes.gbapal"
 
 .Lshared_resource_0873ed1c_palettes_end:
     .word (.Lshared_resource_0873ed1c_sixth_end - .Lshared_resource_0873ed1c_sixth) / 8

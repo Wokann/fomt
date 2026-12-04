@@ -143,14 +143,16 @@
 
     .word (.Llarge_resource_archive_tiles_end - .Llarge_resource_archive_tiles) / 32
 .Llarge_resource_archive_tiles:
-    .incbin "graphics/common/television/tiles.4bpp"
+    .incbin "graphics/common/television/television_program_tiles_00.4bpp"
+    .incbin "graphics/common/television/television_program_tiles_01.4bpp"
+    .incbin "graphics/common/television/television_program_tiles_02.4bpp"
 .Llarge_resource_archive_tiles_end:
 
     .word (.Llarge_resource_archive_palettes_end - .Llarge_resource_archive_palettes) / 32
 .Llarge_resource_archive_palettes:
-    .incbin "graphics/common/television/palettes_00_15.gbapal"
-    .incbin "graphics/common/television/palettes_16_31.gbapal"
-    .incbin "graphics/common/television/palettes_32_45.gbapal"
+    .incbin "graphics/common/television/television_program_palettes_00_15.gbapal"
+    .incbin "graphics/common/television/television_program_palettes_16_31.gbapal"
+    .incbin "graphics/common/television/television_program_palettes_32_45.gbapal"
 .Llarge_resource_archive_palettes_end:
 
     .word (.Llarge_resource_archive_sixth_end - .Llarge_resource_archive_sixth) / 8

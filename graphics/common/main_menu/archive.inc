@@ -31,19 +31,19 @@
 .Lui_menu_resource_archive_sprites_end:
     .word (.Lui_menu_resource_archive_tiles_end - .Lui_menu_resource_archive_tiles) / 32
 .Lui_menu_resource_archive_tiles:
-    .incbin "graphics/common/main_menu/group_000.4bpp"
-    .incbin "graphics/common/main_menu/group_001.4bpp"
-    .incbin "graphics/common/main_menu/group_002.4bpp"
-    .incbin "graphics/common/main_menu/group_003.4bpp"
-    .incbin "graphics/common/main_menu/group_004.4bpp"
-    .incbin "graphics/common/main_menu/group_005.4bpp"
-    .incbin "graphics/common/main_menu/group_006.4bpp"
-    .incbin "graphics/common/main_menu/group_007.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_000.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_001.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_002.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_003.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_004.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_005.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_006.4bpp"
+    .incbin "graphics/common/main_menu/main_menu_007.4bpp"
 
 .Lui_menu_resource_archive_tiles_end:
     .word (.Lui_menu_resource_archive_palettes_end - .Lui_menu_resource_archive_palettes) / 32
 .Lui_menu_resource_archive_palettes:
-    .incbin "graphics/common/main_menu/group_000.gbapal"
+    .incbin "graphics/common/main_menu/main_menu_000.gbapal"
 
 .Lui_menu_resource_archive_palettes_end:
     .word (.Lui_menu_resource_archive_sixth_end - .Lui_menu_resource_archive_sixth) / 8

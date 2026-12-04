@@ -22,12 +22,12 @@
 .Lshared_resource_087536e4_sprites_end:
     .word (.Lshared_resource_087536e4_tiles_end - .Lshared_resource_087536e4_tiles) / 32
 .Lshared_resource_087536e4_tiles:
-    .incbin "graphics/common/shop_quantity_arrow/tiles.4bpp"
+    .incbin "graphics/common/shop_quantity_arrow/shop_quantity_arrow_tiles.4bpp"
 
 .Lshared_resource_087536e4_tiles_end:
     .word (.Lshared_resource_087536e4_palettes_end - .Lshared_resource_087536e4_palettes) / 32
 .Lshared_resource_087536e4_palettes:
-    .incbin "graphics/common/shop_quantity_arrow/palettes.gbapal"
+    .incbin "graphics/common/shop_quantity_arrow/shop_quantity_arrow_palettes.gbapal"
 
 .Lshared_resource_087536e4_palettes_end:
     .word (.Lshared_resource_087536e4_sixth_end - .Lshared_resource_087536e4_sixth) / 8

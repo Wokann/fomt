@@ -35,12 +35,12 @@
 .Lsmall_companion_archive_sprites_end:
     .word (.Lsmall_companion_archive_tiles_end - .Lsmall_companion_archive_tiles) / 32
 .Lsmall_companion_archive_tiles:
-    .incbin "graphics/common/town_map_sprites/tiles.4bpp"
+    .incbin "graphics/common/town_map_sprites/town_map_sprites_tiles.4bpp"
 
 .Lsmall_companion_archive_tiles_end:
     .word (.Lsmall_companion_archive_palettes_end - .Lsmall_companion_archive_palettes) / 32
 .Lsmall_companion_archive_palettes:
-    .incbin "graphics/common/town_map_sprites/palettes.gbapal"
+    .incbin "graphics/common/town_map_sprites/town_map_sprites_palettes.gbapal"
 
 .Lsmall_companion_archive_palettes_end:
     .word (.Lsmall_companion_archive_sixth_end - .Lsmall_companion_archive_sixth) / 8

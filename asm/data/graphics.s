@@ -30,10 +30,10 @@ gFarmMapDoghouseStyleTiles:
     .hword (.Lfarm_map_doghouse_style_frame_1 - .Lfarm_map_doghouse_style_frame_0) / 32
     .hword (.Lfarm_map_doghouse_style_frames_end - .Lfarm_map_doghouse_style_frame_0) / (.Lfarm_map_doghouse_style_frame_1 - .Lfarm_map_doghouse_style_frame_0)
 .Lfarm_map_doghouse_style_frame_0:
-    .incbin "graphics/common/farm_status_exterior_styles_doghouse/style_00.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_doghouse/doghouse_style_00.4bpp"
 .Lfarm_map_doghouse_style_frame_1:
-    .incbin "graphics/common/farm_status_exterior_styles_doghouse/style_01.4bpp"
-    .incbin "graphics/common/farm_status_exterior_styles_doghouse/style_02.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_doghouse/doghouse_style_01.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_doghouse/doghouse_style_02.4bpp"
 .Lfarm_map_doghouse_style_frames_end:
 
     @ Farm Status preview tilemap labels.  Every table entry selects one raw
@@ -49,10 +49,10 @@ gFarmMapMailboxStyleTiles:
     .hword (.L08529BA8_frame_1 - .L08529BA8_frame_0) / 32
     .hword (.L08529BA8_frames_end - .L08529BA8_frame_0) / (.L08529BA8_frame_1 - .L08529BA8_frame_0)
 .L08529BA8_frame_0:
-    .incbin "graphics/common/farm_status_exterior_styles_mailbox/style_00.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_mailbox/mailbox_style_00.4bpp"
 .L08529BA8_frame_1:
-    .incbin "graphics/common/farm_status_exterior_styles_mailbox/style_01.4bpp"
-    .incbin "graphics/common/farm_status_exterior_styles_mailbox/style_02.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_mailbox/mailbox_style_01.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_mailbox/mailbox_style_02.4bpp"
 .L08529BA8_frames_end:
     .global gFarmMapHouseLevel2PrimaryTilemap
 gFarmMapHouseLevel2PrimaryTilemap:
@@ -68,10 +68,10 @@ gFarmMapWindowStyleTiles:
     .hword (.L08529DA4_frame_1 - .L08529DA4_frame_0) / 32
     .hword (.L08529DA4_frames_end - .L08529DA4_frame_0) / (.L08529DA4_frame_1 - .L08529DA4_frame_0)
 .L08529DA4_frame_0:
-    .incbin "graphics/common/farm_status_exterior_styles_window/style_00.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_window/window_style_00.4bpp"
 .L08529DA4_frame_1:
-    .incbin "graphics/common/farm_status_exterior_styles_window/style_01.4bpp"
-    .incbin "graphics/common/farm_status_exterior_styles_window/style_02.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_window/window_style_01.4bpp"
+    .incbin "graphics/common/farm_status_exterior_styles_window/window_style_02.4bpp"
 .L08529DA4_frames_end:
     .global gFarmMapBarnLevel1PrimaryTilemap
 gFarmMapBarnLevel1PrimaryTilemap:
@@ -91,7 +91,7 @@ gFarmMapWinterBg1TilemapLz:
     .incbin "graphics/common/farm_status_secondary_tilemaps/secondary_05.map.lz"
     .global gFarmMapWinterBackgroundTilesLz
 gFarmMapWinterBackgroundTilesLz:
-    .incbin "graphics/common/farm_status_winter/winter_tiles.4bpp.lz"
+    .incbin "graphics/common/farm_status_winter/farm_map_winter_tiles.4bpp.lz"
     .global gFarmMapWinterBackgroundPalette
 gFarmMapWinterBackgroundPalette:
     .incbin "graphics/common/farm_status_winter/background.gbapal"
@@ -100,10 +100,10 @@ gFarmMapWinterDoghouseStyleTiles:
     .hword (.L0852CC40_frame_1 - .L0852CC40_frame_0) / 32
     .hword (.L0852CC40_frames_end - .L0852CC40_frame_0) / (.L0852CC40_frame_1 - .L0852CC40_frame_0)
 .L0852CC40_frame_0:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/style_00.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/doghouse_style_00.4bpp"
 .L0852CC40_frame_1:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/style_01.4bpp"
-    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/style_02.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/doghouse_style_01.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_doghouse/doghouse_style_02.4bpp"
 .L0852CC40_frames_end:
     .global gFarmMapCoopLevel1AlternateTilemap
 gFarmMapCoopLevel1AlternateTilemap:
@@ -116,10 +116,10 @@ gFarmMapWinterMailboxStyleTiles:
     .hword (.L0852CE54_frame_1 - .L0852CE54_frame_0) / 32
     .hword (.L0852CE54_frames_end - .L0852CE54_frame_0) / (.L0852CE54_frame_1 - .L0852CE54_frame_0)
 .L0852CE54_frame_0:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/style_00.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/mailbox_style_00.4bpp"
 .L0852CE54_frame_1:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/style_01.4bpp"
-    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/style_02.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/mailbox_style_01.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_mailbox/mailbox_style_02.4bpp"
 .L0852CE54_frames_end:
     .global gFarmMapHouseLevel2AlternateTilemap
 gFarmMapHouseLevel2AlternateTilemap:
@@ -135,10 +135,10 @@ gFarmMapWinterWindowStyleTiles:
     .hword (.L0852D050_frame_1 - .L0852D050_frame_0) / 32
     .hword (.L0852D050_frames_end - .L0852D050_frame_0) / (.L0852D050_frame_1 - .L0852D050_frame_0)
 .L0852D050_frame_0:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_window/style_00.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_window/window_style_00.4bpp"
 .L0852D050_frame_1:
-    .incbin "graphics/common/farm_status_winter_exterior_styles_window/style_01.4bpp"
-    .incbin "graphics/common/farm_status_winter_exterior_styles_window/style_02.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_window/window_style_01.4bpp"
+    .incbin "graphics/common/farm_status_winter_exterior_styles_window/window_style_02.4bpp"
 .L0852D050_frames_end:
     .global gFarmMapBarnLevel1AlternateTilemap
 gFarmMapBarnLevel1AlternateTilemap:
@@ -165,130 +165,130 @@ gCommonIndexedResourceArchive:
 	@ Direct DE gMapData resource labels recovered from the matched pointer table.
 	.global gMapMothersHillMiddleTilesLz
 gMapMothersHillMiddleTilesLz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz"
 	.global gMapMothersHillMiddleDayPaletteLz
 gMapMothersHillMiddleDayPaletteLz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz"
 	.global gMapMothersHillMiddleTilemapLayer0Lz
 gMapMothersHillMiddleTilemapLayer0Lz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_3.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_layer_0.map.lz"
 	.global gMapMothersHillMiddleTilemapLayer1Lz
 gMapMothersHillMiddleTilemapLayer1Lz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_4.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_layer_1.map.lz"
 	.global gMapMothersHillMiddleTilemapLayer2Lz
 gMapMothersHillMiddleTilemapLayer2Lz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_5.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_layer_2.map.lz"
 	.global gMapMothersHillMiddleNightPaletteLz
 gMapMothersHillMiddleNightPaletteLz:
-	.incbin "graphics/common/map/mothers_hill_middle/layer_2.gbapal.lz"
+	.incbin "graphics/common/map/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz"
 	.global gMapMothersHillMiddleWinterTilesLz
 gMapMothersHillMiddleWinterTilesLz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz"
 	.global gMapMothersHillMiddleWinterDayPaletteLz
 gMapMothersHillMiddleWinterDayPaletteLz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz"
 	.global gMapMothersHillMiddleWinterTilemapLayer0Lz
 gMapMothersHillMiddleWinterTilemapLayer0Lz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_3.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_0.map.lz"
 	.global gMapMothersHillMiddleWinterTilemapLayer1Lz
 gMapMothersHillMiddleWinterTilemapLayer1Lz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_4.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_1.map.lz"
 	.global gMapMothersHillMiddleWinterTilemapLayer2Lz
 gMapMothersHillMiddleWinterTilemapLayer2Lz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_5.map.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_2.map.lz"
 	.global gMapMothersHillMiddleWinterNightPaletteLz
 gMapMothersHillMiddleWinterNightPaletteLz:
-	.incbin "graphics/common/map/mothers_hill_middle_winter/layer_2.gbapal.lz"
+	.incbin "graphics/common/map/mothers_hill_middle_winter/mothers_hill_middle_winter_night_palette.gbapal.lz"
 	.global gMapHorseStableTilemapLayer0Lz
 gMapHorseStableTilemapLayer0Lz:
-	.incbin "graphics/common/map/horse_stable/layer_3.map.lz"
+	.incbin "graphics/common/map/horse_stable/horse_stable_layer_0.map.lz"
 	.global gMapHorseStableTilemapLayer1Lz
 gMapHorseStableTilemapLayer1Lz:
-	.incbin "graphics/common/map/horse_stable/layer_4.map.lz"
+	.incbin "graphics/common/map/horse_stable/horse_stable_layer_1.map.lz"
 	.global gMapHorseStableTilemapLayer2Lz
 gMapHorseStableTilemapLayer2Lz:
-	.incbin "graphics/common/map/horse_stable/layer_5.map.lz"
+	.incbin "graphics/common/map/horse_stable/horse_stable_layer_2.map.lz"
 	.global gMapMineralBeachTilesLz
 gMapMineralBeachTilesLz:
-	.incbin "graphics/common/map/mineral_beach/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_tiles.4bpp.lz"
 	.global gMapMineralBeachDayPaletteLz
 gMapMineralBeachDayPaletteLz:
-	.incbin "graphics/common/map/mineral_beach/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_day_palette.gbapal.lz"
 	.global gMapMineralBeachTilemapLayer0Lz
 gMapMineralBeachTilemapLayer0Lz:
-	.incbin "graphics/common/map/mineral_beach/layer_3.map.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_layer_0.map.lz"
 	.global gMapMineralBeachTilemapLayer1Lz
 gMapMineralBeachTilemapLayer1Lz:
-	.incbin "graphics/common/map/mineral_beach/layer_4.map.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_layer_1.map.lz"
 	.global gMapMineralBeachTilemapLayer2Lz
 gMapMineralBeachTilemapLayer2Lz:
-	.incbin "graphics/common/map/mineral_beach/layer_5.map.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_layer_2.map.lz"
 	.global gMapMineralBeachNightPaletteLz
 gMapMineralBeachNightPaletteLz:
-	.incbin "graphics/common/map/mineral_beach/layer_2.gbapal.lz"
+	.incbin "graphics/common/map/mineral_beach/mineral_beach_night_palette.gbapal.lz"
 	.global gMapMineralBeachWinterTilesLz
 gMapMineralBeachWinterTilesLz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz"
 	.global gMapMineralBeachWinterDayPaletteLz
 gMapMineralBeachWinterDayPaletteLz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_day_palette.gbapal.lz"
 	.global gMapMineralBeachWinterTilemapLayer0Lz
 gMapMineralBeachWinterTilemapLayer0Lz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_3.map.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_layer_0.map.lz"
 	.global gMapMineralBeachWinterTilemapLayer1Lz
 gMapMineralBeachWinterTilemapLayer1Lz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_4.map.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_layer_1.map.lz"
 	.global gMapMineralBeachWinterTilemapLayer2Lz
 gMapMineralBeachWinterTilemapLayer2Lz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_5.map.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_layer_2.map.lz"
 	.global gMapMineralBeachWinterNightPaletteLz
 gMapMineralBeachWinterNightPaletteLz:
-	.incbin "graphics/common/map/mineral_beach_winter/layer_2.gbapal.lz"
+	.incbin "graphics/common/map/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz"
 	.global gMapFarmAnimalBuildingsAndMineEntranceTilesLz
 gMapFarmAnimalBuildingsAndMineEntranceTilesLz:
-	.incbin "graphics/common/map/chicken_coop/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/chicken_coop/farm_animal_buildings_and_mine_entrance_tiles.4bpp.lz"
 	.global gMapFarmAnimalBuildingsAndMineEntrancePaletteLz
 gMapFarmAnimalBuildingsAndMineEntrancePaletteLz:
-	.incbin "graphics/common/map/chicken_coop/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/chicken_coop/farm_animal_buildings_and_mine_entrance_palette.gbapal.lz"
 	.global gMapPoultryFarmHouse1FTilemapLayer0Lz
 gMapPoultryFarmHouse1FTilemapLayer0Lz:
-	.incbin "graphics/common/map/poultry_farm_house_1f/layer_3.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_1f/poultry_farm_house_1f_layer_0.map.lz"
 	.global gMapPoultryFarmHouse1FTilemapLayer1Lz
 gMapPoultryFarmHouse1FTilemapLayer1Lz:
-	.incbin "graphics/common/map/poultry_farm_house_1f/layer_4.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_1f/poultry_farm_house_1f_layer_1.map.lz"
 	.global gMapPoultryFarmHouse1FTilemapLayer2Lz
 gMapPoultryFarmHouse1FTilemapLayer2Lz:
-	.incbin "graphics/common/map/poultry_farm_house_1f/layer_5.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_1f/poultry_farm_house_1f_layer_2.map.lz"
 	.global gMapPoultryFarmHouse2FTilemapLayer0Lz
 gMapPoultryFarmHouse2FTilemapLayer0Lz:
-	.incbin "graphics/common/map/poultry_farm_house_2f/layer_3.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_2f/poultry_farm_house_2f_layer_0.map.lz"
 	.global gMapPoultryFarmHouse2FTilemapLayer1Lz
 gMapPoultryFarmHouse2FTilemapLayer1Lz:
-	.incbin "graphics/common/map/poultry_farm_house_2f/layer_4.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_2f/poultry_farm_house_2f_layer_1.map.lz"
 	.global gMapPoultryFarmHouse2FTilemapLayer2Lz
 gMapPoultryFarmHouse2FTilemapLayer2Lz:
-	.incbin "graphics/common/map/poultry_farm_house_2f/layer_5.map.lz"
+	.incbin "graphics/common/map/poultry_farm_house_2f/poultry_farm_house_2f_layer_2.map.lz"
 	.global gMapPoultryFarmHouseTilesLz
 gMapPoultryFarmHouseTilesLz:
-	.incbin "graphics/common/map/poultry_farm_house_1f/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz"
 	.global gMapPoultryFarmHousePaletteLz
 gMapPoultryFarmHousePaletteLz:
-	.incbin "graphics/common/map/poultry_farm_house_1f/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/poultry_farm_house_1f/poultry_farm_house_palette.gbapal.lz"
 	.global gMapChurchTilemapLayer0Lz
 gMapChurchTilemapLayer0Lz:
-	.incbin "graphics/common/map/church/layer_3.map.lz"
+	.incbin "graphics/common/map/church/church_layer_0.map.lz"
 	.global gMapChurchTilemapLayer1Lz
 gMapChurchTilemapLayer1Lz:
-	.incbin "graphics/common/map/church/layer_4.map.lz"
+	.incbin "graphics/common/map/church/church_layer_1.map.lz"
 	.global gMapChurchTilemapLayer2Lz
 gMapChurchTilemapLayer2Lz:
-	.incbin "graphics/common/map/church/layer_5.map.lz"
+	.incbin "graphics/common/map/church/church_layer_2.map.lz"
 	.global gMapCottagesTilesLz
 gMapCottagesTilesLz:
-	.incbin "graphics/common/map/mountain_cottage/layer_0.4bpp.lz"
+	.incbin "graphics/common/map/mountain_cottage/cottages_tiles.4bpp.lz"
 	.global gMapCottagesPaletteLz
 gMapCottagesPaletteLz:
-	.incbin "graphics/common/map/mountain_cottage/layer_1.gbapal.lz"
+	.incbin "graphics/common/map/mountain_cottage/cottages_palette.gbapal.lz"
     .else
     .include "data/maps/graphics.inc"
     .endif
@@ -414,361 +414,361 @@ gFieldPlotTurnipRenderVariants:
     .hword 0xF375, 0xF376
     .global gMapZackHouseTilemapLayer0Lz
 gMapZackHouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/zack_house/layer_3.map.lz"
+    .incbin "graphics/common/map/zack_house/zack_house_layer_0.map.lz"
     .global gMapZackHouseTilemapLayer1Lz
 gMapZackHouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/zack_house/layer_4.map.lz"
+    .incbin "graphics/common/map/zack_house/zack_house_layer_1.map.lz"
     .global gMapZackHouseTilemapLayer2Lz
 gMapZackHouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/zack_house/layer_5.map.lz"
+    .incbin "graphics/common/map/zack_house/zack_house_layer_2.map.lz"
     .global gMapFarmAndTutorialTilesLz
 gMapFarmAndTutorialTilesLz:
-    .incbin "graphics/common/map/farm/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/farm/farm_and_tutorial_tiles.4bpp.lz"
     .global gMapFarmDayAndTutorialPaletteLz
 gMapFarmDayAndTutorialPaletteLz:
-    .incbin "graphics/common/map/farm/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/farm/farm_day_and_tutorial_palette.gbapal.lz"
     .global gMapFarmTilemapLayer0Lz
 gMapFarmTilemapLayer0Lz:
-    .incbin "graphics/common/map/farm/layer_3.map.lz"
+    .incbin "graphics/common/map/farm/farm_layer_0.map.lz"
     .global gMapFarmTilemapLayer1Lz
 gMapFarmTilemapLayer1Lz:
-    .incbin "graphics/common/map/farm/layer_4.map.lz"
+    .incbin "graphics/common/map/farm/farm_layer_1.map.lz"
     .global gMapFarmTilemapLayer2Lz
 gMapFarmTilemapLayer2Lz:
-    .incbin "graphics/common/map/farm/layer_5.map.lz"
+    .incbin "graphics/common/map/farm/farm_layer_2.map.lz"
     .global gMapFarmNightPaletteLz
 gMapFarmNightPaletteLz:
-    .incbin "graphics/common/map/farm/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/farm/farm_night_palette.gbapal.lz"
     .global gMapFarmWinterTilesLz
 gMapFarmWinterTilesLz:
-    .incbin "graphics/common/map/farm_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_tiles.4bpp.lz"
     .global gMapFarmWinterDayPaletteLz
 gMapFarmWinterDayPaletteLz:
-    .incbin "graphics/common/map/farm_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_day_palette.gbapal.lz"
     .global gMapFarmWinterTilemapLayer0Lz
 gMapFarmWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/farm_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_layer_0.map.lz"
     .global gMapFarmWinterTilemapLayer1Lz
 gMapFarmWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/farm_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_layer_1.map.lz"
     .global gMapFarmWinterTilemapLayer2Lz
 gMapFarmWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/farm_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_layer_2.map.lz"
     .global gMapFarmWinterNightPaletteLz
 gMapFarmWinterNightPaletteLz:
-    .incbin "graphics/common/map/farm_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/farm_winter/farm_winter_night_palette.gbapal.lz"
     .global gMapBehindChurchAndForestTilesLz
 gMapBehindChurchAndForestTilesLz:
-    .incbin "graphics/common/map/behind_church/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_and_forest_tiles.4bpp.lz"
     .global gMapBehindChurchAndForestDayPaletteLz
 gMapBehindChurchAndForestDayPaletteLz:
-    .incbin "graphics/common/map/behind_church/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_and_forest_day_palette.gbapal.lz"
     .global gMapForestTilemapLayer0Lz
 gMapForestTilemapLayer0Lz:
-    .incbin "graphics/common/map/forest/layer_3.map.lz"
+    .incbin "graphics/common/map/forest/forest_layer_0.map.lz"
     .global gMapForestTilemapLayer1Lz
 gMapForestTilemapLayer1Lz:
-    .incbin "graphics/common/map/forest/layer_4.map.lz"
+    .incbin "graphics/common/map/forest/forest_layer_1.map.lz"
     .global gMapForestTilemapLayer2Lz
 gMapForestTilemapLayer2Lz:
-    .incbin "graphics/common/map/forest/layer_5.map.lz"
+    .incbin "graphics/common/map/forest/forest_layer_2.map.lz"
     .global gMapBehindChurchAndForestNightPaletteLz
 gMapBehindChurchAndForestNightPaletteLz:
-    .incbin "graphics/common/map/behind_church/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_and_forest_night_palette.gbapal.lz"
     .global gMapBehindChurchAndForestWinterTilesLz
 gMapBehindChurchAndForestWinterTilesLz:
-    .incbin "graphics/common/map/behind_church_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_and_forest_winter_tiles.4bpp.lz"
     .global gMapBehindChurchAndForestWinterDayPaletteLz
 gMapBehindChurchAndForestWinterDayPaletteLz:
-    .incbin "graphics/common/map/behind_church_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_and_forest_winter_day_palette.gbapal.lz"
     .global gMapForestWinterTilemapLayer0Lz
 gMapForestWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/forest_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/forest_winter/forest_winter_layer_0.map.lz"
     .global gMapForestWinterTilemapLayer1Lz
 gMapForestWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/forest_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/forest_winter/forest_winter_layer_1.map.lz"
     .global gMapForestWinterTilemapLayer2Lz
 gMapForestWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/forest_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/forest_winter/forest_winter_layer_2.map.lz"
     .global gMapBehindChurchAndForestWinterNightPaletteLz
 gMapBehindChurchAndForestWinterNightPaletteLz:
-    .incbin "graphics/common/map/behind_church_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_and_forest_winter_night_palette.gbapal.lz"
     .global gMapEllenHouseTilemapLayer0Lz
 gMapEllenHouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/ellen_house/layer_3.map.lz"
+    .incbin "graphics/common/map/ellen_house/ellen_house_layer_0.map.lz"
     .global gMapEllenHouseTilemapLayer1Lz
 gMapEllenHouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/ellen_house/layer_4.map.lz"
+    .incbin "graphics/common/map/ellen_house/ellen_house_layer_1.map.lz"
     .global gMapEllenHouseTilemapLayer2Lz
 gMapEllenHouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/ellen_house/layer_5.map.lz"
+    .incbin "graphics/common/map/ellen_house/ellen_house_layer_2.map.lz"
     .global gMapSupermarketBackRoomTilemapLayer0Lz
 gMapSupermarketBackRoomTilemapLayer0Lz:
-    .incbin "graphics/common/map/supermarket_back_room/layer_3.map.lz"
+    .incbin "graphics/common/map/supermarket_back_room/supermarket_back_room_layer_0.map.lz"
     .global gMapSupermarketBackRoomTilemapLayer1Lz
 gMapSupermarketBackRoomTilemapLayer1Lz:
-    .incbin "graphics/common/map/supermarket_back_room/layer_4.map.lz"
+    .incbin "graphics/common/map/supermarket_back_room/supermarket_back_room_layer_1.map.lz"
     .global gMapSupermarketBackRoomTilemapLayer2Lz
 gMapSupermarketBackRoomTilemapLayer2Lz:
-    .incbin "graphics/common/map/supermarket_back_room/layer_5.map.lz"
+    .incbin "graphics/common/map/supermarket_back_room/supermarket_back_room_layer_2.map.lz"
     .global gMapSupermarketTilesLz
 gMapSupermarketTilesLz:
-    .incbin "graphics/common/map/supermarket/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/supermarket/supermarket_tiles.4bpp.lz"
     .global gMapSupermarketPaletteLz
 gMapSupermarketPaletteLz:
-    .incbin "graphics/common/map/supermarket/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/supermarket/supermarket_palette.gbapal.lz"
     .global gMapSupermarketTilemapLayer0Lz
 gMapSupermarketTilemapLayer0Lz:
-    .incbin "graphics/common/map/supermarket/layer_3.map.lz"
+    .incbin "graphics/common/map/supermarket/supermarket_layer_0.map.lz"
     .global gMapSupermarketTilemapLayer1Lz
 gMapSupermarketTilemapLayer1Lz:
-    .incbin "graphics/common/map/supermarket/layer_4.map.lz"
+    .incbin "graphics/common/map/supermarket/supermarket_layer_1.map.lz"
     .global gMapSupermarketTilemapLayer2Lz
 gMapSupermarketTilemapLayer2Lz:
-    .incbin "graphics/common/map/supermarket/layer_5.map.lz"
+    .incbin "graphics/common/map/supermarket/supermarket_layer_2.map.lz"
     .global gMapChickenCoopUpgrade1TilemapLayer0Lz
 gMapChickenCoopUpgrade1TilemapLayer0Lz:
-    .incbin "graphics/common/map/chicken_coop_upgrade_1/layer_3.map.lz"
+    .incbin "graphics/common/map/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_0.map.lz"
     .global gMapChickenCoopUpgrade1TilemapLayer1Lz
 gMapChickenCoopUpgrade1TilemapLayer1Lz:
-    .incbin "graphics/common/map/chicken_coop_upgrade_1/layer_4.map.lz"
+    .incbin "graphics/common/map/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_1.map.lz"
     .global gMapChickenCoopUpgrade1TilemapLayer2Lz
 gMapChickenCoopUpgrade1TilemapLayer2Lz:
-    .incbin "graphics/common/map/chicken_coop_upgrade_1/layer_5.map.lz"
+    .incbin "graphics/common/map/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_2.map.lz"
     .global gMapChickenCoopTilemapLayer0Lz
 gMapChickenCoopTilemapLayer0Lz:
-    .incbin "graphics/common/map/chicken_coop/layer_3.map.lz"
+    .incbin "graphics/common/map/chicken_coop/chicken_coop_layer_0.map.lz"
     .global gMapChickenCoopTilemapLayer1Lz
 gMapChickenCoopTilemapLayer1Lz:
-    .incbin "graphics/common/map/chicken_coop/layer_4.map.lz"
+    .incbin "graphics/common/map/chicken_coop/chicken_coop_layer_1.map.lz"
     .global gMapChickenCoopTilemapLayer2Lz
 gMapChickenCoopTilemapLayer2Lz:
-    .incbin "graphics/common/map/chicken_coop/layer_5.map.lz"
+    .incbin "graphics/common/map/chicken_coop/chicken_coop_layer_2.map.lz"
     .global gMapMountainCottageTilemapLayer0Lz
 gMapMountainCottageTilemapLayer0Lz:
-    .incbin "graphics/common/map/mountain_cottage/layer_3.map.lz"
+    .incbin "graphics/common/map/mountain_cottage/mountain_cottage_layer_0.map.lz"
     .global gMapMountainCottageTilemapLayer1Lz
 gMapMountainCottageTilemapLayer1Lz:
-    .incbin "graphics/common/map/mountain_cottage/layer_4.map.lz"
+    .incbin "graphics/common/map/mountain_cottage/mountain_cottage_layer_1.map.lz"
     .global gMapMountainCottageTilemapLayer2Lz
 gMapMountainCottageTilemapLayer2Lz:
-    .incbin "graphics/common/map/mountain_cottage/layer_5.map.lz"
+    .incbin "graphics/common/map/mountain_cottage/mountain_cottage_layer_2.map.lz"
     .global gMapMineralClinic1FTilemapLayer0Lz
 gMapMineralClinic1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/mineral_clinic_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_1f/mineral_clinic_1f_layer_0.map.lz"
     .global gMapMineralClinic1FTilemapLayer1Lz
 gMapMineralClinic1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/mineral_clinic_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_1f/mineral_clinic_1f_layer_1.map.lz"
     .global gMapMineralClinic1FTilemapLayer2Lz
 gMapMineralClinic1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/mineral_clinic_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_1f/mineral_clinic_1f_layer_2.map.lz"
     .global gMapMineralClinic2FTilemapLayer0Lz
 gMapMineralClinic2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/mineral_clinic_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_2f/mineral_clinic_2f_layer_0.map.lz"
     .global gMapMineralClinic2FTilemapLayer1Lz
 gMapMineralClinic2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/mineral_clinic_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_2f/mineral_clinic_2f_layer_1.map.lz"
     .global gMapMineralClinic2FTilemapLayer2Lz
 gMapMineralClinic2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/mineral_clinic_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/mineral_clinic_2f/mineral_clinic_2f_layer_2.map.lz"
     .global gMapClinicAndChurchTilesLz
 gMapClinicAndChurchTilesLz:
-    .incbin "graphics/common/map/mineral_clinic_1f/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/mineral_clinic_1f/clinic_and_church_tiles.4bpp.lz"
     .global gMapClinicAndChurchPaletteLz
 gMapClinicAndChurchPaletteLz:
-    .incbin "graphics/common/map/mineral_clinic_1f/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/mineral_clinic_1f/clinic_and_church_palette.gbapal.lz"
     .global gMapInn1FTilemapLayer0Lz
 gMapInn1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/inn_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/inn_1f/inn_1f_layer_0.map.lz"
     .global gMapInn1FTilemapLayer1Lz
 gMapInn1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/inn_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/inn_1f/inn_1f_layer_1.map.lz"
     .global gMapInn1FTilemapLayer2Lz
 gMapInn1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/inn_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/inn_1f/inn_1f_layer_2.map.lz"
     .global gMapInnBackRoomTilemapLayer0Lz
 gMapInnBackRoomTilemapLayer0Lz:
-    .incbin "graphics/common/map/inn_back_room/layer_3.map.lz"
+    .incbin "graphics/common/map/inn_back_room/inn_back_room_layer_0.map.lz"
     .global gMapInnBackRoomTilemapLayer1Lz
 gMapInnBackRoomTilemapLayer1Lz:
-    .incbin "graphics/common/map/inn_back_room/layer_4.map.lz"
+    .incbin "graphics/common/map/inn_back_room/inn_back_room_layer_1.map.lz"
     .global gMapInnBackRoomTilemapLayer2Lz
 gMapInnBackRoomTilemapLayer2Lz:
-    .incbin "graphics/common/map/inn_back_room/layer_5.map.lz"
+    .incbin "graphics/common/map/inn_back_room/inn_back_room_layer_2.map.lz"
     .global gMapInn2FTilemapLayer0Lz
 gMapInn2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/inn_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/inn_2f/inn_2f_layer_0.map.lz"
     .global gMapInn2FTilemapLayer1Lz
 gMapInn2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/inn_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/inn_2f/inn_2f_layer_1.map.lz"
     .global gMapInn2FTilemapLayer2Lz
 gMapInn2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/inn_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/inn_2f/inn_2f_layer_2.map.lz"
     .global gMapInnTilesLz
 gMapInnTilesLz:
-    .incbin "graphics/common/map/inn_1f/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/inn_1f/inn_tiles.4bpp.lz"
     .global gMapInnPaletteLz
 gMapInnPaletteLz:
-    .incbin "graphics/common/map/inn_1f/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/inn_1f/inn_palette.gbapal.lz"
     .global gMapMayorAndEllenHousesTilesLz
 gMapMayorAndEllenHousesTilesLz:
-    .incbin "graphics/common/map/mayor_house/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/mayor_house/mayor_and_ellen_houses_tiles.4bpp.lz"
     .global gMapMayorAndEllenHousesPaletteLz
 gMapMayorAndEllenHousesPaletteLz:
-    .incbin "graphics/common/map/mayor_house/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/mayor_house/mayor_and_ellen_houses_palette.gbapal.lz"
     .global gMapBasilHouse1FTilemapLayer0Lz
 gMapBasilHouse1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/basil_house_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/basil_house_1f/basil_house_1f_layer_0.map.lz"
     .global gMapBasilHouse1FTilemapLayer1Lz
 gMapBasilHouse1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/basil_house_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/basil_house_1f/basil_house_1f_layer_1.map.lz"
     .global gMapBasilHouse1FTilemapLayer2Lz
 gMapBasilHouse1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/basil_house_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/basil_house_1f/basil_house_1f_layer_2.map.lz"
     .global gMapBasilHouse2FTilemapLayer0Lz
 gMapBasilHouse2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/basil_house_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/basil_house_2f/basil_house_2f_layer_0.map.lz"
     .global gMapBasilHouse2FTilemapLayer1Lz
 gMapBasilHouse2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/basil_house_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/basil_house_2f/basil_house_2f_layer_1.map.lz"
     .global gMapBasilHouse2FTilemapLayer2Lz
 gMapBasilHouse2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/basil_house_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/basil_house_2f/basil_house_2f_layer_2.map.lz"
     .global gMapLibrary1FTilemapLayer0Lz
 gMapLibrary1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/library_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/library_1f/library_1f_layer_0.map.lz"
     .global gMapLibrary1FTilemapLayer1Lz
 gMapLibrary1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/library_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/library_1f/library_1f_layer_1.map.lz"
     .global gMapLibrary1FTilemapLayer2Lz
 gMapLibrary1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/library_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/library_1f/library_1f_layer_2.map.lz"
     .global gMapLibrary2FTilemapLayer0Lz
 gMapLibrary2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/library_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/library_2f/library_2f_layer_0.map.lz"
     .global gMapLibrary2FTilemapLayer1Lz
 gMapLibrary2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/library_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/library_2f/library_2f_layer_1.map.lz"
     .global gMapLibrary2FTilemapLayer2Lz
 gMapLibrary2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/library_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/library_2f/library_2f_layer_2.map.lz"
     .global gMapLibraryAndBasilHouseTilesLz
 gMapLibraryAndBasilHouseTilesLz:
-    .incbin "graphics/common/map/library_1f/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/library_1f/library_and_basil_house_tiles.4bpp.lz"
     .global gMapLibraryAndBasilHousePaletteLz
 gMapLibraryAndBasilHousePaletteLz:
-    .incbin "graphics/common/map/library_1f/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/library_1f/library_and_basil_house_palette.gbapal.lz"
     .global gMapHarvestSpritesHutTilesLz
 gMapHarvestSpritesHutTilesLz:
-    .incbin "graphics/common/map/harvest_sprites_hut/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/harvest_sprites_hut/harvest_sprites_hut_tiles.4bpp.lz"
     .global gMapHarvestSpritesHutPaletteLz
 gMapHarvestSpritesHutPaletteLz:
-    .incbin "graphics/common/map/harvest_sprites_hut/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/harvest_sprites_hut/harvest_sprites_hut_palette.gbapal.lz"
     .global gMapHarvestSpritesHutTilemapLayer0Lz
 gMapHarvestSpritesHutTilemapLayer0Lz:
-    .incbin "graphics/common/map/harvest_sprites_hut/layer_3.map.lz"
+    .incbin "graphics/common/map/harvest_sprites_hut/harvest_sprites_hut_layer_0.map.lz"
     .global gMapHarvestSpritesHutTilemapLayer1Lz
 gMapHarvestSpritesHutTilemapLayer1Lz:
-    .incbin "graphics/common/map/harvest_sprites_hut/layer_4.map.lz"
+    .incbin "graphics/common/map/harvest_sprites_hut/harvest_sprites_hut_layer_1.map.lz"
     .global gMapHarvestSpritesHutTilemapLayer2Lz
 gMapHarvestSpritesHutTilemapLayer2Lz:
-    .incbin "graphics/common/map/harvest_sprites_hut/layer_5.map.lz"
+    .incbin "graphics/common/map/harvest_sprites_hut/harvest_sprites_hut_layer_2.map.lz"
     .global gMapMayorHouseTilemapLayer0Lz
 gMapMayorHouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/mayor_house/layer_3.map.lz"
+    .incbin "graphics/common/map/mayor_house/mayor_house_layer_0.map.lz"
     .global gMapMayorHouseTilemapLayer1Lz
 gMapMayorHouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/mayor_house/layer_4.map.lz"
+    .incbin "graphics/common/map/mayor_house/mayor_house_layer_1.map.lz"
     .global gMapMayorHouseTilemapLayer2Lz
 gMapMayorHouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/mayor_house/layer_5.map.lz"
+    .incbin "graphics/common/map/mayor_house/mayor_house_layer_2.map.lz"
     .global gMapFarmhouseTilesLz
 gMapFarmhouseTilesLz:
-    .incbin "graphics/common/map/farmhouse/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_tiles.4bpp.lz"
     .global gMapFarmhousePaletteLz
 gMapFarmhousePaletteLz:
-    .incbin "graphics/common/map/farmhouse/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_palette.gbapal.lz"
     .global gMapFarmhouseUpgrade2TilemapLayer0Lz
 gMapFarmhouseUpgrade2TilemapLayer0Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_2/layer_3.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_2/farmhouse_upgrade2_layer_0.map.lz"
     .global gMapFarmhouseUpgrade2TilemapLayer1Lz
 gMapFarmhouseUpgrade2TilemapLayer1Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_2/layer_4.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_2/farmhouse_upgrade2_layer_1.map.lz"
     .global gMapFarmhouseUpgrade2TilemapLayer2Lz
 gMapFarmhouseUpgrade2TilemapLayer2Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_2/layer_5.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_2/farmhouse_upgrade2_layer_2.map.lz"
     .global gMapFarmhouseUpgrade1TilemapLayer0Lz
 gMapFarmhouseUpgrade1TilemapLayer0Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_1/layer_3.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_1/farmhouse_upgrade1_layer_0.map.lz"
     .global gMapFarmhouseUpgrade1TilemapLayer1Lz
 gMapFarmhouseUpgrade1TilemapLayer1Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_1/layer_4.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_1/farmhouse_upgrade1_layer_1.map.lz"
     .global gMapFarmhouseUpgrade1TilemapLayer2Lz
 gMapFarmhouseUpgrade1TilemapLayer2Lz:
-    .incbin "graphics/common/map/farmhouse_upgrade_1/layer_5.map.lz"
+    .incbin "graphics/common/map/farmhouse_upgrade_1/farmhouse_upgrade1_layer_2.map.lz"
     .global gMapFarmhouseTilemapLayer0Lz
 gMapFarmhouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/farmhouse/layer_3.map.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_layer_0.map.lz"
     .global gMapFarmhouseTilemapLayer1Lz
 gMapFarmhouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/farmhouse/layer_4.map.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_layer_1.map.lz"
     .global gMapFarmhouseTilemapLayer2Lz
 gMapFarmhouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/farmhouse/layer_5.map.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_layer_2.map.lz"
     .global gMapBehindChurchTilemapLayer0Lz
 gMapBehindChurchTilemapLayer0Lz:
-    .incbin "graphics/common/map/behind_church/layer_3.map.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_layer_0.map.lz"
     .global gMapBehindChurchTilemapLayer1Lz
 gMapBehindChurchTilemapLayer1Lz:
-    .incbin "graphics/common/map/behind_church/layer_4.map.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_layer_1.map.lz"
     .global gMapBehindChurchTilemapLayer2Lz
 gMapBehindChurchTilemapLayer2Lz:
-    .incbin "graphics/common/map/behind_church/layer_5.map.lz"
+    .incbin "graphics/common/map/behind_church/behind_church_layer_2.map.lz"
     .global gMapBehindChurchWinterTilemapLayer0Lz
 gMapBehindChurchWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/behind_church_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_winter_layer_0.map.lz"
     .global gMapBehindChurchWinterTilemapLayer1Lz
 gMapBehindChurchWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/behind_church_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_winter_layer_1.map.lz"
     .global gMapBehindChurchWinterTilemapLayer2Lz
 gMapBehindChurchWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/behind_church_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/behind_church_winter/behind_church_winter_layer_2.map.lz"
     .global gMapNorthSideTownTilesLz
 gMapNorthSideTownTilesLz:
-    .incbin "graphics/common/map/north_side_town/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_tiles.4bpp.lz"
     .global gMapNorthSideTownDayPaletteLz
 gMapNorthSideTownDayPaletteLz:
-    .incbin "graphics/common/map/north_side_town/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_day_palette.gbapal.lz"
     .global gMapNorthSideTownTilemapLayer0Lz
 gMapNorthSideTownTilemapLayer0Lz:
-    .incbin "graphics/common/map/north_side_town/layer_3.map.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_layer_0.map.lz"
     .global gMapNorthSideTownTilemapLayer1Lz
 gMapNorthSideTownTilemapLayer1Lz:
-    .incbin "graphics/common/map/north_side_town/layer_4.map.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_layer_1.map.lz"
     .global gMapNorthSideTownTilemapLayer2Lz
 gMapNorthSideTownTilemapLayer2Lz:
-    .incbin "graphics/common/map/north_side_town/layer_5.map.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_layer_2.map.lz"
     .global gMapNorthSideTownNightPaletteLz
 gMapNorthSideTownNightPaletteLz:
-    .incbin "graphics/common/map/north_side_town/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/north_side_town/north_side_town_night_palette.gbapal.lz"
     .global gMapNorthSideTownWinterTilesLz
 gMapNorthSideTownWinterTilesLz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_tiles.4bpp.lz"
     .global gMapNorthSideTownWinterDayPaletteLz
 gMapNorthSideTownWinterDayPaletteLz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_day_palette.gbapal.lz"
     .global gMapNorthSideTownWinterTilemapLayer0Lz
 gMapNorthSideTownWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_layer_0.map.lz"
     .global gMapNorthSideTownWinterTilemapLayer1Lz
 gMapNorthSideTownWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_layer_1.map.lz"
     .global gMapNorthSideTownWinterTilemapLayer2Lz
 gMapNorthSideTownWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_layer_2.map.lz"
     .global gMapNorthSideTownWinterNightPaletteLz
 gMapNorthSideTownWinterNightPaletteLz:
-    .incbin "graphics/common/map/north_side_town_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/north_side_town_winter/north_side_town_winter_night_palette.gbapal.lz"
     .global gFarmNonWinterFieldBaseTiles
 gFarmNonWinterFieldBaseTiles:
     .incbin "graphics/common/map/farm/non_winter_field_base_tiles.4bpp"
@@ -891,79 +891,79 @@ gFarmWinterPalette:
     .incbin "graphics/common/map/farm_winter/weather_palette.gbapal"
     .global gMapAjaWinery1FTilemapLayer0Lz
 gMapAjaWinery1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/aja_winery_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/aja_winery_1f/aja_winery_1f_layer_0.map.lz"
     .global gMapAjaWinery1FTilemapLayer1Lz
 gMapAjaWinery1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/aja_winery_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/aja_winery_1f/aja_winery_1f_layer_1.map.lz"
     .global gMapAjaWinery1FTilemapLayer2Lz
 gMapAjaWinery1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/aja_winery_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/aja_winery_1f/aja_winery_1f_layer_2.map.lz"
     .global gMapAjaWinery2FTilemapLayer0Lz
 gMapAjaWinery2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/aja_winery_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/aja_winery_2f/aja_winery_2f_layer_0.map.lz"
     .global gMapAjaWinery2FTilemapLayer1Lz
 gMapAjaWinery2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/aja_winery_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/aja_winery_2f/aja_winery_2f_layer_1.map.lz"
     .global gMapAjaWinery2FTilemapLayer2Lz
 gMapAjaWinery2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/aja_winery_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/aja_winery_2f/aja_winery_2f_layer_2.map.lz"
     .global gMapAjaWineryTilesLz
 gMapAjaWineryTilesLz:
-    .incbin "graphics/common/map/aja_winery_1f/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/aja_winery_1f/aja_winery_tiles.4bpp.lz"
     .global gMapAjaWineryPaletteLz
 gMapAjaWineryPaletteLz:
-    .incbin "graphics/common/map/aja_winery_1f/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/aja_winery_1f/aja_winery_palette.gbapal.lz"
     .global gMapMineFloorsTilesLz
 gMapMineFloorsTilesLz:
-    .incbin "graphics/common/map/mine_starting_floor/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/mine_starting_floor/mine_floors_tiles.4bpp.lz"
     .global gMapMineFloorsPaletteLz
 gMapMineFloorsPaletteLz:
-    .incbin "graphics/common/map/mine_starting_floor/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/mine_starting_floor/mine_floors_palette.gbapal.lz"
     .global gMapMineStartingFloorTilemapLayer0Lz
 gMapMineStartingFloorTilemapLayer0Lz:
-    .incbin "graphics/common/map/mine_starting_floor/layer_3.map.lz"
+    .incbin "graphics/common/map/mine_starting_floor/mine_starting_floor_layer_0.map.lz"
     .global gMapMineStartingFloorTilemapLayer1Lz
 gMapMineStartingFloorTilemapLayer1Lz:
-    .incbin "graphics/common/map/mine_starting_floor/layer_4.map.lz"
+    .incbin "graphics/common/map/mine_starting_floor/mine_starting_floor_layer_1.map.lz"
     .global gMapMineStartingFloorTilemapLayer2Lz
 gMapMineStartingFloorTilemapLayer2Lz:
-    .incbin "graphics/common/map/mine_starting_floor/layer_5.map.lz"
+    .incbin "graphics/common/map/mine_starting_floor/mine_starting_floor_layer_2.map.lz"
     .global gMapMineFloorMultipleOfFiveTilemapLayer0Lz
 gMapMineFloorMultipleOfFiveTilemapLayer0Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_five/layer_3.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_0.map.lz"
     .global gMapMineFloorMultipleOfFiveTilemapLayer1Lz
 gMapMineFloorMultipleOfFiveTilemapLayer1Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_five/layer_4.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_1.map.lz"
     .global gMapMineFloorMultipleOfFiveTilemapLayer2Lz
 gMapMineFloorMultipleOfFiveTilemapLayer2Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_five/layer_5.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_2.map.lz"
     .global gMapMineFloorMultipleOfThreeTilemapLayer0Lz
 gMapMineFloorMultipleOfThreeTilemapLayer0Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_three/layer_3.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_0.map.lz"
     .global gMapMineFloorMultipleOfThreeTilemapLayer1Lz
 gMapMineFloorMultipleOfThreeTilemapLayer1Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_three/layer_4.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_1.map.lz"
     .global gMapMineFloorMultipleOfThreeTilemapLayer2Lz
 gMapMineFloorMultipleOfThreeTilemapLayer2Lz:
-    .incbin "graphics/common/map/mine_floor_multiple_of_three/layer_5.map.lz"
+    .incbin "graphics/common/map/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_2.map.lz"
     .global gMapMineStandardFloorTilemapLayer0Lz
 gMapMineStandardFloorTilemapLayer0Lz:
-    .incbin "graphics/common/map/mine_standard_floor/layer_3.map.lz"
+    .incbin "graphics/common/map/mine_standard_floor/mine_standard_floor_layer_0.map.lz"
     .global gMapMineStandardFloorTilemapLayer1Lz
 gMapMineStandardFloorTilemapLayer1Lz:
-    .incbin "graphics/common/map/mine_standard_floor/layer_4.map.lz"
+    .incbin "graphics/common/map/mine_standard_floor/mine_standard_floor_layer_1.map.lz"
     .global gMapMineStandardFloorTilemapLayer2Lz
 gMapMineStandardFloorTilemapLayer2Lz:
-    .incbin "graphics/common/map/mine_standard_floor/layer_5.map.lz"
+    .incbin "graphics/common/map/mine_standard_floor/mine_standard_floor_layer_2.map.lz"
     .global gMapLakeMineEntranceTilemapLayer0Lz
 gMapLakeMineEntranceTilemapLayer0Lz:
-    .incbin "graphics/common/map/lake_mine_entrance/layer_3.map.lz"
+    .incbin "graphics/common/map/lake_mine_entrance/lake_mine_entrance_layer_0.map.lz"
     .global gMapLakeMineEntranceTilemapLayer1Lz
 gMapLakeMineEntranceTilemapLayer1Lz:
-    .incbin "graphics/common/map/lake_mine_entrance/layer_4.map.lz"
+    .incbin "graphics/common/map/lake_mine_entrance/lake_mine_entrance_layer_1.map.lz"
     .global gMapLakeMineEntranceTilemapLayer2Lz
 gMapLakeMineEntranceTilemapLayer2Lz:
-    .incbin "graphics/common/map/lake_mine_entrance/layer_5.map.lz"
+    .incbin "graphics/common/map/lake_mine_entrance/lake_mine_entrance_layer_2.map.lz"
 
     .global gMineFloorSoilTilemap
 gMineFloorSoilTilemap:
@@ -986,13 +986,13 @@ gMineFloorRockTilemap:
     .hword 0x03FF, 0x03FF, 0x70B8, 0x70B9, 0x70BA, 0x70BB
     .global gMapLakeMineUndergroundLakeTilemapLayer0Lz
 gMapLakeMineUndergroundLakeTilemapLayer0Lz:
-    .incbin "graphics/common/map/lake_mine_underground_lake/layer_3.map.lz"
+    .incbin "graphics/common/map/lake_mine_underground_lake/lake_mine_underground_lake_layer_0.map.lz"
     .global gMapLakeMineUndergroundLakeTilemapLayer1Lz
 gMapLakeMineUndergroundLakeTilemapLayer1Lz:
-    .incbin "graphics/common/map/lake_mine_underground_lake/layer_4.map.lz"
+    .incbin "graphics/common/map/lake_mine_underground_lake/lake_mine_underground_lake_layer_1.map.lz"
     .global gMapLakeMineUndergroundLakeTilemapLayer2Lz
 gMapLakeMineUndergroundLakeTilemapLayer2Lz:
-    .incbin "graphics/common/map/lake_mine_underground_lake/layer_5.map.lz"
+    .incbin "graphics/common/map/lake_mine_underground_lake/lake_mine_underground_lake_layer_2.map.lz"
     .global gMothersHillMiddleHugeStoneTilemap
 gMothersHillMiddleHugeStoneTilemap:
     .incbin "graphics/common/map/mothers_hill_middle/huge_stone_tilemap.map"
@@ -1943,9 +1943,9 @@ gChurchSideWallAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_025_frame_1 - .Lfarm_house_tile_patch_025_frames) / 32
     .hword (.Lfarm_house_tile_patch_025_frames_end - .Lfarm_house_tile_patch_025_frames) / (.LFarmHouseTilePatchResource_025_frame_1 - .Lfarm_house_tile_patch_025_frames)
 .Lfarm_house_tile_patch_025_frames:
-    .incbin "graphics/common/map/behind_church/side_wall_animation_frame_00.4bpp"
+    .incbin "graphics/common/map/church/church_side_wall_animation_frame_00.4bpp"
 .LFarmHouseTilePatchResource_025_frame_1:
-    .incbin "graphics/common/map/behind_church/side_wall_animation_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/church/church_side_wall_animation_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_025_frames_end:
     .global gUnk_FieldRenderResource_211
 gUnk_FieldRenderResource_211:
@@ -1989,9 +1989,9 @@ gUnk_FarmHouseTilePatchResource_002:
     .hword (.LFarmHouseTilePatchResource_002_frame_1 - .Lfarm_house_tile_patch_002_frames) / 32
     .hword (.Lfarm_house_tile_patch_002_frames_end - .Lfarm_house_tile_patch_002_frames) / (.LFarmHouseTilePatchResource_002_frame_1 - .Lfarm_house_tile_patch_002_frames)
 .Lfarm_house_tile_patch_002_frames:
-    .incbin "graphics/common/map/farm/tile_patch_01_frame_00.4bpp"
+    .incbin "graphics/common/map/farm/doghouse_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_002_frame_1:
-    .incbin "graphics/common/map/farm/tile_patch_01_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm/doghouse_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_002_frames_end:
     .global gCoopLevel1PatchTilemapLayer0
 gCoopLevel1PatchTilemapLayer0:
@@ -2047,9 +2047,9 @@ gUnk_FarmHouseTilePatchResource_000:
     .hword (.LFarmHouseTilePatchResource_000_frame_1 - .Lfarm_house_tile_patch_000_frames) / 32
     .hword (.Lfarm_house_tile_patch_000_frames_end - .Lfarm_house_tile_patch_000_frames) / (.LFarmHouseTilePatchResource_000_frame_1 - .Lfarm_house_tile_patch_000_frames)
 .Lfarm_house_tile_patch_000_frames:
-    .incbin "graphics/common/map/farm/tile_patch_00_frame_00.4bpp"
+    .incbin "graphics/common/map/farm/mailbox_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_000_frame_1:
-    .incbin "graphics/common/map/farm/tile_patch_00_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm/mailbox_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_000_frames_end:
     .global gFarmRiverAnimationFrames
 gFarmRiverAnimationFrames:
@@ -2103,9 +2103,9 @@ gUnk_FarmHouseTilePatchResource_004:
     .hword (.LFarmHouseTilePatchResource_004_frame_1 - .Lfarm_house_tile_patch_004_frames) / 32
     .hword (.Lfarm_house_tile_patch_004_frames_end - .Lfarm_house_tile_patch_004_frames) / (.LFarmHouseTilePatchResource_004_frame_1 - .Lfarm_house_tile_patch_004_frames)
 .Lfarm_house_tile_patch_004_frames:
-    .incbin "graphics/common/map/farm/tile_patch_02_frame_00.4bpp"
+    .incbin "graphics/common/map/farm/house_window_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_004_frame_1:
-    .incbin "graphics/common/map/farm/tile_patch_02_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm/house_window_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_004_frames_end:
     .global gUnk_FarmHouseTilePatchResource_003
 gUnk_FarmHouseTilePatchResource_003:
@@ -2113,9 +2113,9 @@ gUnk_FarmHouseTilePatchResource_003:
     .hword (.LFarmHouseTilePatchResource_003_frame_1 - .Lfarm_house_tile_patch_003_frames) / 32
     .hword (.Lfarm_house_tile_patch_003_frames_end - .Lfarm_house_tile_patch_003_frames) / (.LFarmHouseTilePatchResource_003_frame_1 - .Lfarm_house_tile_patch_003_frames)
 .Lfarm_house_tile_patch_003_frames:
-    .incbin "graphics/common/map/farm_winter/tile_patch_01_frame_00.4bpp"
+    .incbin "graphics/common/map/farm_winter/doghouse_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_003_frame_1:
-    .incbin "graphics/common/map/farm_winter/tile_patch_01_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm_winter/doghouse_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_003_frames_end:
     .global gCoopLevel1WinterPatchTilemapLayer0
 gCoopLevel1WinterPatchTilemapLayer0:
@@ -2177,9 +2177,9 @@ gUnk_FarmHouseTilePatchResource_001:
     .hword (.LFarmHouseTilePatchResource_001_frame_1 - .Lfarm_house_tile_patch_001_frames) / 32
     .hword (.Lfarm_house_tile_patch_001_frames_end - .Lfarm_house_tile_patch_001_frames) / (.LFarmHouseTilePatchResource_001_frame_1 - .Lfarm_house_tile_patch_001_frames)
 .Lfarm_house_tile_patch_001_frames:
-    .incbin "graphics/common/map/farm_winter/tile_patch_00_frame_00.4bpp"
+    .incbin "graphics/common/map/farm_winter/mailbox_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_001_frame_1:
-    .incbin "graphics/common/map/farm_winter/tile_patch_00_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm_winter/mailbox_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_001_frames_end:
     .global gFarmRiverWinterAnimationFrames
 gFarmRiverWinterAnimationFrames:
@@ -2233,9 +2233,9 @@ gUnk_FarmHouseTilePatchResource_005:
     .hword (.LFarmHouseTilePatchResource_005_frame_1 - .Lfarm_house_tile_patch_005_frames) / 32
     .hword (.Lfarm_house_tile_patch_005_frames_end - .Lfarm_house_tile_patch_005_frames) / (.LFarmHouseTilePatchResource_005_frame_1 - .Lfarm_house_tile_patch_005_frames)
 .Lfarm_house_tile_patch_005_frames:
-    .incbin "graphics/common/map/farm_winter/tile_patch_02_frame_00.4bpp"
+    .incbin "graphics/common/map/farm_winter/house_window_style_frame_00.4bpp"
 .LFarmHouseTilePatchResource_005_frame_1:
-    .incbin "graphics/common/map/farm_winter/tile_patch_02_frames_01_onward.4bpp"
+    .incbin "graphics/common/map/farm_winter/house_window_style_frames_01_onward.4bpp"
 .Lfarm_house_tile_patch_005_frames_end:
     .global gForestBranchesTilemap
 gForestBranchesTilemap:
@@ -2614,7 +2614,7 @@ gLakeMineEntranceWaterAnimationFrames:
 .LFarmHouseTilePatchResource_027_frames_end:
     .global gUnk_FarmHouseVisualResource_004
 gUnk_FarmHouseVisualResource_004:
-    .incbin "graphics/common/map/farmhouse/visual_00.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_00.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_005
 gUnk_FarmHouseVisualResource_005:
     .incbin "graphics/common/map/farmhouse/palette_00_buffer_0.gbapal"
@@ -2626,7 +2626,7 @@ gUnk_FarmHouseVisualResource_001:
     .incbin "graphics/common/map/farmhouse/patch_00_buffer_1.map"
     .global gUnk_FarmHouseVisualResource_010
 gUnk_FarmHouseVisualResource_010:
-    .incbin "graphics/common/map/farmhouse/visual_01.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_01.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_011
 gUnk_FarmHouseVisualResource_011:
     .incbin "graphics/common/map/farmhouse/palette_01_buffer_0.gbapal"
@@ -2643,7 +2643,7 @@ gUnk_FarmHouseVisualResource_012:
     .incbin "graphics/common/map/farmhouse/palette_01_buffer_1.gbapal"
     .global gUnk_FarmHouseVisualResource_034
 gUnk_FarmHouseVisualResource_034:
-    .incbin "graphics/common/map/farmhouse/visual_05.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_05.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_035
 gUnk_FarmHouseVisualResource_035:
     .incbin "graphics/common/map/farmhouse/palette_05_buffer_0.gbapal"
@@ -2658,7 +2658,7 @@ gUnk_FarmHouseVisualResource_036:
     .incbin "graphics/common/map/farmhouse/palette_05_buffer_1.gbapal"
     .global gUnk_FarmHouseVisualResource_041
 gUnk_FarmHouseVisualResource_041:
-    .incbin "graphics/common/map/farmhouse/visual_06.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_06.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_042
 gUnk_FarmHouseVisualResource_042:
     .incbin "graphics/common/map/farmhouse/palette_06_buffer_0.gbapal"
@@ -2688,7 +2688,7 @@ gUnk_FarmHouseTilePatchAnimationResource_000:
 .LFarmHouseTilePatchAnimationResource_000_frames_end:
     .global gUnk_FarmHouseVisualResource_022
 gUnk_FarmHouseVisualResource_022:
-    .incbin "graphics/common/map/farmhouse/visual_03.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_03.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_023
 gUnk_FarmHouseVisualResource_023:
     .incbin "graphics/common/map/farmhouse/palette_03_buffer_0.gbapal"
@@ -2700,7 +2700,7 @@ gUnk_FarmHouseVisualResource_019:
     .incbin "graphics/common/map/farmhouse/patch_03_buffer_1.map"
     .global gUnk_FarmHouseVisualResource_028
 gUnk_FarmHouseVisualResource_028:
-    .incbin "graphics/common/map/farmhouse/visual_04.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_04.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_029
 gUnk_FarmHouseVisualResource_029:
     .incbin "graphics/common/map/farmhouse/palette_04_buffer_0.gbapal"
@@ -2712,7 +2712,7 @@ gUnk_FarmHouseVisualResource_025:
     .incbin "graphics/common/map/farmhouse/patch_04_buffer_1.map"
     .global gUnk_FarmHouseVisualResource_015
 gUnk_FarmHouseVisualResource_015:
-    .incbin "graphics/common/map/farmhouse/visual_02.4bpp.lz"
+    .incbin "graphics/common/map/farmhouse/farmhouse_fixture_tiles_02.4bpp.lz"
     .global gUnk_FarmHouseVisualResource_016
 gUnk_FarmHouseVisualResource_016:
     .incbin "graphics/common/map/farmhouse/palette_02_buffer_0.gbapal"
@@ -2935,173 +2935,173 @@ gWorldFireplaceSpriteArchive:
     .global gMapRoseSquareTilesLz
 gFarmOutdoorTilesLz:
 gMapRoseSquareTilesLz:
-    .incbin "graphics/common/map/rose_square/tiles.4bpp.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_tiles.4bpp.lz"
 
     .global gFarmOutdoorPaletteLz
     .global gMapRoseSquareDayPaletteLz
 gFarmOutdoorPaletteLz:
 gMapRoseSquareDayPaletteLz:
-    .incbin "graphics/common/map/rose_square/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_day_palette.gbapal.lz"
 
     .global gFarmOutdoorBaseTilemapLz
     .global gMapRoseSquareTilemapLayer0Lz
 gFarmOutdoorBaseTilemapLz:
 gMapRoseSquareTilemapLayer0Lz:
-    .incbin "graphics/common/map/rose_square/layer_3.map.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_layer_0.map.lz"
 
     .global gMapRoseSquareTilemapLayer1Lz
 gMapRoseSquareTilemapLayer1Lz:
-    .incbin "graphics/common/map/rose_square/layer_4.map.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_layer_1.map.lz"
     .global gMapRoseSquareTilemapLayer2Lz
 gMapRoseSquareTilemapLayer2Lz:
-    .incbin "graphics/common/map/rose_square/layer_5.map.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_layer_2.map.lz"
     .global gMapRoseSquareNightPaletteLz
 gMapRoseSquareNightPaletteLz:
-    .incbin "graphics/common/map/rose_square/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/rose_square/rose_square_night_palette.gbapal.lz"
     .global gMapRoseSquareWinterTilesLz
 gMapRoseSquareWinterTilesLz:
-    .incbin "graphics/common/map/rose_square_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_tiles.4bpp.lz"
     .global gMapRoseSquareWinterDayPaletteLz
 gMapRoseSquareWinterDayPaletteLz:
-    .incbin "graphics/common/map/rose_square_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_day_palette.gbapal.lz"
     .global gMapRoseSquareWinterTilemapLayer0Lz
 gMapRoseSquareWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/rose_square_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_layer_0.map.lz"
     .global gMapRoseSquareWinterTilemapLayer1Lz
 gMapRoseSquareWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/rose_square_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_layer_1.map.lz"
     .global gMapRoseSquareWinterTilemapLayer2Lz
 gMapRoseSquareWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/rose_square_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_layer_2.map.lz"
     .global gMapRoseSquareWinterNightPaletteLz
 gMapRoseSquareWinterNightPaletteLz:
-    .incbin "graphics/common/map/rose_square_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/rose_square_winter/rose_square_winter_night_palette.gbapal.lz"
     .global gMapAjaWineryStorage1FTilemapLayer0Lz
 gMapAjaWineryStorage1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/aja_winery_storage_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_1f/aja_winery_storage_1f_layer_0.map.lz"
     .global gMapAjaWineryStorage1FTilemapLayer1Lz
 gMapAjaWineryStorage1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/aja_winery_storage_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_1f/aja_winery_storage_1f_layer_1.map.lz"
     .global gMapAjaWineryStorage1FTilemapLayer2Lz
 gMapAjaWineryStorage1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/aja_winery_storage_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_1f/aja_winery_storage_1f_layer_2.map.lz"
     .global gMapAjaWineryStorageB1FTilemapLayer0Lz
 gMapAjaWineryStorageB1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/aja_winery_storage_b1f/layer_3.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_0.map.lz"
     .global gMapAjaWineryStorageB1FTilemapLayer1Lz
 gMapAjaWineryStorageB1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/aja_winery_storage_b1f/layer_4.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_1.map.lz"
     .global gMapAjaWineryStorageB1FTilemapLayer2Lz
 gMapAjaWineryStorageB1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/aja_winery_storage_b1f/layer_5.map.lz"
+    .incbin "graphics/common/map/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_2.map.lz"
     .global gMapBeachHouseTilemapLayer0Lz
 gMapBeachHouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/beach_house/layer_3.map.lz"
+    .incbin "graphics/common/map/beach_house/beach_house_layer_0.map.lz"
     .global gMapBeachHouseTilemapLayer1Lz
 gMapBeachHouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/beach_house/layer_4.map.lz"
+    .incbin "graphics/common/map/beach_house/beach_house_layer_1.map.lz"
     .global gMapBeachHouseTilemapLayer2Lz
 gMapBeachHouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/beach_house/layer_5.map.lz"
+    .incbin "graphics/common/map/beach_house/beach_house_layer_2.map.lz"
     .global gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz
 gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz:
-    .incbin "graphics/common/map/supermarket_back_room/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_tiles.4bpp.lz"
     .global gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz
 gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz:
-    .incbin "graphics/common/map/supermarket_back_room/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_palette.gbapal.lz"
     .global gMapKaiRestaurantTilemapLayer0Lz
 gMapKaiRestaurantTilemapLayer0Lz:
-    .incbin "graphics/common/map/kai_restaurant/layer_3.map.lz"
+    .incbin "graphics/common/map/kai_restaurant/kai_restaurant_layer_0.map.lz"
     .global gMapKaiRestaurantTilemapLayer1Lz
 gMapKaiRestaurantTilemapLayer1Lz:
-    .incbin "graphics/common/map/kai_restaurant/layer_4.map.lz"
+    .incbin "graphics/common/map/kai_restaurant/kai_restaurant_layer_1.map.lz"
     .global gMapKaiRestaurantTilemapLayer2Lz
 gMapKaiRestaurantTilemapLayer2Lz:
-    .incbin "graphics/common/map/kai_restaurant/layer_5.map.lz"
+    .incbin "graphics/common/map/kai_restaurant/kai_restaurant_layer_2.map.lz"
     .global gMapBarnUpgrade1TilemapLayer0Lz
 gMapBarnUpgrade1TilemapLayer0Lz:
-    .incbin "graphics/common/map/barn_upgrade_1/layer_3.map.lz"
+    .incbin "graphics/common/map/barn_upgrade_1/barn_upgrade1_layer_0.map.lz"
     .global gMapBarnUpgrade1TilemapLayer1Lz
 gMapBarnUpgrade1TilemapLayer1Lz:
-    .incbin "graphics/common/map/barn_upgrade_1/layer_4.map.lz"
+    .incbin "graphics/common/map/barn_upgrade_1/barn_upgrade1_layer_1.map.lz"
     .global gMapBarnUpgrade1TilemapLayer2Lz
 gMapBarnUpgrade1TilemapLayer2Lz:
-    .incbin "graphics/common/map/barn_upgrade_1/layer_5.map.lz"
+    .incbin "graphics/common/map/barn_upgrade_1/barn_upgrade1_layer_2.map.lz"
     .global gMapBarnTilemapLayer0Lz
 gMapBarnTilemapLayer0Lz:
-    .incbin "graphics/common/map/barn/layer_3.map.lz"
+    .incbin "graphics/common/map/barn/barn_layer_0.map.lz"
     .global gMapBarnTilemapLayer1Lz
 gMapBarnTilemapLayer1Lz:
-    .incbin "graphics/common/map/barn/layer_4.map.lz"
+    .incbin "graphics/common/map/barn/barn_layer_1.map.lz"
     .global gMapBarnTilemapLayer2Lz
 gMapBarnTilemapLayer2Lz:
-    .incbin "graphics/common/map/barn/layer_5.map.lz"
+    .incbin "graphics/common/map/barn/barn_layer_2.map.lz"
     .global gMapBlacksmithTilemapLayer0Lz
 gMapBlacksmithTilemapLayer0Lz:
-    .incbin "graphics/common/map/blacksmith/layer_3.map.lz"
+    .incbin "graphics/common/map/blacksmith/blacksmith_layer_0.map.lz"
     .global gMapBlacksmithTilemapLayer1Lz
 gMapBlacksmithTilemapLayer1Lz:
-    .incbin "graphics/common/map/blacksmith/layer_4.map.lz"
+    .incbin "graphics/common/map/blacksmith/blacksmith_layer_1.map.lz"
     .global gMapBlacksmithTilemapLayer2Lz
 gMapBlacksmithTilemapLayer2Lz:
-    .incbin "graphics/common/map/blacksmith/layer_5.map.lz"
+    .incbin "graphics/common/map/blacksmith/blacksmith_layer_2.map.lz"
     .global gMapSouthSideTownTilesLz
 gMapSouthSideTownTilesLz:
-    .incbin "graphics/common/map/south_side_town/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_tiles.4bpp.lz"
     .global gMapSouthSideTownDayPaletteLz
 gMapSouthSideTownDayPaletteLz:
-    .incbin "graphics/common/map/south_side_town/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_day_palette.gbapal.lz"
     .global gMapSouthSideTownTilemapLayer0Lz
 gMapSouthSideTownTilemapLayer0Lz:
-    .incbin "graphics/common/map/south_side_town/layer_3.map.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_layer_0.map.lz"
     .global gMapSouthSideTownTilemapLayer1Lz
 gMapSouthSideTownTilemapLayer1Lz:
-    .incbin "graphics/common/map/south_side_town/layer_4.map.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_layer_1.map.lz"
     .global gMapSouthSideTownTilemapLayer2Lz
 gMapSouthSideTownTilemapLayer2Lz:
-    .incbin "graphics/common/map/south_side_town/layer_5.map.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_layer_2.map.lz"
     .global gMapSouthSideTownNightPaletteLz
 gMapSouthSideTownNightPaletteLz:
-    .incbin "graphics/common/map/south_side_town/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/south_side_town/south_side_town_night_palette.gbapal.lz"
     .global gMapSouthSideTownWinterTilesLz
 gMapSouthSideTownWinterTilesLz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_tiles.4bpp.lz"
     .global gMapSouthSideTownWinterDayPaletteLz
 gMapSouthSideTownWinterDayPaletteLz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_day_palette.gbapal.lz"
     .global gMapSouthSideTownWinterTilemapLayer0Lz
 gMapSouthSideTownWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_layer_0.map.lz"
     .global gMapSouthSideTownWinterTilemapLayer1Lz
 gMapSouthSideTownWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_layer_1.map.lz"
     .global gMapSouthSideTownWinterTilemapLayer2Lz
 gMapSouthSideTownWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_layer_2.map.lz"
     .global gMapSouthSideTownWinterNightPaletteLz
 gMapSouthSideTownWinterNightPaletteLz:
-    .incbin "graphics/common/map/south_side_town_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/south_side_town_winter/south_side_town_winter_night_palette.gbapal.lz"
     .global gMapMothersHillSummitTilesLz
 gMapMothersHillSummitTilesLz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_tiles.4bpp.lz"
     .global gMapMothersHillSummitDayPaletteLz
 gMapMothersHillSummitDayPaletteLz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_day_palette.gbapal.lz"
     .global gMapMothersHillSummitTilemapLayer0Lz
 gMapMothersHillSummitTilemapLayer0Lz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_3.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_layer_0.map.lz"
     .global gMapMothersHillSummitTilemapLayer1Lz
 gMapMothersHillSummitTilemapLayer1Lz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_4.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_layer_1.map.lz"
     .global gMapMothersHillSummitTilemapLayer2Lz
 gMapMothersHillSummitTilemapLayer2Lz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_5.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_layer_2.map.lz"
     .global gSummitBadWeatherDayPaletteLz
 gSummitBadWeatherDayPaletteLz:
 	.incbin "graphics/common/map/state_palettes/fallback_00.gbapal.lz"
     .global gMapMothersHillSummitNightPaletteLz
 gMapMothersHillSummitNightPaletteLz:
-    .incbin "graphics/common/map/mothers_hill_summit/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/mothers_hill_summit/mothers_hill_summit_night_palette.gbapal.lz"
     .global gSummitBadWeatherNightPaletteLz
 gSummitBadWeatherNightPaletteLz:
 	.incbin "graphics/common/map/state_palettes/fallback_01.gbapal.lz"
@@ -3110,100 +3110,100 @@ gSummitNewYearSunrisePaletteLz:
 	.incbin "graphics/common/map/state_palettes/fallback_02.gbapal.lz"
     .global gMapMothersHillSummitWinterTilesLz
 gMapMothersHillSummitWinterTilesLz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_tiles.4bpp.lz"
     .global gMapMothersHillSummitWinterDayPaletteLz
 gMapMothersHillSummitWinterDayPaletteLz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_day_palette.gbapal.lz"
     .global gMapMothersHillSummitWinterTilemapLayer0Lz
 gMapMothersHillSummitWinterTilemapLayer0Lz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_3.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_0.map.lz"
     .global gMapMothersHillSummitWinterTilemapLayer1Lz
 gMapMothersHillSummitWinterTilemapLayer1Lz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_4.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_1.map.lz"
     .global gMapMothersHillSummitWinterTilemapLayer2Lz
 gMapMothersHillSummitWinterTilemapLayer2Lz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_5.map.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_2.map.lz"
     .global gSummitWinterBadWeatherDayPaletteLz
 gSummitWinterBadWeatherDayPaletteLz:
 	.incbin "graphics/common/map/state_palettes/fallback_03.gbapal.lz"
     .global gMapMothersHillSummitWinterNightPaletteLz
 gMapMothersHillSummitWinterNightPaletteLz:
-    .incbin "graphics/common/map/mothers_hill_summit_winter/layer_2.gbapal.lz"
+    .incbin "graphics/common/map/mothers_hill_summit_winter/mothers_hill_summit_winter_night_palette.gbapal.lz"
     .global gSummitWinterBadWeatherNightPaletteLz
 gSummitWinterBadWeatherNightPaletteLz:
 	.incbin "graphics/common/map/state_palettes/fallback_04.gbapal.lz"
     .global gMapTownCottageTilemapLayer0Lz
 gMapTownCottageTilemapLayer0Lz:
-    .incbin "graphics/common/map/town_cottage/layer_3.map.lz"
+    .incbin "graphics/common/map/town_cottage/town_cottage_layer_0.map.lz"
     .global gMapTownCottageTilemapLayer1Lz
 gMapTownCottageTilemapLayer1Lz:
-    .incbin "graphics/common/map/town_cottage/layer_4.map.lz"
+    .incbin "graphics/common/map/town_cottage/town_cottage_layer_1.map.lz"
     .global gMapTownCottageTilemapLayer2Lz
 gMapTownCottageTilemapLayer2Lz:
-    .incbin "graphics/common/map/town_cottage/layer_5.map.lz"
+    .incbin "graphics/common/map/town_cottage/town_cottage_layer_2.map.lz"
     .global gMapTutorialAnimalFieldTilemapLayer0Lz
 gMapTutorialAnimalFieldTilemapLayer0Lz:
-    .incbin "graphics/common/map/tutorial_animal_field/layer_3.map.lz"
+    .incbin "graphics/common/map/tutorial_animal_field/tutorial_animal_field_layer_0.map.lz"
     .global gMapTutorialAnimalFieldTilemapLayer1Lz
 gMapTutorialAnimalFieldTilemapLayer1Lz:
-    .incbin "graphics/common/map/tutorial_animal_field/layer_4.map.lz"
+    .incbin "graphics/common/map/tutorial_animal_field/tutorial_animal_field_layer_1.map.lz"
     .global gMapTutorialChickenCoopTilemapLayer0Lz
 gMapTutorialChickenCoopTilemapLayer0Lz:
-    .incbin "graphics/common/map/tutorial_chicken_coop/layer_3.map.lz"
+    .incbin "graphics/common/map/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz"
     .global gMapTutorialChickenCoopTilemapLayer1Lz
 gMapTutorialChickenCoopTilemapLayer1Lz:
-    .incbin "graphics/common/map/tutorial_chicken_coop/layer_4.map.lz"
+    .incbin "graphics/common/map/tutorial_chicken_coop/tutorial_chicken_coop_layer_1.map.lz"
     .global gMapTutorialBarnTilemapLayer0Lz
 gMapTutorialBarnTilemapLayer0Lz:
-    .incbin "graphics/common/map/tutorial_barn/layer_3.map.lz"
+    .incbin "graphics/common/map/tutorial_barn/tutorial_barn_layer_0.map.lz"
     .global gMapTutorialBarnTilemapLayer1Lz
 gMapTutorialBarnTilemapLayer1Lz:
-    .incbin "graphics/common/map/tutorial_barn/layer_4.map.lz"
+    .incbin "graphics/common/map/tutorial_barn/tutorial_barn_layer_1.map.lz"
     .global gMapSpringMineEntranceTilemapLayer0Lz
 gMapSpringMineEntranceTilemapLayer0Lz:
-    .incbin "graphics/common/map/spring_mine_entrance/layer_3.map.lz"
+    .incbin "graphics/common/map/spring_mine_entrance/spring_mine_entrance_layer_0.map.lz"
     .global gMapSpringMineEntranceTilemapLayer1Lz
 gMapSpringMineEntranceTilemapLayer1Lz:
-    .incbin "graphics/common/map/spring_mine_entrance/layer_4.map.lz"
+    .incbin "graphics/common/map/spring_mine_entrance/spring_mine_entrance_layer_1.map.lz"
     .global gMapGotzHouseTilemapLayer0Lz
 gMapGotzHouseTilemapLayer0Lz:
-    .incbin "graphics/common/map/gotz_house/layer_3.map.lz"
+    .incbin "graphics/common/map/gotz_house/gotz_house_layer_0.map.lz"
     .global gMapGotzHouseTilemapLayer1Lz
 gMapGotzHouseTilemapLayer1Lz:
-    .incbin "graphics/common/map/gotz_house/layer_4.map.lz"
+    .incbin "graphics/common/map/gotz_house/gotz_house_layer_1.map.lz"
     .global gMapGotzHouseTilemapLayer2Lz
 gMapGotzHouseTilemapLayer2Lz:
-    .incbin "graphics/common/map/gotz_house/layer_5.map.lz"
+    .incbin "graphics/common/map/gotz_house/gotz_house_layer_2.map.lz"
     .global gMapBlacksmithAndGotzHouseTilesLz
 gMapBlacksmithAndGotzHouseTilesLz:
-    .incbin "graphics/common/map/blacksmith/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/blacksmith/blacksmith_and_gotz_house_tiles.4bpp.lz"
     .global gMapBlacksmithAndGotzHousePaletteLz
 gMapBlacksmithAndGotzHousePaletteLz:
-    .incbin "graphics/common/map/blacksmith/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/blacksmith/blacksmith_and_gotz_house_palette.gbapal.lz"
     .global gMapYodelRanchHouse1FTilemapLayer0Lz
 gMapYodelRanchHouse1FTilemapLayer0Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_1f/layer_3.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_0.map.lz"
     .global gMapYodelRanchHouse1FTilemapLayer1Lz
 gMapYodelRanchHouse1FTilemapLayer1Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_1f/layer_4.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_1.map.lz"
     .global gMapYodelRanchHouse1FTilemapLayer2Lz
 gMapYodelRanchHouse1FTilemapLayer2Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_1f/layer_5.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_2.map.lz"
     .global gMapYodelRanchHouse2FTilemapLayer0Lz
 gMapYodelRanchHouse2FTilemapLayer0Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_2f/layer_3.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_0.map.lz"
     .global gMapYodelRanchHouse2FTilemapLayer1Lz
 gMapYodelRanchHouse2FTilemapLayer1Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_2f/layer_4.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_1.map.lz"
     .global gMapYodelRanchHouse2FTilemapLayer2Lz
 gMapYodelRanchHouse2FTilemapLayer2Lz:
-    .incbin "graphics/common/map/yodel_ranch_house_2f/layer_5.map.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_2.map.lz"
     .global gMapYodelRanchHouseTilesLz
 gMapYodelRanchHouseTilesLz:
-    .incbin "graphics/common/map/yodel_ranch_house_1f/layer_0.4bpp.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz"
     .global gMapYodelRanchHousePaletteLz
 gMapYodelRanchHousePaletteLz:
-    .incbin "graphics/common/map/yodel_ranch_house_1f/layer_1.gbapal.lz"
+    .incbin "graphics/common/map/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz"
     .global gCharacterEmotionBubbleArchive
 gCharacterEmotionBubbleArchive:
 
@@ -3262,11 +3262,11 @@ gCharacterEmotionBubbleArchive:
 .L084A3678_sprites_end:
     .word (.L084A3678_tiles_end - .L084A3678_tiles) / 32
 .L084A3678_tiles:
-    .incbin "graphics/jp/emotion_bubbles/tiles.4bpp"
+    .incbin "graphics/jp/emotion_bubbles/emotion_bubbles_tiles.4bpp"
 .L084A3678_tiles_end:
     .word (.L084A3678_palettes_end - .L084A3678_palettes) / 32
 .L084A3678_palettes:
-    .incbin "graphics/jp/emotion_bubbles/palettes.gbapal"
+    .incbin "graphics/jp/emotion_bubbles/emotion_bubbles_palettes.gbapal"
 .L084A3678_palettes_end:
     .word (.L084A3678_sixth_end - .L084A3678_sixth) / 8
 .L084A3678_sixth:
@@ -3378,11 +3378,11 @@ gCharacterEmotionBubbleArchive:
 .L0871D51C_sprites_end:
     .word (.L0871D51C_tiles_end - .L0871D51C_tiles) / 32
 .L0871D51C_tiles:
-	.incbin "graphics/de/emotion_bubbles/tiles.4bpp"
+	.incbin "graphics/de/emotion_bubbles/emotion_bubbles_tiles.4bpp"
 .L0871D51C_tiles_end:
     .word (.L0871D51C_palettes_end - .L0871D51C_palettes) / 32
 .L0871D51C_palettes:
-	.incbin "graphics/de/emotion_bubbles/palettes.gbapal"
+	.incbin "graphics/de/emotion_bubbles/emotion_bubbles_palettes.gbapal"
 .L0871D51C_palettes_end:
     .word (.L0871D51C_sixth_end - .L0871D51C_sixth) / 8
 .L0871D51C_sixth:
@@ -3493,17 +3493,17 @@ gCharacterEmotionBubbleArchive:
     .word (.L0871D51C_tiles_end - .L0871D51C_tiles) / 32
 .L0871D51C_tiles:
     .ifdef REGION_EU
-	    .incbin "graphics/eu/emotion_bubbles/tiles.4bpp"
+	    .incbin "graphics/eu/emotion_bubbles/emotion_bubbles_tiles.4bpp"
     .else
-	    .incbin "graphics/us/emotion_bubbles/tiles.4bpp"
+	    .incbin "graphics/us/emotion_bubbles/emotion_bubbles_tiles.4bpp"
     .endif
 .L0871D51C_tiles_end:
     .word (.L0871D51C_palettes_end - .L0871D51C_palettes) / 32
 .L0871D51C_palettes:
     .ifdef REGION_EU
-	    .incbin "graphics/eu/emotion_bubbles/palettes.gbapal"
+	    .incbin "graphics/eu/emotion_bubbles/emotion_bubbles_palettes.gbapal"
     .else
-	    .incbin "graphics/us/emotion_bubbles/palettes.gbapal"
+	    .incbin "graphics/us/emotion_bubbles/emotion_bubbles_palettes.gbapal"
     .endif
 .L0871D51C_palettes_end:
     .word (.L0871D51C_sixth_end - .L0871D51C_sixth) / 8
@@ -3573,16 +3573,16 @@ gWorldTelevisionProgramArchive:
     .include "graphics/common/television/archive.inc"
     .global gEventScrollingSpriteArchive
 gEventScrollingSpriteArchive:
-    .include "graphics/common/scrolling_sprites/archive.inc"
+    .include "graphics/common/event_scrolling_sprites/archive.inc"
     .global gMoonViewingSpriteArchive
 gMoonViewingSpriteArchive:
-    .include "graphics/common/moon_viewing/archive.inc"
+    .include "graphics/common/festival_moon_viewing/archive.inc"
     .global gEventStarSparkleSpriteArchive
 gEventStarSparkleSpriteArchive:
-    .include "graphics/common/star_sparkle/archive.inc"
+    .include "graphics/common/event_star_sparkle/archive.inc"
     .global gNewYearSunriseSpriteArchive
 gNewYearSunriseSpriteArchive:
-    .include "graphics/common/new_year_sunrise/archive.inc"
+    .include "graphics/common/festival_new_year_sunrise/archive.inc"
 
     @ Native UI archive records, each labeled at byte zero for relocations.
     @ The hand cursor uses source-owned tables and editable PNG/PAL assets;
@@ -3598,114 +3598,114 @@ gDialogueChoiceCursorArchive:
     .include "graphics/common/dialogue_choice_cursor/archive.inc"
     .global gChickenFestivalMatchBackdropArchive
 gChickenFestivalMatchBackdropArchive:
-    .include "graphics/common/chicken_festival_match_backdrop/archive.inc"
+    .include "graphics/common/festival_chicken_match_backdrop/archive.inc"
     .global gMinigameClearBannerArchive
 gMinigameClearBannerArchive:
-    .include "graphics/common/clear_banner/archive.inc"
+    .include "graphics/common/minigame_clear_banner/archive.inc"
     .global gUiLayeredSceneAuxMap0
 gUiLayeredSceneAuxMap0:
-    .incbin "graphics/common/layered_scene_overlay/layer_0.map.lz"
+    .incbin "graphics/common/festival_chicken_overlay/festival_chicken_overlay_layer_0.map.lz"
     .global gUiLayeredSceneAuxMap1
 gUiLayeredSceneAuxMap1:
-    .incbin "graphics/common/layered_scene_overlay/layer_1.map.lz"
+    .incbin "graphics/common/festival_chicken_overlay/festival_chicken_overlay_layer_1.map.lz"
     .global gUiLayeredSceneAuxTiles
 gUiLayeredSceneAuxTiles:
-    .incbin "graphics/common/layered_scene_overlay/tiles.4bpp.lz"
+    .incbin "graphics/common/festival_chicken_overlay/festival_chicken_overlay_tiles.4bpp.lz"
 
     .global gChickenFestivalArenaPaletteBank7
 gChickenFestivalArenaPaletteBank7:
-    .incbin "graphics/common/chicken_festival/chicken_arena_bank_7.gbapal"
+    .incbin "graphics/common/festival_chicken/chicken_arena_bank_7.gbapal"
     .global gUiTwoLayerBackgroundMap0
 gUiTwoLayerBackgroundMap0:
-    .incbin "graphics/common/chicken_festival_name_entry_background/layer_0.map.lz"
+    .incbin "graphics/common/festival_chicken_name_entry_background/festival_chicken_name_entry_background_layer_0.map.lz"
     .global gUiTwoLayerBackgroundMap1
 gUiTwoLayerBackgroundMap1:
-    .incbin "graphics/common/chicken_festival_name_entry_background/layer_1.map.lz"
+    .incbin "graphics/common/festival_chicken_name_entry_background/festival_chicken_name_entry_background_layer_1.map.lz"
     .global gUiTwoLayerBackgroundTiles
 gUiTwoLayerBackgroundTiles:
-    .incbin "graphics/common/chicken_festival_name_entry_background/tiles.4bpp.lz"
+    .incbin "graphics/common/festival_chicken_name_entry_background/festival_chicken_name_entry_background_tiles.4bpp.lz"
     .global gChickenFestivalNameEntryBackgroundPalette
 gChickenFestivalNameEntryBackgroundPalette:
     @ Three palette banks end at the archive start, 0x60 bytes later.
-    .incbin "graphics/common/chicken_festival_name_entry_background/palettes.gbapal"
+    .incbin "graphics/common/festival_chicken_name_entry_background/festival_chicken_name_entry_background_palettes.gbapal"
     .global gFrisbeeInterfaceSpriteArchive
 gFrisbeeInterfaceSpriteArchive:
-    .include "graphics/common/frisbee_interface/archive.inc"
+    .include "graphics/common/minigame_frisbee_interface/archive.inc"
     .global gHorseRaceLaneMarkerArchive
 gHorseRaceLaneMarkerArchive:
-    .include "graphics/common/horse_race_lane_marker/archive.inc"
+    .include "graphics/common/festival_horse_race_lane_marker/archive.inc"
     .global gUiThreeLayerBackgroundTilemap0
 gUiThreeLayerBackgroundTilemap0:
-    .incbin "graphics/common/layered_background/layout_0.map.lz"
+    .incbin "graphics/common/festival_horse_race_background/layout_0.map.lz"
 
     .global gUiThreeLayerBackgroundTilemap1
 gUiThreeLayerBackgroundTilemap1:
-    .incbin "graphics/common/layered_background/layout_1.map.lz"
+    .incbin "graphics/common/festival_horse_race_background/layout_1.map.lz"
 
     .global gUiThreeLayerBackgroundTilemap2
 gUiThreeLayerBackgroundTilemap2:
-    .incbin "graphics/common/layered_background/layout_2.map.lz"
+    .incbin "graphics/common/festival_horse_race_background/layout_2.map.lz"
 
     .global gUiThreeLayerBackgroundTiles
 gUiThreeLayerBackgroundTiles:
-    .incbin "graphics/common/layered_background/tiles.4bpp.lz"
+    .incbin "graphics/common/festival_horse_race_background/festival_horse_race_background_tiles.4bpp.lz"
     .global gUiThreeLayerBackgroundPalette
 gUiThreeLayerBackgroundPalette:
-    .incbin "graphics/common/layered_background/palettes.gbapal"
+    .incbin "graphics/common/festival_horse_race_background/festival_horse_race_background_palettes.gbapal"
 
     .global gUiThreeLayerBackgroundTilemap3
 gUiThreeLayerBackgroundTilemap3:
-    .incbin "graphics/common/layered_background/layout_3.map.lz"
+    .incbin "graphics/common/festival_horse_race_background/layout_3.map.lz"
 
 	.global gUiResourcePageMap0
 gUiResourcePageMap0:
-	.incbin "graphics/common/resource_page/layer_0.map.lz"
+	.incbin "graphics/common/minigame_animal_care_background/minigame_animal_care_background_layer_0.map.lz"
 	.global gUiResourcePageMap1
 gUiResourcePageMap1:
-	.incbin "graphics/common/resource_page/layer_1.map.lz"
+	.incbin "graphics/common/minigame_animal_care_background/minigame_animal_care_background_layer_1.map.lz"
 	.global gUiResourcePageTiles
 gUiResourcePageTiles:
-	.incbin "graphics/common/resource_page/tiles.4bpp.lz"
+	.incbin "graphics/common/minigame_animal_care_background/minigame_animal_care_background_tiles.4bpp.lz"
 	.global gUiResourcePagePalette
 gUiResourcePagePalette:
-	.incbin "graphics/common/resource_page/palette_banks.gbapal"
+	.incbin "graphics/common/minigame_animal_care_background/palette_banks.gbapal"
 
     .global gChickenFestivalLeftFacingPortraitsArchive
 gChickenFestivalLeftFacingPortraitsArchive:
-    .include "graphics/common/chicken_festival_left_portraits/archive.inc"
+    .include "graphics/common/festival_chicken_left_portraits/archive.inc"
     .global gChickenFestivalRoundLabelArchive
 gChickenFestivalRoundLabelArchive:
-    .include "graphics/common/chicken_festival_round_label/archive.inc"
+    .include "graphics/common/festival_chicken_round_label/archive.inc"
     .global gFrisbeeBackgroundTilemap
 gFrisbeeBackgroundTilemap:
-    .incbin "graphics/common/frisbee_background/background.map.lz"
+    .incbin "graphics/common/minigame_frisbee_background/background.map.lz"
 
     .global gFrisbeeOverlayTilemap
 gFrisbeeOverlayTilemap:
-    .incbin "graphics/common/frisbee_background/overlay.map.lz"
+    .incbin "graphics/common/minigame_frisbee_background/overlay.map.lz"
 
     .global gFrisbeeOverlayTopTilemap
 gFrisbeeOverlayTopTilemap:
-    .incbin "graphics/common/frisbee_background/overlay_top.map.lz"
+    .incbin "graphics/common/minigame_frisbee_background/overlay_top.map.lz"
 
     .global gBeachBackgroundTiles
 gBeachBackgroundTiles:
-    .incbin "graphics/common/frisbee_background/tiles.4bpp.lz"
+    .incbin "graphics/common/minigame_frisbee_background/frisbee_beach_tiles.4bpp.lz"
 
     .global gFrisbeeBackgroundPalettes
 gFrisbeeBackgroundPalettes:
     @ Five BG palette banks. The native 512-byte copy also reads the first
     @ 352 bytes of the following packed animation; preserve this adjacency.
-    .incbin "graphics/common/frisbee_background/palettes.gbapal"
+    .incbin "graphics/common/minigame_frisbee_background/frisbee_beach_palettes.gbapal"
 
     .global gFrisbeeBackgroundAnimationTiles
 gFrisbeeBackgroundAnimationTiles:
     @ Four 48-tile frames; each update copies one frame to BG character block 0.
-    .incbin "graphics/common/frisbee_background/animation.4bpp.lz"
+    .incbin "graphics/common/minigame_frisbee_background/animation.4bpp.lz"
 
     .global gFrisbeeGoodBannerArchive
 gFrisbeeGoodBannerArchive:
-    .include "graphics/common/frisbee_good_banner/archive.inc"
+    .include "graphics/common/minigame_frisbee_good_banner/archive.inc"
     .global gAnimalCareFeedSpriteArchive
 gAnimalCareFeedSpriteArchive:
 
@@ -3726,12 +3726,12 @@ gAnimalCareFeedSpriteArchive:
 .LgUnk_084C0FBC_sprites_end:
     .word (.LgUnk_084C0FBC_tiles_end - .LgUnk_084C0FBC_tiles) / 32
 .LgUnk_084C0FBC_tiles:
-    .incbin "graphics/common/animal_care_feed/group_000.4bpp"
-    .incbin "graphics/common/animal_care_feed/group_001.4bpp"
+    .incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_000.4bpp"
+    .incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_001.4bpp"
 .LgUnk_084C0FBC_tiles_end:
     .word (.LgUnk_084C0FBC_palettes_end - .LgUnk_084C0FBC_palettes) / 32
 .LgUnk_084C0FBC_palettes:
-    .incbin "graphics/common/animal_care_feed/group_000.gbapal"
+    .incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_000.gbapal"
 .LgUnk_084C0FBC_palettes_end:
     .word (.LgUnk_084C0FBC_sixth_end - .LgUnk_084C0FBC_sixth) / 8
 .LgUnk_084C0FBC_sixth:
@@ -3758,12 +3758,12 @@ gAnimalCareFeedSpriteArchive:
 .LgUnk_0873AE54_sprites_end:
     .word (.LgUnk_0873AE54_tiles_end - .LgUnk_0873AE54_tiles) / 32
 .LgUnk_0873AE54_tiles:
-	.incbin "graphics/common/animal_care_feed/group_000.4bpp"
-	.incbin "graphics/common/animal_care_feed/group_001.4bpp"
+	.incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_000.4bpp"
+	.incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_001.4bpp"
 .LgUnk_0873AE54_tiles_end:
     .word (.LgUnk_0873AE54_palettes_end - .LgUnk_0873AE54_palettes) / 32
 .LgUnk_0873AE54_palettes:
-	.incbin "graphics/common/animal_care_feed/group_000.gbapal"
+	.incbin "graphics/common/minigame_animal_care_feed/minigame_animal_care_feed_000.gbapal"
 .LgUnk_0873AE54_palettes_end:
     .word (.LgUnk_0873AE54_sixth_end - .LgUnk_0873AE54_sixth) / 8
 .LgUnk_0873AE54_sixth:
@@ -3777,31 +3777,31 @@ gAnimalCareFeedSpriteArchive:
 
     .global gChickenFestivalRightFacingPortraitArchive
 gChickenFestivalRightFacingPortraitArchive:
-    .include "graphics/common/chicken_festival_right_portraits/archive.inc"
+    .include "graphics/common/festival_chicken_right_portraits/archive.inc"
     .global gHarvestingMinigameBg2TilemapLz
 gHarvestingMinigameBg2TilemapLz:
-    .incbin "graphics/common/harvesting_background/layer_0.map.lz"
+    .incbin "graphics/common/minigame_harvesting_background/minigame_harvesting_background_layer_0.map.lz"
     .global gHarvestingMinigameBg1TilemapLz
 gHarvestingMinigameBg1TilemapLz:
-    .incbin "graphics/common/harvesting_background/layer_1.map.lz"
+    .incbin "graphics/common/minigame_harvesting_background/minigame_harvesting_background_layer_1.map.lz"
     .global gHarvestingMinigameBgTilesLz
 gHarvestingMinigameBgTilesLz:
-    .incbin "graphics/common/harvesting_background/tiles.4bpp.lz"
+    .incbin "graphics/common/minigame_harvesting_background/minigame_harvesting_background_tiles.4bpp.lz"
     .global gHarvestingMinigameBgPalettes
 gHarvestingMinigameBgPalettes:
-    .incbin "graphics/common/harvesting_background/palettes.gbapal"
+    .incbin "graphics/common/minigame_harvesting_background/minigame_harvesting_background_palettes.gbapal"
     .global gHorseRaceTrackDustArchive
 gHorseRaceTrackDustArchive:
-    .include "graphics/common/horse_race_track_dust/archive.inc"
+    .include "graphics/common/festival_horse_race_track_dust/archive.inc"
     .global gChickenFestivalChickenIconArchive
 gChickenFestivalChickenIconArchive:
-    .include "graphics/common/chicken_festival_chicken_icon/archive.inc"
+    .include "graphics/common/festival_chicken_chicken_icon/archive.inc"
     .global gHorseRaceTicketEntryMarkerArchive
 gHorseRaceTicketEntryMarkerArchive:
-    .include "graphics/common/horse_race_ticket_marker/archive.inc"
+    .include "graphics/common/festival_horse_race_ticket_marker/archive.inc"
     .global gHorseRaceStaminaIndicatorArchive
 gHorseRaceStaminaIndicatorArchive:
-    .include "graphics/common/horse_race_stamina_indicator/archive.inc"
+    .include "graphics/common/festival_horse_race_stamina_indicator/archive.inc"
     .global gWateringMinigameSoilTileArchive
 gWateringMinigameSoilTileArchive:
 
@@ -3820,11 +3820,11 @@ gWateringMinigameSoilTileArchive:
 .LgUnk_084C3764_sprites_end:
     .word (.LgUnk_084C3764_tiles_end - .LgUnk_084C3764_tiles) / 32
 .LgUnk_084C3764_tiles:
-    .incbin "graphics/common/watering_soil/group_000.4bpp"
+    .incbin "graphics/common/minigame_watering_soil/minigame_watering_soil.4bpp"
 .LgUnk_084C3764_tiles_end:
     .word (.LgUnk_084C3764_palettes_end - .LgUnk_084C3764_palettes) / 32
 .LgUnk_084C3764_palettes:
-    .incbin "graphics/common/watering_soil/group_000.gbapal"
+    .incbin "graphics/common/minigame_watering_soil/minigame_watering_soil.gbapal"
 .LgUnk_084C3764_palettes_end:
     .word (.LgUnk_084C3764_sixth_end - .LgUnk_084C3764_sixth) / 8
 .LgUnk_084C3764_sixth:
@@ -3848,11 +3848,11 @@ gWateringMinigameSoilTileArchive:
 .LgUnk_0873D5FC_sprites_end:
     .word (.LgUnk_0873D5FC_tiles_end - .LgUnk_0873D5FC_tiles) / 32
 .LgUnk_0873D5FC_tiles:
-	.incbin "graphics/common/watering_soil/group_000.4bpp"
+	.incbin "graphics/common/minigame_watering_soil/minigame_watering_soil.4bpp"
 .LgUnk_0873D5FC_tiles_end:
     .word (.LgUnk_0873D5FC_palettes_end - .LgUnk_0873D5FC_palettes) / 32
 .LgUnk_0873D5FC_palettes:
-	.incbin "graphics/common/watering_soil/group_000.gbapal"
+	.incbin "graphics/common/minigame_watering_soil/minigame_watering_soil.gbapal"
 .LgUnk_0873D5FC_palettes_end:
     .word (.LgUnk_0873D5FC_sixth_end - .LgUnk_0873D5FC_sixth) / 8
 .LgUnk_0873D5FC_sixth:
@@ -3865,34 +3865,34 @@ gWateringMinigameSoilTileArchive:
 
     .global gMinigameMissBannerArchive
 gMinigameMissBannerArchive:
-    .include "graphics/common/miss_banner/archive.inc"
+    .include "graphics/common/minigame_miss_banner/archive.inc"
     .global gMinigamePauseBannerArchive
 gMinigamePauseBannerArchive:
-    .include "graphics/common/pause_banner/archive.inc"
+    .include "graphics/common/minigame_pause_banner/archive.inc"
     .global gMinigameStartBannerArchive
 gMinigameStartBannerArchive:
-    .include "graphics/common/start_banner/archive.inc"
+    .include "graphics/common/minigame_start_banner/archive.inc"
     .global gMinigameDustPuffArchive
 gMinigameDustPuffArchive:
     .include "graphics/common/dust_puff/archive.inc"
     .global gWateringMinigameBg2TilemapLz
 gWateringMinigameBg2TilemapLz:
-    .incbin "graphics/common/watering_background/layer_0.map.lz"
+    .incbin "graphics/common/minigame_watering_background/minigame_watering_background_layer_0.map.lz"
     .global gWateringMinigameBg1TilemapLz
 gWateringMinigameBg1TilemapLz:
-    .incbin "graphics/common/watering_background/layer_1.map.lz"
+    .incbin "graphics/common/minigame_watering_background/minigame_watering_background_layer_1.map.lz"
     .global gWateringMinigameBgTilesLz
 gWateringMinigameBgTilesLz:
-    .incbin "graphics/common/watering_background/tiles.4bpp.lz"
+    .incbin "graphics/common/minigame_watering_background/minigame_watering_background_tiles.4bpp.lz"
     .global gWateringMinigameBgPalettes
 gWateringMinigameBgPalettes:
-    .incbin "graphics/common/watering_background/palettes.gbapal"
+    .incbin "graphics/common/minigame_watering_background/minigame_watering_background_palettes.gbapal"
     .global gHorseRaceBoostOverlayArchive
 gHorseRaceBoostOverlayArchive:
-    .include "graphics/common/horse_race_boost/archive.inc"
+    .include "graphics/common/festival_horse_race_boost/archive.inc"
     .global gFrisbeeDirectionArrowArchive
 gFrisbeeDirectionArrowArchive:
-    .include "graphics/common/frisbee_direction_arrow/archive.inc"
+    .include "graphics/common/minigame_frisbee_direction_arrow/archive.inc"
     .global gMinigameGoldenSwirlArchive
 gMinigameGoldenSwirlArchive:
     .include "graphics/common/golden_swirl/archive.inc"
@@ -3913,11 +3913,11 @@ gWateringMinigameSeedlingArchive:
 .Lwatering_seedling_sprites_end:
     .word (.Lwatering_seedling_tiles_end - .Lwatering_seedling_tiles) / 32
 .Lwatering_seedling_tiles:
-    .incbin "graphics/common/watering_seedling/group_000.4bpp"
+    .incbin "graphics/common/minigame_watering_seedling/minigame_watering_seedling.4bpp"
 .Lwatering_seedling_tiles_end:
     .word (.Lwatering_seedling_palettes_end - .Lwatering_seedling_palettes) / 32
 .Lwatering_seedling_palettes:
-    .incbin "graphics/common/watering_seedling/group_000.gbapal"
+    .incbin "graphics/common/minigame_watering_seedling/minigame_watering_seedling.gbapal"
 .Lwatering_seedling_palettes_end:
     .word (.Lwatering_seedling_sixth_end - .Lwatering_seedling_sixth) / 8
 .Lwatering_seedling_sixth:
@@ -3929,7 +3929,7 @@ gWateringMinigameSeedlingArchive:
 
     .global gChickenFestivalVersusBadgeArchive
 gChickenFestivalVersusBadgeArchive:
-    .include "graphics/common/chicken_festival_versus_badge/archive.inc"
+    .include "graphics/common/festival_chicken_versus_badge/archive.inc"
 
     @ Twenty 32x20 BG tilemaps, loaded in BG3/BG2 frame pairs by
     @ InitializeIntroStoryGraphics; the main loop queues them to VRAM screen blocks.
@@ -4003,12 +4003,12 @@ gIntroStoryBackgroundPalettes:
 gIntroSceneIndexedArchiveCompressed:
 
     .ifdef REGION_JP
-    .incbin "graphics/jp/title_screen/archive.bin.lz"
+    .incbin "graphics/jp/intro_title_screen/archive.bin.lz"
     .else
     .ifdef REGION_DE
-	.incbin "graphics/de/title_screen/archive.bin.lz"
+	.incbin "graphics/de/intro_title_screen/archive.bin.lz"
     .else
-	.incbin "graphics/us/title_screen/archive.bin.lz"
+	.incbin "graphics/us/intro_title_screen/archive.bin.lz"
     .endif
     .endif
 
@@ -4082,30 +4082,30 @@ gIntroSceneSmallIndexedArchive:
 gSharedSceneBackgroundTiles:
 
     .ifdef REGION_JP
-    .incbin "graphics/jp/credits_background/tiles.4bpp.lz"
+    .incbin "graphics/jp/intro_credits_background/credits_background_tiles.4bpp.lz"
     .else
-	.incbin "graphics/us/credits_background/tiles.4bpp.lz"
+	.incbin "graphics/us/intro_credits_background/credits_background_tiles.4bpp.lz"
     .endif
 
     .global gSharedSceneBackgroundPalette
 gSharedSceneBackgroundPalette:
 
     .ifdef REGION_JP
-    .incbin "graphics/jp/credits_background/tiles.gbapal"
+    .incbin "graphics/jp/intro_credits_background/credits_background_tiles.gbapal"
     .else
-	.incbin "graphics/us/credits_background/tiles.gbapal"
+	.incbin "graphics/us/intro_credits_background/credits_background_tiles.gbapal"
     .endif
 
 .global gSharedSceneBackgroundLayer1Tilemap
 gSharedSceneBackgroundLayer1Tilemap:
 
     .ifdef REGION_JP
-    .incbin "graphics/jp/credits_background/layer_1.map.lz"
+    .incbin "graphics/jp/intro_credits_background/credits_background_layer_1.map.lz"
     .else
-	.incbin "graphics/us/credits_background/layer_1.map.lz"
+	.incbin "graphics/us/intro_credits_background/credits_background_layer_1.map.lz"
 	.global gSharedSceneBackgroundLayer0Tilemap
 gSharedSceneBackgroundLayer0Tilemap:
-	.incbin "graphics/us/credits_background/layer_0.map.lz"
+	.incbin "graphics/us/intro_credits_background/credits_background_layer_0.map.lz"
     .endif
 
     .global gBlacksmithCheeseMakerArchive
@@ -4124,11 +4124,11 @@ gBlacksmithCheeseMakerArchive:
 .LgBlacksmithCheeseMakerArchive_sprites_end:
     .word (.LgBlacksmithCheeseMakerArchive_tiles_end - .LgBlacksmithCheeseMakerArchive_tiles) / 32
 .LgBlacksmithCheeseMakerArchive_tiles:
-    .incbin "graphics/common/blacksmith_cheese_maker/group_000.4bpp"
+    .incbin "graphics/common/blacksmith_cheese_maker/blacksmith_cheese_maker.4bpp"
 .LgBlacksmithCheeseMakerArchive_tiles_end:
     .word (.LgBlacksmithCheeseMakerArchive_palettes_end - .LgBlacksmithCheeseMakerArchive_palettes) / 32
 .LgBlacksmithCheeseMakerArchive_palettes:
-    .incbin "graphics/common/blacksmith_cheese_maker/group_000.gbapal"
+    .incbin "graphics/common/blacksmith_cheese_maker/blacksmith_cheese_maker.gbapal"
 .LgBlacksmithCheeseMakerArchive_palettes_end:
     .word (.LgBlacksmithCheeseMakerArchive_sixth_end - .LgBlacksmithCheeseMakerArchive_sixth) / 8
 .LgBlacksmithCheeseMakerArchive_sixth:
@@ -4139,16 +4139,16 @@ gBlacksmithCheeseMakerArchive:
 .LgBlacksmithCheeseMakerArchive_entries_end:
     .global gUiSceneBackgroundLayer0Tilemap
 gUiSceneBackgroundLayer0Tilemap:
-    .incbin "graphics/common/three_layer_scene/layer_0.map.lz"
+    .incbin "graphics/common/calendar_background/calendar_background_layer_0.map.lz"
     .global gUiSceneBackgroundLayer1Tilemap
 gUiSceneBackgroundLayer1Tilemap:
-    .incbin "graphics/common/three_layer_scene/layer_1.map.lz"
+    .incbin "graphics/common/calendar_background/calendar_background_layer_1.map.lz"
     .global gUiSceneBackgroundLayer2Tilemap
 gUiSceneBackgroundLayer2Tilemap:
-    .incbin "graphics/common/three_layer_scene/layer_2.map.lz"
+    .incbin "graphics/common/calendar_background/calendar_background_layer_2.map.lz"
     .global gUiSceneBackgroundTiles
 gUiSceneBackgroundTiles:
-    .incbin "graphics/common/three_layer_scene/tiles.4bpp.lz"
+    .incbin "graphics/common/calendar_background/calendar_background_tiles.4bpp.lz"
     .global gCalendarBackgroundPalette
 gCalendarBackgroundPalette:
     .incbin "graphics/common/calendar/background.gbapal"
@@ -4167,104 +4167,104 @@ gFarmStatusHarvestSpriteTaskIconPalette:
     .global gUiNumberGlyphTiles
     .type gUiNumberGlyphTiles, %object
 gUiNumberGlyphTiles:
-    .incbin "graphics/common/number_glyphs/tiles.4bpp"
+    .incbin "graphics/common/number_glyphs/number_glyphs_tiles.4bpp"
     .size gUiNumberGlyphTiles, . - gUiNumberGlyphTiles
     .global gFarmStatusHarvestSpritesTiles0AE
 gFarmStatusHarvestSpritesTiles0AE:
-    .incbin "graphics/common/farm_status_harvest_sprites/tiles_0_ae.4bpp"
+    .incbin "graphics/common/farm_status_harvest_sprites/harvest_sprites_tiles_0_ae.4bpp"
     .global gFarmStatusHarvestSpritesPagePalette
 gFarmStatusHarvestSpritesPagePalette:
     .incbin "graphics/common/farm_status_harvest_sprites/page_palette.gbapal"
     .global gFarmStatusHarvestSpritesTiles0A5
 gFarmStatusHarvestSpritesTiles0A5:
-    .incbin "graphics/common/farm_status_harvest_sprites/tiles_0_a_5.4bpp"
+    .incbin "graphics/common/farm_status_harvest_sprites/harvest_sprites_tiles_0_a_5.4bpp"
     .global gFarmStatusEarningsTiles0A5
 gFarmStatusEarningsTiles0A5:
-    .incbin "graphics/common/farm_status_earnings/tiles_0_a_5.4bpp"
+    .incbin "graphics/common/farm_status_earnings/earnings_tiles_0_a_5.4bpp"
     .global gFarmStatusToolsTiles09C
 gFarmStatusToolsTiles09C:
-    .incbin "graphics/common/farm_status_tools/tiles_09_c.4bpp"
+    .incbin "graphics/common/farm_status_tools/tools_tiles_09_c.4bpp"
     .global gFarmStatusToolsPagePalette
 gFarmStatusToolsPagePalette:
     .incbin "graphics/common/farm_status_tools/page_palette.gbapal"
     .global gFarmStatusToolsTiles0AE
 gFarmStatusToolsTiles0AE:
-    .incbin "graphics/common/farm_status_tools/tiles_0_ae.4bpp"
+    .incbin "graphics/common/farm_status_tools/tools_tiles_0_ae.4bpp"
     .global gFarmStatusToolsTiles0B7
 gFarmStatusToolsTiles0B7:
-    .incbin "graphics/common/farm_status_tools/tiles_0_b_7.4bpp"
+    .incbin "graphics/common/farm_status_tools/tools_tiles_0_b_7.4bpp"
     .global gFarmStatusToolsTiles0A5
 gFarmStatusToolsTiles0A5:
-    .incbin "graphics/common/farm_status_tools/tiles_0_a_5.4bpp"
+    .incbin "graphics/common/farm_status_tools/tools_tiles_0_a_5.4bpp"
     .global gFarmStatusEarningsTiles09C
 gFarmStatusEarningsTiles09C:
-    .incbin "graphics/common/farm_status_earnings/tiles_09_c.4bpp"
+    .incbin "graphics/common/farm_status_earnings/earnings_tiles_09_c.4bpp"
     .global gFarmStatusEarningsPagePalette
 gFarmStatusEarningsPagePalette:
     .incbin "graphics/common/farm_status_earnings/page_palette.gbapal"
     .global gFarmStatusHarvestSpritesTiles09C
 gFarmStatusHarvestSpritesTiles09C:
-    .incbin "graphics/common/farm_status_harvest_sprites/tiles_09_c.4bpp"
+    .incbin "graphics/common/farm_status_harvest_sprites/harvest_sprites_tiles_09_c.4bpp"
     .global gFarmStatusFarmerPortraitTiles
 gFarmStatusFarmerPortraitTiles:
-    .incbin "graphics/common/chicken_festival/icon_00.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_00.4bpp"
     .global gFarmStatusFarmerPortraitPalette
 gFarmStatusFarmerPortraitPalette:
-    .incbin "graphics/common/chicken_festival/icon_00.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_00.gbapal"
     .global gAnimalFestivalIcon01Tiles
 gAnimalFestivalIcon01Tiles:
-    .incbin "graphics/common/chicken_festival/icon_01.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_01.4bpp"
     .global gAnimalFestivalIcon01Palette
 gAnimalFestivalIcon01Palette:
-    .incbin "graphics/common/chicken_festival/icon_01.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_01.gbapal"
     .global gFarmStatusPopuriPortraitTiles
 gFarmStatusPopuriPortraitTiles:
-    .incbin "graphics/common/chicken_festival/icon_02.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_02.4bpp"
     .global gFarmStatusPopuriPortraitPalette
 gFarmStatusPopuriPortraitPalette:
-    .incbin "graphics/common/chicken_festival/icon_02.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_02.gbapal"
     .global gFarmStatusChildPortraitTiles
 gFarmStatusChildPortraitTiles:
-    .incbin "graphics/common/chicken_festival/icon_03.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_03.4bpp"
     .global gFarmStatusChildPortraitPalette
 gFarmStatusChildPortraitPalette:
-    .incbin "graphics/common/chicken_festival/icon_03.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_03.gbapal"
     .global gAdultCowIconTiles
 gAdultCowIconTiles:
-    .incbin "graphics/common/chicken_festival/icon_04.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_04.4bpp"
     .global gAdultCowIconPalette
 gAdultCowIconPalette:
-    .incbin "graphics/common/chicken_festival/icon_04.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_04.gbapal"
     .global gYoungCowIconTiles
 gYoungCowIconTiles:
-    .incbin "graphics/common/chicken_festival/icon_05.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_05.4bpp"
     .global gYoungCowIconPalette
 gYoungCowIconPalette:
-    .incbin "graphics/common/chicken_festival/icon_05.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_05.gbapal"
     .global gPregnantCowIconTiles
 gPregnantCowIconTiles:
-    .incbin "graphics/common/chicken_festival/icon_06.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_06.4bpp"
     .global gPregnantCowIconPalette
 gPregnantCowIconPalette:
-    .incbin "graphics/common/chicken_festival/icon_06.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_06.gbapal"
     .global gCalfIconTiles
 gCalfIconTiles:
-    .incbin "graphics/common/chicken_festival/icon_07.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_07.4bpp"
     .global gCalfIconPalette
 gCalfIconPalette:
-    .incbin "graphics/common/chicken_festival/icon_07.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_07.gbapal"
     .global gMilkedCowIconTiles
 gMilkedCowIconTiles:
-    .incbin "graphics/common/chicken_festival/icon_08.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_08.4bpp"
     .global gMilkedCowIconPalette
 gMilkedCowIconPalette:
-    .incbin "graphics/common/chicken_festival/icon_08.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_08.gbapal"
     .global gAnimalFestivalIcon09Tiles
 gAnimalFestivalIcon09Tiles:
-    .incbin "graphics/common/chicken_festival/icon_09.4bpp"
+    .incbin "graphics/common/festival_chicken/icon_09.4bpp"
     .global gAnimalFestivalIcon09Palette
 gAnimalFestivalIcon09Palette:
-    .incbin "graphics/common/chicken_festival/icon_09.gbapal"
+    .incbin "graphics/common/festival_chicken/icon_09.gbapal"
     @ Records-screen minigame icon/palette boundaries.  The paired labels are
     @ preserved because records_screen.cc uses ordinary relocations.
     .global gRecordsMinigameTask00Tiles
@@ -4382,7 +4382,7 @@ gFarmStatusToolsPaletteBank1:
     .incbin "graphics/common/farm_status_tools/palette_bank_1.gbapal"
     .global gFarmStatusHarvestSpritesTiles077
 gFarmStatusHarvestSpritesTiles077:
-    .incbin "graphics/common/farm_status_harvest_sprites/tiles_077.4bpp"
+    .incbin "graphics/common/farm_status_harvest_sprites/harvest_sprites_tiles_077.4bpp"
     .global gFarmStatusHarvestSpritesTile071
 gFarmStatusHarvestSpritesTile071:
     .incbin "graphics/common/farm_status_harvest_sprites/tile_071.4bpp"
@@ -4401,7 +4401,7 @@ gFarmStatusToolsTile059:
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
     .global gFarmStatusHarvestSpritesTiles073
 gFarmStatusHarvestSpritesTiles073:
-    .incbin "graphics/common/farm_status_harvest_sprites/tiles_073.4bpp"
+    .incbin "graphics/common/farm_status_harvest_sprites/harvest_sprites_tiles_073.4bpp"
     .global gFarmStatusHarvestSpritesTile070
 gFarmStatusHarvestSpritesTile070:
     .incbin "graphics/common/farm_status_harvest_sprites/tile_070.4bpp"
@@ -4488,11 +4488,11 @@ gBlacksmithMayonnaiseMakerArchive:
 .LgBlacksmithMayonnaiseMakerArchive_sprites_end:
     .word (.LgBlacksmithMayonnaiseMakerArchive_tiles_end - .LgBlacksmithMayonnaiseMakerArchive_tiles) / 32
 .LgBlacksmithMayonnaiseMakerArchive_tiles:
-    .incbin "graphics/common/blacksmith_mayonnaise_maker/group_000.4bpp"
+    .incbin "graphics/common/blacksmith_mayonnaise_maker/blacksmith_mayonnaise_maker.4bpp"
 .LgBlacksmithMayonnaiseMakerArchive_tiles_end:
     .word (.LgBlacksmithMayonnaiseMakerArchive_palettes_end - .LgBlacksmithMayonnaiseMakerArchive_palettes) / 32
 .LgBlacksmithMayonnaiseMakerArchive_palettes:
-    .incbin "graphics/common/blacksmith_mayonnaise_maker/group_000.gbapal"
+    .incbin "graphics/common/blacksmith_mayonnaise_maker/blacksmith_mayonnaise_maker.gbapal"
 .LgBlacksmithMayonnaiseMakerArchive_palettes_end:
     .word (.LgBlacksmithMayonnaiseMakerArchive_sixth_end - .LgBlacksmithMayonnaiseMakerArchive_sixth) / 8
 .LgBlacksmithMayonnaiseMakerArchive_sixth:
@@ -4517,11 +4517,11 @@ gSpecialMerchantRecordPlayerArchive:
 .LgSpecialMerchantRecordPlayerArchive_sprites_end:
     .word (.LgSpecialMerchantRecordPlayerArchive_tiles_end - .LgSpecialMerchantRecordPlayerArchive_tiles) / 32
 .LgSpecialMerchantRecordPlayerArchive_tiles:
-    .incbin "graphics/common/special_merchant_record_player/group_000.4bpp"
+    .incbin "graphics/common/special_merchant_record_player/special_merchant_record_player.4bpp"
 .LgSpecialMerchantRecordPlayerArchive_tiles_end:
     .word (.LgSpecialMerchantRecordPlayerArchive_palettes_end - .LgSpecialMerchantRecordPlayerArchive_palettes) / 32
 .LgSpecialMerchantRecordPlayerArchive_palettes:
-    .incbin "graphics/common/special_merchant_record_player/group_000.gbapal"
+    .incbin "graphics/common/special_merchant_record_player/special_merchant_record_player.gbapal"
 .LgSpecialMerchantRecordPlayerArchive_palettes_end:
     .word (.LgSpecialMerchantRecordPlayerArchive_sixth_end - .LgSpecialMerchantRecordPlayerArchive_sixth) / 8
 .LgSpecialMerchantRecordPlayerArchive_sixth:
@@ -4559,11 +4559,11 @@ gBlacksmithYarnMakerArchive:
 .LgBlacksmithYarnMakerArchive_sprites_end:
     .word (.LgBlacksmithYarnMakerArchive_tiles_end - .LgBlacksmithYarnMakerArchive_tiles) / 32
 .LgBlacksmithYarnMakerArchive_tiles:
-    .incbin "graphics/common/blacksmith_yarn_maker/group_000.4bpp"
+    .incbin "graphics/common/blacksmith_yarn_maker/blacksmith_yarn_maker.4bpp"
 .LgBlacksmithYarnMakerArchive_tiles_end:
     .word (.LgBlacksmithYarnMakerArchive_palettes_end - .LgBlacksmithYarnMakerArchive_palettes) / 32
 .LgBlacksmithYarnMakerArchive_palettes:
-    .incbin "graphics/common/blacksmith_yarn_maker/group_000.gbapal"
+    .incbin "graphics/common/blacksmith_yarn_maker/blacksmith_yarn_maker.gbapal"
 .LgBlacksmithYarnMakerArchive_palettes_end:
     .word (.LgBlacksmithYarnMakerArchive_sixth_end - .LgBlacksmithYarnMakerArchive_sixth) / 8
 .LgBlacksmithYarnMakerArchive_sixth:
@@ -4628,12 +4628,12 @@ gTownMapTownCottageWinterTilemap:
 gMapClockStatusGlyphTiles:
 
     .ifdef REGION_JP
-    .incbin "graphics/jp/clock_font/glyph_indices.4bpp"
+    .incbin "graphics/jp/clock_font/clock_status_glyphs.4bpp"
     .else
     .ifdef REGION_DE
-    .incbin "graphics/de/clock_font/glyph_indices.4bpp"
+    .incbin "graphics/de/clock_font/clock_status_glyphs.4bpp"
     .else
-    .incbin "graphics/us/clock_font/glyph_indices.4bpp"
+    .incbin "graphics/us/clock_font/clock_status_glyphs.4bpp"
     .endif
     .incbin "graphics/common/clock_font/tail.bin"
     .endif
