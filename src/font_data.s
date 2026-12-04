@@ -2,7 +2,7 @@
 
     .global gFontSingleWidthGlyphData
 gFontSingleWidthGlyphData:
-    .incbin "graphics/font/shared/single_width_font.1bpp"
+    .incbin "graphics/common/font/single_width_font.1bpp"
     .global gFontSingleByteGlyphIndices
 gFontSingleByteGlyphIndices:
     .hword 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
@@ -60,7 +60,7 @@ gFontSingleByteGlyphIndices:
     .endif
     .global gFontDoubleWidthGlyphData
 gFontDoubleWidthGlyphData:
-    .incbin "graphics/font/shared/double_width_font.1bpp"
+    .incbin "graphics/common/font/double_width_font.1bpp"
     .global gFontShiftJisGlyphIndices
 gFontShiftJisGlyphIndices:
     .hword 0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007

@@ -6,6 +6,7 @@
 *.elf
 *.gba
 *.map
+!graphics/**/*.map
 *.sav
 *.lz
 
@@ -15,13 +16,11 @@ graphics/**/*.1bpp
 graphics/**/*.4bpp
 graphics/**/*.8bpp
 graphics/**/*.gbapal
-!graphics/ui/scene_080bcfac/shared/tiles.4bpp
-graphics/map_state_palettes/shared/*.0x70
 tools/verify-gfx-range
 tools/verify-gfx-range.exe
 tools/scaninc/scaninc
 tools/scaninc/scaninc.exe
-graphics/intro_scene/indexed_archive/*/archive.bin
+graphics/*/title_screen/archive.bin
 __pycache__/
 tools/textproc/fomt-*
 tools/mary/mary

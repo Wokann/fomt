@@ -3,7 +3,7 @@
 
 extern "C" {
 
-// All 272 distinct compressed visual payloads build from PNG/PAL/native maps.
+// All 272 distinct compressed visual payloads build from indexed tiles, palettes and native layer maps.
 // Shared fields reference the same physical payload, not copied assets.
 extern u8 const gMapFarmAndTutorialTilesLz[];
 extern u8 const gMapFarmDayAndTutorialPaletteLz[];
@@ -280,534 +280,72 @@ extern u8 const gMapSpringMineEntranceTilemapLayer1Lz[];
 
 // Each resource label names its payload, not an EU-only archive header.
 MapData const gMapData[MAP_DATA_COUNT] = {
-    /* 0x00 */ {
-        gMapFarmAndTutorialTilesLz,
-        { gMapFarmDayAndTutorialPaletteLz, gMapFarmNightPaletteLz },
-        { gMapFarmTilemapLayer0Lz, gMapFarmTilemapLayer1Lz, gMapFarmTilemapLayer2Lz },
-        gMapFarmTerrainAttributes,
-        gMapFarmTerrainGrid,
-        0x0080, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x01 */ {
-        gMapFarmWinterTilesLz,
-        { gMapFarmWinterDayPaletteLz, gMapFarmWinterNightPaletteLz },
-        { gMapFarmWinterTilemapLayer0Lz, gMapFarmWinterTilemapLayer1Lz, gMapFarmWinterTilemapLayer2Lz },
-        gMapFarmTerrainAttributes,
-        gMapFarmTerrainGrid,
-        0x0080, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x02 */ {
-        gMapRoseSquareTilesLz,
-        { gMapRoseSquareDayPaletteLz, gMapRoseSquareNightPaletteLz },
-        { gMapRoseSquareTilemapLayer0Lz, gMapRoseSquareTilemapLayer1Lz, gMapRoseSquareTilemapLayer2Lz },
-        gMapRoseSquareTerrainAttributes,
-        gMapRoseSquareTerrainGrid,
-        0x003C, 0x0038, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x03 */ {
-        gMapRoseSquareWinterTilesLz,
-        { gMapRoseSquareWinterDayPaletteLz, gMapRoseSquareWinterNightPaletteLz },
-        { gMapRoseSquareWinterTilemapLayer0Lz, gMapRoseSquareWinterTilemapLayer1Lz, gMapRoseSquareWinterTilemapLayer2Lz },
-        gMapRoseSquareTerrainAttributes,
-        gMapRoseSquareTerrainGrid,
-        0x003C, 0x0038, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x04 */ {
-        gMapNorthSideTownTilesLz,
-        { gMapNorthSideTownDayPaletteLz, gMapNorthSideTownNightPaletteLz },
-        { gMapNorthSideTownTilemapLayer0Lz, gMapNorthSideTownTilemapLayer1Lz, gMapNorthSideTownTilemapLayer2Lz },
-        gMapNorthSideTownTerrainAttributes,
-        gMapNorthSideTownTerrainGrid,
-        0x00B0, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x05 */ {
-        gMapNorthSideTownWinterTilesLz,
-        { gMapNorthSideTownWinterDayPaletteLz, gMapNorthSideTownWinterNightPaletteLz },
-        { gMapNorthSideTownWinterTilemapLayer0Lz, gMapNorthSideTownWinterTilemapLayer1Lz, gMapNorthSideTownWinterTilemapLayer2Lz },
-        gMapNorthSideTownTerrainAttributes,
-        gMapNorthSideTownTerrainGrid,
-        0x00B0, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x06 */ {
-        gMapSouthSideTownTilesLz,
-        { gMapSouthSideTownDayPaletteLz, gMapSouthSideTownNightPaletteLz },
-        { gMapSouthSideTownTilemapLayer0Lz, gMapSouthSideTownTilemapLayer1Lz, gMapSouthSideTownTilemapLayer2Lz },
-        gMapSouthSideTownTerrainAttributes,
-        gMapSouthSideTownTerrainGrid,
-        0x00AD, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x07 */ {
-        gMapSouthSideTownWinterTilesLz,
-        { gMapSouthSideTownWinterDayPaletteLz, gMapSouthSideTownWinterNightPaletteLz },
-        { gMapSouthSideTownWinterTilemapLayer0Lz, gMapSouthSideTownWinterTilemapLayer1Lz, gMapSouthSideTownWinterTilemapLayer2Lz },
-        gMapSouthSideTownTerrainAttributes,
-        gMapSouthSideTownTerrainGrid,
-        0x00AD, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x08 */ {
-        gMapMineralBeachTilesLz,
-        { gMapMineralBeachDayPaletteLz, gMapMineralBeachNightPaletteLz },
-        { gMapMineralBeachTilemapLayer0Lz, gMapMineralBeachTilemapLayer1Lz, gMapMineralBeachTilemapLayer2Lz },
-        gMapMineralBeachTerrainAttributes,
-        gMapMineralBeachTerrainGrid,
-        0x0040, 0x0050, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x09 */ {
-        gMapMineralBeachWinterTilesLz,
-        { gMapMineralBeachWinterDayPaletteLz, gMapMineralBeachWinterNightPaletteLz },
-        { gMapMineralBeachWinterTilemapLayer0Lz, gMapMineralBeachWinterTilemapLayer1Lz, gMapMineralBeachWinterTilemapLayer2Lz },
-        gMapMineralBeachTerrainAttributes,
-        gMapMineralBeachTerrainGrid,
-        0x0040, 0x0050, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0A */ {
-        gMapBehindChurchAndForestTilesLz,
-        { gMapBehindChurchAndForestDayPaletteLz, gMapBehindChurchAndForestNightPaletteLz },
-        { gMapBehindChurchTilemapLayer0Lz, gMapBehindChurchTilemapLayer1Lz, gMapBehindChurchTilemapLayer2Lz },
-        gMapBehindChurchTerrainAttributes,
-        gMapBehindChurchTerrainGrid,
-        0x0040, 0x0030, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0B */ {
-        gMapBehindChurchAndForestWinterTilesLz,
-        { gMapBehindChurchAndForestWinterDayPaletteLz, gMapBehindChurchAndForestWinterNightPaletteLz },
-        { gMapBehindChurchWinterTilemapLayer0Lz, gMapBehindChurchWinterTilemapLayer1Lz, gMapBehindChurchWinterTilemapLayer2Lz },
-        gMapBehindChurchTerrainAttributes,
-        gMapBehindChurchTerrainGrid,
-        0x0040, 0x0030, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0C */ {
-        gMapBehindChurchAndForestTilesLz,
-        { gMapBehindChurchAndForestDayPaletteLz, gMapBehindChurchAndForestNightPaletteLz },
-        { gMapForestTilemapLayer0Lz, gMapForestTilemapLayer1Lz, gMapForestTilemapLayer2Lz },
-        gMapForestTerrainAttributes,
-        gMapForestTerrainGrid,
-        0x0080, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0D */ {
-        gMapBehindChurchAndForestWinterTilesLz,
-        { gMapBehindChurchAndForestWinterDayPaletteLz, gMapBehindChurchAndForestWinterNightPaletteLz },
-        { gMapForestWinterTilemapLayer0Lz, gMapForestWinterTilemapLayer1Lz, gMapForestWinterTilemapLayer2Lz },
-        gMapForestTerrainAttributes,
-        gMapForestTerrainGrid,
-        0x0080, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0E */ {
-        gMapMothersHillMiddleTilesLz,
-        { gMapMothersHillMiddleDayPaletteLz, gMapMothersHillMiddleNightPaletteLz },
-        { gMapMothersHillMiddleTilemapLayer0Lz, gMapMothersHillMiddleTilemapLayer1Lz, gMapMothersHillMiddleTilemapLayer2Lz },
-        gMapMothersHillMiddleTerrainAttributes,
-        gMapMothersHillMiddleTerrainGrid,
-        0x0096, 0x0064, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x0F */ {
-        gMapMothersHillMiddleWinterTilesLz,
-        { gMapMothersHillMiddleWinterDayPaletteLz, gMapMothersHillMiddleWinterNightPaletteLz },
-        { gMapMothersHillMiddleWinterTilemapLayer0Lz, gMapMothersHillMiddleWinterTilemapLayer1Lz, gMapMothersHillMiddleWinterTilemapLayer2Lz },
-        gMapMothersHillMiddleTerrainAttributes,
-        gMapMothersHillMiddleTerrainGrid,
-        0x0096, 0x0064, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x10 */ {
-        gMapMothersHillSummitTilesLz,
-        { gMapMothersHillSummitDayPaletteLz, gMapMothersHillSummitNightPaletteLz },
-        { gMapMothersHillSummitTilemapLayer0Lz, gMapMothersHillSummitTilemapLayer1Lz, gMapMothersHillSummitTilemapLayer2Lz },
-        gMapMothersHillSummitTerrainAttributes,
-        gMapMothersHillSummitTerrainGrid,
-        0x003C, 0x003C, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x11 */ {
-        gMapMothersHillSummitWinterTilesLz,
-        { gMapMothersHillSummitWinterDayPaletteLz, gMapMothersHillSummitWinterNightPaletteLz },
-        { gMapMothersHillSummitWinterTilemapLayer0Lz, gMapMothersHillSummitWinterTilemapLayer1Lz, gMapMothersHillSummitWinterTilemapLayer2Lz },
-        gMapMothersHillSummitTerrainAttributes,
-        gMapMothersHillSummitTerrainGrid,
-        0x003C, 0x003C, 0x00, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x12 */ {
-        gMapAjaWineryTilesLz,
-        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
-        { gMapAjaWinery1FTilemapLayer0Lz, gMapAjaWinery1FTilemapLayer1Lz, gMapAjaWinery1FTilemapLayer2Lz },
-        gMapAjaWinery1FTerrainAttributes,
-        gMapAjaWinery1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x13 */ {
-        gMapAjaWineryTilesLz,
-        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
-        { gMapAjaWinery2FTilemapLayer0Lz, gMapAjaWinery2FTilemapLayer1Lz, gMapAjaWinery2FTilemapLayer2Lz },
-        gMapAjaWinery2FTerrainAttributes,
-        gMapAjaWinery2FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x14 */ {
-        gMapAjaWineryTilesLz,
-        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
-        { gMapAjaWineryStorage1FTilemapLayer0Lz, gMapAjaWineryStorage1FTilemapLayer1Lz, gMapAjaWineryStorage1FTilemapLayer2Lz },
-        gMapAjaWineryStorage1FTerrainAttributes,
-        gMapAjaWineryStorage1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x15 */ {
-        gMapAjaWineryTilesLz,
-        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
-        { gMapAjaWineryStorageB1FTilemapLayer0Lz, gMapAjaWineryStorageB1FTilemapLayer1Lz, gMapAjaWineryStorageB1FTilemapLayer2Lz },
-        gMapAjaWineryStorageB1FTerrainAttributes,
-        gMapAjaWineryStorageB1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x16 */ {
-        gMapInnTilesLz,
-        { gMapInnPaletteLz, gMapInnPaletteLz },
-        { gMapInn1FTilemapLayer0Lz, gMapInn1FTilemapLayer1Lz, gMapInn1FTilemapLayer2Lz },
-        gMapInn1FTerrainAttributes,
-        gMapInn1FTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x17 */ {
-        gMapInnTilesLz,
-        { gMapInnPaletteLz, gMapInnPaletteLz },
-        { gMapInnBackRoomTilemapLayer0Lz, gMapInnBackRoomTilemapLayer1Lz, gMapInnBackRoomTilemapLayer2Lz },
-        gMapInnBackRoomTerrainAttributes,
-        gMapInnBackRoomTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x18 */ {
-        gMapInnTilesLz,
-        { gMapInnPaletteLz, gMapInnPaletteLz },
-        { gMapInn2FTilemapLayer0Lz, gMapInn2FTilemapLayer1Lz, gMapInn2FTilemapLayer2Lz },
-        gMapInn2FTerrainAttributes,
-        gMapInn2FTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x19 */ {
-        gMapSupermarketTilesLz,
-        { gMapSupermarketPaletteLz, gMapSupermarketPaletteLz },
-        { gMapSupermarketTilemapLayer0Lz, gMapSupermarketTilemapLayer1Lz, gMapSupermarketTilemapLayer2Lz },
-        gMapSupermarketTerrainAttributes,
-        gMapSupermarketTerrainGrid,
-        0x0024, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1A */ {
-        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
-        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
-        { gMapSupermarketBackRoomTilemapLayer0Lz, gMapSupermarketBackRoomTilemapLayer1Lz, gMapSupermarketBackRoomTilemapLayer2Lz },
-        gMapSupermarketBackRoomTerrainAttributes,
-        gMapSupermarketBackRoomTerrainGrid,
-        0x0024, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1B */ {
-        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
-        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
-        { gMapKaiRestaurantTilemapLayer0Lz, gMapKaiRestaurantTilemapLayer1Lz, gMapKaiRestaurantTilemapLayer2Lz },
-        gMapKaiRestaurantTerrainAttributes,
-        gMapKaiRestaurantTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1C */ {
-        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
-        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
-        { gMapZackHouseTilemapLayer0Lz, gMapZackHouseTilemapLayer1Lz, gMapZackHouseTilemapLayer2Lz },
-        gMapZackHouseTerrainAttributes,
-        gMapZackHouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1D */ {
-        gMapClinicAndChurchTilesLz,
-        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
-        { gMapMineralClinic1FTilemapLayer0Lz, gMapMineralClinic1FTilemapLayer1Lz, gMapMineralClinic1FTilemapLayer2Lz },
-        gMapMineralClinic1FTerrainAttributes,
-        gMapMineralClinic1FTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1E */ {
-        gMapClinicAndChurchTilesLz,
-        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
-        { gMapMineralClinic2FTilemapLayer0Lz, gMapMineralClinic2FTilemapLayer1Lz, gMapMineralClinic2FTilemapLayer2Lz },
-        gMapMineralClinic2FTerrainAttributes,
-        gMapMineralClinic2FTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x1F */ {
-        gMapClinicAndChurchTilesLz,
-        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
-        { gMapChurchTilemapLayer0Lz, gMapChurchTilemapLayer1Lz, gMapChurchTilemapLayer2Lz },
-        gMapChurchTerrainAttributes,
-        gMapChurchTerrainGrid,
-        0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x20 */ {
-        gMapLibraryAndBasilHouseTilesLz,
-        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
-        { gMapLibrary1FTilemapLayer0Lz, gMapLibrary1FTilemapLayer1Lz, gMapLibrary1FTilemapLayer2Lz },
-        gMapLibrary1FTerrainAttributes,
-        gMapLibrary1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x21 */ {
-        gMapLibraryAndBasilHouseTilesLz,
-        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
-        { gMapLibrary2FTilemapLayer0Lz, gMapLibrary2FTilemapLayer1Lz, gMapLibrary2FTilemapLayer2Lz },
-        gMapLibrary2FTerrainAttributes,
-        gMapLibrary2FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x22 */ {
-        gMapLibraryAndBasilHouseTilesLz,
-        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
-        { gMapBasilHouse1FTilemapLayer0Lz, gMapBasilHouse1FTilemapLayer1Lz, gMapBasilHouse1FTilemapLayer2Lz },
-        gMapBasilHouse1FTerrainAttributes,
-        gMapBasilHouse1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x23 */ {
-        gMapLibraryAndBasilHouseTilesLz,
-        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
-        { gMapBasilHouse2FTilemapLayer0Lz, gMapBasilHouse2FTilemapLayer1Lz, gMapBasilHouse2FTilemapLayer2Lz },
-        gMapBasilHouse2FTerrainAttributes,
-        gMapBasilHouse2FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x24 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapChickenCoopTilemapLayer0Lz, gMapChickenCoopTilemapLayer1Lz, gMapChickenCoopTilemapLayer2Lz },
-        gMapChickenCoopTerrainAttributes,
-        gMapChickenCoopTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x25 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapChickenCoopUpgrade1TilemapLayer0Lz, gMapChickenCoopUpgrade1TilemapLayer1Lz, gMapChickenCoopUpgrade1TilemapLayer2Lz },
-        gMapChickenCoopUpgrade1TerrainAttributes,
-        gMapChickenCoopUpgrade1TerrainGrid,
-        0x002A, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x26 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapBarnTilemapLayer0Lz, gMapBarnTilemapLayer1Lz, gMapBarnTilemapLayer2Lz },
-        gMapBarnTerrainAttributes,
-        gMapBarnTerrainGrid,
-        0x002E, 0x0024, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x27 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapBarnUpgrade1TilemapLayer0Lz, gMapBarnUpgrade1TilemapLayer1Lz, gMapBarnUpgrade1TilemapLayer2Lz },
-        gMapBarnUpgrade1TerrainAttributes,
-        gMapBarnUpgrade1TerrainGrid,
-        0x004C, 0x0024, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x28 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapHorseStableTilemapLayer0Lz, gMapHorseStableTilemapLayer1Lz, gMapHorseStableTilemapLayer2Lz },
-        gMapHorseStableTerrainAttributes,
-        gMapHorseStableTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x29 */ {
-        gMapFarmhouseTilesLz,
-        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
-        { gMapFarmhouseTilemapLayer0Lz, gMapFarmhouseTilemapLayer1Lz, gMapFarmhouseTilemapLayer2Lz },
-        gMapFarmhouseTerrainAttributes,
-        gMapFarmhouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2A */ {
-        gMapFarmhouseTilesLz,
-        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
-        { gMapFarmhouseUpgrade1TilemapLayer0Lz, gMapFarmhouseUpgrade1TilemapLayer1Lz, gMapFarmhouseUpgrade1TilemapLayer2Lz },
-        gMapFarmhouseUpgrade1TerrainAttributes,
-        gMapFarmhouseUpgrade1TerrainGrid,
-        0x002D, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2B */ {
-        gMapFarmhouseTilesLz,
-        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
-        { gMapFarmhouseUpgrade2TilemapLayer0Lz, gMapFarmhouseUpgrade2TilemapLayer1Lz, gMapFarmhouseUpgrade2TilemapLayer2Lz },
-        gMapFarmhouseUpgrade2TerrainAttributes,
-        gMapFarmhouseUpgrade2TerrainGrid,
-        0x003B, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2C */ {
-        gMapPoultryFarmHouseTilesLz,
-        { gMapPoultryFarmHousePaletteLz, gMapPoultryFarmHousePaletteLz },
-        { gMapPoultryFarmHouse1FTilemapLayer0Lz, gMapPoultryFarmHouse1FTilemapLayer1Lz, gMapPoultryFarmHouse1FTilemapLayer2Lz },
-        gMapPoultryFarmHouse1FTerrainAttributes,
-        gMapPoultryFarmHouse1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2D */ {
-        gMapPoultryFarmHouseTilesLz,
-        { gMapPoultryFarmHousePaletteLz, gMapPoultryFarmHousePaletteLz },
-        { gMapPoultryFarmHouse2FTilemapLayer0Lz, gMapPoultryFarmHouse2FTilemapLayer1Lz, gMapPoultryFarmHouse2FTilemapLayer2Lz },
-        gMapPoultryFarmHouse2FTerrainAttributes,
-        gMapPoultryFarmHouse2FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2E */ {
-        gMapYodelRanchHouseTilesLz,
-        { gMapYodelRanchHousePaletteLz, gMapYodelRanchHousePaletteLz },
-        { gMapYodelRanchHouse1FTilemapLayer0Lz, gMapYodelRanchHouse1FTilemapLayer1Lz, gMapYodelRanchHouse1FTilemapLayer2Lz },
-        gMapYodelRanchHouse1FTerrainAttributes,
-        gMapYodelRanchHouse1FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x2F */ {
-        gMapYodelRanchHouseTilesLz,
-        { gMapYodelRanchHousePaletteLz, gMapYodelRanchHousePaletteLz },
-        { gMapYodelRanchHouse2FTilemapLayer0Lz, gMapYodelRanchHouse2FTilemapLayer1Lz, gMapYodelRanchHouse2FTilemapLayer2Lz },
-        gMapYodelRanchHouse2FTerrainAttributes,
-        gMapYodelRanchHouse2FTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x30 */ {
-        gMapBlacksmithAndGotzHouseTilesLz,
-        { gMapBlacksmithAndGotzHousePaletteLz, gMapBlacksmithAndGotzHousePaletteLz },
-        { gMapBlacksmithTilemapLayer0Lz, gMapBlacksmithTilemapLayer1Lz, gMapBlacksmithTilemapLayer2Lz },
-        gMapBlacksmithTerrainAttributes,
-        gMapBlacksmithTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x31 */ {
-        gMapBlacksmithAndGotzHouseTilesLz,
-        { gMapBlacksmithAndGotzHousePaletteLz, gMapBlacksmithAndGotzHousePaletteLz },
-        { gMapGotzHouseTilemapLayer0Lz, gMapGotzHouseTilemapLayer1Lz, gMapGotzHouseTilemapLayer2Lz },
-        gMapGotzHouseTerrainAttributes,
-        gMapGotzHouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x32 */ {
-        gMapMayorAndEllenHousesTilesLz,
-        { gMapMayorAndEllenHousesPaletteLz, gMapMayorAndEllenHousesPaletteLz },
-        { gMapMayorHouseTilemapLayer0Lz, gMapMayorHouseTilemapLayer1Lz, gMapMayorHouseTilemapLayer2Lz },
-        gMapMayorHouseTerrainAttributes,
-        gMapMayorHouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x33 */ {
-        gMapMayorAndEllenHousesTilesLz,
-        { gMapMayorAndEllenHousesPaletteLz, gMapMayorAndEllenHousesPaletteLz },
-        { gMapEllenHouseTilemapLayer0Lz, gMapEllenHouseTilemapLayer1Lz, gMapEllenHouseTilemapLayer2Lz },
-        gMapEllenHouseTerrainAttributes,
-        gMapEllenHouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x34 */ {
-        gMapHarvestSpritesHutTilesLz,
-        { gMapHarvestSpritesHutPaletteLz, gMapHarvestSpritesHutPaletteLz },
-        { gMapHarvestSpritesHutTilemapLayer0Lz, gMapHarvestSpritesHutTilemapLayer1Lz, gMapHarvestSpritesHutTilemapLayer2Lz },
-        gMapHarvestSpritesHutTerrainAttributes,
-        gMapHarvestSpritesHutTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x35 */ {
-        gMapCottagesTilesLz,
-        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
-        { gMapMountainCottageTilemapLayer0Lz, gMapMountainCottageTilemapLayer1Lz, gMapMountainCottageTilemapLayer2Lz },
-        gMapMountainCottageTerrainAttributes,
-        gMapMountainCottageTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x36 */ {
-        gMapCottagesTilesLz,
-        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
-        { gMapBeachHouseTilemapLayer0Lz, gMapBeachHouseTilemapLayer1Lz, gMapBeachHouseTilemapLayer2Lz },
-        gMapBeachHouseTerrainAttributes,
-        gMapBeachHouseTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x37 */ {
-        gMapCottagesTilesLz,
-        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
-        { gMapTownCottageTilemapLayer0Lz, gMapTownCottageTilemapLayer1Lz, gMapTownCottageTilemapLayer2Lz },
-        gMapTownCottageTerrainAttributes,
-        gMapTownCottageTerrainGrid,
-        0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x38 */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapMineStartingFloorTilemapLayer0Lz, gMapMineStartingFloorTilemapLayer1Lz, gMapMineStartingFloorTilemapLayer2Lz },
-        gMapMineStartingFloorTerrainAttributes,
-        gMapMineStartingFloorTerrainGrid,
-        0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x39 */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapMineFloorMultipleOfFiveTilemapLayer0Lz, gMapMineFloorMultipleOfFiveTilemapLayer1Lz, gMapMineFloorMultipleOfFiveTilemapLayer2Lz },
-        gMapMineFloorMultipleOfFiveTerrainAttributes,
-        gMapMineFloorMultipleOfFiveTerrainGrid,
-        0x003C, 0x0046, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3A */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapMineFloorMultipleOfThreeTilemapLayer0Lz, gMapMineFloorMultipleOfThreeTilemapLayer1Lz, gMapMineFloorMultipleOfThreeTilemapLayer2Lz },
-        gMapMineFloorMultipleOfThreeTerrainAttributes,
-        gMapMineFloorMultipleOfThreeTerrainGrid,
-        0x001E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3B */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapMineStandardFloorTilemapLayer0Lz, gMapMineStandardFloorTilemapLayer1Lz, gMapMineStandardFloorTilemapLayer2Lz },
-        gMapMineStandardFloorTerrainAttributes,
-        gMapMineStandardFloorTerrainGrid,
-        0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3C */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapLakeMineEntranceTilemapLayer0Lz, gMapLakeMineEntranceTilemapLayer1Lz, gMapLakeMineEntranceTilemapLayer2Lz },
-        gMapLakeMineEntranceTerrainAttributes,
-        gMapLakeMineEntranceTerrainGrid,
-        0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3D */ {
-        gMapMineFloorsTilesLz,
-        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
-        { gMapLakeMineUndergroundLakeTilemapLayer0Lz, gMapLakeMineUndergroundLakeTilemapLayer1Lz, gMapLakeMineUndergroundLakeTilemapLayer2Lz },
-        gMapLakeMineUndergroundLakeTerrainAttributes,
-        gMapLakeMineUndergroundLakeTerrainGrid,
-        0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3E */ {
-        gMapFarmAndTutorialTilesLz,
-        { gMapFarmDayAndTutorialPaletteLz, gMapFarmDayAndTutorialPaletteLz },
-        { gMapTutorialAnimalFieldTilemapLayer0Lz, gMapTutorialAnimalFieldTilemapLayer1Lz, nullptr },
-        gMapTutorialAnimalFieldTerrainAttributes,
-        gMapTutorialAnimalFieldTerrainGrid,
-        0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x3F */ {
-        gMapFarmAndTutorialTilesLz,
-        { gMapFarmDayAndTutorialPaletteLz, gMapFarmDayAndTutorialPaletteLz },
-        { gMapTutorialChickenCoopTilemapLayer0Lz, gMapTutorialChickenCoopTilemapLayer1Lz, nullptr },
-        nullptr,
-        nullptr,
-        0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x40 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapTutorialBarnTilemapLayer0Lz, gMapTutorialBarnTilemapLayer1Lz, nullptr },
-        nullptr,
-        nullptr,
-        0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
-    },
-    /* 0x41 */ {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
-        { gMapSpringMineEntranceTilemapLayer0Lz, gMapSpringMineEntranceTilemapLayer1Lz, nullptr },
-        nullptr,
-        nullptr,
-        0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
-    },
+#include "data/maps/farm/layout.inc"
+#include "data/maps/farm_winter/layout.inc"
+#include "data/maps/rose_square/layout.inc"
+#include "data/maps/rose_square_winter/layout.inc"
+#include "data/maps/north_side_town/layout.inc"
+#include "data/maps/north_side_town_winter/layout.inc"
+#include "data/maps/south_side_town/layout.inc"
+#include "data/maps/south_side_town_winter/layout.inc"
+#include "data/maps/mineral_beach/layout.inc"
+#include "data/maps/mineral_beach_winter/layout.inc"
+#include "data/maps/behind_church/layout.inc"
+#include "data/maps/behind_church_winter/layout.inc"
+#include "data/maps/forest/layout.inc"
+#include "data/maps/forest_winter/layout.inc"
+#include "data/maps/mothers_hill_middle/layout.inc"
+#include "data/maps/mothers_hill_middle_winter/layout.inc"
+#include "data/maps/mothers_hill_summit/layout.inc"
+#include "data/maps/mothers_hill_summit_winter/layout.inc"
+#include "data/maps/aja_winery_1f/layout.inc"
+#include "data/maps/aja_winery_2f/layout.inc"
+#include "data/maps/aja_winery_storage_1f/layout.inc"
+#include "data/maps/aja_winery_storage_b1f/layout.inc"
+#include "data/maps/inn_1f/layout.inc"
+#include "data/maps/inn_back_room/layout.inc"
+#include "data/maps/inn_2f/layout.inc"
+#include "data/maps/supermarket/layout.inc"
+#include "data/maps/supermarket_back_room/layout.inc"
+#include "data/maps/kai_restaurant/layout.inc"
+#include "data/maps/zack_house/layout.inc"
+#include "data/maps/mineral_clinic_1f/layout.inc"
+#include "data/maps/mineral_clinic_2f/layout.inc"
+#include "data/maps/church/layout.inc"
+#include "data/maps/library_1f/layout.inc"
+#include "data/maps/library_2f/layout.inc"
+#include "data/maps/basil_house_1f/layout.inc"
+#include "data/maps/basil_house_2f/layout.inc"
+#include "data/maps/chicken_coop/layout.inc"
+#include "data/maps/chicken_coop_upgrade_1/layout.inc"
+#include "data/maps/barn/layout.inc"
+#include "data/maps/barn_upgrade_1/layout.inc"
+#include "data/maps/horse_stable/layout.inc"
+#include "data/maps/farmhouse/layout.inc"
+#include "data/maps/farmhouse_upgrade_1/layout.inc"
+#include "data/maps/farmhouse_upgrade_2/layout.inc"
+#include "data/maps/poultry_farm_house_1f/layout.inc"
+#include "data/maps/poultry_farm_house_2f/layout.inc"
+#include "data/maps/yodel_ranch_house_1f/layout.inc"
+#include "data/maps/yodel_ranch_house_2f/layout.inc"
+#include "data/maps/blacksmith/layout.inc"
+#include "data/maps/gotz_house/layout.inc"
+#include "data/maps/mayor_house/layout.inc"
+#include "data/maps/ellen_house/layout.inc"
+#include "data/maps/harvest_sprites_hut/layout.inc"
+#include "data/maps/mountain_cottage/layout.inc"
+#include "data/maps/beach_house/layout.inc"
+#include "data/maps/town_cottage/layout.inc"
+#include "data/maps/mine_starting_floor/layout.inc"
+#include "data/maps/mine_floor_multiple_of_five/layout.inc"
+#include "data/maps/mine_floor_multiple_of_three/layout.inc"
+#include "data/maps/mine_standard_floor/layout.inc"
+#include "data/maps/lake_mine_entrance/layout.inc"
+#include "data/maps/lake_mine_underground_lake/layout.inc"
+#include "data/maps/tutorial_animal_field/layout.inc"
+#include "data/maps/tutorial_chicken_coop/layout.inc"
+#include "data/maps/tutorial_barn/layout.inc"
+#include "data/maps/spring_mine_entrance/layout.inc"
 };
 
 }
