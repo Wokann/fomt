@@ -3,7 +3,7 @@
 `func_0806644C` begins the Farm Status Earnings Report screen.  It copies
 this complete `0x120`-byte record to BG character RAM slot `0x09C`
 (`0x06001380`); the
-same screen immediately copies companion palette `gUnk_0875178C` to
+same screen immediately copies companion palette `gFarmStatusEarningsPagePalette` to
 `0x05000040`.
 
 | Region | ROM offset | Size | SHA-256 |

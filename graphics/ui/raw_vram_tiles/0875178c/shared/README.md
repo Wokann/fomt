@@ -2,7 +2,7 @@
 
 `func_0806644C` copies this exact `0x20`-byte BGR555 palette record to
 `0x05000040` immediately after it has loaded companion Earnings Report tile
-record `gUnk_0875166C`.
+record `gFarmStatusEarningsTiles09C`.
 
 | Region | ROM offset | Size | SHA-256 |
 | --- | ---: | ---: | --- |

@@ -2,7 +2,7 @@
 
 `func_080645F0` copies this exact `0x20`-byte BGR555 palette record to
 `0x05000060` immediately after it has loaded the companion Harvest Sprite List
-tile record, `gUnk_08750E4C`.
+tile record, `gFarmStatusHarvestSpritesTiles0AE`.
 
 | Region | ROM offset | Size | SHA-256 |
 | --- | ---: | ---: | --- |

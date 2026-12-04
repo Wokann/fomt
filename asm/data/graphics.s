@@ -8634,41 +8634,41 @@ gFarmStatusHarvestSpriteTaskIconPalette:
 gUiNumberGlyphTiles:
     .incbin "graphics/ui/number_glyphs/shared/tiles.4bpp"
     .size gUiNumberGlyphTiles, . - gUiNumberGlyphTiles
-    .global gUnk_08750E4C
-gUnk_08750E4C:
+    .global gFarmStatusHarvestSpritesTiles0AE
+gFarmStatusHarvestSpritesTiles0AE:
     .incbin "graphics/ui/raw_vram_tiles/08750e4c/shared/tiles.4bpp"
-    .global gUnk_08750F6C
-gUnk_08750F6C:
+    .global gFarmStatusHarvestSpritesPagePalette
+gFarmStatusHarvestSpritesPagePalette:
     .incbin "graphics/ui/raw_vram_tiles/08750f6c/shared/palette.gbapal"
-    .global gUnk_08750F8C
-gUnk_08750F8C:
+    .global gFarmStatusHarvestSpritesTiles0A5
+gFarmStatusHarvestSpritesTiles0A5:
     .incbin "graphics/ui/raw_vram_tiles/08750f8c/shared/tiles.4bpp"
-    .global gUnk_087510AC
-gUnk_087510AC:
+    .global gFarmStatusEarningsTiles0A5
+gFarmStatusEarningsTiles0A5:
     .incbin "graphics/ui/raw_vram_tiles/087510ac/shared/tiles.4bpp"
-    .global gUnk_087511CC
-gUnk_087511CC:
+    .global gFarmStatusToolsTiles09C
+gFarmStatusToolsTiles09C:
     .incbin "graphics/ui/raw_vram_tiles/087511cc/shared/tiles.4bpp"
-    .global gUnk_087512EC
-gUnk_087512EC:
+    .global gFarmStatusToolsPagePalette
+gFarmStatusToolsPagePalette:
     .incbin "graphics/ui/raw_vram_tiles/087512ec/shared/palette.gbapal"
-    .global gUnk_0875130C
-gUnk_0875130C:
+    .global gFarmStatusToolsTiles0AE
+gFarmStatusToolsTiles0AE:
     .incbin "graphics/ui/raw_vram_tiles/0875130c/shared/tiles.4bpp"
-    .global gUnk_0875142C
-gUnk_0875142C:
+    .global gFarmStatusToolsTiles0B7
+gFarmStatusToolsTiles0B7:
     .incbin "graphics/ui/raw_vram_tiles/0875142c/shared/tiles.4bpp"
-    .global gUnk_0875154C
-gUnk_0875154C:
+    .global gFarmStatusToolsTiles0A5
+gFarmStatusToolsTiles0A5:
     .incbin "graphics/ui/raw_vram_tiles/0875154c/shared/tiles.4bpp"
-    .global gUnk_0875166C
-gUnk_0875166C:
+    .global gFarmStatusEarningsTiles09C
+gFarmStatusEarningsTiles09C:
     .incbin "graphics/ui/raw_vram_tiles/0875166c/shared/tiles.4bpp"
-    .global gUnk_0875178C
-gUnk_0875178C:
+    .global gFarmStatusEarningsPagePalette
+gFarmStatusEarningsPagePalette:
     .incbin "graphics/ui/raw_vram_tiles/0875178c/shared/palette.gbapal"
-    .global gUnk_087517AC
-gUnk_087517AC:
+    .global gFarmStatusHarvestSpritesTiles09C
+gFarmStatusHarvestSpritesTiles09C:
     .incbin "graphics/ui/raw_vram_tiles/087517ac/shared/tiles.4bpp"
     .global gUnk_087518CC
 gUnk_087518CC:
@@ -8834,41 +8834,41 @@ gUnk_0875290C:
     .global gUnk_0875298C
 gUnk_0875298C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_09.gbapal"
-    .global gUnk_087529AC
-gUnk_087529AC:
+    .global gFarmStatusHarvestSpritesTile072
+gFarmStatusHarvestSpritesTile072:
     .incbin "graphics/ui/raw_vram_tiles/087529ac/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752A2C
-gUnk_08752A2C:
+    .global gFarmStatusToolsTile058
+gFarmStatusToolsTile058:
     .incbin "graphics/ui/raw_vram_tiles/08752a2c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752AAC
-gUnk_08752AAC:
+    .global gFarmStatusToolsPaletteBank1
+gFarmStatusToolsPaletteBank1:
     .incbin "graphics/ui/raw_vram_tiles/08752aac/shared/palette.gbapal"
-    .global gUnk_08752ACC
-gUnk_08752ACC:
+    .global gFarmStatusHarvestSpritesTiles077
+gFarmStatusHarvestSpritesTiles077:
     .incbin "graphics/ui/raw_vram_tiles/08752acc/shared/tiles.4bpp"
-    .global gUnk_08752B4C
-gUnk_08752B4C:
+    .global gFarmStatusHarvestSpritesTile071
+gFarmStatusHarvestSpritesTile071:
     .incbin "graphics/ui/raw_vram_tiles/08752b4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752BCC
-gUnk_08752BCC:
+    .global gFarmStatusToolsTile05A
+gFarmStatusToolsTile05A:
     .incbin "graphics/ui/raw_vram_tiles/08752bcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752C4C
-gUnk_08752C4C:
+    .global gFarmStatusToolsTile05B
+gFarmStatusToolsTile05B:
     .incbin "graphics/ui/raw_vram_tiles/08752c4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752CCC
-gUnk_08752CCC:
+    .global gFarmStatusToolsTile059
+gFarmStatusToolsTile059:
     .incbin "graphics/ui/raw_vram_tiles/08752ccc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752D4C
-gUnk_08752D4C:
+    .global gFarmStatusHarvestSpritesTiles073
+gFarmStatusHarvestSpritesTiles073:
     .incbin "graphics/ui/raw_vram_tiles/08752d4c/shared/tiles.4bpp"
-    .global gUnk_08752DCC
-gUnk_08752DCC:
+    .global gFarmStatusHarvestSpritesTile070
+gFarmStatusHarvestSpritesTile070:
     .incbin "graphics/ui/raw_vram_tiles/08752dcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
     .global gUnk_08752E4C
@@ -17818,41 +17818,41 @@ gFarmStatusHarvestSpriteTaskIconPalette:
 gUiNumberGlyphTiles:
 	.incbin "graphics/ui/number_glyphs/shared/tiles.4bpp"
     .size gUiNumberGlyphTiles, . - gUiNumberGlyphTiles
-	.global gUnk_08750E4C
-gUnk_08750E4C:
+	.global gFarmStatusHarvestSpritesTiles0AE
+gFarmStatusHarvestSpritesTiles0AE:
 	.incbin "graphics/ui/raw_vram_tiles/08750e4c/shared/tiles.4bpp"
-	.global gUnk_08750F6C
-gUnk_08750F6C:
+	.global gFarmStatusHarvestSpritesPagePalette
+gFarmStatusHarvestSpritesPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/08750f6c/shared/palette.gbapal"
-	.global gUnk_08750F8C
-gUnk_08750F8C:
+	.global gFarmStatusHarvestSpritesTiles0A5
+gFarmStatusHarvestSpritesTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/08750f8c/shared/tiles.4bpp"
-	.global gUnk_087510AC
-gUnk_087510AC:
+	.global gFarmStatusEarningsTiles0A5
+gFarmStatusEarningsTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/087510ac/shared/tiles.4bpp"
-	.global gUnk_087511CC
-gUnk_087511CC:
+	.global gFarmStatusToolsTiles09C
+gFarmStatusToolsTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/087511cc/shared/tiles.4bpp"
-	.global gUnk_087512EC
-gUnk_087512EC:
+	.global gFarmStatusToolsPagePalette
+gFarmStatusToolsPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/087512ec/shared/palette.gbapal"
-	.global gUnk_0875130C
-gUnk_0875130C:
+	.global gFarmStatusToolsTiles0AE
+gFarmStatusToolsTiles0AE:
 	.incbin "graphics/ui/raw_vram_tiles/0875130c/shared/tiles.4bpp"
-	.global gUnk_0875142C
-gUnk_0875142C:
+	.global gFarmStatusToolsTiles0B7
+gFarmStatusToolsTiles0B7:
 	.incbin "graphics/ui/raw_vram_tiles/0875142c/shared/tiles.4bpp"
-	.global gUnk_0875154C
-gUnk_0875154C:
+	.global gFarmStatusToolsTiles0A5
+gFarmStatusToolsTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/0875154c/shared/tiles.4bpp"
-	.global gUnk_0875166C
-gUnk_0875166C:
+	.global gFarmStatusEarningsTiles09C
+gFarmStatusEarningsTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/0875166c/shared/tiles.4bpp"
-	.global gUnk_0875178C
-gUnk_0875178C:
+	.global gFarmStatusEarningsPagePalette
+gFarmStatusEarningsPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/0875178c/shared/palette.gbapal"
-	.global gUnk_087517AC
-gUnk_087517AC:
+	.global gFarmStatusHarvestSpritesTiles09C
+gFarmStatusHarvestSpritesTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/087517ac/shared/tiles.4bpp"
 	.global gUnk_087518CC
 gUnk_087518CC:
@@ -18016,41 +18016,41 @@ gUnk_0875290C:
 	.global gUnk_0875298C
 gUnk_0875298C:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_09.gbapal"
-	.global gUnk_087529AC
-gUnk_087529AC:
+	.global gFarmStatusHarvestSpritesTile072
+gFarmStatusHarvestSpritesTile072:
 	.incbin "graphics/ui/raw_vram_tiles/087529ac/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752A2C
-gUnk_08752A2C:
+	.global gFarmStatusToolsTile058
+gFarmStatusToolsTile058:
 	.incbin "graphics/ui/raw_vram_tiles/08752a2c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752AAC
-gUnk_08752AAC:
+	.global gFarmStatusToolsPaletteBank1
+gFarmStatusToolsPaletteBank1:
 	.incbin "graphics/ui/raw_vram_tiles/08752aac/shared/palette.gbapal"
-	.global gUnk_08752ACC
-gUnk_08752ACC:
+	.global gFarmStatusHarvestSpritesTiles077
+gFarmStatusHarvestSpritesTiles077:
 	.incbin "graphics/ui/raw_vram_tiles/08752acc/shared/tiles.4bpp"
-	.global gUnk_08752B4C
-gUnk_08752B4C:
+	.global gFarmStatusHarvestSpritesTile071
+gFarmStatusHarvestSpritesTile071:
 	.incbin "graphics/ui/raw_vram_tiles/08752b4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752BCC
-gUnk_08752BCC:
+	.global gFarmStatusToolsTile05A
+gFarmStatusToolsTile05A:
 	.incbin "graphics/ui/raw_vram_tiles/08752bcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752C4C
-gUnk_08752C4C:
+	.global gFarmStatusToolsTile05B
+gFarmStatusToolsTile05B:
 	.incbin "graphics/ui/raw_vram_tiles/08752c4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752CCC
-gUnk_08752CCC:
+	.global gFarmStatusToolsTile059
+gFarmStatusToolsTile059:
 	.incbin "graphics/ui/raw_vram_tiles/08752ccc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-	.global gUnk_08752D4C
-gUnk_08752D4C:
+	.global gFarmStatusHarvestSpritesTiles073
+gFarmStatusHarvestSpritesTiles073:
 	.incbin "graphics/ui/raw_vram_tiles/08752d4c/shared/tiles.4bpp"
-	.global gUnk_08752DCC
-gUnk_08752DCC:
+	.global gFarmStatusHarvestSpritesTile070
+gFarmStatusHarvestSpritesTile070:
 	.incbin "graphics/ui/raw_vram_tiles/08752dcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 	.global gUnk_08752E4C
@@ -27289,52 +27289,52 @@ gUiNumberGlyphTiles:
 	    .incbin "graphics/ui/number_glyphs/shared/tiles.4bpp"
     .size gUiNumberGlyphTiles, . - gUiNumberGlyphTiles
 
-	.global gUnk_08750E4C
-gUnk_08750E4C:
+	.global gFarmStatusHarvestSpritesTiles0AE
+gFarmStatusHarvestSpritesTiles0AE:
 	.incbin "graphics/ui/raw_vram_tiles/08750e4c/shared/tiles.4bpp"
 
-	.global gUnk_08750F6C
-gUnk_08750F6C:
+	.global gFarmStatusHarvestSpritesPagePalette
+gFarmStatusHarvestSpritesPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/08750f6c/shared/palette.gbapal"
 
-	.global gUnk_08750F8C
-gUnk_08750F8C:
+	.global gFarmStatusHarvestSpritesTiles0A5
+gFarmStatusHarvestSpritesTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/08750f8c/shared/tiles.4bpp"
 
-	.global gUnk_087510AC
-gUnk_087510AC:
+	.global gFarmStatusEarningsTiles0A5
+gFarmStatusEarningsTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/087510ac/shared/tiles.4bpp"
 
-	.global gUnk_087511CC
-gUnk_087511CC:
+	.global gFarmStatusToolsTiles09C
+gFarmStatusToolsTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/087511cc/shared/tiles.4bpp"
 
-	.global gUnk_087512EC
-gUnk_087512EC:
+	.global gFarmStatusToolsPagePalette
+gFarmStatusToolsPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/087512ec/shared/palette.gbapal"
 
-	.global gUnk_0875130C
-gUnk_0875130C:
+	.global gFarmStatusToolsTiles0AE
+gFarmStatusToolsTiles0AE:
 	.incbin "graphics/ui/raw_vram_tiles/0875130c/shared/tiles.4bpp"
 
-	.global gUnk_0875142C
-gUnk_0875142C:
+	.global gFarmStatusToolsTiles0B7
+gFarmStatusToolsTiles0B7:
 	.incbin "graphics/ui/raw_vram_tiles/0875142c/shared/tiles.4bpp"
 
-	.global gUnk_0875154C
-gUnk_0875154C:
+	.global gFarmStatusToolsTiles0A5
+gFarmStatusToolsTiles0A5:
 	.incbin "graphics/ui/raw_vram_tiles/0875154c/shared/tiles.4bpp"
 
-	.global gUnk_0875166C
-gUnk_0875166C:
+	.global gFarmStatusEarningsTiles09C
+gFarmStatusEarningsTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/0875166c/shared/tiles.4bpp"
 
-	.global gUnk_0875178C
-gUnk_0875178C:
+	.global gFarmStatusEarningsPagePalette
+gFarmStatusEarningsPagePalette:
 	.incbin "graphics/ui/raw_vram_tiles/0875178c/shared/palette.gbapal"
 
-	.global gUnk_087517AC
-gUnk_087517AC:
+	.global gFarmStatusHarvestSpritesTiles09C
+gFarmStatusHarvestSpritesTiles09C:
 	.incbin "graphics/ui/raw_vram_tiles/087517ac/shared/tiles.4bpp"
 
 	.global gUnk_087518CC
@@ -27513,50 +27513,50 @@ gUnk_0875290C:
 	.global gUnk_0875298C
 gUnk_0875298C:
 	.incbin "graphics/ui/farm_status/creature_icons/shared/icon_09.gbapal"
-	.global gUnk_087529AC
-gUnk_087529AC:
+	.global gFarmStatusHarvestSpritesTile072
+gFarmStatusHarvestSpritesTile072:
 	.incbin "graphics/ui/raw_vram_tiles/087529ac/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752A2C
-gUnk_08752A2C:
+	.global gFarmStatusToolsTile058
+gFarmStatusToolsTile058:
 	.incbin "graphics/ui/raw_vram_tiles/08752a2c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752AAC
-gUnk_08752AAC:
+	.global gFarmStatusToolsPaletteBank1
+gFarmStatusToolsPaletteBank1:
 	.incbin "graphics/ui/raw_vram_tiles/08752aac/shared/palette.gbapal"
 
-	.global gUnk_08752ACC
-gUnk_08752ACC:
+	.global gFarmStatusHarvestSpritesTiles077
+gFarmStatusHarvestSpritesTiles077:
 	.incbin "graphics/ui/raw_vram_tiles/08752acc/shared/tiles.4bpp"
 
-	.global gUnk_08752B4C
-gUnk_08752B4C:
+	.global gFarmStatusHarvestSpritesTile071
+gFarmStatusHarvestSpritesTile071:
 	.incbin "graphics/ui/raw_vram_tiles/08752b4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752BCC
-gUnk_08752BCC:
+	.global gFarmStatusToolsTile05A
+gFarmStatusToolsTile05A:
 	.incbin "graphics/ui/raw_vram_tiles/08752bcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752C4C
-gUnk_08752C4C:
+	.global gFarmStatusToolsTile05B
+gFarmStatusToolsTile05B:
 	.incbin "graphics/ui/raw_vram_tiles/08752c4c/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752CCC
-gUnk_08752CCC:
+	.global gFarmStatusToolsTile059
+gFarmStatusToolsTile059:
 	.incbin "graphics/ui/raw_vram_tiles/08752ccc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 
-	.global gUnk_08752D4C
-gUnk_08752D4C:
+	.global gFarmStatusHarvestSpritesTiles073
+gFarmStatusHarvestSpritesTiles073:
 	.incbin "graphics/ui/raw_vram_tiles/08752d4c/shared/tiles.4bpp"
 
-	.global gUnk_08752DCC
-gUnk_08752DCC:
+	.global gFarmStatusHarvestSpritesTile070
+gFarmStatusHarvestSpritesTile070:
 	.incbin "graphics/ui/raw_vram_tiles/08752dcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
 

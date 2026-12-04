@@ -2,7 +2,7 @@
 
 `func_080645F0` (Farm Status Harvest Sprite List) copies this `0x120`-byte
 native 4bpp record to BG character RAM slot `0x0A5` (`0x060014A0`).  The
-Earnings Report uses a different source, `gUnk_087510AC`, at that same slot;
+Earnings Report uses a different source, `gFarmStatusEarningsTiles0A5`, at that same slot;
 the two records are screen-local alternatives.
 
 | Region | ROM offset | Size | SHA-256 |

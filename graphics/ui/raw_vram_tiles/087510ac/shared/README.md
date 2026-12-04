@@ -2,7 +2,7 @@
 
 `func_0806644C` (Farm Status Earnings Report) copies this `0x120`-byte native
 4bpp record to BG character RAM slot `0x0A5` (`0x060014A0`).  The Harvest
-Sprite List selects distinct source `gUnk_08750F8C` for the same slot.
+Sprite List selects distinct source `gFarmStatusHarvestSpritesTiles0A5` for the same slot.
 
 | Region | ROM offset | Size | SHA-256 |
 | --- | ---: | ---: | --- |

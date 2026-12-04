@@ -35,29 +35,29 @@ different video-RAM locations.
 | `gFarmStatusHarvestSpriteTaskIconTiles` | `0x20` | Farm Status Harvest Sprite task UI tile PNG source; a complete 8x8 OBJ tile paired with `gFarmStatusHarvestSpriteTaskIconPalette`. |
 | `gFarmStatusHarvestSpriteTaskIconPalette` | `0x20` | Farm Status Harvest Sprite task UI tile BGR555 palette regenerated from the paired PNG source. |
 | `gUnk_08750C8C` | `0x1A0`, `0x1C0` | Shared UI native tiles at BG slot `0x150`; Farm Status Earnings Report and Cooking menu code both consume it, and the shorter caller uses its leading subrange. |
-| `gUnk_087510AC` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x0A5`; final layout unproven. |
-| `gUnk_0875166C` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x09C`; paired BGR555 palette is `gUnk_0875178C`, while final layout remains unproven. |
-| `gUnk_0875178C` | `0x20` | Farm Status Earnings Report BGR555 palette bank 2; paired with `gUnk_0875166C`. |
-| `gUnk_087517AC` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x09C`; final layout unproven. |
-| `gUnk_08750F6C` | `0x20` | Farm Status Harvest Sprite List BGR555 palette bank 3; paired with `gUnk_08750E4C`. |
-| `gUnk_08750F8C` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x0A5`; final layout unproven. |
-| `gUnk_08750E4C` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x0AE`; paired BGR555 palette is `gUnk_08750F6C`, while final layout remains unproven. |
-| `gUnk_087511CC` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x09C`; final layout unproven. |
-| `gUnk_087512EC` | `0x20` | Farm Status Tool Level List BGR555 palette bank 2. JP uses a distinct record; US/EU/DE share one overseas record. The destination is assembled through a stack temporary, so this manually audited call is outside the literal-only scanner. |
-| `gUnk_0875154C` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0A5`; final layout unproven. |
-| `gUnk_0875130C` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0AE`; final layout unproven. |
-| `gUnk_0875142C` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0B7`; final layout unproven. |
-| `gUnk_08752DCC` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x070`; final layout unproven. |
-| `gUnk_08752B4C` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x071`; final layout unproven. |
-| `gUnk_087529AC` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x072`; final layout unproven. |
-| `gUnk_08752D4C` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x073`–`0x076`; final layout unproven. |
-| `gUnk_08752ACC` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x077`–`0x07A`; final layout unproven. |
+| `gFarmStatusEarningsTiles0A5` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x0A5`; final layout unproven. |
+| `gFarmStatusEarningsTiles09C` | `0x120` | Farm Status Earnings Report native tiles at BG slot `0x09C`; paired BGR555 palette is `gFarmStatusEarningsPagePalette`, while final layout remains unproven. |
+| `gFarmStatusEarningsPagePalette` | `0x20` | Farm Status Earnings Report BGR555 palette bank 2; paired with `gFarmStatusEarningsTiles09C`. |
+| `gFarmStatusHarvestSpritesTiles09C` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x09C`; final layout unproven. |
+| `gFarmStatusHarvestSpritesPagePalette` | `0x20` | Farm Status Harvest Sprite List BGR555 palette bank 3; paired with `gFarmStatusHarvestSpritesTiles0AE`. |
+| `gFarmStatusHarvestSpritesTiles0A5` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x0A5`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTiles0AE` | `0x120` | Farm Status Harvest Sprite List native tiles at BG slot `0x0AE`; paired BGR555 palette is `gFarmStatusHarvestSpritesPagePalette`, while final layout remains unproven. |
+| `gFarmStatusToolsTiles09C` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x09C`; final layout unproven. |
+| `gFarmStatusToolsPagePalette` | `0x20` | Farm Status Tool Level List BGR555 palette bank 2. All four regions use the same palette bytes. The destination is assembled through a stack temporary, so this manually audited call is outside the literal-only scanner. |
+| `gFarmStatusToolsTiles0A5` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0A5`; final layout unproven. |
+| `gFarmStatusToolsTiles0AE` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0AE`; final layout unproven. |
+| `gFarmStatusToolsTiles0B7` | `0x120` | Farm Status Tool Level List native tiles at BG slot `0x0B7`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTile070` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x070`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTile071` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x071`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTile072` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x072`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTiles073` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x073`–`0x076`; final layout unproven. |
+| `gFarmStatusHarvestSpritesTiles077` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x077`–`0x07A`; final layout unproven. |
 | `gUnk_0875290C` | `0x80` | Existing Farm Status UI icon record 09 source; its adjacent `gUnk_0875298C` is the paired BGR555 palette. |
-| `gUnk_08752A2C` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x058`; final layout unproven. |
-| `gUnk_08752AAC` | `0x20` | Farm Status Tool Level List BGR555 palette record; `func_08068344` copies it directly to palette RAM. |
-| `gUnk_08752CCC` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x059`; final layout unproven. |
-| `gUnk_08752BCC` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x05A`; final layout unproven. |
-| `gUnk_08752C4C` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x05B`; final layout unproven. |
+| `gFarmStatusToolsTile058` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x058`; final layout unproven. |
+| `gFarmStatusToolsPaletteBank1` | `0x20` | Farm Status Tool Level List BGR555 palette record; `func_08068344` copies it directly to palette RAM. |
+| `gFarmStatusToolsTile059` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x059`; final layout unproven. |
+| `gFarmStatusToolsTile05A` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x05A`; final layout unproven. |
+| `gFarmStatusToolsTile05B` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x05B`; final layout unproven. |
 
 ## Literal palette-RAM leads
 
@@ -76,16 +76,16 @@ remain native sources because their tile arrangement is not proven.
 | `gUnk_0875314C` | Immediately follows Farm Status UI icon record 13 (`gUnk_087530CC`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875350C` | Immediately follows Farm Status UI icon record 19 (`gUnk_0875348C`). | Managed by the Farm Status icon PNG pipeline. |
 | `gFarmStatusHarvestSpriteTaskIconPalette` | Immediately follows the single-tile `gFarmStatusHarvestSpriteTaskIconTiles` record. | Managed by the Farm Status Harvest Sprite task UI tile PNG pipeline. |
-| `gUnk_08750F6C` | `func_080645F0` (Farm Status Harvest Sprite List) copies it to palette RAM immediately after loading `gUnk_08750E4C`. | Native tile/palette pair; final layout remains unproven. |
-| `gUnk_087512EC` | `func_08068344` uploads it to palette RAM beside the Tool Level List tiles. | Managed native BGR555 source, split into JP and US/EU/DE domains; final screen layout remains unproven. |
-| `gUnk_0875178C` | `func_0806644C` (Farm Status Earnings Report) copies it to palette RAM immediately after loading `gUnk_0875166C`. | Native tile/palette pair; final layout remains unproven. |
+| `gFarmStatusHarvestSpritesPagePalette` | `func_080645F0` (Farm Status Harvest Sprite List) copies it to palette RAM immediately after loading `gFarmStatusHarvestSpritesTiles0AE`. | Native tile/palette pair; final layout remains unproven. |
+| `gFarmStatusToolsPagePalette` | `func_08068344` uploads it to palette RAM beside the Tool Level List tiles. | Shared native BGR555 source; final screen layout remains unproven. |
+| `gFarmStatusEarningsPagePalette` | `func_0806644C` (Farm Status Earnings Report) copies it to palette RAM immediately after loading `gFarmStatusEarningsTiles09C`. | Native tile/palette pair; final layout remains unproven. |
 
 The icon rows and the single-tile Harvest Sprite row now point at checked-in
 PNG pipelines. The remaining twenty-three raw UI records have verified
 four-region physical bounds and reversible native source assets. A manual
 second pass over every UI call site confirms that nineteen records target
 character VRAM; the four still-raw palette-RAM records are
-`gUnk_08750F6C`, `gUnk_087512EC`, `gUnk_0875178C`, and `gUnk_08752AAC`. No arbitrary tile-grid
+`gFarmStatusHarvestSpritesPagePalette`, `gFarmStatusToolsPagePalette`, `gFarmStatusEarningsPagePalette`, and `gFarmStatusToolsPaletteBank1`. No arbitrary tile-grid
 PNG or JSON layout is treated as a source asset: a future visual pipeline must
 still establish the companion palette and tilemap/OAM layout.
 

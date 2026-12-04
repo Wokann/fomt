@@ -3,7 +3,7 @@
 `func_080645F0` begins the Farm Status Harvest Sprite List screen.  It copies
 this complete `0x120`-byte record to BG character RAM slot `0x0AE`
 (`0x060015C0`); the
-same screen immediately copies the companion `gUnk_08750F6C` record to BG
+same screen immediately copies the companion `gFarmStatusHarvestSpritesPagePalette` record to BG
 palette RAM at `0x05000060`.
 
 | Region | ROM offset | Size | SHA-256 |
