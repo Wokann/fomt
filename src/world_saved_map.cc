@@ -3219,11 +3219,7 @@ asm_unified(
     "ldr r0, [r7, #0xc]\n"
     "cmp r1, r0\n"
     "beq .Lgame_map_after_animation_reset_196c\n"
-#if defined(REGION_JP)
     "bl .Lgame_map_after_animation_reset_2ac2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl .Lgame_map_after_animation_reset_2ac2\n"
-#endif
     ".Lgame_map_after_animation_reset_196c:\n"
     "str r1, [sp, #0x1c0]\n"
     "movs r0, #1\n"

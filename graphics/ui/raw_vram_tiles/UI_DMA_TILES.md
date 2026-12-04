@@ -71,7 +71,7 @@ screen layout:
   Harvest Sprite task/experience UI tile rather than a guessed composite.
 * `gUnk_08750C8C` is a 14-tile 4bpp sheet. It is loaded by the same Harvest
   Sprite path, by the cooking ingredient and recipe-screen constructors
-  (`func_0809800C` and `func_0809964C`), and by two other UI constructors in
+  (`InitializeCookingRecipeBookDisplay` and `InitializeCookingIngredientSelection`), and by two other UI constructors in
   `code_809E804.s`. It is consequently a shared UI glyph/tile sheet, not a
   resource belonging exclusively to either menu.
 

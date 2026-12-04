@@ -240,7 +240,7 @@ asm_unified(
     ".Lcooking_core_1_0150: .word 0x33d0\n"
     ".Lcooking_core_1_0154:\n"
     "adds r0, r4, #0\n"
-    "bl func_080962F0\n"
+    "bl SelectCookingIngredients\n"
     "lsls r0, r0, #0x10\n"
     "asrs r2, r0, #0x10\n"
     "movs r0, #1\n"
@@ -373,8 +373,8 @@ asm_unified(
     "\n"
 );
 
-extern "C" void func_0809800C(CookingSceneCore *);
-extern "C" void func_08095580(CookingSceneCore *);
+extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore *);
+extern "C" void DrawCookingRecipeListPage(CookingSceneCore *);
 extern "C" void RenderCookingRecipeBook(CookingSceneCore *);
 
 extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
@@ -384,13 +384,13 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
     EnableHardwareForcedBlank(core);
     core->palette_2E8.Reset();
     core->palette_308.Reset();
-    func_0809800C(core);
+    InitializeCookingRecipeBookDisplay(core);
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
     blend.Begin(0x889, 1, 1);
     GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
-    func_08095580(core);
+    DrawCookingRecipeListPage(core);
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
@@ -452,7 +452,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
             break;
         }
         case 2:
-            func_08095580(core);
+            DrawCookingRecipeListPage(core);
             phase = 1;
             break;
         case 3: {
@@ -480,9 +480,9 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
 asm_unified(
     ".text\n"
 #if defined(REGION_JP)
-    ".global func_08095580\n"
+    ".global DrawCookingRecipeListPage\n"
     ".thumb_func\n"
-    "func_08095580:\n"
+    "DrawCookingRecipeListPage:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -906,8 +906,8 @@ asm_unified(
     ".Lraw_code_0803EE94_108875_2: .word 0x00000367\n"
     ".Lraw_code_0803EE94_108875_6: .word 0x0000036D\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_08095580\n"
-    "func_08095580: @ 0x08095580\n"
+    "\tthumb_func_start DrawCookingRecipeListPage\n"
+    "DrawCookingRecipeListPage:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -2562,9 +2562,9 @@ asm_unified(
     "    bx r1\n"
     ".Lraw_code_0803EE94_109167_6: .word 0x0000035A\n"
 #if defined(REGION_JP)
-    ".global func_080962F0\n"
+    ".global SelectCookingIngredients\n"
     ".thumb_func\n"
-    "func_080962F0:\n"
+    "SelectCookingIngredients:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -2610,7 +2610,7 @@ asm_unified(
     "    bl AllocateObjPaletteHandle\n"
     "    str r0, [r4, #4]\n"
     "    adds r0, r6, #0\n"
-    "    bl func_0809964C\n"
+    "    bl InitializeCookingIngredientSelection\n"
     "    adds r0, r6, #0\n"
     "    bl GetHardwareDisplayState\n"
     "    add r1, sp, #0x84\n"
@@ -3538,7 +3538,7 @@ asm_unified(
     "    str r1, [sp, #0xb8]\n"
     ".Lraw_code_0803EE94_109362_4:\n"
     "    adds r0, r6, #0\n"
-    "    bl func_08099ACC\n"
+    "    bl RenderCookingIngredientSelection\n"
     "    adds r0, r6, #0\n"
     "    bl Update__23GameSceneMenuCorePrefix\n"
     "    adds r0, r6, #0\n"
@@ -3591,8 +3591,8 @@ asm_unified(
     "    bx r1\n"
     "    .align 2, 0\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_080962F0\n"
-    "func_080962F0: @ 0x080962F0\n"
+    "\tthumb_func_start SelectCookingIngredients\n"
+    "SelectCookingIngredients:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -3642,7 +3642,7 @@ asm_unified(
     "\tbl AllocateObjPaletteHandle\n"
     "\tstr r0, [r4, #4]\n"
     "\tadds r0, r7, #0\n"
-    "\tbl func_0809964C\n"
+    "\tbl InitializeCookingIngredientSelection\n"
     "\tadds r0, r7, #0\n"
     "\tbl GetHardwareDisplayState\n"
     "\tadd r1, sp, #0x8c\n"
@@ -4620,7 +4620,7 @@ asm_unified(
     "\tstr r1, [sp, #0xc0]\n"
     ".L08096B14:\n"
     "\tadds r0, r7, #0\n"
-    "\tbl func_08099ACC\n"
+    "\tbl RenderCookingIngredientSelection\n"
     "\tadds r0, r7, #0\n"
     "\tbl Update__23GameSceneMenuCorePrefix\n"
     "\tadds r0, r7, #0\n"
@@ -6290,8 +6290,8 @@ asm_unified(
     ".text\n"
 #if defined(REGION_JP)
 
-    "thumb_func_start func_0809800C\n"
-    "func_0809800C:\n"
+    "thumb_func_start InitializeCookingRecipeBookDisplay\n"
+    "InitializeCookingRecipeBookDisplay:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -6742,8 +6742,8 @@ asm_unified(
     ".Lraw_code_0803EE94_110175_4: .word 0x05000204\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 
-    "\tthumb_func_start func_0809800C\n"
-    "func_0809800C: @ 0x0809800C\n"
+    "\tthumb_func_start InitializeCookingRecipeBookDisplay\n"
+    "InitializeCookingRecipeBookDisplay:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -9502,9 +9502,9 @@ asm_unified(
     "    bx r0\n"
     "    .align 2, 0\n"
 #if defined(REGION_JP)
-    ".global func_0809964C\n"
+    ".global InitializeCookingIngredientSelection\n"
     ".thumb_func\n"
-    "func_0809964C:\n"
+    "InitializeCookingIngredientSelection:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -10042,9 +10042,9 @@ asm_unified(
     ".Lraw_code_0803EE94_110987_0: .word gMenuGridTilePositions\n"
     ".Lraw_code_0803EE94_110988_0: .word 0x0000101C\n"
     ".Lraw_code_0803EE94_110988_4: .word 0x00002BEC\n"
-    ".global func_08099ACC\n"
+    ".global RenderCookingIngredientSelection\n"
     ".thumb_func\n"
-    "func_08099ACC:\n"
+    "RenderCookingIngredientSelection:\n"
     "    push {r4, r5, r6, r7, lr}\n"
     "    mov r7, sl\n"
     "    mov r6, sb\n"
@@ -11125,8 +11125,8 @@ asm_unified(
     "    bx r0\n"
     "    .align 2, 0\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tthumb_func_start func_0809964C\n"
-    "func_0809964C: @ 0x0809964C\n"
+    "\tthumb_func_start InitializeCookingIngredientSelection\n"
+    "InitializeCookingIngredientSelection:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -11657,8 +11657,8 @@ asm_unified(
     ".L08099AC4: .word 0x0000101C\n"
     ".L08099AC8: .word 0x00002BEC\n"
     "\n"
-    "\tthumb_func_start func_08099ACC\n"
-    "func_08099ACC: @ 0x08099ACC\n"
+    "\tthumb_func_start RenderCookingIngredientSelection\n"
+    "RenderCookingIngredientSelection:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"

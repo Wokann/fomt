@@ -969,11 +969,7 @@ asm_unified(
     "pop {r1}\n"
     "bx r1\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
     ".Lmenu_2_1_01b0: .word __vt_19GameMenuSpritePanel\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_2_1_01b0: .word __vt_19GameMenuSpritePanel\n"
-#endif
     "\n"
     "thumb_func_start DrawFrame__19GameMenuSpritePanel\n"
     "DrawFrame__19GameMenuSpritePanel:\n"

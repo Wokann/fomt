@@ -473,7 +473,7 @@ PlayerActor::ChangeStaminaAndFatigue在原JP08024DFC／海外08025068位置由�
 
 ## 料理对话更新入口（2026-11-30）
 
-UpdateCookingDialogue在原func_08097D38位置由共同C++实现自然生成724字节，包含原UI状态分派、11种对话及原跳表。仅保留真实文本引用的地区分支；后继func_0809800C继续普通Thumb入口对齐。没有新增文件、LDS条目、子section、固定地址、填充或工具链补正。
+UpdateCookingDialogue在原func_08097D38位置由共同C++实现自然生成724字节，包含原UI状态分派、11种对话及原跳表。仅保留真实文本引用的地区分支；后继InitializeCookingRecipeBookDisplay继续普通Thumb入口对齐。没有新增文件、LDS条目、子section、固定地址、填充或工具链补正。
 
 dialogue_id由实际LDRH读取确认u16，字段偏移及布局不变。四版完整相关对象及默认ROM均与各自原版匹配，普通待高级化各399；详见PROGRESS.md。
 
@@ -1139,7 +1139,7 @@ NPC、结婚候选和小精灵的三个只读查询使用现有 `NpcCollection` 
 
 ### 料理材料选择
 
-`func_080962F0` 的原生函数边界和原有栈区保留。海外 `BUGFIX` 在已有 128 字节缓冲区中拼接说明；文本仍来自对应地区的 `game_menu` 文本对象，由局部常量池的符号指针引用。未新增文本对象、源文件或 LDS 条目。
+`SelectCookingIngredients` 的原生函数边界和原有栈区保留。海外 `BUGFIX` 在已有 128 字节缓冲区中拼接说明；文本仍来自对应地区的 `game_menu` 文本对象，由局部常量池的符号指针引用。未新增文本对象、源文件或 LDS 条目。
 
 | 区域 | 默认起点 | 默认终点（不含） |
 | --- | --- | --- |

@@ -516,21 +516,21 @@
 具名原生函数	src/scene_chicken_festival.o::func_080BA2C4	JP / US=EU / DE	688	688	688	688
 具名原生函数	src/scene_clinic_shop.o::Run__19ClinicShopSceneCore	JP / US=EU=DE	2236	2236	2236	2236
 具名原生函数	src/scene_cooking.o::__16CookingSceneCoreP18GameStateSaveImageUc	JP / US=EU=DE	1196	1196	1196	1196
-具名原生函数	src/scene_cooking.o::func_08095580	JP / US=EU=DE	844	832	832	832
+具名原生函数	src/scene_cooking.o::DrawCookingRecipeListPage	JP / US=EU=DE	844	832	832	832
 具名原生函数	src/scene_cooking.o::RunSelectedCookingRecipe	JP / US=EU=DE	1216	1216	1216	1216
 具名原生函数	src/scene_cooking.o::SelectCookingUtensils	JP / US=EU=DE	1392	1392	1392	1392
-具名原生函数	src/scene_cooking.o::func_080962F0	JP / US=EU=DE	2164	2200	2200	2200
+具名原生函数	src/scene_cooking.o::SelectCookingIngredients	JP / US=EU=DE	2164	2200	2200	2200
 具名原生函数	src/scene_cooking.o::RefreshCookingIngredientPage	JP / US=EU=DE	864	864	864	864
 具名原生函数	src/scene_cooking.o::func_08096FB4	JP / US=EU=DE	352	352	352	352
 具名原生函数	src/scene_cooking.o::func_080972AC	JP / US=EU=DE	840	840	840	840
 具名原生函数	src/scene_cooking.o::func_08097D38	JP / US=EU=DE	724	724	724	724
-具名原生函数	src/scene_cooking.o::func_0809800C	JP / US=EU=DE	1004	988	988	988
+具名原生函数	src/scene_cooking.o::InitializeCookingRecipeBookDisplay	JP / US=EU=DE	1004	988	988	988
 具名原生函数	src/scene_cooking.o::func_080983E8	JP / US=EU=DE	1520	1524	1524	1524
 具名原生函数	src/scene_cooking.o::func_080989DC	JP / US=EU=DE	780	780	780	780
 具名原生函数	src/scene_cooking.o::InitializeCookingUtensilSelection	JP / US=EU=DE	808	792	792	792
 具名原生函数	src/scene_cooking.o::func_08099000	JP / US=EU=DE	320	324	324	324
-具名原生函数	src/scene_cooking.o::func_0809964C	JP / US=EU=DE	1168	1152	1152	1152
-具名原生函数	src/scene_cooking.o::func_08099ACC	JP / US=EU / DE	2152	2324	2324	2324
+具名原生函数	src/scene_cooking.o::InitializeCookingIngredientSelection	JP / US=EU=DE	1168	1152	1152	1152
+具名原生函数	src/scene_cooking.o::RenderCookingIngredientSelection	JP / US=EU / DE	2152	2324	2324	2324
 具名原生函数	src/scene_gamecube_link.o::EnterRetry__18GameCubeLinkUiCore	JP / US=EU=DE	56	64	64	64
 具名原生函数	src/scene_gamecube_link.o::Run__18GameCubeLinkUiCore	JP=US=EU / DE	1780	1780	1780	1780
 具名原生函数	src/scene_gamecube_link_lifetimes.o::SetMode__18JoyBusLinkProtocolUi	JP / US=EU=DE	194	194	194	194

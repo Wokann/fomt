@@ -1241,11 +1241,7 @@ void RucksackMenuCore::DiscardItem(i32 selection)
 
 void RucksackMenuCore::DrawTools(u32 count)
 {
-#if defined(REGION_JP)
     u8 const * const archive = gCommonIndexedResourceArchive;
-#else
-    u8 const * const archive = gCommonIndexedResourceArchive;
-#endif
     u16 icon;
     u32 slot = 0;
     if (count != 0) {

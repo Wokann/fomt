@@ -215,11 +215,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             *fridge->GetFoodStackAt(index) = FoodStack(held, 1);
                             left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                             if (tilemap.value->unk_BC == page) {
-#if defined(REGION_JP)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                right_panel->SetCellIcon(GetItemIndex(selection, 0),
-#endif
                                     gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
@@ -235,11 +231,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             *fridge->GetFoodStackAt(index) = FoodStack(held, 1);
                             left_panel->ClearHeaderIcon();
                             if (tilemap.value->unk_BC == page) {
-#if defined(REGION_JP)
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                right_panel->SetCellIcon(GetItemIndex(selection, 0),
-#endif
                                     gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {

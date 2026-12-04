@@ -30,11 +30,7 @@ ToolChestSceneCore::~ToolChestSceneCore()
 
 void ToolChestSceneCore::DrawRucksackTools(u32 count)
 {
-#if defined(REGION_JP)
     u8 const * const archive = gCommonIndexedResourceArchive;
-#else
-    u8 const * const archive = gCommonIndexedResourceArchive;
-#endif
     u16 icon;
     u32 slot = 0;
     if (count != 0) {
@@ -380,24 +376,14 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
                     u16 icon = save->farmer.GetUpgradedTool(tool).GetIconId();
-
-    #if defined(REGION_JP)
                     right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, icon, target.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, icon, target.GetAmount());
-    #endif
                 }
             } else if (target.IsEmpty()) {
                 *tool_chest->GetToolStackAt(index) = ToolStack();
                 rucksack->GetToolAt(GetItemIndex(destination, 0)) = item;
                 Tool tool = item.GetTool();
                 u16 icon = save->farmer.GetUpgradedTool(tool).GetIconId();
-
-    #if defined(REGION_JP)
                 left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #endif
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value))
                     right_panel->ClearCellIcon(GetItemIndex(source, 0));
@@ -427,21 +413,11 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
                 Tool new_tool = item.GetTool();
                 Tool old_tool = target.GetTool();
                 u16 icon = save->farmer.GetUpgradedTool(new_tool).GetIconId();
-
-    #if defined(REGION_JP)
                 left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #endif
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
                     u16 old_icon = save->farmer.GetUpgradedTool(old_tool).GetIconId();
-
-    #if defined(REGION_JP)
                     right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, old_icon, target.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, old_icon, target.GetAmount());
-    #endif
                 }
             }
         } else {
@@ -457,24 +433,14 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
                     u16 icon = save->farmer.GetUpgradedTool(tool).GetIconId();
-
-    #if defined(REGION_JP)
                     right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, icon, target.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, icon, target.GetAmount());
-    #endif
                 }
             } else if (target.IsEmpty()) {
                 *tool_chest->GetToolStackAt(destination_index) = item;
                 *tool_chest->GetToolStackAt(index) = ToolStack();
                 Tool tool = item.GetTool();
                 u16 icon = save->farmer.GetUpgradedTool(tool).GetIconId();
-
-    #if defined(REGION_JP)
                 right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #endif
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value))
                     right_panel->ClearCellIcon(GetItemIndex(source, 0));
@@ -504,21 +470,11 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
                 Tool new_tool = item.GetTool();
                 Tool old_tool = target.GetTool();
                 u16 icon = save->farmer.GetUpgradedTool(new_tool).GetIconId();
-
-    #if defined(REGION_JP)
                 right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, icon, item.GetAmount());
-    #endif
                 u32 visible_page = tilemap.value->unk_BC;
                 if (visible_page == func_080CF054(sprite.value)) {
                     u16 old_icon = save->farmer.GetUpgradedTool(old_tool).GetIconId();
-
-    #if defined(REGION_JP)
                     right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, old_icon, target.GetAmount());
-    #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, old_icon, target.GetAmount());
-    #endif
                 }
             }
         }
