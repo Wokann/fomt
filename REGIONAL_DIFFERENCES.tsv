@@ -15981,7 +15981,8 @@
 地区条件位置	asm/data/graphics.s	行号 3,9128,9131,18304,18309,18334,18978,26548,26624,26628,26683,26692,26750,27110,27117,27119,27125,27819,27826	—	—	—	—
 地区条件位置	charmap.txt	行号 177,193	—	—	—	—
 地区条件位置	config.mk	行号 25,34,43,52	—	—	—	—
-地区条件位置	data/sound/songs.inc	行号 6145,9383,9395,9405,9417	—	—	—	—
+地区条件位置	data/sound/songs/record_summer_memories.inc	行号 8	—	—	—	—
+地区条件位置	data/sound/songs/audio_183.inc	行号 56,160,219,321	—	—	—	—
 地区条件位置	graphics/regional_resource_08728208/archive.inc	行号 25,34	—	—	—	—
 地区条件位置	graphics/regional_resource_0872be64/archive.inc	行号 3	—	—	—	—
 地区条件位置	graphics/regional_resource_0872de44/archive.inc	行号 36,94	—	—	—	—
