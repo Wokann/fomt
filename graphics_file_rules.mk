@@ -54,7 +54,9 @@ $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 	@$(OBJCOPY) -O binary -j .rodata $< $<.bin
 	@mv -f $<.bin $@
 
-GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o $(BUILD_DIR)/graphics/font/special_glyphs.o $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
+GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o \
+    $(BUILD_DIR)/graphics/font/font_data.o $(BUILD_DIR)/graphics/font/special_glyphs.o \
+    $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
 
 $(GRAPHICS_C_OBJECTS): FOMT_C_INCBIN := 1

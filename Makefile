@@ -96,13 +96,13 @@ ROM := $(BUILD_NAME).gba
 ELF := $(ROM:.gba=.elf)
 MAP := $(ROM:.gba=.map)
 
-C_SRCS := $(wildcard $(SRC_DIR)/*.c $(SRC_DIR)/rt/*.c) graphics/font/special_glyphs.c
+C_SRCS := $(wildcard $(SRC_DIR)/*.c $(SRC_DIR)/rt/*.c graphics/font/*.c)
 C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 
 CXX_SRCS := $(filter-out $(SRC_DIR)/reference_guide.cc,$(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc))
 CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 
-ASM_SRCS := $(wildcard $(SRC_DIR)/*.s $(ASM_DIR)/*.s) graphics/font/font_data.s
+ASM_SRCS := $(wildcard $(SRC_DIR)/*.s $(ASM_DIR)/*.s)
 ASM_OBJS := $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 
 DATA_ASM_SRCS := $(wildcard $(DATA_ASM_DIR)/*.s)
