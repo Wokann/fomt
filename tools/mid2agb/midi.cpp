@@ -603,9 +603,29 @@ std::unique_ptr<std::vector<Event>> MergeEvents()
 
     unsigned trackEventPos = 0;
     unsigned seqEventPos = 0;
+    unsigned seqEventEnd = s_seqEvents.size() - 1;
+    Event endOfTrack = s_trackEvents.back();
+    if (g_midiFormat == MidiFormat::MultiTrack)
+    {
+        // The first part also carries tempo changes for the entire song.
+        if (g_agbTrack == 1)
+        {
+            for (const Event& event : s_seqEvents)
+            {
+                if (event.type == EventType::Tempo)
+                    endOfTrack.time = std::max(endOfTrack.time, event.time);
+            }
+        }
+        while (seqEventEnd > 0 && s_seqEvents[seqEventEnd - 1].time > endOfTrack.time)
+            --seqEventEnd;
+    }
+    else
+    {
+        endOfTrack.time = std::max(endOfTrack.time, s_seqEvents.back().time);
+    }
 
     while (s_trackEvents[trackEventPos].type != EventType::EndOfTrack
-        && s_seqEvents[seqEventPos].type != EventType::EndOfTrack)
+        && seqEventPos < seqEventEnd)
     {
         if (EventCompare(s_trackEvents[trackEventPos], s_seqEvents[seqEventPos]))
             events->push_back(s_trackEvents[trackEventPos++]);
@@ -616,14 +636,10 @@ std::unique_ptr<std::vector<Event>> MergeEvents()
     while (s_trackEvents[trackEventPos].type != EventType::EndOfTrack)
         events->push_back(s_trackEvents[trackEventPos++]);
 
-    while (s_seqEvents[seqEventPos].type != EventType::EndOfTrack)
+    while (seqEventPos < seqEventEnd)
         events->push_back(s_seqEvents[seqEventPos++]);
 
-    // Push the EndOfTrack event with the larger time.
-    if (EventCompare(s_trackEvents[trackEventPos], s_seqEvents[seqEventPos]))
-        events->push_back(s_seqEvents[seqEventPos]);
-    else
-        events->push_back(s_trackEvents[trackEventPos]);
+    events->push_back(endOfTrack);
 
     return events;
 }
