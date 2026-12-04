@@ -36,10 +36,10 @@ struct WorldAmbientSpriteController : EntityVisualController {
     /* +08 */ WorldAmbientSpriteOwners sprites;
 };
 
-// The base owns the indexed animation and an optional secondary group.
+// The base owns the indexed animation and an optional ground shadow.
 // The three pure virtual slots are supplied by the concrete ambient kinds.
 struct WorldAmbientSprite {
-    WorldAmbientSprite(GameObject * world, u32 animation, u32 secondary_sprite_flag);
+    WorldAmbientSprite(GameObject * world, u32 animation, u32 draw_shadow);
     /* vt+08 */ virtual ~WorldAmbientSprite();
     /* vt+0C */ virtual void Update() = 0;
     /* vt+10 */ virtual void Draw(GameObject * world, WorldSpriteDrawBuffer * buffer,
@@ -49,7 +49,7 @@ struct WorldAmbientSprite {
     /* +00 */ GameObject * world;
     /* +04 */ u16 animation;
     /* +08 */ GameSceneIndexedSprite sprite;
-    /* +48 */ SmartPtr<GameSceneGroupSprite> secondary_sprite;
+    /* +48 */ SmartPtr<GameSceneGroupSprite> shadow;
     /* +4C */ // vtable
 };
 
@@ -81,13 +81,11 @@ static inline void ApplyWorldAmbientSpriteAnimation(WorldAmbientSprite * self, u
     }
 }
 
-// Kind numbers are the native saved-record discriminator, not species names.
-// Species/resource identities are still unconfirmed. Each is a distinct
-// concrete type with the original virtual interface and instance layout.
-struct WorldAmbientKind1 : WorldAmbientSprite {
+// Keep the original saved kind numbers for the ambient species.
+struct WorldAmbientSquirrel : WorldAmbientSprite {
     enum { KIND = 1 };
-    WorldAmbientKind1(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind1(GameObject * world, i32 x, i32 y);
+    WorldAmbientSquirrel(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientSquirrel(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
@@ -123,10 +121,10 @@ struct WorldAmbientKind1 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind2 : WorldAmbientSprite {
+struct WorldAmbientBee : WorldAmbientSprite {
     enum { KIND = 2 };
-    WorldAmbientKind2(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind2(GameObject * world, i32 x, i32 y);
+    WorldAmbientBee(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientBee(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
@@ -154,10 +152,10 @@ struct WorldAmbientKind2 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind3 : WorldAmbientSprite {
+struct WorldAmbientDragonfly : WorldAmbientSprite {
     enum { KIND = 3 };
-    WorldAmbientKind3(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind3(GameObject * world, i32 x, i32 y);
+    WorldAmbientDragonfly(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientDragonfly(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x4000)) {
@@ -185,10 +183,10 @@ struct WorldAmbientKind3 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind4 : WorldAmbientSprite {
+struct WorldAmbientLadybug : WorldAmbientSprite {
     enum { KIND = 4 };
-    WorldAmbientKind4(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind4(GameObject * world, i32 x, i32 y);
+    WorldAmbientLadybug(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientLadybug(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x2000)) {
@@ -216,10 +214,10 @@ struct WorldAmbientKind4 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind5 : WorldAmbientSprite {
+struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
     enum { KIND = 5 };
-    WorldAmbientKind5(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind5(GameObject * world, i32 x, i32 y);
+    WorldAmbientWhiteButterfly(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientWhiteButterfly(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         switch (motion.state) {
@@ -290,10 +288,10 @@ struct WorldAmbientKind5 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind6 : WorldAmbientSprite {
+struct WorldAmbientPerchingInsect : WorldAmbientSprite {
     enum { KIND = 6 };
-    WorldAmbientKind6(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind6(GameObject * world);
+    WorldAmbientPerchingInsect(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientPerchingInsect(GameObject * world);
     virtual void Update()
     {
         switch (motion.state) {
@@ -314,9 +312,9 @@ struct WorldAmbientKind6 : WorldAmbientSprite {
             }
             break;
         case 2: {
-            if (next_position == -1)
-                next_position = (current_position + 1) & 3;
-            SelectWorldAmbientSpawnPosition(this, &target, next_position);
+            if (next_perch_index == -1)
+                next_perch_index = (perch_index + 1) & 3;
+            SelectWorldAmbientSpawnPosition(this, &target, next_perch_index);
             target.x_q16 = target.x * 65536;
             target.y_q16 = target.y * 65536;
             velocity_x_q16 = target.x_q16 - motion.x_q16;
@@ -350,8 +348,8 @@ struct WorldAmbientKind6 : WorldAmbientSprite {
             motion.x_q16 += velocity_x_q16;
             motion.y_q16 += velocity_y_q16;
             if (--motion.direction_ticks <= 0) {
-                current_position = next_position;
-                next_position = -1;
+                perch_index = next_perch_index;
+                next_perch_index = -1;
                 motion.x_q16 = target.x_q16;
                 motion.y_q16 = target.y_q16;
                 motion.state = 0;
@@ -375,15 +373,15 @@ struct WorldAmbientKind6 : WorldAmbientSprite {
         record.state.direction = motion.direction;
         record.state.x = motion.x;
         record.state.y = motion.y;
-        record.state.current_position = current_position;
-        record.state.next_position = next_position;
+        record.state.perch_index = perch_index;
+        record.state.next_perch_index = next_perch_index;
     }
 
     /* +50 */ WorldAmbientMotion motion;
     // Only target X/Y and their Q16 copies are used by this behavior.
     /* +64 */ WorldAmbientMotion target;
-    /* +78 */ i8 current_position;
-    /* +79 */ i8 next_position;
+    /* +78 */ i8 perch_index;
+    /* +79 */ i8 next_perch_index;
     /* +7C */ i32 velocity_x_q16;
     /* +80 */ i32 velocity_y_q16;
     /* +84 */ i8 vertical_offset;
@@ -391,10 +389,10 @@ struct WorldAmbientKind6 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind7 : WorldAmbientSprite {
+struct WorldAmbientMonkey : WorldAmbientSprite {
     enum { KIND = 7 };
-    WorldAmbientKind7(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind7(GameObject * world, i32 x, i32 y);
+    WorldAmbientMonkey(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientMonkey(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
@@ -430,10 +428,10 @@ struct WorldAmbientKind7 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind8 : WorldAmbientSprite {
+struct WorldAmbientFox : WorldAmbientSprite {
     enum { KIND = 8 };
-    WorldAmbientKind8(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind8(GameObject * world, i32 x, i32 y);
+    WorldAmbientFox(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientFox(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
@@ -469,10 +467,10 @@ struct WorldAmbientKind8 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind9 : WorldAmbientSprite {
+struct WorldAmbientRabbit : WorldAmbientSprite {
     enum { KIND = 9 };
-    WorldAmbientKind9(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind9(GameObject * world, i32 x, i32 y);
+    WorldAmbientRabbit(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientRabbit(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         GameObject * game = world;
@@ -539,10 +537,10 @@ struct WorldAmbientKind9 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind10 : WorldAmbientSprite {
+struct WorldAmbientSnake : WorldAmbientSprite {
     enum { KIND = 10 };
-    WorldAmbientKind10(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind10(GameObject * world, i32 x, i32 y);
+    WorldAmbientSnake(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientSnake(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x10000)) {
@@ -570,10 +568,10 @@ struct WorldAmbientKind10 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind11 : WorldAmbientSprite {
+struct WorldAmbientBlueInsect : WorldAmbientSprite {
     enum { KIND = 11 };
-    WorldAmbientKind11(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind11(GameObject * world, i32 x, i32 y);
+    WorldAmbientBlueInsect(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientBlueInsect(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         switch (motion.state) {
@@ -607,10 +605,10 @@ struct WorldAmbientKind11 : WorldAmbientSprite {
 };
 
 
-struct WorldAmbientKind12 : WorldAmbientSprite {
+struct WorldAmbientBrownInsect : WorldAmbientSprite {
     enum { KIND = 12 };
-    WorldAmbientKind12(GameObject * world, WorldAmbientSavedState const & state);
-    inline WorldAmbientKind12(GameObject * world);
+    WorldAmbientBrownInsect(GameObject * world, WorldAmbientSavedState const & state);
+    inline WorldAmbientBrownInsect(GameObject * world);
     virtual void Update()
     {
         sprite.UpdateAnimation();

@@ -7,10 +7,10 @@
 #include <new>
 
 WorldAmbientSprite::WorldAmbientSprite(GameObject * world, u32 animation,
-    u32 secondary_sprite_flag)
+    u32 draw_shadow)
     : world(world), animation(animation),
       sprite(world->vfunc_68(), animation, world, 3, 27, false),
-      secondary_sprite(secondary_sprite_flag == 1
+      shadow(draw_shadow == 1
           ? new GameSceneGroupSprite(world->vfunc_68(), 0x91A, world, 2, 15)
           : nullptr)
 {
@@ -334,7 +334,7 @@ void PlayWorldAmbientSpriteSound(WorldAmbientSprite * self, u32 song_id)
     FindActorSoundPlayer(pool)->Start(static_cast<u16>(song_id));
 }
 
-inline WorldAmbientKind1::WorldAmbientKind1(GameObject * world, i32 x, i32 y)
+inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x9B6, 1)
 {
     motion.direction = FACING_DOWN;
@@ -346,7 +346,7 @@ inline WorldAmbientKind1::WorldAmbientKind1(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind2::WorldAmbientKind2(GameObject * world, i32 x, i32 y)
+inline WorldAmbientBee::WorldAmbientBee(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x10, 1)
 {
     motion.direction = FACING_DOWN;
@@ -358,7 +358,7 @@ inline WorldAmbientKind2::WorldAmbientKind2(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind3::WorldAmbientKind3(GameObject * world, i32 x, i32 y)
+inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x3DB, 1)
 {
     motion.direction = FACING_DOWN;
@@ -370,7 +370,7 @@ inline WorldAmbientKind3::WorldAmbientKind3(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind4::WorldAmbientKind4(GameObject * world, i32 x, i32 y)
+inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x806, 1)
 {
     motion.direction = FACING_DOWN;
@@ -382,7 +382,7 @@ inline WorldAmbientKind4::WorldAmbientKind4(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind5::WorldAmbientKind5(GameObject * world, i32 x, i32 y)
+inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x202, 1)
 {
     motion.direction = FACING_DOWN;
@@ -395,12 +395,12 @@ inline WorldAmbientKind5::WorldAmbientKind5(GameObject * world, i32 x, i32 y)
     height_q16 = 0;
 }
 
-inline WorldAmbientKind6::WorldAmbientKind6(GameObject * world)
+inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world)
     : WorldAmbientSprite(world, 0x2A4, 1)
 {
     motion.direction = FACING_DOWN;
-    current_position = SelectWorldAmbientSpawnPosition(this, &motion, -1);
-    next_position = -1;
+    perch_index = SelectWorldAmbientSpawnPosition(this, &motion, -1);
+    next_perch_index = -1;
     motion.direction_ticks = 0;
     motion.state = 0;
     motion.x_q16 = motion.x * 0x10000;
@@ -408,7 +408,7 @@ inline WorldAmbientKind6::WorldAmbientKind6(GameObject * world)
     vertical_offset = -8;
 }
 
-inline WorldAmbientKind7::WorldAmbientKind7(GameObject * world, i32 x, i32 y)
+inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x87B, 1)
 {
     motion.direction = FACING_DOWN;
@@ -420,7 +420,7 @@ inline WorldAmbientKind7::WorldAmbientKind7(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind8::WorldAmbientKind8(GameObject * world, i32 x, i32 y)
+inline WorldAmbientFox::WorldAmbientFox(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x65C, 1)
 {
     motion.direction = FACING_DOWN;
@@ -432,7 +432,7 @@ inline WorldAmbientKind8::WorldAmbientKind8(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind9::WorldAmbientKind9(GameObject * world, i32 x, i32 y)
+inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x8F9, 1)
 {
     motion.direction = FACING_DOWN;
@@ -444,7 +444,7 @@ inline WorldAmbientKind9::WorldAmbientKind9(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind10::WorldAmbientKind10(GameObject * world, i32 x, i32 y)
+inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x9A9, 1)
 {
     motion.direction = FACING_DOWN;
@@ -456,7 +456,7 @@ inline WorldAmbientKind10::WorldAmbientKind10(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind11::WorldAmbientKind11(GameObject * world, i32 x, i32 y)
+inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world, i32 x, i32 y)
     : WorldAmbientSprite(world, 0x8FD, 1)
 {
     motion.direction = FACING_DOWN;
@@ -468,7 +468,7 @@ inline WorldAmbientKind11::WorldAmbientKind11(GameObject * world, i32 x, i32 y)
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind12::WorldAmbientKind12(GameObject * world)
+inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world)
     : WorldAmbientSprite(world, 0x15, 0)
 {
     motion.direction = FACING_DOWN;
@@ -518,41 +518,41 @@ void PopulateWorldAmbientSprites(WorldAmbientSpriteController * controller,
         else
             y = RandomBelow(48) + 552;
         switch (kind) {
-        case WorldAmbientKind1::KIND:
-            controller->sprites.Append(new WorldAmbientKind1(world, x, y));
+        case WorldAmbientSquirrel::KIND:
+            controller->sprites.Append(new WorldAmbientSquirrel(world, x, y));
             break;
-        case WorldAmbientKind2::KIND:
-            controller->sprites.Append(new WorldAmbientKind2(world, x, y));
+        case WorldAmbientBee::KIND:
+            controller->sprites.Append(new WorldAmbientBee(world, x, y));
             break;
-        case WorldAmbientKind3::KIND:
-            controller->sprites.Append(new WorldAmbientKind3(world, x, y));
+        case WorldAmbientDragonfly::KIND:
+            controller->sprites.Append(new WorldAmbientDragonfly(world, x, y));
             break;
-        case WorldAmbientKind4::KIND:
-            controller->sprites.Append(new WorldAmbientKind4(world, x, y));
+        case WorldAmbientLadybug::KIND:
+            controller->sprites.Append(new WorldAmbientLadybug(world, x, y));
             break;
-        case WorldAmbientKind5::KIND:
-            controller->sprites.Append(new WorldAmbientKind5(world, x, y));
+        case WorldAmbientWhiteButterfly::KIND:
+            controller->sprites.Append(new WorldAmbientWhiteButterfly(world, x, y));
             break;
-        case WorldAmbientKind6::KIND:
-            controller->sprites.Append(new WorldAmbientKind6(world));
+        case WorldAmbientPerchingInsect::KIND:
+            controller->sprites.Append(new WorldAmbientPerchingInsect(world));
             break;
-        case WorldAmbientKind7::KIND:
-            controller->sprites.Append(new WorldAmbientKind7(world, x, y));
+        case WorldAmbientMonkey::KIND:
+            controller->sprites.Append(new WorldAmbientMonkey(world, x, y));
             break;
-        case WorldAmbientKind8::KIND:
-            controller->sprites.Append(new WorldAmbientKind8(world, x, y));
+        case WorldAmbientFox::KIND:
+            controller->sprites.Append(new WorldAmbientFox(world, x, y));
             break;
-        case WorldAmbientKind9::KIND:
-            controller->sprites.Append(new WorldAmbientKind9(world, x, y));
+        case WorldAmbientRabbit::KIND:
+            controller->sprites.Append(new WorldAmbientRabbit(world, x, y));
             break;
-        case WorldAmbientKind10::KIND:
-            controller->sprites.Append(new WorldAmbientKind10(world, x, y));
+        case WorldAmbientSnake::KIND:
+            controller->sprites.Append(new WorldAmbientSnake(world, x, y));
             break;
-        case WorldAmbientKind11::KIND:
-            controller->sprites.Append(new WorldAmbientKind11(world, x, y));
+        case WorldAmbientBlueInsect::KIND:
+            controller->sprites.Append(new WorldAmbientBlueInsect(world, x, y));
             break;
-        case WorldAmbientKind12::KIND:
-            controller->sprites.Append(new WorldAmbientKind12(world));
+        case WorldAmbientBrownInsect::KIND:
+            controller->sprites.Append(new WorldAmbientBrownInsect(world));
             break;
         }
     }

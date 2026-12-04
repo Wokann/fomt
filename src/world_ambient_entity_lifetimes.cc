@@ -2,7 +2,7 @@
 #include "calendar.hh"
 #include "time_of_day_types.hh"
 
-inline WorldAmbientKind1::WorldAmbientKind1(GameObject * world,
+inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x9B6 + state.direction, 1)
 {
@@ -15,7 +15,7 @@ inline WorldAmbientKind1::WorldAmbientKind1(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind2::WorldAmbientKind2(GameObject * world,
+inline WorldAmbientBee::WorldAmbientBee(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x10 + state.direction, 1)
 {
@@ -28,7 +28,7 @@ inline WorldAmbientKind2::WorldAmbientKind2(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind3::WorldAmbientKind3(GameObject * world,
+inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x3DB + state.direction, 1)
 {
@@ -41,7 +41,7 @@ inline WorldAmbientKind3::WorldAmbientKind3(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind4::WorldAmbientKind4(GameObject * world,
+inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x806 + state.direction, 1)
 {
@@ -54,7 +54,7 @@ inline WorldAmbientKind4::WorldAmbientKind4(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind5::WorldAmbientKind5(GameObject * world,
+inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x202 + state.direction, 1)
 {
@@ -68,14 +68,14 @@ inline WorldAmbientKind5::WorldAmbientKind5(GameObject * world,
     height_q16 = 0;
 }
 
-inline WorldAmbientKind6::WorldAmbientKind6(GameObject * world,
+inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x2A3 + state.direction, 1)
 {
     motion.direction = state.direction;
-    next_position = -1;
+    next_perch_index = -1;
     // The native restore path reads only the current saved nibble.
-    current_position = SelectWorldAmbientSpawnPosition(this, &motion, state.current_position);
+    perch_index = SelectWorldAmbientSpawnPosition(this, &motion, state.perch_index);
     motion.direction_ticks = 0;
     motion.state = 0;
     motion.x_q16 = motion.x * 0x10000;
@@ -83,7 +83,7 @@ inline WorldAmbientKind6::WorldAmbientKind6(GameObject * world,
     vertical_offset = -8;
 }
 
-inline WorldAmbientKind7::WorldAmbientKind7(GameObject * world,
+inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x87B + state.direction, 1)
 {
@@ -96,7 +96,7 @@ inline WorldAmbientKind7::WorldAmbientKind7(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind8::WorldAmbientKind8(GameObject * world,
+inline WorldAmbientFox::WorldAmbientFox(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x65C + state.direction, 1)
 {
@@ -109,7 +109,7 @@ inline WorldAmbientKind8::WorldAmbientKind8(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind9::WorldAmbientKind9(GameObject * world,
+inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x8F9 + state.direction, 1)
 {
@@ -122,7 +122,7 @@ inline WorldAmbientKind9::WorldAmbientKind9(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind10::WorldAmbientKind10(GameObject * world,
+inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x9A9 + state.direction, 1)
 {
@@ -135,7 +135,7 @@ inline WorldAmbientKind10::WorldAmbientKind10(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind11::WorldAmbientKind11(GameObject * world,
+inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x8FD, 1)
 {
@@ -148,7 +148,7 @@ inline WorldAmbientKind11::WorldAmbientKind11(GameObject * world,
     motion.y_q16 = motion.y * 0x10000;
 }
 
-inline WorldAmbientKind12::WorldAmbientKind12(GameObject * world,
+inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world,
     WorldAmbientSavedState const & state)
     : WorldAmbientSprite(world, 0x15, 0)
 {
@@ -191,41 +191,41 @@ inline WorldAmbientSpriteController::WorldAmbientSpriteController(
     for (u32 i = 0; i < WorldAmbientSpriteOwners::CAPACITY; ++i) {
         GameStateActorRecord & record = saved[i];
         switch (record.kind) {
-        case WorldAmbientKind1::KIND:
-            sprites.Append(new WorldAmbientKind1(world, record.state));
+        case WorldAmbientSquirrel::KIND:
+            sprites.Append(new WorldAmbientSquirrel(world, record.state));
             break;
-        case WorldAmbientKind2::KIND:
-            sprites.Append(new WorldAmbientKind2(world, record.state));
+        case WorldAmbientBee::KIND:
+            sprites.Append(new WorldAmbientBee(world, record.state));
             break;
-        case WorldAmbientKind3::KIND:
-            sprites.Append(new WorldAmbientKind3(world, record.state));
+        case WorldAmbientDragonfly::KIND:
+            sprites.Append(new WorldAmbientDragonfly(world, record.state));
             break;
-        case WorldAmbientKind4::KIND:
-            sprites.Append(new WorldAmbientKind4(world, record.state));
+        case WorldAmbientLadybug::KIND:
+            sprites.Append(new WorldAmbientLadybug(world, record.state));
             break;
-        case WorldAmbientKind5::KIND:
-            sprites.Append(new WorldAmbientKind5(world, record.state));
+        case WorldAmbientWhiteButterfly::KIND:
+            sprites.Append(new WorldAmbientWhiteButterfly(world, record.state));
             break;
-        case WorldAmbientKind6::KIND:
-            sprites.Append(new WorldAmbientKind6(world, record.state));
+        case WorldAmbientPerchingInsect::KIND:
+            sprites.Append(new WorldAmbientPerchingInsect(world, record.state));
             break;
-        case WorldAmbientKind7::KIND:
-            sprites.Append(new WorldAmbientKind7(world, record.state));
+        case WorldAmbientMonkey::KIND:
+            sprites.Append(new WorldAmbientMonkey(world, record.state));
             break;
-        case WorldAmbientKind8::KIND:
-            sprites.Append(new WorldAmbientKind8(world, record.state));
+        case WorldAmbientFox::KIND:
+            sprites.Append(new WorldAmbientFox(world, record.state));
             break;
-        case WorldAmbientKind9::KIND:
-            sprites.Append(new WorldAmbientKind9(world, record.state));
+        case WorldAmbientRabbit::KIND:
+            sprites.Append(new WorldAmbientRabbit(world, record.state));
             break;
-        case WorldAmbientKind10::KIND:
-            sprites.Append(new WorldAmbientKind10(world, record.state));
+        case WorldAmbientSnake::KIND:
+            sprites.Append(new WorldAmbientSnake(world, record.state));
             break;
-        case WorldAmbientKind11::KIND:
-            sprites.Append(new WorldAmbientKind11(world, record.state));
+        case WorldAmbientBlueInsect::KIND:
+            sprites.Append(new WorldAmbientBlueInsect(world, record.state));
             break;
-        case WorldAmbientKind12::KIND:
-            sprites.Append(new WorldAmbientKind12(world, record.state));
+        case WorldAmbientBrownInsect::KIND:
+            sprites.Append(new WorldAmbientBrownInsect(world, record.state));
             break;
         }
         record.kind = 0;
