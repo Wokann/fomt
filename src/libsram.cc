@@ -1,5 +1,6 @@
 #include "libsram.h"
 #include "gbaio.h"
+#include <limits.h>
 
 // SDK identification, not localized game text. The following four function
 // address constants are emitted naturally by the RAM-copy implementations.
@@ -100,3 +101,33 @@ u32 WriteSramFastAndVerify(u8 const *source, u8 *destination, u32 size)
     }
     return result;
 }
+
+// Emit the target integer types' value widths after the SRAM constants.
+template <class T>
+struct IntegerDigits
+{
+    static const int value =
+        sizeof(T) * CHAR_BIT - (static_cast<T>(-1) < static_cast<T>(0));
+};
+
+template <>
+struct IntegerDigits<bool>
+{
+    static const int value = 1;
+};
+
+template <class T>
+const int IntegerDigits<T>::value;
+
+const int IntegerDigits<bool>::value;
+template const int IntegerDigits<char>::value;
+template const int IntegerDigits<signed char>::value;
+template const int IntegerDigits<unsigned char>::value;
+template const int IntegerDigits<short>::value;
+template const int IntegerDigits<unsigned short>::value;
+template const int IntegerDigits<int>::value;
+template const int IntegerDigits<unsigned int>::value;
+template const int IntegerDigits<long>::value;
+template const int IntegerDigits<unsigned long>::value;
+template const int IntegerDigits<long long>::value;
+template const int IntegerDigits<unsigned long long>::value;
