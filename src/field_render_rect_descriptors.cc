@@ -4,38 +4,38 @@
 
 // Field initialization and rendering paths consume these fixed-size records.
 // Resource payload formats remain raw until their individual assets are decoded.
-extern u8 const gUnk_FieldRenderResource_000[];
-extern u8 const gUnk_FieldRenderResource_001[];
-extern u8 const gUnk_FieldRenderResource_004[];
-extern u8 const gUnk_FieldRenderResource_005[];
-extern u8 const gUnk_FieldRenderResource_006[];
-extern u8 const gUnk_FieldRenderResource_007[];
-extern u8 const gUnk_FieldRenderResource_010[];
-extern u8 const gUnk_FieldRenderResource_011[];
-extern u8 const gUnk_FieldRenderResource_012[];
-extern u8 const gUnk_FieldRenderResource_013[];
-extern u8 const gUnk_FieldRenderResource_016[];
-extern u8 const gUnk_FieldRenderResource_017[];
-extern u8 const gUnk_FieldRenderResource_018[];
-extern u8 const gUnk_FieldRenderResource_019[];
-extern u8 const gUnk_FieldRenderResource_022[];
-extern u8 const gUnk_FieldRenderResource_023[];
-extern u8 const gUnk_FieldRenderResource_024[];
-extern u8 const gUnk_FieldRenderResource_025[];
-extern u8 const gUnk_FieldRenderResource_028[];
-extern u8 const gUnk_FieldRenderResource_029[];
-extern u8 const gUnk_FieldRenderResource_030[];
-extern u8 const gUnk_FieldRenderResource_031[];
-extern u8 const gUnk_FieldRenderResource_032[];
-extern u8 const gUnk_FieldRenderResource_035[];
-extern u8 const gUnk_FieldRenderResource_036[];
-extern u8 const gUnk_FieldRenderResource_037[];
-extern u8 const gUnk_FieldRenderResource_038[];
-extern u8 const gUnk_FieldRenderResource_039[];
-extern u8 const gUnk_FieldRenderResource_040[];
-extern u8 const gUnk_FieldRenderResource_043[];
-extern u8 const gUnk_FieldRenderResource_044[];
-extern u8 const gUnk_FieldRenderResource_045[];
+extern u8 const gFarmHouseLevel0PatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel0PatchTilemapLayer1[];
+extern u8 const gFarmHouseLevel0WinterPatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel0WinterPatchTilemapLayer1[];
+extern u8 const gFarmHouseLevel1PatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel1PatchTilemapLayer1[];
+extern u8 const gFarmHouseLevel1WinterPatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel1WinterPatchTilemapLayer1[];
+extern u8 const gFarmHouseLevel2PatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel2PatchTilemapLayer1[];
+extern u8 const gFarmHouseLevel2WinterPatchTilemapLayer0[];
+extern u8 const gFarmHouseLevel2WinterPatchTilemapLayer1[];
+extern u8 const gBarnLevel0PatchTilemapLayer0[];
+extern u8 const gBarnLevel0PatchTilemapLayer1[];
+extern u8 const gBarnLevel0WinterPatchTilemapLayer0[];
+extern u8 const gBarnLevel0WinterPatchTilemapLayer1[];
+extern u8 const gBarnLevel1PatchTilemapLayer0[];
+extern u8 const gBarnLevel1PatchTilemapLayer1[];
+extern u8 const gBarnLevel1WinterPatchTilemapLayer0[];
+extern u8 const gBarnLevel1WinterPatchTilemapLayer1[];
+extern u8 const gCoopLevel0PatchTilemapLayer0[];
+extern u8 const gCoopLevel0PatchTilemapLayer1[];
+extern u8 const gCoopLevel0PatchTilemapLayer2[];
+extern u8 const gCoopLevel0WinterPatchTilemapLayer0[];
+extern u8 const gCoopLevel0WinterPatchTilemapLayer1[];
+extern u8 const gCoopLevel0WinterPatchTilemapLayer2[];
+extern u8 const gCoopLevel1PatchTilemapLayer0[];
+extern u8 const gCoopLevel1PatchTilemapLayer1[];
+extern u8 const gCoopLevel1PatchTilemapLayer2[];
+extern u8 const gCoopLevel1WinterPatchTilemapLayer0[];
+extern u8 const gCoopLevel1WinterPatchTilemapLayer1[];
+extern u8 const gCoopLevel1WinterPatchTilemapLayer2[];
 extern u8 const gUnk_FieldRenderResource_046[];
 extern u8 const gUnk_FieldRenderResource_047[];
 extern u8 const gUnk_FieldRenderResource_050[];
@@ -133,100 +133,100 @@ extern u8 const gUnk_FieldRenderResource_227[];
 // Building variants are independent objects, not indexed runtime IDs.
 FieldRenderRectDescriptor const gFarmHouseLevel0Patch = {
     0x08, 0x0D,
-    { gUnk_FieldRenderResource_000, gUnk_FieldRenderResource_001, nullptr },
-    gUnk_FieldRenderResource_002,
-    gUnk_FieldRenderResource_003[0],
+    { gFarmHouseLevel0PatchTilemapLayer0, gFarmHouseLevel0PatchTilemapLayer1, nullptr },
+    gFarmHouseLevel0PatchTerrainAttributes,
+    gFarmHouseLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel0WinterPatch = {
     0x08, 0x0C,
-    { gUnk_FieldRenderResource_004, gUnk_FieldRenderResource_005, nullptr },
-    gUnk_FieldRenderResource_002,
-    gUnk_FieldRenderResource_003[0],
+    { gFarmHouseLevel0WinterPatchTilemapLayer0, gFarmHouseLevel0WinterPatchTilemapLayer1, nullptr },
+    gFarmHouseLevel0PatchTerrainAttributes,
+    gFarmHouseLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel1Patch = {
     0x10, 0x0D,
-    { gUnk_FieldRenderResource_006, gUnk_FieldRenderResource_007, nullptr },
-    gUnk_FieldRenderResource_008,
-    gUnk_FieldRenderResource_009[0],
+    { gFarmHouseLevel1PatchTilemapLayer0, gFarmHouseLevel1PatchTilemapLayer1, nullptr },
+    gFarmHouseLevel1PatchTerrainAttributes,
+    gFarmHouseLevel1PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel1WinterPatch = {
     0x10, 0x0C,
-    { gUnk_FieldRenderResource_010, gUnk_FieldRenderResource_011, nullptr },
-    gUnk_FieldRenderResource_008,
-    gUnk_FieldRenderResource_009[0],
+    { gFarmHouseLevel1WinterPatchTilemapLayer0, gFarmHouseLevel1WinterPatchTilemapLayer1, nullptr },
+    gFarmHouseLevel1PatchTerrainAttributes,
+    gFarmHouseLevel1PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel2Patch = {
     0x18, 0x0D,
-    { gUnk_FieldRenderResource_012, gUnk_FieldRenderResource_013, nullptr },
-    gUnk_FieldRenderResource_014,
-    gUnk_FieldRenderResource_015[0],
+    { gFarmHouseLevel2PatchTilemapLayer0, gFarmHouseLevel2PatchTilemapLayer1, nullptr },
+    gFarmHouseLevel2PatchTerrainAttributes,
+    gFarmHouseLevel2PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gFarmHouseLevel2WinterPatch = {
     0x18, 0x0D,
-    { gUnk_FieldRenderResource_016, gUnk_FieldRenderResource_017, nullptr },
-    gUnk_FieldRenderResource_014,
-    gUnk_FieldRenderResource_015[0],
+    { gFarmHouseLevel2WinterPatchTilemapLayer0, gFarmHouseLevel2WinterPatchTilemapLayer1, nullptr },
+    gFarmHouseLevel2PatchTerrainAttributes,
+    gFarmHouseLevel2PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel0Patch = {
     0x0C, 0x0E,
-    { gUnk_FieldRenderResource_018, gUnk_FieldRenderResource_019, nullptr },
-    gUnk_FieldRenderResource_020,
-    gUnk_FieldRenderResource_021[0],
+    { gBarnLevel0PatchTilemapLayer0, gBarnLevel0PatchTilemapLayer1, nullptr },
+    gBarnLevel0PatchTerrainAttributes,
+    gBarnLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel0WinterPatch = {
     0x0C, 0x0D,
-    { gUnk_FieldRenderResource_022, gUnk_FieldRenderResource_023, nullptr },
-    gUnk_FieldRenderResource_020,
-    gUnk_FieldRenderResource_021[0],
+    { gBarnLevel0WinterPatchTilemapLayer0, gBarnLevel0WinterPatchTilemapLayer1, nullptr },
+    gBarnLevel0PatchTerrainAttributes,
+    gBarnLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel1Patch = {
     0x16, 0x0E,
-    { gUnk_FieldRenderResource_024, gUnk_FieldRenderResource_025, nullptr },
-    gUnk_FieldRenderResource_026,
-    gUnk_FieldRenderResource_027[0],
+    { gBarnLevel1PatchTilemapLayer0, gBarnLevel1PatchTilemapLayer1, nullptr },
+    gBarnLevel1PatchTerrainAttributes,
+    gBarnLevel1PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gBarnLevel1WinterPatch = {
     0x16, 0x0D,
-    { gUnk_FieldRenderResource_028, gUnk_FieldRenderResource_029, nullptr },
-    gUnk_FieldRenderResource_026,
-    gUnk_FieldRenderResource_027[0],
+    { gBarnLevel1WinterPatchTilemapLayer0, gBarnLevel1WinterPatchTilemapLayer1, nullptr },
+    gBarnLevel1PatchTerrainAttributes,
+    gBarnLevel1PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel0Patch = {
     0x09, 0x0E,
-    { gUnk_FieldRenderResource_030, gUnk_FieldRenderResource_031, gUnk_FieldRenderResource_032 },
-    gUnk_FieldRenderResource_033,
-    gUnk_FieldRenderResource_034[0],
+    { gCoopLevel0PatchTilemapLayer0, gCoopLevel0PatchTilemapLayer1, gCoopLevel0PatchTilemapLayer2 },
+    gCoopLevel0PatchTerrainAttributes,
+    gCoopLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel0WinterPatch = {
     0x09, 0x0D,
-    { gUnk_FieldRenderResource_035, gUnk_FieldRenderResource_036, gUnk_FieldRenderResource_037 },
-    gUnk_FieldRenderResource_033,
-    gUnk_FieldRenderResource_034[0],
+    { gCoopLevel0WinterPatchTilemapLayer0, gCoopLevel0WinterPatchTilemapLayer1, gCoopLevel0WinterPatchTilemapLayer2 },
+    gCoopLevel0PatchTerrainAttributes,
+    gCoopLevel0PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel1Patch = {
     0x11, 0x0E,
-    { gUnk_FieldRenderResource_038, gUnk_FieldRenderResource_039, gUnk_FieldRenderResource_040 },
-    gUnk_FieldRenderResource_041,
-    gUnk_FieldRenderResource_042[0],
+    { gCoopLevel1PatchTilemapLayer0, gCoopLevel1PatchTilemapLayer1, gCoopLevel1PatchTilemapLayer2 },
+    gCoopLevel1PatchTerrainAttributes,
+    gCoopLevel1PatchTerrainGrid[0],
 };
 
 FieldRenderRectDescriptor const gCoopLevel1WinterPatch = {
     0x11, 0x0D,
-    { gUnk_FieldRenderResource_043, gUnk_FieldRenderResource_044, gUnk_FieldRenderResource_045 },
-    gUnk_FieldRenderResource_041,
-    gUnk_FieldRenderResource_042[0],
+    { gCoopLevel1WinterPatchTilemapLayer0, gCoopLevel1WinterPatchTilemapLayer1, gCoopLevel1WinterPatchTilemapLayer2 },
+    gCoopLevel1PatchTerrainAttributes,
+    gCoopLevel1PatchTerrainGrid[0],
 };
 
 // Remaining patch records retain their relative array order.

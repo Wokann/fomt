@@ -9,7 +9,7 @@ struct FieldRenderRectDescriptor
 {
     u8 width;
     u8 height;
-    void const * source_buffers[3];
+    void const * tilemap_layers[3];
     FieldRenderTileAttributes const * terrain_attributes;
     u8 const * terrain_indices;
 };

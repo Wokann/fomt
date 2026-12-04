@@ -973,13 +973,13 @@ u8 const gMapZackHouseTerrainGrid[][30] ALIGN(4) = {
     { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_041[] = {
+FieldRenderTileAttributes const gCoopLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00A7 } },
 };
 
-u8 const gUnk_FieldRenderResource_042[][17] ALIGN(4) = {
+u8 const gCoopLevel1PatchTerrainGrid[][17] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -996,13 +996,13 @@ u8 const gUnk_FieldRenderResource_042[][17] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_033[] = {
+FieldRenderTileAttributes const gCoopLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00A7 } },
 };
 
-u8 const gUnk_FieldRenderResource_034[][9] ALIGN(4) = {
+u8 const gCoopLevel0PatchTerrainGrid[][9] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -1131,13 +1131,13 @@ u8 const gMapFarmTerrainGrid[][128] ALIGN(4) = {
     { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_014[] = {
+FieldRenderTileAttributes const gFarmHouseLevel2PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00A8 } },
 };
 
-u8 const gUnk_FieldRenderResource_015[][24] ALIGN(4) = {
+u8 const gFarmHouseLevel2PatchTerrainGrid[][24] ALIGN(4) = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -1153,13 +1153,13 @@ u8 const gUnk_FieldRenderResource_015[][24] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_008[] = {
+FieldRenderTileAttributes const gFarmHouseLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00A9 } },
 };
 
-u8 const gUnk_FieldRenderResource_009[][16] ALIGN(4) = {
+u8 const gFarmHouseLevel1PatchTerrainGrid[][16] ALIGN(4) = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -1175,13 +1175,13 @@ u8 const gUnk_FieldRenderResource_009[][16] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_002[] = {
+FieldRenderTileAttributes const gFarmHouseLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00AA } },
 };
 
-u8 const gUnk_FieldRenderResource_003[][8] ALIGN(4) = {
+u8 const gFarmHouseLevel0PatchTerrainGrid[][8] ALIGN(4) = {
     { 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -1197,13 +1197,13 @@ u8 const gUnk_FieldRenderResource_003[][8] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_026[] = {
+FieldRenderTileAttributes const gBarnLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00AB } },
 };
 
-u8 const gUnk_FieldRenderResource_027[][22] ALIGN(4) = {
+u8 const gBarnLevel1PatchTerrainGrid[][22] ALIGN(4) = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -1220,13 +1220,13 @@ u8 const gUnk_FieldRenderResource_027[][22] ALIGN(4) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_020[] = {
+FieldRenderTileAttributes const gBarnLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x00AB } },
 };
 
-u8 const gUnk_FieldRenderResource_021[][12] ALIGN(4) = {
+u8 const gBarnLevel0PatchTerrainGrid[][12] ALIGN(4) = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },

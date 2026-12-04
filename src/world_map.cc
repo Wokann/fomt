@@ -369,12 +369,12 @@ EC void ApplyMapTilePatch(GameSceneWorldMap * map,
     u32 map_width = GetMapData(map->map_data_id)->width;
     u32 width = patch.width;
     u32 height = patch.height;
-    void const * const * buffers = patch.source_buffers;
+    void const * const * tilemaps = patch.tilemap_layers;
     for (u32 layer = 0; layer < 3; ++layer) {
-        if (buffers[layer] != nullptr) {
+        if (tilemaps[layer] != nullptr) {
             for (u32 row = 0; row < height; ++row) {
                 memcpy(map->tile_layers[layer] + x + (y + row) * map_width,
-                    static_cast<u16 const *>(buffers[layer]) + row * width,
+                    static_cast<u16 const *>(tilemaps[layer]) + row * width,
                     width * sizeof(u16));
             }
         }
