@@ -3,21 +3,63 @@
 #include "field_render_rect_descriptors.hh"
 
 
-ActorDataSelectionEntry const gActorDataSelectionEntries[] = {
-    { &gFieldRenderRectDescriptors[39], &gFieldRenderRectDescriptors[40], 0x15, 0x0C },
-    { &gFieldRenderRectDescriptors[41], &gFieldRenderRectDescriptors[42], 0x0A, 0x02 },
-    { &gFieldRenderRectDescriptors[43], &gFieldRenderRectDescriptors[44], 0x24, 0x1B },
-    { &gFieldRenderRectDescriptors[45], &gFieldRenderRectDescriptors[46], 0x15, 0x1B },
-    { &gFieldRenderRectDescriptors[47], &gFieldRenderRectDescriptors[48], 0x21, 0x19 },
-    { &gFieldRenderRectDescriptors[49], &gFieldRenderRectDescriptors[50], 0x0B, 0x19 },
-    { &gFieldRenderRectDescriptors[51], &gFieldRenderRectDescriptors[52], 0x1F, 0x10 },
-    { &gFieldRenderRectDescriptors[53], &gFieldRenderRectDescriptors[54], 0x05, 0x10 },
-    { &gFieldRenderRectDescriptors[59], &gFieldRenderRectDescriptors[60], 0x15, 0x0E },
-    { &gFieldRenderRectDescriptors[61], &gFieldRenderRectDescriptors[62], 0x0B, 0x02 },
-    { &gFieldRenderRectDescriptors[55], &gFieldRenderRectDescriptors[56], 0x25, 0x02 },
-    { &gFieldRenderRectDescriptors[57], &gFieldRenderRectDescriptors[58], 0x06, 0x02 },
-    { &gFieldRenderRectDescriptors[17], &gFieldRenderRectDescriptors[16], 0x01, 0x02 },
-    { &gFieldRenderRectDescriptors[63], &gFieldRenderRectDescriptors[64], 0x69, 0x3E },
+MapDoorPatch const gMapDoorPatches[MapPatchFlags::DOOR_COUNT] = {
+    /* DOOR_AJA_WINERY_MANNA_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_OPEN], 0x15, 0x0C,
+    },
+    /* DOOR_INN_BACK_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_OPEN], 0x0A, 0x02,
+    },
+    /* DOOR_INN_DOUG_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_OPEN], 0x24, 0x1B,
+    },
+    /* DOOR_INN_ANN_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_OPEN], 0x15, 0x1B,
+    },
+    /* DOOR_INN_2F_EAST */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_OPEN], 0x21, 0x19,
+    },
+    /* DOOR_INN_2F_WEST */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_OPEN], 0x0B, 0x19,
+    },
+    /* DOOR_CLINIC_ELLI_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_OPEN], 0x1F, 0x10,
+    },
+    /* DOOR_CLINIC_DOCTOR_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_OPEN], 0x05, 0x10,
+    },
+    /* DOOR_SAIBARA_PRIVATE_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_OPEN], 0x15, 0x0E,
+    },
+    /* DOOR_SUPERMARKET_BACK_ROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_OPEN], 0x0B, 0x02,
+    },
+    /* DOOR_CHURCH_BACK */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_OPEN], 0x25, 0x02,
+    },
+    /* DOOR_CHURCH_CONFESSIONAL */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_OPEN], 0x06, 0x02,
+    },
+    /* DOOR_FARMHOUSE_BATHROOM */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_OPEN], 0x01, 0x02,
+    },
+    /* DOOR_HOT_SPRING_ENTRANCE */ {
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_CLOSED],
+        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_OPEN], 0x69, 0x3E,
+    },
 };
 
 
@@ -25,45 +67,47 @@ MapPatchFlags::MapPatchFlags()
 {
 }
 
-static inline bool IsMapFlagSet(MapPatchFlags const & flags, u32 index)
+static inline bool IsDoorOpen(MapPatchFlags const & flags, u32 index)
 {
-    return index <= 13 && flags.value.test(index);
+    return index < MapPatchFlags::DOOR_COUNT && flags.value.test(index);
 }
 
 bool MapPatchFlags::IsClear(u32 index) const
 {
-    return !IsMapFlagSet(*this, index);
+    return !IsDoorOpen(*this, index);
 }
 
-EC FieldRenderPatchPlacement SelectMapFlagPatch(MapPatchFlags const & flags, u32 index, bool winter)
+EC FieldRenderPatchPlacement SelectMapDoorPatch(MapPatchFlags const & flags, u32 index, bool winter)
 {
-    bool present = IsMapFlagSet(flags, index);
+    bool open = IsDoorOpen(flags, index);
 
-    if (present) {
-        if (index == 13 && winter) {
-            return FieldRenderPatchPlacement(&gFieldRenderRectDescriptors[66],
-                gActorDataSelectionEntries[index].tile_x, gActorDataSelectionEntries[index].tile_y);
+    if (open) {
+        if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
+            return FieldRenderPatchPlacement(
+                &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_OPEN],
+                gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
         }
-        return FieldRenderPatchPlacement(gActorDataSelectionEntries[index].present_patch,
-            gActorDataSelectionEntries[index].tile_x, gActorDataSelectionEntries[index].tile_y);
+        return FieldRenderPatchPlacement(gMapDoorPatches[index].open_patch,
+            gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
     }
-    if (index == 13 && winter) {
-        return FieldRenderPatchPlacement(&gFieldRenderRectDescriptors[65],
-            gActorDataSelectionEntries[index].tile_x, gActorDataSelectionEntries[index].tile_y);
+    if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
+        return FieldRenderPatchPlacement(
+            &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_CLOSED],
+            gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
     }
-    return FieldRenderPatchPlacement(gActorDataSelectionEntries[index].absent_patch,
-        gActorDataSelectionEntries[index].tile_x, gActorDataSelectionEntries[index].tile_y);
+    return FieldRenderPatchPlacement(gMapDoorPatches[index].closed_patch,
+        gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
 }
 
 void MapPatchFlags::Set(u32 index)
 {
-    if (index <= 13)
+    if (index < MapPatchFlags::DOOR_COUNT)
         value.set(index);
 }
 
 void MapPatchFlags::Clear(u32 index)
 {
-    if (index <= 13)
+    if (index < MapPatchFlags::DOOR_COUNT)
         value.reset(index);
 }
 

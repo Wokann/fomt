@@ -504,11 +504,11 @@ u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
 
 #include "data/maps/poultry_farm_house_2f/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_212[] = {
+FieldRenderTileAttributes const gMapChurchConfessionalDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0139_LocationInteraction_ChurchConfessional } },
 };
 
-u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
+u8 const gMapChurchConfessionalDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -516,11 +516,11 @@ u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_208[] = {
+FieldRenderTileAttributes const gMapChurchBackDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard } },
 };
 
-u8 const gUnk_FieldRenderResource_209[][3] ALIGN(4) = {
+u8 const gMapChurchBackDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -708,11 +708,11 @@ u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
     { 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_220[] = {
+FieldRenderTileAttributes const gMapSupermarketBackRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard } },
 };
 
-u8 const gUnk_FieldRenderResource_221[][3] ALIGN(4) = {
+u8 const gMapSupermarketBackRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -789,11 +789,11 @@ u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
 
 #include "data/maps/mineral_clinic_1f/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_204[] = {
+FieldRenderTileAttributes const gMapClinicDoctorRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0239_LocationInteraction_ClinicDoctorRoomLocked } },
 };
 
-u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
+u8 const gMapClinicDoctorRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -801,11 +801,11 @@ u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_200[] = {
+FieldRenderTileAttributes const gMapClinicElliRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0240_LocationInteraction_ClinicElliRoomLocked } },
 };
 
-u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
+u8 const gMapClinicElliRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -815,11 +815,11 @@ u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
 
 #include "data/maps/mineral_clinic_2f/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_180[] = {
+FieldRenderTileAttributes const gMapInnBackRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch } },
 };
 
-u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
+u8 const gMapInnBackRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -829,11 +829,11 @@ u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
 
 #include "data/maps/inn_1f/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_188[] = {
+FieldRenderTileAttributes const gMapInnAnnRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0258_LocationInteraction_InnAnnRoomLocked } },
 };
 
-u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
+u8 const gMapInnAnnRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -841,11 +841,11 @@ u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_184[] = {
+FieldRenderTileAttributes const gMapInnDougRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0259_LocationInteraction_InnDougRoomLocked } },
 };
 
-u8 const gUnk_FieldRenderResource_185[][3] ALIGN(4) = {
+u8 const gMapInnDougRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -866,11 +866,11 @@ u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_196[] = {
+FieldRenderTileAttributes const gMapInn2FWestDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0274_LocationInteraction_OpenInnDoorEntity05 } },
 };
 
-u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
+u8 const gMapInn2FWestDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -878,11 +878,11 @@ u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_192[] = {
+FieldRenderTileAttributes const gMapInn2FEastDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0275_LocationInteraction_OpenInnDoorEntity04 } },
 };
 
-u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
+u8 const gMapInn2FEastDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -904,11 +904,11 @@ u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
 
 #include "data/maps/mayor_house/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_104[] = {
+FieldRenderTileAttributes const gMapFarmhouseBathroomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice } },
 };
 
-u8 const gUnk_FieldRenderResource_105[][3] ALIGN(4) = {
+u8 const gMapFarmhouseBathroomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -1139,11 +1139,11 @@ u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
 
 #include "data/maps/aja_winery_1f/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_174[] = {
+FieldRenderTileAttributes const gMapAjaWineryMannaRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0395_LocationInteraction_AjaWineryMannaRoomLocked } },
 };
 
-u8 const gUnk_FieldRenderResource_175[][3] ALIGN(4) = {
+u8 const gMapAjaWineryMannaRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -1318,11 +1318,11 @@ u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_216[] = {
+FieldRenderTileAttributes const gMapSaibaraPrivateRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0513_LocationInteraction_SaibaraPrivateRoomDoor } },
 };
 
-u8 const gUnk_FieldRenderResource_217[][3] ALIGN(4) = {
+u8 const gMapSaibaraPrivateRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },

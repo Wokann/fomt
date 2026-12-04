@@ -8793,14 +8793,14 @@ void GameSceneWorld::OpenDoor(MaryDoorIndex index)
 {
     GameSceneWorld & world = *this;
     world.save->map_patch_flags.Set(index);
-    RefreshWorldMapPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
+    RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
 }
 
 void GameSceneWorld::CloseDoor(MaryDoorIndex index)
 {
     GameSceneWorld & world = *this;
     world.save->map_patch_flags.Clear(index);
-    RefreshWorldMapPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
+    RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
 }
 
 void GameSceneWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator)

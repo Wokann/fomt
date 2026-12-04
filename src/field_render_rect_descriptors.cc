@@ -62,8 +62,8 @@ extern u8 const gUnk_FieldRenderResource_092[];
 extern u8 const gUnk_FieldRenderResource_093[];
 extern u8 const gUnk_FieldRenderResource_096[];
 extern u8 const gUnk_FieldRenderResource_099[];
-extern u8 const gUnk_FieldRenderResource_102[];
-extern u8 const gUnk_FieldRenderResource_103[];
+extern u16 const gMapFarmhouseBathroomDoorOpenTilemap[];
+extern u16 const gMapFarmhouseBathroomDoorClosedTilemap[];
 extern u8 const gUnk_FieldRenderResource_106[];
 extern u8 const gUnk_FieldRenderResource_107[];
 extern u8 const gUnk_FieldRenderResource_110[];
@@ -99,34 +99,34 @@ extern u8 const gUnk_FieldRenderResource_163[];
 extern u8 const gUnk_FieldRenderResource_166[];
 extern u8 const gUnk_FieldRenderResource_169[];
 extern u8 const gUnk_FieldRenderResource_170[];
-extern u8 const gUnk_FieldRenderResource_173[];
-extern u8 const gUnk_FieldRenderResource_176[];
-extern u8 const gUnk_FieldRenderResource_179[];
-extern u8 const gUnk_FieldRenderResource_182[];
-extern u8 const gUnk_FieldRenderResource_183[];
-extern u8 const gUnk_FieldRenderResource_186[];
-extern u8 const gUnk_FieldRenderResource_187[];
-extern u8 const gUnk_FieldRenderResource_190[];
-extern u8 const gUnk_FieldRenderResource_191[];
-extern u8 const gUnk_FieldRenderResource_194[];
-extern u8 const gUnk_FieldRenderResource_195[];
-extern u8 const gUnk_FieldRenderResource_198[];
-extern u8 const gUnk_FieldRenderResource_199[];
-extern u8 const gUnk_FieldRenderResource_202[];
-extern u8 const gUnk_FieldRenderResource_203[];
-extern u8 const gUnk_FieldRenderResource_206[];
-extern u8 const gUnk_FieldRenderResource_207[];
-extern u8 const gUnk_FieldRenderResource_210[];
-extern u8 const gUnk_FieldRenderResource_211[];
-extern u8 const gUnk_FieldRenderResource_214[];
-extern u8 const gUnk_FieldRenderResource_215[];
-extern u8 const gUnk_FieldRenderResource_218[];
-extern u8 const gUnk_FieldRenderResource_219[];
-extern u8 const gUnk_FieldRenderResource_222[];
-extern u8 const gUnk_FieldRenderResource_223[];
-extern u8 const gUnk_FieldRenderResource_224[];
-extern u8 const gUnk_FieldRenderResource_225[];
-extern u8 const gUnk_FieldRenderResource_226[];
+extern u16 const gMapAjaWineryMannaRoomDoorClosedTilemap[];
+extern u16 const gMapAjaWineryMannaRoomDoorOpenTilemap[];
+extern u16 const gMapInnBackRoomDoorClosedTilemap[];
+extern u16 const gMapInnBackRoomDoorOpenTilemap[];
+extern u16 const gMapInnDougRoomDoorClosedTilemap[];
+extern u16 const gMapInnDougRoomDoorOpenTilemap[];
+extern u16 const gMapInnAnnRoomDoorClosedTilemap[];
+extern u16 const gMapInnAnnRoomDoorOpenTilemap[];
+extern u16 const gMapInn2FEastDoorClosedTilemap[];
+extern u16 const gMapInn2FEastDoorOpenTilemap[];
+extern u16 const gMapInn2FWestDoorClosedTilemap[];
+extern u16 const gMapInn2FWestDoorOpenTilemap[];
+extern u16 const gMapClinicElliRoomDoorClosedTilemap[];
+extern u16 const gMapClinicElliRoomDoorOpenTilemap[];
+extern u16 const gMapClinicDoctorRoomDoorClosedTilemap[];
+extern u16 const gMapClinicDoctorRoomDoorOpenTilemap[];
+extern u16 const gMapChurchBackDoorClosedTilemap[];
+extern u16 const gMapChurchBackDoorOpenTilemap[];
+extern u16 const gMapChurchConfessionalDoorClosedTilemap[];
+extern u16 const gMapChurchConfessionalDoorOpenTilemap[];
+extern u16 const gMapSaibaraPrivateRoomDoorClosedTilemap[];
+extern u16 const gMapSaibaraPrivateRoomDoorOpenTilemap[];
+extern u16 const gMapSupermarketBackRoomDoorClosedTilemap[];
+extern u16 const gMapSupermarketBackRoomDoorOpenTilemap[];
+extern u16 const gMapHotSpringEntranceDoorClosedTilemap[];
+extern u16 const gMapHotSpringEntranceDoorOpenTilemap[];
+extern u16 const gMapHotSpringEntranceDoorWinterClosedTilemap[];
+extern u16 const gMapHotSpringEntranceDoorWinterOpenTilemap[];
 extern u8 const gCoopIncubatorTilemapLayer1[];
 
 
@@ -327,17 +327,17 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         gUnk_FieldRenderResource_100,
         gUnk_FieldRenderResource_101[0],
     },
-    /* 0x10 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_102, nullptr },
+        { nullptr, gMapFarmhouseBathroomDoorOpenTilemap, nullptr },
         nullptr,
         nullptr,
     },
-    /* 0x11 */ {
+    /* FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_103, nullptr },
-        gUnk_FieldRenderResource_104,
-        gUnk_FieldRenderResource_105[0],
+        { nullptr, gMapFarmhouseBathroomDoorClosedTilemap, nullptr },
+        gMapFarmhouseBathroomDoorClosedTerrainAttributes,
+        gMapFarmhouseBathroomDoorClosedTerrainGrid[0],
     },
     /* 0x12 */ {
         0x03, 0x05,
@@ -465,171 +465,171 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
         gUnk_FieldRenderResource_171,
         gUnk_FieldRenderResource_172[0],
     },
-    /* 0x27 */ {
+    /* FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_173, nullptr },
-        gUnk_FieldRenderResource_174,
-        gUnk_FieldRenderResource_175[0],
+        { nullptr, gMapAjaWineryMannaRoomDoorClosedTilemap, nullptr },
+        gMapAjaWineryMannaRoomDoorClosedTerrainAttributes,
+        gMapAjaWineryMannaRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x28 */ {
+    /* FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_176, nullptr },
+        { nullptr, gMapAjaWineryMannaRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x29 */ {
+    /* FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_179, nullptr },
-        gUnk_FieldRenderResource_180,
-        gUnk_FieldRenderResource_181[0],
+        { nullptr, gMapInnBackRoomDoorClosedTilemap, nullptr },
+        gMapInnBackRoomDoorClosedTerrainAttributes,
+        gMapInnBackRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x2A */ {
+    /* FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_182, nullptr },
+        { nullptr, gMapInnBackRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x2B */ {
+    /* FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_183, nullptr },
-        gUnk_FieldRenderResource_184,
-        gUnk_FieldRenderResource_185[0],
+        { nullptr, gMapInnDougRoomDoorClosedTilemap, nullptr },
+        gMapInnDougRoomDoorClosedTerrainAttributes,
+        gMapInnDougRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x2C */ {
+    /* FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_186, nullptr },
+        { nullptr, gMapInnDougRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x2D */ {
+    /* FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_187, nullptr },
-        gUnk_FieldRenderResource_188,
-        gUnk_FieldRenderResource_189[0],
+        { nullptr, gMapInnAnnRoomDoorClosedTilemap, nullptr },
+        gMapInnAnnRoomDoorClosedTerrainAttributes,
+        gMapInnAnnRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x2E */ {
+    /* FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_190, nullptr },
+        { nullptr, gMapInnAnnRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x2F */ {
+    /* FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_191, nullptr },
-        gUnk_FieldRenderResource_192,
-        gUnk_FieldRenderResource_193[0],
+        { nullptr, gMapInn2FEastDoorClosedTilemap, nullptr },
+        gMapInn2FEastDoorClosedTerrainAttributes,
+        gMapInn2FEastDoorClosedTerrainGrid[0],
     },
-    /* 0x30 */ {
+    /* FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_194, nullptr },
+        { nullptr, gMapInn2FEastDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x31 */ {
+    /* FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_195, nullptr },
-        gUnk_FieldRenderResource_196,
-        gUnk_FieldRenderResource_197[0],
+        { nullptr, gMapInn2FWestDoorClosedTilemap, nullptr },
+        gMapInn2FWestDoorClosedTerrainAttributes,
+        gMapInn2FWestDoorClosedTerrainGrid[0],
     },
-    /* 0x32 */ {
+    /* FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_198, nullptr },
+        { nullptr, gMapInn2FWestDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x33 */ {
+    /* FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_199, nullptr },
-        gUnk_FieldRenderResource_200,
-        gUnk_FieldRenderResource_201[0],
+        { nullptr, gMapClinicElliRoomDoorClosedTilemap, nullptr },
+        gMapClinicElliRoomDoorClosedTerrainAttributes,
+        gMapClinicElliRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x34 */ {
+    /* FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_202, nullptr },
+        { nullptr, gMapClinicElliRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x35 */ {
+    /* FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_203, nullptr },
-        gUnk_FieldRenderResource_204,
-        gUnk_FieldRenderResource_205[0],
+        { nullptr, gMapClinicDoctorRoomDoorClosedTilemap, nullptr },
+        gMapClinicDoctorRoomDoorClosedTerrainAttributes,
+        gMapClinicDoctorRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x36 */ {
+    /* FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_206, nullptr },
+        { nullptr, gMapClinicDoctorRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x37 */ {
+    /* FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_207, nullptr },
-        gUnk_FieldRenderResource_208,
-        gUnk_FieldRenderResource_209[0],
+        { nullptr, gMapChurchBackDoorClosedTilemap, nullptr },
+        gMapChurchBackDoorClosedTerrainAttributes,
+        gMapChurchBackDoorClosedTerrainGrid[0],
     },
-    /* 0x38 */ {
+    /* FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_210, nullptr },
+        { nullptr, gMapChurchBackDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x39 */ {
+    /* FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_211, nullptr },
-        gUnk_FieldRenderResource_212,
-        gUnk_FieldRenderResource_213[0],
+        { nullptr, gMapChurchConfessionalDoorClosedTilemap, nullptr },
+        gMapChurchConfessionalDoorClosedTerrainAttributes,
+        gMapChurchConfessionalDoorClosedTerrainGrid[0],
     },
-    /* 0x3A */ {
+    /* FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_214, nullptr },
+        { nullptr, gMapChurchConfessionalDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x3B */ {
+    /* FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_215, nullptr },
-        gUnk_FieldRenderResource_216,
-        gUnk_FieldRenderResource_217[0],
+        { nullptr, gMapSaibaraPrivateRoomDoorClosedTilemap, nullptr },
+        gMapSaibaraPrivateRoomDoorClosedTerrainAttributes,
+        gMapSaibaraPrivateRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x3C */ {
+    /* FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_218, nullptr },
+        { nullptr, gMapSaibaraPrivateRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x3D */ {
+    /* FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_CLOSED */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_219, nullptr },
-        gUnk_FieldRenderResource_220,
-        gUnk_FieldRenderResource_221[0],
+        { nullptr, gMapSupermarketBackRoomDoorClosedTilemap, nullptr },
+        gMapSupermarketBackRoomDoorClosedTerrainAttributes,
+        gMapSupermarketBackRoomDoorClosedTerrainGrid[0],
     },
-    /* 0x3E */ {
+    /* FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_OPEN */ {
         0x03, 0x05,
-        { nullptr, gUnk_FieldRenderResource_222, nullptr },
+        { nullptr, gMapSupermarketBackRoomDoorOpenTilemap, nullptr },
         gFieldRenderClearTileAttributes,
         gFieldRenderClearPatchIndices[0],
     },
-    /* 0x3F */ {
+    /* FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_CLOSED */ {
         0x04, 0x04,
-        { nullptr, gUnk_FieldRenderResource_223, nullptr },
+        { nullptr, gMapHotSpringEntranceDoorClosedTilemap, nullptr },
         nullptr,
         nullptr,
     },
-    /* 0x40 */ {
+    /* FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_OPEN */ {
         0x04, 0x04,
-        { nullptr, gUnk_FieldRenderResource_224, nullptr },
+        { nullptr, gMapHotSpringEntranceDoorOpenTilemap, nullptr },
         nullptr,
         nullptr,
     },
-    /* 0x41 */ {
+    /* FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_CLOSED */ {
         0x04, 0x04,
-        { nullptr, gUnk_FieldRenderResource_225, nullptr },
+        { nullptr, gMapHotSpringEntranceDoorWinterClosedTilemap, nullptr },
         nullptr,
         nullptr,
     },
-    /* 0x42 */ {
+    /* FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_OPEN */ {
         0x04, 0x04,
-        { nullptr, gUnk_FieldRenderResource_226, nullptr },
+        { nullptr, gMapHotSpringEntranceDoorWinterOpenTilemap, nullptr },
         nullptr,
         nullptr,
     },

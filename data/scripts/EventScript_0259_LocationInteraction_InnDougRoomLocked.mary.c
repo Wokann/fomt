@@ -35,7 +35,7 @@ void EventScript_0259_LocationInteraction_InnDougRoomLocked(void)
         if (var_0 == TRUE)
         {
             PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_2);
+            OpenDoor(DOOR_INN_DOUG_ROOM);
         }
         else
         {

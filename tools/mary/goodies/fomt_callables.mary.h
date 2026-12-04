@@ -3492,32 +3492,19 @@ void BuildSeasideCottage(void);
 MaryBool HasGoldenLumberOnFarm(void);
 
 /*
- * Opens a map door or entrance by its runtime door ID. Scripts pair this with
- * the opening sound and movement through the entrance.
- * Parameter: door_index is the current map's local door/entrance index. It is
- * not a global location identifier. The callable immediately dispatches the
- * current map controller's virtual open operation and does not wait for its
- * animation. If no map controller exists, it is a no-op. Neither the VM
- * wrapper nor the dispatch shim validates the index.
+ * Applies the open patch for a FoMT door ID to the current map. Scripts
+ * can play the opening sound and move the actor through the entrance.
+ * The callable dispatches immediately when a scene is bound.
  *
- * 按运行时门编号打开地图中的门或入口。脚本通常将其与开门音效及穿门移动配合。
- * 参数：door_index 为当前地图局部的门／入口索引，并非全局地点编号。本调用会
- * 立即分派当前地图控制器的虚拟开门操作，不等待动画；地图控制器不存在时无操作
- * 返回。VM wrapper 和分派薄层都不会校验索引。
+ * 将 FoMT 指定门的打开状态应用到当前地图。脚本可播放开门音效并让角色穿过入口。
+ * 场景已绑定时立即分派。
  */
 void OpenDoor(MaryDoorIndex door_index);
 
 /*
- * Closes a map door or entrance previously opened by OpenDoor.
- * Parameter: door_index uses the same current-map local domain as OpenDoor.
- * This immediately dispatches the distinct virtual close operation, does not
- * wait for animation, becomes a no-op without a map controller, and performs
- * no index validation in the wrapper or dispatch shim.
+ * Applies the closed patch for the same FoMT door ID used by OpenDoor.
  *
- * 关闭此前由 OpenDoor 打开的地图门或入口。
- * 参数：door_index 与 OpenDoor 使用同一当前地图局部索引域。本调用立即分派另一
- * 个虚拟关门操作，不等待动画；地图控制器不存在时无操作返回，wrapper 与分派
- * 薄层均不校验索引。
+ * 将 OpenDoor 所用的同一 FoMT 门编号对应的关闭状态应用到当前地图。
  */
 void CloseDoor(MaryDoorIndex door_index);
 

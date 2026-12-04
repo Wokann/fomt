@@ -218,7 +218,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
             WaitForEntityMovement(ENTITY_KAREN);
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_9);
+            OpenDoor(DOOR_SUPERMARKET_BACK_ROOM);
             WaitFrames(60);
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_WALK);
             MoveEntityYTo(ENTITY_KAREN, Y(44), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -232,7 +232,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
             WaitFrames(30);
             HideEntity(ENTITY_PLAYER);
             PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-            CloseDoor(DOOR_SLOT_9);
+            CloseDoor(DOOR_SUPERMARKET_BACK_ROOM);
             SetEntityFacing(ENTITY_JEFF, FACING_LEFT);
             SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
             TalkOpen();

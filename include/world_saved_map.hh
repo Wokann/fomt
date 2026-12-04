@@ -52,7 +52,7 @@ void LoadSavedWorldMapTiles(GameSceneSavedMap * map, HardwareDmaQueue & queue);
 void LoadSavedWorldMapTilemaps(GameSceneSavedMap * map);
 void LoadSavedWorldMapTimeOfDayPalette(GameSceneSavedMap * map, i32 period,
     u32 buffer_index);
-void RefreshWorldMapPatch(GameSceneSavedMap * map, u32 index);
+void RefreshWorldDoorPatch(GameSceneSavedMap * map, u32 index);
 void func_080AA89C(GameSceneWorldMap * map);
 void func_080AA8BC(GameSceneWorldMap * map);
 void QueueFarmhouseStockingTileRefresh(GameSceneSavedMap * map);

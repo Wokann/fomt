@@ -31,7 +31,7 @@ void EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard(void)
         if (var_0 == TRUE)
         {
             PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_10);
+            OpenDoor(DOOR_CHURCH_BACK);
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);

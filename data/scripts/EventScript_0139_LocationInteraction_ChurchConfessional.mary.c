@@ -30,7 +30,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
     {
         var_2 = FALSE;
         PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-        OpenDoor(DOOR_SLOT_11);
+        OpenDoor(DOOR_CHURCH_CONFESSIONAL);
         if (IsPlayerHoldingNothing() == TRUE)
         {
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -396,7 +396,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         }
         PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-        CloseDoor(DOOR_SLOT_11);
+        CloseDoor(DOOR_CHURCH_CONFESSIONAL);
     }
     else
     {
