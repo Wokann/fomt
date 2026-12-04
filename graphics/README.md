@@ -1,9 +1,9 @@
 # Graphics resources
 
-Map resources live in `map/<location>/` and indexed archives live in
-`archive/<package>/`. Graphics read directly have their own folders, such as
-`font/` and `calendar_background/`. A theme's tiles, maps and palettes live
-together.
+Map resources live in `maps/<location>/` and indexed archives live in
+`archives/<package>/`. Graphics read directly live in `others/<theme>/`,
+such as `others/font/` and `others/calendar_background/`. A theme's tiles,
+maps and palettes live together.
 
 Regional variants use a suffix before the file extension, such as
 `calendar_interface_tiles.jp.bmp` or `credits_background_layer_1.us.map`.

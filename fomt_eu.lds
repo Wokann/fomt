@@ -662,7 +662,7 @@ SECTIONS
         src/game_menu_panels.o(.rodata);
         src/game_menu.o(.rodata);
         src/main_menu_widget.o(.rodata);
-        graphics/font/special_glyphs.o(.rodata);
+        graphics/others/font/special_glyphs.o(.rodata);
         src/map_terrain.o(.rodata);
     } > ROM = 0
 
@@ -684,7 +684,7 @@ SECTIONS
     font_data :
     ALIGN(4)
     {
-        graphics/font/font_data.o(.rodata);
+        graphics/others/font/font_data.o(.rodata);
     } > ROM = 0x00
 
     gfx_data :

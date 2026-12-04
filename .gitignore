@@ -20,7 +20,7 @@ tools/verify-gfx-range
 tools/verify-gfx-range.exe
 tools/scaninc/scaninc
 tools/scaninc/scaninc.exe
-graphics/archive/intro_title_screen/archive.*.bin
+graphics/archives/intro_title_screen/archive.*.bin
 __pycache__/
 tools/textproc/fomt-*
 tools/mary/mary

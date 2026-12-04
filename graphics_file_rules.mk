@@ -7,37 +7,37 @@
 # Farm-status background tiles are a 16-palette-bank, linear 4bpp grid.  The
 # native Huffman/LZ3 stream is encoded directly from the current BMP-generated
 # tile bytes, using the same generic C encoder as the other packed resources.
-FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/farm_status_secondary_tilemaps
+FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/others/farm_status_secondary_tilemaps
 
-FARM_STATUS_WINTER_TILES_SOURCE := graphics/farm_status_winter/farm_map_winter_tiles.bmp
-FARM_STATUS_WINTER_OUTPUT_DIR := graphics/farm_status_winter
+FARM_STATUS_WINTER_TILES_SOURCE := graphics/others/farm_status_winter/farm_map_winter_tiles.bmp
+FARM_STATUS_WINTER_OUTPUT_DIR := graphics/others/farm_status_winter
 FARM_STATUS_WINTER_TILES_BIN := $(FARM_STATUS_WINTER_OUTPUT_DIR)/farm_map_winter_tiles.4bpp
 
 # Intro Scene loading sends this 0x70 output straight to VRAM. The decoded
 # 0x6E00-byte resource is a 40-by-22 linear 4bpp tile image (320 by 176
 # pixels) and the immediately following 0x60 bytes are three palette banks.
 # The stream and palette are byte-identical in JP, US, EU and DE.
-INTRO_BACKGROUND_TILES_SOURCE := graphics/intro_story/background_tiles.bmp
+INTRO_BACKGROUND_TILES_SOURCE := graphics/others/intro_story/background_tiles.bmp
 INTRO_BACKGROUND_TILES_BIN := $(INTRO_BACKGROUND_TILES_SOURCE:.bmp=.4bpp)
 INTRO_BACKGROUND_PACKED_BIN := $(INTRO_BACKGROUND_TILES_BIN).lz
 
 # Childhood-story maps are twenty independent 32x20 halfword tilemaps.
 # The maps store native screen entries. The ordinary compression suffix
 # rule packs their unchanged native Raw-LZ formats beside the sources.
-INTRO_TILEMAPS_SOURCE_DIR := graphics/intro_story
+INTRO_TILEMAPS_SOURCE_DIR := graphics/others/intro_story
 
 # The earlier Intro Scene setup function creates two interleaved 32-by-32 BG
 # tilemaps from each 0x1000-byte Huffman-4/LZ3 source.  Keep the native
 # interleaving as editable source until the compositor's palette/layout rules
 # are proven.
-INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/intro_startup
+INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
 
 # ConstructIntroSceneCore expands this regional IndexedResourceArchive immediately
 # after the Intro Scene background data. Complete frames are composed from
 # the archive's own OAM records, so no JSON layout sidecar is necessary.
 INTRO_INDEXED_ARCHIVE_REGION := $(if $(filter EU,$(GAME_REGION)),us,$(REGION_DIR))
 INTRO_INDEXED_ARCHIVE_ART_REGION := $(if $(filter JP,$(GAME_REGION)),jp,us)
-INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archive/intro_title_screen
+INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
 INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
 INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(INTRO_INDEXED_ARCHIVE_REGION).bin
 INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
@@ -55,7 +55,7 @@ $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 	@mv -f $<.bin $@
 
 GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o \
-    $(BUILD_DIR)/graphics/font/font_data.o $(BUILD_DIR)/graphics/font/special_glyphs.o \
+    $(BUILD_DIR)/graphics/others/font/font_data.o $(BUILD_DIR)/graphics/others/font/special_glyphs.o \
     $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
 
@@ -70,18 +70,18 @@ $(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) graphics_file_rules.mk
 
 # The menu's three poses share the complete tile stream from group zero.
 UI_HAND_CURSOR_DOMAIN := $(if $(filter JP,$(GAME_REGION)),jp,us)
-UI_HAND_CURSOR_TILES := graphics/archive/hand_cursor/hand_cursor.$(UI_HAND_CURSOR_DOMAIN).4bpp
+UI_HAND_CURSOR_TILES := graphics/archives/hand_cursor/hand_cursor.$(UI_HAND_CURSOR_DOMAIN).4bpp
 UI_GRAPHICS_SIZE_HEADER := $(BUILD_DIR)/ui_graphics_sizes.hh
 
 # func_080A2BA4 loads three 32-by-20 BG tilemaps and one 160-tile 4bpp
 # character stream into fixed VRAM locations. Its adjacent palette bytes are
 # also part of an indexed archive, so native tile/tilemap sources are kept
 # without inventing an unproven coloured composite.
-UI_SCENE_080A2BA4_SOURCE_DIR := graphics/calendar_background
+UI_SCENE_080A2BA4_SOURCE_DIR := graphics/others/calendar_background
 
 # Overseas func_08077810 consumes two shared BG tilemaps and character tiles;
 # JP uses a different code/data layout and its own resource group.
-UI_SCENE_08077810_SOURCE_DIR := graphics/intro_credits_background
+UI_SCENE_08077810_SOURCE_DIR := graphics/others/intro_credits_background
 UI_SCENE_08077810_CHARACTER_TILES := $(UI_SCENE_08077810_SOURCE_DIR)/credits_background_tiles.us.4bpp
 UI_SCENE_08077810_CHARACTER_PACKED := $(UI_SCENE_08077810_CHARACTER_TILES).lz
 UI_SCENE_08077810_CHARACTER_TRAILER := $(UI_SCENE_08077810_SOURCE_DIR)/credits_background_tiles_trailer.bin
@@ -98,7 +98,7 @@ UI_SCENE_08077810_JP_LAYER1_PACKED := $(UI_SCENE_08077810_JP_LAYER1_SOURCE).lz
 # func_080AE7D0 has two 32-by-32 BG tilemaps, a 928-tile 4bpp character
 # stream and an independently bounded 16-bank palette.  Native sources avoid
 # assigning a visual compositor before the screen's layer logic is proven.
-UI_SCENE_080AE7D0_SOURCE_DIR := graphics/minigame_animal_care_background
+UI_SCENE_080AE7D0_SOURCE_DIR := graphics/others/minigame_animal_care_background
 UI_SCENE_080AE7D0_MAP0_SOURCE := $(UI_SCENE_080AE7D0_SOURCE_DIR)/minigame_animal_care_background_layer_0.map
 UI_SCENE_080AE7D0_MAP1_SOURCE := $(UI_SCENE_080AE7D0_SOURCE_DIR)/minigame_animal_care_background_layer_1.map
 UI_SCENE_080AE7D0_TILES_SOURCE := $(UI_SCENE_080AE7D0_SOURCE_DIR)/minigame_animal_care_background_tiles.4bpp
@@ -107,24 +107,24 @@ UI_SCENE_080AE7D0_TILES_SOURCE := $(UI_SCENE_080AE7D0_SOURCE_DIR)/minigame_anima
 # Its 0x200-byte palette-RAM copy starts at the shared three-bank JASC-PAL
 # source and continues into the following archive.  The rendered PNGs are
 # references; the native tilemaps retain map/flip/bank metadata.
-UI_SCENE_080B7164_SOURCE_DIR := graphics/festival_chicken_name_entry_background
+UI_SCENE_080B7164_SOURCE_DIR := graphics/others/festival_chicken_name_entry_background
 UI_SCENE_080B7164_MAP0_SOURCE := $(UI_SCENE_080B7164_SOURCE_DIR)/festival_chicken_name_entry_background_layer_0.map
 UI_SCENE_080B7164_MAP1_SOURCE := $(UI_SCENE_080B7164_SOURCE_DIR)/festival_chicken_name_entry_background_layer_1.map
 UI_SCENE_080B7164_TILES_SOURCE := $(UI_SCENE_080B7164_SOURCE_DIR)/festival_chicken_name_entry_background_tiles.4bpp
 
 # This profile shares the C Raw-LZ codec with 080B7164. It has its own
 # physical ranges and ladders, but the same two tilemap plus 4bpp topology.
-UI_SCENE_080C160C_SOURCE_DIR := graphics/minigame_watering_background
+UI_SCENE_080C160C_SOURCE_DIR := graphics/others/minigame_watering_background
 UI_SCENE_080C160C_MAP0_SOURCE := $(UI_SCENE_080C160C_SOURCE_DIR)/minigame_watering_background_layer_0.map
 UI_SCENE_080C160C_MAP1_SOURCE := $(UI_SCENE_080C160C_SOURCE_DIR)/minigame_watering_background_layer_1.map
 UI_SCENE_080C160C_TILES_SOURCE := $(UI_SCENE_080C160C_SOURCE_DIR)/minigame_watering_background_tiles.4bpp
 
-UI_SCENE_080BCFAC_SOURCE_DIR := graphics/minigame_harvesting_background
+UI_SCENE_080BCFAC_SOURCE_DIR := graphics/others/minigame_harvesting_background
 UI_SCENE_080BCFAC_MAP0_SOURCE := $(UI_SCENE_080BCFAC_SOURCE_DIR)/minigame_harvesting_background_layer_0.map
 UI_SCENE_080BCFAC_MAP1_SOURCE := $(UI_SCENE_080BCFAC_SOURCE_DIR)/minigame_harvesting_background_layer_1.map
 UI_SCENE_080BCFAC_TILES_SOURCE := $(UI_SCENE_080BCFAC_SOURCE_DIR)/minigame_harvesting_background_tiles.4bpp
 
-UI_SCENE_080B55D0_AUX_SOURCE_DIR := graphics/festival_chicken_overlay
+UI_SCENE_080B55D0_AUX_SOURCE_DIR := graphics/others/festival_chicken_overlay
 UI_SCENE_080B55D0_AUX_MAP0_SOURCE := $(UI_SCENE_080B55D0_AUX_SOURCE_DIR)/festival_chicken_overlay_layer_0.map
 UI_SCENE_080B55D0_AUX_MAP1_SOURCE := $(UI_SCENE_080B55D0_AUX_SOURCE_DIR)/festival_chicken_overlay_layer_1.map
 UI_SCENE_080B55D0_AUX_TILES_SOURCE := $(UI_SCENE_080B55D0_AUX_SOURCE_DIR)/festival_chicken_overlay_tiles.4bpp
@@ -132,21 +132,21 @@ UI_SCENE_080B55D0_AUX_TILES_SOURCE := $(UI_SCENE_080B55D0_AUX_SOURCE_DIR)/festiv
 # The scene's 32 KiB main 4bpp tile stream is physically separate from its
 # two auxiliary maps.  It has a verified editable native source but no
 # asserted full-scene layout yet.
-UI_SCENE_080B55D0_MAIN_SOURCE_DIR := graphics/map/rose_square
+UI_SCENE_080B55D0_MAIN_SOURCE_DIR := graphics/maps/rose_square
 UI_SCENE_080B55D0_MAIN_SOURCE := $(UI_SCENE_080B55D0_MAIN_SOURCE_DIR)/rose_square_tiles.4bpp
 
-UI_SCENE_08054F40_TILES_SOURCE_DIR := graphics/minigame_frisbee_background
+UI_SCENE_08054F40_TILES_SOURCE_DIR := graphics/others/minigame_frisbee_background
 UI_SCENE_08054F40_TILES_SOURCE := $(UI_SCENE_08054F40_TILES_SOURCE_DIR)/frisbee_beach_tiles.4bpp
 UI_SCENE_08054F40_TILES_OUTPUT := $(UI_SCENE_08054F40_TILES_SOURCE).lz
 
-UI_THREE_LAYER_BACKGROUND_DIR := graphics/festival_horse_race_background
+UI_THREE_LAYER_BACKGROUND_DIR := graphics/others/festival_horse_race_background
 $(UI_THREE_LAYER_BACKGROUND_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT := 358
 $(UI_THREE_LAYER_BACKGROUND_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
 
 # Seven FarmHouse visual descriptors each pass a separately bounded native
 # 0x70 stream directly to Unpack. Shared indexed BMPs and independent
 # PALs use the ordinary source-adjacent conversions below.
-FARM_HOUSE_VISUAL_SOURCE_DIR := graphics/map/farmhouse
+FARM_HOUSE_VISUAL_SOURCE_DIR := graphics/maps/farmhouse
 $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_00.4bpp: GFX_TILE_COUNT := 64
 $(addprefix $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_,$(addsuffix .4bpp,01 02 05)): GFX_TILE_COUNT := 63
 $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_03.4bpp: GFX_TILE_COUNT := 159
@@ -155,12 +155,12 @@ $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_06.4bpp: GFX_TILE_COUNT 
 
 # The first physical MapData run is assembled from source-adjacent packed
 # streams. Read its incbin list instead of duplicating 42 paths in make.
-MAP_DATA_SOURCE_DIR := graphics/map
-graphics/map/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
-graphics/map/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
-graphics/map/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
-graphics/map/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
-graphics/map/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
+MAP_DATA_SOURCE_DIR := graphics/maps
+graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
+graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
+graphics/maps/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
+graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
+graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
 
 $(GFX_TOOL): $(GFX_TOOL_SOURCES)
 	@$(MAKE) -C $(GFX_TOOL_DIR)
@@ -172,85 +172,85 @@ $(OAM_PACK): $(OAM_PACK_DIR)/oam_pack.c $(OAM_PACK_DIR)/Makefile
 	@$(MAKE) -C $(OAM_PACK_DIR)
 
 # Font records use twelve active rows in each sixteen-row cell.
-graphics/font/%.padded.1bpp: graphics/font/%.bmp $(GFX_TOOL)
+graphics/others/font/%.padded.1bpp: graphics/others/font/%.bmp $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@
 
-graphics/font/single_width_font.1bpp: graphics/font/single_width_font.padded.1bpp $(FONT_PAD)
+graphics/others/font/single_width_font.1bpp: graphics/others/font/single_width_font.padded.1bpp $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-12-from-16 $< $@ 16 487
 
-graphics/font/double_width_font.1bpp: graphics/font/double_width_font.padded.1bpp $(FONT_PAD)
+graphics/others/font/double_width_font.1bpp: graphics/others/font/double_width_font.padded.1bpp $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-16x12-from-16x16 $< $@ 32 6922
 
-graphics/font/special_single_width.1bpp: graphics/font/special_single_width.padded.1bpp $(FONT_PAD)
+graphics/others/font/special_single_width.1bpp: graphics/others/font/special_single_width.padded.1bpp $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-12-from-16 $< $@ 14 14
 
-graphics/font/special_single_width_c3.1bpp: graphics/font/special_single_width_c3.padded.1bpp $(FONT_PAD)
+graphics/others/font/special_single_width_c3.1bpp: graphics/others/font/special_single_width_c3.padded.1bpp $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-12-from-16 $< $@ 1 1
 
-graphics/font/special_double_width_81cd.jp.1bpp: graphics/font/special_double_width_81cd.jp.padded.1bpp $(FONT_PAD)
+graphics/others/font/special_double_width_81cd.jp.1bpp: graphics/others/font/special_double_width_81cd.jp.padded.1bpp $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-16x12-from-16x16 $< $@ 1 1
 
 # The actor sheets follow OAM poses and layers. Their maps restore archive tile order.
-graphics/archive/actors/actor_animation_tiles_%.4bpp: graphics/archive/actors/actor_animation_tiles_%.bmp graphics/archive/actors/actor_animation_tiles_%.map $(GFX_TOOL)
+graphics/archives/actors/actor_animation_tiles_%.4bpp: graphics/archives/actors/actor_animation_tiles_%.bmp graphics/archives/actors/actor_animation_tiles_%.map $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
 
 # The last row of these BMP sheets contains image-only padding.
-graphics/archive/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
-graphics/archive/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
-graphics/archive/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_TILE_COUNT := 3736
-graphics/archive/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 88
-graphics/archive/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 178
-graphics/archive/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 91
-graphics/archive/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 64
-graphics/archive/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 76
-graphics/archive/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 88
-graphics/archive/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 92
-graphics/archive/object_icons/object_icon_tiles_08.4bpp: GFX_TILE_COUNT := 92
-graphics/archive/object_icons/object_icon_tiles_09.4bpp: GFX_TILE_COUNT := 64
-graphics/archive/object_icons/object_icon_tiles_10.4bpp: GFX_TILE_COUNT := 78
-graphics/archive/object_icons/object_icon_tiles_11.4bpp: GFX_TILE_COUNT := 64
-graphics/archive/object_icons/object_icon_tiles_12.4bpp: GFX_TILE_COUNT := 108
-graphics/archive/object_icons/object_icon_tiles_13.4bpp: GFX_TILE_COUNT := 339
-graphics/archive/object_icons/object_icon_tiles_14.4bpp: GFX_TILE_COUNT := 64
-graphics/archive/object_icons/object_icon_tiles_15.4bpp: GFX_TILE_COUNT := 66
-graphics/archive/television/television_program_tiles_00.4bpp: GFX_TILE_COUNT := 224
-graphics/archive/television/television_program_tiles_01.4bpp: GFX_TILE_COUNT := 256
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_TILE_COUNT := 3736
+graphics/archives/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 88
+graphics/archives/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 178
+graphics/archives/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 91
+graphics/archives/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 64
+graphics/archives/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 76
+graphics/archives/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 88
+graphics/archives/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 92
+graphics/archives/object_icons/object_icon_tiles_08.4bpp: GFX_TILE_COUNT := 92
+graphics/archives/object_icons/object_icon_tiles_09.4bpp: GFX_TILE_COUNT := 64
+graphics/archives/object_icons/object_icon_tiles_10.4bpp: GFX_TILE_COUNT := 78
+graphics/archives/object_icons/object_icon_tiles_11.4bpp: GFX_TILE_COUNT := 64
+graphics/archives/object_icons/object_icon_tiles_12.4bpp: GFX_TILE_COUNT := 108
+graphics/archives/object_icons/object_icon_tiles_13.4bpp: GFX_TILE_COUNT := 339
+graphics/archives/object_icons/object_icon_tiles_14.4bpp: GFX_TILE_COUNT := 64
+graphics/archives/object_icons/object_icon_tiles_15.4bpp: GFX_TILE_COUNT := 66
+graphics/archives/television/television_program_tiles_00.4bpp: GFX_TILE_COUNT := 224
+graphics/archives/television/television_program_tiles_01.4bpp: GFX_TILE_COUNT := 256
 
 # Match the tile order used by the OAM components in these sheets.
-graphics/archive/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_tiles.4bpp: GFX_METATILE := -mwidth 1 -mheight 2
-graphics/archive/calendar_markers/calendar_markers_tiles.4bpp \
-    graphics/archive/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp \
-    graphics/archive/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_tiles.4bpp \
-    graphics/archive/festival_horse_race_track_dust/festival_horse_race_track_dust_tiles.4bpp \
-    graphics/archive/fireplace/fireplace_tiles.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_00.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_02.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_03.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_04.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_05.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_06.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_07.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_08.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_09.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_11.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_12.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_14.4bpp \
-    graphics/archive/town_map_sprites/town_map_sprites_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
-graphics/archive/object_icons/object_icon_tiles_01.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_10.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_13.4bpp \
-    graphics/archive/object_icons/object_icon_tiles_15.4bpp: GFX_METATILE := -mwidth 2 -mheight 4
-graphics/archive/intro_title_screen/title_frame_tiles.de.4bpp: GFX_METATILE := -mwidth 4 -mheight 1
-graphics/archive/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp \
-    graphics/archive/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
-    graphics/archive/television/television_program_tiles_00.4bpp \
-    graphics/archive/television/television_program_tiles_01.4bpp \
-    graphics/archive/television/television_program_tiles_02.4bpp \
-    graphics/archive/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
-graphics/archive/beach_house_sprites/beach_house_sprites_tiles.4bpp \
-    graphics/archive/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
-    graphics/archive/dialogue_portraits/dialogue_portrait_tiles_02.4bpp \
-    graphics/archive/festival_moon_viewing/festival_moon_viewing_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
+graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_tiles.4bpp: GFX_METATILE := -mwidth 1 -mheight 2
+graphics/archives/calendar_markers/calendar_markers_tiles.4bpp \
+    graphics/archives/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp \
+    graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_tiles.4bpp \
+    graphics/archives/festival_horse_race_track_dust/festival_horse_race_track_dust_tiles.4bpp \
+    graphics/archives/fireplace/fireplace_tiles.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_00.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_02.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_03.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_04.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_05.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_06.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_07.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_08.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_09.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_11.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_12.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_14.4bpp \
+    graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
+graphics/archives/object_icons/object_icon_tiles_01.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_10.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_13.4bpp \
+    graphics/archives/object_icons/object_icon_tiles_15.4bpp: GFX_METATILE := -mwidth 2 -mheight 4
+graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp: GFX_METATILE := -mwidth 4 -mheight 1
+graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp \
+    graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
+    graphics/archives/television/television_program_tiles_00.4bpp \
+    graphics/archives/television/television_program_tiles_01.4bpp \
+    graphics/archives/television/television_program_tiles_02.4bpp \
+    graphics/archives/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
+graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp \
+    graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
+    graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp \
+    graphics/archives/festival_moon_viewing/festival_moon_viewing_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
 
 $(FARM_STATUS_WINTER_TILES_BIN): $(FARM_STATUS_WINTER_TILES_SOURCE) $(GFX_TOOL)
 	@$(GFX_TOOL) $(FARM_STATUS_WINTER_TILES_SOURCE) $(FARM_STATUS_WINTER_TILES_BIN)
@@ -294,10 +294,10 @@ $(UI_THREE_LAYER_BACKGROUND_DIR)/layout_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1
 $(UI_THREE_LAYER_BACKGROUND_DIR)/layout_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,4,7
 $(UI_THREE_LAYER_BACKGROUND_DIR)/layout_3.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,3,5
 $(INTRO_BACKGROUND_PACKED_BIN): FOMT_LZ_ENCODE := encode-lz2 3,5,8,10,12,13,15 --literal-tail
-graphics/intro_startup/startup_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange
-graphics/farm_status/base_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,8,13 --greedy --tie=exchange
-graphics/town_map_winter/winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,13 --greedy --tie=exchange
-graphics/town_map/nonwinter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,8,10,11,12,14 --tie=exchange
+graphics/others/intro_startup/startup_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange
+graphics/others/farm_status/base_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,8,13 --greedy --tie=exchange
+graphics/others/town_map_winter/winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,13 --greedy --tie=exchange
+graphics/others/town_map/nonwinter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,8,10,11,12,14 --tie=exchange
 $(FARM_STATUS_WINTER_TILES_BIN).lz: FOMT_LZ_ENCODE := encode-huff8-lz2 3,5,7,8,10,12,14 --tie=exchange
 $(UI_SCENE_080B55D0_MAIN_SOURCE).lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,12 --greedy --tie=exchange
 $(INTRO_STARTUP_TILEMAPS_SOURCE_DIR)/bg0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,9 --parent-first
@@ -631,13 +631,13 @@ $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz:
 $(UI_SCENE_08077810_CHARACTER_PACKED): $(UI_SCENE_08077810_CHARACTER_TILES) $(UI_SCENE_08077810_CHARACTER_TRAILER) $(FOMT_LZ_TOOL)
 	@$(FOMT_LZ_TOOL) encode-huff8-lz3 $< $@ 6,10,12 --greedy --tie=exchange --tail=$(UI_SCENE_08077810_CHARACTER_TRAILER)
 
-graphics/archive/intro_title_screen/title_tiles.jp.8bpp: GFX_TILE_COUNT := 361
-graphics/archive/intro_title_screen/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
-graphics/archive/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_TILE_COUNT := 88
-graphics/archive/intro_title_screen/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 95
-graphics/archive/intro_title_screen/title_frame_tiles.de.4bpp: GFX_TILE_COUNT := 97
-graphics/archive/intro_title_screen/title_frame_palettes.jp.gbapal: GFX_PALETTE_COLORS := 32
-graphics/archive/intro_title_screen/title_frame_palettes.us.gbapal: GFX_PALETTE_COLORS := 48
+graphics/archives/intro_title_screen/title_tiles.jp.8bpp: GFX_TILE_COUNT := 361
+graphics/archives/intro_title_screen/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
+graphics/archives/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_TILE_COUNT := 88
+graphics/archives/intro_title_screen/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 95
+graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp: GFX_TILE_COUNT := 97
+graphics/archives/intro_title_screen/title_frame_palettes.jp.gbapal: GFX_PALETTE_COLORS := 32
+graphics/archives/intro_title_screen/title_frame_palettes.us.gbapal: GFX_PALETTE_COLORS := 48
 $(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) graphics_file_rules.mk
 	@mkdir -p $(dir $@)
 	@printf '#define INTRO_SCENE_RESOURCE_BYTES %s\n' "$$(wc -c < $<)" > $@
@@ -649,9 +649,9 @@ endif
 
 # Reuse the existing generated-size-header mechanism. The allocator reserves
 # a power-of-two count of 32-byte OBJ tile units, rounded up for the payload.
-$(UI_GRAPHICS_SIZE_HEADER): graphics/text_window/border.4bpp graphics/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) graphics_file_rules.mk
+$(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) graphics_file_rules.mk
 	@mkdir -p $(dir $@)
-	@shared_tiles=$$(wc -c < graphics/text_window/border.4bpp); shared_palettes=$$(wc -c < graphics/text_window/border.gbapal); \
+	@shared_tiles=$$(wc -c < graphics/others/text_window/border.4bpp); shared_palettes=$$(wc -c < graphics/others/text_window/border.gbapal); \
 	bytes=$$(wc -c < $(UI_HAND_CURSOR_TILES)); units=$$((($$bytes + 31) / 32)); shift=0; capacity=1; \
 	while [ $$capacity -lt $$units ]; do capacity=$$(($$capacity * 2)); shift=$$(($$shift + 1)); done; \
 	printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n#define UI_HAND_CURSOR_TILE_BYTES %s\n#define UI_HAND_CURSOR_TILE_SIZE_SHIFT %s\n' "$$shared_tiles" "$$shared_palettes" "$$bytes" "$$shift" > $@

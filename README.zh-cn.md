@@ -38,8 +38,9 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
   `script/` 存放 Mary 脚本文本表。`data/scripts/` 中带文本表的编号脚本
   包含对应区域的同名文本头。
   [include/fomt_constants.mary.h](include/fomt_constants.mary.h) 提供常规代码与脚本共用的常量。
-- `graphics/` 按主题存放索引 BMP 图块、调色板和屏幕地图。地图图形位于 `graphics/map/`，
-  索引资源包位于 `graphics/archive/`，地区变体用文件名后缀区分。
+- `graphics/` 按主题存放索引 BMP 图块、调色板和屏幕地图。地图位于 `graphics/maps/`，
+  索引资源包位于 `graphics/archives/`，直接调用的图形位于 `graphics/others/`。
+  地区变体用文件名后缀区分。
   [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。场景布局定义位于 `data/maps/`。
 - `tools/` 存放本机工具。内置的 C++17 Mary 编译器及其他工程工具由 Make 自动编译。
 - `build/<region>/` 存放目标文件和生成代码，由各区域的 LDS 文件控制链接；
