@@ -54,6 +54,7 @@ static int s_minNote;
 static int s_maxNote;
 static int s_runningStatus;
 static const char s_waitMarker[] = "M4A:wait";
+static const char s_initialVolumeMarker[] = "M4A:initial-vol";
 
 void Seek(long offset)
 {
@@ -234,7 +235,7 @@ void MakeBlockEvent(Event& event, EventType type)
 
 std::string ReadEventText()
 {
-    char buffer[sizeof(s_waitMarker) - 1];
+    char buffer[sizeof(s_initialVolumeMarker) - 1];
     std::uint32_t length = ReadVLQ();
     if (length == 0)
         return {};
@@ -251,6 +252,17 @@ std::string ReadEventText()
     }
 
     return std::string(buffer, length);
+}
+
+bool ReadM4aMarker(const std::string& text, Event& event)
+{
+    if (text == s_waitMarker)
+        event.type = EventType::TimeSplit;
+    else if (text == s_initialVolumeMarker)
+        event.type = EventType::InitialVolume;
+    else
+        return false;
+    return true;
 }
 
 bool ReadSeqEvent(Event& event)
@@ -295,10 +307,8 @@ bool ReadSeqEvent(Event& event)
             MakeBlockEvent(event, EventType::LoopEnd);
         else if (text == ":")
             MakeBlockEvent(event, EventType::Label);
-        else if (metaEventType == 6 && text == s_waitMarker)
-            event.type = EventType::TimeSplit;
         else
-            return false;
+            return metaEventType == 6 && ReadM4aMarker(text, event);
     }
     else
     {
@@ -452,7 +462,7 @@ void FindNoteEnd(Event& event)
     s_runningStatus = savedRunningStatus;
 }
 
-bool ReadTrackEvent(Event& event, bool readWaitMarkers)
+bool ReadTrackEvent(Event& event, bool readM4aMarkers)
 {
     s_absoluteTime += ReadVLQ();
     event.time = s_absoluteTime;
@@ -528,13 +538,8 @@ bool ReadTrackEvent(Event& event, bool readWaitMarkers)
     if (category == MidiEventCategory::Meta)
     {
         int metaEventType = ReadInt8();
-        if (metaEventType == 6 && readWaitMarkers)
-        {
-            if (ReadEventText() != s_waitMarker)
-                return false;
-            event.type = EventType::TimeSplit;
-            return true;
-        }
+        if (metaEventType == 6 && readM4aMarkers)
+            return ReadM4aMarker(ReadEventText(), event);
         SkipEventData();
 
         if (metaEventType == 0x2F)
@@ -551,7 +556,7 @@ bool ReadTrackEvent(Event& event, bool readWaitMarkers)
     RaiseError("invalid event");
 }
 
-void ReadTrackEvents(bool readWaitMarkers)
+void ReadTrackEvents(bool readM4aMarkers)
 {
     StartTrack();
 
@@ -564,7 +569,7 @@ void ReadTrackEvents(bool readWaitMarkers)
     {
         Event event = {};
 
-        if (ReadTrackEvent(event, readWaitMarkers))
+        if (ReadTrackEvent(event, readM4aMarkers))
         {
             s_trackEvents.push_back(event);
 

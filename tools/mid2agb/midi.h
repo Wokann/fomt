@@ -45,6 +45,7 @@ enum class EventType
     Controller = 0x22,
     PitchBend = 0x23,
     KeyShift = 0x31,
+    InitialVolume = 0x32,
     Note = 0x40,
     TimeSplit = 0xFE,
     EndOfTrack = 0xFF,

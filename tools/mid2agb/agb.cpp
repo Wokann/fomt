@@ -24,6 +24,7 @@
 #include <cstring>
 #include <vector>
 #include "agb.h"
+#include "error.h"
 #include "main.h"
 #include "midi.h"
 #include "tables.h"
@@ -427,6 +428,8 @@ void PrintAgbTrack(std::vector<Event>& events)
     ResetTrackVars();
 
     bool foundVolBeforeNote = false;
+    const Event* initialVolume = nullptr;
+    bool emitInitialVolume = false;
 
     for (const Event& event : events)
     {
@@ -434,13 +437,29 @@ void PrintAgbTrack(std::vector<Event>& events)
             break;
 
         if (event.type == EventType::Controller && event.param1 == 0x07)
-        {
             foundVolBeforeNote = true;
-            break;
+    }
+
+    if (g_initialWait == 0)
+    {
+        for (const Event& event : events)
+        {
+            if (!initialVolume && event.type == EventType::Controller && event.param1 == 0x07)
+                initialVolume = &event;
+            if (event.type == EventType::InitialVolume)
+                emitInitialVolume = true;
+            if (event.time != 0)
+                break;
         }
     }
 
-    if (!foundVolBeforeNote)
+    if (emitInitialVolume)
+    {
+        if (!initialVolume)
+            RaiseError("M4A:initial-vol requires a volume control at tick zero");
+        PrintByte("VOL   , %u*%s_mvl/mxv", initialVolume->param2, g_asmLabel.c_str());
+    }
+    else if (!foundVolBeforeNote)
         PrintByte("\tVOL   , 127*%s_mvl/mxv", g_asmLabel.c_str());
 
     PrintWait(g_initialWait);
@@ -515,7 +534,10 @@ void PrintAgbTrack(std::vector<Event>& events)
             PrintOp(event.time, "BEND  ", "c_v%+d", event.param2 - 64);
             break;
         case EventType::Controller:
-            PrintControllerOp(event);
+            if (emitInitialVolume && &event == initialVolume)
+                PrintWait(event.time);
+            else
+                PrintControllerOp(event);
             break;
         default:
             PrintWait(event.time);

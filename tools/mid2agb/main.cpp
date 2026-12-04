@@ -60,6 +60,7 @@ bool g_compressionEnabled = true;
         "            -E  exact gate-time\n"
         "            -N  no compression\n"
         "\nMIDI marker M4A:wait splits a wait without resetting the running state.\n"
+        "MIDI marker M4A:initial-vol puts the tick-zero channel volume before KEYSH.\n"
     );
     std::exit(1);
 }
