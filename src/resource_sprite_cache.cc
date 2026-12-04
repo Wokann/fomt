@@ -179,11 +179,11 @@ extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSprit
 }
 
 struct ResourceSpriteTileKeyOfValue {
-    void const * const & operator()(ResourceSpriteTileEntry const & value) const
+    IndexedResourceTileUnit const * const & operator()(ResourceSpriteTileEntry const & value) const
     {
         return value.source;
     }
-    void const * const & operator()(ResourceSpriteTileStoredEntry const & value) const
+    IndexedResourceTileUnit const * const & operator()(ResourceSpriteTileStoredEntry const & value) const
     {
         return value.source;
     }
@@ -194,7 +194,7 @@ static inline ResourceSpriteTileStoredEntry & ResourceSpriteTileValue(RedBlackTr
     return static_cast<ResourceSpriteTileNode *>(node)->entry;
 }
 
-static inline void const * const & ResourceSpriteTileKey(RedBlackTreeNode * node)
+static inline IndexedResourceTileUnit const * const & ResourceSpriteTileKey(RedBlackTreeNode * node)
 {
     return ResourceSpriteTileKeyOfValue()(ResourceSpriteTileValue(node));
 }
@@ -454,11 +454,11 @@ extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(Resourc
 }
 
 struct ResourceSpritePaletteKeyOfValue {
-    void const * const & operator()(ResourceSpritePaletteEntry const & value) const
+    IndexedResourcePaletteBank const * const & operator()(ResourceSpritePaletteEntry const & value) const
     {
         return value.source;
     }
-    void const * const & operator()(ResourceSpritePaletteStoredEntry const & value) const
+    IndexedResourcePaletteBank const * const & operator()(ResourceSpritePaletteStoredEntry const & value) const
     {
         return value.source;
     }
@@ -469,7 +469,7 @@ static inline ResourceSpritePaletteStoredEntry & ResourceSpritePaletteValue(RedB
     return static_cast<ResourceSpritePaletteNode *>(node)->entry;
 }
 
-static inline void const * const & ResourceSpritePaletteKey(RedBlackTreeNode * node)
+static inline IndexedResourcePaletteBank const * const & ResourceSpritePaletteKey(RedBlackTreeNode * node)
 {
     return ResourceSpritePaletteKeyOfValue()(ResourceSpritePaletteValue(node));
 }

@@ -4,11 +4,11 @@
 #include <functional>
 
 static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
-    ResourceSpriteTileCache const & cache, void const * const & source)
+    ResourceSpriteTileCache const & cache, IndexedResourceTileUnit const * const & source)
 {
     ResourceSpriteTileNode const * candidate = cache.header;
     ResourceSpriteTileNode const * node = static_cast<ResourceSpriteTileNode const *>(candidate->parent);
-    std::less<void const *> less;
+    std::less<IndexedResourceTileUnit const *> less;
     while (node != nullptr) {
         if (!less(node->entry.source, source)) {
             candidate = node;
@@ -23,11 +23,11 @@ static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
 }
 
 static inline ResourceSpritePaletteConstIterator FindResourcePaletteCacheEntry(
-    ResourceSpritePaletteCache const & cache, void const * const & source)
+    ResourceSpritePaletteCache const & cache, IndexedResourcePaletteBank const * const & source)
 {
     ResourceSpritePaletteNode const * candidate = cache.header;
     ResourceSpritePaletteNode const * node = static_cast<ResourceSpritePaletteNode const *>(candidate->parent);
-    std::less<void const *> less;
+    std::less<IndexedResourcePaletteBank const *> less;
     while (node != nullptr) {
         if (!less(node->entry.source, source)) {
             candidate = node;
@@ -348,7 +348,8 @@ i32 FindResourceSpriteTileIndex(ResourceSpriteRenderer const * renderer,
     IndexedResourceTileUnit const * source)
 {
     ResourceSpriteRendererStorage * storage = renderer->storage.value;
-    ResourceSpriteTileConstIterator entry = FindResourceTileCacheEntry(storage->tile_cache, source);
+    IndexedResourceTileUnit const * const key = source;
+    ResourceSpriteTileConstIterator entry = FindResourceTileCacheEntry(storage->tile_cache, key);
     ResourceSpriteTileConstIterator end(storage->tile_cache.header);
     return entry != end
         ? static_cast<i32>(GetObjTileIndex(&storage->tiles, entry.node->entry.handle)) : -1;
@@ -358,7 +359,8 @@ i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer,
     IndexedResourcePaletteBank const * source)
 {
     ResourceSpriteRendererStorage * storage = renderer->storage.value;
-    ResourceSpritePaletteConstIterator entry = FindResourcePaletteCacheEntry(storage->palette_cache, source);
+    IndexedResourcePaletteBank const * const key = source;
+    ResourceSpritePaletteConstIterator entry = FindResourcePaletteCacheEntry(storage->palette_cache, key);
     ResourceSpritePaletteConstIterator end(storage->palette_cache.header);
     return entry != end
         ? static_cast<i32>(GetObjPaletteBank(&storage->palettes, entry.node->entry.handle)) : -1;
