@@ -19,7 +19,7 @@
 #include <string.h>
 
 GameSceneSavedMap::GameSceneSavedMap(GameStateSaveImage * image)
-    : GameSceneWorldMap(), save(image), unk_98(false), saved_tree(),
+    : GameSceneWorldMap(), save(image), stocking_tile_refresh_pending(false), saved_tree(),
       tile_animation_0(), tile_animation_1()
 {
 }
@@ -42,15 +42,15 @@ EC void DrawSavedWorldMap(GameSceneSavedMap * map, HardwareDmaQueue & queue,
     GameStateSaveImage * save = map->save;
     switch (map->map) {
     case MAP_FARMHOUSE:
-        if (map->unk_98) {
-            map->unk_98 = false;
+        if (map->stocking_tile_refresh_pending) {
+            map->stocking_tile_refresh_pending = false;
             if (map->save->farm.farm_house.HasStocking()) {
                 if (map->save->farm.farm_house.GetStockingArticleId() == ITEM_ARTICLE_NONE)
-                    QueueMapTilePatch(map, gMapTilePatch6, 1, queue);
+                    QueueMapTilePatch(map, gFarmhouseStockingTilePatch, 1, queue);
                 else
-                    QueueMapTilePatch(map, gMapTilePatch6, 2, queue);
+                    QueueMapTilePatch(map, gFarmhouseStockingTilePatch, 2, queue);
             } else {
-                QueueMapTilePatch(map, gMapTilePatch6, 0, queue);
+                QueueMapTilePatch(map, gFarmhouseStockingTilePatch, 0, queue);
             }
         }
         break;
@@ -4095,7 +4095,7 @@ asm_unified(
     "ldr r4, .Lgame_map_after_animation_reset_1fd8\n"
     "b .Lgame_map_after_animation_reset_225a\n"
     ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_1fc4: .word gMapTilePatch7\n"
+    ".Lgame_map_after_animation_reset_1fc4: .word gFarmShipmentBoxDepositTilePatch\n"
     ".Lgame_map_after_animation_reset_1fc8: .word gMapTilePatch0\n"
     ".Lgame_map_after_animation_reset_1fcc: .word gFarmHouseStyleNibbleLookupData\n"
     ".Lgame_map_after_animation_reset_1fd0: .word gMapTilePatch2\n"
@@ -4439,7 +4439,7 @@ asm_unified(
     "bl QueueMapTilePatch\n"
     "bl .Lgame_map_after_animation_reset_2bc4\n"
     ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_2278: .word gMapTilePatch8\n"
+    ".Lgame_map_after_animation_reset_2278: .word gFarmShipmentBoxDepositWinterTilePatch\n"
     ".Lgame_map_after_animation_reset_227c: .word gMapTilePatch1\n"
     ".Lgame_map_after_animation_reset_2280: .word gFarmHouseStyleNibbleLookupData + 0x06\n"
     ".Lgame_map_after_animation_reset_2284: .word gMapTilePatch3\n"
@@ -5733,7 +5733,7 @@ asm_unified(
     "beq .Lgame_map_after_animation_reset_2bec\n"
     "b .Lgame_map_after_animation_reset_2d92\n"
     ".align 2, 0\n"
-    ".Lgame_map_after_animation_reset_2bd8: .word gMapTilePatch9\n"
+    ".Lgame_map_after_animation_reset_2bd8: .word gIndoorShipmentBoxDepositTilePatch\n"
     ".Lgame_map_after_animation_reset_2bdc:\n"
     "cmp r0, #0x1d\n"
     "beq .Lgame_map_after_animation_reset_2be2\n"
@@ -8229,10 +8229,10 @@ EC void func_080AA8BC(GameSceneWorldMap * map)
     map->view_changed = true;
 }
 
-EC void func_080AA8DC(GameSceneSavedMap * map)
+EC void QueueFarmhouseStockingTileRefresh(GameSceneSavedMap * map)
 {
     if (map->map == MAP_FARMHOUSE)
-        map->unk_98 = true;
+        map->stocking_tile_refresh_pending = true;
 }
 
 bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)

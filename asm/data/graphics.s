@@ -1341,8 +1341,8 @@ gUnk_FieldRenderResource_145:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF
     .align 2, 0
-    .global gUnk_FarmHouseTilePatchResource_020
-gUnk_FarmHouseTilePatchResource_020:
+    .global gMothersHillHotSpringAnimationFrames
+gMothersHillHotSpringAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_020_frame_1 - .LFarmHouseTilePatchResource_020_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_020_frames_end - .LFarmHouseTilePatchResource_020_frame_0) / (.LFarmHouseTilePatchResource_020_frame_1 - .LFarmHouseTilePatchResource_020_frame_0)
 .LFarmHouseTilePatchResource_020_frame_0:
@@ -1376,8 +1376,8 @@ gUnk_FieldRenderResource_224:
 gMothersHillMiddleLargeStoneTilemap:
     .hword 0x938C, 0x938D, 0x938E, 0x938F, 0x9390, 0x9391, 0x9392, 0x9393
     .hword 0x9394, 0x9395, 0x9396, 0x9397, 0x9398, 0x9399, 0x939A, 0x939B
-    .global gUnk_FarmHouseTilePatchResource_018
-gUnk_FarmHouseTilePatchResource_018:
+    .global gMothersHillWaterSurfaceAnimationFrames
+gMothersHillWaterSurfaceAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_018_frame_1 - .LFarmHouseTilePatchResource_018_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_018_frames_end - .LFarmHouseTilePatchResource_018_frame_0) / (.LFarmHouseTilePatchResource_018_frame_1 - .LFarmHouseTilePatchResource_018_frame_0)
 .LFarmHouseTilePatchResource_018_frame_0:
@@ -1417,8 +1417,8 @@ gUnk_FarmHouseTilePatchResource_018:
     .byte 0x45, 0x34, 0x54, 0x34, 0x54, 0x44, 0x44, 0x53, 0x44, 0x34, 0x33, 0x33, 0x34, 0x54, 0x33, 0x34
     .byte 0x33, 0x33, 0x34, 0x45
 .LFarmHouseTilePatchResource_018_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_019
-gUnk_FarmHouseTilePatchResource_019:
+    .global gMothersHillWaterfallAnimationFrames
+gMothersHillWaterfallAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_019_frame_1 - .LFarmHouseTilePatchResource_019_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_019_frames_end - .LFarmHouseTilePatchResource_019_frame_0) / (.LFarmHouseTilePatchResource_019_frame_1 - .LFarmHouseTilePatchResource_019_frame_0)
 .LFarmHouseTilePatchResource_019_frame_0:
@@ -1672,8 +1672,8 @@ gUnk_FieldRenderResource_150:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF
     .align 2, 0
-    .global gUnk_FarmHouseTilePatchResource_023
-gUnk_FarmHouseTilePatchResource_023:
+    .global gMothersHillHotSpringWinterAnimationFrames
+gMothersHillHotSpringWinterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_023_frame_1 - .LFarmHouseTilePatchResource_023_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_023_frames_end - .LFarmHouseTilePatchResource_023_frame_0) / (.LFarmHouseTilePatchResource_023_frame_1 - .LFarmHouseTilePatchResource_023_frame_0)
 .LFarmHouseTilePatchResource_023_frame_0:
@@ -1707,8 +1707,8 @@ gUnk_FieldRenderResource_226:
 gMothersHillMiddleWinterLargeStoneTilemap:
     .hword 0x93A8, 0x93A9, 0x93AA, 0x93AB, 0x93AC, 0x93AD, 0x93AE, 0x93AF
     .hword 0x93B0, 0x93B1, 0x93B2, 0x93B3, 0x93B4, 0x93B5, 0x93B6, 0x93B7
-    .global gUnk_FarmHouseTilePatchResource_021
-gUnk_FarmHouseTilePatchResource_021:
+    .global gMothersHillWaterSurfaceWinterAnimationFrames
+gMothersHillWaterSurfaceWinterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_021_frame_1 - .LFarmHouseTilePatchResource_021_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_021_frames_end - .LFarmHouseTilePatchResource_021_frame_0) / (.LFarmHouseTilePatchResource_021_frame_1 - .LFarmHouseTilePatchResource_021_frame_0)
 .LFarmHouseTilePatchResource_021_frame_0:
@@ -1748,8 +1748,8 @@ gUnk_FarmHouseTilePatchResource_021:
     .byte 0x45, 0x34, 0x54, 0x34, 0x54, 0x44, 0x44, 0x53, 0x44, 0x34, 0x33, 0x33, 0x34, 0x54, 0x33, 0x34
     .byte 0x33, 0x33, 0x34, 0x45
 .LFarmHouseTilePatchResource_021_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_022
-gUnk_FarmHouseTilePatchResource_022:
+    .global gMothersHillWaterfallWinterAnimationFrames
+gMothersHillWaterfallWinterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_022_frame_1 - .LFarmHouseTilePatchResource_022_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_022_frames_end - .LFarmHouseTilePatchResource_022_frame_0) / (.LFarmHouseTilePatchResource_022_frame_1 - .LFarmHouseTilePatchResource_022_frame_0)
 .LFarmHouseTilePatchResource_022_frame_0:
@@ -2363,8 +2363,8 @@ gUnk_FieldRenderResource_140:
     .hword 0x904C, 0x904D, 0x904D, 0x904D, 0x504E, 0x03FF
     .hword 0x504F, 0x5050, 0x5050, 0x5050, 0x5051, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_024
-gUnk_FarmHouseTilePatchResource_024:
+    .global gMineralBeachSurfAnimationFrames
+gMineralBeachSurfAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_024_frame_1 - .Lfarm_house_tile_patch_024_frames) / 32
     .hword (.Lfarm_house_tile_patch_024_frames_end - .Lfarm_house_tile_patch_024_frames) / (.LFarmHouseTilePatchResource_024_frame_1 - .Lfarm_house_tile_patch_024_frames)
@@ -2809,8 +2809,8 @@ gUnk_FieldRenderResource_133:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_026
-gUnk_FarmHouseTilePatchResource_026:
+    .global gMineralBeachSurfWinterAnimationFrames
+gMineralBeachSurfWinterAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_026_frame_1 - .Lfarm_house_tile_patch_026_frames) / 32
     .hword (.Lfarm_house_tile_patch_026_frames_end - .Lfarm_house_tile_patch_026_frames) / (.LFarmHouseTilePatchResource_026_frame_1 - .Lfarm_house_tile_patch_026_frames)
@@ -3129,8 +3129,8 @@ gUnk_FarmHouseTilePatchResource_026:
     .byte 0x22, 0x22, 0x22, 0x22, 0x22, 0x32, 0x32, 0x32, 0x22, 0x22, 0x22, 0x22, 0x32, 0x32, 0x32, 0x32
     .byte 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33
 .Lfarm_house_tile_patch_026_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_013
-gUnk_FarmHouseTilePatchResource_013:
+    .global gIndoorShipmentBoxDepositFrames
+gIndoorShipmentBoxDepositFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_013_frame_1 - .Lfarm_house_tile_patch_013_frames) / 32
     .hword (.Lfarm_house_tile_patch_013_frames_end - .Lfarm_house_tile_patch_013_frames) / (.LFarmHouseTilePatchResource_013_frame_1 - .Lfarm_house_tile_patch_013_frames)
@@ -3173,8 +3173,8 @@ gUnk_FarmHouseTilePatchResource_013:
     .byte 0xBA, 0xBC, 0xAB, 0xAB, 0xAA, 0xBA, 0xAC, 0xAB, 0xBC, 0xBA, 0xBA, 0xAA, 0xCF, 0xAB, 0xAC, 0xAA
     .byte 0xBE, 0xCB, 0xAD, 0xAB, 0xBE, 0xAB, 0xBC, 0xAA, 0xAB, 0xDA, 0xAB, 0x0A, 0xAA, 0xAB, 0xAA, 0x00
 .Lfarm_house_tile_patch_013_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_025
-gUnk_FarmHouseTilePatchResource_025:
+    .global gChurchSideWallAnimationFrames
+gChurchSideWallAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_025_frame_1 - .Lfarm_house_tile_patch_025_frames) / 32
     .hword (.Lfarm_house_tile_patch_025_frames_end - .Lfarm_house_tile_patch_025_frames) / (.LFarmHouseTilePatchResource_025_frame_1 - .Lfarm_house_tile_patch_025_frames)
@@ -3759,8 +3759,8 @@ gUnk_FarmHouseTilePatchResource_000:
     .byte 0x89, 0x68, 0x85, 0x04, 0x89, 0x78, 0x65, 0x0B, 0x89, 0x78, 0xB5, 0x00, 0x89, 0x56, 0x0B, 0x00
     .byte 0x67, 0x45, 0x0B, 0x00, 0x46, 0x44, 0x0B, 0x00, 0xBB, 0x75, 0x0B, 0x00, 0x55, 0xBB, 0x00, 0x00
 .Lfarm_house_tile_patch_000_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_007
-gUnk_FarmHouseTilePatchResource_007:
+    .global gFarmRiverAnimationFrames
+gFarmRiverAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_007_frame_1 - .Lfarm_house_tile_patch_007_frames) / 32
     .hword (.Lfarm_house_tile_patch_007_frames_end - .Lfarm_house_tile_patch_007_frames) / (.LFarmHouseTilePatchResource_007_frame_1 - .Lfarm_house_tile_patch_007_frames)
@@ -4143,8 +4143,8 @@ gBarnLevel0PatchTilemapLayer1:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_011
-gUnk_FarmHouseTilePatchResource_011:
+    .global gFarmShipmentBoxDepositFrames
+gFarmShipmentBoxDepositFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_011_frame_1 - .Lfarm_house_tile_patch_011_frames) / 32
     .hword (.Lfarm_house_tile_patch_011_frames_end - .Lfarm_house_tile_patch_011_frames) / (.LFarmHouseTilePatchResource_011_frame_1 - .Lfarm_house_tile_patch_011_frames)
@@ -4187,8 +4187,8 @@ gUnk_FarmHouseTilePatchResource_011:
     .byte 0xBB, 0xAB, 0x99, 0x48, 0x99, 0x98, 0xA9, 0x48, 0xBA, 0x8B, 0x98, 0x4A, 0x9F, 0x9A, 0x8B, 0x89
     .byte 0x9C, 0x9A, 0xAA, 0x88, 0x9C, 0x9A, 0xBA, 0x88, 0x98, 0x0A, 0xAB, 0x09, 0x88, 0x80, 0x88, 0x00
 .Lfarm_house_tile_patch_011_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_009
-gUnk_FarmHouseTilePatchResource_009:
+    .global gFarmWestRiverbankAnimationFrames
+gFarmWestRiverbankAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_009_frame_1 - .Lfarm_house_tile_patch_009_frames) / 32
     .hword (.Lfarm_house_tile_patch_009_frames_end - .Lfarm_house_tile_patch_009_frames) / (.LFarmHouseTilePatchResource_009_frame_1 - .Lfarm_house_tile_patch_009_frames)
@@ -4940,8 +4940,8 @@ gUnk_FarmHouseTilePatchResource_001:
     .byte 0xBC, 0xAB, 0xB9, 0x09, 0xBC, 0xAB, 0xA9, 0x08, 0xBC, 0xAB, 0x89, 0x00, 0xBC, 0x9A, 0x08, 0x00
     .byte 0xAA, 0x99, 0x08, 0x00, 0x9A, 0x99, 0x78, 0x00, 0x88, 0xA9, 0x07, 0x00, 0x11, 0x88, 0x66, 0x06
 .Lfarm_house_tile_patch_001_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_008
-gUnk_FarmHouseTilePatchResource_008:
+    .global gFarmRiverWinterAnimationFrames
+gFarmRiverWinterAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_008_frame_1 - .Lfarm_house_tile_patch_008_frames) / 32
     .hword (.Lfarm_house_tile_patch_008_frames_end - .Lfarm_house_tile_patch_008_frames) / (.LFarmHouseTilePatchResource_008_frame_1 - .Lfarm_house_tile_patch_008_frames)
@@ -5314,8 +5314,8 @@ gBarnLevel0WinterPatchTilemapLayer1:
     .hword 0x219A, 0x219B, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_012
-gUnk_FarmHouseTilePatchResource_012:
+    .global gFarmShipmentBoxDepositWinterFrames
+gFarmShipmentBoxDepositWinterFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_012_frame_1 - .Lfarm_house_tile_patch_012_frames) / 32
     .hword (.Lfarm_house_tile_patch_012_frames_end - .Lfarm_house_tile_patch_012_frames) / (.LFarmHouseTilePatchResource_012_frame_1 - .Lfarm_house_tile_patch_012_frames)
@@ -5358,8 +5358,8 @@ gUnk_FarmHouseTilePatchResource_012:
     .byte 0x14, 0x22, 0x11, 0x11, 0x94, 0x11, 0x22, 0x11, 0xA4, 0x99, 0x14, 0x12, 0xA1, 0x9A, 0x49, 0x14
     .byte 0xAF, 0x9A, 0x94, 0x14, 0xAF, 0x9A, 0xBB, 0x19, 0xAA, 0x9A, 0xAB, 0x09, 0xA1, 0xA1, 0x9A, 0x00
 .Lfarm_house_tile_patch_012_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_010
-gUnk_FarmHouseTilePatchResource_010:
+    .global gFarmWestRiverbankWinterAnimationFrames
+gFarmWestRiverbankWinterAnimationFrames:
     @ MapTilePatchFrameHeader followed by native 4bpp frame tiles.
     .hword (.LFarmHouseTilePatchResource_010_frame_1 - .Lfarm_house_tile_patch_010_frames) / 32
     .hword (.Lfarm_house_tile_patch_010_frames_end - .Lfarm_house_tile_patch_010_frames) / (.LFarmHouseTilePatchResource_010_frame_1 - .Lfarm_house_tile_patch_010_frames)
@@ -5960,8 +5960,8 @@ gUnk_FieldRenderResource_063:
     .hword 0x919F, 0x91A0, 0x91BB, 0x91BC, 0x91BD, 0x91BE, 0x91D6, 0x91D7
     .hword 0x91D8, 0x91D9, 0x91EE, 0x91EF, 0x91EC, 0x91F0, 0x9201, 0x9202
     .hword 0x9203, 0x9204, 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_006
-gUnk_FarmHouseTilePatchResource_006:
+    .global gFarmhouseStockingFrames
+gFarmhouseStockingFrames:
     .hword (.LFarmHouseTilePatchResource_006_frame_1 - .LFarmHouseTilePatchResource_006_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_006_frames_end - .LFarmHouseTilePatchResource_006_frame_0) / (.LFarmHouseTilePatchResource_006_frame_1 - .LFarmHouseTilePatchResource_006_frame_0)
 .LFarmHouseTilePatchResource_006_frame_0:
@@ -6034,8 +6034,8 @@ gUnk_FieldRenderResource_176:
     .hword 0xB011, 0xB012, 0xB3FF, 0xB013, 0xB014, 0xB3FF, 0xB015, 0xB016
     .hword 0xB3FF, 0xB017, 0xB018, 0xB019, 0xB01A
     .align 2, 0
-    .global gUnk_FarmHouseTilePatchResource_027
-gUnk_FarmHouseTilePatchResource_027:
+    .global gLakeMineEntranceWaterAnimationFrames
+gLakeMineEntranceWaterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_027_frame_1 - .LFarmHouseTilePatchResource_027_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_027_frames_end - .LFarmHouseTilePatchResource_027_frame_0) / (.LFarmHouseTilePatchResource_027_frame_1 - .LFarmHouseTilePatchResource_027_frame_0)
 .LFarmHouseTilePatchResource_027_frame_0:
@@ -6657,8 +6657,8 @@ gUnk_FieldRenderResource_218:
     .hword 0x5014, 0x53FF, 0x5015, 0x5016, 0x53FF, 0x5017, 0x5018, 0x5019
     .hword 0x501A
     .align 2, 0
-    .global gUnk_FarmHouseTilePatchResource_014
-gUnk_FarmHouseTilePatchResource_014:
+    .global gSouthTownRiverAnimationFrames
+gSouthTownRiverAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_014_frame_1 - .LFarmHouseTilePatchResource_014_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_014_frames_end - .LFarmHouseTilePatchResource_014_frame_0) / (.LFarmHouseTilePatchResource_014_frame_1 - .LFarmHouseTilePatchResource_014_frame_0)
 .LFarmHouseTilePatchResource_014_frame_0:
@@ -6856,8 +6856,8 @@ gUnk_FieldRenderResource_123:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x2356, 0x2357, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_015
-gUnk_FarmHouseTilePatchResource_015:
+    .global gSouthTownRiversidePlatformAnimationFrames
+gSouthTownRiversidePlatformAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_015_frame_1 - .LFarmHouseTilePatchResource_015_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_015_frames_end - .LFarmHouseTilePatchResource_015_frame_0) / (.LFarmHouseTilePatchResource_015_frame_1 - .LFarmHouseTilePatchResource_015_frame_0)
 .LFarmHouseTilePatchResource_015_frame_0:
@@ -7257,8 +7257,8 @@ gUnk_FarmHouseTilePatchResource_015:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x08, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00
     .byte 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00
 .LFarmHouseTilePatchResource_015_frames_end:
-    .global gUnk_FarmHouseTilePatchResource_016
-gUnk_FarmHouseTilePatchResource_016:
+    .global gSouthTownRiverWinterAnimationFrames
+gSouthTownRiverWinterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_016_frame_1 - .LFarmHouseTilePatchResource_016_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_016_frames_end - .LFarmHouseTilePatchResource_016_frame_0) / (.LFarmHouseTilePatchResource_016_frame_1 - .LFarmHouseTilePatchResource_016_frame_0)
 .LFarmHouseTilePatchResource_016_frame_0:
@@ -7452,8 +7452,8 @@ gUnk_FieldRenderResource_127:
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x2352
     .hword 0x2353, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
     .hword 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF
-    .global gUnk_FarmHouseTilePatchResource_017
-gUnk_FarmHouseTilePatchResource_017:
+    .global gSouthTownRiversidePlatformWinterAnimationFrames
+gSouthTownRiversidePlatformWinterAnimationFrames:
     .hword (.LFarmHouseTilePatchResource_017_frame_1 - .LFarmHouseTilePatchResource_017_frame_0) / 32
     .hword (.LFarmHouseTilePatchResource_017_frames_end - .LFarmHouseTilePatchResource_017_frame_0) / (.LFarmHouseTilePatchResource_017_frame_1 - .LFarmHouseTilePatchResource_017_frame_0)
 .LFarmHouseTilePatchResource_017_frame_0:

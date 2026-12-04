@@ -8776,7 +8776,7 @@ void GameSceneWorld::RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex ind
 void GameSceneWorld::StartShipmentBoxDepositAnimation()
 {
     GameSceneWorld & world = *this;
-    StartWorldMapTilePatchCountdown(world.data.map.value);
+    StartWorldMapShipmentBoxAnimation(world.data.map.value);
 }
 
 MaryItemArticleId GameSceneWorld::RemoveRecordPlayerAlbum()
@@ -8824,7 +8824,7 @@ void GameSceneWorld::RedrawBlueFeatherShelfAfterPurchase()
 void GameSceneWorld::vfunc_104()
 {
     GameSceneWorld & world = *this;
-    func_080AA8DC(static_cast<GameSceneSavedMap *>(world.data.map.value));
+    QueueFarmhouseStockingTileRefresh(static_cast<GameSceneSavedMap *>(world.data.map.value));
 }
 
 MaryItemArticleId GameSceneWorld::SwapRecordPlayerAlbum(MaryItemArticleId article_id)

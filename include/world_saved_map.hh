@@ -28,7 +28,7 @@ struct GameSceneSavedMap : GameSceneWorldMap {
         asm("LoadSavedWorldMapTimeOfDayPalette");
 
     GameStateSaveImage * save;
-    bool unk_98;
+    bool stocking_tile_refresh_pending;
     SavedMapTree saved_tree;
     MapTilePatchAnimationState tile_animation_0;
     MapTilePatchAnimationState tile_animation_1;
@@ -55,7 +55,7 @@ void LoadSavedWorldMapTimeOfDayPalette(GameSceneSavedMap * map, i32 period,
 void RefreshWorldMapPatch(GameSceneSavedMap * map, u32 index);
 void func_080AA89C(GameSceneWorldMap * map);
 void func_080AA8BC(GameSceneWorldMap * map);
-void func_080AA8DC(GameSceneSavedMap * map);
+void QueueFarmhouseStockingTileRefresh(GameSceneSavedMap * map);
 bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map);
 void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
     FieldPlot const * plot, FieldPlotRenderData const * render_data);

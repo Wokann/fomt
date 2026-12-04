@@ -1286,7 +1286,7 @@ void FarmingTutorialWorld::PrepareClockMenuTransition()
 
 void FarmingTutorialWorld::StartShipmentBoxDepositAnimation()
 {
-    StartWorldMapTilePatchCountdown(data.map.value);
+    StartWorldMapShipmentBoxAnimation(data.map.value);
 }
 
 extern "C" IndexedResourceArchive * func_080AD9DC(FarmingTutorialWorld * world)

@@ -10,28 +10,28 @@ extern u8 const gUnk_FarmHouseTilePatchResource_002[];
 extern u8 const gUnk_FarmHouseTilePatchResource_003[];
 extern u8 const gUnk_FarmHouseTilePatchResource_004[];
 extern u8 const gUnk_FarmHouseTilePatchResource_005[];
-extern u8 const gUnk_FarmHouseTilePatchResource_006[];
-extern u8 const gUnk_FarmHouseTilePatchResource_007[];
-extern u8 const gUnk_FarmHouseTilePatchResource_008[];
-extern u8 const gUnk_FarmHouseTilePatchResource_009[];
-extern u8 const gUnk_FarmHouseTilePatchResource_010[];
-extern u8 const gUnk_FarmHouseTilePatchResource_011[];
-extern u8 const gUnk_FarmHouseTilePatchResource_012[];
-extern u8 const gUnk_FarmHouseTilePatchResource_013[];
-extern u8 const gUnk_FarmHouseTilePatchResource_014[];
-extern u8 const gUnk_FarmHouseTilePatchResource_015[];
-extern u8 const gUnk_FarmHouseTilePatchResource_016[];
-extern u8 const gUnk_FarmHouseTilePatchResource_017[];
-extern u8 const gUnk_FarmHouseTilePatchResource_018[];
-extern u8 const gUnk_FarmHouseTilePatchResource_019[];
-extern u8 const gUnk_FarmHouseTilePatchResource_020[];
-extern u8 const gUnk_FarmHouseTilePatchResource_021[];
-extern u8 const gUnk_FarmHouseTilePatchResource_022[];
-extern u8 const gUnk_FarmHouseTilePatchResource_023[];
-extern u8 const gUnk_FarmHouseTilePatchResource_024[];
-extern u8 const gUnk_FarmHouseTilePatchResource_025[];
-extern u8 const gUnk_FarmHouseTilePatchResource_026[];
-extern u8 const gUnk_FarmHouseTilePatchResource_027[];
+extern u8 const gFarmhouseStockingFrames[];
+extern u8 const gFarmRiverAnimationFrames[];
+extern u8 const gFarmRiverWinterAnimationFrames[];
+extern u8 const gFarmWestRiverbankAnimationFrames[];
+extern u8 const gFarmWestRiverbankWinterAnimationFrames[];
+extern u8 const gFarmShipmentBoxDepositFrames[];
+extern u8 const gFarmShipmentBoxDepositWinterFrames[];
+extern u8 const gIndoorShipmentBoxDepositFrames[];
+extern u8 const gSouthTownRiverAnimationFrames[];
+extern u8 const gSouthTownRiversidePlatformAnimationFrames[];
+extern u8 const gSouthTownRiverWinterAnimationFrames[];
+extern u8 const gSouthTownRiversidePlatformWinterAnimationFrames[];
+extern u8 const gMothersHillWaterSurfaceAnimationFrames[];
+extern u8 const gMothersHillWaterfallAnimationFrames[];
+extern u8 const gMothersHillHotSpringAnimationFrames[];
+extern u8 const gMothersHillWaterSurfaceWinterAnimationFrames[];
+extern u8 const gMothersHillWaterfallWinterAnimationFrames[];
+extern u8 const gMothersHillHotSpringWinterAnimationFrames[];
+extern u8 const gMineralBeachSurfAnimationFrames[];
+extern u8 const gChurchSideWallAnimationFrames[];
+extern u8 const gMineralBeachSurfWinterAnimationFrames[];
+extern u8 const gLakeMineEntranceWaterAnimationFrames[];
 extern u8 const gUnk_FarmHouseTilePatchAnimationResource_000[];
 extern u8 const gUnk_FarmHouseTilePatchAnimationResource_001[];
 
@@ -91,92 +91,92 @@ FarmHouseTilePatchDescriptor const gMapTilePatch5 = {
     0x00AB, gUnk_FarmHouseTilePatchResource_005,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch6 = {
-    0x0000, gUnk_FarmHouseTilePatchResource_006,
+FarmHouseTilePatchDescriptor const gFarmhouseStockingTilePatch = {
+    0x0000, gFarmhouseStockingFrames,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation0 = {
-    { 0x003D, gUnk_FarmHouseTilePatchResource_007 }, 16,
+FarmHouseTilePatchAnimationDescriptor const gFarmRiverTileAnimation = {
+    { 0x003D, gFarmRiverAnimationFrames }, 16,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation1 = {
-    { 0x003D, gUnk_FarmHouseTilePatchResource_008 }, 16,
+FarmHouseTilePatchAnimationDescriptor const gFarmRiverWinterTileAnimation = {
+    { 0x003D, gFarmRiverWinterAnimationFrames }, 16,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation2 = {
-    { 0x002F, gUnk_FarmHouseTilePatchResource_009 }, 8,
+FarmHouseTilePatchAnimationDescriptor const gFarmWestRiverbankTileAnimation = {
+    { 0x002F, gFarmWestRiverbankAnimationFrames }, 8,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation3 = {
-    { 0x002F, gUnk_FarmHouseTilePatchResource_010 }, 8,
+FarmHouseTilePatchAnimationDescriptor const gFarmWestRiverbankWinterTileAnimation = {
+    { 0x002F, gFarmWestRiverbankWinterAnimationFrames }, 8,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch7 = {
-    0x0090, gUnk_FarmHouseTilePatchResource_011,
+FarmHouseTilePatchDescriptor const gFarmShipmentBoxDepositTilePatch = {
+    0x0090, gFarmShipmentBoxDepositFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch8 = {
-    0x0090, gUnk_FarmHouseTilePatchResource_012,
+FarmHouseTilePatchDescriptor const gFarmShipmentBoxDepositWinterTilePatch = {
+    0x0090, gFarmShipmentBoxDepositWinterFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch9 = {
-    0x0000, gUnk_FarmHouseTilePatchResource_013,
+FarmHouseTilePatchDescriptor const gIndoorShipmentBoxDepositTilePatch = {
+    0x0000, gIndoorShipmentBoxDepositFrames,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation4 = {
-    { 0x0000, gUnk_FarmHouseTilePatchResource_014 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gSouthTownRiverTileAnimation = {
+    { 0x0000, gSouthTownRiverAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation5 = {
-    { 0x0010, gUnk_FarmHouseTilePatchResource_015 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gSouthTownRiversidePlatformTileAnimation = {
+    { 0x0010, gSouthTownRiversidePlatformAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation6 = {
-    { 0x0000, gUnk_FarmHouseTilePatchResource_016 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gSouthTownRiverWinterTileAnimation = {
+    { 0x0000, gSouthTownRiverWinterAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation7 = {
-    { 0x0010, gUnk_FarmHouseTilePatchResource_017 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gSouthTownRiversidePlatformWinterTileAnimation = {
+    { 0x0010, gSouthTownRiversidePlatformWinterAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation8 = {
-    { 0x0025, gUnk_FarmHouseTilePatchResource_018 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterSurfaceTileAnimation = {
+    { 0x0025, gMothersHillWaterSurfaceAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation9 = {
-    { 0x0010, gUnk_FarmHouseTilePatchResource_019 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterfallTileAnimation = {
+    { 0x0010, gMothersHillWaterfallAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation10 = {
-    { 0x0039, gUnk_FarmHouseTilePatchResource_020 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillHotSpringTileAnimation = {
+    { 0x0039, gMothersHillHotSpringAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation11 = {
-    { 0x0025, gUnk_FarmHouseTilePatchResource_021 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterSurfaceWinterTileAnimation = {
+    { 0x0025, gMothersHillWaterSurfaceWinterAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation12 = {
-    { 0x0010, gUnk_FarmHouseTilePatchResource_022 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterfallWinterTileAnimation = {
+    { 0x0010, gMothersHillWaterfallWinterAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation13 = {
-    { 0x0039, gUnk_FarmHouseTilePatchResource_023 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gMothersHillHotSpringWinterTileAnimation = {
+    { 0x0039, gMothersHillHotSpringWinterAnimationFrames }, 10,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation14 = {
-    { 0x0000, gUnk_FarmHouseTilePatchResource_024 }, 30,
+FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfTileAnimation = {
+    { 0x0000, gMineralBeachSurfAnimationFrames }, 30,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation15 = {
-    { 0x001E, gUnk_FarmHouseTilePatchResource_025 }, 7,
+FarmHouseTilePatchAnimationDescriptor const gChurchSideWallTileAnimation = {
+    { 0x001E, gChurchSideWallAnimationFrames }, 7,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation16 = {
-    { 0x0000, gUnk_FarmHouseTilePatchResource_026 }, 30,
+FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfWinterTileAnimation = {
+    { 0x0000, gMineralBeachSurfWinterAnimationFrames }, 30,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapLayoutTileAnimation17 = {
-    { 0x0000, gUnk_FarmHouseTilePatchResource_027 }, 10,
+FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation = {
+    { 0x0000, gLakeMineEntranceWaterAnimationFrames }, 10,
 };
 
 FarmHouseVisualDescriptor const gFarmHouseVisualDescriptors[7] = {

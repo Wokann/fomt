@@ -71,19 +71,18 @@ struct GameSceneWorldMap {
     bool time_palette_changed;
     u8 unk_2B;
     FieldRenderTileAttributes * tile_attributes;
-    // Native construction initializes ten independent state objects.
-    // Their individual layout roles are not yet fully identified.
-    MapTilePatchAnimationState layout_animation_0;
-    MapTilePatchAnimationState layout_animation_1;
-    MapTilePatchAnimationState layout_animation_2;
-    MapTilePatchAnimationState layout_animation_3;
-    MapTilePatchAnimationState layout_animation_4;
-    MapTilePatchAnimationState layout_animation_5;
-    MapTilePatchAnimationState layout_animation_6;
-    MapTilePatchAnimationState layout_animation_7;
-    MapTilePatchAnimationState layout_animation_8;
-    MapTilePatchAnimationState layout_animation_9;
-    u8 tile_patch_countdown;
+    // Each animated part of a map keeps its own frame and elapsed time.
+    MapTilePatchAnimationState farm_river_animation;
+    MapTilePatchAnimationState farm_west_riverbank_animation;
+    MapTilePatchAnimationState south_town_river_animation;
+    MapTilePatchAnimationState south_town_platform_animation;
+    MapTilePatchAnimationState mothers_hill_water_animation;
+    MapTilePatchAnimationState mothers_hill_waterfall_animation;
+    MapTilePatchAnimationState mothers_hill_hot_spring_animation;
+    MapTilePatchAnimationState mineral_beach_surf_animation;
+    MapTilePatchAnimationState lake_mine_water_animation;
+    MapTilePatchAnimationState church_side_wall_animation;
+    u8 shipment_box_animation_frames;
     u8 unk_59[3];
     MapViewportTilemapCommand viewport_command;
     i32 step_x_q16;
@@ -126,7 +125,7 @@ void DestroyWorldMapBase(GameSceneWorldMap * map, int flags)
     asm("_._17GameSceneWorldMap");
 void ApplyMapTilePatch(GameSceneWorldMap * map,
     FieldRenderRectDescriptor const & patch, u32 x, u32 y);
-void StartWorldMapTilePatchCountdown(GameSceneWorldMap * map);
+void StartWorldMapShipmentBoxAnimation(GameSceneWorldMap * map);
 void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index);
 // This barn dispatcher retains its native implementation and unchecked index.
 void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 index);
