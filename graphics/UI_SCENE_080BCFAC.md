@@ -11,7 +11,7 @@
 `func_080BCFAC` is the direct consumer of this resource group. It unpacks two
 labelled 32-by-32 background tilemaps to `0x0600F800` and `0x0600F000`, then
 unpacks a native 4bpp tile buffer at `0x06000000`. It configures BG controls
-`0x1E41` and `0x1F42`. `func_080BD064` calls this initializer but does not
+`0x1E41` and `0x1F42`. `InitializeHarvestingMinigameDisplay` calls this initializer but does not
 perform these three `Unpack` calls itself.
 
 | Source | Packed bytes | Decoded bytes | Native format | Runtime destination |
@@ -38,7 +38,7 @@ regions:
 | DE | `0x4C3190` | `0x4C335C` |
 
 Immediately after unpacking, the function copies exactly `0x200` bytes from
-`gUiScene080BCFACPalette` to BG palette RAM (`0x05000000`). The copy length
+`gHarvestingMinigameBgPalettes` to BG palette RAM (`0x05000000`). The copy length
 is not the ROM ownership length: the tilemaps select banks 0, 1, 2, 3 and 5;
 the first six banks occupy `0xC0` bytes. The indexed resource archive starts
 at `+0xC0`. The remaining `0x140` bytes copied by the routine are archive

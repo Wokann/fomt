@@ -186,9 +186,9 @@ extern u8 const gMinigameClearBannerArchive[];
 extern u8 const gMinigameMissBannerArchive[];
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
-extern u8 const gUiScene080BCFACLayer0TilemapLz[];
-extern u8 const gUiScene080BCFACLayer1TilemapLz[];
-extern u8 const gUiScene080BCFACTilesLz[];
-extern u8 const gUiScene080BCFACPalette[];
+extern u8 const gHarvestingMinigameBg2TilemapLz[];
+extern u8 const gHarvestingMinigameBg1TilemapLz[];
+extern u8 const gHarvestingMinigameBgTilesLz[];
+extern u8 const gHarvestingMinigameBgPalettes[];
 
 #endif // SCENE_HARVESTING_MINIGAME_HH

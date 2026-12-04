@@ -8716,17 +8716,17 @@ gAnimalCareFeedSpriteArchive:
     .global gChickenFestivalRightFacingPortraitArchive
 gChickenFestivalRightFacingPortraitArchive:
     .include "graphics/shared_resource_0873afc8/archive.inc"
-    .global gUiScene080BCFACLayer0TilemapLz
-gUiScene080BCFACLayer0TilemapLz:
+    .global gHarvestingMinigameBg2TilemapLz
+gHarvestingMinigameBg2TilemapLz:
     .incbin "graphics/ui/scene_080bcfac/shared/layer_0.tilemap.lz"
-    .global gUiScene080BCFACLayer1TilemapLz
-gUiScene080BCFACLayer1TilemapLz:
+    .global gHarvestingMinigameBg1TilemapLz
+gHarvestingMinigameBg1TilemapLz:
     .incbin "graphics/ui/scene_080bcfac/shared/layer_1.tilemap.lz"
-    .global gUiScene080BCFACTilesLz
-gUiScene080BCFACTilesLz:
+    .global gHarvestingMinigameBgTilesLz
+gHarvestingMinigameBgTilesLz:
     .incbin "graphics/ui/scene_080bcfac/shared/tiles.4bpp.lz"
-    .global gUiScene080BCFACPalette
-gUiScene080BCFACPalette:
+    .global gHarvestingMinigameBgPalettes
+gHarvestingMinigameBgPalettes:
     .incbin "graphics/ui/scene_080bcfac/shared/palettes.gbapal"
     .global gHorseRaceTrackDustArchive
 gHorseRaceTrackDustArchive:
@@ -8813,17 +8813,17 @@ gMinigameStartBannerArchive:
     .global gMinigameDustPuffArchive
 gMinigameDustPuffArchive:
     .include "graphics/shared_resource_0873ed1c/archive.inc"
-    .global gUiScene080C160CLayer0TilemapLz
-gUiScene080C160CLayer0TilemapLz:
+    .global gWateringMinigameBg2TilemapLz
+gWateringMinigameBg2TilemapLz:
     .incbin "graphics/ui/scene_080c160c/shared/layer_0.tilemap.lz"
-    .global gUiScene080C160CLayer1TilemapLz
-gUiScene080C160CLayer1TilemapLz:
+    .global gWateringMinigameBg1TilemapLz
+gWateringMinigameBg1TilemapLz:
     .incbin "graphics/ui/scene_080c160c/shared/layer_1.tilemap.lz"
-    .global gUiScene080C160CTilesLz
-gUiScene080C160CTilesLz:
+    .global gWateringMinigameBgTilesLz
+gWateringMinigameBgTilesLz:
     .incbin "graphics/ui/scene_080c160c/shared/tiles.4bpp.lz"
-    .global gUiScene080C160CPalette
-gUiScene080C160CPalette:
+    .global gWateringMinigameBgPalettes
+gWateringMinigameBgPalettes:
     .incbin "graphics/ui/scene_080c160c/shared/palettes.gbapal"
     .global gHorseRaceBoostOverlayArchive
 gHorseRaceBoostOverlayArchive:

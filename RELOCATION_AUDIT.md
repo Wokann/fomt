@@ -6571,8 +6571,8 @@ shop-common-owner-static-check.json。自然编译输出仍须等全 ROM 静态�
 四处压缩地图数据、两处 OAM 属性半字交界、两处 frisbee 的 Thumb 指令交界。
 所涉生成资源与原 ROM 整块一致，未将偶然数值改成指针。
 
-JP 收获流程的七个旧全局标记共享 func_080BF764 的 0x10C 栈帧；浇水说明
-流程的八个旧标记共享 func_080C3D04 的 0xA8 栈帧。四版这些内部目标均无
+JP 收获流程的七个旧全局标记共享 ShowHarvestingMinigameResults 的 0x10C 栈帧；浇水说明
+流程的八个旧标记共享 RunWateringMinigameInstructions 的 0xA8 栈帧。四版这些内部目标均无
 原始指针入向命中，所有 Thumb BL 命中都在所属函数内部。海外版的
 sub_080C3DC4/sub_080C4AE0/sub_080C4BBC 同属后一个函数，不是独立调用接口。
 JP 新恢复的十六个入口前均有上一函数的返回，入口及正文与海外对应函数

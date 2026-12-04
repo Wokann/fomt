@@ -641,7 +641,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl LoadWateringMinigameGraphics\n"
     "adds r0, r7, #0\n"
-    "bl func_080C16D4\n"
+    "bl InitializeWateringMinigameDisplay\n"
     "movs r1, #0x81\n"
     "lsls r1, r1, #4\n"
     "adds r0, r7, r1\n"
@@ -689,15 +689,15 @@ asm_unified(
     ".word .Lwatering_02_00f8\n"
     ".Lwatering_02_00c8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C3D04\n"
+    "bl RunWateringMinigameInstructions\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00d0:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C516C\n"
+    "bl ShowWateringMinigameTargetScore\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00d8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C5378\n"
+    "bl RunWateringMinigameDemonstration\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00e0:\n"
     "adds r0, r7, #0\n"
@@ -705,15 +705,15 @@ asm_unified(
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00e8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C5710\n"
+    "bl RunWateringMinigameRound\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00f0:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C5A6C\n"
+    "bl RunWateringMinigameTimeUp\n"
     "b .Lwatering_02_00fe\n"
     ".Lwatering_02_00f8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080C608C\n"
+    "bl ShowWateringMinigameResults\n"
     ".Lwatering_02_00fe:\n"
     "ldr r1, .Lwatering_02_01e4\n"
     "adds r0, r7, r1\n"
@@ -858,10 +858,10 @@ extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core)
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
-    Unpack(gUiScene080C160CLayer0TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
-    Unpack(gUiScene080C160CLayer1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
-    Unpack(gUiScene080C160CTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
-    CopyHardwareDma3(gUiScene080C160CPalette, reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), BG_PLTT_SIZE);
+    Unpack(gWateringMinigameBg2TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
+    Unpack(gWateringMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
+    Unpack(gWateringMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    CopyHardwareDma3(gWateringMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), BG_PLTT_SIZE);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
@@ -871,8 +871,8 @@ extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core)
 }
 
 asm_unified(
-    "thumb_func_start func_080C16D4\n"
-    "func_080C16D4:\n"
+    "thumb_func_start InitializeWateringMinigameDisplay\n"
+    "InitializeWateringMinigameDisplay:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -6407,8 +6407,8 @@ void HarvestSpriteWateringCore::ResetState()
 }
 
 asm_unified(
-    "thumb_func_start func_080C3D04\n"
-    "func_080C3D04:\n"
+    "thumb_func_start RunWateringMinigameInstructions\n"
+    "RunWateringMinigameInstructions:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -8956,8 +8956,8 @@ asm_unified(
     ".Lwatering_11_1460: .word 0x8c4\n"
     ".Lwatering_11_1464: .word 0x89c\n"
     "\n"
-    "thumb_func_start func_080C516C\n"
-    "func_080C516C:\n"
+    "thumb_func_start ShowWateringMinigameTargetScore\n"
+    "ShowWateringMinigameTargetScore:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -9539,8 +9539,8 @@ asm_unified(
 #endif
 #endif
     "\n"
-    "thumb_func_start func_080C5378\n"
-    "func_080C5378:\n"
+    "thumb_func_start RunWateringMinigameDemonstration\n"
+    "RunWateringMinigameDemonstration:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -9935,8 +9935,8 @@ void HarvestSpriteWateringCore::FinishRound()
 }
 
 asm_unified(
-    "thumb_func_start func_080C5710\n"
-    "func_080C5710:\n"
+    "thumb_func_start RunWateringMinigameRound\n"
+    "RunWateringMinigameRound:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -10399,8 +10399,8 @@ asm_unified(
     ".align 2, 0\n"
     ".Lwatering_15_0358: .word 0x89c\n"
     "\n"
-    "thumb_func_start func_080C5A6C\n"
-    "func_080C5A6C:\n"
+    "thumb_func_start RunWateringMinigameTimeUp\n"
+    "RunWateringMinigameTimeUp:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -11405,8 +11405,8 @@ asm_unified(
     "bx r0\n"
     ".align 2, 0\n"
     "\n"
-    "thumb_func_start func_080C608C\n"
-    "func_080C608C:\n"
+    "thumb_func_start ShowWateringMinigameResults\n"
+    "ShowWateringMinigameResults:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"

@@ -492,10 +492,10 @@
 具名原生函数	src/records_screen.o::__19ShippingRecordsPageP10ScrollMenuP18GameStateSaveImage	JP / US=EU=DE	1480	1480	1480	1480
 具名原生函数	src/scene_animal_care_minigame.o::RunInstructions__27HarvestSpriteAnimalCareCore	JP / US=EU=DE	3976	3976	3976	3976
 具名原生函数	src/scene_animal_care_minigame.o::__27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup	JP / US=EU=DE	1388	1388	1388	1388
-具名原生函数	src/scene_animal_care_minigame.o::func_080AE894	JP / US=EU=DE	3968	3968	3968	3968
+具名原生函数	src/scene_animal_care_minigame.o::InitializeAnimalCareMinigameDisplay	JP / US=EU=DE	3968	3968	3968	3968
 具名原生函数	src/scene_animal_care_minigame.o::func_080B0708	JP / US=EU=DE	568	556	556	556
-具名原生函数	src/scene_animal_care_minigame.o::func_080B1B40	JP / US=EU / DE	484	500	500	500
-具名原生函数	src/scene_animal_care_minigame.o::func_080B2114	JP / US=EU=DE	5064	5064	5064	5064
+具名原生函数	src/scene_animal_care_minigame.o::ShowAnimalCareMinigameTargetScore	JP / US=EU / DE	484	500	500	500
+具名原生函数	src/scene_animal_care_minigame.o::ShowAnimalCareMinigameResults	JP / US=EU=DE	5064	5064	5064	5064
 具名原生函数	src/scene_animal_care_minigame.o::func_080B36B4	JP / US=EU=DE	660	660	660	660
 具名原生函数	src/scene_beach_cafe_shop.o::Run__22BeachCafeShopSceneCore	JP / US=EU=DE	1368	1368	1368	1368
 具名原生函数	src/scene_blacksmith_shop.o::DrawCatalog__23BlacksmithShopSceneCore	JP / US=EU=DE	1040	1040	1040	1040
@@ -538,11 +538,11 @@
 具名原生函数	src/scene_gift_wrapping.o::DrawTools__21GiftWrappingSceneCoreUi	JP / US / EU=DE	176	176	204	204
 具名原生函数	src/scene_gift_wrapping.o::WrapItem__21GiftWrappingSceneCorei	JP / US=EU=DE	148	148	148	148
 具名原生函数	src/scene_harvesting_minigame.o::__27HarvestSpriteHarvestingCoreRC28HarvestSpriteHarvestingSetup	JP / US=EU=DE	924	924	924	924
-具名原生函数	src/scene_harvesting_minigame.o::func_080BD064	JP / US=EU=DE	3804	3804	3804	3804
+具名原生函数	src/scene_harvesting_minigame.o::InitializeHarvestingMinigameDisplay	JP / US=EU=DE	3804	3804	3804	3804
 具名原生函数	src/scene_harvesting_minigame.o::func_080BE728	JP / US=EU=DE	564	556	556	556
 具名原生函数	src/scene_harvesting_minigame.o::func_080BEAD4	JP / US=EU=DE	1560	1560	1560	1560
-具名原生函数	src/scene_harvesting_minigame.o::func_080BF0EC	JP / US=EU / DE	496	512	512	512
-具名原生函数	src/scene_harvesting_minigame.o::func_080BF764	JP / US=EU=DE	4524	4524	4524	4524
+具名原生函数	src/scene_harvesting_minigame.o::ShowHarvestingMinigameTargetScore	JP / US=EU / DE	496	512	512	512
+具名原生函数	src/scene_harvesting_minigame.o::ShowHarvestingMinigameResults	JP / US=EU=DE	4524	4524	4524	4524
 具名原生函数	src/scene_inn_shop.o::Run__16InnShopSceneCore	JP / US=EU=DE	1520	1520	1520	1520
 具名原生函数	src/scene_poultry_farm_shop.o::DrawCatalog__24PoultryFarmShopSceneCore	JP / US=EU=DE	552	552	552	552
 具名原生函数	src/scene_poultry_farm_shop.o::DrawChickenSaleList__24PoultryFarmShopSceneCore	JP / US=EU=DE	1348	1348	1348	1348
@@ -574,12 +574,12 @@
 具名原生函数	src/scene_tool_chest.o::ExchangeHeldTool__18ToolChestSceneCoreiUi	JP / US=EU=DE	1796	1796	1796	1796
 具名原生函数	src/scene_tool_chest.o::MoveTool__18ToolChestSceneCoreii	JP / US=EU=DE	4424	4424	4424	4424
 具名原生函数	src/scene_watering_minigame.o::__25HarvestSpriteWateringCoreRC26HarvestSpriteWateringSetup	JP / US=EU=DE	1260	1260	1260	1260
-具名原生函数	src/scene_watering_minigame.o::func_080C16D4	JP / US=EU=DE	5760	5760	5760	5760
+具名原生函数	src/scene_watering_minigame.o::InitializeWateringMinigameDisplay	JP / US=EU=DE	5760	5760	5760	5760
 具名原生函数	src/scene_watering_minigame.o::func_080C38E4	JP / US=EU=DE	572	564	564	564
-具名原生函数	src/scene_watering_minigame.o::func_080C3D04	JP / US=EU=DE	5224	5224	5224	5224
-具名原生函数	src/scene_watering_minigame.o::func_080C516C	JP / US=EU / DE	508	524	524	500
-具名原生函数	src/scene_watering_minigame.o::func_080C5A6C	JP / US=EU=DE	1568	1568	1568	1568
-具名原生函数	src/scene_watering_minigame.o::func_080C608C	JP / US=EU / DE	5704	5704	5704	5704
+具名原生函数	src/scene_watering_minigame.o::RunWateringMinigameInstructions	JP / US=EU=DE	5224	5224	5224	5224
+具名原生函数	src/scene_watering_minigame.o::ShowWateringMinigameTargetScore	JP / US=EU / DE	508	524	524	500
+具名原生函数	src/scene_watering_minigame.o::RunWateringMinigameTimeUp	JP / US=EU=DE	1568	1568	1568	1568
+具名原生函数	src/scene_watering_minigame.o::ShowWateringMinigameResults	JP / US=EU / DE	5704	5704	5704	5704
 具名原生函数	src/scene_watering_minigame.o::func_080C76D4	JP / US=EU / DE	1124	1124	1124	1124
 具名原生函数	src/scene_winery_shop.o::Run__19WineryShopSceneCore	JP / US=EU / DE	2148	2132	2132	2148
 具名原生函数	src/scene_won_shop.o::DrawCatalog__16WonShopSceneCore	JP / US=EU=DE	480	480	480	480

@@ -93,7 +93,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl LoadHarvestingMinigameGraphics\n"
     "adds r0, r7, #0\n"
-    "bl func_080BD064\n"
+    "bl InitializeHarvestingMinigameDisplay\n"
     "movs r1, #0xaf\n"
     "lsls r1, r1, #3\n"
     "adds r0, r7, r1\n"
@@ -144,7 +144,7 @@ asm_unified(
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00c8:\n"
     "adds r0, r7, #0\n"
-    "bl func_080BF0EC\n"
+    "bl ShowHarvestingMinigameTargetScore\n"
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00d0:\n"
     "adds r0, r7, #0\n"
@@ -156,7 +156,7 @@ asm_unified(
     "b .Lharvesting_02_00e6\n"
     ".Lharvesting_02_00e0:\n"
     "adds r0, r7, #0\n"
-    "bl func_080BF764\n"
+    "bl ShowHarvestingMinigameResults\n"
     ".Lharvesting_02_00e6:\n"
     "movs r1, #0xb4\n"
     "lsls r1, r1, #3\n"
@@ -297,10 +297,10 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
 {
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
-    Unpack(gUiScene080BCFACLayer0TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
-    Unpack(gUiScene080BCFACLayer1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
-    Unpack(gUiScene080BCFACTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
-    CopyHardwareDma3(gUiScene080BCFACPalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    Unpack(gHarvestingMinigameBg2TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
+    Unpack(gHarvestingMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
+    Unpack(gHarvestingMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    CopyHardwareDma3(gHarvestingMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
@@ -310,8 +310,8 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
 }
 
 asm_unified(
-    "thumb_func_start func_080BD064\n"
-    "func_080BD064:\n"
+    "thumb_func_start InitializeHarvestingMinigameDisplay\n"
+    "InitializeHarvestingMinigameDisplay:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -4259,8 +4259,8 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 }
 
 asm_unified(
-    "thumb_func_start func_080BF0EC\n"
-    "func_080BF0EC:\n"
+    "thumb_func_start ShowHarvestingMinigameTargetScore\n"
+    "ShowHarvestingMinigameTargetScore:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
@@ -5202,8 +5202,8 @@ asm_unified(
     ".Lharvesting_14_0414: .word 0x60e\n"
     ".Lharvesting_14_0418: .word 0x5a4\n"
     "\n"
-    "thumb_func_start func_080BF764\n"
-    "func_080BF764:\n"
+    "thumb_func_start ShowHarvestingMinigameResults\n"
+    "ShowHarvestingMinigameResults:\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
     "mov r6, sb\n"
