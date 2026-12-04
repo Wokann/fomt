@@ -11,6 +11,13 @@ struct GameSceneScriptRequest {
     GameSceneScriptRequest(i32 script, i32 context)
         : script_id(script), context_value(context) {}
 
+    GameSceneScriptRequest const & Assign(i32 script, i32 context)
+    {
+        script_id = script;
+        context_value = context;
+        return *this;
+    }
+
     i32 script_id;
     i32 context_value;
 };

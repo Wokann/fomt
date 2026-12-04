@@ -13851,114 +13851,45 @@ void PlayerActor::UpdateEmoteInput(HardwareInputState * input)
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdateToolSelectionInput__11PlayerActorP18HardwareInputState\n"
-    "UpdateToolSelectionInput__11PlayerActorP18HardwareInputState:\n"
-    "    push {r4, r5, lr}\n"
-    "    sub sp, #0xc\n"
-    "    adds r5, r0, #0\n"
-    "    movs r3, #0\n"
-    "    str r3, [sp, #8]\n"
-    "    movs r4, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerToolSelectionInputReady\n"
-    "    ldrh r3, [r1]\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    str r0, [sp, #8]\n"
-    "    ldrh r4, [r1, #8]\n"
-    ".LPlayerToolSelectionInputReady:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0xc3\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerToolSelectionCheckCycle\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    b .LPlayerToolSelectionDone\n"
-    ".LPlayerToolSelectionCheckCycle:\n"
-    "    lsls r0, r3, #0x1e\n"
-    "    lsrs r2, r0, #0x1f\n"
-    "    lsls r0, r3, #0x16\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerToolSelectionClearActionState\n"
-    "    lsls r1, r4, #0x19\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    lsls r0, r4, #0x1a\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r1, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerToolSelectionCheckPrevious\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #1\n"
-    "    bl CycleSelectedTool__11PlayerActorb\n"
-    "    b .LPlayerToolSelectionDone\n"
-    ".LPlayerToolSelectionCheckPrevious:\n"
-    "    lsls r2, r4, #0x18\n"
-    "    lsrs r2, r2, #0x1f\n"
-    "    lsls r0, r4, #0x1b\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    ldr r1, [sp, #8]\n"
-    "    lsls r0, r1, #0x1e\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r0, r2\n"
-    "    lsls r1, r1, #0x16\n"
-    "    lsrs r4, r1, #0x1f\n"
-    "    orrs r4, r0\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerToolSelectionCheckAction\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0\n"
-    "    bl CycleSelectedTool__11PlayerActorb\n"
-    "    b .LPlayerToolSelectionDone\n"
-    ".LPlayerToolSelectionCheckAction:\n"
-    "    add r1, sp, #8\n"
-    "    ldrb r0, [r1]\n"
-    "    movs r3, #1\n"
-    "    adds r2, r3, #0\n"
-    "    ands r2, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerToolSelectionCheckRPress\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r2, [r0]\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r2, r2, r1\n"
-    "    ldr r1, .LPlayerToolSelectionActionScript\n"
-    "    str r1, [sp]\n"
-    "    str r4, [sp, #4]\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r4, [r0]\n"
-    "    b .LPlayerToolSelectionDone\n"
-    "    .align 2, 0\n"
-    ".LPlayerToolSelectionActionScript: .word 0x000003CE\n"
-    ".LPlayerToolSelectionCheckRPress:\n"
-    "    ldrb r1, [r1, #1]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerToolSelectionDone\n"
-    ".LPlayerToolSelectionClearActionState:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r2, [r0]\n"
-    ".LPlayerToolSelectionDone:\n"
-    "    add sp, #0xc\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
+void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
+{
+    GameSceneScriptRequest keyboard_request;
+    GameSceneScriptRequest & request = keyboard_request;
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed;
+    pressed.value = 0;
+    HardwareKeySnapshot repeated = { 0 };
+    if (input) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+        repeated.value = input->repeated;
+    }
+
+    if (condition_action) {
+        action_state = 0;
+    } else if (held.buttons.b | held.buttons.l) {
+        if (repeated.buttons.up | repeated.buttons.left) {
+            CycleSelectedTool(true);
+        } else {
+            bool reverse_direction = repeated.buttons.down | repeated.buttons.right;
+            bool reverse_request = pressed.buttons.b | reverse_direction;
+            if (pressed.buttons.l | reverse_request) {
+                CycleSelectedTool(false);
+                return;
+            }
+            u8 const * const pressed_bytes = pressed.bytes;
+            if (pressed_bytes[0] & A_BUTTON) {
+                GetGameWorld(*this)->QueueScript(
+                    request.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+                action_state = 0;
+            } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
+                action_state = 0;
+            }
+        }
+    } else {
+        action_state = 0;
+    }
+}
 
 asm_unified(
     "    .align 2, 0\n"
