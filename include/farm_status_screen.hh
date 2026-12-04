@@ -750,6 +750,7 @@ extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
 
+extern char const gText_FarmStatus_DayUnit[];
 #if defined(REGION_JP)
 extern char const gText_FarmStatus_CounterBirds[];
 extern char const gText_FarmStatus_CounterHeads[];
@@ -757,13 +758,11 @@ extern char const gText_FarmStatus_CounterAnimals[];
 extern char const gText_FarmStatus_CounterSheets[];
 extern char const gText_FarmStatus_CounterPieces[];
 extern char const gText_FarmStatus_CounterLongObjects[];
-extern char const gText_FarmStatus_DayUnit[];
 extern char const gText_FarmStatus_MonthSuffix[];
 extern char const gText_FarmStatus_ToolUpgradeInProgress[];
 extern char const gText_FarmStatus_ToolUpgradeAvailable[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern char const gText_FarmStatus_CountFieldPadding[];
-extern char const gText_FarmStatus_DayAbbreviation[];
 extern char const gText_FarmStatus_ToolShopLabel[];
 extern char const gText_FarmStatus_ToolUpgradeQuestion[];
 #endif

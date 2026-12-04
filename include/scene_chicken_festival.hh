@@ -284,10 +284,10 @@ extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[];
 #endif
 #if defined(REGION_DE)
-extern char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak[];
-extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak[];
-extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak[];
-extern char const gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Start_2[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Introduction[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Rules[];

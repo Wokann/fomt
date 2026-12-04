@@ -10421,7 +10421,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 case 0:
                     SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak);
+                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2);
 #else
                         gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart);
 #endif
@@ -10429,7 +10429,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 case 1:
                     SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak);
+                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2);
 #else
                         gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart);
 #endif
@@ -10437,7 +10437,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 case 2:
                     SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak);
+                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2);
 #else
                         gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart);
 #endif
@@ -10468,7 +10468,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             core->ui_state.Get()->EnableResume();
             SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
 #if defined(REGION_DE)
-                gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak);
+                gText_HarvestSpriteMiniGame_ChickenFestival_Start_2);
 #else
                 gText_HarvestSpriteMiniGame_ChickenFestival_Start);
 #endif

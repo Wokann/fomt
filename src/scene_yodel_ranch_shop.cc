@@ -3218,8 +3218,8 @@ asm_unified(
 #if defined(REGION_JP)
     ".Lyodel_ranch_jp_9_0e58: .word gText_LivestockShop_PricePrompt\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lyodel_ranch_9_0e8c: .word gText_LivestockShop_PricePromptPrefix\n"
-    ".Lyodel_ranch_9_0e90: .word gText_LivestockShop_PricePromptSuffix\n"
+    ".Lyodel_ranch_9_0e8c: .word gText_LivestockShop_PricePrompt\n"
+    ".Lyodel_ranch_9_0e90: .word gText_LivestockShop_PricePrompt_2\n"
 #endif
     ".Lyodel_ranch_9_0e94: .word gText_LivestockShop_Yes\n"
     ".Lyodel_ranch_9_0e98: .word gText_LivestockShop_No\n"
@@ -4456,7 +4456,7 @@ SceneTransitionOwner YodelRanchShopScene::Run()
 LivestockShopCatalogEntry const gLivestockShopCatalog[] = {
     { 0x5B, gText_LivestockShop_Empty, 20, gText_LivestockShop_Empty, 0 },
 #if defined(REGION_DE)
-    { 0x01, gText_LivestockShop_BuyCowPrimary, 5000, gText_LivestockShop_BuyCow, 1 },
+    { 0x01, gText_LivestockShop_BuyCow, 5000, gText_LivestockShop_BuyCow_2, 1 },
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     { 0x01, gText_LivestockShop_BuyCow, 5000, gText_LivestockShop_BuyCow, 1 },
 #endif

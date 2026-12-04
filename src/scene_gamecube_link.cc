@@ -104,7 +104,7 @@ void GameCubeLinkUiCore::Run()
         case 2:
 #if defined(REGION_DE)
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
-                gText_LinkCommunication_ActionYes, gText_LinkCommunication_ActionNo, nullptr, nullptr, nullptr);
+                gText_LinkCommunication_Yes_2, gText_LinkCommunication_No_2, nullptr, nullptr, nullptr);
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No, nullptr, nullptr, nullptr);

@@ -128,13 +128,9 @@ extern char const gText_PoultryShop_ChickenPurchaseComplete[];
 extern char const gText_PoultryShop_PurchaseMorePrompt[];
 extern char const gText_PoultryShop_ChickenSold[];
 
-#if defined(REGION_JP)
 extern char const gText_PoultryShop_PricePrompt[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_PoultryShop_PricePromptPrefix[];
 #if defined(REGION_DE)
-extern char const gText_PoultryShop_PricePromptSuffix[];
-#endif
+extern char const gText_PoultryShop_PricePrompt_2[];
 #endif
 
 #endif // SCENE_POULTRY_FARM_SHOP_HH

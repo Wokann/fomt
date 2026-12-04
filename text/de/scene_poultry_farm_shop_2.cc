@@ -73,10 +73,10 @@ char const gText_PoultryShop_NotInterested[] =
 char const gText_PoultryShop_PurchaseDeclined[] =
     "Also kaufst du kein...?{Press}";
 
-char const gText_PoultryShop_PricePromptPrefix[] =
+char const gText_PoultryShop_PricePrompt[] =
     "Ich kaufe es für";
 
-char const gText_PoultryShop_PricePromptSuffix[] =
+char const gText_PoultryShop_PricePrompt_2[] =
     "G.";
 
 char const gText_PoultryShop_Yes[] =

@@ -14,14 +14,14 @@ char const gText_WonShop_BlankLinePair[] =
     "\r\n"
     "\r\n";
 
-char const gText_WonShop_ArticleDelivery[] =
+char const gText_WonShop_Delivery[] =
     "まいど、ありがとね。\r\n"
     "あいや～、持ち物がリュックに\r\n"
     "入らないあるねぇ～。{Press}\p"
     "家に送ってあげるある。\r\n"
     "サービス、サービスね。{Press}";
 
-char const gText_WonShop_ArticleDeliveryMultiple[] =
+char const gText_WonShop_DeliveryMultiple[] =
     "まいど、ありがとね。\r\n"
     "あいや～、持ち物何個かリュッ\r\n"
     "クに入らないあるねぇ～。{Press}\p"
@@ -48,14 +48,14 @@ char const gText_WonShop_NoPurchase[] =
 char const gText_WonShop_NoAdditionalPurchase[] =
     "他に何か買ってくれるあるか？{Press}";
 
-char const gText_WonShop_ToolDelivery[] =
+char const gText_WonShop_Delivery_2[] =
     "まいど、ありがとね。\r\n"
     "あいや～、リュックに\r\n"
     "入らないあるねぇ～。{Press}\p"
     "家に送ってあげるある。\r\n"
     "サービス、サービスね。{Press}";
 
-char const gText_WonShop_ToolDeliveryMultiple[] =
+char const gText_WonShop_DeliveryMultiple_2[] =
     "まいど、ありがとね。\r\n"
     "あいや～、何個かリュックに入\r\n"
     "らないあるねぇ～。{Press}\p"

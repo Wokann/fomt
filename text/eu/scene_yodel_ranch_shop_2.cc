@@ -83,10 +83,10 @@ char const gText_LivestockShop_ComeAgain[] =
 char const gText_LivestockShop_PurchaseConfirmation[] =
     "You're sure now?{Press}";
 
-char const gText_LivestockShop_PricePromptPrefix[] =
+char const gText_LivestockShop_PricePrompt[] =
     "How about ";
 
-char const gText_LivestockShop_PricePromptSuffix[] =
+char const gText_LivestockShop_PricePrompt_2[] =
     " G?";
 
 char const gText_LivestockShop_Yes[] =

@@ -55,7 +55,7 @@ char const gText_Cooking_MakeAnotherRecipe[] =
 char const gText_Cooking_NotEnoughIngredients[] =
     "Not enough Ingredients...";
 
-char const gText_Cooking_ImproviseAnyway[] =
+char const gText_Cooking_ImproviseRecipe_2[] =
     "Improvise anyway.";
 
 char const gText_Cooking_UseTheseIngredients[] =

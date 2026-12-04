@@ -45,7 +45,7 @@ char const gText_FarmStatus_SheepList[] =
 char const gText_FarmStatus_HarvestSpriteList[] =
     "Erntewichtel    ";
 
-char const gText_FarmStatus_DayAbbreviation[] =
+char const gText_FarmStatus_DayUnit[] =
     "T ";
 
 char const gText_FarmStatus_DaysRemaining[] =

@@ -401,8 +401,8 @@ extern char const gText_LinkCommunication_IncompatibleGameData[];
 extern char const gText_LinkCommunication_ExchangeRestriction[];
 extern char const gText_LinkCommunication_ActionQuestion[];
 #if defined(REGION_DE)
-extern char const gText_LinkCommunication_ActionYes[];
-extern char const gText_LinkCommunication_ActionNo[];
+extern char const gText_LinkCommunication_Yes_2[];
+extern char const gText_LinkCommunication_No_2[];
 #endif
 extern char const gText_LinkCommunication_Declined[];
 extern char const gText_LinkCommunication_Complete[];

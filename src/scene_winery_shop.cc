@@ -908,13 +908,8 @@ asm_unified(
     ".Lwinery_2_0730: .word 0x1aa8\n"
     ".Lwinery_2_0734: .word 0x1c2c\n"
     ".Lwinery_2_0738: .word 0x1c38\n"
-#if defined(REGION_US)
     ".Lwinery_2_073c: .word gText_WineryShop_Delivery\n"
-#elif defined(REGION_JP) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_EU)
-    ".Lwinery_2_073c: .word gText_WineryShop_Delivery\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_DE)
-    ".Lwinery_2_073c: .word gText_WineryShop_DeliveryRemainder\n"
+#if defined(REGION_JP) || defined(REGION_DE)
     ".Lwinery_delivery_all:\n"
     "ldr r1, .Lwinery_delivery_all_text\n"
     ".Lwinery_show_delivery:\n"
@@ -922,8 +917,7 @@ asm_unified(
     "bl SetShopMessageText\n"
     "b .Lwinery_2_0748\n"
     ".align 2, 0\n"
-    ".Lwinery_delivery_all_text: .word gText_WineryShop_DeliveryAll\n"
-#endif
+    ".Lwinery_delivery_all_text: .word gText_WineryShop_Delivery_2\n"
 #endif
     ".Lwinery_2_0740:\n"
     "ldr r1, .Lwinery_2_0768\n"

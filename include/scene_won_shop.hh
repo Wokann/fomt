@@ -85,12 +85,12 @@ extern WonShopCatalogEntry const gWonShopCatalog[];
 extern char const gText_WonShop_ToolCapacityFull[];
 extern char const gText_WonShop_ItemCapacityFull[];
 extern char const gText_WonShop_BlankLinePair[];
-extern char const gText_WonShop_ArticleDelivery[];
-extern char const gText_WonShop_ArticleDeliveryMultiple[];
-extern char const gText_WonShop_ToolDelivery[];
-extern char const gText_WonShop_ToolDeliveryMultiple[];
 extern char const gText_WonShop_Delivery[];
 extern char const gText_WonShop_DeliveryMultiple[];
+#if defined(REGION_JP)
+extern char const gText_WonShop_Delivery_2[];
+extern char const gText_WonShop_DeliveryMultiple_2[];
+#endif
 extern char const gText_WonShop_PurchaseComplete[];
 extern char const gText_WonShop_InsufficientGold[];
 extern char const gText_WonShop_PurchaseMorePrompt[];

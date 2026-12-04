@@ -133,12 +133,9 @@ extern char const gText_Supermarket_EquipmentDelivery[];
 extern char const gText_Supermarket_FoodDelivery[];
 extern char const gText_Supermarket_FoodPurchaseConfirmation[];
 
-#if defined(REGION_JP)
-extern char const gText_Supermarket_EquipmentDeliveryPartial[];
-extern char const gText_Supermarket_FoodDeliveryPartial[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-// The US-family ROMs reuse this one object for both shop flows.
 extern char const gText_Supermarket_DeliveryPartial[];
+#if defined(REGION_JP)
+extern char const gText_Supermarket_FoodDelivery_2[];
 #endif
 
 #endif // SCENE_SUPERMARKET_HH

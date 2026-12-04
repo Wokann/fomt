@@ -21,14 +21,14 @@ char const gText_WineryShop_NoPurchase[] =
     "Sag Bescheid, wenn du\r\n"
     "Hilfe brauchst.{Press}";
 
-char const gText_WineryShop_DeliveryRemainder[] =
+char const gText_WineryShop_Delivery[] =
     "Danke noch mal!\r\n"
     "Was ist das? Du kannst wohl\r\n"
     "nichts mehr halten.{Press}\p"
     "Kein Problem, mein Mann\r\n"
     "wird es ausliefern!{Press}";
 
-char const gText_WineryShop_DeliveryAll[] =
+char const gText_WineryShop_Delivery_2[] =
     "Danke noch mal!\r\n"
     "Was ist das? Du kannst wohl\r\n"
     "nichts mehr halten. {Press}\p"

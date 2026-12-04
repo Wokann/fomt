@@ -1211,11 +1211,7 @@ asm_unified(
     ".Lwon_shop_4_0768: .word 0x1bd8\n"
     ".Lwon_shop_4_076c: .word 0x1c2c\n"
     ".Lwon_shop_4_0770: .word 0x1c38\n"
-#if defined(REGION_JP)
-    ".Lwon_shop_4_0774: .word gText_WonShop_ArticleDelivery\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lwon_shop_4_0774: .word gText_WonShop_Delivery\n"
-#endif
     ".Lwon_shop_4_0778:\n"
     "ldr r1, .Lwon_shop_4_0784\n"
     ".Lwon_shop_4_077a:\n"
@@ -1223,11 +1219,7 @@ asm_unified(
     "bl SetShopMessageText\n"
     "b .Lwon_shop_4_0790\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwon_shop_4_0784: .word gText_WonShop_ArticleDeliveryMultiple\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lwon_shop_4_0784: .word gText_WonShop_DeliveryMultiple\n"
-#endif
     ".Lwon_shop_4_0788:\n"
     "ldr r1, .Lwon_shop_4_085c\n"
     "adds r0, r6, #0\n"
@@ -1599,7 +1591,7 @@ asm_unified(
     ".align 2, 0\n"
     ".Lwon_shop_4_0a98: .word 0x1c38\n"
 #if defined(REGION_JP)
-    ".Lwon_shop_4_0a9c: .word gText_WonShop_ToolDelivery\n"
+    ".Lwon_shop_4_0a9c: .word gText_WonShop_Delivery_2\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lwon_shop_4_0a9c: .word gText_WonShop_Delivery\n"
 #endif
@@ -1611,7 +1603,7 @@ asm_unified(
     "b .Lwon_shop_4_0ab8\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
-    ".Lwon_shop_4_0aac: .word gText_WonShop_ToolDeliveryMultiple\n"
+    ".Lwon_shop_4_0aac: .word gText_WonShop_DeliveryMultiple_2\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lwon_shop_4_0aac: .word gText_WonShop_DeliveryMultiple\n"
 #endif

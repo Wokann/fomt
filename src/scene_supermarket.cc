@@ -1312,11 +1312,7 @@ asm_unified(
     "bl SetShopMessageText\n"
     "b .Lsupermarket_3_0a48\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lsupermarket_3_0a3c: .word gText_Supermarket_EquipmentDeliveryPartial\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lsupermarket_3_0a3c: .word gText_Supermarket_DeliveryPartial\n"
-#endif
     ".Lsupermarket_3_0a40:\n"
     "ldr r1, .Lsupermarket_3_0a68\n"
     "adds r0, r7, #0\n"
@@ -2101,7 +2097,7 @@ asm_unified(
     "b .Lsupermarket_9_05ca\n"
     ".align 2, 0\n"
 #if defined(REGION_JP)
-    ".Lsupermarket_9_0544: .word gText_Supermarket_FoodDeliveryPartial\n"
+    ".Lsupermarket_9_0544: .word gText_Supermarket_FoodDelivery_2\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".Lsupermarket_9_0544: .word gText_Supermarket_FoodDelivery\n"
 #endif

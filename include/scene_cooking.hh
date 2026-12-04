@@ -186,12 +186,11 @@ extern char const gText_Cooking_ResultSuccessNewRecipe[];
 extern char const gText_Cooking_ResultSuccess[];
 extern char const gText_Cooking_ResultComparison[];
 
-#if defined(REGION_JP)
-extern char const gText_Cooking_Recipe_LeavePreviousAsIs[];
-extern char const gText_Cooking_Recipe_LeaveNewAsIs[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_Cooking_ImproviseAnyway[];
 extern char const gText_Cooking_Recipe_LeaveAsIs[];
+#if defined(REGION_JP)
+extern char const gText_Cooking_Recipe_LeaveAsIs_2[];
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+extern char const gText_Cooking_ImproviseRecipe_2[];
 #endif
 
 #pragma interface "scene_cooking.hh"

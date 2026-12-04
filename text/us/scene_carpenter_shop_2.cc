@@ -84,7 +84,7 @@ char const gText_Carpenter_StartUpgradeTomorrow[] =
     "Alright, I'll start the \r\n"
     "upgrade tomorrow, then.{Press}";
 
-char const gText_Carpenter_ConfirmUpgrade[] =
+char const gText_Carpenter_AreYouSureNow_2[] =
     "Are you sure?{Press}";
 
 char const gText_Carpenter_NeedAnythingMore[] =

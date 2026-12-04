@@ -28,7 +28,7 @@ char const gText_HorseRace_TicketPurchaseApproval[] =
     "はい、どうぞ。\r\n"
     "幸運を祈っているよ。{Press}";
 
-char const gText_HorseRace_TicketPurchaseEncouragement[] =
+char const gText_HorseRace_TicketPurchaseApproval_2[] =
     "\p"
     "はい、どうぞ。\r\n"
     "頑張るんだよ。{Press}";

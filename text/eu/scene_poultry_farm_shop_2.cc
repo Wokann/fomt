@@ -74,7 +74,7 @@ char const gText_PoultryShop_PurchaseDeclined[] =
     "So you're not going\r\n"
     "to buy...?{Press}";
 
-char const gText_PoultryShop_PricePromptPrefix[] =
+char const gText_PoultryShop_PricePrompt[] =
     "I'll buy it for";
 
 char const gText_PoultryShop_Yes[] =

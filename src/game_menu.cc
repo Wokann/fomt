@@ -2180,17 +2180,13 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         || id == ITEM_TOOL_AXE_IRON || id == ITEM_TOOL_HAMMER_IRON
         || id == ITEM_TOOL_FISHING_ROD_IRON) {
         char const * description = core->save->farmer.GetUpgradedTool(tool).GetDesc();
-#if defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteOpen;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        output += gText_ToolStatus_DescriptionQuotePrefix;
-#endif
         while (*description != '\r')
             output.AppendByte(*description++);
 #if defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        output += gText_ToolStatus_DescriptionQuotePrefix;
+        output += gText_ToolStatus_DescriptionQuoteOpen;
 #endif
         while (*description)
             output.AppendByte(*description++);
@@ -2198,17 +2194,13 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     } else if (id == ITEM_TOOL_WATERING_CAN_IRON) {
         char const * description = core->save->farmer.GetUpgradedTool(tool).GetDesc();
         char number[8];
-#if defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteOpen;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        output += gText_ToolStatus_DescriptionQuotePrefix;
-#endif
         while (*description != '\r')
             output.AppendByte(*description++);
 #if defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        output += gText_ToolStatus_DescriptionQuotePrefix;
+        output += gText_ToolStatus_DescriptionQuoteOpen;
 #endif
         while (*description)
             output.AppendByte(*description++);

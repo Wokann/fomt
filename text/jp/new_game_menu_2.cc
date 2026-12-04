@@ -56,10 +56,10 @@ extern char const gText_NewGameSave_LoadFailed[] ALIGN(4) =
 extern char const gText_NewGameSave_LoadPrompt[] ALIGN(4) =
     "ロードしていい？";
 
-extern char const gText_NewGameSave_Affirmative[] ALIGN(4) =
+extern char const gText_NewGameMenu_Yes_2[] ALIGN(4) =
     "はい";
 
-extern char const gText_NewGameSave_Negative[] ALIGN(4) =
+extern char const gText_NewGameMenu_No_2[] ALIGN(4) =
     "いいえ";
 
 extern char const gText_NewGameSave_OverwritePrompt[] ALIGN(4) =

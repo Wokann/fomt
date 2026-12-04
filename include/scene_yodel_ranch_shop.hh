@@ -110,10 +110,10 @@ struct LivestockShopCatalogEntry
 };
 
 extern char const gText_LivestockShop_Empty[];
-#if defined(REGION_DE)
-extern char const gText_LivestockShop_BuyCowPrimary[];
-#endif
 extern char const gText_LivestockShop_BuyCow[];
+#if defined(REGION_DE)
+extern char const gText_LivestockShop_BuyCow_2[];
+#endif
 extern char const gText_LivestockShop_BuySheep[];
 extern char const gText_LivestockShop_SellCow[];
 extern char const gText_LivestockShop_SellSheep[];
@@ -169,11 +169,9 @@ extern char const gText_LivestockShop_AnimalDeliveryLineBreak[];
 #endif
 extern char const gText_LivestockShop_AnimalDelivery[];
 
-#if defined(REGION_JP)
 extern char const gText_LivestockShop_PricePrompt[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_LivestockShop_PricePromptPrefix[];
-extern char const gText_LivestockShop_PricePromptSuffix[];
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+extern char const gText_LivestockShop_PricePrompt_2[];
 #endif
 
 #endif // SCENE_YODEL_RANCH_SHOP_HH

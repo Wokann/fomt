@@ -24,7 +24,7 @@ char const gText_ToolStatus_PedometerLabel[] =
 char const gText_ToolStatus_PedometerStepsSuffix[] =
     " Schritte";
 
-char const gText_ToolStatus_DescriptionQuotePrefix[] =
+char const gText_ToolStatus_DescriptionQuoteOpen[] =
     " \"";
 
 char const gText_ToolStatus_RemainingSquaresSuffix[] =

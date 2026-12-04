@@ -177,8 +177,8 @@ extern char const gText_NewGameSave_OverwritePrompt[];
 extern char const gCppRuntimeError_NewGameSave[];
 
 #if defined(REGION_JP)
-extern char const gText_NewGameSave_Affirmative[];
-extern char const gText_NewGameSave_Negative[];
+extern char const gText_NewGameMenu_Yes_2[];
+extern char const gText_NewGameMenu_No_2[];
 #endif
 
 

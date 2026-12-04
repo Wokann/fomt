@@ -142,7 +142,7 @@ extern char const gText_Carpenter_Upgrade[];
 extern char const gText_Carpenter_DontUpgrade[];
 extern char const gText_Carpenter_StartUpgradeTomorrow[];
 #if defined(REGION_US) || defined(REGION_EU)
-extern char const gText_Carpenter_ConfirmUpgrade[];
+extern char const gText_Carpenter_AreYouSureNow_2[];
 #endif
 extern char const gText_Carpenter_NeedAnythingMore[];
 extern char const gText_Carpenter_InitialPageBreak[];

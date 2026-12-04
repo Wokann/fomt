@@ -68,9 +68,10 @@ extern char const gText_WineryShop_BlankLinePair[];
 extern char const gText_WineryShop_InsufficientGold[];
 extern char const gText_WineryShop_ReturnCustomer[];
 extern char const gText_WineryShop_NoPurchase[];
-extern char const gText_WineryShop_DeliveryRemainder[];
-extern char const gText_WineryShop_DeliveryAll[];
 extern char const gText_WineryShop_Delivery[];
+#if defined(REGION_JP) || defined(REGION_DE)
+extern char const gText_WineryShop_Delivery_2[];
+#endif
 extern char const gText_WineryShop_PurchaseComplete[];
 extern char const gText_WineryShop_PurchaseMorePrompt[];
 

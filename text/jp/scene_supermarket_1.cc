@@ -28,7 +28,7 @@ char const gText_Supermarket_EquipmentDelivery[] =
     "装備がいっぱいだね。\r\n"
     "後で届けておくよ。{Press}";
 
-char const gText_Supermarket_EquipmentDeliveryPartial[] =
+char const gText_Supermarket_DeliveryPartial[] =
     "ありがとうございました。{Press}\p"
     "あれ？\r\n"
     "装備が何個か入らないみたいだ\r\n"

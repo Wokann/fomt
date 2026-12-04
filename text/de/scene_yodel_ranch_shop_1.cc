@@ -3,10 +3,10 @@
 char const gText_LivestockShop_Empty[] =
     "";
 
-char const gText_LivestockShop_BuyCowPrimary[] =
+char const gText_LivestockShop_BuyCow[] =
     "Kuh kaufen.";
 
-char const gText_LivestockShop_BuyCow[] =
+char const gText_LivestockShop_BuyCow_2[] =
     "Kuh kaufen";
 
 char const gText_LivestockShop_BuySheep[] =

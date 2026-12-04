@@ -26,15 +26,12 @@ extern char const gText_ToolStatus_FatigueMaximum[];
 extern char const gText_ToolStatus_PedometerLabel[];
 extern char const gText_ToolStatus_PedometerStepsSuffix[];
 
-#if defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteOpen[];
+#if defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteClose[];
 extern char const gText_ToolStatus_RemainingSquaresPrefix[];
-extern char const gText_ToolStatus_RemainingSquaresSuffix[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_ToolStatus_DescriptionQuotePrefix[];
-extern char const gText_ToolStatus_RemainingSquaresSuffix[];
 #endif
+extern char const gText_ToolStatus_RemainingSquaresSuffix[];
 
 extern char const gText_AnimalStatus_Dog[];
 extern char const gText_AnimalStatus_Puppy[];

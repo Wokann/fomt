@@ -808,7 +808,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                     SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
 #if defined(REGION_JP)
-                    SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseEncouragement, &core->text_variables);
+                    SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval_2, &core->text_variables);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     SetUiWindowTextWithVariables(core->ui_state.value, gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
 #endif

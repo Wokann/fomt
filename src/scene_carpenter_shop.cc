@@ -2803,14 +2803,10 @@ asm_unified(
     "str r0, [r1]\n"
     "b .Lcarpenter_5_12a0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
+#if defined(REGION_US) || defined(REGION_EU)
+    ".Lcarpenter_5_1104: .word gText_Carpenter_AreYouSureNow_2\n"
+#elif defined(REGION_JP) || defined(REGION_DE)
     ".Lcarpenter_5_1104: .word gText_Carpenter_AreYouSureNow\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".Lcarpenter_5_1104: .word gText_Carpenter_AreYouSureNow\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".Lcarpenter_5_1104: .word gText_Carpenter_ConfirmUpgrade\n"
-#endif
 #endif
     ".Lcarpenter_5_1108:\n"
     "movs r1, #0xd4\n"
@@ -2945,14 +2941,10 @@ asm_unified(
     "str r0, [r1]\n"
     "b .Lcarpenter_5_12a0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
+#if defined(REGION_US) || defined(REGION_EU)
+    ".Lcarpenter_5_1228: .word gText_Carpenter_AreYouSureNow_2\n"
+#elif defined(REGION_JP) || defined(REGION_DE)
     ".Lcarpenter_5_1228: .word gText_Carpenter_AreYouSureNow\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".Lcarpenter_5_1228: .word gText_Carpenter_AreYouSureNow\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".Lcarpenter_5_1228: .word gText_Carpenter_ConfirmUpgrade\n"
-#endif
 #endif
     ".Lcarpenter_5_122c:\n"
     "movs r1, #0xd4\n"

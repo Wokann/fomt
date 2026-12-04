@@ -1952,8 +1952,8 @@ asm_unified(
     "    .align 2, 0\n"
     ".L08004834: .word gText_NewGameSave_LoadPrompt\n"
 #if defined(REGION_JP)
-    ".L08004838: .word gText_NewGameSave_Affirmative\n"
-    ".L0800483C: .word gText_NewGameSave_Negative\n"
+    ".L08004838: .word gText_NewGameMenu_Yes_2\n"
+    ".L0800483C: .word gText_NewGameMenu_No_2\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".L08004838: .word gText_NewGameMenu_Yes\n"
     ".L0800483C: .word gText_NewGameMenu_No\n"
@@ -2004,8 +2004,8 @@ asm_unified(
     "    .align 2, 0\n"
     ".L08004894: .word gText_NewGameSave_OverwritePrompt\n"
 #if defined(REGION_JP)
-    ".L08004898: .word gText_NewGameSave_Affirmative\n"
-    ".L0800489C: .word gText_NewGameSave_Negative\n"
+    ".L08004898: .word gText_NewGameMenu_Yes_2\n"
+    ".L0800489C: .word gText_NewGameMenu_No_2\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     ".L08004898: .word gText_NewGameMenu_Yes\n"
     ".L0800489C: .word gText_NewGameMenu_No\n"

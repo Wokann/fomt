@@ -44,7 +44,7 @@ extern char const gText_HorseRace_TakeYourTime[];
 extern char const gText_HorseRace_TicketPurchaseConfirmation[];
 extern char const gText_HorseRace_TicketPurchaseApproval[];
 #if defined(REGION_JP)
-extern char const gText_HorseRace_TicketPurchaseEncouragement[];
+extern char const gText_HorseRace_TicketPurchaseApproval_2[];
 #endif
 extern char const gText_HorseRace_ChangeMind[];
 extern char const gText_HorseRace_ExplanationQuestion[];

@@ -10,19 +10,19 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[] =
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[] =
     "Nochmal bitte.";
 
-char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStartPageBreak[] =
+char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2[] =
     "\p"
     "1. Runde. Auf die Plätze...{Press}";
 
-char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStartPageBreak[] =
+char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2[] =
     "\p"
     "Halbfinale. Auf die Plätze.{Press}";
 
-char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStartPageBreak[] =
+char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2[] =
     "\p"
     "Finale. Auf die Plätze... {Press}";
 
-char const gText_HarvestSpriteMiniGame_ChickenFestival_StartPageBreak[] =
+char const gText_HarvestSpriteMiniGame_ChickenFestival_Start_2[] =
     "\p"
     "Los!{Press}";
 

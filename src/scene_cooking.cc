@@ -6204,7 +6204,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
 #if defined(REGION_JP)
                     gText_Cooking_ImproviseRecipe,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    gText_Cooking_ImproviseAnyway,
+                    gText_Cooking_ImproviseRecipe_2,
 #endif
                     gText_Cooking_MakeAnotherRecipe, nullptr, nullptr, nullptr);
                 core->dialogue_phase = 4;
@@ -6254,18 +6254,14 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             }
             case 8:
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_MakeThis,
-#if defined(REGION_JP)
-                    gText_Cooking_Recipe_LeavePreviousAsIs,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     gText_Cooking_Recipe_LeaveAsIs,
-#endif
                     gText_Cooking_Recipe_ViewCurrent, nullptr, nullptr, nullptr, nullptr);
                 core->dialogue_phase = 4;
                 break;
             case 9:
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_Rewrite,
 #if defined(REGION_JP)
-                    gText_Cooking_Recipe_LeaveNewAsIs,
+                    gText_Cooking_Recipe_LeaveAsIs_2,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     gText_Cooking_Recipe_LeaveAsIs,
 #endif
