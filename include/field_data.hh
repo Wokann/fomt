@@ -4,46 +4,45 @@
 #include "field.hh"
 
 // Native variant arrays contain three rows of two tiles per record.
-// Individual variant meanings remain unknown; consumers use real symbols.
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_000[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_001[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_002[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_003[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_004[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_005[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_006[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_007[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_008[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_009[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_010[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_011[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_012[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_013[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_014[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_015[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_016[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_017[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_018[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_019[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_020[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_021[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_022[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_023[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_024[];
+extern FieldPlotRenderData const gFieldPlotTurnipRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotPotatoRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotCucumberRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStrawberryRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotCabbageRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotTomatoRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotCornRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotOnionRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotPumpkinRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotPineappleRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotEggplantRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotCarrotRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotSweetPotatoRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotSpinachRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotGreenPepperRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotMoonDropRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotPinkCatRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotBlueMagicGrassRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotRedMagicGrassRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotToyFlowerRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotPastureGrassRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotWeedRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStoneRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotBranchRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotLumberRenderVariants[];
 extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_025[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_026[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_027[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_028[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_029[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_030[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_031[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_032[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_033[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_034[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_035[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_036[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_037[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_038[];
+extern FieldPlotRenderData const gFieldPlotGoldenLumberRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStumpTopLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStumpTopRightRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStumpBottomLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotStumpBottomRightRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotLargeStoneTopLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotLargeStoneTopRightRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotLargeStoneBottomLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotLargeStoneBottomRightRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotHugeStoneTopLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotHugeStoneTopRightRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotHugeStoneBottomLeftRenderVariants[];
+extern FieldPlotRenderData const gFieldPlotHugeStoneBottomRightRenderVariants[];
 
 struct FieldPlotTypeDefinition
 {
@@ -59,12 +58,19 @@ struct FieldPlotTypeDefinition
 
 struct FieldPlotWeatherRule
 {
-    u8 bytes[8];
+    u8 lumber_decay_weight;
+    u8 tilled_soil_revert_weight;
+    u8 tilled_soil_weed_weight;
+    u8 tilled_soil_stone_weight;
+    u8 bare_soil_weed_weight;
+    u8 bare_soil_stone_weight;
+    u8 bare_soil_branch_weight;
+    u8 seed_loss_weight;
 };
 
 extern FieldPlotWeatherRule const gFieldPlotOrdinaryWeatherRules[4][2];
-extern FieldPlotWeatherRule const gFieldPlotSpecialWeatherRule3;
-extern FieldPlotWeatherRule const gFieldPlotSpecialWeatherRule4;
+extern FieldPlotWeatherRule const gFieldPlotTyphoonRules;
+extern FieldPlotWeatherRule const gFieldPlotSnowstormRules;
 extern u32 const gFieldPlotGrowthStageTransitions[21][21];
 extern FieldPlotTypeDefinition const gFieldPlotTypeDefinitions[39];
 

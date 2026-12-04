@@ -785,7 +785,7 @@ asm_unified(
     "movs r2, #0\n"
     ".Lgame_map_after_animation_reset_0642:\n"
     "adds r0, r7, #0\n"
-    "bl method_0800AF5C__C9FieldPlotPC9FieldPlotT1\n"
+    "bl GetOverlayTiles__C9FieldPlotPC9FieldPlotT1\n"
     "str r0, [sp]\n"
     "mov r0, r8\n"
     "mov r1, sl\n"
@@ -968,7 +968,7 @@ asm_unified(
     "movs r2, #0\n"
     ".Lgame_map_after_animation_reset_07a2:\n"
     "adds r0, r7, #0\n"
-    "bl method_0800AF5C__C9FieldPlotPC9FieldPlotT1\n"
+    "bl GetOverlayTiles__C9FieldPlotPC9FieldPlotT1\n"
     "str r0, [sp]\n"
     "mov r0, r8\n"
     "mov r1, sl\n"
@@ -8186,7 +8186,7 @@ EC void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
     FieldPlot const * plot, FieldPlotRenderData const * render_data)
 {
     u32 width = GetMapData(map->map_data_id)->width;
-    u16 const * ground = static_cast<u16 const *>(plot->method_0800AF20());
+    u16 const * ground = static_cast<u16 const *>(plot->GetGroundTiles());
     if (ground != nullptr) {
         memcpy(map->tile_layers[0] + x + y * width, ground, 4);
         memcpy(map->tile_layers[0] + x + (y + 1) * width, ground + 2, 4);

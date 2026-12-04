@@ -1617,13 +1617,13 @@ GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner
     : core(owner),
       archive(gMenuSelectionHighlightArchive),
       sprite(&archive, 1, 0x100), state(4), resource(),
-      unk_7C(18), unk_80(0), unk_84(0)
+      highlighted_slot(18), highlighted_page(0), highlight_visible(0)
 {
 }
 
 void GameSceneMenuSpriteData::Show(i32 selection, u32 page)
 {
-    unk_84 = 1;
+    highlight_visible = 1;
     sprite.unk_34 = 1;
     // Wait until the current animation wraps.
     for (;;) {
@@ -1633,16 +1633,16 @@ void GameSceneMenuSpriteData::Show(i32 selection, u32 page)
     MenuGridPosition position = core->GetCursorPosition(selection);
     sprite.unk_00 = position.x + 8;
     sprite.unk_02 = position.y;
-    unk_7C = selection;
-    unk_80 = page;
+    highlighted_slot = selection;
+    highlighted_page = page;
 }
 
 void GameSceneMenuSpriteData::Hide()
 {
-    unk_84 = 0;
+    highlight_visible = 0;
     sprite.unk_34 = 0;
-    unk_7C = 18;
-    unk_80 = 0;
+    highlighted_slot = 18;
+    highlighted_page = 0;
 }
 
 asm_unified(
@@ -2117,14 +2117,14 @@ asm_unified(
     "\n"
 );
 
-extern "C" u32 func_080CF050(GameSceneMenuSpriteData const * self)
+extern "C" u32 GetMenuHighlightSlot(GameSceneMenuSpriteData const * self)
 {
-    return self->unk_7C;
+    return self->highlighted_slot;
 }
 
-extern "C" u32 func_080CF054(GameSceneMenuSpriteData const * self)
+extern "C" u32 GetMenuHighlightPage(GameSceneMenuSpriteData const * self)
 {
-    return self->unk_80;
+    return self->highlighted_page;
 }
 
 static inline FixedStr<99> & AppendToolDescription(FixedStr<99> & output,

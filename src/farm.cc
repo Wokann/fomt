@@ -48,7 +48,7 @@ bool Farm::HasGoldenLumber() const
         {
             FieldPlot const & plot = field.PlotAt(col, row);
 
-            if (plot.unk_00_08 != 0 && plot.unk_00_02 == 0x1A)
+            if (plot.contents_stage != 0 && plot.contents_type == 0x1A)
                 return true;
         }
     }

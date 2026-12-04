@@ -11,7 +11,7 @@
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 
-extern "C" u32 func_080CF050(GameSceneMenuSpriteData const *);
+extern "C" u32 GetMenuHighlightSlot(GameSceneMenuSpriteData const *);
 
 void * operator new(unsigned long);
 void operator delete(void *);
@@ -1427,12 +1427,12 @@ void RucksackMenuCore::Run()
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
                 {
-                    if (!sprite.value->unk_84)
+                    if (!sprite.value->highlight_visible)
                         sprite.value->Show(cursor.value->selection, 0);
                     else
                     {
                         i32 selection = cursor.value->selection;
-                        if (selection == static_cast<i32>(func_080CF050(sprite.value)))
+                        if (selection == static_cast<i32>(GetMenuHighlightSlot(sprite.value)))
                         {
                             if (ExchangeHeldSlot(cursor.value->selection))
                             {
@@ -1443,12 +1443,12 @@ void RucksackMenuCore::Run()
                             else
                                 music.Start(0xC7);
                         }
-                        else if ((cursor.value->selection <= 8 && static_cast<i32>(func_080CF050(sprite.value)) > 8)
-                            || (cursor.value->selection > 8 && static_cast<i32>(func_080CF050(sprite.value)) <= 8))
+                        else if ((cursor.value->selection <= 8 && static_cast<i32>(GetMenuHighlightSlot(sprite.value)) > 8)
+                            || (cursor.value->selection > 8 && static_cast<i32>(GetMenuHighlightSlot(sprite.value)) <= 8))
                             music.Start(0xC7);
                         else
                         {
-                            if (MoveSlot(static_cast<i32>(func_080CF050(sprite.value)), cursor.value->selection))
+                            if (MoveSlot(static_cast<i32>(GetMenuHighlightSlot(sprite.value)), cursor.value->selection))
                             {
                                 music.Start(0xC5);
                                 UpdateDescription(cursor.value->selection);
@@ -1461,7 +1461,7 @@ void RucksackMenuCore::Run()
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
                 {
-                    if (sprite.value->unk_84)
+                    if (sprite.value->highlight_visible)
                         sprite.value->Hide();
                     else if (!blend.IsQueued())
                     {

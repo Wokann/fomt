@@ -120,9 +120,9 @@ struct GameSceneMenuSpriteData {
     GameSceneMenuResourceState sprite;
     ObjTileCollectionEntry state;
     ObjPaletteCollectionEntry resource;
-    u32 unk_7C;
-    u32 unk_80;
-    u8 unk_84;
+    u32 highlighted_slot;
+    u32 highlighted_page;
+    u8 highlight_visible;
     GameSceneMenuSpriteData(GameSceneMenuCorePrefix *);
     void Show(i32, u32);
     void Hide();

@@ -34,17 +34,17 @@ static inline bool FindInitialSpot(Field<43, 25> const & field, u8 footprint_wid
             x = static_cast<u32>(rand()) % 43;
             y = static_cast<u32>(rand()) % 25;
         }
-        if (field.PlotAt(x, y).method_0800A78C()) continue;
+        if (field.PlotAt(x, y).HasLargeObstacle()) continue;
         if (big) {
-            if (field.PlotAt(x + 1, y).method_0800A78C()) continue;
-            if (field.PlotAt(x, y + 1).method_0800A78C()) continue;
-            if (field.PlotAt(x + 1, y + 1).method_0800A78C()) continue;
+            if (field.PlotAt(x + 1, y).HasLargeObstacle()) continue;
+            if (field.PlotAt(x, y + 1).HasLargeObstacle()) continue;
+            if (field.PlotAt(x + 1, y + 1).HasLargeObstacle()) continue;
         }
-        if (field.PlotAt(x, y).GetUnk8() != 0) continue;
+        if (field.PlotAt(x, y).GetContentsStage() != 0) continue;
         if (big) {
-            if (field.PlotAt(x + 1, y).GetUnk8() != 0) continue;
-            if (field.PlotAt(x, y + 1).GetUnk8() != 0) continue;
-            if (field.PlotAt(x + 1, y + 1).GetUnk8() != 0) continue;
+            if (field.PlotAt(x + 1, y).GetContentsStage() != 0) continue;
+            if (field.PlotAt(x, y + 1).GetContentsStage() != 0) continue;
+            if (field.PlotAt(x + 1, y + 1).GetContentsStage() != 0) continue;
         }
         pos[0] = x;
         pos[1] = y;
@@ -56,11 +56,11 @@ static inline void PutInitialItem(Field<43, 25> & field, int id) {
     i32 pos[2];
     bool found = FindInitialSpot(field, id > 0x1A ? 2 : 1, pos);
     if (found) {
-        field.PlotAt(pos[0], pos[1]).method_0800A134(id, 8);
+        field.PlotAt(pos[0], pos[1]).SetContents(id, 8);
         if (id > 0x1A) {
-            field.PlotAt(pos[0] + 1, pos[1]).method_0800A134(id + 1, 8);
-            field.PlotAt(pos[0], pos[1] + 1).method_0800A134(id + 2, 8);
-            field.PlotAt(pos[0] + 1, pos[1] + 1).method_0800A134(id + 3, 8);
+            field.PlotAt(pos[0] + 1, pos[1]).SetContents(id + 1, 8);
+            field.PlotAt(pos[0], pos[1] + 1).SetContents(id + 2, 8);
+            field.PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, 8);
         }
     }
 }
@@ -422,7 +422,7 @@ asm_unified(
     ".Ljp_08011172:\n"
     "    adds r0, r4, #0\n"
     "    adds r1, r7, #0\n"
-    "    bl method_0800AB08__9FieldPlot6Season\n"
+    "    bl OnSeasonChange__9FieldPlot6Season\n"
     "    adds r4, #4\n"
     "    cmp r4, r5\n"
     "    blo .Ljp_08011172\n"

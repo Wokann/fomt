@@ -4,12 +4,12 @@
 #include "data/scripts/fomt_scripts.mary.h"
 
 FieldPlot::FieldPlot()
-    : unk_00_00(0), unk_00_02(0), unk_00_08(0), unk_00_0C(0), unk_00_11(method_0800A014())
+    : soil_state(0), contents_type(0), contents_stage(0), growth_days(0), obstacle_durability(GetInitialObstacleDurability())
 {
 }
 
-FieldPlot::FieldPlot(u32 arg_1, u32 arg_2, u32 arg_3)
-    : unk_00_00(arg_1), unk_00_02(arg_2), unk_00_08(arg_3), unk_00_0C(0), unk_00_11(method_0800A014())
+FieldPlot::FieldPlot(u32 soil, u32 type, u32 stage)
+    : soil_state(soil), contents_type(type), contents_stage(stage), growth_days(0), obstacle_durability(GetInitialObstacleDurability())
 {
 }
 
@@ -22,13 +22,13 @@ extern u8 SHOULD_BE(const) gFieldPlotWateredGroundTiles[];
 extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotEmptyOverlayTiles;
 extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotSeededOverlayTiles;
 
-u32 FieldPlot::method_0800A014() const
+u32 FieldPlot::GetInitialObstacleDurability() const
 {
     u32 result = 1;
 
-    if (GetUnk8() != 0)
+    if (GetContentsStage() != 0)
     {
-        switch (unk_00_02)
+        switch (contents_type)
         {
             case 0x1A:
                 result = 6;
@@ -62,7 +62,7 @@ u32 FieldPlot::method_0800A014() const
 
 bool FieldPlot::IsTerrainBlocking() const
 {
-    int val = unk_00_08;
+    int val = contents_stage;
 
     switch (val)
     {
@@ -77,7 +77,7 @@ bool FieldPlot::IsTerrainBlocking() const
         case 6:
         case 7:
         case 8:
-            if (unk_00_02 != 0x14)
+            if (contents_type != 0x14)
                 return true;
 
             return false;
@@ -88,7 +88,7 @@ bool FieldPlot::IsTerrainBlocking() const
 
 MaryScriptId FieldPlot::GetInteractionScriptId() const
 {
-    int val = unk_00_08;
+    int val = contents_stage;
 
     switch (val)
     {
@@ -103,7 +103,7 @@ MaryScriptId FieldPlot::GetInteractionScriptId() const
             return EventScript_None;
 
         case 8:
-            switch (unk_00_02)
+            switch (contents_type)
             {
                 case 0x1B:
                 case 0x1C:
@@ -130,37 +130,37 @@ MaryScriptId FieldPlot::GetInteractionScriptId() const
     return EventScript_None;
 }
 
-void FieldPlot::method_0800A120(int arg_1)
+void FieldPlot::SetSoilState(int soil)
 {
-    unk_00_00 = arg_1;
+    soil_state = soil;
 }
 
-void FieldPlot::method_0800A134(int id, int arg_2)
+void FieldPlot::SetContents(int type, int stage)
 {
-    unk_00_02 = id;
-    unk_00_08 = arg_2;
-    unk_00_11 = method_0800A014();
+    contents_type = type;
+    contents_stage = stage;
+    obstacle_durability = GetInitialObstacleDurability();
 
-    if (arg_2 == 8 && GetUnk0() != 3)
+    if (stage == 8 && GetSoilState() != 3)
     {
-        unk_00_00 = 0;
+        soil_state = 0;
     }
 }
 
 asm(".align 2, 0");
 
-u32 FieldPlot::method_0800A190(bool arg_1)
+u32 FieldPlot::TillSoil(bool sunny)
 {
     u32 result = 0;
 
-    u32 u0 = GetUnk0();
+    u32 soil = GetSoilState();
 
-    if (u0 == 0)
+    if (soil == 0)
     {
-        if (GetUnk8() == 0)
+        if (GetContentsStage() == 0)
         {
-            unk_00_00 = arg_1 ? 1 : 2;
-            unk_00_08 = 0;
+            soil_state = sunny ? 1 : 2;
+            contents_stage = 0;
             result = 1;
         }
 
@@ -182,18 +182,18 @@ u32 FieldPlot::method_0800A190(bool arg_1)
             }
         }
     }
-    else if (u0 == 1 || u0 == 2)
+    else if (soil == 1 || soil == 2)
     {
-        switch (GetUnk8())
+        switch (GetContentsStage())
         {
             case 1:
-                unk_00_08 = 0;
+                contents_stage = 0;
                 result = 1;
                 break;
 
             case 7:
-                unk_00_00 = arg_1 ? 1 : 2;
-                unk_00_08 = 0;
+                soil_state = sunny ? 1 : 2;
+                contents_stage = 0;
                 result = 1;
                 break;
 
@@ -206,165 +206,165 @@ u32 FieldPlot::method_0800A190(bool arg_1)
     return result;
 }
 
-u32 FieldPlot::method_0800A238(int arg_1)
+u32 FieldPlot::HitWithHammer(int power)
 {
-    if (GetUnk8() == 0)
+    if (GetContentsStage() == 0)
     {
-        u32 u0 = GetUnk0();
+        u32 soil = GetSoilState();
 
-        if (u0 == 1 || u0 == 2)
-            unk_00_00 = 0;
+        if (soil == 1 || soil == 2)
+            soil_state = 0;
 
         return 1;
     }
 
-    int r1, r4;
+    int required_power, break_result;
 
-    switch (unk_00_02)
+    switch (contents_type)
     {
         default:
             return 0;
 
         case 0x16:
-            r1 = 0;
-            r4 = 3;
+            required_power = 0;
+            break_result = 3;
             break;
 
         case 0x18:
-            r1 = 0;
-            r4 = 5;
+            required_power = 0;
+            break_result = 5;
             break;
 
         case 0x19:
-            r1 = 0;
-            r4 = 6;
+            required_power = 0;
+            break_result = 6;
             break;
 
         case 0x1A:
-            r1 = 3;
-            r4 = 4;
+            required_power = 3;
+            break_result = 4;
             break;
 
         case 0x1F:
         case 0x20:
         case 0x21:
         case 0x22:
-            r1 = 1;
-            r4 = 7;
+            required_power = 1;
+            break_result = 7;
             break;
 
         case 0x23:
         case 0x24:
         case 0x25:
         case 0x26:
-            r1 = 2;
-            r4 = 8;
+            required_power = 2;
+            break_result = 8;
             break;
     }
 
     // note: inline?
-    if (arg_1 - r1 > 0)
+    if (power - required_power > 0)
     {
-        arg_1 = arg_1 - r1;
+        power = power - required_power;
 
-        if (arg_1 >= GetUnk11())
+        if (power >= GetObstacleDurability())
         {
-            unk_00_11 = 0;
-            unk_00_08 = 0;
+            obstacle_durability = 0;
+            contents_stage = 0;
 
-            if (GetUnk0() != 3)
-                unk_00_00 = 0;
+            if (GetSoilState() != 3)
+                soil_state = 0;
 
-            return r4;
+            return break_result;
         }
         else
         {
-            unk_00_11 -= arg_1;
+            obstacle_durability -= power;
         }
     }
 
     return 2;
 }
 
-u32 FieldPlot::method_0800A33C(int arg_1)
+u32 FieldPlot::HitWithAxe(int power)
 {
-    if (GetUnk8() == 0)
+    if (GetContentsStage() == 0)
         return 0;
 
-    int r1, r5;
+    int required_power, break_result;
 
-    switch (GetUnk2())
+    switch (GetContentsType())
     {
         default:
             return 0;
 
         case 0x17:
-            r1 = 0;
-            r5 = 1;
+            required_power = 0;
+            break_result = 1;
             break;
 
         case 0x1B:
         case 0x1C:
         case 0x1D:
         case 0x1E:
-            r1 = 1;
-            r5 = 2;
+            required_power = 1;
+            break_result = 2;
             break;
     }
 
     // note: inline?
-    if (arg_1 - r1 > 0)
+    if (power - required_power > 0)
     {
-        arg_1 = arg_1 - r1;
+        power = power - required_power;
 
-        if (arg_1 >= GetUnk11())
+        if (power >= GetObstacleDurability())
         {
-            unk_00_11 = 0;
-            unk_00_08 = 0;
+            obstacle_durability = 0;
+            contents_stage = 0;
 
-            if (GetUnk0() != 3)
-                unk_00_00 = 0;
+            if (GetSoilState() != 3)
+                soil_state = 0;
 
-            return r5;
+            return break_result;
         }
         else
         {
-            unk_00_11 -= arg_1;
+            obstacle_durability -= power;
         }
     }
 
     return 3;
 }
 
-u32 FieldPlot::method_0800A3C8()
+u32 FieldPlot::CutWithSickle()
 {
-    if (static_cast<int>(unk_00_08) != 0)
+    if (static_cast<int>(contents_stage) != 0)
     {
-        if (GetUnk2() == 0x14)
+        if (GetContentsType() == 0x14)
         {
-            if (static_cast<int>(unk_00_08) == 5)
+            if (static_cast<int>(contents_stage) == 5)
             {
-                unk_00_08 = 7;
-                unk_00_0C = 0;
+                contents_stage = 7;
+                growth_days = 0;
                 return 1;
             }
         }
-        else if (GetUnk2() != 0x15)
+        else if (GetContentsType() != 0x15)
         {
-            u32 u0 = GetUnk0();
+            u32 soil = GetSoilState();
 
-            if (u0 == 1 || u0 == 2)
+            if (soil == 1 || soil == 2)
             {
-                if (static_cast<int>(unk_00_08) == 6 || static_cast<int>(unk_00_08) == 2 || static_cast<int>(unk_00_08) == 3 || static_cast<int>(unk_00_08) == 4 || static_cast<int>(unk_00_08) == 5)
+                if (static_cast<int>(contents_stage) == 6 || static_cast<int>(contents_stage) == 2 || static_cast<int>(contents_stage) == 3 || static_cast<int>(contents_stage) == 4 || static_cast<int>(contents_stage) == 5)
                 {
-                    unk_00_08 = 0;
+                    contents_stage = 0;
                     return 2;
                 }
             }
         }
         else
         {
-            unk_00_08 = 0;
+            contents_stage = 0;
             return 2;
         }
     }
@@ -372,94 +372,94 @@ u32 FieldPlot::method_0800A3C8()
     return 0;
 }
 
-u32 FieldPlot::method_0800A438()
+u32 FieldPlot::WaterSoil()
 {
-    if (GetUnk0() == 1)
+    if (GetSoilState() == 1)
     {
-        unk_00_00 = 2;
+        soil_state = 2;
         return 1;
     }
 
     return 0;
 }
 
-void FieldPlot::method_0800A460(int arg_1)
+void FieldPlot::PlantSeeds(int type)
 {
-    u32 u0 = GetUnk0();
+    u32 soil = GetSoilState();
 
-    if (u0 == 1 || u0 == 2)
+    if (soil == 1 || soil == 2)
     {
-        if (GetUnk8() == 0)
+        if (GetContentsStage() == 0)
         {
-            unk_00_08 = 1;
-            unk_00_02 = arg_1;
-            unk_00_0C = 0;
+            contents_stage = 1;
+            contents_type = type;
+            growth_days = 0;
         }
     }
 }
 
-RucksackItem FieldPlot::method_0800A4A4()
+RucksackItem FieldPlot::PickUpContents()
 {
-    switch (GetUnk8())
+    switch (GetContentsStage())
     {
         case 5:
-            switch (GetUnk2())
+            switch (GetContentsType())
             {
                 case 0x2:
-                    unk_00_08 = 2;
-                    unk_00_0C = 4;
+                    contents_stage = 2;
+                    growth_days = 4;
                     break;
 
                 case 0x3:
-                    unk_00_08 = 3;
-                    unk_00_0C = 6;
+                    contents_stage = 3;
+                    growth_days = 6;
                     break;
 
                 case 0x5:
-                    unk_00_08 = 4;
-                    unk_00_0C = 6;
+                    contents_stage = 4;
+                    growth_days = 6;
                     break;
 
                 case 0x6:
-                    unk_00_08 = 4;
-                    unk_00_0C = 11;
+                    contents_stage = 4;
+                    growth_days = 11;
                     break;
 
                 case 0x9:
-                    unk_00_08 = 4;
-                    unk_00_0C = 15;
+                    contents_stage = 4;
+                    growth_days = 15;
                     break;
 
                 case 0xA:
-                    unk_00_08 = 3;
-                    unk_00_0C = 6;
+                    contents_stage = 3;
+                    growth_days = 6;
                     break;
 
                 case 0xC:
-                    unk_00_08 = 2;
-                    unk_00_0C = 3;
+                    contents_stage = 2;
+                    growth_days = 3;
                     break;
 
                 case 0xE:
-                    unk_00_08 = 4;
-                    unk_00_0C = 5;
+                    contents_stage = 4;
+                    growth_days = 5;
                     break;
 
                 case 0x14:
                     return RucksackItem();
 
                 default:
-                    unk_00_08 = 0;
-                    unk_00_0C = 0;
+                    contents_stage = 0;
+                    growth_days = 0;
                     break;
             }
 
             break;
 
         case 8:
-            if (gFieldPlotTypeDefinitions[unk_00_02].result_item_id != 0xFF)
+            if (gFieldPlotTypeDefinitions[contents_type].result_item_id != 0xFF)
             {
-                unk_00_08 = 0;
+                contents_stage = 0;
             }
 
             break;
@@ -468,20 +468,20 @@ RucksackItem FieldPlot::method_0800A4A4()
             return RucksackItem();
     }
 
-    fu16 id = gFieldPlotTypeDefinitions[GetUnk2()].result_item_id;
+    fu16 id = gFieldPlotTypeDefinitions[GetContentsType()].result_item_id;
 
     if (id == 0xFF)
         return RucksackItem();
 
-    if (GetUnk2() < 0xF)
+    if (GetContentsType() < 0xF)
         return RucksackItem(Food(id));
     else
         return RucksackItem(Article(id));
 }
 
-bool FieldPlot::method_0800A6C8(Article const & article) const
+bool FieldPlot::CanPlaceArticle(Article const & article) const
 {
-    if (GetUnk8() == 0)
+    if (GetContentsStage() == 0)
     {
         switch (article.GetId())
         {
@@ -496,46 +496,46 @@ bool FieldPlot::method_0800A6C8(Article const & article) const
     return false;
 }
 
-void FieldPlot::method_0800A6F4(Article const & article)
+void FieldPlot::PlaceArticle(Article const & article)
 {
-    if (method_0800A6C8(article))
+    if (CanPlaceArticle(article))
     {
         switch (article.GetId())
         {
             case ITEM_ARTICLE_STONES:
-                unk_00_02 = 0x16;
+                contents_type = 0x16;
                 break;
 
             case ITEM_ARTICLE_LUMBER:
-                unk_00_02 = 0x18;
+                contents_type = 0x18;
                 break;
 
             case ITEM_ARTICLE_GOLDEN_LUMBER:
-                unk_00_02 = 0x1A;
+                contents_type = 0x1A;
                 break;
 
             case ITEM_ARTICLE_BRANCHES:
-                unk_00_02 = 0x17;
+                contents_type = 0x17;
                 break;
 
             default:
                 return;
         }
 
-        unk_00_08 = 8;
+        contents_stage = 8;
 
-        if (GetUnk0() != 3)
-            unk_00_00 = 0;
+        if (GetSoilState() != 3)
+            soil_state = 0;
 
-        unk_00_11 = method_0800A014();
+        obstacle_durability = GetInitialObstacleDurability();
     }
 }
 
-bool FieldPlot::method_0800A78C() const
+bool FieldPlot::HasLargeObstacle() const
 {
-    if (GetUnk8() != 0)
+    if (GetContentsStage() != 0)
     {
-        switch (GetUnk2())
+        switch (GetContentsType())
         {
             case 0x1B:
             case 0x1C:
@@ -563,9 +563,9 @@ asm(".align 2, 0");
 
 void FieldPlot::DayUpdate(int weather, GameDate const & date)
 {
-    if (GetUnk8() == 1)
+    if (GetContentsStage() == 1)
     {
-        switch (GetUnk2())
+        switch (GetContentsType())
         {
             case 0x00:
             case 0x01:
@@ -575,7 +575,7 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             case 0x0F:
             case 0x13:
                 if (date.season != 0)
-                    unk_00_08 = 0;
+                    contents_stage = 0;
 
                 break;
 
@@ -586,7 +586,7 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             case 0x09:
             case 0x10:
                 if (date.season != 1)
-                    unk_00_08 = 0;
+                    contents_stage = 0;
 
                 break;
 
@@ -598,15 +598,15 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             case 0x11:
             case 0x12:
                 if (date.season != 2)
-                    unk_00_08 = 0;
+                    contents_stage = 0;
 
                 break;
         }
     }
 
-    if (GetUnk8() != 0)
+    if (GetContentsStage() != 0)
     {
-        switch (GetUnk2())
+        switch (GetContentsType())
         {
             case 0x00:
             case 0x01:
@@ -628,21 +628,21 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             case 0x0E:
             case 0x11:
             case 0x12:
-                switch (GetUnk8())
+                switch (GetContentsStage())
                 {
                     case 4:
                     case 3:
                     case 2:
                     case 1:
-                        if (GetUnk0() == 2)
+                        if (GetSoilState() == 2)
                         {
-                            unk_00_0C = unk_00_0C + 1;
+                            growth_days = growth_days + 1;
 
-                            int r3 = GetUnk8();
+                            int r3 = GetContentsStage();
 
-                            if (r3 != gFieldPlotGrowthStageTransitions[unk_00_02][unk_00_0C])
+                            if (r3 != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
                             {
-                                unk_00_08 = gFieldPlotGrowthStageTransitions[unk_00_02][unk_00_0C];
+                                contents_stage = gFieldPlotGrowthStageTransitions[contents_type][growth_days];
                             }
                         }
 
@@ -656,21 +656,21 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
 
             case 0x14:
 #if defined(REGION_JP) && !defined(BUGFIX)
-                if (GetUnk8() != 5)
+                if (GetContentsStage() != 5)
 #elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                if (date.season != 3 && GetUnk8() != 5)
+                if (date.season != 3 && GetContentsStage() != 5)
 #endif
                 {
-                    unk_00_0C = unk_00_0C + 1;
+                    growth_days = growth_days + 1;
 
-                    int r3 = GetUnk8();
+                    int r3 = GetContentsStage();
 
                     if (r3 == 7)
                         r3 = 1;
 
-                    if (r3 != gFieldPlotGrowthStageTransitions[unk_00_02][unk_00_0C])
+                    if (r3 != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
                     {
-                        unk_00_08 = gFieldPlotGrowthStageTransitions[unk_00_02][unk_00_0C];
+                        contents_stage = gFieldPlotGrowthStageTransitions[contents_type][growth_days];
                     }
                 }
 
@@ -698,9 +698,9 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
         }
     }
 
-    if (GetUnk0() == 2)
+    if (GetSoilState() == 2)
     {
-        unk_00_00 = 1;
+        soil_state = 1;
     }
 
     FieldPlotWeatherRule const * weather_rule;
@@ -714,82 +714,82 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             weather_rule = &gFieldPlotOrdinaryWeatherRules[date.season][weather == 0];
             break;
 
-        case 3:
-            weather_rule = &gFieldPlotSpecialWeatherRule3;
+        case WEATHER_TYPHOON:
+            weather_rule = &gFieldPlotTyphoonRules;
             break;
 
-        case 4:
-            weather_rule = &gFieldPlotSpecialWeatherRule4;
+        case WEATHER_SNOWSTORM:
+            weather_rule = &gFieldPlotSnowstormRules;
             break;
     }
 
-    if (GetUnk8() != 0)
+    if (GetContentsStage() != 0)
     {
-        if (GetUnk8() == 1)
+        if (GetContentsStage() == 1)
         {
             u32 r1 = (rand() >> 3) & 0xFF;
 
-            if (r1 < weather_rule->bytes[7])
-                unk_00_08 = 0;
+            if (r1 < weather_rule->seed_loss_weight)
+                contents_stage = 0;
         }
-        else if (GetUnk2() == 0x18)
+        else if (GetContentsType() == 0x18)
         {
             u32 r1 = (rand() >> 3) & 0xFF;
 
-            if (r1 < weather_rule->bytes[0])
-                method_0800A134(0x19, 8);
+            if (r1 < weather_rule->lumber_decay_weight)
+                SetContents(0x19, 8);
         }
     }
-    else if (GetUnk0() == 0 || GetUnk0() == 3)
+    else if (GetSoilState() == 0 || GetSoilState() == 3)
     {
         int r1 = (rand() >> 3) & 0xFF;
 
-        if (r1 < weather_rule->bytes[4])
-            method_0800A134(0x15, 8);
-        else if (r1 < weather_rule->bytes[5] + weather_rule->bytes[4])
-            method_0800A134(0x16, 8);
-        else if (r1 < weather_rule->bytes[6] + weather_rule->bytes[5] + weather_rule->bytes[4])
-            method_0800A134(0x17, 8);
+        if (r1 < weather_rule->bare_soil_weed_weight)
+            SetContents(0x15, 8);
+        else if (r1 < weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
+            SetContents(0x16, 8);
+        else if (r1 < weather_rule->bare_soil_branch_weight + weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
+            SetContents(0x17, 8);
     }
-    else if (GetUnk0() == 1)
+    else if (GetSoilState() == 1)
     {
         int r1 = (rand() >> 3) & 0xFF;
 
-        if (r1 < weather_rule->bytes[1])
-            method_0800A120(0);
-        else if (r1 < weather_rule->bytes[2] + weather_rule->bytes[1])
-            method_0800A134(0x15, 8);
-        else if (r1 < weather_rule->bytes[3] + weather_rule->bytes[2] + weather_rule->bytes[1])
-            method_0800A134(0x16, 8);
+        if (r1 < weather_rule->tilled_soil_revert_weight)
+            SetSoilState(0);
+        else if (r1 < weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
+            SetContents(0x15, 8);
+        else if (r1 < weather_rule->tilled_soil_stone_weight + weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
+            SetContents(0x16, 8);
     }
 
     if (weather == 0)
     {
-        if (GetUnk0() == 2)
-            method_0800A120(1);
+        if (GetSoilState() == 2)
+            SetSoilState(1);
     }
     else
     {
-        if (GetUnk0() == 1)
-            method_0800A120(2);
+        if (GetSoilState() == 1)
+            SetSoilState(2);
     }
 }
 
-void FieldPlot::method_0800AB08(Season season)
+void FieldPlot::OnSeasonChange(Season season)
 {
     switch (season)
     {
         case 0:
-            method_0800A120(0);
+            SetSoilState(0);
 
-            if (GetUnk8() != 0)
+            if (GetContentsStage() != 0)
             {
-                switch (unk_00_02)
+                switch (contents_type)
                 {
                     case 0x14:
-                        unk_00_08 = 7;
-                        unk_00_00 = 1;
-                        unk_00_0C = 0;
+                        contents_stage = 7;
+                        soil_state = 1;
+                        growth_days = 0;
                         break;
 
                     case 0x00:
@@ -813,7 +813,7 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x12:
                     case 0x13:
                     case 0x15:
-                        unk_00_08 = 0;
+                        contents_stage = 0;
                         break;
 
                     case 0x16:
@@ -837,20 +837,20 @@ void FieldPlot::method_0800AB08(Season season)
                 }
             }
 
-            if (unk_00_00 == 0 && unk_00_08 == 0)
+            if (soil_state == 0 && contents_stage == 0)
             {
                 u32 r0 = (rand() >> 3) & 0xFF;
 
                 if (r0 < 10)
-                    method_0800A134(0x15, 8);
+                    SetContents(0x15, 8);
             }
 
             break;
 
         case 1:
-            if (GetUnk8() != 0)
+            if (GetContentsStage() != 0)
             {
-                switch (unk_00_02)
+                switch (contents_type)
                 {
                     case 0x00:
                     case 0x01:
@@ -859,12 +859,12 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x04:
                     case 0x0F:
                     case 0x13:
-                        if (GetUnk8() == 1)
-                            unk_00_08 = 0;
+                        if (GetContentsStage() == 1)
+                            contents_stage = 0;
                         else
-                            unk_00_08 = 6;
+                            contents_stage = 6;
 
-                        unk_00_00 = 1;
+                        soil_state = 1;
 
                         break;
 
@@ -881,8 +881,8 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x10:
                     case 0x11:
                     case 0x12:
-                        unk_00_08 = 0;
-                        unk_00_00 = 1;
+                        contents_stage = 0;
+                        soil_state = 1;
                         break;
 
                     case 0x14:
@@ -911,9 +911,9 @@ void FieldPlot::method_0800AB08(Season season)
             break;
 
         case 2:
-            if (GetUnk8() != 0)
+            if (GetContentsStage() != 0)
             {
-                switch (unk_00_02)
+                switch (contents_type)
                 {
                     case 0x05:
                     case 0x06:
@@ -921,12 +921,12 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x08:
                     case 0x09:
                     case 0x10:
-                        if (GetUnk8() == 1)
-                            unk_00_08 = 0;
+                        if (GetContentsStage() == 1)
+                            contents_stage = 0;
                         else
-                            unk_00_08 = 6;
+                            contents_stage = 6;
 
-                        unk_00_00 = 1;
+                        soil_state = 1;
                         break;
 
                     case 0x00:
@@ -943,8 +943,8 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x11:
                     case 0x12:
                     case 0x13:
-                        unk_00_08 = 0;
-                        unk_00_00 = 1;
+                        contents_stage = 0;
+                        soil_state = 1;
                         break;
 
                     case 0x14:
@@ -973,28 +973,28 @@ void FieldPlot::method_0800AB08(Season season)
             break;
 
         case 3:
-            unk_00_00 = 3;
+            soil_state = 3;
 
-            if (GetUnk8() != 0)
+            if (GetContentsStage() != 0)
             {
-                switch (unk_00_02)
+                switch (contents_type)
                 {
                     case 0x14:
 #if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        unk_00_08 = 7;
-                        unk_00_0C = 0;
+                        contents_stage = 7;
+                        growth_days = 0;
 #endif
                         break;
 
-                        if (GetUnk8() != 1)
+                        if (GetContentsStage() != 1)
                         {
-                            unk_00_08 = 6;
-                            unk_00_00 = 1;
+                            contents_stage = 6;
+                            soil_state = 1;
                         }
                         else
                         {
-                            unk_00_08 = 0;
-                            unk_00_00 = 1;
+                            contents_stage = 0;
+                            soil_state = 1;
                         }
 
                         break;
@@ -1020,7 +1020,7 @@ void FieldPlot::method_0800AB08(Season season)
                     case 0x12:
                     case 0x13:
                     case 0x15:
-                        unk_00_08 = 0;
+                        contents_stage = 0;
                         break;
 
                     case 0x16:
@@ -1048,9 +1048,9 @@ void FieldPlot::method_0800AB08(Season season)
     }
 }
 
-void const * FieldPlot::method_0800AF20() const
+void const * FieldPlot::GetGroundTiles() const
 {
-    switch (GetUnk0_2())
+    switch (GetSoilStateBits())
     {
         case 0:
             return gFieldPlotUntilledGroundTiles;
@@ -1071,90 +1071,90 @@ void const * FieldPlot::method_0800AF20() const
 
 asm(".align 2, 0");
 
-FieldPlotRenderData const * FieldPlot::method_0800AF5C(FieldPlot const * arg_1, FieldPlot const * arg_2) const
+FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, FieldPlot const * above) const
 {
-    FieldPlotRenderData const * ip = gFieldPlotTypeDefinitions[GetUnk2()].render_variants;
-    fu8 r4 = UINT8_MAX;
+    FieldPlotRenderData const * variants = gFieldPlotTypeDefinitions[GetContentsType()].render_variants;
+    fu8 variant_index = UINT8_MAX;
 
-    if (static_cast<int>(unk_00_08) == 0)
+    if (static_cast<int>(contents_stage) == 0)
         return &gFieldPlotEmptyOverlayTiles;
 
-    if (static_cast<int>(unk_00_08) == 1)
+    if (static_cast<int>(contents_stage) == 1)
         return &gFieldPlotSeededOverlayTiles;
 
-    if (GetUnk2() != 0x14)
+    if (GetContentsType() != 0x14)
     {
-        switch (static_cast<int>(unk_00_08))
+        switch (static_cast<int>(contents_stage))
         {
             case 2:
-                r4 = gFieldPlotTypeDefinitions[GetUnk2()].state_2_variant_index;
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_2_variant_index;
                 break;
 
             case 3:
-                r4 = gFieldPlotTypeDefinitions[GetUnk2()].state_3_variant_index;
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_3_variant_index;
                 break;
 
             case 4:
-                r4 = gFieldPlotTypeDefinitions[GetUnk2()].state_4_variant_index;
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_4_variant_index;
                 break;
 
             case 5:
-                r4 = gFieldPlotTypeDefinitions[GetUnk2()].state_5_variant_index;
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_5_variant_index;
                 break;
 
             case 6:
-                r4 = gFieldPlotTypeDefinitions[GetUnk2()].state_6_variant_index;
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_6_variant_index;
                 break;
 
             case 8:
-                if (GetUnk0() != 3)
-                    r4 = 0;
+                if (GetSoilState() != 3)
+                    variant_index = 0;
                 else
-                    r4 = 1;
+                    variant_index = 1;
 
                 break;
         }
     }
-    else if (static_cast<int>(unk_00_08) == 0x07)
+    else if (static_cast<int>(contents_stage) == 0x07)
     {
-        r4 = 0x0C;
+        variant_index = 0x0C;
     }
     else
     {
-        switch (static_cast<int>(unk_00_08))
+        switch (static_cast<int>(contents_stage))
         {
             case 0x03:
-                r4 = 0;
+                variant_index = 0;
                 break;
 
             case 0x04:
-                r4 = 4;
+                variant_index = 4;
                 break;
 
             case 0x05:
-                r4 = 8;
+                variant_index = 8;
                 break;
         }
 
-        if ((arg_1 == nullptr || arg_1->GetUnk2() != 0x14 || static_cast<int>(arg_1->unk_00_08) == 7 || static_cast<int>(arg_1->unk_00_08) < static_cast<int>(unk_00_08)))
+        if ((below == nullptr || below->GetContentsType() != 0x14 || static_cast<int>(below->contents_stage) == 7 || static_cast<int>(below->contents_stage) < static_cast<int>(contents_stage)))
         {
-            if (!(arg_2 == nullptr || arg_2->GetUnk2() != 0x14 || static_cast<int>(arg_2->unk_00_08) == 7 || static_cast<int>(arg_2->unk_00_08) < static_cast<int>(unk_00_08)))
+            if (!(above == nullptr || above->GetContentsType() != 0x14 || static_cast<int>(above->contents_stage) == 7 || static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage)))
             {
-                r4 = r4 + 1;
+                variant_index = variant_index + 1;
             }
         }
         else
         {
-            if (arg_2 == nullptr || arg_2->GetUnk2() != 0x14 || static_cast<int>(arg_2->unk_00_08) == 7 || static_cast<int>(arg_2->unk_00_08) < static_cast<int>(unk_00_08))
+            if (above == nullptr || above->GetContentsType() != 0x14 || static_cast<int>(above->contents_stage) == 7 || static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage))
             {
-                r4 = r4 + 2;
+                variant_index = variant_index + 2;
             }
             else
             {
-                r4 = r4 + 3;
+                variant_index = variant_index + 3;
             }
         }
     }
 
-    return ip + r4;
+    return variants + variant_index;
 }

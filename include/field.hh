@@ -18,47 +18,44 @@ struct FieldPlotRenderData
 struct FieldPlot
 {
     FieldPlot();
-    FieldPlot(u32 arg_1, u32 arg_2, u32 arg_3);
+    FieldPlot(u32 soil, u32 type, u32 stage);
 
-    int GetUnk0() const { return unk_00_00; }
+    int GetSoilState() const { return soil_state; }
 
-    // this sucks
-    fu16 GetUnk0_2() const { return unk_00_00; }
+    fu16 GetSoilStateBits() const { return soil_state; }
 
-    int GetUnk2() const { return unk_00_02; }
+    int GetContentsType() const { return contents_type; }
 
-    u8 GetUnk8() const { return unk_00_08; }
+    u8 GetContentsStage() const { return contents_stage; }
 
-    u32 GetUnk11() const { return unk_00_11; }
+    u32 GetObstacleDurability() const { return obstacle_durability; }
 
-    u32 method_0800A014() const;
+    u32 GetInitialObstacleDurability() const;
     bool IsTerrainBlocking() const;
     MaryScriptId GetInteractionScriptId() const;
-    void method_0800A120(int arg_1);
-    void method_0800A134(int id, int arg_2);
-    u32 method_0800A190(bool arg_1);
-    u32 method_0800A238(int arg_1);
-    u32 method_0800A33C(int arg_1);
-    u32 method_0800A3C8();
-    u32 method_0800A438();
-    void method_0800A460(int arg_1);
-    RucksackItem method_0800A4A4();
-    bool method_0800A6C8(Article const & article) const;
-    void method_0800A6F4(Article const & article);
-    bool method_0800A78C() const;
+    void SetSoilState(int soil);
+    void SetContents(int type, int stage);
+    u32 TillSoil(bool sunny);
+    u32 HitWithHammer(int power);
+    u32 HitWithAxe(int power);
+    u32 CutWithSickle();
+    u32 WaterSoil();
+    void PlantSeeds(int type);
+    RucksackItem PickUpContents();
+    bool CanPlaceArticle(Article const & article) const;
+    void PlaceArticle(Article const & article);
+    bool HasLargeObstacle() const;
 
-    // NOTE: unsure if this is actually weather
     void DayUpdate(int weather, GameDate const & date);
-    void method_0800AB08(Season season);
-    void const * method_0800AF20() const;
-    FieldPlotRenderData const * method_0800AF5C(FieldPlot const * arg_1, FieldPlot const * arg_2) const;
+    void OnSeasonChange(Season season);
+    void const * GetGroundTiles() const;
+    FieldPlotRenderData const * GetOverlayTiles(FieldPlot const * below, FieldPlot const * above) const;
 
-    // typing on these is shaky
-    /* bit 00 */ u32 unk_00_00 : 2;
-    /* bit 02 */ u32 unk_00_02 : 6;
-    /* bit 08 */ u32 unk_00_08 : 4;
-    /* bit 0C */ u16 unk_00_0C : 5;
-    /* bit 11 */ u16 unk_00_11 : 3;
+    /* bit 00 */ u32 soil_state : 2;
+    /* bit 02 */ u32 contents_type : 6;
+    /* bit 08 */ u32 contents_stage : 4;
+    /* bit 0C */ u16 growth_days : 5;
+    /* bit 11 */ u16 obstacle_durability : 3;
 };
 
 template <u32 Width, u32 Height>
@@ -91,10 +88,10 @@ struct Field
         FieldPlot const & plot = PlotAt(x, y);
         FieldPlot const * below = TryPlotAt(x, y + 1);
         FieldPlot const * above = TryPlotAt(x, y - 1);
-        return plot.method_0800AF5C(below, above);
+        return plot.GetOverlayTiles(below, above);
     }
 
-    bool FindRandomSpotFor(int id, i32 (&out_pos)[2]) const
+    bool FindRandomDebrisSpot(int id, i32 (&out_pos)[2]) const
     {
         bool big = id > 0x1A;
 
@@ -113,18 +110,18 @@ struct Field
                 y = rand() % Height;
             }
 
-            if (PlotAt(x, y).method_0800A78C())
+            if (PlotAt(x, y).HasLargeObstacle())
                 continue;
 
             if (big)
             {
-                if (PlotAt(x + 1, y + 0).method_0800A78C())
+                if (PlotAt(x + 1, y + 0).HasLargeObstacle())
                     continue;
 
-                if (PlotAt(x + 0, y + 1).method_0800A78C())
+                if (PlotAt(x + 0, y + 1).HasLargeObstacle())
                     continue;
 
-                if (PlotAt(x + 1, y + 1).method_0800A78C())
+                if (PlotAt(x + 1, y + 1).HasLargeObstacle())
                     continue;
             }
 
@@ -137,27 +134,26 @@ struct Field
         return false;
     }
 
-    void PutAtRandom(int id)
+    void ScatterDebris(int id)
     {
         i32 pos[2];
 
-        if (FindRandomSpotFor(id, pos))
+        if (FindRandomDebrisSpot(id, pos))
         {
             bool big = id > 0x1A;
 
-            PlotAt(pos[0] + 0, pos[1] + 0).method_0800A134(id + 0, 8);
+            PlotAt(pos[0] + 0, pos[1] + 0).SetContents(id + 0, 8);
 
             if (big)
             {
-                PlotAt(pos[0] + 1, pos[1] + 0).method_0800A134(id + 1, 8);
-                PlotAt(pos[0] + 0, pos[1] + 1).method_0800A134(id + 2, 8);
-                PlotAt(pos[0] + 1, pos[1] + 1).method_0800A134(id + 3, 8);
+                PlotAt(pos[0] + 1, pos[1] + 0).SetContents(id + 1, 8);
+                PlotAt(pos[0] + 0, pos[1] + 1).SetContents(id + 2, 8);
+                PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, 8);
             }
         }
     }
 
-    // TODO: name
-    static int RandThing()
+    static int ChooseStormDebrisType()
     {
         if ((rand() & 1) != 0)
             return 0x1F;
@@ -172,15 +168,15 @@ struct Field
             it->DayUpdate(weather, date);
         }
 
-        if (weather == 3 || weather == 4)
+        if (weather == WEATHER_TYPHOON || weather == WEATHER_SNOWSTORM)
         {
             int id;
 
-            id = RandThing();
-            PutAtRandom(id);
+            id = ChooseStormDebrisType();
+            ScatterDebris(id);
 
-            id = RandThing();
-            PutAtRandom(id);
+            id = ChooseStormDebrisType();
+            ScatterDebris(id);
         }
     }
 

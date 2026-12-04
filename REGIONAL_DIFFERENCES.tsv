@@ -138,8 +138,8 @@
 具名原生函数	src/farming_tutorial.o::Run__20FarmingTutorialScene	JP / US=EU=DE	2144	2164	2164	2164
 具名原生函数	src/farming_tutorial_map.o::LoadTimeOfDayPalette__18FarmingTutorialMapiUi	JP / US=EU=DE	80	80	80	80
 具名原生函数	src/field.o::DayUpdate__9FieldPlotiRC8GameDate	JP / US=EU=DE	844	856	856	856
-具名原生函数	src/field.o::method_0800AB08__9FieldPlot6Season	JP / US=EU=DE	1020	1048	1048	1048
-具名原生函数	src/field.o::method_0800AF5C__C9FieldPlotPC9FieldPlotT1	JP / US=EU=DE	382	382	382	382
+具名原生函数	src/field.o::OnSeasonChange__9FieldPlot6Season	JP / US=EU=DE	1020	1048	1048	1048
+具名原生函数	src/field.o::GetOverlayTiles__C9FieldPlotPC9FieldPlotT1	JP / US=EU=DE	382	382	382	382
 具名原生函数	src/font.o::DrawCharacterGlyph	JP / US=EU=DE	200	404	404	404
 具名原生函数	src/font_decimal.o::DrawDecimalTo1x2Tilemap	US=EU=DE / 缺 JP	—	66	66	66
 具名原生函数	src/font_decimal.o::Run__29FontTilemapTallDecimalCommand	US=EU=DE / 缺 JP	—	32	32	32

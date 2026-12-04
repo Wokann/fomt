@@ -57,7 +57,7 @@ static inline HardwareMusicPlayerSlot * FindWorldExitSoundPlayer(GameSceneSongPl
 
 EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
 {
-    switch (plot.GetUnk2()) {
+    switch (plot.GetContentsType()) {
     case 0x1B:
     case 0x1F:
     case 0x23:
@@ -80,7 +80,7 @@ EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
 
 EC u32 func_0801746C(FieldPlot const & plot)
 {
-    switch (plot.GetUnk2()) {
+    switch (plot.GetContentsType()) {
     case 0x1B:
     case 0x1C:
     case 0x1D:
@@ -7871,7 +7871,7 @@ u32 GameSceneWorld::DigFarmSoil(Location const & location)
     u32 result = 0;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
-        result = hit.plot->method_0800A190(this->save->clock.weather_today == WEATHER_SUNNY);
+        result = hit.plot->TillSoil(this->save->clock.weather_today == WEATHER_SUNNY);
         if (this->vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = this->data.map.value;
             FieldPlotRenderData const * render_data =
@@ -7986,7 +7986,7 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
         }
         if (!handled) {
             FieldPlot & plot = world.save->farm.field.PlotAt(column, row);
-            result = plot.method_0800A238(power);
+            result = plot.HitWithHammer(power);
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
                 world.save->farm.field.PlotRenderDataAt(column, row);
@@ -8002,7 +8002,7 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
     i32 left = column;
     i32 top = row;
     i32 result;
-    if (plot.method_0800A78C()) {
+    if (plot.HasLargeObstacle()) {
         switch (GetLargeFieldPlotQuadrant(plot)) {
         case 1:
             --left;
@@ -8115,7 +8115,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
         u8 const & power = gHammerPowerByChargeLevel[level];
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
-                u32 effect = save->farm.field.PlotAt(column, row).method_0800A238(power);
+                u32 effect = save->farm.field.PlotAt(column, row).HitWithHammer(power);
                 hit |= effect != 0;
             }
         }
@@ -8142,7 +8142,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
 EC u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power)
 {
     FieldPlot & plot = world.save->farm.field.PlotAt(column, row);
-    u32 result = plot.method_0800A33C(power);
+    u32 result = plot.HitWithAxe(power);
     if (world.vfunc_14() == MAP_FARM) {
         GameSceneWorldMap * map = world.data.map.value;
         FieldPlotRenderData const * render_data =
@@ -8158,7 +8158,7 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
     i32 left = column;
     i32 top = row;
     i32 result;
-    if (plot.method_0800A78C()) {
+    if (plot.HasLargeObstacle()) {
         switch (GetLargeFieldPlotQuadrant(plot)) {
         case 1:
             --left;
@@ -8236,7 +8236,7 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
         u8 const & power = gAxePowerByChargeLevel[level];
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
-                u32 effect = saveData->farm.field.PlotAt(column, row).method_0800A33C(power);
+                u32 effect = saveData->farm.field.PlotAt(column, row).HitWithAxe(power);
                 if (effect == 1 || effect == 2)
                     saveData->farm.AddStoredLumber(1);
                 hit |= effect != 0;
@@ -8433,7 +8433,7 @@ bool GameSceneWorld::UseSickleAtLocation(Location const & location)
 {
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
-        i32 result = hit.plot->method_0800A3C8();
+        i32 result = hit.plot->CutWithSickle();
         switch (result) {
         case 1:
             save->farm.barn.AddStoredBushels(1);
@@ -8471,7 +8471,7 @@ u32 GameSceneWorld::vfunc_D8(Location const & location)
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        u32 result = hit.plot->method_0800A438();
+        u32 result = hit.plot->WaterSoil();
         if (world.vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
@@ -8489,7 +8489,7 @@ void GameSceneWorld::vfunc_DC(Location const & location, i32 id)
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        hit.plot->method_0800A460(id);
+        hit.plot->PlantSeeds(id);
         if (world.vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
@@ -8504,7 +8504,7 @@ void GameSceneWorld::vfunc_E0(Location const & location, RucksackItem & output)
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        output = hit.plot->method_0800A4A4();
+        output = hit.plot->PickUpContents();
         if (world.vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
@@ -8540,7 +8540,7 @@ void GameSceneWorld::vfunc_E4(Location const & location, Article const & article
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        hit.plot->method_0800A6F4(article);
+        hit.plot->PlaceArticle(article);
         if (world.vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
@@ -8555,7 +8555,7 @@ u32 GameSceneWorld::vfunc_E8(Location const & location, Article const & article)
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        if (hit.plot->method_0800A6C8(article))
+        if (hit.plot->CanPlaceArticle(article))
             return 0;
         return 1;
     }
@@ -8938,7 +8938,7 @@ asm_unified(
     "    adds r4, r7, r1\n"
     "    lsls r1, r4, #2\n"
     "    adds r0, r0, r1\n"
-    "    bl method_0800A3C8__9FieldPlot\n"
+    "    bl CutWithSickle__9FieldPlot\n"
     "    mov r1, sl\n"
     "    ldr r0, [r1]\n"
     "    ldr r1, [r0, #0x14]\n"
@@ -9054,7 +9054,7 @@ asm_unified(
     "    movs r2, #0\n"
     ".L0801E048:\n"
     "    mov r0, ip\n"
-    "    bl method_0800AF5C__C9FieldPlotPC9FieldPlotT1\n"
+    "    bl GetOverlayTiles__C9FieldPlotPC9FieldPlotT1\n"
     "    str r0, [sp]\n"
     "    ldr r0, [sp, #0x10]\n"
     "    ldr r1, [sp, #0xc]\n"
@@ -9913,8 +9913,8 @@ extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
             for (i32 y = top; y <= bottom; ++y) {
                 for (i32 x = left; x <= right; ++x) {
                     FieldPlot & plot = world.save->farm.field.PlotAt(x, y);
-                    if (plot.GetUnk2() == WEED_PLOT_TYPE) {
-                        plot.method_0800A4A4();
+                    if (plot.GetContentsType() == WEED_PLOT_TYPE) {
+                        plot.PickUpContents();
                         changed = true;
                     }
                 }
