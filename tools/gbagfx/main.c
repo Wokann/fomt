@@ -81,7 +81,8 @@ void ConvertImageToGba(char *inputPath, char *outputPath, struct PngToGbaOptions
     else
         ReadPng(inputPath, &image);
 
-    WriteImage(outputPath, options->numTilesMode, options->numTiles, options->bitDepth, options->metatileWidth, options->metatileHeight, &image, !image.hasPalette);
+    WriteImage(outputPath, options->numTilesMode, options->numTiles, options->bitDepth,
+        options->metatileWidth, options->metatileHeight, &image, !image.hasPalette, options->tileOrderPath);
 
     FreeImage(&image);
 }
@@ -188,8 +189,7 @@ void HandleImageToGbaCommand(char *inputPath, char *outputPath, int argc, char *
     options.bitDepth = bitDepth;
     options.metatileWidth = 1;
     options.metatileHeight = 1;
-    options.tilemapFilePath = NULL;
-    options.isAffineMap = false;
+    options.tileOrderPath = NULL;
 
     for (int i = 3; i < argc; i++)
     {
@@ -240,11 +240,20 @@ void HandleImageToGbaCommand(char *inputPath, char *outputPath, int argc, char *
             if (options.metatileHeight < 1)
                 FATAL_ERROR("metatile height must be positive.\n");
         }
+        else if (strcmp(option, "-tile_order") == 0)
+        {
+            if (i + 1 >= argc)
+                FATAL_ERROR("No tile order path following \"-tile_order\".\n");
+            options.tileOrderPath = argv[++i];
+        }
         else
         {
             FATAL_ERROR("Unrecognized option \"%s\".\n", option);
         }
     }
+
+    if (options.tileOrderPath && (options.numTiles || options.metatileWidth != 1 || options.metatileHeight != 1))
+        FATAL_ERROR("-tile_order supplies the tile count and replaces metatile layout options.\n");
 
     ConvertImageToGba(inputPath, outputPath, &options);
 }

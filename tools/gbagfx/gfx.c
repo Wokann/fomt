@@ -1,6 +1,7 @@
 // Copyright (c) 2015 YamaArashi
 
 #include <stdio.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -397,7 +398,41 @@ void ReadImage(char *path, int tilesWidth, int bitDepth, int metatileWidth, int 
 	free(buffer);
 }
 
-void WriteImage(char *path, enum NumTilesMode numTilesMode, int numTiles, int bitDepth, int metatileWidth, int metatileHeight, struct Image *image, bool invertColors)
+static void WriteOrderedTiles(char *path, char *orderPath, const unsigned char *tiles,
+    int tileCount, int bitDepth)
+{
+    int orderSize;
+    unsigned char *order = ReadWholeFile(orderPath, &orderSize);
+    int tileSize = bitDepth * 8;
+    int outputCount = orderSize / 2;
+    if (outputCount == 0 || orderSize % 2 || outputCount > INT_MAX / tileSize)
+        FATAL_ERROR("Invalid tile order size in \"%s\".\n", orderPath);
+
+    unsigned char *output = malloc(outputCount * tileSize);
+    if (output == NULL)
+        FATAL_ERROR("Failed to allocate ordered tile buffer.\n");
+
+    // Each little-endian word gives the source canvas tile and its H/V flips.
+    for (int i = 0; i < outputCount; i++) {
+        unsigned int entry = order[2 * i] | order[2 * i + 1] << 8;
+        int source = entry & 0x3FFF;
+        if (source >= tileCount)
+            FATAL_ERROR("Tile %d in \"%s\" points outside the image.\n", i, orderPath);
+        unsigned char *destination = output + i * tileSize;
+        memcpy(destination, tiles + source * tileSize, tileSize);
+        if (entry & 0x4000)
+            HflipTile(destination, bitDepth);
+        if (entry & 0x8000)
+            VflipTile(destination, bitDepth);
+    }
+
+    WriteWholeFile(path, output, outputCount * tileSize);
+    free(output);
+    free(order);
+}
+
+void WriteImage(char *path, enum NumTilesMode numTilesMode, int numTiles, int bitDepth,
+    int metatileWidth, int metatileHeight, struct Image *image, bool invertColors, char *tileOrderPath)
 {
 	int tileSize = bitDepth * 8;
 
@@ -442,6 +477,12 @@ void WriteImage(char *path, enum NumTilesMode numTilesMode, int numTiles, int bi
 	case 8:
 		ConvertToTiles8Bpp(image->pixels, buffer, maxNumTiles, metatilesWide, metatileWidth, metatileHeight, invertColors);
 		break;
+	}
+
+	if (tileOrderPath != NULL) {
+		WriteOrderedTiles(path, tileOrderPath, buffer, maxNumTiles, bitDepth);
+		free(buffer);
+		return;
 	}
 
 	bool zeroPadded = true;

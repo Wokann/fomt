@@ -1,6 +1,6 @@
     @ Shared actor-animation IndexedResourceArchive, in native table order.
-    @ Author tiles.bmp and independent PAL banks in physical order.
-    @ Complete OAM frames are reference views, not build inputs.
+    @ The BMP sheets follow OAM poses and layers for editing.
+    @ Each same-name MAP selects a BMP tile and its flips for each archive tile.
 
     @ Table 1: 2551 records, 4 bytes each.
     .word (.Lsprites_actor_archive_selections_end - .Lsprites_actor_archive_selections) / 4
@@ -10382,6 +10382,7 @@
     .incbin "graphics/common/actors/actor_animation_tiles_04.4bpp"
     .incbin "graphics/common/actors/actor_animation_tiles_05.4bpp"
     .incbin "graphics/common/actors/actor_animation_tiles_06.4bpp"
+    .incbin "graphics/common/actors/actor_animation_tiles_07.4bpp"
 
     @ Table 5: 162 records, 32 bytes each.
 .Lsprites_actor_archive_tiles_end:

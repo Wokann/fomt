@@ -174,14 +174,11 @@ $(FONT_SHARED_DOUBLE_PADDED): $(FONT_SHARED_DOUBLE_BMP) $(GFX_TOOL)
 $(FONT_SHARED_DOUBLE_BIN): $(FONT_SHARED_DOUBLE_PADDED) $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-16x12-from-16x16 $< $@ 32 6922
 
+# The actor sheets follow OAM poses and layers. Their maps restore archive tile order.
+graphics/common/actors/actor_animation_tiles_%.4bpp: graphics/common/actors/actor_animation_tiles_%.bmp graphics/common/actors/actor_animation_tiles_%.map $(GFX_TOOL)
+	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
+
 # The last row of these BMP sheets contains image-only padding.
-graphics/common/actors/actor_animation_tiles_00.4bpp: GFX_TILE_COUNT := 8300
-graphics/common/actors/actor_animation_tiles_01.4bpp: GFX_TILE_COUNT := 3678
-graphics/common/actors/actor_animation_tiles_02.4bpp: GFX_TILE_COUNT := 3645
-graphics/common/actors/actor_animation_tiles_03.4bpp: GFX_TILE_COUNT := 1642
-graphics/common/actors/actor_animation_tiles_04.4bpp: GFX_TILE_COUNT := 2843
-graphics/common/actors/actor_animation_tiles_05.4bpp: GFX_TILE_COUNT := 1694
-graphics/common/actors/actor_animation_tiles_06.4bpp: GFX_TILE_COUNT := 2596
 graphics/common/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
 graphics/common/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
 graphics/common/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_TILE_COUNT := 3736
@@ -223,14 +220,7 @@ graphics/common/calendar_markers/calendar_markers_tiles.4bpp \
     graphics/common/object_icons/object_icon_tiles_12.4bpp \
     graphics/common/object_icons/object_icon_tiles_14.4bpp \
     graphics/common/town_map_sprites/town_map_sprites_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
-graphics/common/actors/actor_animation_tiles_00.4bpp \
-    graphics/common/actors/actor_animation_tiles_01.4bpp \
-    graphics/common/actors/actor_animation_tiles_02.4bpp \
-    graphics/common/actors/actor_animation_tiles_03.4bpp \
-    graphics/common/actors/actor_animation_tiles_04.4bpp \
-    graphics/common/actors/actor_animation_tiles_05.4bpp \
-    graphics/common/actors/actor_animation_tiles_06.4bpp \
-    graphics/common/object_icons/object_icon_tiles_01.4bpp \
+graphics/common/object_icons/object_icon_tiles_01.4bpp \
     graphics/common/object_icons/object_icon_tiles_10.4bpp \
     graphics/common/object_icons/object_icon_tiles_13.4bpp \
     graphics/common/object_icons/object_icon_tiles_15.4bpp: GFX_METATILE := -mwidth 2 -mheight 4

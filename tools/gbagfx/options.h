@@ -23,8 +23,7 @@ struct PngToGbaOptions {
     int bitDepth;
     int metatileWidth;
     int metatileHeight;
-    char *tilemapFilePath;
-    bool isAffineMap;
+    char *tileOrderPath;
 };
 
 #endif // OPTIONS_H
