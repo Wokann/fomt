@@ -50,7 +50,9 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   Map graphics live in `graphics/maps/`, indexed packages in `graphics/archives/`,
   and directly loaded graphics in `graphics/others/`.
   Region variants use filename suffixes. The [graphics rules](graphics_file_rules.mk)
-  build native resources beside their sources. Scene layouts live in `data/maps/`.
+  build native resources beside their sources. Each scene's `data/maps/` directory
+  holds its `layout.inc` and any static `terrain.inc` it owns. Seasonal layouts
+  can reference the same terrain.
 - `tools/` contains the host tools. The bundled C++17 Mary compiler and other
   project tools are built automatically by Make.
 - `build/<region>/` holds compiled objects and generated code. Each region's

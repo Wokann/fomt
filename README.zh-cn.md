@@ -41,7 +41,8 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 - `graphics/` 按主题存放索引 BMP 图块、调色板和屏幕地图。地图位于 `graphics/maps/`，
   索引资源包位于 `graphics/archives/`，直接调用的图形位于 `graphics/others/`。
   地区变体用文件名后缀区分。
-  [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。场景布局定义位于 `data/maps/`。
+  [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。
+  `data/maps/` 下的场景目录存放布局 `layout.inc` 和该场景拥有的静态地形 `terrain.inc`，季节变体可引用同一套地形。
 - `tools/` 存放本机工具。内置的 C++17 Mary 编译器及其他工程工具由 Make 自动编译。
 - `build/<region>/` 存放目标文件和生成代码，由各区域的 LDS 文件控制链接；
   ROM、ELF 和 map 输出到工程根目录。
