@@ -15,7 +15,6 @@ INCLUDE_DIRS := \
 
 SRC_DIR = src
 ASM_DIR = asm
-DATA_ASM_DIR = asm/data
 BUILD_DIR = build/$(REGION_DIR)
 
 # ====================
@@ -105,10 +104,7 @@ CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 ASM_SRCS := $(wildcard $(SRC_DIR)/*.s $(ASM_DIR)/*.s)
 ASM_OBJS := $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 
-DATA_ASM_SRCS := $(wildcard $(DATA_ASM_DIR)/*.s)
-DATA_ASM_OBJS := $(DATA_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
-
-ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS) $(DATA_ASM_OBJS)
+ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)
 ALL_DEPS := $(ALL_OBJS:%.o=%.d)
 
 include graphics_file_rules.mk

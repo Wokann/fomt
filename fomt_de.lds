@@ -697,7 +697,7 @@ SECTIONS
     ALIGN(4)
     {
         src/libsram.o(.rodata);
-        asm/data/rom_trailer.o(.rodata);
+        src/rom_trailer.o(.rodata);
     } > ROM = 0x00
 
     .iwram :

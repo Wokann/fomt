@@ -4337,9 +4337,9 @@ MenuIntroTransition 的唯一创建点是 NewGameMenuScene 的标题菜单构造
 
 ## ROM trailer numeric-limits candidate
 
-`asm/data/rom_trailer.s` 的四版范围和字节已再次核对，仍保留独立普通 .rodata。
-前 12 个字值与整数 numeric_limits::digits 相符；后 84 个零不能只用普通幂次对齐解释。
-原库实现和内部对象边界未证实，仍保留未知标签，不引入新库或伪造语义数组。
+`src/rom_trailer.c` 以独立的 `.rodata` 保留四版 SRAM 常量与 IWRAM 装载镜像之间的 132 字节。
+前 12 个字值与本地 agbcp 按目标 ABI 算出的整数 `numeric_limits<T>::digits` 相符。
+后 84 个零保留为原始数据，原库实现及内部对象边界尚未确认。
 前 48 字节改写为 .word，四版 132 字节静态还原完全一致，后接 IWRAM 装载镜像的位置不变。
 详见 RELOCATION_AUDIT.md 的同名小节；本次未编译或改动链接顺序。
 
