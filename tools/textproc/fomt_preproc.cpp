@@ -1,3 +1,5 @@
+#include <cctype>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -7,6 +9,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -48,6 +51,90 @@ void WriteTextFile(const std::filesystem::path &path, const std::string &content
     output << contents;
     if (!output)
         throw std::runtime_error("cannot write '" + path.string() + "'");
+}
+
+std::string ExpandIncbins(const std::string &source)
+{
+    const auto identifier = [](unsigned char ch) {
+        return std::isalnum(ch) || ch == '_';
+    };
+    const auto skip_space = [&](std::size_t &pos) {
+        while (pos < source.size() && std::isspace(static_cast<unsigned char>(source[pos])))
+            ++pos;
+    };
+    const auto read_literal = [&](std::size_t &pos) {
+        const char quote = source[pos++];
+        std::string value;
+        while (pos < source.size() && source[pos] != quote) {
+            if (source[pos] == '\\')
+                ++pos;
+            if (pos < source.size())
+                value += source[pos++];
+        }
+        if (pos == source.size())
+            throw std::runtime_error("unterminated literal");
+        ++pos;
+        return value;
+    };
+
+    std::ostringstream output;
+    std::size_t copied = 0;
+    for (std::size_t pos = 0; pos < source.size();) {
+        const std::size_t start = pos;
+        if (source[pos] == '"' || source[pos] == '\'') {
+            read_literal(pos);
+            continue;
+        }
+        if (!identifier(source[pos++]))
+            continue;
+        while (pos < source.size() && identifier(source[pos]))
+            ++pos;
+        const std::string_view name(source.data() + start, pos - start);
+        const unsigned width = name == "INCBIN_U8" ? 1 : name == "INCBIN_U16" ? 2
+            : name == "INCBIN_U32" ? 4 : 0;
+        if (!width && name != "INCBIN_SIZE")
+            continue;
+        skip_space(pos);
+        if (pos == source.size() || source[pos] != '(')
+            continue;
+
+        output << std::string_view(source.data() + copied, start - copied);
+        std::uintmax_t size = 0;
+        if (width)
+            output << '{';
+        do {
+            ++pos;
+            skip_space(pos);
+            if (pos == source.size() || source[pos] != '"')
+                throw std::runtime_error("expected a quoted path in " + std::string(name));
+            const std::string path = read_literal(pos);
+            if (width) {
+                const std::string data = ReadTextFile(path);
+                if (data.size() % width)
+                    throw std::runtime_error("'" + path + "' has an incomplete " + std::string(name) + " element");
+                for (std::size_t i = 0; i < data.size(); i += width) {
+                    std::uint32_t value = 0;
+                    for (unsigned byte = 0; byte < width; ++byte)
+                        value |= std::uint32_t(static_cast<unsigned char>(data[i + byte])) << (8 * byte);
+                    output << value << "u,";
+                    if ((i + width) % 64 == 0)
+                        output << '\n';
+                }
+            } else {
+                size += std::filesystem::file_size(path);
+            }
+            skip_space(pos);
+        } while (pos < source.size() && source[pos] == ',');
+        if (pos == source.size() || source[pos++] != ')')
+            throw std::runtime_error("expected ')' after " + std::string(name));
+        if (width)
+            output << '}';
+        else
+            output << size << "u";
+        copied = pos;
+    }
+    output << std::string_view(source).substr(copied);
+    return output.str();
 }
 
 std::vector<std::string> SplitLines(const std::string &source)
@@ -426,6 +513,7 @@ const char *Usage()
 {
     return "usage:\n"
            "  fomt-preproc self-test\n"
+           "  fomt-preproc incbin SOURCE\n"
            "  fomt-preproc asm SOURCE ASSEMBLY\n"
            "  fomt-preproc reserve PLAN OWNER ASSEMBLY\n";
 }
@@ -435,6 +523,11 @@ int Run(int argc, char **argv)
     if (argc == 2 && std::string(argv[1]) == "self-test") {
         SelfTest();
         std::cout << "fomt-preproc: self-test passed\n";
+        return 0;
+    }
+    if (argc == 3 && std::string(argv[1]) == "incbin") {
+        const std::filesystem::path source = argv[2];
+        WriteTextFile(source, ExpandIncbins(ReadTextFile(source)));
         return 0;
     }
     if (argc == 4 && std::string(argv[1]) == "asm") {

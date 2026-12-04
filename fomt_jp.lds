@@ -678,7 +678,7 @@ SECTIONS
     gfx_data :
     ALIGN(4)
     {
-        asm/data/graphics.o(.rodata);
+        src/graphics.o(.rodata);
     } > ROM = 0x00
 
     script_data :

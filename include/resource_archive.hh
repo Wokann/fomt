@@ -5,13 +5,7 @@
 #include "hardware_sprite_buffer.hh"
 
 #include "resource_archive_provider.hh"
-
-struct IndexedResourceEntry
-{
-    // Passed to the provider's GetGroupData slot by sprite consumers.
-    u16 group_index;
-    u16 metric;
-};
+#include "resource_archive_records.h"
 
 struct IndexedResourceResult
 {
@@ -106,24 +100,6 @@ static inline IndexedResourceGroupResult ResolveIndexedResourceGroup(
 {
     return resource->GetGroupData(resource->Resolve(index)[0].group_index);
 }
-
-struct IndexedResourceArchiveEntry
-{
-    u16 entry_count;
-    u16 first_entry_index;
-};
-
-struct IndexedResourceArchiveGroupDescriptor
-{
-    u16 sprite_count;
-    u16 sprite_first_index;
-    u16 tile_unit_count;
-    u16 tile_first_index;
-    u16 palette_bank_count;
-    u16 palette_first_index;
-    u16 sixth_count;
-    u16 sixth_first_index;
-};
 
 // An archive borrows its payload; destroying it never frees that payload.
 #pragma interface "resource_archive.hh"

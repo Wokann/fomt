@@ -299,6 +299,7 @@ endef
 define FOMT_COMPILE_C
 @mkdir -p $(dir $(basename $@).fomt-preprocessed.c)
 @$(CPP) $(1) $(CPPFLAGS) $< > $(basename $@).fomt-preprocessed.c
+$(if $(FOMT_C_INCBIN),@$(TEXT_PREPROC) incbin $(basename $@).fomt-preprocessed.c)
 @$(TEXT_TOOL) source $(TEXT_CHARMAP) $(GAME_REGION) $(basename $@).fomt-preprocessed.c $(basename $@).fomt-text.c $(FOMT_TEXT_SOURCE_ARGS)
 @$(CC1) $(CFLAGS) -o $(basename $@).s $(basename $@).fomt-text.c
 @$(TEXT_PREPROC) asm $(basename $@).fomt-text.c $(basename $@).s
@@ -563,7 +564,7 @@ RULES_NO_SCAN := tools clean clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGET
                  $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS)
 ifneq ($(NODEP),1)
 ifneq (,$(filter-out $(RULES_NO_SCAN),$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)))
--include $(ALL_DEPS)
+-include $(ALL_DEPS) $(GRAPHICS_C_DEPS)
 endif
 endif
 .PRECIOUS: $(BUILD_DIR)/%.d

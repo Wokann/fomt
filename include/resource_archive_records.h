@@ -1,0 +1,31 @@
+#ifndef RESOURCE_ARCHIVE_RECORDS_H
+#define RESOURCE_ARCHIVE_RECORDS_H
+
+#include "prelude.h"
+
+struct IndexedResourceArchiveEntry
+{
+    u16 entry_count;
+    u16 first_entry_index;
+};
+
+struct IndexedResourceArchiveGroupDescriptor
+{
+    u16 sprite_count;
+    u16 sprite_first_index;
+    u16 tile_unit_count;
+    u16 tile_first_index;
+    u16 palette_bank_count;
+    u16 palette_first_index;
+    u16 sixth_count;
+    u16 sixth_first_index;
+};
+
+struct IndexedResourceEntry
+{
+    // Passed to the provider's GetGroupData slot by sprite consumers.
+    u16 group_index;
+    u16 metric;
+};
+
+#endif // RESOURCE_ARCHIVE_RECORDS_H

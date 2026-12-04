@@ -222,10 +222,10 @@ void CFile::CheckIncbin()
         return;
     }
 
-    std::string idents[3] = { "INCBIN_U8", "INCBIN_U16", "INCBIN_U32" };
+    std::string idents[] = { "INCBIN_U8", "INCBIN_U16", "INCBIN_U32", "INCBIN_SIZE" };
     int incbinType = -1;
 
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 4; i++)
     {
         if (CheckIdentifier(idents[i]))
         {

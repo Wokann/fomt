@@ -1,8 +1,9 @@
 # Graphics conversion and packing rules.
 #
 # Like pret/pokeemerald's graphics_file_rules.mk, this file owns generated
-# graphics artifacts.  Outputs live beside their authoring sources under
+# graphics artifacts. Outputs live beside their authoring sources under
 # graphics/; build/ is reserved for compiler and linker intermediates.
+
 # Both font streams are physically identical in all four retail FoMT
 # localizations. Native records have twelve active rows and are padded only
 # for gbagfx's 8x8 tile conversion.
@@ -47,14 +48,28 @@ INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/common/intro_startup
 # the archive's own OAM records, so no JSON layout sidecar is necessary.
 INTRO_INDEXED_ARCHIVE_REGION := $(if $(filter US EU,$(GAME_REGION)),us,$(INTRO_REGION))
 INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/$(INTRO_INDEXED_ARCHIVE_REGION)/intro_title_screen
-INTRO_INDEXED_ARCHIVE_LAYOUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.inc
 INTRO_INDEXED_ARCHIVE_TITLE_TILES := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.8bpp
 INTRO_INDEXED_ARCHIVE_FRAME_TILES := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.4bpp
 INTRO_INDEXED_ARCHIVE_PALETTES := $(patsubst %.pal,%.gbapal,$(wildcard $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title*_palette*.pal))
-INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/intro_archive.o
+INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
 INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.bin
 INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
 INTRO_SCENE_SIZE_HEADER := $(BUILD_DIR)/intro_scene_resource_size.hh
+$(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
+	@$(OBJCOPY) -O binary -j .rodata $< $<.bin
+	@mv -f $<.bin $@
+
+GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
+GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
+
+$(GRAPHICS_C_OBJECTS): FOMT_C_INCBIN := 1
+
+# Scan after CPP so the dependency file follows the same region as the C source.
+$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) graphics_file_rules.mk
+	@mkdir -p $(dir $@)
+	@$(CPP) $(CPPFLAGS) $< -o $@ -MM -MG -MP -MT $@ -MT $(@:.d=.o)
+	@$(CPP) $(CPPFLAGS) -P $< -o $(@:.d=.incbin.c)
+	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(echo "$$assets" | tr '\n' ' ')" >> $@
 
 # The menu's three poses share the complete tile stream from group zero.
 UI_HAND_CURSOR_DOMAIN := $(if $(filter JP,$(GAME_REGION)),jp,us)
@@ -621,13 +636,6 @@ $(MAP_STATE_PALETTE_SOURCE_DIR)/%.gbapal.lz: $(MAP_STATE_PALETTE_SOURCE_DIR)/%.g
 $(INTRO_INDEXED_ARCHIVE_TITLE_TILES): GFX_TILE_COUNT := $(if $(filter jp,$(INTRO_INDEXED_ARCHIVE_REGION)),361,237)
 $(INTRO_INDEXED_ARCHIVE_FRAME_TILES): GFX_TILE_COUNT := $(if $(filter jp,$(INTRO_INDEXED_ARCHIVE_REGION)),88,$(if $(filter de,$(INTRO_INDEXED_ARCHIVE_REGION)),97,95))
 $(filter-out $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_logo_palette.gbapal,$(INTRO_INDEXED_ARCHIVE_PALETTES)): GFX_PALETTE_COLORS := $(if $(filter jp,$(INTRO_INDEXED_ARCHIVE_REGION)),32,48)
-$(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ): $(INTRO_INDEXED_ARCHIVE_LAYOUT) $(INTRO_INDEXED_ARCHIVE_TITLE_TILES) $(INTRO_INDEXED_ARCHIVE_FRAME_TILES) $(INTRO_INDEXED_ARCHIVE_PALETTES)
-	@mkdir -p $(dir $@)
-	@$(CPP) $(CPPFLAGS) -D__ASSEMBLER__ -x assembler-with-cpp $< -o $(@:.o=.s)
-	@$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
-$(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
-	@$(OBJCOPY) -O binary $< $@
-
 $(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) graphics_file_rules.mk
 	@mkdir -p $(dir $@)
 	@printf '#define INTRO_SCENE_RESOURCE_BYTES %s\n' "$$(wc -c < $<)" > $@
