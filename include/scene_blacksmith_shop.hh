@@ -57,7 +57,7 @@ struct BlacksmithShopSceneCore : ShopScreenCore {
     BlacksmithShopSceneCore(GameStateSaveImage * image, u8 input,
         u32 tool_id, u32 ore_id, u32 order_price, u32 work_days);
     virtual ~BlacksmithShopSceneCore();
-    void AppendResourceRow(u32 resource_id, i32 x, i16 y, u8 const * archive);
+    void AppendResourceRow(u32 resource_id, i32 x, i32 y, u8 const * archive);
     void DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y);
     void DrawCatalog();
     void PrepareCraftOrder(u32 ore_id, u32 price);

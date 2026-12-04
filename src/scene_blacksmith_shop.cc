@@ -45,7 +45,7 @@ BlacksmithShopSceneCore::~BlacksmithShopSceneCore()
 {
 }
 
-void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i16 y, u8 const * data)
+void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i32 y, u8 const * data)
 {
     ShopScreenRow row;
     row.x = x;
@@ -509,7 +509,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "movs r1, #0\n"
     "movs r2, #0x10\n"
-    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiisPCUc\n"
+    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiiiPCUc\n"
     ".Lblacksmith_4_033c:\n"
     "ldr r0, [sp, #0xc]\n"
     "cmp r0, #5\n"
@@ -521,7 +521,7 @@ asm_unified(
     "adds r0, r6, #0\n"
     "movs r1, #0\n"
     "movs r2, #0x10\n"
-    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiisPCUc\n"
+    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiiiPCUc\n"
     ".Lblacksmith_4_0354:\n"
     "ldr r0, [sp, #0xc]\n"
     "cmp r0, #6\n"
@@ -534,7 +534,7 @@ asm_unified(
     "movs r1, #0\n"
     ".Lblacksmith_4_0366:\n"
     "movs r2, #0x10\n"
-    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiisPCUc\n"
+    "bl AppendResourceRow__23BlacksmithShopSceneCoreUiiiPCUc\n"
     "b .Lblacksmith_4_03c4\n"
     ".align 2, 0\n"
     ".Lblacksmith_4_0370: .word gBlacksmithMayonnaiseMakerArchive\n"
