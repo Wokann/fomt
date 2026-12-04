@@ -57,7 +57,8 @@ void GameEventState::SetActiveRomanceEvent(u16 value)
 {
     active_romance_event = value;
 }
-void GameEventState::ClearActiveRomanceEvent()
+// The caller checks the event ID before clearing the active slot.
+void GameEventState::ClearActiveRomanceEvent(u16)
 {
     active_romance_event = 0xFFFF;
 }

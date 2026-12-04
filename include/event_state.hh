@@ -42,7 +42,7 @@ struct GameEventState {
     void RemoveEventVariable(u16 value);
     bool IsActiveRomanceEvent(u16 value) const;
     void SetActiveRomanceEvent(u16 value);
-    void ClearActiveRomanceEvent();
+    void ClearActiveRomanceEvent(u16 event_id);
     // Three deduplicated event VARIABLE IDs; these are not script IDs.
     GameEventVariableList registered_variables;
     // Separate from the three-entry registration list; FFFF means none.
