@@ -8535,7 +8535,7 @@ EC RucksackItem PickUpFieldItemAtLocation(GameSceneWorld & world, Location const
     return item;
 }
 
-void GameSceneWorld::vfunc_E4(Location const & location, Article const & article)
+void GameSceneWorld::PlaceFarmPlotArticle(Location const & location, Article const & article)
 {
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
@@ -8550,16 +8550,16 @@ void GameSceneWorld::vfunc_E4(Location const & location, Article const & article
     }
 }
 
-u32 GameSceneWorld::vfunc_E8(Location const & location, Article const & article)
+FarmPlotArticlePlacement GameSceneWorld::CheckFarmPlotArticlePlacement(Location const & location, Article const & article)
 {
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
         if (hit.plot->CanPlaceArticle(article))
-            return 0;
-        return 1;
+            return FARM_PLOT_ARTICLE_CAN_PLACE;
+        return FARM_PLOT_ARTICLE_BLOCKED;
     }
-    return 2;
+    return FARM_PLOT_ARTICLE_OUTSIDE_PLOT;
 }
 
 void GameSceneWorld::SuspendUpdates()

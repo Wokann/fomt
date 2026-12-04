@@ -153,8 +153,9 @@ struct GameSceneWorld : GameObject {
     virtual u32 vfunc_D8(Location const & location) asm("func_0801D3FC");
     virtual void vfunc_DC(Location const & location, i32 id) asm("func_0801D4E0");
     virtual void vfunc_E0(Location const & location, RucksackItem & output) asm("func_0801D5BC");
-    virtual void vfunc_E4(Location const & location, Article const & article) asm("func_0801D7B0");
-    virtual u32 vfunc_E8(Location const & location, Article const & article) asm("func_0801D88C");
+    virtual void PlaceFarmPlotArticle(Location const & location, Article const & article) asm("PlaceWorldFarmPlotArticle");
+    virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article)
+        asm("CheckWorldFarmPlotArticlePlacement");
     virtual bool vfunc_EC(u32 map_id, u32 level) asm("func_0801CBB0");
     virtual bool vfunc_F0(u32 map_id, u32 level) asm("func_0801CFB8");
     virtual void vfunc_F4() asm("func_0801C3DC");

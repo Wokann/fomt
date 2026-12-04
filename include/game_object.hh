@@ -88,6 +88,13 @@ struct GameObjectBase
     virtual void RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator) = 0;
 };
 
+enum FarmPlotArticlePlacement
+{
+    FARM_PLOT_ARTICLE_CAN_PLACE,
+    FARM_PLOT_ARTICLE_BLOCKED,
+    FARM_PLOT_ARTICLE_OUTSIDE_PLOT
+};
+
 struct GameObject : GameObjectBase
 {
     virtual ~GameObject() {}
@@ -105,8 +112,8 @@ struct GameObject : GameObjectBase
     virtual u32 vfunc_D8(Location const & location) = 0;
     virtual void vfunc_DC(Location const & location, i32 id) = 0;
     virtual void vfunc_E0(Location const & location, RucksackItem & output) = 0;
-    virtual void vfunc_E4(Location const & location, Article const & article) = 0;
-    virtual u32 vfunc_E8(Location const & location, Article const & article) = 0;
+    virtual void PlaceFarmPlotArticle(Location const & location, Article const & article) = 0;
+    virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article) = 0;
     virtual bool vfunc_EC(u32 map_id, u32 level) = 0;
     virtual bool vfunc_F0(u32 map_id, u32 level) = 0;
     virtual void vfunc_F4() = 0;
