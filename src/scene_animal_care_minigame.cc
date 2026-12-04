@@ -3654,7 +3654,7 @@ asm_unified(
     "adds r0, r7, r1\n"
     "ldr r4, [r0]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B3990\n"
+    "bl GetAnimalCareSpriteResourceIndex\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -4090,7 +4090,7 @@ asm_unified(
     "ldr r4, [r0]\n"
     "adds r0, r7, #0\n"
     "ldr r1, [sp, #0x60]\n"
-    "bl func_080B39F4\n"
+    "bl GetAnimalCareTimerResourceIndex\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -5708,7 +5708,7 @@ asm_unified(
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "ldr r4, [r6]\n"
     "adds r0, r7, #0\n"
-    "bl func_080B3A10\n"
+    "bl GetAnimalCareInstructionsPortrait\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -11362,9 +11362,9 @@ extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core
     }
 }
 
-u16 func_080B3990(HarvestSpriteAnimalCareCore * self)
+u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self)
 {
-    return gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[
+    return gAnimalCareSpriteSelectionResourceIndices[
                self->selection_index] +
         self->sprite_variant * 0x54;
 }
@@ -11381,15 +11381,15 @@ extern "C" u16 GetAnimalCareChickenResourceIndex(HarvestSpriteAnimalCareCore * c
     return table[core->chicken_phases[index]];
 }
 
-extern "C" u16 func_080B39F4(HarvestSpriteAnimalCareCore * core, u32 index)
+extern "C" u16 GetAnimalCareTimerResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
 {
-    u16 const * table = gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2;
+    u16 const * table = gAnimalCareTimerResourceIndices;
     return table[core->timers[index]];
 }
 
-extern "C" u16 func_080B3A10(HarvestSpriteAnimalCareCore const * core)
+extern "C" u16 GetAnimalCareInstructionsPortrait(HarvestSpriteAnimalCareCore const * core)
 {
-    u16 const * table = gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3;
+    u16 const * table = gAnimalCareInstructionsPortraits;
     return table[core->unk_934];
 }
 
@@ -11496,7 +11496,7 @@ u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5] = {
     0x48, 0x60, 0x78, 0x90, 0xA8,
 };
 
-u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[4] = {
+u16 const gAnimalCareSpriteSelectionResourceIndices[4] = {
     0x0424, 0x0422, 0x0423, 0x0428,
 };
 u16 const gAnimalCareFeedResourceIndices[3] = {
@@ -11506,9 +11506,9 @@ u16 const gAnimalCareFeedResourceIndices[3] = {
 u16 const gAnimalCareChickenResourceIndices[5] = {
     0x071D, 0x0725, 0x0731, 0x0721, 0x0720,
 };
-u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2[3] = {
+u16 const gAnimalCareTimerResourceIndices[3] = {
     0, 0, 5,
 };
-u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3[7] = {
+u16 const gAnimalCareInstructionsPortraits[7] = {
     0x2A, 0x36, 0x2C, 0x2E, 0x30, 0x32, 0x34,
 };

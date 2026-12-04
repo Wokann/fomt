@@ -248,8 +248,8 @@ extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
-extern u16 const gUnk_080C7B38Values[10];
-extern u16 const gUnk_080C7B64Values[7];
+extern u16 const gWateringSpriteMotionResourceIndices[10];
+extern u16 const gWateringInstructionsPortraits[7];
 
 extern u8 const gMinigamePauseBannerArchive[];
 

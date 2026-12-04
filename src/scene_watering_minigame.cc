@@ -5786,7 +5786,7 @@ asm_unified(
     "add r0, r8\n"
     "ldr r4, [r0]\n"
     "mov r0, r8\n"
-    "bl func_080C7B38\n"
+    "bl GetWateringSpriteResourceIndex\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -6478,7 +6478,7 @@ asm_unified(
     "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
     "ldr r4, [r6, r7]\n"
     "adds r0, r7, #0\n"
-    "bl func_080C7B64\n"
+    "bl GetWateringInstructionsPortrait\n"
     "adds r1, r0, #0\n"
     "lsls r1, r1, #0x10\n"
     "lsrs r1, r1, #0x10\n"
@@ -14554,16 +14554,16 @@ void HarvestSpriteWateringCore::UpdateMotion()
 }
 
 
-extern "C" u16 func_080C7B38(HarvestSpriteWateringCore * core)
+extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core)
 {
-    u16 const * table = gUnk_080C7B38Values;
+    u16 const * table = gWateringSpriteMotionResourceIndices;
     u16 value = table[core->motion_state];
     return (u16)(core->sprite_variant * 0x54 + value);
 }
 
-extern "C" u16 func_080C7B64(HarvestSpriteWateringCore * core)
+extern "C" u16 GetWateringInstructionsPortrait(HarvestSpriteWateringCore * core)
 {
-    return gUnk_080C7B64Values[core->unk_984];
+    return gWateringInstructionsPortraits[core->unk_984];
 }
 
 WateringMinigameCellPosition HarvestSpriteWateringCore::GetCellPosition(u8 index)
@@ -14706,11 +14706,11 @@ HarvestSpriteMinigameOrder const gWateringMinigameSpriteOrder = {
 
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 
-u16 const gUnk_080C7B38Values[10] = {
+u16 const gWateringSpriteMotionResourceIndices[10] = {
         0x03E2, 0x03E3, 0x03E1, 0x03E0, 0x03E6,
         0x03E7, 0x03E5, 0x03E4, 0x03F0, 0x03E1,
     };
 
-u16 const gUnk_080C7B64Values[7] = {
+u16 const gWateringInstructionsPortraits[7] = {
         0x2A, 0x36, 0x2C, 0x2E, 0x30, 0x32, 0x34,
     };

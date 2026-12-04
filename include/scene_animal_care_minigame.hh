@@ -202,7 +202,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gUnk_HarvestSpriteMiniGameAnimalHusbandryMatchValues[5];
-extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues[4];
+extern u16 const gAnimalCareSpriteSelectionResourceIndices[4];
 
 extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core);
@@ -211,11 +211,11 @@ extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * cor
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 
-extern "C" u16 func_080B3990(HarvestSpriteAnimalCareCore * self);
+extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self);
 extern u16 const gAnimalCareFeedResourceIndices[3];
 extern u16 const gAnimalCareChickenResourceIndices[5];
-extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2[3];
-extern u16 const gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues3[7];
+extern u16 const gAnimalCareTimerResourceIndices[3];
+extern u16 const gAnimalCareInstructionsPortraits[7];
 
 
 extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);

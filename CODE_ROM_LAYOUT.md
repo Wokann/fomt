@@ -33958,7 +33958,7 @@ US `0x080B0AA0`–`0x080B0BB7`、EU `0x080B0AD0`–`0x080B0BE7`、DE
 相对调用位置及最终链接地址配对，调用目标使用真实 JP 符号而非 `.set`、别名或
 地址偏移。
 
-该审计同时发现普通三区 `func_080B3A10` 的 JP 对应入口并非原先宏范围的开头，
+该审计同时发现普通三区 `GetAnimalCareInstructionsPortrait` 的 JP 对应入口并非原先宏范围的开头，
 而是 `0x080B3444`。现已将这段 `0x18` 字节短函数直接提升为
 `func_080B3444`，保留前一物理函数到 `0x080B3443`；二者不再通过别名混淆。
 `func_080B05FC`、`sub_080B0704` 和 `func_080B3444` 均不含代码 `.incbin`、原始
@@ -34041,10 +34041,10 @@ EU、DE 的完整构建和 SHA-1 校验均已通过。
 
 `func_080B33C4` 的实际 JP 选择值计算函数已提升：JP 覆盖
 `0x080B33C4`–`0x080B33EF`（`0x2C` 字节），普通三区对应为 US
-`func_080B3990`（`0x080B3990`–`0x080B39BB`）、EU
+`GetAnimalCareSpriteResourceIndex`（`0x080B3990`–`0x080B39BB`）、EU
 `0x080B3978`–`0x080B39A3`、DE `0x080B38A8`–`0x080B38D3`。唯一的跨区原始字节
 差异是选择值数组的实际地址，现直接重定位到已有的
-`gUnk_HarvestSpriteMiniGameAnimalHusbandrySelectionValues` 符号；其余指令、立即数和
+`gAnimalCareSpriteSelectionResourceIndices` 符号；其余指令、立即数和
 字面量均一致。函数不含代码 `.incbin`、原始 `.byte`、`.set`、`.thumb_set` 或地址偏移
 伪匹配。JP、US、EU、DE 的完整构建、SHA-1 与基准 ROM 的逐字节校验均已通过。
 
@@ -34061,10 +34061,10 @@ EU `0x080B39C0`–`0x080B39DB`，DE `0x080B38F0`–`0x080B390B`。
 
 `func_080B3428` 的第三个 JP 索引值辅助函数也已直接提升：JP 覆盖
 `0x080B3428`–`0x080B3443`（`0x1C` 字节），普通三区对应为 US
-`func_080B39F4`（`0x080B39F4`–`0x080B3A0F`）、EU
+`GetAnimalCareTimerResourceIndex`（`0x080B39F4`–`0x080B3A0F`）、EU
 `0x080B39DC`–`0x080B39F7`、DE `0x080B390C`–`0x080B3927`。唯一的跨区原始字节
 差异是第三个索引值数组地址，现直接重定位到
-`gUnk_HarvestSpriteMiniGameAnimalHusbandryIndexValues2`；无代码 `.incbin`、原始
+`gAnimalCareTimerResourceIndices`；无代码 `.incbin`、原始
 `.byte`、`.set`、`.thumb_set` 或地址偏移伪匹配。上述相邻两个函数的 JP、US、EU、DE
 完整构建、SHA-1 与基准 ROM 的逐字节校验均已通过。
 
