@@ -4,6 +4,7 @@ MIDI_DIR := sound/songs/midi
 MIDI_CONFIG := $(MIDI_DIR)/midi.cfg
 MIDI_INCLUDES := $(patsubst %.mid,%.inc,$(wildcard $(MIDI_DIR)/*.mid))
 DIRECT_SOUND_DIR := sound/direct_sound_samples
+DIRECT_SOUND_BINS := $(patsubst %.wav,%.bin,$(wildcard $(DIRECT_SOUND_DIR)/*.wav))
 
 $(MID2AGB): $(wildcard tools/mid2agb/*.cpp tools/mid2agb/*.h) tools/mid2agb/Makefile
 	@$(MAKE) -C tools/mid2agb $(notdir $@)
