@@ -26,6 +26,14 @@ struct PACKED GameCubeLinkIncomingPacket {
     u8 milestones[8];
 };
 
+// The block protocol sends the first two words. The third word holds the
+// ID received during this connection, before it is committed to the save.
+struct GameCubeLinkSaveIds {
+    u32 local_save_id;
+    u32 last_partner_save_id;
+    u32 received_partner_save_id;
+};
+
 // Native allocation/destruction owns the two packet buffers. The save image
 // is borrowed. Constructor expansion proves 49 one-byte milestone flags;
 // the final three bytes are the normal padding of this word-aligned object.
@@ -35,9 +43,7 @@ struct GameCubeLinkSaveData {
     GameStateSaveImage * save;
     GameCubeLinkOutgoingPacket * outgoing;
     GameCubeLinkIncomingPacket * incoming;
-    u32 unk_0C; // Copied from saved link record +0 before the transfer.
-    u32 unk_10; // Copied from saved link record +4 before the transfer.
-    u32 unk_14; // Written back to saved link record +4 on receipt.
+    GameCubeLinkSaveIds save_ids;
     bool received_milestones[49];
 };
 
@@ -47,12 +53,12 @@ EXTERN_C
 void PrepareGameCubeLinkOutgoingData(GameCubeLinkSaveData * data);
 u32 GetGameCubeLinkLocalGameCode(GameCubeLinkSaveData const * data);
 u32 GetGameCubeLinkRemoteGameCode(GameCubeLinkSaveData const * data);
-u32 * GetGameCubeLinkRecordWords(GameCubeLinkSaveData * data);
+GameCubeLinkSaveIds * GetGameCubeLinkSaveIds(GameCubeLinkSaveData * data);
 GameCubeLinkOutgoingPacket * GetGameCubeLinkOutgoingPacket(GameCubeLinkSaveData * data);
 u32 GetGameCubeLinkOutgoingSize(GameCubeLinkSaveData const * data);
 GameCubeLinkIncomingPacket * GetGameCubeLinkIncomingPacket(GameCubeLinkSaveData * data);
 u32 GetGameCubeLinkIncomingSize(GameCubeLinkSaveData const * data);
-u32 GetGameCubeLinkReceivedRecordValue(GameCubeLinkSaveData const * data);
+u32 GetGameCubeLinkReceivedSaveId(GameCubeLinkSaveData const * data);
 void DecodeGameCubeLinkReceivedName0(GameCubeLinkSaveData const * data, char * output);
 void DecodeGameCubeLinkReceivedName1(GameCubeLinkSaveData const * data, char * output);
 void DecodeGameCubeLinkReceivedName2(GameCubeLinkSaveData const * data, char * output);

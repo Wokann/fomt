@@ -52,23 +52,23 @@ struct TVShoppingOrderState {
 
 // Saved at +0x21CC. The dispatcher keeps the received and local milestone
 // bitmaps separate; initialization and copying confirm their actual sizes.
-// The first two words are passed together to the link transfer. On receipt
-// the scene writes the returned record value into the second saved word.
+// The new game generates its own nonzero ID. A successful link stores the
+// partner ID for comparison on the next connection.
 struct GameStateLinkRecord {
-    GameStateLinkRecord(u32 value) : unk_00(value), unk_04(0)
+    GameStateLinkRecord(u32 id) : local_save_id(id), last_partner_save_id(0)
     {
         fill_n_inl(received_milestones, 8, 0);
         fill_n_inl(local_milestones, 4, 0);
     }
 
-    void SetReceivedRecordValue(u32 value) { unk_04 = value; }
+    void SetPartnerSaveId(u32 id) { last_partner_save_id = id; }
     void SetReceivedMilestones(u8 const * source)
     {
         copy_n_ptrs(source, ARRAY_COUNT(received_milestones), received_milestones);
     }
 
-    u32 unk_00;
-    u32 unk_04;
+    u32 local_save_id;
+    u32 last_partner_save_id;
     u8 received_milestones[8];
     u8 local_milestones[4];
     FixedStr<14> name_14; // Received name 0: farm (<cf>, PLACE2).
@@ -209,9 +209,7 @@ enum GameStateSaveWriteErrorStage {
 
 EXTERN_C
 
-// The save initializer stores this nonzero random value at +0x21CC. Its
-// later role is unresolved; the original retry loop has no attempt limit.
-u32 GetNonzeroRandomValue();
+u32 GenerateGameCubeLinkSaveId();
 
 void InitializeGameDisplayOptions(struct GameDisplayOptions * options);
 

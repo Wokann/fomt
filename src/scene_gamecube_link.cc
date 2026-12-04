@@ -131,12 +131,12 @@ void GameCubeLinkUiCore::Run()
             PrepareGameCubeLinkOutgoingData(data.value);
             u32 local_code = GetGameCubeLinkLocalGameCode(data.value);
             u32 remote_code = GetGameCubeLinkRemoteGameCode(data.value);
-            u32 * record = GetGameCubeLinkRecordWords(data.value);
+            GameCubeLinkSaveIds * ids = GetGameCubeLinkSaveIds(data.value);
             void const * outgoing = GetGameCubeLinkOutgoingPacket(data.value);
             u32 outgoing_size = GetGameCubeLinkOutgoingSize(data.value);
             void * incoming = GetGameCubeLinkIncomingPacket(data.value);
             u32 incoming_size = GetGameCubeLinkIncomingSize(data.value);
-            Initialize(local_code, remote_code, record, outgoing, outgoing_size, incoming, incoming_size);
+            Initialize(local_code, remote_code, ids, outgoing, outgoing_size, incoming, incoming_size);
             SetPhase(5);
             break;
         }
@@ -148,7 +148,7 @@ void GameCubeLinkUiCore::Run()
                     ui.ShowPortrait(0x39);
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_SUCCESS;
-                    save->link_record.SetReceivedRecordValue(GetGameCubeLinkReceivedRecordValue(data.value));
+                    save->link_record.SetPartnerSaveId(GetGameCubeLinkReceivedSaveId(data.value));
                     save->link_record.SetReceivedMilestones(GetGameCubeLinkReceivedMilestones(data.value));
                     char name0[16];
                     DecodeGameCubeLinkReceivedName0(data.value, name0);
@@ -365,11 +365,11 @@ LinkWordProtocol::~LinkWordProtocol()
 {
 }
 
-void LinkWordProtocol::Initialize(u32 local_code, u32 remote_code, u32 * new_record,
+void LinkWordProtocol::Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * ids,
     void const * new_outgoing, u32 new_outgoing_size, void * new_incoming, u32 new_incoming_size)
 {
     ConfigureGameCodes(local_code, remote_code);
-    record = new_record;
+    save_ids = ids;
     outgoing = new_outgoing;
     outgoing_size = new_outgoing_size;
     incoming = new_incoming;
@@ -430,7 +430,7 @@ void LinkWordProtocol::UpdateConnect(u32 input)
 
 void LinkWordProtocol::StartMetadata()
 {
-    ExchangeWord(*record, 0);
+    ExchangeWord(save_ids->local_save_id, 0);
 }
 
 void LinkWordProtocol::UpdateMetadata(u32 input)
@@ -445,7 +445,7 @@ void LinkWordProtocol::UpdateMetadata(u32 input)
 
 void LinkWordProtocol::StartRecordCheck()
 {
-    record[2] = GetReceivedWord();
+    save_ids->received_partner_save_id = GetReceivedWord();
     if (Unk_50())
         ExchangeWord(0, 0);
     else
@@ -572,11 +572,11 @@ LinkBlockProtocol::~LinkBlockProtocol()
 {
 }
 
-void LinkBlockProtocol::Initialize(u32 local_code, u32 remote_code, u32 * new_record,
+void LinkBlockProtocol::Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * ids,
     void const * new_outgoing, u32 new_outgoing_size, void * new_incoming, u32 new_incoming_size)
 {
     ConfigureGameCodes(local_code, remote_code);
-    record = new_record;
+    save_ids = ids;
     outgoing = new_outgoing;
     outgoing_size = new_outgoing_size;
     incoming = new_incoming;
@@ -637,7 +637,7 @@ void LinkBlockProtocol::UpdateConnect(u32 input)
 
 void LinkBlockProtocol::StartMetadata()
 {
-    ExchangeBuffers(record, sizeof(received_record), received_record, sizeof(received_record));
+    ExchangeBuffers(save_ids, sizeof(received_record), received_record, sizeof(received_record));
 }
 
 void LinkBlockProtocol::UpdateMetadata(u32 input)
@@ -652,7 +652,7 @@ void LinkBlockProtocol::UpdateMetadata(u32 input)
 
 void LinkBlockProtocol::StartRecordCheck()
 {
-    record[2] = received_record[0];
+    save_ids->received_partner_save_id = received_record[0];
     if (Unk_50())
         ExchangeWord(0, 0);
     else
@@ -874,9 +874,9 @@ void LinkBlockProtocol::EnterConnect()
 {
 }
 
-u32 LinkBlockProtocol::GetReceivedRecordValue()
+u32 LinkBlockProtocol::GetReceivedSaveId()
 {
-    return record[2];
+    return save_ids->received_partner_save_id;
 }
 
 void LinkWordProtocol::ActRetry()
@@ -983,9 +983,9 @@ void LinkWordProtocol::EnterConnect()
 {
 }
 
-u32 LinkWordProtocol::GetReceivedRecordValue()
+u32 LinkWordProtocol::GetReceivedSaveId()
 {
-    return record[2];
+    return save_ids->received_partner_save_id;
 }
 
 

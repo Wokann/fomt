@@ -7,7 +7,7 @@
 #include "sram_image.hh"
 #include <stdlib.h>
 
-u32 GetNonzeroRandomValue()
+u32 GenerateGameCubeLinkSaveId()
 {
     u32 value;
     do {
@@ -70,7 +70,7 @@ GameStateSaveImage::GameStateSaveImage(char const * farm_name, char const * play
       sprite_harvesting_record(0), sprite_animal_care_record(0), sprite_watering_record(0), unk_31(false), unk_32(false),
       clock(GameCalendar(1, GameDate(SEASON_SPRING, BoundDayIndex(DAY_30 - 1, DAY_01 - 1) + 1), GameTime(6, 0))),
       farm(farm_name), farmer(player_name, birthday), dog(dog_name), ball_location(MAP_NONE, 0, 0),
-      link_record(GetNonzeroRandomValue()), scripted_npc_control(0), shooting_star_shipping_bonus(0)
+      link_record(GenerateGameCubeLinkSaveId()), scripted_npc_control(0), shooting_star_shipping_bonus(0)
 {
     dog.AddAffection(50);
     for (u32 i = 0; i < 10; ++i) PutInitialItem(farm.field, 0x1F);

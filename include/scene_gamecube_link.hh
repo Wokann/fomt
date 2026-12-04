@@ -6,6 +6,7 @@
 
 struct GameStateSaveImage;
 #include "joy_bus.hh"
+#include "gamecube_link_save.hh"
 #include "ui_state.hh"
 #include "hardware_context.hh"
 #include "hardware_input.hh"
@@ -14,12 +15,12 @@ struct GameStateSaveImage;
 // Both protocols use the same virtual interface before their state methods.
 // Its data-free base owns the vptr at +0; each protocol's state starts at +4.
 struct LinkProtocol {
-    virtual void Initialize(u32 local_code, u32 remote_code, u32 * record, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
+    virtual void Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * save_ids, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
     virtual void Update() = 0;
     virtual void DispatchStateAction() = 0;
     virtual bool IsFinished() = 0;
     virtual i32 GetResult() = 0;
-    virtual u32 GetReceivedRecordValue() = 0;
+    virtual u32 GetReceivedSaveId() = 0;
     virtual void ConfigureGameCodes(u32 local_code, u32 remote_code) = 0;
     virtual void UpdateTransport() = 0;
     virtual void StartTransport() = 0;
@@ -73,12 +74,12 @@ struct LinkWordProtocolState {
 
 struct LinkWordProtocol : LinkProtocol {
     LinkWordProtocol();
-    virtual void Initialize(u32 local_code, u32 remote_code, u32 * record, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
+    virtual void Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * save_ids, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
     virtual void Update();
     virtual void DispatchStateAction();
     virtual bool IsFinished();
     virtual i32 GetResult();
-    virtual u32 GetReceivedRecordValue();
+    virtual u32 GetReceivedSaveId();
     virtual void ConfigureGameCodes(u32 local_code, u32 remote_code) = 0;
     virtual void UpdateTransport() = 0;
     virtual void StartTransport() = 0;
@@ -150,7 +151,7 @@ struct LinkWordProtocol : LinkProtocol {
     bool accepted;
     bool finished;
     u32 result;
-    u32 * record;
+    GameCubeLinkSaveIds * save_ids;
     void const * outgoing;
     u32 outgoing_size;
     void * incoming;
@@ -170,12 +171,12 @@ struct LinkBlockProtocolState {
 
 struct LinkBlockProtocol : LinkProtocol {
     LinkBlockProtocol();
-    virtual void Initialize(u32 local_code, u32 remote_code, u32 * record, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
+    virtual void Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * save_ids, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
     virtual void Update();
     virtual void DispatchStateAction();
     virtual bool IsFinished();
     virtual i32 GetResult();
-    virtual u32 GetReceivedRecordValue();
+    virtual u32 GetReceivedSaveId();
     virtual void ConfigureGameCodes(u32 local_code, u32 remote_code) = 0;
     virtual void UpdateTransport() = 0;
     virtual void StartTransport() = 0;
@@ -247,7 +248,7 @@ struct LinkBlockProtocol : LinkProtocol {
     bool accepted;
     bool finished;
     u32 result;
-    u32 * record;
+    GameCubeLinkSaveIds * save_ids;
     u32 received_record[2];
     void const * outgoing;
     u32 outgoing_size;
@@ -530,7 +531,7 @@ inline bool JoyBusLinkProtocol::Unk_58()
 {
     if (mode_enabled)
         return unk_1BA;
-    if (record[1] != 0 && record[1] != received_record[0])
+    if (save_ids->last_partner_save_id != 0 && save_ids->last_partner_save_id != received_record[0])
         return true;
     return false;
 }

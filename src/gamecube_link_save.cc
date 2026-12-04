@@ -27,14 +27,14 @@ void PrepareGameCubeLinkOutgoingData(GameCubeLinkSaveData * data)
 {
     GameCubeLinkOutgoingPacket * packet = data->outgoing;
     GameStateLinkRecord const & record = data->save->link_record;
-    u32 first = record.unk_00;
-    u32 second = record.unk_04;
+    u32 local_id = record.local_save_id;
+    u32 partner_id = record.last_partner_save_id;
     char const * farm = data->save->farm.GetName();
     char const * player = data->save->farmer.GetName();
     char const * child = data->save->npcs.GetChild()->GetName();
     u8 const * milestones = data->save->link_record.local_milestones;
-    data->unk_0C = first;
-    data->unk_10 = second;
+    data->save_ids.local_save_id = local_id;
+    data->save_ids.last_partner_save_id = partner_id;
     EncodeGameCubeLinkName(data, packet->farm_name, farm);
     EncodeGameCubeLinkName(data, packet->player_name, player);
     EncodeGameCubeLinkName(data, packet->child_name, child);
@@ -53,12 +53,12 @@ u32 GetGameCubeLinkRemoteGameCode(GameCubeLinkSaveData const *)
 
 extern "C" u32 * func_080948F8(GameCubeLinkSaveData * data)
 {
-    return &data->unk_0C;
+    return &data->save_ids.local_save_id;
 }
 
-u32 * GetGameCubeLinkRecordWords(GameCubeLinkSaveData * data)
+GameCubeLinkSaveIds * GetGameCubeLinkSaveIds(GameCubeLinkSaveData * data)
 {
-    return &data->unk_0C;
+    return &data->save_ids;
 }
 
 GameCubeLinkOutgoingPacket * GetGameCubeLinkOutgoingPacket(GameCubeLinkSaveData * data)
@@ -81,9 +81,9 @@ u32 GetGameCubeLinkIncomingSize(GameCubeLinkSaveData const *)
     return sizeof(GameCubeLinkIncomingPacket);
 }
 
-u32 GetGameCubeLinkReceivedRecordValue(GameCubeLinkSaveData const * data)
+u32 GetGameCubeLinkReceivedSaveId(GameCubeLinkSaveData const * data)
 {
-    return data->unk_14;
+    return data->save_ids.received_partner_save_id;
 }
 
 void func_08094914(GameCubeLinkSaveData const * data, char * output)
