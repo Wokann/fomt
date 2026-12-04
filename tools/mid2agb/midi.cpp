@@ -1156,6 +1156,10 @@ void ReadMidiTracks()
                 });
                 if (m4aTimeline)
                     FoldM4aPatterns(*events);
+                else if (std::any_of(events->begin(), events->end(), [](const Event& event) {
+                    return event.type >= EventType::M4aLabel && event.type <= EventType::M4aTrackEnd;
+                }))
+                    RaiseError("M4A control markers require M4A:explicit-timing");
                 ConvertTimes(*events, m4aTimeline);
                 if (!m4aTimeline)
                 {
@@ -1166,7 +1170,7 @@ void ReadMidiTracks()
                 events = SplitTime(*events);
                 CalculateWaits(*events);
 
-                if (g_compressionEnabled)
+                if (g_compressionEnabled && !m4aTimeline)
                     Compress(*events);
 
                 PrintAgbTrack(*events);

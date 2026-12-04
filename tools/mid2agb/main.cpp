@@ -27,6 +27,7 @@
 #include <set>
 #include "main.h"
 #include "error.h"
+#include "export.h"
 #include "midi.h"
 #include "agb.h"
 
@@ -46,7 +47,8 @@ bool g_compressionEnabled = true;
 [[noreturn]] static void PrintUsage()
 {
     std::printf(
-        "Usage: MID2AGB name [options]\n"
+        "Usage: mid2agb input.mid [output.s] [options]\n"
+        "       mid2agb --export-midi input.o output.mid [song_symbol]\n"
         "\n"
         "    input_file  filename(.mid) of MIDI file\n"
         "   output_file  filename(.s) for AGB file (default:input_file)\n"
@@ -133,6 +135,16 @@ static const char *GetArgument(int argc, char **argv, int& index)
 
 int main(int argc, char** argv)
 {
+    if (argc > 1 && std::strcmp(argv[1], "--export-midi") == 0)
+    {
+        if (argc != 4 && argc != 5)
+            PrintUsage();
+        if (GetExtension(argv[3]) != "mid")
+            RaiseError("output filename extension is not \"mid\"");
+        ExportMidi(argv[2], argv[3], argc == 5 ? argv[4] : nullptr);
+        return 0;
+    }
+
     std::string inputFilename;
     std::string outputFilename;
 
