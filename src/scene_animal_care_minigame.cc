@@ -5425,13 +5425,13 @@ void HarvestSpriteAnimalCareCore::ResetState()
         counters[i] = 0;
         chicken_graphics_dirty[i] = 1;
         phase_flags[i] = 1;
-        unk_924[i] = 1;
+        feed_count_pending[i] = 1;
     }
     feed_cursor_x = 120;
     seconds_remaining = 60;
     feed_action_frames = 0;
-    unk_90C = 0;
-    unk_90D = 0;
+    feeds_counted = 0;
+    feeding_mistakes = 0;
     feed_slot_index = 2;
     phase = 0;
     animations_paused = 0;
@@ -8267,7 +8267,7 @@ asm_unified(
     "mov r7, sb\n"
     "cmp r7, #4\n"
     "ble .Lanimal_care_18_0056\n"
-    "ldr r2, .Lanimal_care_18_0238\n"
+    "ldr r2, .Lanimal_care_results_feeds_counted\n"
     "add r2, sl\n"
     "ldrb r0, [r2]\n"
     "subs r0, #5\n"
@@ -8276,7 +8276,7 @@ asm_unified(
     "lsls r3, r3, #4\n"
     "add r3, sl\n"
     "ldrb r0, [r2]\n"
-    "ldr r4, .Lanimal_care_18_023c\n"
+    "ldr r4, .Lanimal_care_results_feeding_mistakes\n"
     "add r4, sl\n"
     "ldrb r1, [r4]\n"
     "subs r0, r0, r1\n"
@@ -8476,8 +8476,8 @@ asm_unified(
     ".Lanimal_care_18_022c: .word 0x91a\n"
     ".Lanimal_care_18_0230: .word 0x848\n"
     ".Lanimal_care_18_0234: .word 0x91f\n"
-    ".Lanimal_care_18_0238: .word 0x90c\n"
-    ".Lanimal_care_18_023c: .word 0x90d\n"
+    ".Lanimal_care_results_feeds_counted: .word 0x90c\n"
+    ".Lanimal_care_results_feeding_mistakes: .word 0x90d\n"
     ".Lanimal_care_18_0240:\n"
     "ldr r0, [sp, #0xe4]\n"
     "bl strlen\n"
@@ -11099,13 +11099,13 @@ asm_unified(
     "adds r0, r0, r7\n"
     "strb r1, [r0]\n"
     ".Lanimal_care_21_01d8:\n"
-    "ldr r4, .Lanimal_care_21_0210\n"
+    "ldr r4, .Lanimal_care_feed_count_pending\n"
     "adds r0, r5, r4\n"
     "adds r2, r0, r7\n"
     "ldrb r0, [r2]\n"
     "cmp r0, #0\n"
     "beq .Lanimal_care_21_0270\n"
-    "ldr r6, .Lanimal_care_21_0214\n"
+    "ldr r6, .Lanimal_care_feeds_counted\n"
     "adds r0, r5, r6\n"
     "ldrb r1, [r0]\n"
     "adds r1, #1\n"
@@ -11124,8 +11124,8 @@ asm_unified(
     ".Lanimal_care_wait_interval_first_half: .word 0x8e6\n"
     ".Lanimal_care_21_0208: .word 0x848\n"
     ".Lanimal_care_21_020c: .word 0x91a\n"
-    ".Lanimal_care_21_0210: .word 0x924\n"
-    ".Lanimal_care_21_0214: .word 0x90c\n"
+    ".Lanimal_care_feed_count_pending: .word 0x924\n"
+    ".Lanimal_care_feeds_counted: .word 0x90c\n"
     ".Lanimal_care_21_0218: .word 0x81c\n"
     ".Lanimal_care_21_021c:\n"
     "lsls r2, r7, #1\n"
@@ -11248,7 +11248,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
         if (core->chicken_phases[core->feed_slot_index] == ANIMAL_CARE_CHICKEN_WAITING) {
             core->chicken_phase_frames[core->feed_slot_index] = 0;
             core->timers[core->feed_slot_index] = 1;
-            ++core->unk_90D;
+            ++core->feeding_mistakes;
             core->phase_flags[core->feed_slot_index] = 1;
             core->counters[core->feed_slot_index] = 0;
             core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
@@ -11262,14 +11262,14 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
         core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_WAITING;
         core->timers[animation_slot] = 2;
         core->chicken_graphics_dirty[animation_slot] = 1;
-        core->unk_924[core->feed_slot_index] = 1;
+        core->feed_count_pending[core->feed_slot_index] = 1;
         core->phase_flags[core->feed_slot_index] = 1;
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
     } else {
         core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
         u32 feed_slot = core->feed_slot_index;
         core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
-        core->unk_924[feed_slot] = 1;
+        core->feed_count_pending[feed_slot] = 1;
         u32 animation_slot = core->feed_slot_index;
         if (core->chicken_phases[animation_slot] == ANIMAL_CARE_CHICKEN_LEAVING) {
             core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_ENTERING;

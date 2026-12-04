@@ -160,8 +160,9 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u16 chicken_reentry_frames[5];
     u8 counters[5];           /* +0x906, counts up to 0x3C */
     u8 seconds_remaining;
-    u8 unk_90C;
-    u8 unk_90D;
+    // The round subtracts the five initial arrivals before displaying the count.
+    u8 feeds_counted;
+    u8 feeding_mistakes;
     u8 target_score;
     u8 unk_90F;
     u32 score;
@@ -169,7 +170,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     bool needs_wait_interval[5];
     u8 chicken_graphics_dirty[5];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
-    u8 unk_924[5];
+    u8 feed_count_pending[5];
     u8 unk_929;
     u8 unk_92A;
     u8 unk_92B;               /* +0x92B */
