@@ -20,7 +20,7 @@ u8 const gUnk_BacheloretteLoveThresholds03[] = {
     0x0F, 0x1E, 0x2D, 0x3C, 0x4B,
 };
 
-u8 const gUnk_BacheloretteLoveThresholds04[] = {
+u8 const gAnnInnOrderLoveThresholds[] = {
     0x0A, 0x14, 0x1E, 0x28, 0x32,
 };
 

@@ -3941,7 +3941,7 @@ asm_unified(
 );
 
 NpcCollection::NpcCollection(NpcCollection const & other)
-    : unk_00_0(other.unk_00_0),
+    : paid_inn_order_count(other.paid_inn_order_count),
       unk_00_6(other.unk_00_6),
       library_second_floor_visit_count(other.library_second_floor_visit_count),
       library_second_floor_visited_today(other.library_second_floor_visited_today),

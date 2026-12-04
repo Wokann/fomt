@@ -110,13 +110,12 @@ struct NpcCollection
     Child * GetChild();
     Child const * GetChild() const;
 
-    // Preserve native unsigned addition and the individual field ceilings.
-    // The counter meanings are not established; do not infer them from size.
-    u32 GetUnk00_0() const;
+    // Paid inn orders contribute to Ann's daily love update.
+    u32 GetPaidInnOrderCount() const;
     u32 GetUnk00_6() const;
     u32 GetUnk03_2() const;
     void SetUnk03_2(u32 value);
-    void AddUnk00_0(u32 amount);
+    void AddPaidInnOrders(u32 amount);
     void AddUnk00_6(u32 amount);
     // Map-entry counter, once per DayUpdate reset; it feeds Mary's visit bonus.
     void RecordLibrarySecondFloorVisit();
@@ -145,7 +144,7 @@ struct NpcCollection
     void SetWeddingDate(WeddingDate const & date);
     WeddingDate const & GetWeddingDate() const;
 
-    /* +000 */ u32 unk_00_0 : 6;
+    /* +000 */ u32 paid_inn_order_count : 6;
     /* +000 */ u32 unk_00_6 : 7;
     /* +001 */ u32 library_second_floor_visit_count : 8;
     /* +002 */ bool library_second_floor_visited_today : 1;

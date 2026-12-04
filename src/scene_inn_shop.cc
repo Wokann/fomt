@@ -716,7 +716,7 @@ asm_unified(
     "ldr r6, .Linn_shop_4_0584\n"
     "adds r0, r0, r6\n"
     "movs r1, #1\n"
-    "bl AddUnk00_0__13NpcCollectionUi\n"
+    "bl AddPaidInnOrders__13NpcCollectionUi\n"
     ".Linn_shop_4_0546:\n"
     "ldr r0, [r7, #8]\n"
     "ldr r1, .Linn_shop_4_0588\n"

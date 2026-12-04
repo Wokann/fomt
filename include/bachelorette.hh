@@ -11,7 +11,7 @@ extern u8 const gUnk_BacheloretteLoveThresholds00[];
 extern u8 const gUnk_BacheloretteLoveThresholds01[];
 extern u8 const gUnk_BacheloretteLoveThresholds02[];
 extern u8 const gUnk_BacheloretteLoveThresholds03[];
-extern u8 const gUnk_BacheloretteLoveThresholds04[];
+extern u8 const gAnnInnOrderLoveThresholds[];
 extern u8 const gUnk_BacheloretteLoveThresholds05[];
 
 struct Bachelorette : public Npc

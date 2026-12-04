@@ -13,7 +13,7 @@ struct BeachCafeShopOrder {
     u32 icon_id;
     u32 unk_04;
     i32 stamina_change;
-    i32 unk_0C;
+    i32 fatigue_change;
 };
 
 // The transfer retains the erased owner slot and its cached typed order.
@@ -92,8 +92,8 @@ EXTERN_C_END
 #pragma interface "scene_beach_cafe_shop.hh"
 
 
-// Run applies stamina_change to the farmer and copies the final fields to
-// BeachCafeShopOrder. The roles of the two remaining values are not yet established.
+// Run applies the stamina and fatigue changes and copies them to
+// BeachCafeShopOrder.
 struct BeachCafeShopMenuEntry
 {
     u32 food_ui_id;
@@ -101,7 +101,7 @@ struct BeachCafeShopMenuEntry
     char const * description_override;
     u32 uses_description_override;
     i32 stamina_change;
-    i32 unk_14;
+    i32 fatigue_change;
     u32 unk_18;
 };
 

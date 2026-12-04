@@ -63,7 +63,7 @@ static inline ActorLocation InitialNpcLocation()
 }
 
 NpcCollection::NpcCollection()
-    : unk_00_0(0), unk_00_6(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
+    : paid_inn_order_count(0), unk_00_6(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
       unk_02_6(0), has_child(false), unk_03_2(0),
       wedding_date(),
       lillia(InitialNpcLocation()),
@@ -389,9 +389,9 @@ bool NpcCollection::HasRequiredFriendshipLevels() const
     return result;
 }
 
-u32 NpcCollection::GetUnk00_0() const
+u32 NpcCollection::GetPaidInnOrderCount() const
 {
-    return unk_00_0;
+    return paid_inn_order_count;
 }
 
 u32 NpcCollection::GetUnk00_6() const
@@ -470,9 +470,9 @@ bool NpcCollection::HasRequiredFriendshipLevels() const
     return result;
 }
 
-u32 NpcCollection::GetUnk00_0() const
+u32 NpcCollection::GetPaidInnOrderCount() const
 {
-    return unk_00_0;
+    return paid_inn_order_count;
 }
 
 u32 NpcCollection::GetUnk00_6() const
@@ -620,9 +620,9 @@ Child * NpcCollection::GetChild()
     return has_child ? &child : nullptr;
 }
 
-void NpcCollection::AddUnk00_0(u32 amount)
+void NpcCollection::AddPaidInnOrders(u32 amount)
 {
-    unk_00_0 = std::min(unk_00_0 + amount, 63u);
+    paid_inn_order_count = std::min(paid_inn_order_count + amount, 63u);
 }
 
 void NpcCollection::AddUnk00_6(u32 amount)
@@ -795,9 +795,9 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
     }
     if (ann.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_ANN)) {
-        u32 value = unk_00_0;
+        u32 value = paid_inn_order_count;
         while (ann.method_0809E4BC() <= 4
-            && value >= gUnk_BacheloretteLoveThresholds04[ann.method_0809E4BC()]) {
+            && value >= gAnnInnOrderLoveThresholds[ann.method_0809E4BC()]) {
             ann.AddLove(2500);
             ann.method_0809E550();
         }
