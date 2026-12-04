@@ -46,8 +46,9 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   Each numbered script in `data/scripts/` includes its text header when
   it has a text table. [include/fomt_constants.mary.h](include/fomt_constants.mary.h)
   supplies shared native-code and script constants.
-- `graphics/common/` and `graphics/<region>/` contain indexed BMP tiles,
-  independent palettes and screen maps. The [graphics rules](graphics_file_rules.mk)
+- `graphics/` groups indexed BMP tiles, palettes and screen maps by theme.
+  Map graphics live in `graphics/map/` and indexed packages in `graphics/archive/`.
+  Region variants use filename suffixes. The [graphics rules](graphics_file_rules.mk)
   build native resources beside their sources. Scene layouts live in `data/maps/`.
 - `tools/` contains the host tools. The bundled C++17 Mary compiler and other
   project tools are built automatically by Make.
