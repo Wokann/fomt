@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/group_000.png` through `group_007.png` are the editable,
+`full/group_000.bmp` through `group_007.bmp` are the editable,
 palette-indexed views of the eight drawable resources in one `0x504`-byte
 `IndexedResourceArchive`. They are complete OAM-composited source images, not
 tile atlases or screenshots. `archive.inc` keeps the native selector,

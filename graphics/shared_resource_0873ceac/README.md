@@ -1,6 +1,6 @@
 # Shared resource `0873CEAC`
 
-`full/group_000.png` is the editable indexed-PNG source for the drawable
+`full/group_000.bmp` is the editable indexed BMP source for the drawable
 descriptor. The shared graphics rules generate its 4bpp tiles and BGR555
 palette; `archive.inc` keeps the native selection, descriptor, and OAM tables
 in ROM order. Assembly links them directly, without a base-ROM template or

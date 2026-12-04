@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/harvest_sprite_task_ui_tile.png` is one complete 8-by-8 indexed 4bpp
+`shared/harvest_sprite_task_ui_tile.bmp` is one complete 8-by-8 indexed 4bpp
 OBJ image with its own sixteen-colour BGR555 palette.  Unlike the surrounding
 raw UI tiles, this does not need a tilemap or a multi-piece OAM layout: the
 retail initializer uploads exactly its sole tile to `0x060100A0` and its

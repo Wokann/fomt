@@ -1,6 +1,6 @@
 # Shared resource `087536E4`
 
-`full/native.png` contains both native tiles in ROM order. The ordinary
+`full/native.bmp` contains both native tiles in ROM order. The ordinary
 graphics rules generate `native.4bpp` and `native.gbapal` from it. `archive.inc`
 declares the native selection, descriptor, and OAM tables and links those
 assets directly, without a ROM template or post-link patch. The existing

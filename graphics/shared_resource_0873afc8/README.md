@@ -1,6 +1,6 @@
 # Shared resource `0873AFC8`
 
-`full/native.png` is the editable native-order tile and palette source for this
+`full/native.bmp` is the editable native-order tile source for this
 `0xE5C`-byte archive. `full/group_000.png` is a reference-only OAM-composited
 view: its visual tile order differs from ROM tile order. The native selectors,
 descriptor, OAM, and selection entry are written in `archive.inc`. Ordinary

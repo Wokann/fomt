@@ -1,6 +1,6 @@
 # Shared resource `0873D5FC`
 
-`full/group_000.png` is the editable indexed-PNG source. The ordinary graphics
+`full/group_000.bmp` is the editable indexed BMP source. The ordinary graphics
 rules convert it to adjacent `.4bpp` and `.gbapal` files. The selection,
 descriptor, OAM, and table-count records are written directly at the archive's
 physical position in `asm/data/data_0813B288.s` (and its DE initial include).

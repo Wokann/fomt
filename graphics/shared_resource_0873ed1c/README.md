@@ -1,6 +1,6 @@
 # Shared resource `0873ED1C`
 
-`full/native.png` contains all 41 native tiles in ROM order. The two
+`full/native.bmp` contains all 41 native tiles in ROM order. The two
 independent 16-color banks are editable in `full/palettes.pal`. The ordinary
 graphics rules generate `native.4bpp` and `palettes.gbapal`; `archive.inc`
 declares the selection, descriptor, and OAM tables and links those assets

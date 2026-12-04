@@ -8,6 +8,7 @@
 #include "options.h"
 #include "gfx.h"
 #include "convert_png.h"
+#include "convert_bmp.h"
 #include "jasc_pal.h"
 #include "lz.h"
 #include "rl.h"
@@ -68,14 +69,17 @@ void ConvertGbaToPng(char *inputPath, char *outputPath, struct GbaToPngOptions *
     FreeImage(&image);
 }
 
-void ConvertPngToGba(char *inputPath, char *outputPath, struct PngToGbaOptions *options)
+void ConvertImageToGba(char *inputPath, char *outputPath, struct PngToGbaOptions *options)
 {
     struct Image image;
 
     image.bitDepth = options->bitDepth;
     image.tilemap.data.affine = NULL; // initialize to NULL to avoid issues in FreeImage
 
-    ReadPng(inputPath, &image);
+    if (strcmp(GetFileExtensionAfterDot(inputPath), "bmp") == 0)
+        ReadBmp(inputPath, &image);
+    else
+        ReadPng(inputPath, &image);
 
     WriteImage(outputPath, options->numTilesMode, options->numTiles, options->bitDepth, options->metatileWidth, options->metatileHeight, &image, !image.hasPalette);
 
@@ -174,7 +178,7 @@ void HandleGbaToPngCommand(char *inputPath, char *outputPath, int argc, char **a
     ConvertGbaToPng(inputPath, outputPath, &options);
 }
 
-void HandlePngToGbaCommand(char *inputPath, char *outputPath, int argc, char **argv)
+void HandleImageToGbaCommand(char *inputPath, char *outputPath, int argc, char **argv)
 {
     char *outputFileExtension = GetFileExtensionAfterDot(outputPath);
     int bitDepth = outputFileExtension[0] - '0';
@@ -242,7 +246,7 @@ void HandlePngToGbaCommand(char *inputPath, char *outputPath, int argc, char **a
         }
     }
 
-    ConvertPngToGba(inputPath, outputPath, &options);
+    ConvertImageToGba(inputPath, outputPath, &options);
 }
 
 void HandlePngToJascPaletteCommand(char *inputPath, char *outputPath, int argc UNUSED, char **argv UNUSED)
@@ -554,9 +558,12 @@ int main(int argc, char **argv)
         { "1bpp", "png", HandleGbaToPngCommand },
         { "4bpp", "png", HandleGbaToPngCommand },
         { "8bpp", "png", HandleGbaToPngCommand },
-        { "png", "1bpp", HandlePngToGbaCommand },
-        { "png", "4bpp", HandlePngToGbaCommand },
-        { "png", "8bpp", HandlePngToGbaCommand },
+        { "png", "1bpp", HandleImageToGbaCommand },
+        { "bmp", "1bpp", HandleImageToGbaCommand },
+        { "png", "4bpp", HandleImageToGbaCommand },
+        { "bmp", "4bpp", HandleImageToGbaCommand },
+        { "png", "8bpp", HandleImageToGbaCommand },
+        { "bmp", "8bpp", HandleImageToGbaCommand },
         { "png", "gbapal", HandlePngToGbaPaletteCommand },
         { "png", "pal", HandlePngToJascPaletteCommand },
         { "gbapal", "pal", HandleGbaToJascPaletteCommand },

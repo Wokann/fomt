@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native.png` is the editable, indexed atlas of all 384 native 4bpp tiles.
+`full/native.bmp` is the editable, indexed atlas of all 384 native 4bpp tiles.
 `full/native.pal` is the editable JASC palette containing the four original
 16-color banks. The generic graphics rules produce `native.4bpp` and
 `native.gbapal`; `archive.inc` links those assets with the original selector,

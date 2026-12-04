@@ -1,6 +1,6 @@
 # Shared resource `0873DE44`
 
-`full/native.png` contains all 56 native tiles in ROM order. The ordinary
+`full/native.bmp` contains all 56 native tiles in ROM order. The ordinary
 graphics rules generate its 4bpp and BGR555 palette assets; `archive.inc`
 declares the selection, descriptor, and OAM tables and links those assets
 directly. No ROM template or post-link patch is involved. The existing

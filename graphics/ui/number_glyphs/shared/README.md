@@ -1,6 +1,6 @@
 # Shared UI number glyph tiles
 
-`tiles.png` is the editable indexed source for `gUiNumberGlyphTiles`.
+`tiles.bmp` is the editable indexed source for `gUiNumberGlyphTiles`.
 The 112 x 8 atlas contains fourteen consecutive native 8 x 8, 4bpp tiles:
 digits 0-9 followed by the four remaining native UI tiles. The one-row atlas
 retains character-RAM tile-index order; it does not invent a BG screen map.

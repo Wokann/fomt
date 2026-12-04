@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/icon_00.png` through `icon_09.png` are ten complete, independent
+`shared/icon_00.bmp` through `icon_09.bmp` are ten complete, independent
 16-by-16 indexed 4bpp icon records.  Every PNG owns the exact sixteen-colour
 BGR555 palette that follows its 0x80-byte tile grid in ROM.  They are source
 artwork, not screenshots, OAM fragments, a tile atlas, or a JSON-controlled

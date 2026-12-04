@@ -16,7 +16,7 @@ DE `0x3EE0FC`. The four retail payloads are byte-identical:
 SHA-256 45596a1fced2bdeb33c101de5f124c26939d03ee0f2d71e361ba5ffab53a7cc7
 ```
 
-`full/native.png` is the editable native-order indexed atlas of 52 4bpp tiles;
+`full/native.bmp` is the editable native-order indexed atlas of 52 4bpp tiles;
 `full/native.pal` contains both original 16-color palette banks. The generic
 graphics rules produce `native.4bpp` and `native.gbapal`, and `archive.inc`
 links them with the original selector, descriptor, OAM, and selection tables.

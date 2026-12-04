@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native.png` contains the 36 native tiles in ROM order. The ordinary
+`full/native.bmp` contains the 36 native tiles in ROM order. The ordinary
 graphics rules generate `native.4bpp` and `native.gbapal` from it. `archive.inc`
 declares the native selector, descriptor, OAM, and entry tables and links those
 assets directly, without a ROM template or post-link patch. The existing
@@ -30,4 +30,4 @@ Its individual gameplay semantics are not independently proven, so the source
 directory retains the original address rather than inventing a semantic name.
 
 `preview/` contains transparent RGBA inspection exports only; compilation
-reads `full/native.png` only. Build the resource with:
+reads `full/native.bmp` only. Build the resource with:

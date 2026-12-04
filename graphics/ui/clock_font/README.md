@@ -20,13 +20,13 @@ native HUD functions reference this same symbol without regional aliases.
 
 The overseas table contains 128 individual `0x20`-byte records. Native
 consumers use `glyph_index << 5` as the source offset when copying a record. Each
-record is one 8-by-8 indexed 4bpp glyph.  `us_eu/glyph_indices.png` and
-`de/glyph_indices.png` show those records as a 16-column by 8-row tile grid.
+record is one 8-by-8 indexed 4bpp glyph.  `us_eu/glyph_indices.bmp` and
+`de/glyph_indices.bmp` show those records as a 16-column by 8-row tile grid.
 The two overseas source families are deliberately separate: US and EU bytes
 match exactly, while DE contains localized glyph data.
 
 JP uses the same decimal-digit and colon consumers, but has a shorter atlas.
-`jp/glyph_indices.png` contains exactly 31 tiles with no padded image row.
+`jp/glyph_indices.bmp` contains exactly 31 tiles with no padded image row.
 Its 992 bytes end at `0x084E07CC`, where the independently named next resource
 starts. The four halfwords immediately before the glyphs are separate map
 data, not a font header. This boundary was checked against the project's

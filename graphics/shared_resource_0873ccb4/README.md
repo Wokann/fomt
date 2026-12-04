@@ -1,6 +1,6 @@
 # Shared resource `0873CCB4`
 
-`full/native.png` contains all 12 native 4bpp tiles in their original order.
+`full/native.bmp` contains all 12 native 4bpp tiles in their original order.
 The ordinary graphics rules generate `native.4bpp` and `native.gbapal` from
 it. `archive.inc` declares the native selection, descriptor, and OAM tables
 and links those generated assets directly, without a ROM template or a

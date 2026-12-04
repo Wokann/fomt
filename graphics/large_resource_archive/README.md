@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native.png` is the editable atlas of all 768 tiles in their original
+`full/native.bmp` is the editable atlas of all 768 tiles in their original
 4bpp order. The 46 palette banks are stored in three JASC files:
 `palettes_00_15.pal`, `palettes_16_31.pal`, and `palettes_32_45.pal`.
 Each file stays within the existing graphics converter's 256-color limit.

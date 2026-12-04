@@ -1,7 +1,7 @@
 # Actor graphics pipeline
 
 The shared FoMT `IndexedResourceArchive` is authored in
-`actor_archive/native_tiles.png`, independent `palettes_*.pal` files, and
+`actor_archive/native_tiles.bmp`, independent `palettes_*.pal` files, and
 `archive.inc`. The atlas preserves every native tile, including hidden or
 unreferenced pixels. Generic gbagfx rules generate adjacent `.4bpp` and
 `.gbapal` files; `archive.inc` includes them between the source-owned tables.

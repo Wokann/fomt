@@ -22,7 +22,7 @@ eight additional 4bpp tiles, therefore it is rebuilt from a separate source.
 Each domain has one drawable OAM group, one BGR555 palette and one selection
 entry.
 
-`shared/full/native.png` and `de/full/native.png` are the editable atlases in
+`shared/full/native.bmp` and `de/full/native.bmp` are the editable atlases in
 native 4bpp tile order. Both use the byte-identical 16-color palette in
 `shared/full/native.pal`. The ordinary graphics rules generate source-adjacent
 `.4bpp` and `.gbapal` files. One `archive.inc` places the original selection,

@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native.png` is the editable atlas of all 109 tiles in native 4bpp order.
+`full/native.bmp` is the editable atlas of all 109 tiles in native 4bpp order.
 It is one tile wide so the generic PNG converter writes exactly 109 tiles,
 without an invented padding tile. `full/native.pal` contains both original
 16-color BGR555 banks. The generic graphics rules generate source-adjacent

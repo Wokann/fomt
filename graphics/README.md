@@ -6,7 +6,7 @@ dependencies, not a separate per-family export, patch, or verification stage.
 
 ## Build inputs and reference images
 
-PNG tile sources become `.1bpp`, `.4bpp`, or `.8bpp`; independent `.pal`
+Indexed BMP tile sources become `.1bpp`, `.4bpp`, or `.8bpp`; independent `.pal`
 sources become `.gbapal`. Tilemaps and native records remain independent
 sources rather than being reconstructed from a preview PNG. `archive.inc`
 files preserve the actual ordered archive tables and include their generated
@@ -17,7 +17,8 @@ intermediates.
 Each payload has one link-time delivery path through its actual C/C++ or
 assembly reference. `scaninc` discovers assembly `.include` and `.incbin`
 dependencies; the C preprocessor resolves headers and regional macros.
-Missing resources are built by shared suffix rules in
+Keep tile bitmaps indexed (1, 4, or 8 bits per pixel) with dimensions
+that are multiples of eight. Generate the tile bytes and palettes using
 `graphics_file_rules.mk`. Normal ROM recipes only link, use `objcopy`, and
 apply the standard `gbafix` header/padding operation. They do not read
 baserom or perform post-link resource replacement.
@@ -72,17 +73,17 @@ address investigations below, and linked older audit reports, retain their
 historical observations rather than defining the present build workflow.
 
 `tools/gbagfx` is vendored from pokeemerald and performs PNG/indexed-GBA tile
-and palette conversion. FoMT fonts are 1bpp records with twelve active rows,
-whereas GBA tile tools operate in 8x8 units. `tools/fontpad` adds four blank
-rows per glyph only for PNG conversion and validates those rows are blank when
+and palette conversion, with indexed BMP input for FoMT. FoMT fonts have
+twelve active rows, whereas GBA tile tools operate in 8x8 units. `tools/fontpad` adds four blank
+rows per glyph for tile conversion and validates those rows are blank when
 converting back. It also translates between FoMT's bit-7-first renderer order
-and gbagfx's bit-0-first PNG order, so source PNGs are not horizontally mirrored
+and gbagfx's tile bit order, so the source bitmaps are not horizontally mirrored
 and the assembled bytes remain lossless.
 
 ## First managed asset
 
-`font/shared/single_width_font.png` is the 487-glyph, 8x12 single-width stream,
-displayed as a 16-column grid of 8x16 cells. `font/shared/double_width_font.png`
+`font/shared/single_width_font.bmp` is the 487-glyph, 8x12 single-width stream,
+displayed as a 16-column grid of 8x16 cells. `font/shared/double_width_font.bmp`
 is the 6,922-glyph, 16x12 stream, displayed as a 32-column grid of 16x16 cells.
 The bottom four rows in every cell are required padding and must remain blank.
 The native ROM representation contains only the first twelve rows.
@@ -91,7 +92,7 @@ Byte-level audit of all four retail FoMT localizations establishes that both
 streams are physically identical. The metadata records their distinct physical
 ROM addresses: JP / US / EU / DE source addresses differ, but each range hashes
 to the same authoritative payload. Therefore the project deliberately maintains
-one editable PNG per stream rather than four redundant copies.
+one editable BMP per stream rather than four redundant copies.
 
 Rebuild this asset by requesting its actual output path, as shown above.
 The single-width output is 0x16D4 bytes and hashes to
@@ -99,7 +100,7 @@ The single-width output is 0x16D4 bytes and hashes to
 The double-width output is 0x288F0 bytes and hashes to
 `bb7ffb1ed47acb9a05d2789eae9f3236945a4892df746c5a4f9f1dde706c4d3e`.
 
-The PNG files are the authored resources; no JSON manifest maps them onto
+The BMP files are the authored resources; no JSON manifest maps them onto
 ROM ranges. The original single-width JP interval is `0x7515A8` with length
 `0x16D4`; US / EU / DE use `0x4F90CC` / `0x4F9128` / `0x71DDD4`.
 Use the four regional `compare` targets for full-ROM verification.
@@ -108,11 +109,11 @@ the tracked source images.
 
 ## Shared dialogue portraits
 
-`portraits/shared/native_tiles.png` is the editable 4-bit grayscale atlas in
-the archive's physical tile order. Each grayscale value is a native palette
+`portraits/shared/native_tiles.bmp` is the editable 4-bit indexed atlas in
+the archive's physical tile order. Each pixel holds a native palette
 index, not the displayed RGB color. Its 11,586 native tiles include pixels
 covered by OAM and pixels shared by several descriptors. The generic gbagfx
-rule emits `native_tiles.4bpp` beside the PNG, excluding the fourteen unused
+rule emits `native_tiles.4bpp` beside the BMP, excluding the fourteen unused
 image-grid cells at the end. Edit palette indexes, not RGB-matched colors:
 different indexes may intentionally have the same visible color.
 
@@ -120,7 +121,7 @@ The 52 independent palette banks are maintained in `palettes_00_15.pal`,
 `palettes_16_31.pal`, `palettes_32_47.pal`, and `palettes_48_51.pal`.
 `palette_trailer.pal` holds the separate, unindexed final bank referenced by
 `gPortraitArchivePaletteTrailer`. Each PAL is converted directly to its
-source-adjacent `.gbapal`; no palette is extracted from the atlas PNG.
+source-adjacent `.gbapal`; no palette is extracted from the atlas BMP.
 
 `archive.inc` keeps the native order of the 184 selection records, 184
 descriptors, 1,037 OAM entries, tiles, palette banks, trailing index table, and
@@ -138,13 +139,13 @@ Python, read a retail ROM, or apply a post-link patch for these portraits.
 
 `gfx-portraits-all` explicitly compares the generated tile interval and every
 palette bank against all four retail ROMs. These are optional regression
-checks; only PNG, PAL, archive tables, and the C converter are build inputs.
+checks; only BMP, PAL, archive tables, and the C converter are build inputs.
 The obsolete complete-frame overlay edit test has been removed.
 
 ## Actor animation frames
 
-`sprites/actor_archive/native_tiles.png` is the single 4-bit grayscale atlas for the
-24,398 actor tiles, in their original physical order. The generic PNG rule
+`sprites/actor_archive/native_tiles.bmp` is the single 4-bit indexed atlas for the
+24,398 actor tiles, in their original physical order. The generic BMP rule
 emits `native_tiles.4bpp` without the two unused image-grid cells.
 `palettes_000_015.pal` through `palettes_160_161.pal` independently maintain
 the 162 palette banks in numeric order, with at most sixteen banks per PAL.
@@ -310,7 +311,7 @@ below are historical, not assertions that either range is one table:
 
 ## Shared UI tile grid
 
-`ui/shared_resource/shared_resource.png` is the first production use of the
+`ui/shared_resource/shared_resource.bmp` is the first production use of the
 linear-grid converter. `UiSharedResourceData` identifies the resource as a
 0x120-byte (24x24 pixel) VRAM tile grid followed by one 16-colour BGR555
 palette. The exact tile and palette bytes are common to all four retail FoMT
@@ -327,7 +328,7 @@ the authored indexed PNG from a verified US ROM with:
 
 ## Intro Scene background
 
-`intro_scene/shared/background_tiles.png` is the original linear order of the
+`intro_scene/shared/background_tiles.bmp` is the original linear order of the
 Intro Scene's 0x6E00-byte VRAM payload: 40 by 22 4bpp tiles (320 by 176
 pixels). It is intentionally preserved as a tile source, rather than claimed
 to be a final screen capture. The runtime loads it directly to VRAM in
@@ -365,10 +366,9 @@ ROM extraction, JSON layout or post-link patch is involved.
 
 ## Records Screen task icons
 
-`ui/records_minigame/shared/task_00.png` through `task_06.png` are seven
+`ui/records_minigame/shared/task_00.bmp` through `task_06.bmp` are seven
 standalone 16x16 indexed 4bpp icon records.  Unlike a screen background,
-each PNG retains the exact sixteen-colour palette attached to that individual
-icon, and the Records Screen's C++ pointer table selects the display order.
+each icon has an independent sixteen-colour palette, and the Records Screen's C++ pointer table selects the display order.
 The source files therefore use stable physical record indices rather than
 invented gameplay labels.
 
@@ -386,10 +386,10 @@ the reason no OAM or JSON sidecar is involved.
 
 ## Farm Status Harvest Sprite task UI tile
 
-`ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.png`
+`ui/farm_status/harvest_sprite_task_ui_tile/shared/harvest_sprite_task_ui_tile.bmp`
 is a complete 8x8 indexed 4bpp OBJ tile.  The Farm Status initializer
 uploads its single tile and adjacent BGR555 palette together, so this is a
-genuine editable PNG source rather than a guessed tile arrangement.  It
+editable BMP source rather than a guessed tile arrangement.  It
 rebuilds through:
 
 See `ui/farm_status/harvest_sprite_task_ui_tile/README.md` for the verified ROM
@@ -397,7 +397,7 @@ offsets and runtime evidence.
 
 ## Farm-status screen background tiles
 
-`ui/farm_status/shared/base_tiles.png` is the 256x144 indexed 4bpp tile grid
+`ui/farm_status/shared/base_tiles.bmp` is the 256x144 indexed 4bpp tile grid
 loaded by `func_0806EC94`; `base_palettes.png` is its complete sixteen-bank
 palette source. The tile grid deliberately uses palette bank zero only: native
 BG tilemaps select the actual bank for every tile. This preserves the real
@@ -431,14 +431,14 @@ The native `.tilemap` sources are assembled directly in ROM order, without a
 Python-generated bundle. Normal four-region ROM comparisons cover all fourteen
 source records.
 
-The separate `winter/shared/tiles.png` stream also encodes directly with
+The separate `winter/shared/tiles.bmp` stream also encodes directly with
 Huffman-8/LZ2, ladder `3,5,7,8,10,12,14`, and the same `--tie=exchange` policy.
 Its 0x4800-byte source reproduces all 0x1FD4 packed bytes in JP, US, EU, and
 DE. JP now includes the same generated resource rather than raw `.byte` data.
 The obsolete winter template and fixed payload-length clips are removed.
 
 The nonwinter seasonal backdrop uses
-`ui/seasonal_background/shared/nonwinter_tiles.png`. Its 0x8000-byte source
+`ui/seasonal_background/shared/nonwinter_tiles.bmp`. Its 0x8000-byte source
 encodes to the exact 0x2298-byte native Huffman-8/LZ2 stream with ladder
 `2,5,8,10,11,12,14` and `--tie=exchange`. Both seasonal tile sources retain
 native indices; their palettes and maps remain separate runtime resources.

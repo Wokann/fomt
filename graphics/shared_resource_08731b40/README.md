@@ -1,6 +1,6 @@
 # Shared resource `08731B40`
 
-`full/native.png` stores all 794 native 4bpp tiles in their physical archive
+`full/native.bmp` stores all 794 native 4bpp tiles in their physical archive
 order. `full/native.pal` stores the three 16-color BGR555 palettes. The generic
 graphics rules convert them to adjacent `.4bpp` and `.gbapal` products, while
 `archive.inc` defines the original selector, descriptor, OAM, and final index

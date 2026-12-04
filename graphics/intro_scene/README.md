@@ -8,14 +8,14 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/background_tiles.png` and `shared/background_palettes.pal` are the
+`shared/background_tiles.bmp` and `shared/background_palettes.pal` are the
 authoritative editable sources for the decoded linear 4bpp Intro Scene VRAM
 payload and its three BGR555 palette banks.
 
 The checked source represents the native tile order. It is not a guessed final
 screen layout: other Intro Scene resources, palette choices, display registers
 and possible composition remain distinct runtime data. The C tools rebuild
-the 4bpp tiles and their `0x70` Raw-LZ2 stream directly from the PNG. The
+the 4bpp tiles and their `0x70` Raw-LZ2 stream directly from the BMP. The
 `--literal-tail` encoder strategy reproduces the three final retail literal
 commands, so the resulting 0x49BC-byte stream matches the original byte for
 byte without reading it during the build. The old original-stream copy has been removed.
@@ -49,11 +49,11 @@ and frame entries. The data proves complete OAM-composited PNG frames without
 inventing a layout sidecar.
 
 Each of `indexed_archive/jp/`, `us_eu/`, and `de/` contains the actual
-regional sources. `title_tiles.png` stores 8bpp title tiles; `frame_tiles.png`
+regional sources. `title_tiles.bmp` stores 8bpp title tiles; `frame_tiles.bmp`
 stores 4bpp frame tiles. The OAM color-depth bit verifies the split. This
 replaces the old mixed-depth atlas incorrectly presented as a single 4bpp
 image. Every physical tile, including hidden and shared pixels, is retained.
-The PNG palette used to preview the title is not a palette compilation input.
+The bitmap palette used to preview the title is not a palette compilation input.
 
 Independent `palettes_00_15.pal` and `palettes_16_17.pal` (JP) or
 `palettes_16_18.pal` (overseas) preserve the counted palette table, including
@@ -87,7 +87,7 @@ explicit assembly-to-binary rule. The overseas encoders use slot zero rather
 than fixed-size padding. Three changed-source fixtures per group also pass
 native decode checks; the normal four-region ROM builds match every byte.
 
-三种开场归档均由实际七表源码、图块 PNG 和独立 PAL 编译为 `archive.bin`，
+三种开场归档均由实际七表源码、图块 BMP 和独立 PAL 编译为 `archive.bin`，
 再通过共享压缩规则生成 `archive.bin.lz`。US/EU 和 DE 的 Huffman-8/LZ2
 已使用通用交换排序策略独立匹配，旧模板移除；不新增归档重建脚本或补丁。
 
@@ -111,7 +111,7 @@ separate, raw `0x118`-byte archive with three complete 16-by-16 OAM frames.
 Its native bytes are identical in JP, US, EU, and DE. All three views share
 the same four native tiles and palette; their original PNG exports were
 byte-for-byte duplicates. The ordinary C `gbagfx` rules compile tiles from
-`frame_0000.png` and the palette from the independent `frame_0000.pal`. The selection, descriptor,
+`frame_0000.bmp` and the palette from the independent `frame_0000.pal`. The selection, descriptor,
 OAM, and animation records are written directly in the assembly source;
 there is no ROM-template rebuild or post-link patch for this archive.
 
@@ -155,7 +155,7 @@ The checked-in `.tilemap` files deliberately preserve this decoded native
 interleaving; the rendered layer PNGs must not replace them as source data.
 
 The startup tile payload uses the `230` Huffman-8/LZ3 family. `gbagfx` converts
-the tile PNG and independent palette PAL into adjacent `.4bpp` and `.gbapal` resources;
+the tile BMP and independent palette PAL into adjacent `.4bpp` and `.gbapal` resources;
 the C `fomt-lz` tool directly packs the tiles into `.4bpp.lz`, using ladder
 `5,10,14` and `--greedy --tie=exchange`. The complete 14704-byte retail stream
 matches without output-size padding; `startup_tiles.original.lz` is removed.

@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native.png` is the editable native-order atlas of all 40 4bpp tiles;
+`full/native.bmp` is the editable native-order atlas of all 40 4bpp tiles;
 `full/native.pal` contains the one BGR555 palette bank. Ordinary suffix
 rules generate `.4bpp` and `.gbapal` beside these sources. `archive.inc`
 preserves the original selector, descriptor, OAM, and selection tables and

@@ -1,6 +1,6 @@
 # Shared resource `08755154`
 
-`full/group_000.png` is the editable indexed-PNG source. The ordinary graphics
+`full/group_000.bmp` is the editable indexed BMP source. The ordinary graphics
 rules convert it to adjacent `.4bpp` and `.gbapal` files. Selection,
 descriptor, OAM, and table-count records sit directly at the original position
 in the assembly source; the generated tiles and palette are included there.

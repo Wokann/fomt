@@ -8,14 +8,14 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/task_00.png` through `task_06.png` are the seven physical task-icon
+`shared/task_00.bmp` through `task_06.bmp` are the seven physical task-icon
 records used by the Records Screen.  Each file is a complete 16-by-16 indexed
 4bpp source with the original record's own sixteen-colour BGR555 palette.
 They are not screen captures and do not require a tilemap, OAM description or
 JSON layout sidecar.
 
 `records_screen_data.cc` contains the runtime pointer table.  It chooses the
-presentation order from these physical records, so the PNG suffix is kept as
+presentation order from these physical records, so the source name uses
 the stable ROM-order index rather than assigning unproven gameplay names to
 the individual icons.
 
@@ -32,8 +32,8 @@ Every pair is `0x80` bytes of 4bpp tiles followed by `0x20` bytes of BGR555
 palette data. The Make rules record these physical bounds and compare each
 generated tile/palette file with the corresponding retail ROM range.
 
-The normal build uses the shared `PNG -> .4bpp/.gbapal` Make rules and
-`gbagfx`, one PNG at a time. The shared range verifier is used only by the
+The normal build uses the shared BMP-to-4bpp and PAL-to-GBAPAL rules and
+`gbagfx`. The shared range verifier is used only by the
 explicit test target, not by the conversion path.
 
 This rebuilds the source-adjacent `shared/task_XX.4bpp` and

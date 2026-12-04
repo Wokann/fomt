@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`full/native_0.png` and `full/native_1.png` are the editable native-order
+`full/native_0.bmp` and `full/native_1.bmp` are the editable native-order
 indexed tile atlases (64 and 9 tiles). `full/native.pal` contains all thirteen
 16-color palette banks. The generic graphics rules produce `.4bpp` and
 `.gbapal` assets; `archive.inc` links them with the original selector,

@@ -20,7 +20,7 @@ in JP, US, EU, and DE and occupy these verified half-open ranges:
 | DE | `0x401184` | `0x41E9BC` |
 
 `shared/map_data.inc` lists the real ROM order and labels. The ordinary
-Make rules convert seven editable PNG tile sets to `.4bpp`, eleven editable
+Make rules convert seven editable BMP tile sets to `.4bpp`, eleven editable
 JASC palettes to `.gbapal`, and then use the shared `tools/fomt-lz/fomt-lz` codec to
 make the source-adjacent `.lz` files. The other 24 sources are native u16
 `.tilemap` files, preserving tile indices, flip flags, and palette banks.
@@ -76,7 +76,7 @@ bytes, identical in all four regions:
 palette bank previews the tile indices only; the final map's palette-bank
 selection and composition remain in its independent tilemaps. Both 240-colour
 palettes are authored separately as `layer_1.pal` and `layer_2.pal`, never
-derived from the tile PNG. The existing three `.tilemap` files remain native
+derived from the tile BMP. The existing three `.tilemap` files remain native
 u16 map records. The old tracked `.4bpp` and `.gbapal` files are now generated
 artifacts, using the normal gbagfx suffix rules.
 
@@ -171,7 +171,7 @@ sources replace tracked converter outputs; 92 existing u16 tilemaps keep their
 native tile/flip/palette records. PNG palette previews show only the first
 bank, not a reconstructed complete scene. Map `02` shares its tiles with
 `gFarmOutdoorTilesLz`, so both callers use the existing UI source path
-`graphics/ui/scene_080b55d0_main/shared/main_tiles.png`. No duplicate tile
+`graphics/ui/scene_080b55d0_main/shared/main_tiles.bmp`. No duplicate tile
 asset or new resource-specific tool is introduced.
 
 All natural encodings already match the original bytes. Necessary ladder,

@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/visual_00.png` through `shared/visual_06.png` are the seven native-index
+`shared/visual_00.bmp` through `shared/visual_06.bmp` are the seven native-index
 4bpp tile atlases selected by `gFarmHouseVisualDescriptors`.
 The house setup branch at `0x080A924C` reads each descriptor's source pointer
 at `+0x18`, passes it directly to `Unpack`, and obtains the destination tile

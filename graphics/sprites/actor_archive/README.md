@@ -1,6 +1,6 @@
 # Actor archive
 
-Edit `native_tiles.png` for pixels and the independent `palettes_*.pal` files
+Edit `native_tiles.bmp` for pixels and the independent `palettes_*.pal` files
 for colors. Each 4-bit grayscale atlas pixel stores a native palette index,
 not an RGB color. The atlas stores all 24,398 tiles in physical table order,
 including OAM-covered pixels and tiles belonging to unreferenced descriptors.

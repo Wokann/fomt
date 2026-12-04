@@ -1,6 +1,6 @@
 # Shared resource `0873AE54`
 
-`full/group_000.png` and `full/group_001.png` are the editable indexed-PNG
+`full/group_000.bmp` and `full/group_001.bmp` are the editable indexed BMP
 sources. The ordinary graphics rules convert them to adjacent `.4bpp` and
 `.gbapal` files. The two pictures must retain the same palette: the graphics
 target compares the generated palette files and fails if they differ. The

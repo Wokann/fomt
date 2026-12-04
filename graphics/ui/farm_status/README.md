@@ -8,7 +8,7 @@
 > Removed helpers can be recovered from Git revision `31411d1d` if an old
 > audit must be reproduced. Normal builds do not read baserom or patch ROMs.
 
-`shared/base_tiles.png` is the editable, linear 4bpp tile source. Its pixels
+`shared/base_tiles.bmp` is the editable, linear 4bpp tile source. Its pixels
 retain their native values from 0 through 15; it deliberately displays only
 palette bank zero.
 
@@ -35,7 +35,7 @@ bank, so a rendered PNG cannot losslessly replace it. These `.tilemap` source
 files are deliberately direct native resources rather than a JSON layout
 sidecar. `reference/` contains their convenient generated PNG previews.
 
-`winter/shared/tiles.png` is the separate 256-by-144 native 4bpp source.
+`winter/shared/tiles.bmp` is the separate 256-by-144 native 4bpp source.
 The shared C `encode-huff8-lz2` rule uses ladder `3,5,7,8,10,12,14` and
 `--tie=exchange` to reproduce the complete `0x1FD4`-byte stream directly
 from its `0x4800` source bytes. The old compressed template is removed.

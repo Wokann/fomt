@@ -1,6 +1,6 @@
 # Shared resource `08527094`
 
-`full/native.png` contains the four native tiles in ROM order. The ordinary
+`full/native.bmp` contains the four native tiles in ROM order. The ordinary
 graphics rules generate `native.4bpp` and `native.gbapal` from it. `archive.inc`
 declares the native selector, descriptor, OAM, and entry tables and links those
 assets directly, without a ROM template or post-link patch. The existing
@@ -26,4 +26,4 @@ All four regions include the same `archive.inc` and define
 references, including three former JP literal-pool byte words, relocate
 directly to the archive definition.
 
-`preview/` is reference-only; compilation reads `full/native.png` only.
+`preview/` is reference-only; compilation reads `full/native.bmp` only.

@@ -1,5 +1,5 @@
     @ Shared actor-animation IndexedResourceArchive, in native table order.
-    @ Author native_tiles.png and independent PAL banks in physical order.
+    @ Author native_tiles.bmp and independent PAL banks in physical order.
     @ Complete OAM frames are reference views, not build inputs.
 
     @ Table 1: 2551 records, 4 bytes each.

@@ -21,7 +21,7 @@ same editable source. DE retains the same 27 selected groups but has three
 additional native layout records and four additional 4bpp tiles. Each source
 domain has one BGR555 palette and 27 selection entries.
 
-`shared/full/native.png` and `de/full/native.png` store tiles in physical ROM
+`shared/full/native.bmp` and `de/full/native.bmp` store tiles in physical ROM
 order; `shared/full/native.pal` stores the palette used by all four regions.
 The generic graphics rules convert these sources to adjacent `.4bpp` and
 `.gbapal` build products. `archive.inc` places the common selection and final

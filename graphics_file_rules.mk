@@ -6,10 +6,10 @@
 # Both font streams are physically identical in all four retail FoMT
 # localizations. Native records have twelve active rows and are padded only
 # for gbagfx's 8x8 tile conversion.
-FONT_SHARED_SINGLE_PNG := graphics/font/shared/single_width_font.png
+FONT_SHARED_SINGLE_BMP := graphics/font/shared/single_width_font.bmp
 FONT_SHARED_SINGLE_PADDED := graphics/font/shared/single_width_font.padded.1bpp
 FONT_SHARED_SINGLE_BIN := graphics/font/shared/single_width_font.1bpp
-FONT_SHARED_DOUBLE_PNG := graphics/font/shared/double_width_font.png
+FONT_SHARED_DOUBLE_BMP := graphics/font/shared/double_width_font.bmp
 FONT_SHARED_DOUBLE_PADDED := graphics/font/shared/double_width_font.padded.1bpp
 FONT_SHARED_DOUBLE_BIN := graphics/font/shared/double_width_font.1bpp
 
@@ -25,11 +25,11 @@ PORTRAIT_NATIVE_TILES := $(PORTRAIT_SOURCE_DIR)/native_tiles.4bpp
 ACTOR_NATIVE_TILES := graphics/sprites/actor_archive/native_tiles.4bpp
 
 # Farm-status background tiles are a 16-palette-bank, linear 4bpp grid.  The
-# native Huffman/LZ3 stream is encoded directly from the current PNG-generated
+# native Huffman/LZ3 stream is encoded directly from the current BMP-generated
 # tile bytes, using the same generic C encoder as the other packed resources.
 FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/ui/farm_status/shared/secondary_tilemaps
 
-FARM_STATUS_WINTER_TILES_SOURCE := graphics/ui/farm_status/winter/shared/tiles.png
+FARM_STATUS_WINTER_TILES_SOURCE := graphics/ui/farm_status/winter/shared/tiles.bmp
 FARM_STATUS_WINTER_OUTPUT_DIR := graphics/ui/farm_status/winter/shared
 FARM_STATUS_WINTER_TILES_BIN := $(FARM_STATUS_WINTER_OUTPUT_DIR)/winter_tiles.4bpp
 
@@ -37,8 +37,8 @@ FARM_STATUS_WINTER_TILES_BIN := $(FARM_STATUS_WINTER_OUTPUT_DIR)/winter_tiles.4b
 # 0x6E00-byte resource is a 40-by-22 linear 4bpp tile image (320 by 176
 # pixels) and the immediately following 0x60 bytes are three palette banks.
 # The stream and palette are byte-identical in JP, US, EU and DE.
-INTRO_BACKGROUND_TILES_SOURCE := graphics/intro_scene/shared/background_tiles.png
-INTRO_BACKGROUND_TILES_BIN := $(INTRO_BACKGROUND_TILES_SOURCE:.png=.4bpp)
+INTRO_BACKGROUND_TILES_SOURCE := graphics/intro_scene/shared/background_tiles.bmp
+INTRO_BACKGROUND_TILES_BIN := $(INTRO_BACKGROUND_TILES_SOURCE:.bmp=.4bpp)
 INTRO_BACKGROUND_PACKED_BIN := $(INTRO_BACKGROUND_TILES_BIN).lz
 
 # Childhood-story maps are twenty independent 32x20 halfword tilemaps.
@@ -177,20 +177,20 @@ $(FONT_PAD): $(FONT_PAD_DIR)/fontpad.c $(FONT_PAD_DIR)/Makefile
 $(OAM_PACK): $(OAM_PACK_DIR)/oam_pack.c $(OAM_PACK_DIR)/Makefile
 	@$(MAKE) -C $(OAM_PACK_DIR)
 
-$(FONT_SHARED_SINGLE_PADDED): $(FONT_SHARED_SINGLE_PNG) $(GFX_TOOL)
+$(FONT_SHARED_SINGLE_PADDED): $(FONT_SHARED_SINGLE_BMP) $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@
 
 $(FONT_SHARED_SINGLE_BIN): $(FONT_SHARED_SINGLE_PADDED) $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-12-from-16 $< $@ 16 487
 
-$(FONT_SHARED_DOUBLE_PADDED): $(FONT_SHARED_DOUBLE_PNG) $(GFX_TOOL)
+$(FONT_SHARED_DOUBLE_PADDED): $(FONT_SHARED_DOUBLE_BMP) $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@
 
 $(FONT_SHARED_DOUBLE_BIN): $(FONT_SHARED_DOUBLE_PADDED) $(FONT_PAD)
 	@$(FONT_PAD) trim-grid-16x12-from-16x16 $< $@ 32 6922
 
 # The 16-tile-wide atlases end with 14 and 2 unused image-grid cells.
-# Emit only the actual native table records through the generic PNG rule.
+# Emit only the actual native table records through the generic tile rule.
 $(PORTRAIT_NATIVE_TILES): GFX_TILE_COUNT := 11586
 $(ACTOR_NATIVE_TILES): GFX_TILE_COUNT := 24398
 
@@ -604,11 +604,20 @@ $(UI_GRAPHICS_SIZE_HEADER): graphics/ui/shared_resource/shared_resource.4bpp gra
 
 # Standard source-adjacent conversions mirror pret's graphics_file_rules.mk.
 # Assets that need exact record packing or a retail-compatible compressor keep
-# dedicated rules above; ordinary PNG-derived files use these shared rules.
+# dedicated rules above; indexed tiles use these shared rules.
+%.1bpp: %.bmp $(GFX_TOOL)
+	@$(GFX_TOOL) $< $@
+
 %.1bpp: %.png $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@
 
+%.4bpp: %.bmp $(GFX_TOOL)
+	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
+
 %.4bpp: %.png $(GFX_TOOL)
+	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
+
+%.8bpp: %.bmp $(GFX_TOOL)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
 %.8bpp: %.png $(GFX_TOOL)
