@@ -179,7 +179,11 @@ struct PlayerActor : PlayerActorBase {
     u8 tool_charge_frames;
     u8 unk_43;
     u16 tool_action_animation;
-    u8 unk_46[0x60 - 0x46];
+    u8 unk_46[0x4E - 0x46];
+    // Advance the swing step when the animation timer expires.
+    u8 tool_swing_step;
+    u8 tool_swing_limit;
+    u8 unk_50[0x60 - 0x50];
     FishingCatchResult caught_fish;
     u8 unk_78;
     u8 unk_79;
@@ -202,7 +206,7 @@ struct PlayerActor : PlayerActorBase {
     u8 animal_push_timeout;
     u8 animal_push_duration;
     u8 unk_B5[0xC0 - 0xB5];
-    u8 unk_C0;
+    u8 action_active;
     u8 unk_C1;
     u8 update_suspended;
     u8 condition_action;

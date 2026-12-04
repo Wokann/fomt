@@ -601,7 +601,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       unk_A4(1), unk_A6(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
-      unk_C0(0), unk_C1(0),
+      action_active(0), unk_C1(0),
       update_suspended(false), condition_action(0), unk_C4(0), unk_C5(0)
 {
     PlayerActorConstructionHook(this);
@@ -1176,7 +1176,7 @@ void PlayerActor::UpdateWhileSuspended(EntityUpdateContext const & context)
 {
     unk_C1 = 0;
     if (!update_suspended) {
-        if (unk_C0) {
+        if (action_active) {
             UpdateAction(nullptr, false);
             u16 animation = static_cast<u16>(SelectActionAnimation());
             if (anim_id != animation)
@@ -10275,7 +10275,7 @@ void PlayerActor::EatFood(Food const & food)
         action_state = 54;
     else
         action_state = 55;
-    unk_C0 = 1;
+    action_active = 1;
     SetAnim(ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
 }
 
@@ -22906,7 +22906,7 @@ bool PlayerActor::IsRidingHorse() const
 
 u8 PlayerActor::vfunc_3C() const
 {
-    return unk_C0;
+    return action_active;
 }
 
 Box GetMountedPlayerBounds(i32 x, i32 y)
