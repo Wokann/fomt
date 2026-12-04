@@ -183,7 +183,9 @@ ROM, `.original.lz`, packing template or post-link patch is a build input.
 
 The selected JP/US base-offset definitions and EU `+4` adjustments are gone:
 378 `.set` definitions become real physical labels. Equal bytes at the three
-distinct starts `gUnk_MapDataResource_341`, `_356` and `_366` keep three distinct
+distinct starts `gMapMineStartingFloorTilemapLayer1Lz`,
+`gMapMineStandardFloorTilemapLayer1Lz` and `gMapLakeMineUndergroundLakeTilemapLayer1Lz`
+keep three distinct
 resources; content equality does not imply pointer identity. Whole-ROM
 relocation inspection confirms 170 actual start references per region,
 including the existing UI caller. JP `0xD683` crosses `ldrh; ldr; ands`, and DE

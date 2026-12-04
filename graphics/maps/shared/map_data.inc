@@ -1,128 +1,128 @@
 @ First contiguous MapData visual stream run, shared by JP/US/EU/DE.
 @ Each symbol is the actual stream start used by gMapData.
-    .global gUnk_MapDataResource_092
-gUnk_MapDataResource_092:
+    .global gMapMothersHillMiddleTilesLz
+gMapMothersHillMiddleTilesLz:
     .incbin "graphics/maps/shared/map_14/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_093
-gUnk_MapDataResource_093:
+    .global gMapMothersHillMiddleDayPaletteLz
+gMapMothersHillMiddleDayPaletteLz:
     .incbin "graphics/maps/shared/map_14/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_095
-gUnk_MapDataResource_095:
+    .global gMapMothersHillMiddleTilemapLayer0Lz
+gMapMothersHillMiddleTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_14/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_096
-gUnk_MapDataResource_096:
+    .global gMapMothersHillMiddleTilemapLayer1Lz
+gMapMothersHillMiddleTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_14/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_097
-gUnk_MapDataResource_097:
+    .global gMapMothersHillMiddleTilemapLayer2Lz
+gMapMothersHillMiddleTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_14/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_094
-gUnk_MapDataResource_094:
+    .global gMapMothersHillMiddleNightPaletteLz
+gMapMothersHillMiddleNightPaletteLz:
     .incbin "graphics/maps/shared/map_14/layer_2.gbapal.lz"
-    .global gUnk_MapDataResource_100
-gUnk_MapDataResource_100:
+    .global gMapMothersHillMiddleWinterTilesLz
+gMapMothersHillMiddleWinterTilesLz:
     .incbin "graphics/maps/shared/map_15/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_101
-gUnk_MapDataResource_101:
+    .global gMapMothersHillMiddleWinterDayPaletteLz
+gMapMothersHillMiddleWinterDayPaletteLz:
     .incbin "graphics/maps/shared/map_15/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_103
-gUnk_MapDataResource_103:
+    .global gMapMothersHillMiddleWinterTilemapLayer0Lz
+gMapMothersHillMiddleWinterTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_15/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_104
-gUnk_MapDataResource_104:
+    .global gMapMothersHillMiddleWinterTilemapLayer1Lz
+gMapMothersHillMiddleWinterTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_15/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_105
-gUnk_MapDataResource_105:
+    .global gMapMothersHillMiddleWinterTilemapLayer2Lz
+gMapMothersHillMiddleWinterTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_15/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_102
-gUnk_MapDataResource_102:
+    .global gMapMothersHillMiddleWinterNightPaletteLz
+gMapMothersHillMiddleWinterNightPaletteLz:
     .incbin "graphics/maps/shared/map_15/layer_2.gbapal.lz"
-    .global gUnk_MapDataResource_244
-gUnk_MapDataResource_244:
+    .global gMapHorseStableTilemapLayer0Lz
+gMapHorseStableTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_40/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_245
-gUnk_MapDataResource_245:
+    .global gMapHorseStableTilemapLayer1Lz
+gMapHorseStableTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_40/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_246
-gUnk_MapDataResource_246:
+    .global gMapHorseStableTilemapLayer2Lz
+gMapHorseStableTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_40/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_056
-gUnk_MapDataResource_056:
+    .global gMapMineralBeachTilesLz
+gMapMineralBeachTilesLz:
     .incbin "graphics/maps/shared/map_08/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_057
-gUnk_MapDataResource_057:
+    .global gMapMineralBeachDayPaletteLz
+gMapMineralBeachDayPaletteLz:
     .incbin "graphics/maps/shared/map_08/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_059
-gUnk_MapDataResource_059:
+    .global gMapMineralBeachTilemapLayer0Lz
+gMapMineralBeachTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_08/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_060
-gUnk_MapDataResource_060:
+    .global gMapMineralBeachTilemapLayer1Lz
+gMapMineralBeachTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_08/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_061
-gUnk_MapDataResource_061:
+    .global gMapMineralBeachTilemapLayer2Lz
+gMapMineralBeachTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_08/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_058
-gUnk_MapDataResource_058:
+    .global gMapMineralBeachNightPaletteLz
+gMapMineralBeachNightPaletteLz:
     .incbin "graphics/maps/shared/map_08/layer_2.gbapal.lz"
-    .global gUnk_MapDataResource_064
-gUnk_MapDataResource_064:
+    .global gMapMineralBeachWinterTilesLz
+gMapMineralBeachWinterTilesLz:
     .incbin "graphics/maps/shared/map_09/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_065
-gUnk_MapDataResource_065:
+    .global gMapMineralBeachWinterDayPaletteLz
+gMapMineralBeachWinterDayPaletteLz:
     .incbin "graphics/maps/shared/map_09/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_067
-gUnk_MapDataResource_067:
+    .global gMapMineralBeachWinterTilemapLayer0Lz
+gMapMineralBeachWinterTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_09/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_068
-gUnk_MapDataResource_068:
+    .global gMapMineralBeachWinterTilemapLayer1Lz
+gMapMineralBeachWinterTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_09/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_069
-gUnk_MapDataResource_069:
+    .global gMapMineralBeachWinterTilemapLayer2Lz
+gMapMineralBeachWinterTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_09/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_066
-gUnk_MapDataResource_066:
+    .global gMapMineralBeachWinterNightPaletteLz
+gMapMineralBeachWinterNightPaletteLz:
     .incbin "graphics/maps/shared/map_09/layer_2.gbapal.lz"
-    .global gUnk_MapDataResource_222
-gUnk_MapDataResource_222:
+    .global gMapFarmAnimalBuildingsAndMineEntranceTilesLz
+gMapFarmAnimalBuildingsAndMineEntranceTilesLz:
     .incbin "graphics/maps/shared/map_36/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_223
-gUnk_MapDataResource_223:
+    .global gMapFarmAnimalBuildingsAndMineEntrancePaletteLz
+gMapFarmAnimalBuildingsAndMineEntrancePaletteLz:
     .incbin "graphics/maps/shared/map_36/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_268
-gUnk_MapDataResource_268:
+    .global gMapPoultryFarmHouse1FTilemapLayer0Lz
+gMapPoultryFarmHouse1FTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_44/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_269
-gUnk_MapDataResource_269:
+    .global gMapPoultryFarmHouse1FTilemapLayer1Lz
+gMapPoultryFarmHouse1FTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_44/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_270
-gUnk_MapDataResource_270:
+    .global gMapPoultryFarmHouse1FTilemapLayer2Lz
+gMapPoultryFarmHouse1FTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_44/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_273
-gUnk_MapDataResource_273:
+    .global gMapPoultryFarmHouse2FTilemapLayer0Lz
+gMapPoultryFarmHouse2FTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_45/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_274
-gUnk_MapDataResource_274:
+    .global gMapPoultryFarmHouse2FTilemapLayer1Lz
+gMapPoultryFarmHouse2FTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_45/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_275
-gUnk_MapDataResource_275:
+    .global gMapPoultryFarmHouse2FTilemapLayer2Lz
+gMapPoultryFarmHouse2FTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_45/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_266
-gUnk_MapDataResource_266:
+    .global gMapPoultryFarmHouseTilesLz
+gMapPoultryFarmHouseTilesLz:
     .incbin "graphics/maps/shared/map_44/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_267
-gUnk_MapDataResource_267:
+    .global gMapPoultryFarmHousePaletteLz
+gMapPoultryFarmHousePaletteLz:
     .incbin "graphics/maps/shared/map_44/layer_1.gbapal.lz"
-    .global gUnk_MapDataResource_195
-gUnk_MapDataResource_195:
+    .global gMapChurchTilemapLayer0Lz
+gMapChurchTilemapLayer0Lz:
     .incbin "graphics/maps/shared/map_31/layer_3.tilemap.lz"
-    .global gUnk_MapDataResource_196
-gUnk_MapDataResource_196:
+    .global gMapChurchTilemapLayer1Lz
+gMapChurchTilemapLayer1Lz:
     .incbin "graphics/maps/shared/map_31/layer_4.tilemap.lz"
-    .global gUnk_MapDataResource_197
-gUnk_MapDataResource_197:
+    .global gMapChurchTilemapLayer2Lz
+gMapChurchTilemapLayer2Lz:
     .incbin "graphics/maps/shared/map_31/layer_5.tilemap.lz"
-    .global gUnk_MapDataResource_321
-gUnk_MapDataResource_321:
+    .global gMapCottagesTilesLz
+gMapCottagesTilesLz:
     .incbin "graphics/maps/shared/map_53/layer_0.4bpp.lz"
-    .global gUnk_MapDataResource_322
-gUnk_MapDataResource_322:
+    .global gMapCottagesPaletteLz
+gMapCottagesPaletteLz:
     .incbin "graphics/maps/shared/map_53/layer_1.gbapal.lz"

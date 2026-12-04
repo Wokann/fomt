@@ -5,805 +5,805 @@ extern "C" {
 
 // All 272 distinct compressed visual payloads build from PNG/PAL/native maps.
 // Shared fields reference the same physical payload, not copied assets.
-extern u8 const gUnk_MapDataResource_000[];
-extern u8 const gUnk_MapDataResource_001[];
-extern u8 const gUnk_MapDataResource_002[];
-extern u8 const gUnk_MapDataResource_003[];
-extern u8 const gUnk_MapDataResource_004[];
-extern u8 const gUnk_MapDataResource_005[];
-extern u8 const gUnk_MapDataResource_008[];
-extern u8 const gUnk_MapDataResource_009[];
-extern u8 const gUnk_MapDataResource_010[];
-extern u8 const gUnk_MapDataResource_011[];
-extern u8 const gUnk_MapDataResource_012[];
-extern u8 const gUnk_MapDataResource_013[];
-extern u8 const gUnk_MapDataResource_014[];
-extern u8 const gUnk_MapDataResource_015[];
-extern u8 const gUnk_MapDataResource_016[];
-extern u8 const gUnk_MapDataResource_017[];
-extern u8 const gUnk_MapDataResource_018[];
-extern u8 const gUnk_MapDataResource_019[];
-extern u8 const gUnk_MapDataResource_022[];
-extern u8 const gUnk_MapDataResource_023[];
-extern u8 const gUnk_MapDataResource_024[];
-extern u8 const gUnk_MapDataResource_025[];
-extern u8 const gUnk_MapDataResource_026[];
-extern u8 const gUnk_MapDataResource_027[];
-extern u8 const gUnk_MapDataResource_028[];
-extern u8 const gUnk_MapDataResource_029[];
-extern u8 const gUnk_MapDataResource_030[];
-extern u8 const gUnk_MapDataResource_031[];
-extern u8 const gUnk_MapDataResource_032[];
-extern u8 const gUnk_MapDataResource_033[];
-extern u8 const gUnk_MapDataResource_036[];
-extern u8 const gUnk_MapDataResource_037[];
-extern u8 const gUnk_MapDataResource_038[];
-extern u8 const gUnk_MapDataResource_039[];
-extern u8 const gUnk_MapDataResource_040[];
-extern u8 const gUnk_MapDataResource_041[];
-extern u8 const gUnk_MapDataResource_042[];
-extern u8 const gUnk_MapDataResource_043[];
-extern u8 const gUnk_MapDataResource_044[];
-extern u8 const gUnk_MapDataResource_045[];
-extern u8 const gUnk_MapDataResource_046[];
-extern u8 const gUnk_MapDataResource_047[];
-extern u8 const gUnk_MapDataResource_050[];
-extern u8 const gUnk_MapDataResource_051[];
-extern u8 const gUnk_MapDataResource_052[];
-extern u8 const gUnk_MapDataResource_053[];
-extern u8 const gUnk_MapDataResource_054[];
-extern u8 const gUnk_MapDataResource_055[];
-extern u8 const gUnk_MapDataResource_056[];
-extern u8 const gUnk_MapDataResource_057[];
-extern u8 const gUnk_MapDataResource_058[];
-extern u8 const gUnk_MapDataResource_059[];
-extern u8 const gUnk_MapDataResource_060[];
-extern u8 const gUnk_MapDataResource_061[];
-extern u8 const gUnk_MapDataResource_064[];
-extern u8 const gUnk_MapDataResource_065[];
-extern u8 const gUnk_MapDataResource_066[];
-extern u8 const gUnk_MapDataResource_067[];
-extern u8 const gUnk_MapDataResource_068[];
-extern u8 const gUnk_MapDataResource_069[];
-extern u8 const gUnk_MapDataResource_070[];
-extern u8 const gUnk_MapDataResource_071[];
-extern u8 const gUnk_MapDataResource_072[];
-extern u8 const gUnk_MapDataResource_073[];
-extern u8 const gUnk_MapDataResource_074[];
-extern u8 const gUnk_MapDataResource_075[];
-extern u8 const gUnk_MapDataResource_078[];
-extern u8 const gUnk_MapDataResource_079[];
-extern u8 const gUnk_MapDataResource_080[];
-extern u8 const gUnk_MapDataResource_081[];
-extern u8 const gUnk_MapDataResource_082[];
-extern u8 const gUnk_MapDataResource_083[];
-extern u8 const gUnk_MapDataResource_084[];
-extern u8 const gUnk_MapDataResource_085[];
-extern u8 const gUnk_MapDataResource_086[];
-extern u8 const gUnk_MapDataResource_089[];
-extern u8 const gUnk_MapDataResource_090[];
-extern u8 const gUnk_MapDataResource_091[];
-extern u8 const gUnk_MapDataResource_092[];
-extern u8 const gUnk_MapDataResource_093[];
-extern u8 const gUnk_MapDataResource_094[];
-extern u8 const gUnk_MapDataResource_095[];
-extern u8 const gUnk_MapDataResource_096[];
-extern u8 const gUnk_MapDataResource_097[];
-extern u8 const gUnk_MapDataResource_100[];
-extern u8 const gUnk_MapDataResource_101[];
-extern u8 const gUnk_MapDataResource_102[];
-extern u8 const gUnk_MapDataResource_103[];
-extern u8 const gUnk_MapDataResource_104[];
-extern u8 const gUnk_MapDataResource_105[];
-extern u8 const gUnk_MapDataResource_106[];
-extern u8 const gUnk_MapDataResource_107[];
-extern u8 const gUnk_MapDataResource_108[];
-extern u8 const gUnk_MapDataResource_109[];
-extern u8 const gUnk_MapDataResource_110[];
-extern u8 const gUnk_MapDataResource_111[];
-extern u8 const gUnk_MapDataResource_114[];
-extern u8 const gUnk_MapDataResource_115[];
-extern u8 const gUnk_MapDataResource_116[];
-extern u8 const gUnk_MapDataResource_117[];
-extern u8 const gUnk_MapDataResource_118[];
-extern u8 const gUnk_MapDataResource_119[];
-extern u8 const gUnk_MapDataResource_120[];
-extern u8 const gUnk_MapDataResource_121[];
-extern u8 const gUnk_MapDataResource_122[];
-extern u8 const gUnk_MapDataResource_123[];
-extern u8 const gUnk_MapDataResource_124[];
-extern u8 const gUnk_MapDataResource_127[];
-extern u8 const gUnk_MapDataResource_128[];
-extern u8 const gUnk_MapDataResource_129[];
-extern u8 const gUnk_MapDataResource_132[];
-extern u8 const gUnk_MapDataResource_133[];
-extern u8 const gUnk_MapDataResource_134[];
-extern u8 const gUnk_MapDataResource_137[];
-extern u8 const gUnk_MapDataResource_138[];
-extern u8 const gUnk_MapDataResource_139[];
-extern u8 const gUnk_MapDataResource_142[];
-extern u8 const gUnk_MapDataResource_143[];
-extern u8 const gUnk_MapDataResource_144[];
-extern u8 const gUnk_MapDataResource_145[];
-extern u8 const gUnk_MapDataResource_146[];
-extern u8 const gUnk_MapDataResource_149[];
-extern u8 const gUnk_MapDataResource_150[];
-extern u8 const gUnk_MapDataResource_151[];
-extern u8 const gUnk_MapDataResource_154[];
-extern u8 const gUnk_MapDataResource_155[];
-extern u8 const gUnk_MapDataResource_156[];
-extern u8 const gUnk_MapDataResource_159[];
-extern u8 const gUnk_MapDataResource_160[];
-extern u8 const gUnk_MapDataResource_161[];
-extern u8 const gUnk_MapDataResource_162[];
-extern u8 const gUnk_MapDataResource_163[];
-extern u8 const gUnk_MapDataResource_166[];
-extern u8 const gUnk_MapDataResource_167[];
-extern u8 const gUnk_MapDataResource_168[];
-extern u8 const gUnk_MapDataResource_169[];
-extern u8 const gUnk_MapDataResource_170[];
-extern u8 const gUnk_MapDataResource_173[];
-extern u8 const gUnk_MapDataResource_174[];
-extern u8 const gUnk_MapDataResource_175[];
-extern u8 const gUnk_MapDataResource_178[];
-extern u8 const gUnk_MapDataResource_179[];
-extern u8 const gUnk_MapDataResource_180[];
-extern u8 const gUnk_MapDataResource_183[];
-extern u8 const gUnk_MapDataResource_184[];
-extern u8 const gUnk_MapDataResource_185[];
-extern u8 const gUnk_MapDataResource_186[];
-extern u8 const gUnk_MapDataResource_187[];
-extern u8 const gUnk_MapDataResource_190[];
-extern u8 const gUnk_MapDataResource_191[];
-extern u8 const gUnk_MapDataResource_192[];
-extern u8 const gUnk_MapDataResource_195[];
-extern u8 const gUnk_MapDataResource_196[];
-extern u8 const gUnk_MapDataResource_197[];
-extern u8 const gUnk_MapDataResource_200[];
-extern u8 const gUnk_MapDataResource_201[];
-extern u8 const gUnk_MapDataResource_202[];
-extern u8 const gUnk_MapDataResource_203[];
-extern u8 const gUnk_MapDataResource_204[];
-extern u8 const gUnk_MapDataResource_207[];
-extern u8 const gUnk_MapDataResource_208[];
-extern u8 const gUnk_MapDataResource_209[];
-extern u8 const gUnk_MapDataResource_212[];
-extern u8 const gUnk_MapDataResource_213[];
-extern u8 const gUnk_MapDataResource_214[];
-extern u8 const gUnk_MapDataResource_217[];
-extern u8 const gUnk_MapDataResource_218[];
-extern u8 const gUnk_MapDataResource_219[];
-extern u8 const gUnk_MapDataResource_222[];
-extern u8 const gUnk_MapDataResource_223[];
-extern u8 const gUnk_MapDataResource_224[];
-extern u8 const gUnk_MapDataResource_225[];
-extern u8 const gUnk_MapDataResource_226[];
-extern u8 const gUnk_MapDataResource_229[];
-extern u8 const gUnk_MapDataResource_230[];
-extern u8 const gUnk_MapDataResource_231[];
-extern u8 const gUnk_MapDataResource_234[];
-extern u8 const gUnk_MapDataResource_235[];
-extern u8 const gUnk_MapDataResource_236[];
-extern u8 const gUnk_MapDataResource_239[];
-extern u8 const gUnk_MapDataResource_240[];
-extern u8 const gUnk_MapDataResource_241[];
-extern u8 const gUnk_MapDataResource_244[];
-extern u8 const gUnk_MapDataResource_245[];
-extern u8 const gUnk_MapDataResource_246[];
-extern u8 const gUnk_MapDataResource_249[];
-extern u8 const gUnk_MapDataResource_250[];
-extern u8 const gUnk_MapDataResource_251[];
-extern u8 const gUnk_MapDataResource_252[];
-extern u8 const gUnk_MapDataResource_253[];
-extern u8 const gUnk_MapDataResource_256[];
-extern u8 const gUnk_MapDataResource_257[];
-extern u8 const gUnk_MapDataResource_258[];
-extern u8 const gUnk_MapDataResource_261[];
-extern u8 const gUnk_MapDataResource_262[];
-extern u8 const gUnk_MapDataResource_263[];
-extern u8 const gUnk_MapDataResource_266[];
-extern u8 const gUnk_MapDataResource_267[];
-extern u8 const gUnk_MapDataResource_268[];
-extern u8 const gUnk_MapDataResource_269[];
-extern u8 const gUnk_MapDataResource_270[];
-extern u8 const gUnk_MapDataResource_273[];
-extern u8 const gUnk_MapDataResource_274[];
-extern u8 const gUnk_MapDataResource_275[];
-extern u8 const gUnk_MapDataResource_278[];
-extern u8 const gUnk_MapDataResource_279[];
-extern u8 const gUnk_MapDataResource_280[];
-extern u8 const gUnk_MapDataResource_281[];
-extern u8 const gUnk_MapDataResource_282[];
-extern u8 const gUnk_MapDataResource_285[];
-extern u8 const gUnk_MapDataResource_286[];
-extern u8 const gUnk_MapDataResource_287[];
-extern u8 const gUnk_MapDataResource_290[];
-extern u8 const gUnk_MapDataResource_291[];
-extern u8 const gUnk_MapDataResource_292[];
-extern u8 const gUnk_MapDataResource_293[];
-extern u8 const gUnk_MapDataResource_294[];
-extern u8 const gUnk_MapDataResource_297[];
-extern u8 const gUnk_MapDataResource_298[];
-extern u8 const gUnk_MapDataResource_299[];
-extern u8 const gUnk_MapDataResource_302[];
-extern u8 const gUnk_MapDataResource_303[];
-extern u8 const gUnk_MapDataResource_304[];
-extern u8 const gUnk_MapDataResource_305[];
-extern u8 const gUnk_MapDataResource_306[];
-extern u8 const gUnk_MapDataResource_309[];
-extern u8 const gUnk_MapDataResource_310[];
-extern u8 const gUnk_MapDataResource_311[];
-extern u8 const gUnk_MapDataResource_314[];
-extern u8 const gUnk_MapDataResource_315[];
-extern u8 const gUnk_MapDataResource_316[];
-extern u8 const gUnk_MapDataResource_317[];
-extern u8 const gUnk_MapDataResource_318[];
-extern u8 const gUnk_MapDataResource_321[];
-extern u8 const gUnk_MapDataResource_322[];
-extern u8 const gUnk_MapDataResource_323[];
-extern u8 const gUnk_MapDataResource_324[];
-extern u8 const gUnk_MapDataResource_325[];
-extern u8 const gUnk_MapDataResource_328[];
-extern u8 const gUnk_MapDataResource_329[];
-extern u8 const gUnk_MapDataResource_330[];
-extern u8 const gUnk_MapDataResource_333[];
-extern u8 const gUnk_MapDataResource_334[];
-extern u8 const gUnk_MapDataResource_335[];
-extern u8 const gUnk_MapDataResource_338[];
-extern u8 const gUnk_MapDataResource_339[];
-extern u8 const gUnk_MapDataResource_340[];
-extern u8 const gUnk_MapDataResource_341[];
-extern u8 const gUnk_MapDataResource_342[];
-extern u8 const gUnk_MapDataResource_345[];
-extern u8 const gUnk_MapDataResource_346[];
-extern u8 const gUnk_MapDataResource_347[];
-extern u8 const gUnk_MapDataResource_350[];
-extern u8 const gUnk_MapDataResource_351[];
-extern u8 const gUnk_MapDataResource_352[];
-extern u8 const gUnk_MapDataResource_355[];
-extern u8 const gUnk_MapDataResource_356[];
-extern u8 const gUnk_MapDataResource_357[];
-extern u8 const gUnk_MapDataResource_360[];
-extern u8 const gUnk_MapDataResource_361[];
-extern u8 const gUnk_MapDataResource_362[];
-extern u8 const gUnk_MapDataResource_365[];
-extern u8 const gUnk_MapDataResource_366[];
-extern u8 const gUnk_MapDataResource_367[];
-extern u8 const gUnk_MapDataResource_370[];
-extern u8 const gUnk_MapDataResource_371[];
-extern u8 const gUnk_MapDataResource_374[];
-extern u8 const gUnk_MapDataResource_375[];
-extern u8 const gUnk_MapDataResource_376[];
-extern u8 const gUnk_MapDataResource_377[];
-extern u8 const gUnk_MapDataResource_378[];
-extern u8 const gUnk_MapDataResource_379[];
+extern u8 const gMapFarmAndTutorialTilesLz[];
+extern u8 const gMapFarmDayAndTutorialPaletteLz[];
+extern u8 const gMapFarmNightPaletteLz[];
+extern u8 const gMapFarmTilemapLayer0Lz[];
+extern u8 const gMapFarmTilemapLayer1Lz[];
+extern u8 const gMapFarmTilemapLayer2Lz[];
+extern u8 const gMapFarmWinterTilesLz[];
+extern u8 const gMapFarmWinterDayPaletteLz[];
+extern u8 const gMapFarmWinterNightPaletteLz[];
+extern u8 const gMapFarmWinterTilemapLayer0Lz[];
+extern u8 const gMapFarmWinterTilemapLayer1Lz[];
+extern u8 const gMapFarmWinterTilemapLayer2Lz[];
+extern u8 const gMapRoseSquareTilesLz[];
+extern u8 const gMapRoseSquareDayPaletteLz[];
+extern u8 const gMapRoseSquareNightPaletteLz[];
+extern u8 const gMapRoseSquareTilemapLayer0Lz[];
+extern u8 const gMapRoseSquareTilemapLayer1Lz[];
+extern u8 const gMapRoseSquareTilemapLayer2Lz[];
+extern u8 const gMapRoseSquareWinterTilesLz[];
+extern u8 const gMapRoseSquareWinterDayPaletteLz[];
+extern u8 const gMapRoseSquareWinterNightPaletteLz[];
+extern u8 const gMapRoseSquareWinterTilemapLayer0Lz[];
+extern u8 const gMapRoseSquareWinterTilemapLayer1Lz[];
+extern u8 const gMapRoseSquareWinterTilemapLayer2Lz[];
+extern u8 const gMapNorthSideTownTilesLz[];
+extern u8 const gMapNorthSideTownDayPaletteLz[];
+extern u8 const gMapNorthSideTownNightPaletteLz[];
+extern u8 const gMapNorthSideTownTilemapLayer0Lz[];
+extern u8 const gMapNorthSideTownTilemapLayer1Lz[];
+extern u8 const gMapNorthSideTownTilemapLayer2Lz[];
+extern u8 const gMapNorthSideTownWinterTilesLz[];
+extern u8 const gMapNorthSideTownWinterDayPaletteLz[];
+extern u8 const gMapNorthSideTownWinterNightPaletteLz[];
+extern u8 const gMapNorthSideTownWinterTilemapLayer0Lz[];
+extern u8 const gMapNorthSideTownWinterTilemapLayer1Lz[];
+extern u8 const gMapNorthSideTownWinterTilemapLayer2Lz[];
+extern u8 const gMapSouthSideTownTilesLz[];
+extern u8 const gMapSouthSideTownDayPaletteLz[];
+extern u8 const gMapSouthSideTownNightPaletteLz[];
+extern u8 const gMapSouthSideTownTilemapLayer0Lz[];
+extern u8 const gMapSouthSideTownTilemapLayer1Lz[];
+extern u8 const gMapSouthSideTownTilemapLayer2Lz[];
+extern u8 const gMapSouthSideTownWinterTilesLz[];
+extern u8 const gMapSouthSideTownWinterDayPaletteLz[];
+extern u8 const gMapSouthSideTownWinterNightPaletteLz[];
+extern u8 const gMapSouthSideTownWinterTilemapLayer0Lz[];
+extern u8 const gMapSouthSideTownWinterTilemapLayer1Lz[];
+extern u8 const gMapSouthSideTownWinterTilemapLayer2Lz[];
+extern u8 const gMapMineralBeachTilesLz[];
+extern u8 const gMapMineralBeachDayPaletteLz[];
+extern u8 const gMapMineralBeachNightPaletteLz[];
+extern u8 const gMapMineralBeachTilemapLayer0Lz[];
+extern u8 const gMapMineralBeachTilemapLayer1Lz[];
+extern u8 const gMapMineralBeachTilemapLayer2Lz[];
+extern u8 const gMapMineralBeachWinterTilesLz[];
+extern u8 const gMapMineralBeachWinterDayPaletteLz[];
+extern u8 const gMapMineralBeachWinterNightPaletteLz[];
+extern u8 const gMapMineralBeachWinterTilemapLayer0Lz[];
+extern u8 const gMapMineralBeachWinterTilemapLayer1Lz[];
+extern u8 const gMapMineralBeachWinterTilemapLayer2Lz[];
+extern u8 const gMapBehindChurchAndForestTilesLz[];
+extern u8 const gMapBehindChurchAndForestDayPaletteLz[];
+extern u8 const gMapBehindChurchAndForestNightPaletteLz[];
+extern u8 const gMapBehindChurchTilemapLayer0Lz[];
+extern u8 const gMapBehindChurchTilemapLayer1Lz[];
+extern u8 const gMapBehindChurchTilemapLayer2Lz[];
+extern u8 const gMapBehindChurchAndForestWinterTilesLz[];
+extern u8 const gMapBehindChurchAndForestWinterDayPaletteLz[];
+extern u8 const gMapBehindChurchAndForestWinterNightPaletteLz[];
+extern u8 const gMapBehindChurchWinterTilemapLayer0Lz[];
+extern u8 const gMapBehindChurchWinterTilemapLayer1Lz[];
+extern u8 const gMapBehindChurchWinterTilemapLayer2Lz[];
+extern u8 const gMapForestTilemapLayer0Lz[];
+extern u8 const gMapForestTilemapLayer1Lz[];
+extern u8 const gMapForestTilemapLayer2Lz[];
+extern u8 const gMapForestWinterTilemapLayer0Lz[];
+extern u8 const gMapForestWinterTilemapLayer1Lz[];
+extern u8 const gMapForestWinterTilemapLayer2Lz[];
+extern u8 const gMapMothersHillMiddleTilesLz[];
+extern u8 const gMapMothersHillMiddleDayPaletteLz[];
+extern u8 const gMapMothersHillMiddleNightPaletteLz[];
+extern u8 const gMapMothersHillMiddleTilemapLayer0Lz[];
+extern u8 const gMapMothersHillMiddleTilemapLayer1Lz[];
+extern u8 const gMapMothersHillMiddleTilemapLayer2Lz[];
+extern u8 const gMapMothersHillMiddleWinterTilesLz[];
+extern u8 const gMapMothersHillMiddleWinterDayPaletteLz[];
+extern u8 const gMapMothersHillMiddleWinterNightPaletteLz[];
+extern u8 const gMapMothersHillMiddleWinterTilemapLayer0Lz[];
+extern u8 const gMapMothersHillMiddleWinterTilemapLayer1Lz[];
+extern u8 const gMapMothersHillMiddleWinterTilemapLayer2Lz[];
+extern u8 const gMapMothersHillSummitTilesLz[];
+extern u8 const gMapMothersHillSummitDayPaletteLz[];
+extern u8 const gMapMothersHillSummitNightPaletteLz[];
+extern u8 const gMapMothersHillSummitTilemapLayer0Lz[];
+extern u8 const gMapMothersHillSummitTilemapLayer1Lz[];
+extern u8 const gMapMothersHillSummitTilemapLayer2Lz[];
+extern u8 const gMapMothersHillSummitWinterTilesLz[];
+extern u8 const gMapMothersHillSummitWinterDayPaletteLz[];
+extern u8 const gMapMothersHillSummitWinterNightPaletteLz[];
+extern u8 const gMapMothersHillSummitWinterTilemapLayer0Lz[];
+extern u8 const gMapMothersHillSummitWinterTilemapLayer1Lz[];
+extern u8 const gMapMothersHillSummitWinterTilemapLayer2Lz[];
+extern u8 const gMapAjaWineryTilesLz[];
+extern u8 const gMapAjaWineryPaletteLz[];
+extern u8 const gMapAjaWinery1FTilemapLayer0Lz[];
+extern u8 const gMapAjaWinery1FTilemapLayer1Lz[];
+extern u8 const gMapAjaWinery1FTilemapLayer2Lz[];
+extern u8 const gMapAjaWinery2FTilemapLayer0Lz[];
+extern u8 const gMapAjaWinery2FTilemapLayer1Lz[];
+extern u8 const gMapAjaWinery2FTilemapLayer2Lz[];
+extern u8 const gMapAjaWineryStorage1FTilemapLayer0Lz[];
+extern u8 const gMapAjaWineryStorage1FTilemapLayer1Lz[];
+extern u8 const gMapAjaWineryStorage1FTilemapLayer2Lz[];
+extern u8 const gMapAjaWineryStorageB1FTilemapLayer0Lz[];
+extern u8 const gMapAjaWineryStorageB1FTilemapLayer1Lz[];
+extern u8 const gMapAjaWineryStorageB1FTilemapLayer2Lz[];
+extern u8 const gMapInnTilesLz[];
+extern u8 const gMapInnPaletteLz[];
+extern u8 const gMapInn1FTilemapLayer0Lz[];
+extern u8 const gMapInn1FTilemapLayer1Lz[];
+extern u8 const gMapInn1FTilemapLayer2Lz[];
+extern u8 const gMapInnBackRoomTilemapLayer0Lz[];
+extern u8 const gMapInnBackRoomTilemapLayer1Lz[];
+extern u8 const gMapInnBackRoomTilemapLayer2Lz[];
+extern u8 const gMapInn2FTilemapLayer0Lz[];
+extern u8 const gMapInn2FTilemapLayer1Lz[];
+extern u8 const gMapInn2FTilemapLayer2Lz[];
+extern u8 const gMapSupermarketTilesLz[];
+extern u8 const gMapSupermarketPaletteLz[];
+extern u8 const gMapSupermarketTilemapLayer0Lz[];
+extern u8 const gMapSupermarketTilemapLayer1Lz[];
+extern u8 const gMapSupermarketTilemapLayer2Lz[];
+extern u8 const gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz[];
+extern u8 const gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz[];
+extern u8 const gMapSupermarketBackRoomTilemapLayer0Lz[];
+extern u8 const gMapSupermarketBackRoomTilemapLayer1Lz[];
+extern u8 const gMapSupermarketBackRoomTilemapLayer2Lz[];
+extern u8 const gMapKaiRestaurantTilemapLayer0Lz[];
+extern u8 const gMapKaiRestaurantTilemapLayer1Lz[];
+extern u8 const gMapKaiRestaurantTilemapLayer2Lz[];
+extern u8 const gMapZackHouseTilemapLayer0Lz[];
+extern u8 const gMapZackHouseTilemapLayer1Lz[];
+extern u8 const gMapZackHouseTilemapLayer2Lz[];
+extern u8 const gMapClinicAndChurchTilesLz[];
+extern u8 const gMapClinicAndChurchPaletteLz[];
+extern u8 const gMapMineralClinic1FTilemapLayer0Lz[];
+extern u8 const gMapMineralClinic1FTilemapLayer1Lz[];
+extern u8 const gMapMineralClinic1FTilemapLayer2Lz[];
+extern u8 const gMapMineralClinic2FTilemapLayer0Lz[];
+extern u8 const gMapMineralClinic2FTilemapLayer1Lz[];
+extern u8 const gMapMineralClinic2FTilemapLayer2Lz[];
+extern u8 const gMapChurchTilemapLayer0Lz[];
+extern u8 const gMapChurchTilemapLayer1Lz[];
+extern u8 const gMapChurchTilemapLayer2Lz[];
+extern u8 const gMapLibraryAndBasilHouseTilesLz[];
+extern u8 const gMapLibraryAndBasilHousePaletteLz[];
+extern u8 const gMapLibrary1FTilemapLayer0Lz[];
+extern u8 const gMapLibrary1FTilemapLayer1Lz[];
+extern u8 const gMapLibrary1FTilemapLayer2Lz[];
+extern u8 const gMapLibrary2FTilemapLayer0Lz[];
+extern u8 const gMapLibrary2FTilemapLayer1Lz[];
+extern u8 const gMapLibrary2FTilemapLayer2Lz[];
+extern u8 const gMapBasilHouse1FTilemapLayer0Lz[];
+extern u8 const gMapBasilHouse1FTilemapLayer1Lz[];
+extern u8 const gMapBasilHouse1FTilemapLayer2Lz[];
+extern u8 const gMapBasilHouse2FTilemapLayer0Lz[];
+extern u8 const gMapBasilHouse2FTilemapLayer1Lz[];
+extern u8 const gMapBasilHouse2FTilemapLayer2Lz[];
+extern u8 const gMapFarmAnimalBuildingsAndMineEntranceTilesLz[];
+extern u8 const gMapFarmAnimalBuildingsAndMineEntrancePaletteLz[];
+extern u8 const gMapChickenCoopTilemapLayer0Lz[];
+extern u8 const gMapChickenCoopTilemapLayer1Lz[];
+extern u8 const gMapChickenCoopTilemapLayer2Lz[];
+extern u8 const gMapChickenCoopUpgrade1TilemapLayer0Lz[];
+extern u8 const gMapChickenCoopUpgrade1TilemapLayer1Lz[];
+extern u8 const gMapChickenCoopUpgrade1TilemapLayer2Lz[];
+extern u8 const gMapBarnTilemapLayer0Lz[];
+extern u8 const gMapBarnTilemapLayer1Lz[];
+extern u8 const gMapBarnTilemapLayer2Lz[];
+extern u8 const gMapBarnUpgrade1TilemapLayer0Lz[];
+extern u8 const gMapBarnUpgrade1TilemapLayer1Lz[];
+extern u8 const gMapBarnUpgrade1TilemapLayer2Lz[];
+extern u8 const gMapHorseStableTilemapLayer0Lz[];
+extern u8 const gMapHorseStableTilemapLayer1Lz[];
+extern u8 const gMapHorseStableTilemapLayer2Lz[];
+extern u8 const gMapFarmhouseTilesLz[];
+extern u8 const gMapFarmhousePaletteLz[];
+extern u8 const gMapFarmhouseTilemapLayer0Lz[];
+extern u8 const gMapFarmhouseTilemapLayer1Lz[];
+extern u8 const gMapFarmhouseTilemapLayer2Lz[];
+extern u8 const gMapFarmhouseUpgrade1TilemapLayer0Lz[];
+extern u8 const gMapFarmhouseUpgrade1TilemapLayer1Lz[];
+extern u8 const gMapFarmhouseUpgrade1TilemapLayer2Lz[];
+extern u8 const gMapFarmhouseUpgrade2TilemapLayer0Lz[];
+extern u8 const gMapFarmhouseUpgrade2TilemapLayer1Lz[];
+extern u8 const gMapFarmhouseUpgrade2TilemapLayer2Lz[];
+extern u8 const gMapPoultryFarmHouseTilesLz[];
+extern u8 const gMapPoultryFarmHousePaletteLz[];
+extern u8 const gMapPoultryFarmHouse1FTilemapLayer0Lz[];
+extern u8 const gMapPoultryFarmHouse1FTilemapLayer1Lz[];
+extern u8 const gMapPoultryFarmHouse1FTilemapLayer2Lz[];
+extern u8 const gMapPoultryFarmHouse2FTilemapLayer0Lz[];
+extern u8 const gMapPoultryFarmHouse2FTilemapLayer1Lz[];
+extern u8 const gMapPoultryFarmHouse2FTilemapLayer2Lz[];
+extern u8 const gMapYodelRanchHouseTilesLz[];
+extern u8 const gMapYodelRanchHousePaletteLz[];
+extern u8 const gMapYodelRanchHouse1FTilemapLayer0Lz[];
+extern u8 const gMapYodelRanchHouse1FTilemapLayer1Lz[];
+extern u8 const gMapYodelRanchHouse1FTilemapLayer2Lz[];
+extern u8 const gMapYodelRanchHouse2FTilemapLayer0Lz[];
+extern u8 const gMapYodelRanchHouse2FTilemapLayer1Lz[];
+extern u8 const gMapYodelRanchHouse2FTilemapLayer2Lz[];
+extern u8 const gMapBlacksmithAndGotzHouseTilesLz[];
+extern u8 const gMapBlacksmithAndGotzHousePaletteLz[];
+extern u8 const gMapBlacksmithTilemapLayer0Lz[];
+extern u8 const gMapBlacksmithTilemapLayer1Lz[];
+extern u8 const gMapBlacksmithTilemapLayer2Lz[];
+extern u8 const gMapGotzHouseTilemapLayer0Lz[];
+extern u8 const gMapGotzHouseTilemapLayer1Lz[];
+extern u8 const gMapGotzHouseTilemapLayer2Lz[];
+extern u8 const gMapMayorAndEllenHousesTilesLz[];
+extern u8 const gMapMayorAndEllenHousesPaletteLz[];
+extern u8 const gMapMayorHouseTilemapLayer0Lz[];
+extern u8 const gMapMayorHouseTilemapLayer1Lz[];
+extern u8 const gMapMayorHouseTilemapLayer2Lz[];
+extern u8 const gMapEllenHouseTilemapLayer0Lz[];
+extern u8 const gMapEllenHouseTilemapLayer1Lz[];
+extern u8 const gMapEllenHouseTilemapLayer2Lz[];
+extern u8 const gMapHarvestSpritesHutTilesLz[];
+extern u8 const gMapHarvestSpritesHutPaletteLz[];
+extern u8 const gMapHarvestSpritesHutTilemapLayer0Lz[];
+extern u8 const gMapHarvestSpritesHutTilemapLayer1Lz[];
+extern u8 const gMapHarvestSpritesHutTilemapLayer2Lz[];
+extern u8 const gMapCottagesTilesLz[];
+extern u8 const gMapCottagesPaletteLz[];
+extern u8 const gMapMountainCottageTilemapLayer0Lz[];
+extern u8 const gMapMountainCottageTilemapLayer1Lz[];
+extern u8 const gMapMountainCottageTilemapLayer2Lz[];
+extern u8 const gMapBeachHouseTilemapLayer0Lz[];
+extern u8 const gMapBeachHouseTilemapLayer1Lz[];
+extern u8 const gMapBeachHouseTilemapLayer2Lz[];
+extern u8 const gMapTownCottageTilemapLayer0Lz[];
+extern u8 const gMapTownCottageTilemapLayer1Lz[];
+extern u8 const gMapTownCottageTilemapLayer2Lz[];
+extern u8 const gMapMineFloorsTilesLz[];
+extern u8 const gMapMineFloorsPaletteLz[];
+extern u8 const gMapMineStartingFloorTilemapLayer0Lz[];
+extern u8 const gMapMineStartingFloorTilemapLayer1Lz[];
+extern u8 const gMapMineStartingFloorTilemapLayer2Lz[];
+extern u8 const gMapMineFloorMultipleOfFiveTilemapLayer0Lz[];
+extern u8 const gMapMineFloorMultipleOfFiveTilemapLayer1Lz[];
+extern u8 const gMapMineFloorMultipleOfFiveTilemapLayer2Lz[];
+extern u8 const gMapMineFloorMultipleOfThreeTilemapLayer0Lz[];
+extern u8 const gMapMineFloorMultipleOfThreeTilemapLayer1Lz[];
+extern u8 const gMapMineFloorMultipleOfThreeTilemapLayer2Lz[];
+extern u8 const gMapMineStandardFloorTilemapLayer0Lz[];
+extern u8 const gMapMineStandardFloorTilemapLayer1Lz[];
+extern u8 const gMapMineStandardFloorTilemapLayer2Lz[];
+extern u8 const gMapLakeMineEntranceTilemapLayer0Lz[];
+extern u8 const gMapLakeMineEntranceTilemapLayer1Lz[];
+extern u8 const gMapLakeMineEntranceTilemapLayer2Lz[];
+extern u8 const gMapLakeMineUndergroundLakeTilemapLayer0Lz[];
+extern u8 const gMapLakeMineUndergroundLakeTilemapLayer1Lz[];
+extern u8 const gMapLakeMineUndergroundLakeTilemapLayer2Lz[];
+extern u8 const gMapTutorialAnimalFieldTilemapLayer0Lz[];
+extern u8 const gMapTutorialAnimalFieldTilemapLayer1Lz[];
+extern u8 const gMapTutorialChickenCoopTilemapLayer0Lz[];
+extern u8 const gMapTutorialChickenCoopTilemapLayer1Lz[];
+extern u8 const gMapTutorialBarnTilemapLayer0Lz[];
+extern u8 const gMapTutorialBarnTilemapLayer1Lz[];
+extern u8 const gMapSpringMineEntranceTilemapLayer0Lz[];
+extern u8 const gMapSpringMineEntranceTilemapLayer1Lz[];
 
 // Each resource label names its payload, not an EU-only archive header.
 MapData const gMapData[MAP_DATA_COUNT] = {
     /* 0x00 */ {
-        gUnk_MapDataResource_000,
-        { gUnk_MapDataResource_001, gUnk_MapDataResource_002 },
-        { gUnk_MapDataResource_003, gUnk_MapDataResource_004, gUnk_MapDataResource_005 },
-        gUnk_MapDataResource_006,
-        gUnk_MapDataResource_007,
+        gMapFarmAndTutorialTilesLz,
+        { gMapFarmDayAndTutorialPaletteLz, gMapFarmNightPaletteLz },
+        { gMapFarmTilemapLayer0Lz, gMapFarmTilemapLayer1Lz, gMapFarmTilemapLayer2Lz },
+        gMapFarmTerrainAttributes,
+        gMapFarmTerrainGrid,
         0x0080, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x01 */ {
-        gUnk_MapDataResource_008,
-        { gUnk_MapDataResource_009, gUnk_MapDataResource_010 },
-        { gUnk_MapDataResource_011, gUnk_MapDataResource_012, gUnk_MapDataResource_013 },
-        gUnk_MapDataResource_006,
-        gUnk_MapDataResource_007,
+        gMapFarmWinterTilesLz,
+        { gMapFarmWinterDayPaletteLz, gMapFarmWinterNightPaletteLz },
+        { gMapFarmWinterTilemapLayer0Lz, gMapFarmWinterTilemapLayer1Lz, gMapFarmWinterTilemapLayer2Lz },
+        gMapFarmTerrainAttributes,
+        gMapFarmTerrainGrid,
         0x0080, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x02 */ {
-        gUnk_MapDataResource_014,
-        { gUnk_MapDataResource_015, gUnk_MapDataResource_016 },
-        { gUnk_MapDataResource_017, gUnk_MapDataResource_018, gUnk_MapDataResource_019 },
-        gUnk_MapDataResource_020,
-        gUnk_MapDataResource_021,
+        gMapRoseSquareTilesLz,
+        { gMapRoseSquareDayPaletteLz, gMapRoseSquareNightPaletteLz },
+        { gMapRoseSquareTilemapLayer0Lz, gMapRoseSquareTilemapLayer1Lz, gMapRoseSquareTilemapLayer2Lz },
+        gMapRoseSquareTerrainAttributes,
+        gMapRoseSquareTerrainGrid,
         0x003C, 0x0038, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x03 */ {
-        gUnk_MapDataResource_022,
-        { gUnk_MapDataResource_023, gUnk_MapDataResource_024 },
-        { gUnk_MapDataResource_025, gUnk_MapDataResource_026, gUnk_MapDataResource_027 },
-        gUnk_MapDataResource_020,
-        gUnk_MapDataResource_021,
+        gMapRoseSquareWinterTilesLz,
+        { gMapRoseSquareWinterDayPaletteLz, gMapRoseSquareWinterNightPaletteLz },
+        { gMapRoseSquareWinterTilemapLayer0Lz, gMapRoseSquareWinterTilemapLayer1Lz, gMapRoseSquareWinterTilemapLayer2Lz },
+        gMapRoseSquareTerrainAttributes,
+        gMapRoseSquareTerrainGrid,
         0x003C, 0x0038, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x04 */ {
-        gUnk_MapDataResource_028,
-        { gUnk_MapDataResource_029, gUnk_MapDataResource_030 },
-        { gUnk_MapDataResource_031, gUnk_MapDataResource_032, gUnk_MapDataResource_033 },
-        gUnk_MapDataResource_034,
-        gUnk_MapDataResource_035,
+        gMapNorthSideTownTilesLz,
+        { gMapNorthSideTownDayPaletteLz, gMapNorthSideTownNightPaletteLz },
+        { gMapNorthSideTownTilemapLayer0Lz, gMapNorthSideTownTilemapLayer1Lz, gMapNorthSideTownTilemapLayer2Lz },
+        gMapNorthSideTownTerrainAttributes,
+        gMapNorthSideTownTerrainGrid,
         0x00B0, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x05 */ {
-        gUnk_MapDataResource_036,
-        { gUnk_MapDataResource_037, gUnk_MapDataResource_038 },
-        { gUnk_MapDataResource_039, gUnk_MapDataResource_040, gUnk_MapDataResource_041 },
-        gUnk_MapDataResource_034,
-        gUnk_MapDataResource_035,
+        gMapNorthSideTownWinterTilesLz,
+        { gMapNorthSideTownWinterDayPaletteLz, gMapNorthSideTownWinterNightPaletteLz },
+        { gMapNorthSideTownWinterTilemapLayer0Lz, gMapNorthSideTownWinterTilemapLayer1Lz, gMapNorthSideTownWinterTilemapLayer2Lz },
+        gMapNorthSideTownTerrainAttributes,
+        gMapNorthSideTownTerrainGrid,
         0x00B0, 0x0058, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x06 */ {
-        gUnk_MapDataResource_042,
-        { gUnk_MapDataResource_043, gUnk_MapDataResource_044 },
-        { gUnk_MapDataResource_045, gUnk_MapDataResource_046, gUnk_MapDataResource_047 },
-        gUnk_MapDataResource_048,
-        gUnk_MapDataResource_049,
+        gMapSouthSideTownTilesLz,
+        { gMapSouthSideTownDayPaletteLz, gMapSouthSideTownNightPaletteLz },
+        { gMapSouthSideTownTilemapLayer0Lz, gMapSouthSideTownTilemapLayer1Lz, gMapSouthSideTownTilemapLayer2Lz },
+        gMapSouthSideTownTerrainAttributes,
+        gMapSouthSideTownTerrainGrid,
         0x00AD, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x07 */ {
-        gUnk_MapDataResource_050,
-        { gUnk_MapDataResource_051, gUnk_MapDataResource_052 },
-        { gUnk_MapDataResource_053, gUnk_MapDataResource_054, gUnk_MapDataResource_055 },
-        gUnk_MapDataResource_048,
-        gUnk_MapDataResource_049,
+        gMapSouthSideTownWinterTilesLz,
+        { gMapSouthSideTownWinterDayPaletteLz, gMapSouthSideTownWinterNightPaletteLz },
+        { gMapSouthSideTownWinterTilemapLayer0Lz, gMapSouthSideTownWinterTilemapLayer1Lz, gMapSouthSideTownWinterTilemapLayer2Lz },
+        gMapSouthSideTownTerrainAttributes,
+        gMapSouthSideTownTerrainGrid,
         0x00AD, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x08 */ {
-        gUnk_MapDataResource_056,
-        { gUnk_MapDataResource_057, gUnk_MapDataResource_058 },
-        { gUnk_MapDataResource_059, gUnk_MapDataResource_060, gUnk_MapDataResource_061 },
-        gUnk_MapDataResource_062,
-        gUnk_MapDataResource_063,
+        gMapMineralBeachTilesLz,
+        { gMapMineralBeachDayPaletteLz, gMapMineralBeachNightPaletteLz },
+        { gMapMineralBeachTilemapLayer0Lz, gMapMineralBeachTilemapLayer1Lz, gMapMineralBeachTilemapLayer2Lz },
+        gMapMineralBeachTerrainAttributes,
+        gMapMineralBeachTerrainGrid,
         0x0040, 0x0050, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x09 */ {
-        gUnk_MapDataResource_064,
-        { gUnk_MapDataResource_065, gUnk_MapDataResource_066 },
-        { gUnk_MapDataResource_067, gUnk_MapDataResource_068, gUnk_MapDataResource_069 },
-        gUnk_MapDataResource_062,
-        gUnk_MapDataResource_063,
+        gMapMineralBeachWinterTilesLz,
+        { gMapMineralBeachWinterDayPaletteLz, gMapMineralBeachWinterNightPaletteLz },
+        { gMapMineralBeachWinterTilemapLayer0Lz, gMapMineralBeachWinterTilemapLayer1Lz, gMapMineralBeachWinterTilemapLayer2Lz },
+        gMapMineralBeachTerrainAttributes,
+        gMapMineralBeachTerrainGrid,
         0x0040, 0x0050, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0A */ {
-        gUnk_MapDataResource_070,
-        { gUnk_MapDataResource_071, gUnk_MapDataResource_072 },
-        { gUnk_MapDataResource_073, gUnk_MapDataResource_074, gUnk_MapDataResource_075 },
-        gUnk_MapDataResource_076,
-        gUnk_MapDataResource_077,
+        gMapBehindChurchAndForestTilesLz,
+        { gMapBehindChurchAndForestDayPaletteLz, gMapBehindChurchAndForestNightPaletteLz },
+        { gMapBehindChurchTilemapLayer0Lz, gMapBehindChurchTilemapLayer1Lz, gMapBehindChurchTilemapLayer2Lz },
+        gMapBehindChurchTerrainAttributes,
+        gMapBehindChurchTerrainGrid,
         0x0040, 0x0030, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0B */ {
-        gUnk_MapDataResource_078,
-        { gUnk_MapDataResource_079, gUnk_MapDataResource_080 },
-        { gUnk_MapDataResource_081, gUnk_MapDataResource_082, gUnk_MapDataResource_083 },
-        gUnk_MapDataResource_076,
-        gUnk_MapDataResource_077,
+        gMapBehindChurchAndForestWinterTilesLz,
+        { gMapBehindChurchAndForestWinterDayPaletteLz, gMapBehindChurchAndForestWinterNightPaletteLz },
+        { gMapBehindChurchWinterTilemapLayer0Lz, gMapBehindChurchWinterTilemapLayer1Lz, gMapBehindChurchWinterTilemapLayer2Lz },
+        gMapBehindChurchTerrainAttributes,
+        gMapBehindChurchTerrainGrid,
         0x0040, 0x0030, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0C */ {
-        gUnk_MapDataResource_070,
-        { gUnk_MapDataResource_071, gUnk_MapDataResource_072 },
-        { gUnk_MapDataResource_084, gUnk_MapDataResource_085, gUnk_MapDataResource_086 },
-        gUnk_MapDataResource_087,
-        gUnk_MapDataResource_088,
+        gMapBehindChurchAndForestTilesLz,
+        { gMapBehindChurchAndForestDayPaletteLz, gMapBehindChurchAndForestNightPaletteLz },
+        { gMapForestTilemapLayer0Lz, gMapForestTilemapLayer1Lz, gMapForestTilemapLayer2Lz },
+        gMapForestTerrainAttributes,
+        gMapForestTerrainGrid,
         0x0080, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0D */ {
-        gUnk_MapDataResource_078,
-        { gUnk_MapDataResource_079, gUnk_MapDataResource_080 },
-        { gUnk_MapDataResource_089, gUnk_MapDataResource_090, gUnk_MapDataResource_091 },
-        gUnk_MapDataResource_087,
-        gUnk_MapDataResource_088,
+        gMapBehindChurchAndForestWinterTilesLz,
+        { gMapBehindChurchAndForestWinterDayPaletteLz, gMapBehindChurchAndForestWinterNightPaletteLz },
+        { gMapForestWinterTilemapLayer0Lz, gMapForestWinterTilemapLayer1Lz, gMapForestWinterTilemapLayer2Lz },
+        gMapForestTerrainAttributes,
+        gMapForestTerrainGrid,
         0x0080, 0x0040, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0E */ {
-        gUnk_MapDataResource_092,
-        { gUnk_MapDataResource_093, gUnk_MapDataResource_094 },
-        { gUnk_MapDataResource_095, gUnk_MapDataResource_096, gUnk_MapDataResource_097 },
-        gUnk_MapDataResource_098,
-        gUnk_MapDataResource_099,
+        gMapMothersHillMiddleTilesLz,
+        { gMapMothersHillMiddleDayPaletteLz, gMapMothersHillMiddleNightPaletteLz },
+        { gMapMothersHillMiddleTilemapLayer0Lz, gMapMothersHillMiddleTilemapLayer1Lz, gMapMothersHillMiddleTilemapLayer2Lz },
+        gMapMothersHillMiddleTerrainAttributes,
+        gMapMothersHillMiddleTerrainGrid,
         0x0096, 0x0064, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x0F */ {
-        gUnk_MapDataResource_100,
-        { gUnk_MapDataResource_101, gUnk_MapDataResource_102 },
-        { gUnk_MapDataResource_103, gUnk_MapDataResource_104, gUnk_MapDataResource_105 },
-        gUnk_MapDataResource_098,
-        gUnk_MapDataResource_099,
+        gMapMothersHillMiddleWinterTilesLz,
+        { gMapMothersHillMiddleWinterDayPaletteLz, gMapMothersHillMiddleWinterNightPaletteLz },
+        { gMapMothersHillMiddleWinterTilemapLayer0Lz, gMapMothersHillMiddleWinterTilemapLayer1Lz, gMapMothersHillMiddleWinterTilemapLayer2Lz },
+        gMapMothersHillMiddleTerrainAttributes,
+        gMapMothersHillMiddleTerrainGrid,
         0x0096, 0x0064, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x10 */ {
-        gUnk_MapDataResource_106,
-        { gUnk_MapDataResource_107, gUnk_MapDataResource_108 },
-        { gUnk_MapDataResource_109, gUnk_MapDataResource_110, gUnk_MapDataResource_111 },
-        gUnk_MapDataResource_112,
-        gUnk_MapDataResource_113,
+        gMapMothersHillSummitTilesLz,
+        { gMapMothersHillSummitDayPaletteLz, gMapMothersHillSummitNightPaletteLz },
+        { gMapMothersHillSummitTilemapLayer0Lz, gMapMothersHillSummitTilemapLayer1Lz, gMapMothersHillSummitTilemapLayer2Lz },
+        gMapMothersHillSummitTerrainAttributes,
+        gMapMothersHillSummitTerrainGrid,
         0x003C, 0x003C, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x11 */ {
-        gUnk_MapDataResource_114,
-        { gUnk_MapDataResource_115, gUnk_MapDataResource_116 },
-        { gUnk_MapDataResource_117, gUnk_MapDataResource_118, gUnk_MapDataResource_119 },
-        gUnk_MapDataResource_112,
-        gUnk_MapDataResource_113,
+        gMapMothersHillSummitWinterTilesLz,
+        { gMapMothersHillSummitWinterDayPaletteLz, gMapMothersHillSummitWinterNightPaletteLz },
+        { gMapMothersHillSummitWinterTilemapLayer0Lz, gMapMothersHillSummitWinterTilemapLayer1Lz, gMapMothersHillSummitWinterTilemapLayer2Lz },
+        gMapMothersHillSummitTerrainAttributes,
+        gMapMothersHillSummitTerrainGrid,
         0x003C, 0x003C, 0x00, { 0x00, 0x00, 0x00 },
     },
     /* 0x12 */ {
-        gUnk_MapDataResource_120,
-        { gUnk_MapDataResource_121, gUnk_MapDataResource_121 },
-        { gUnk_MapDataResource_122, gUnk_MapDataResource_123, gUnk_MapDataResource_124 },
-        gUnk_MapDataResource_125,
-        gUnk_MapDataResource_126,
+        gMapAjaWineryTilesLz,
+        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
+        { gMapAjaWinery1FTilemapLayer0Lz, gMapAjaWinery1FTilemapLayer1Lz, gMapAjaWinery1FTilemapLayer2Lz },
+        gMapAjaWinery1FTerrainAttributes,
+        gMapAjaWinery1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x13 */ {
-        gUnk_MapDataResource_120,
-        { gUnk_MapDataResource_121, gUnk_MapDataResource_121 },
-        { gUnk_MapDataResource_127, gUnk_MapDataResource_128, gUnk_MapDataResource_129 },
-        gUnk_MapDataResource_130,
-        gUnk_MapDataResource_131,
+        gMapAjaWineryTilesLz,
+        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
+        { gMapAjaWinery2FTilemapLayer0Lz, gMapAjaWinery2FTilemapLayer1Lz, gMapAjaWinery2FTilemapLayer2Lz },
+        gMapAjaWinery2FTerrainAttributes,
+        gMapAjaWinery2FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x14 */ {
-        gUnk_MapDataResource_120,
-        { gUnk_MapDataResource_121, gUnk_MapDataResource_121 },
-        { gUnk_MapDataResource_132, gUnk_MapDataResource_133, gUnk_MapDataResource_134 },
-        gUnk_MapDataResource_135,
-        gUnk_MapDataResource_136,
+        gMapAjaWineryTilesLz,
+        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
+        { gMapAjaWineryStorage1FTilemapLayer0Lz, gMapAjaWineryStorage1FTilemapLayer1Lz, gMapAjaWineryStorage1FTilemapLayer2Lz },
+        gMapAjaWineryStorage1FTerrainAttributes,
+        gMapAjaWineryStorage1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x15 */ {
-        gUnk_MapDataResource_120,
-        { gUnk_MapDataResource_121, gUnk_MapDataResource_121 },
-        { gUnk_MapDataResource_137, gUnk_MapDataResource_138, gUnk_MapDataResource_139 },
-        gUnk_MapDataResource_140,
-        gUnk_MapDataResource_141,
+        gMapAjaWineryTilesLz,
+        { gMapAjaWineryPaletteLz, gMapAjaWineryPaletteLz },
+        { gMapAjaWineryStorageB1FTilemapLayer0Lz, gMapAjaWineryStorageB1FTilemapLayer1Lz, gMapAjaWineryStorageB1FTilemapLayer2Lz },
+        gMapAjaWineryStorageB1FTerrainAttributes,
+        gMapAjaWineryStorageB1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x16 */ {
-        gUnk_MapDataResource_142,
-        { gUnk_MapDataResource_143, gUnk_MapDataResource_143 },
-        { gUnk_MapDataResource_144, gUnk_MapDataResource_145, gUnk_MapDataResource_146 },
-        gUnk_MapDataResource_147,
-        gUnk_MapDataResource_148,
+        gMapInnTilesLz,
+        { gMapInnPaletteLz, gMapInnPaletteLz },
+        { gMapInn1FTilemapLayer0Lz, gMapInn1FTilemapLayer1Lz, gMapInn1FTilemapLayer2Lz },
+        gMapInn1FTerrainAttributes,
+        gMapInn1FTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x17 */ {
-        gUnk_MapDataResource_142,
-        { gUnk_MapDataResource_143, gUnk_MapDataResource_143 },
-        { gUnk_MapDataResource_149, gUnk_MapDataResource_150, gUnk_MapDataResource_151 },
-        gUnk_MapDataResource_152,
-        gUnk_MapDataResource_153,
+        gMapInnTilesLz,
+        { gMapInnPaletteLz, gMapInnPaletteLz },
+        { gMapInnBackRoomTilemapLayer0Lz, gMapInnBackRoomTilemapLayer1Lz, gMapInnBackRoomTilemapLayer2Lz },
+        gMapInnBackRoomTerrainAttributes,
+        gMapInnBackRoomTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x18 */ {
-        gUnk_MapDataResource_142,
-        { gUnk_MapDataResource_143, gUnk_MapDataResource_143 },
-        { gUnk_MapDataResource_154, gUnk_MapDataResource_155, gUnk_MapDataResource_156 },
-        gUnk_MapDataResource_157,
-        gUnk_MapDataResource_158,
+        gMapInnTilesLz,
+        { gMapInnPaletteLz, gMapInnPaletteLz },
+        { gMapInn2FTilemapLayer0Lz, gMapInn2FTilemapLayer1Lz, gMapInn2FTilemapLayer2Lz },
+        gMapInn2FTerrainAttributes,
+        gMapInn2FTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x19 */ {
-        gUnk_MapDataResource_159,
-        { gUnk_MapDataResource_160, gUnk_MapDataResource_160 },
-        { gUnk_MapDataResource_161, gUnk_MapDataResource_162, gUnk_MapDataResource_163 },
-        gUnk_MapDataResource_164,
-        gUnk_MapDataResource_165,
+        gMapSupermarketTilesLz,
+        { gMapSupermarketPaletteLz, gMapSupermarketPaletteLz },
+        { gMapSupermarketTilemapLayer0Lz, gMapSupermarketTilemapLayer1Lz, gMapSupermarketTilemapLayer2Lz },
+        gMapSupermarketTerrainAttributes,
+        gMapSupermarketTerrainGrid,
         0x0024, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1A */ {
-        gUnk_MapDataResource_166,
-        { gUnk_MapDataResource_167, gUnk_MapDataResource_167 },
-        { gUnk_MapDataResource_168, gUnk_MapDataResource_169, gUnk_MapDataResource_170 },
-        gUnk_MapDataResource_171,
-        gUnk_MapDataResource_172,
+        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
+        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
+        { gMapSupermarketBackRoomTilemapLayer0Lz, gMapSupermarketBackRoomTilemapLayer1Lz, gMapSupermarketBackRoomTilemapLayer2Lz },
+        gMapSupermarketBackRoomTerrainAttributes,
+        gMapSupermarketBackRoomTerrainGrid,
         0x0024, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1B */ {
-        gUnk_MapDataResource_166,
-        { gUnk_MapDataResource_167, gUnk_MapDataResource_167 },
-        { gUnk_MapDataResource_173, gUnk_MapDataResource_174, gUnk_MapDataResource_175 },
-        gUnk_MapDataResource_176,
-        gUnk_MapDataResource_177,
+        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
+        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
+        { gMapKaiRestaurantTilemapLayer0Lz, gMapKaiRestaurantTilemapLayer1Lz, gMapKaiRestaurantTilemapLayer2Lz },
+        gMapKaiRestaurantTerrainAttributes,
+        gMapKaiRestaurantTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1C */ {
-        gUnk_MapDataResource_166,
-        { gUnk_MapDataResource_167, gUnk_MapDataResource_167 },
-        { gUnk_MapDataResource_178, gUnk_MapDataResource_179, gUnk_MapDataResource_180 },
-        gUnk_MapDataResource_181,
-        gUnk_MapDataResource_182,
+        gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz,
+        { gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz, gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz },
+        { gMapZackHouseTilemapLayer0Lz, gMapZackHouseTilemapLayer1Lz, gMapZackHouseTilemapLayer2Lz },
+        gMapZackHouseTerrainAttributes,
+        gMapZackHouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1D */ {
-        gUnk_MapDataResource_183,
-        { gUnk_MapDataResource_184, gUnk_MapDataResource_184 },
-        { gUnk_MapDataResource_185, gUnk_MapDataResource_186, gUnk_MapDataResource_187 },
-        gUnk_MapDataResource_188,
-        gUnk_MapDataResource_189,
+        gMapClinicAndChurchTilesLz,
+        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
+        { gMapMineralClinic1FTilemapLayer0Lz, gMapMineralClinic1FTilemapLayer1Lz, gMapMineralClinic1FTilemapLayer2Lz },
+        gMapMineralClinic1FTerrainAttributes,
+        gMapMineralClinic1FTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1E */ {
-        gUnk_MapDataResource_183,
-        { gUnk_MapDataResource_184, gUnk_MapDataResource_184 },
-        { gUnk_MapDataResource_190, gUnk_MapDataResource_191, gUnk_MapDataResource_192 },
-        gUnk_MapDataResource_193,
-        gUnk_MapDataResource_194,
+        gMapClinicAndChurchTilesLz,
+        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
+        { gMapMineralClinic2FTilemapLayer0Lz, gMapMineralClinic2FTilemapLayer1Lz, gMapMineralClinic2FTilemapLayer2Lz },
+        gMapMineralClinic2FTerrainAttributes,
+        gMapMineralClinic2FTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x1F */ {
-        gUnk_MapDataResource_183,
-        { gUnk_MapDataResource_184, gUnk_MapDataResource_184 },
-        { gUnk_MapDataResource_195, gUnk_MapDataResource_196, gUnk_MapDataResource_197 },
-        gUnk_MapDataResource_198,
-        gUnk_MapDataResource_199,
+        gMapClinicAndChurchTilesLz,
+        { gMapClinicAndChurchPaletteLz, gMapClinicAndChurchPaletteLz },
+        { gMapChurchTilemapLayer0Lz, gMapChurchTilemapLayer1Lz, gMapChurchTilemapLayer2Lz },
+        gMapChurchTerrainAttributes,
+        gMapChurchTerrainGrid,
         0x002E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x20 */ {
-        gUnk_MapDataResource_200,
-        { gUnk_MapDataResource_201, gUnk_MapDataResource_201 },
-        { gUnk_MapDataResource_202, gUnk_MapDataResource_203, gUnk_MapDataResource_204 },
-        gUnk_MapDataResource_205,
-        gUnk_MapDataResource_206,
+        gMapLibraryAndBasilHouseTilesLz,
+        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
+        { gMapLibrary1FTilemapLayer0Lz, gMapLibrary1FTilemapLayer1Lz, gMapLibrary1FTilemapLayer2Lz },
+        gMapLibrary1FTerrainAttributes,
+        gMapLibrary1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x21 */ {
-        gUnk_MapDataResource_200,
-        { gUnk_MapDataResource_201, gUnk_MapDataResource_201 },
-        { gUnk_MapDataResource_207, gUnk_MapDataResource_208, gUnk_MapDataResource_209 },
-        gUnk_MapDataResource_210,
-        gUnk_MapDataResource_211,
+        gMapLibraryAndBasilHouseTilesLz,
+        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
+        { gMapLibrary2FTilemapLayer0Lz, gMapLibrary2FTilemapLayer1Lz, gMapLibrary2FTilemapLayer2Lz },
+        gMapLibrary2FTerrainAttributes,
+        gMapLibrary2FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x22 */ {
-        gUnk_MapDataResource_200,
-        { gUnk_MapDataResource_201, gUnk_MapDataResource_201 },
-        { gUnk_MapDataResource_212, gUnk_MapDataResource_213, gUnk_MapDataResource_214 },
-        gUnk_MapDataResource_215,
-        gUnk_MapDataResource_216,
+        gMapLibraryAndBasilHouseTilesLz,
+        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
+        { gMapBasilHouse1FTilemapLayer0Lz, gMapBasilHouse1FTilemapLayer1Lz, gMapBasilHouse1FTilemapLayer2Lz },
+        gMapBasilHouse1FTerrainAttributes,
+        gMapBasilHouse1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x23 */ {
-        gUnk_MapDataResource_200,
-        { gUnk_MapDataResource_201, gUnk_MapDataResource_201 },
-        { gUnk_MapDataResource_217, gUnk_MapDataResource_218, gUnk_MapDataResource_219 },
-        gUnk_MapDataResource_220,
-        gUnk_MapDataResource_221,
+        gMapLibraryAndBasilHouseTilesLz,
+        { gMapLibraryAndBasilHousePaletteLz, gMapLibraryAndBasilHousePaletteLz },
+        { gMapBasilHouse2FTilemapLayer0Lz, gMapBasilHouse2FTilemapLayer1Lz, gMapBasilHouse2FTilemapLayer2Lz },
+        gMapBasilHouse2FTerrainAttributes,
+        gMapBasilHouse2FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x24 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_224, gUnk_MapDataResource_225, gUnk_MapDataResource_226 },
-        gUnk_MapDataResource_227,
-        gUnk_MapDataResource_228,
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapChickenCoopTilemapLayer0Lz, gMapChickenCoopTilemapLayer1Lz, gMapChickenCoopTilemapLayer2Lz },
+        gMapChickenCoopTerrainAttributes,
+        gMapChickenCoopTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x25 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_229, gUnk_MapDataResource_230, gUnk_MapDataResource_231 },
-        gUnk_MapDataResource_232,
-        gUnk_MapDataResource_233,
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapChickenCoopUpgrade1TilemapLayer0Lz, gMapChickenCoopUpgrade1TilemapLayer1Lz, gMapChickenCoopUpgrade1TilemapLayer2Lz },
+        gMapChickenCoopUpgrade1TerrainAttributes,
+        gMapChickenCoopUpgrade1TerrainGrid,
         0x002A, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x26 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_234, gUnk_MapDataResource_235, gUnk_MapDataResource_236 },
-        gUnk_MapDataResource_237,
-        gUnk_MapDataResource_238,
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapBarnTilemapLayer0Lz, gMapBarnTilemapLayer1Lz, gMapBarnTilemapLayer2Lz },
+        gMapBarnTerrainAttributes,
+        gMapBarnTerrainGrid,
         0x002E, 0x0024, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x27 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_239, gUnk_MapDataResource_240, gUnk_MapDataResource_241 },
-        gUnk_MapDataResource_242,
-        gUnk_MapDataResource_243,
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapBarnUpgrade1TilemapLayer0Lz, gMapBarnUpgrade1TilemapLayer1Lz, gMapBarnUpgrade1TilemapLayer2Lz },
+        gMapBarnUpgrade1TerrainAttributes,
+        gMapBarnUpgrade1TerrainGrid,
         0x004C, 0x0024, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x28 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_244, gUnk_MapDataResource_245, gUnk_MapDataResource_246 },
-        gUnk_MapDataResource_247,
-        gUnk_MapDataResource_248,
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapHorseStableTilemapLayer0Lz, gMapHorseStableTilemapLayer1Lz, gMapHorseStableTilemapLayer2Lz },
+        gMapHorseStableTerrainAttributes,
+        gMapHorseStableTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x29 */ {
-        gUnk_MapDataResource_249,
-        { gUnk_MapDataResource_250, gUnk_MapDataResource_250 },
-        { gUnk_MapDataResource_251, gUnk_MapDataResource_252, gUnk_MapDataResource_253 },
-        gUnk_MapDataResource_254,
-        gUnk_MapDataResource_255,
+        gMapFarmhouseTilesLz,
+        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
+        { gMapFarmhouseTilemapLayer0Lz, gMapFarmhouseTilemapLayer1Lz, gMapFarmhouseTilemapLayer2Lz },
+        gMapFarmhouseTerrainAttributes,
+        gMapFarmhouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2A */ {
-        gUnk_MapDataResource_249,
-        { gUnk_MapDataResource_250, gUnk_MapDataResource_250 },
-        { gUnk_MapDataResource_256, gUnk_MapDataResource_257, gUnk_MapDataResource_258 },
-        gUnk_MapDataResource_259,
-        gUnk_MapDataResource_260,
+        gMapFarmhouseTilesLz,
+        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
+        { gMapFarmhouseUpgrade1TilemapLayer0Lz, gMapFarmhouseUpgrade1TilemapLayer1Lz, gMapFarmhouseUpgrade1TilemapLayer2Lz },
+        gMapFarmhouseUpgrade1TerrainAttributes,
+        gMapFarmhouseUpgrade1TerrainGrid,
         0x002D, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2B */ {
-        gUnk_MapDataResource_249,
-        { gUnk_MapDataResource_250, gUnk_MapDataResource_250 },
-        { gUnk_MapDataResource_261, gUnk_MapDataResource_262, gUnk_MapDataResource_263 },
-        gUnk_MapDataResource_264,
-        gUnk_MapDataResource_265,
+        gMapFarmhouseTilesLz,
+        { gMapFarmhousePaletteLz, gMapFarmhousePaletteLz },
+        { gMapFarmhouseUpgrade2TilemapLayer0Lz, gMapFarmhouseUpgrade2TilemapLayer1Lz, gMapFarmhouseUpgrade2TilemapLayer2Lz },
+        gMapFarmhouseUpgrade2TerrainAttributes,
+        gMapFarmhouseUpgrade2TerrainGrid,
         0x003B, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2C */ {
-        gUnk_MapDataResource_266,
-        { gUnk_MapDataResource_267, gUnk_MapDataResource_267 },
-        { gUnk_MapDataResource_268, gUnk_MapDataResource_269, gUnk_MapDataResource_270 },
-        gUnk_MapDataResource_271,
-        gUnk_MapDataResource_272,
+        gMapPoultryFarmHouseTilesLz,
+        { gMapPoultryFarmHousePaletteLz, gMapPoultryFarmHousePaletteLz },
+        { gMapPoultryFarmHouse1FTilemapLayer0Lz, gMapPoultryFarmHouse1FTilemapLayer1Lz, gMapPoultryFarmHouse1FTilemapLayer2Lz },
+        gMapPoultryFarmHouse1FTerrainAttributes,
+        gMapPoultryFarmHouse1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2D */ {
-        gUnk_MapDataResource_266,
-        { gUnk_MapDataResource_267, gUnk_MapDataResource_267 },
-        { gUnk_MapDataResource_273, gUnk_MapDataResource_274, gUnk_MapDataResource_275 },
-        gUnk_MapDataResource_276,
-        gUnk_MapDataResource_277,
+        gMapPoultryFarmHouseTilesLz,
+        { gMapPoultryFarmHousePaletteLz, gMapPoultryFarmHousePaletteLz },
+        { gMapPoultryFarmHouse2FTilemapLayer0Lz, gMapPoultryFarmHouse2FTilemapLayer1Lz, gMapPoultryFarmHouse2FTilemapLayer2Lz },
+        gMapPoultryFarmHouse2FTerrainAttributes,
+        gMapPoultryFarmHouse2FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2E */ {
-        gUnk_MapDataResource_278,
-        { gUnk_MapDataResource_279, gUnk_MapDataResource_279 },
-        { gUnk_MapDataResource_280, gUnk_MapDataResource_281, gUnk_MapDataResource_282 },
-        gUnk_MapDataResource_283,
-        gUnk_MapDataResource_284,
+        gMapYodelRanchHouseTilesLz,
+        { gMapYodelRanchHousePaletteLz, gMapYodelRanchHousePaletteLz },
+        { gMapYodelRanchHouse1FTilemapLayer0Lz, gMapYodelRanchHouse1FTilemapLayer1Lz, gMapYodelRanchHouse1FTilemapLayer2Lz },
+        gMapYodelRanchHouse1FTerrainAttributes,
+        gMapYodelRanchHouse1FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x2F */ {
-        gUnk_MapDataResource_278,
-        { gUnk_MapDataResource_279, gUnk_MapDataResource_279 },
-        { gUnk_MapDataResource_285, gUnk_MapDataResource_286, gUnk_MapDataResource_287 },
-        gUnk_MapDataResource_288,
-        gUnk_MapDataResource_289,
+        gMapYodelRanchHouseTilesLz,
+        { gMapYodelRanchHousePaletteLz, gMapYodelRanchHousePaletteLz },
+        { gMapYodelRanchHouse2FTilemapLayer0Lz, gMapYodelRanchHouse2FTilemapLayer1Lz, gMapYodelRanchHouse2FTilemapLayer2Lz },
+        gMapYodelRanchHouse2FTerrainAttributes,
+        gMapYodelRanchHouse2FTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x30 */ {
-        gUnk_MapDataResource_290,
-        { gUnk_MapDataResource_291, gUnk_MapDataResource_291 },
-        { gUnk_MapDataResource_292, gUnk_MapDataResource_293, gUnk_MapDataResource_294 },
-        gUnk_MapDataResource_295,
-        gUnk_MapDataResource_296,
+        gMapBlacksmithAndGotzHouseTilesLz,
+        { gMapBlacksmithAndGotzHousePaletteLz, gMapBlacksmithAndGotzHousePaletteLz },
+        { gMapBlacksmithTilemapLayer0Lz, gMapBlacksmithTilemapLayer1Lz, gMapBlacksmithTilemapLayer2Lz },
+        gMapBlacksmithTerrainAttributes,
+        gMapBlacksmithTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x31 */ {
-        gUnk_MapDataResource_290,
-        { gUnk_MapDataResource_291, gUnk_MapDataResource_291 },
-        { gUnk_MapDataResource_297, gUnk_MapDataResource_298, gUnk_MapDataResource_299 },
-        gUnk_MapDataResource_300,
-        gUnk_MapDataResource_301,
+        gMapBlacksmithAndGotzHouseTilesLz,
+        { gMapBlacksmithAndGotzHousePaletteLz, gMapBlacksmithAndGotzHousePaletteLz },
+        { gMapGotzHouseTilemapLayer0Lz, gMapGotzHouseTilemapLayer1Lz, gMapGotzHouseTilemapLayer2Lz },
+        gMapGotzHouseTerrainAttributes,
+        gMapGotzHouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x32 */ {
-        gUnk_MapDataResource_302,
-        { gUnk_MapDataResource_303, gUnk_MapDataResource_303 },
-        { gUnk_MapDataResource_304, gUnk_MapDataResource_305, gUnk_MapDataResource_306 },
-        gUnk_MapDataResource_307,
-        gUnk_MapDataResource_308,
+        gMapMayorAndEllenHousesTilesLz,
+        { gMapMayorAndEllenHousesPaletteLz, gMapMayorAndEllenHousesPaletteLz },
+        { gMapMayorHouseTilemapLayer0Lz, gMapMayorHouseTilemapLayer1Lz, gMapMayorHouseTilemapLayer2Lz },
+        gMapMayorHouseTerrainAttributes,
+        gMapMayorHouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x33 */ {
-        gUnk_MapDataResource_302,
-        { gUnk_MapDataResource_303, gUnk_MapDataResource_303 },
-        { gUnk_MapDataResource_309, gUnk_MapDataResource_310, gUnk_MapDataResource_311 },
-        gUnk_MapDataResource_312,
-        gUnk_MapDataResource_313,
+        gMapMayorAndEllenHousesTilesLz,
+        { gMapMayorAndEllenHousesPaletteLz, gMapMayorAndEllenHousesPaletteLz },
+        { gMapEllenHouseTilemapLayer0Lz, gMapEllenHouseTilemapLayer1Lz, gMapEllenHouseTilemapLayer2Lz },
+        gMapEllenHouseTerrainAttributes,
+        gMapEllenHouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x34 */ {
-        gUnk_MapDataResource_314,
-        { gUnk_MapDataResource_315, gUnk_MapDataResource_315 },
-        { gUnk_MapDataResource_316, gUnk_MapDataResource_317, gUnk_MapDataResource_318 },
-        gUnk_MapDataResource_319,
-        gUnk_MapDataResource_320,
+        gMapHarvestSpritesHutTilesLz,
+        { gMapHarvestSpritesHutPaletteLz, gMapHarvestSpritesHutPaletteLz },
+        { gMapHarvestSpritesHutTilemapLayer0Lz, gMapHarvestSpritesHutTilemapLayer1Lz, gMapHarvestSpritesHutTilemapLayer2Lz },
+        gMapHarvestSpritesHutTerrainAttributes,
+        gMapHarvestSpritesHutTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x35 */ {
-        gUnk_MapDataResource_321,
-        { gUnk_MapDataResource_322, gUnk_MapDataResource_322 },
-        { gUnk_MapDataResource_323, gUnk_MapDataResource_324, gUnk_MapDataResource_325 },
-        gUnk_MapDataResource_326,
-        gUnk_MapDataResource_327,
+        gMapCottagesTilesLz,
+        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
+        { gMapMountainCottageTilemapLayer0Lz, gMapMountainCottageTilemapLayer1Lz, gMapMountainCottageTilemapLayer2Lz },
+        gMapMountainCottageTerrainAttributes,
+        gMapMountainCottageTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x36 */ {
-        gUnk_MapDataResource_321,
-        { gUnk_MapDataResource_322, gUnk_MapDataResource_322 },
-        { gUnk_MapDataResource_328, gUnk_MapDataResource_329, gUnk_MapDataResource_330 },
-        gUnk_MapDataResource_331,
-        gUnk_MapDataResource_332,
+        gMapCottagesTilesLz,
+        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
+        { gMapBeachHouseTilemapLayer0Lz, gMapBeachHouseTilemapLayer1Lz, gMapBeachHouseTilemapLayer2Lz },
+        gMapBeachHouseTerrainAttributes,
+        gMapBeachHouseTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x37 */ {
-        gUnk_MapDataResource_321,
-        { gUnk_MapDataResource_322, gUnk_MapDataResource_322 },
-        { gUnk_MapDataResource_333, gUnk_MapDataResource_334, gUnk_MapDataResource_335 },
-        gUnk_MapDataResource_336,
-        gUnk_MapDataResource_337,
+        gMapCottagesTilesLz,
+        { gMapCottagesPaletteLz, gMapCottagesPaletteLz },
+        { gMapTownCottageTilemapLayer0Lz, gMapTownCottageTilemapLayer1Lz, gMapTownCottageTilemapLayer2Lz },
+        gMapTownCottageTerrainAttributes,
+        gMapTownCottageTerrainGrid,
         0x001E, 0x001C, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x38 */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_340, gUnk_MapDataResource_341, gUnk_MapDataResource_342 },
-        gUnk_MapDataResource_343,
-        gUnk_MapDataResource_344,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapMineStartingFloorTilemapLayer0Lz, gMapMineStartingFloorTilemapLayer1Lz, gMapMineStartingFloorTilemapLayer2Lz },
+        gMapMineStartingFloorTerrainAttributes,
+        gMapMineStartingFloorTerrainGrid,
         0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x39 */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_345, gUnk_MapDataResource_346, gUnk_MapDataResource_347 },
-        gUnk_MapDataResource_348,
-        gUnk_MapDataResource_349,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapMineFloorMultipleOfFiveTilemapLayer0Lz, gMapMineFloorMultipleOfFiveTilemapLayer1Lz, gMapMineFloorMultipleOfFiveTilemapLayer2Lz },
+        gMapMineFloorMultipleOfFiveTerrainAttributes,
+        gMapMineFloorMultipleOfFiveTerrainGrid,
         0x003C, 0x0046, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3A */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_350, gUnk_MapDataResource_351, gUnk_MapDataResource_352 },
-        gUnk_MapDataResource_353,
-        gUnk_MapDataResource_354,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapMineFloorMultipleOfThreeTilemapLayer0Lz, gMapMineFloorMultipleOfThreeTilemapLayer1Lz, gMapMineFloorMultipleOfThreeTilemapLayer2Lz },
+        gMapMineFloorMultipleOfThreeTerrainAttributes,
+        gMapMineFloorMultipleOfThreeTerrainGrid,
         0x001E, 0x002A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3B */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_355, gUnk_MapDataResource_356, gUnk_MapDataResource_357 },
-        gUnk_MapDataResource_358,
-        gUnk_MapDataResource_359,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapMineStandardFloorTilemapLayer0Lz, gMapMineStandardFloorTilemapLayer1Lz, gMapMineStandardFloorTilemapLayer2Lz },
+        gMapMineStandardFloorTerrainAttributes,
+        gMapMineStandardFloorTerrainGrid,
         0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3C */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_360, gUnk_MapDataResource_361, gUnk_MapDataResource_362 },
-        gUnk_MapDataResource_363,
-        gUnk_MapDataResource_364,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapLakeMineEntranceTilemapLayer0Lz, gMapLakeMineEntranceTilemapLayer1Lz, gMapLakeMineEntranceTilemapLayer2Lz },
+        gMapLakeMineEntranceTerrainAttributes,
+        gMapLakeMineEntranceTerrainGrid,
         0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3D */ {
-        gUnk_MapDataResource_338,
-        { gUnk_MapDataResource_339, gUnk_MapDataResource_339 },
-        { gUnk_MapDataResource_365, gUnk_MapDataResource_366, gUnk_MapDataResource_367 },
-        gUnk_MapDataResource_368,
-        gUnk_MapDataResource_369,
+        gMapMineFloorsTilesLz,
+        { gMapMineFloorsPaletteLz, gMapMineFloorsPaletteLz },
+        { gMapLakeMineUndergroundLakeTilemapLayer0Lz, gMapLakeMineUndergroundLakeTilemapLayer1Lz, gMapLakeMineUndergroundLakeTilemapLayer2Lz },
+        gMapLakeMineUndergroundLakeTerrainAttributes,
+        gMapLakeMineUndergroundLakeTerrainGrid,
         0x001E, 0x001A, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3E */ {
-        gUnk_MapDataResource_000,
-        { gUnk_MapDataResource_001, gUnk_MapDataResource_001 },
-        { gUnk_MapDataResource_370, gUnk_MapDataResource_371, nullptr },
-        gUnk_MapDataResource_372,
-        gUnk_MapDataResource_373,
+        gMapFarmAndTutorialTilesLz,
+        { gMapFarmDayAndTutorialPaletteLz, gMapFarmDayAndTutorialPaletteLz },
+        { gMapTutorialAnimalFieldTilemapLayer0Lz, gMapTutorialAnimalFieldTilemapLayer1Lz, nullptr },
+        gMapTutorialAnimalFieldTerrainAttributes,
+        gMapTutorialAnimalFieldTerrainGrid,
         0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x3F */ {
-        gUnk_MapDataResource_000,
-        { gUnk_MapDataResource_001, gUnk_MapDataResource_001 },
-        { gUnk_MapDataResource_374, gUnk_MapDataResource_375, nullptr },
+        gMapFarmAndTutorialTilesLz,
+        { gMapFarmDayAndTutorialPaletteLz, gMapFarmDayAndTutorialPaletteLz },
+        { gMapTutorialChickenCoopTilemapLayer0Lz, gMapTutorialChickenCoopTilemapLayer1Lz, nullptr },
         nullptr,
         nullptr,
         0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x40 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_376, gUnk_MapDataResource_377, nullptr },
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapTutorialBarnTilemapLayer0Lz, gMapTutorialBarnTilemapLayer1Lz, nullptr },
         nullptr,
         nullptr,
         0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
     },
     /* 0x41 */ {
-        gUnk_MapDataResource_222,
-        { gUnk_MapDataResource_223, gUnk_MapDataResource_223 },
-        { gUnk_MapDataResource_378, gUnk_MapDataResource_379, nullptr },
+        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
+        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        { gMapSpringMineEntranceTilemapLayer0Lz, gMapSpringMineEntranceTilemapLayer1Lz, nullptr },
         nullptr,
         nullptr,
         0x001E, 0x0014, 0x01, { 0x00, 0x00, 0x00 },
