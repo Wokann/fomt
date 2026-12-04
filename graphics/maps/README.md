@@ -170,7 +170,7 @@ Thirteen indexed 128-by-512 PNG atlases and 21 independent 240-colour PAL
 sources replace tracked converter outputs; 92 existing u16 tilemaps keep their
 native tile/flip/palette records. PNG palette previews show only the first
 bank, not a reconstructed complete scene. Map `02` shares its tiles with
-`gUiScene080B55D0MainTilesLz`, so both callers use the existing UI source path
+`gFarmOutdoorTilesLz`, so both callers use the existing UI source path
 `graphics/ui/scene_080b55d0_main/shared/main_tiles.png`. No duplicate tile
 asset or new resource-specific tool is introduced.
 

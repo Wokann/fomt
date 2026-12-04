@@ -23,7 +23,7 @@ entire surrounding `incbin` range is a standalone palette resource.
 | --- | --- | --- | --- |
 | `func_08054F40` | `gFrisbeeBackgroundPalettes` | `0x05000000`, `0x200` | Five actual palette banks (160 bytes), now authored as PAL; the native copy also reads 352 bytes of the adjacent `gFrisbeeBackgroundAnimationTiles` packed stream. Preserve both adjacency and the original copy length; see `UI_SCENE_08054F40_TILES.md`. |
 | `func_0805AB08` | `gUnk_0872FA9C` | `0x05000000`, `0x200` | Code-bounded palette for the UI-scene reference layers; native bytes remain owned by the enclosing ROM range. |
-| `func_0805FBB8` | `gUnk_08747A14` | `0x05000000`, `0x40` | Intro-scene background palette slice, already covered by the managed Intro Scene background pipeline. |
+| `func_0805FBB8` | `gIntroStoryBackgroundPalettes` | `0x05000000`, `0x40` | Intro-scene background palette slice, already covered by the managed Intro Scene background pipeline. |
 | `func_0806EC94` | `gFarmMapBackgroundPalette`, `gFarmMapWinterBackgroundPalette` | `0x05000000`, `0x200` | Non-winter and winter Farm Status palette selections. The former is managed with `base_palettes.png`; the overseas winter palettes remain region-aware references. |
 | `func_08077810` and `func_08000F5C` | `gSharedSceneBackgroundPalette` | `0x05000000`, `0x20` | The same functional symbol resolves to the shared overseas/intro palette slice or the separate JP palette bank; its bytes are region-specific, not a common payload. |
 | `func_08077EC0` | `gUnk_08757AE0`, `gUnk_0875A358` | `0x05000020`, `0xC0` | Non-winter and winter seasonal palette selections, both represented by their managed six-bank BGR555 sources. |

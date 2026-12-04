@@ -1169,8 +1169,8 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
     }
 }
 
-extern u8 const gUnk_08743058[];
-extern u8 const gUnk_08747A14[];
+extern u8 const gIntroStoryBackgroundTiles[];
+extern u8 const gIntroStoryBackgroundPalettes[];
 
 void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
 {
@@ -1178,8 +1178,8 @@ void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
     FillHardwareDma3(0x10661066, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
     FillHardwareDma3(0x10661066, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
     FillHardwareDma3(0x10661066, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    Unpack(gUnk_08743058, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
-    CopyHardwareDma3(gUnk_08747A14, reinterpret_cast<void *>(BG_PLTT), 2 * PLTT_SIZE_4BPP);
+    Unpack(gIntroStoryBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    CopyHardwareDma3(gIntroStoryBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), 2 * PLTT_SIZE_4BPP);
     *reinterpret_cast<volatile u16 *>(BG_PLTT) = RGB(31, 31, 31);
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);

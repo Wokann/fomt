@@ -29,7 +29,7 @@ ChickenFestivalEntrant::ChickenFestivalEntrant()
 extern "C" {
 void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core);
 void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * core);
-extern u8 const gUiScene080B55D0MainTilesLz[];
+extern u8 const gFarmOutdoorTilesLz[];
 extern u8 const gUiLayeredSceneAuxMap0[];
 extern u8 const gUiLayeredSceneAuxMap1[];
 extern u8 const gUiLayeredSceneAuxTiles[];
@@ -2720,7 +2720,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         u16 const * source = tilemap + (CROP_ROW + row) * MAP_ROW_TILES + CROP_COLUMN;
         CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
     }
-    Unpack(gUiScene080B55D0MainTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    Unpack(gFarmOutdoorTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
     Unpack(gFarmOutdoorPaletteLz, reinterpret_cast<void *>(BG_PLTT));
     Unpack(gUiLayeredSceneAuxMap0, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
     Unpack(gUiLayeredSceneAuxMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
