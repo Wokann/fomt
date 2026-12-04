@@ -4,9 +4,8 @@
 extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    u32 rival_wedding = static_cast<u32>(save.event_state.rick_and_karen_rival_wedding_routing_state)
-        | static_cast<u32>(save.event_state.popuri_and_kai_rival_wedding_routing_state);
-    if (rival_wedding != 0)
+    if (save.event_state.rick_and_karen_rival_wedding_routing_state
+        || save.event_state.popuri_and_kai_rival_wedding_routing_state)
         return 0;
 
     GameDayDate date;
@@ -25,7 +24,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
         }
         if (save.event_state.karen_spouse_collapse_event_state == 1)
             return 23;
-        u8 family_state = save.npcs.unk_474;
+        u8 family_state = save.npcs.spouse_continues_family_work;
         bool has_child = save.npcs.GetChild() != nullptr;
         if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
             || save.clock.weather_today == WEATHER_TYPHOON

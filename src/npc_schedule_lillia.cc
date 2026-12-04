@@ -8,13 +8,8 @@ extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context)
     u8 season;
     u8 day;
     u8 weekday;
-    u32 rival_wedding;
-
-    rival_wedding =
-        (u32)save.event_state.rick_and_karen_rival_wedding_routing_state
-        | (u32)save.event_state.popuri_and_kai_rival_wedding_routing_state;
-
-    if (rival_wedding != 0)
+    if (save.event_state.rick_and_karen_rival_wedding_routing_state
+        || save.event_state.popuri_and_kai_rival_wedding_routing_state)
         return 0;
 
     DecodeGameDayDate(&date, &save.clock.calendar);

@@ -198,7 +198,7 @@ struct NpcCollection
     /* +414 */ HarvestSprite timid;
     /* +438 */ WorkTargets work_targets;
     /* +470 */ u32 days_since_pregnancy_event;
-    /* +474 */ u8 unk_474;
+    /* +474 */ u8 spouse_continues_family_work;
 };
 
 

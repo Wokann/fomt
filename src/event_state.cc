@@ -207,7 +207,7 @@ GameEventState::GameEventState()
     thomas_random_item_request_delivery_state = 0;
     harris_aja_letter_advice_event_state = 0;
     harris_aja_letter_advice_choice = 0;
-    unk_2F_0 = 0;
+    days_since_harris_aja_letter_advice = 0;
     harris_aja_letter_rejection_followup_state = 0;
     ellen_white_flower_legend_event_state = 0;
     ellen_white_flower_discovery_event_state = 0;

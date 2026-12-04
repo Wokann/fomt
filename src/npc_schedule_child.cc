@@ -24,7 +24,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
                 || save.clock.weather_today == WEATHER_SNOWSTORM)
                 return 2;
 
-            u8 family_state = save.npcs.unk_474;
+            u8 family_state = save.npcs.spouse_continues_family_work;
             switch (spouse) {
             case CHARACTER_MARY:
                 if (weekday == DAY_OF_WEEK_MONDAY)

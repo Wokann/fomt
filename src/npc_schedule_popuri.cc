@@ -18,7 +18,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
             return 22;
         if (save.event_state.popuri_spouse_collapse_event_state == 1)
             return 23;
-        u8 family_state = save.npcs.unk_474;
+        u8 family_state = save.npcs.spouse_continues_family_work;
         bool has_child = save.npcs.GetChild() != nullptr;
         if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
             || save.clock.weather_today == WEATHER_TYPHOON
