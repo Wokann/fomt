@@ -14,6 +14,13 @@ tiles and palettes. Compiled resources stay beside their authoring files;
 `build/<region>` holds code objects, generated assembly, and compiler/linker
 intermediates.
 
+Map animation tiles live in `maps/shared/animations/` and map patches in
+`maps/shared/patches/`. Each animation's first frame is a separate bitmap,
+so the assembly header can derive its tile count and total frame count
+from the included data. Tilemaps store native little-endian u16 entries.
+The Harvesting minigame background stream includes two bytes beyond its
+whole 4bpp tiles and is stored as a native input.
+
 Each payload has one link-time delivery path through its actual C/C++ or
 assembly reference. `scaninc` discovers assembly `.include` and `.incbin`
 dependencies; the C preprocessor resolves headers and regional macros.
