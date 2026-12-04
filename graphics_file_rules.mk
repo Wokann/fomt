@@ -133,7 +133,7 @@ UI_SCENE_080B55D0_AUX_TILES_SOURCE := $(UI_SCENE_080B55D0_AUX_SOURCE_DIR)/tiles.
 # The scene's 32 KiB main 4bpp tile stream is physically separate from its
 # two auxiliary maps.  It has a verified editable native source but no
 # asserted full-scene layout yet.
-UI_SCENE_080B55D0_MAIN_SOURCE_DIR := graphics/common/rose_square
+UI_SCENE_080B55D0_MAIN_SOURCE_DIR := graphics/common/map/rose_square
 UI_SCENE_080B55D0_MAIN_SOURCE := $(UI_SCENE_080B55D0_MAIN_SOURCE_DIR)/tiles.4bpp
 
 UI_SCENE_08054F40_TILES_SOURCE_DIR := graphics/common/frisbee_background
@@ -147,7 +147,7 @@ $(UI_THREE_LAYER_BACKGROUND_DIR)/palettes.gbapal: GFX_PALETTE_COLORS := 176
 # Seven FarmHouse visual descriptors each pass a separately bounded native
 # 0x70 stream directly to Unpack. Shared indexed BMPs and independent
 # PALs use the ordinary source-adjacent conversions below.
-FARM_HOUSE_VISUAL_SOURCE_DIR := graphics/common/farmhouse
+FARM_HOUSE_VISUAL_SOURCE_DIR := graphics/common/map/farmhouse
 $(FARM_HOUSE_VISUAL_SOURCE_DIR)/visual_00.4bpp: GFX_TILE_COUNT := 64
 $(addprefix $(FARM_HOUSE_VISUAL_SOURCE_DIR)/visual_,$(addsuffix .4bpp,01 02 05)): GFX_TILE_COUNT := 63
 $(FARM_HOUSE_VISUAL_SOURCE_DIR)/visual_03.4bpp: GFX_TILE_COUNT := 159
@@ -156,11 +156,11 @@ $(FARM_HOUSE_VISUAL_SOURCE_DIR)/visual_06.4bpp: GFX_TILE_COUNT := 223
 
 # The first physical MapData run is assembled from source-adjacent packed
 # streams. Read its incbin list instead of duplicating 42 paths in make.
-MAP_DATA_SOURCE_DIR := graphics/common
+MAP_DATA_SOURCE_DIR := graphics/common/map
 MAP_DATA_PALETTE_OUTPUTS := $(patsubst %.pal,%.gbapal,$(wildcard $(MAP_DATA_SOURCE_DIR)/*/layer_*.pal))
 $(MAP_DATA_PALETTE_OUTPUTS): GFX_PALETTE_COLORS := 240
 
-MAP_STATE_PALETTE_SOURCE_DIR := graphics/common/state_palettes
+MAP_STATE_PALETTE_SOURCE_DIR := graphics/common/map/state_palettes
 $(MAP_STATE_PALETTE_SOURCE_DIR)/fallback_00.gbapal.lz: FOMT_LZ3_ARGS := 145
 $(MAP_STATE_PALETTE_SOURCE_DIR)/fallback_01.gbapal.lz: FOMT_LZ3_ARGS := 147
 $(MAP_STATE_PALETTE_SOURCE_DIR)/fallback_02.gbapal.lz: FOMT_LZ3_ARGS := 456

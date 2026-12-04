@@ -5,7 +5,8 @@ and icons. `jp/`, `us/`, `eu/` and `de/` hold localized resources. A resource
 shared by only part of the overseas releases is stored once in `us/` and
 referenced from the applicable builds.
 
-Inside each region, one folder holds each theme. Edit indexed `.bmp` tiles, independent
+Inside each region, one folder holds each theme. Shared location graphics and
+map patches live in `common/map/<location>/`. Edit indexed `.bmp` tiles, independent
 JASC `.pal` palettes and native `.map` screen entries in place. Maps use
 little-endian 16-bit tile, flip and palette fields. The game keeps map dimensions,
 terrain references and layer selection in `data/maps/<location>/layout.inc`.
