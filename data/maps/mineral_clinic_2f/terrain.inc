@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapMineralClinic2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x00FA, 0x0000 } },
+    { { false, false, EventScript_0250_LocationTransition_Clinic2FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00F1 } },
-    { { true, false, 0x0000, 0x00F2 } },
-    { { true, false, 0x0000, 0x00F3 } },
-    { { true, false, 0x0000, 0x00F4 } },
-    { { true, false, 0x0000, 0x00F5 } },
-    { { true, false, 0x0000, 0x00F6 } },
-    { { true, false, 0x0000, 0x00F7 } },
-    { { true, false, 0x0000, 0x00F8 } },
-    { { true, false, 0x0000, 0x00F9 } },
+    { { true, false, 0x0000, EventScript_0241_LocationInteraction_InspectClinic2FWestBed } },
+    { { true, false, 0x0000, EventScript_0242_LocationInteraction_InspectClinic2FBookshelf } },
+    { { true, false, 0x0000, EventScript_0243_LocationInteraction_InspectDesk } },
+    { { true, false, 0x0000, EventScript_0244_LocationInteraction_InspectClinic2FSofa } },
+    { { true, false, 0x0000, EventScript_0245_LocationInteraction_InspectClinic2FWestTable } },
+    { { true, false, 0x0000, EventScript_0246_LocationInteraction_InspectClinic2FPlant } },
+    { { true, false, 0x0000, EventScript_0247_LocationInteraction_InspectClinic2FEastBed } },
+    { { true, false, 0x0000, EventScript_0248_LocationInteraction_InspectClinic2FEastTable } },
+    { { true, false, 0x0000, EventScript_0249_LocationInteraction_InspectClinic2FShelf } },
 };
 
 u8 const gMapMineralClinic2FTerrainGrid[][46] ALIGN(4) = {

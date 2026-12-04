@@ -1,5 +1,6 @@
 #include "map_terrain.hh"
 #include "unknown_types.hh"
+#include "data/scripts/fomt_scripts.mary.h"
 
 extern "C" bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box)
 {
@@ -332,7 +333,7 @@ asm_unified(
 FieldRenderTileAttributes const gUnk_FieldRenderResource_146[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x005B } },
+    { { true, false, 0x0000, EventScript_0091_LocationTransition_EnterMountainCottage } },
 };
 
 u8 const gUnk_FieldRenderResource_147[][17] ALIGN(4) = {
@@ -357,10 +358,10 @@ u8 const gUnk_FieldRenderResource_147[][17] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_120[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x005C, 0x0000 } },
+    { { false, false, EventScript_0092_LocationTransition_EnterLakeMineWithFloorGeneration, 0x0000 } },
     { { false, true, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0057 } },
+    { { true, false, 0x0000, EventScript_0087_CollectibleEvent_CollectPowerBerry } },
 };
 
 u8 const gUnk_FieldRenderResource_121[][42] ALIGN(4) = {
@@ -413,7 +414,7 @@ u8 const gUnk_FieldRenderResource_121[][42] ALIGN(4) = {
 FieldRenderTileAttributes const gUnk_FieldRenderResource_137[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0065 } },
+    { { true, false, 0x0000, EventScript_0101_LocationInteraction_InspectParasol } },
     { { true, true, 0x0000, 0x0000 } },
 };
 
@@ -460,8 +461,8 @@ FieldRenderTileAttributes const gUnk_FieldRenderResource_130[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { false, true, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0066 } },
-    { { true, false, 0x0000, 0x006B } },
+    { { true, false, 0x0000, EventScript_0102_LocationInteraction_InspectSnowman } },
+    { { true, false, 0x0000, EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup } },
 };
 
 u8 const gUnk_FieldRenderResource_131[][17] ALIGN(4) = {
@@ -489,7 +490,7 @@ u8 const gUnk_FieldRenderResource_131[][17] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_141[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0068 } },
+    { { true, false, 0x0000, EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice } },
 };
 
 u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
@@ -504,7 +505,7 @@ u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
 #include "data/maps/poultry_farm_house_2f/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_212[] = {
-    { { true, false, 0x0000, 0x008B } },
+    { { true, false, 0x0000, EventScript_0139_LocationInteraction_ChurchConfessional } },
 };
 
 u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
@@ -516,7 +517,7 @@ u8 const gUnk_FieldRenderResource_213[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_208[] = {
-    { { true, false, 0x0000, 0x0088 } },
+    { { true, false, 0x0000, EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard } },
 };
 
 u8 const gUnk_FieldRenderResource_209[][3] ALIGN(4) = {
@@ -534,7 +535,7 @@ u8 const gUnk_FieldRenderResource_209[][3] ALIGN(4) = {
 FieldRenderTileAttributes const gCoopLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00A7 } },
+    { { true, false, 0x0000, EventScript_0167_LocationTransition_EnterChickenCoopWithHorseRestriction } },
 };
 
 u8 const gCoopLevel1PatchTerrainGrid[][17] ALIGN(4) = {
@@ -557,7 +558,7 @@ u8 const gCoopLevel1PatchTerrainGrid[][17] ALIGN(4) = {
 FieldRenderTileAttributes const gCoopLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00A7 } },
+    { { true, false, 0x0000, EventScript_0167_LocationTransition_EnterChickenCoopWithHorseRestriction } },
 };
 
 u8 const gCoopLevel0PatchTerrainGrid[][9] ALIGN(4) = {
@@ -582,7 +583,7 @@ u8 const gCoopLevel0PatchTerrainGrid[][9] ALIGN(4) = {
 FieldRenderTileAttributes const gFarmHouseLevel2PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00A8 } },
+    { { true, false, 0x0000, EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyEventDispatch } },
 };
 
 u8 const gFarmHouseLevel2PatchTerrainGrid[][24] ALIGN(4) = {
@@ -604,7 +605,7 @@ u8 const gFarmHouseLevel2PatchTerrainGrid[][24] ALIGN(4) = {
 FieldRenderTileAttributes const gFarmHouseLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00A9 } },
+    { { true, false, 0x0000, EventScript_0169_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRestriction } },
 };
 
 u8 const gFarmHouseLevel1PatchTerrainGrid[][16] ALIGN(4) = {
@@ -626,7 +627,7 @@ u8 const gFarmHouseLevel1PatchTerrainGrid[][16] ALIGN(4) = {
 FieldRenderTileAttributes const gFarmHouseLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00AA } },
+    { { true, false, 0x0000, EventScript_0170_LocationTransition_EnterFarmhouseOriginalWithHorseRestriction } },
 };
 
 u8 const gFarmHouseLevel0PatchTerrainGrid[][8] ALIGN(4) = {
@@ -648,7 +649,7 @@ u8 const gFarmHouseLevel0PatchTerrainGrid[][8] ALIGN(4) = {
 FieldRenderTileAttributes const gBarnLevel1PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00AB } },
+    { { true, false, 0x0000, EventScript_0171_LocationInteraction_BlockFarmExitWhileRidingHorse } },
 };
 
 u8 const gBarnLevel1PatchTerrainGrid[][22] ALIGN(4) = {
@@ -671,7 +672,7 @@ u8 const gBarnLevel1PatchTerrainGrid[][22] ALIGN(4) = {
 FieldRenderTileAttributes const gBarnLevel0PatchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00AB } },
+    { { true, false, 0x0000, EventScript_0171_LocationInteraction_BlockFarmExitWhileRidingHorse } },
 };
 
 u8 const gBarnLevel0PatchTerrainGrid[][12] ALIGN(4) = {
@@ -698,7 +699,7 @@ u8 const gBarnLevel0PatchTerrainGrid[][12] ALIGN(4) = {
 #include "data/maps/supermarket_back_room/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_155[] = {
-    { { true, false, 0x0000, 0x01D6 } },
+    { { true, false, 0x0000, EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase } },
 };
 
 u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
@@ -708,7 +709,7 @@ u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_220[] = {
-    { { true, false, 0x0000, 0x00CD } },
+    { { true, false, 0x0000, EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard } },
 };
 
 u8 const gUnk_FieldRenderResource_221[][3] ALIGN(4) = {
@@ -722,7 +723,7 @@ u8 const gUnk_FieldRenderResource_221[][3] ALIGN(4) = {
 #include "data/maps/supermarket/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_152[] = {
-    { { true, false, 0x0000, 0x01DF } },
+    { { true, false, 0x0000, EventScript_0479_ShopEvent_Rucksack_PurchaseChoice } },
 };
 
 u8 const gUnk_FieldRenderResource_153[][2] ALIGN(4) = {
@@ -732,7 +733,7 @@ u8 const gUnk_FieldRenderResource_153[][2] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_167[] = {
-    { { true, false, 0x0000, 0x01D4 } },
+    { { true, false, 0x0000, EventScript_0468_ShopEvent_Supermarket_OpenEntry01 } },
 };
 
 u8 const gUnk_FieldRenderResource_168[][9] ALIGN(4) = {
@@ -744,7 +745,7 @@ u8 const gUnk_FieldRenderResource_168[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_161[] = {
-    { { true, false, 0x0000, 0x01E0 } },
+    { { true, false, 0x0000, EventScript_0480_ShopEvent_Supermarket_OpenEntry02 } },
 };
 
 u8 const gUnk_FieldRenderResource_162[][9] ALIGN(4) = {
@@ -756,7 +757,7 @@ u8 const gUnk_FieldRenderResource_162[][9] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_164[] = {
-    { { true, false, 0x0000, 0x01E1 } },
+    { { true, false, 0x0000, EventScript_0481_ShopEvent_Supermarket_OpenEntry03 } },
 };
 
 u8 const gUnk_FieldRenderResource_165[][9] ALIGN(4) = {
@@ -769,7 +770,7 @@ u8 const gUnk_FieldRenderResource_165[][9] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_108[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00DC } },
+    { { true, false, 0x0000, EventScript_0220_LocationInteraction_InspectMayonnaiseMaker } },
 };
 
 u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
@@ -789,7 +790,7 @@ u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
 #include "data/maps/mineral_clinic_1f/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_204[] = {
-    { { true, false, 0x0000, 0x00EF } },
+    { { true, false, 0x0000, EventScript_0239_LocationInteraction_ClinicDoctorRoomLocked } },
 };
 
 u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
@@ -801,7 +802,7 @@ u8 const gUnk_FieldRenderResource_205[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_200[] = {
-    { { true, false, 0x0000, 0x00F0 } },
+    { { true, false, 0x0000, EventScript_0240_LocationInteraction_ClinicElliRoomLocked } },
 };
 
 u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
@@ -815,7 +816,7 @@ u8 const gUnk_FieldRenderResource_201[][3] ALIGN(4) = {
 #include "data/maps/mineral_clinic_2f/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_180[] = {
-    { { true, false, 0x0000, 0x010F } },
+    { { true, false, 0x0000, EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch } },
 };
 
 u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
@@ -829,7 +830,7 @@ u8 const gUnk_FieldRenderResource_181[][3] ALIGN(4) = {
 #include "data/maps/inn_1f/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_188[] = {
-    { { true, false, 0x0000, 0x0102 } },
+    { { true, false, 0x0000, EventScript_0258_LocationInteraction_InnAnnRoomLocked } },
 };
 
 u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
@@ -841,7 +842,7 @@ u8 const gUnk_FieldRenderResource_189[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_184[] = {
-    { { true, false, 0x0000, 0x0103 } },
+    { { true, false, 0x0000, EventScript_0259_LocationInteraction_InnDougRoomLocked } },
 };
 
 u8 const gUnk_FieldRenderResource_185[][3] ALIGN(4) = {
@@ -855,7 +856,7 @@ u8 const gUnk_FieldRenderResource_185[][3] ALIGN(4) = {
 #include "data/maps/inn_back_room/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_171[] = {
-    { { true, false, 0x0000, 0x01D1 } },
+    { { true, false, 0x0000, EventScript_0465_NPCEvent_Van_ShopCounter } },
 };
 
 u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
@@ -866,7 +867,7 @@ u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_196[] = {
-    { { true, false, 0x0000, 0x0112 } },
+    { { true, false, 0x0000, EventScript_0274_LocationInteraction_OpenInnDoorEntity05 } },
 };
 
 u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
@@ -878,7 +879,7 @@ u8 const gUnk_FieldRenderResource_197[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_192[] = {
-    { { true, false, 0x0000, 0x0113 } },
+    { { true, false, 0x0000, EventScript_0275_LocationInteraction_OpenInnDoorEntity04 } },
 };
 
 u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
@@ -904,7 +905,7 @@ u8 const gUnk_FieldRenderResource_193[][3] ALIGN(4) = {
 #include "data/maps/mayor_house/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_104[] = {
-    { { true, false, 0x0000, 0x0155 } },
+    { { true, false, 0x0000, EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice } },
 };
 
 u8 const gUnk_FieldRenderResource_105[][3] ALIGN(4) = {
@@ -917,7 +918,7 @@ u8 const gUnk_FieldRenderResource_105[][3] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_090[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0157 } },
+    { { true, false, 0x0000, EventScript_0343_NPCEvent_Spouse_BedtimeDialogue } },
 };
 
 u8 const gUnk_FieldRenderResource_091[][6] ALIGN(4) = {
@@ -933,8 +934,8 @@ u8 const gUnk_FieldRenderResource_091[][6] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_100[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0162 } },
-    { { true, false, 0x0000, 0x015B } },
+    { { false, false, 0x0000, EventScript_0354_LocationInteraction_FarmhouseStockingGiftCollection } },
+    { { true, false, 0x0000, EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay } },
 };
 
 u8 const gUnk_FieldRenderResource_101[][3] ALIGN(4) = {
@@ -949,7 +950,7 @@ u8 const gUnk_FieldRenderResource_101[][3] ALIGN(4) = {
 FieldRenderTileAttributes const gUnk_FieldRenderResource_084[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x015D } },
+    { { true, false, 0x0000, EventScript_0349_SystemMenu_Kitchen } },
 };
 
 u8 const gUnk_FieldRenderResource_085[][10] ALIGN(4) = {
@@ -973,7 +974,7 @@ u8 const gUnk_FieldRenderResource_085[][10] ALIGN(4) = {
 #include "data/maps/farmhouse_upgrade_2/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_097[] = {
-    { { true, false, 0x0000, 0x015E } },
+    { { true, false, 0x0000, EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages } },
 };
 
 u8 const gUnk_FieldRenderResource_098[][3] ALIGN(4) = {
@@ -987,7 +988,7 @@ u8 const gUnk_FieldRenderResource_098[][3] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_072[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, EventScript_0351_LocationInteraction_RecordPlayer } },
 };
 
 u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
@@ -998,7 +999,7 @@ u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseRecordPlayerEmptyTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, EventScript_0351_LocationInteraction_RecordPlayer } },
 };
 
 u8 const gFarmhouseRecordPlayerEmptyTerrainGrid[][4] ALIGN(4) = {
@@ -1009,7 +1010,7 @@ u8 const gFarmhouseRecordPlayerEmptyTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseRecordPlayerWithAlbumTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x015F } },
+    { { true, false, 0x0000, EventScript_0351_LocationInteraction_RecordPlayer } },
 };
 
 u8 const gFarmhouseRecordPlayerWithAlbumTerrainGrid[][4] ALIGN(4) = {
@@ -1020,7 +1021,7 @@ u8 const gFarmhouseRecordPlayerWithAlbumTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseCookingRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0160 } },
+    { { true, false, 0x0000, EventScript_0352_SystemMenu_OpenToolChest } },
 };
 
 u8 const gFarmhouseCookingRestoreTerrainGrid[][4] ALIGN(4) = {
@@ -1048,7 +1049,7 @@ u8 const gFarmhouseCookingMenuTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseRecipeRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0161 } },
+    { { true, false, 0x0000, EventScript_0353_SystemMenu_OpenRefrigerator } },
 };
 
 u8 const gFarmhouseRecipeRestoreTerrainGrid[][4] ALIGN(4) = {
@@ -1078,7 +1079,7 @@ u8 const gFarmhouseRecipeMenuTerrainGrid[][4] ALIGN(4) = {
 FieldRenderTileAttributes const gUnk_FieldRenderResource_087[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0213 } },
+    { { true, false, 0x0000, EventScript_0531_LocationInteraction_Fireplace } },
 };
 
 u8 const gUnk_FieldRenderResource_088[][6] ALIGN(4) = {
@@ -1096,7 +1097,7 @@ u8 const gUnk_FieldRenderResource_088[][6] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseClockRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0165 } },
+    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage } },
 };
 
 u8 const gFarmhouseClockRestoreTerrainGrid[][4] ALIGN(4) = {
@@ -1123,7 +1124,7 @@ u8 const gFarmhouseClockMenuTerrainGrid[][4] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_094[] = {
-    { { true, false, 0x0000, 0x0167 } },
+    { { true, false, 0x0000, EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice } },
 };
 
 u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
@@ -1139,7 +1140,7 @@ u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
 #include "data/maps/aja_winery_1f/terrain.inc"
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_174[] = {
-    { { true, false, 0x0000, 0x018B } },
+    { { true, false, 0x0000, EventScript_0395_LocationInteraction_AjaWineryMannaRoomLocked } },
 };
 
 u8 const gUnk_FieldRenderResource_175[][3] ALIGN(4) = {
@@ -1166,7 +1167,7 @@ u8 const gUnk_FieldRenderResource_175[][3] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_002[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0194 } },
+    { { true, false, 0x0000, EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_003[][6] ALIGN(4) = {
@@ -1180,7 +1181,7 @@ u8 const gUnk_FarmHouseVisualResource_003[][6] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_008[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0196 } },
+    { { true, false, 0x0000, EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_009[][21] ALIGN(4) = {
@@ -1193,7 +1194,7 @@ u8 const gUnk_FarmHouseVisualResource_009[][21] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FarmHouseVisualResource_032[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0197 } },
+    { { true, false, 0x0000, EventScript_0407_LocationInteraction_InspectPestleAndMortar } },
 };
 
 u8 const gUnk_FarmHouseVisualResource_033[][4] ALIGN(4) = {
@@ -1289,7 +1290,7 @@ u8 const gUnk_FarmHouseVisualResource_027[][24] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_116[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01B9 } },
+    { { true, false, 0x0000, EventScript_0441_LocationInteraction_InspectCheeseMaker } },
 };
 
 u8 const gUnk_FieldRenderResource_117[][3] ALIGN(4) = {
@@ -1306,7 +1307,7 @@ u8 const gUnk_FieldRenderResource_117[][3] ALIGN(4) = {
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_112[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01CF } },
+    { { true, false, 0x0000, EventScript_0463_LocationInteraction_InspectYarnMakerPlaceWoolInHere } },
 };
 
 u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
@@ -1318,7 +1319,7 @@ u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
 };
 
 FieldRenderTileAttributes const gUnk_FieldRenderResource_216[] = {
-    { { true, false, 0x0000, 0x0201 } },
+    { { true, false, 0x0000, EventScript_0513_LocationInteraction_SaibaraPrivateRoomDoor } },
 };
 
 u8 const gUnk_FieldRenderResource_217[][3] ALIGN(4) = {
@@ -1336,8 +1337,8 @@ u8 const gUnk_FieldRenderResource_217[][3] ALIGN(4) = {
 FieldRenderTileAttributes const gUnk_FieldRenderResource_124[] = {
     { { false, false, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01FD } },
-    { { true, false, 0x0000, 0x0211 } },
+    { { true, false, 0x0000, EventScript_0509_LocationInteraction_InspectPlayerCottageSign } },
+    { { true, false, 0x0000, EventScript_0529_LocationTransition_EnterTownCottage } },
 };
 
 u8 const gUnk_FieldRenderResource_125[][14] ALIGN(4) = {

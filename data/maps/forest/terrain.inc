@@ -1,13 +1,13 @@
 FieldRenderTileAttributes const gMapForestTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x00AF, 0x0000 } },
-    { { false, false, 0x00B0, 0x0000 } },
-    { { false, false, 0x00B1, 0x0000 } },
-    { { false, false, 0x00B2, 0x0000 } },
+    { { false, false, EventScript_0175_LocationTransition_EnterMothersHillMiddleEastPath, 0x0000 } },
+    { { false, false, EventScript_0176_LocationTransition_EnterMothersHillMiddleSouthPathWithDoctorEventDispatch, 0x0000 } },
+    { { false, false, EventScript_0177_LocationTransition_EnterFarmFromForest, 0x0000 } },
+    { { false, false, EventScript_0178_LocationTransition_EnterTownSouthFromFarm, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00AE } },
-    { { true, false, 0x0000, 0x00B3 } },
-    { { true, false, 0x0000, 0x01EE } },
+    { { true, false, 0x0000, EventScript_0174_LocationInteraction_InspectTree } },
+    { { true, false, 0x0000, EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch } },
+    { { true, false, 0x0000, EventScript_0494_LocationInteraction_InspectGotzHouseBusinessHoursSign } },
 };
 
 u8 const gMapForestTerrainGrid[][128] ALIGN(4) = {

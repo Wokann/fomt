@@ -1,13 +1,13 @@
 FieldRenderTileAttributes const gMapYodelRanchHouse2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0238, 0x0000 } },
+    { { false, false, EventScript_0568_LocationTransition_YodelRanchHouse2FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0233 } },
-    { { true, false, 0x0000, 0x0234 } },
-    { { true, false, 0x0000, 0x0235 } },
-    { { true, false, 0x0000, 0x0236 } },
-    { { true, false, 0x0000, 0x0237 } },
-    { { true, false, 0x0000, 0x0239 } },
+    { { true, false, 0x0000, EventScript_0563_LocationInteraction_InspectYodelRanchHouse2FBed } },
+    { { true, false, 0x0000, EventScript_0564_LocationInteraction_InspectYodelRanchHouse2FBookshelf } },
+    { { true, false, 0x0000, EventScript_0565_LocationInteraction_InspectYodelRanchHouse2FChair } },
+    { { true, false, 0x0000, EventScript_0566_LocationInteraction_InspectYodelRanchHouse2FShelf } },
+    { { true, false, 0x0000, EventScript_0567_LocationInteraction_InspectYodelRanchHouse2FDesk } },
+    { { true, false, 0x0000, EventScript_0569_LocationInteraction_InspectYodelRanchHouse2FVase } },
 };
 
 u8 const gMapYodelRanchHouse2FTerrainGrid[][30] ALIGN(4) = {

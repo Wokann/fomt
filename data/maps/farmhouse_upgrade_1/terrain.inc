@@ -1,17 +1,17 @@
 FieldRenderTileAttributes const gMapFarmhouseUpgrade1TerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0166, 0x0000 } },
+    { { false, false, EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0156 } },
-    { { true, false, 0x0000, 0x0158 } },
-    { { true, false, 0x0000, 0x0159 } },
-    { { true, false, 0x0000, 0x015A } },
-    { { true, false, 0x0000, 0x015C } },
-    { { true, false, 0x0000, 0x015F } },
-    { { true, false, 0x0000, 0x0162 } },
-    { { true, false, 0x0000, 0x0163 } },
-    { { true, false, 0x0000, 0x0164 } },
-    { { true, false, 0x0000, 0x0165 } },
+    { { true, false, 0x0000, EventScript_0342_LocationInteraction_FarmhouseBedSleepForDayChoice } },
+    { { true, false, 0x0000, EventScript_0344_SystemMenu_Bookshelf } },
+    { { true, false, 0x0000, EventScript_0345_LocationInteraction_OpenFarmhouseCalendar } },
+    { { true, false, 0x0000, EventScript_0346_LocationInteraction_InspectUpgradedFarmhouseChair } },
+    { { true, false, 0x0000, EventScript_0348_LocationInteraction_OpenFarmhouseClock } },
+    { { true, false, 0x0000, EventScript_0351_LocationInteraction_RecordPlayer } },
+    { { true, false, 0x0000, EventScript_0354_LocationInteraction_FarmhouseStockingGiftCollection } },
+    { { true, false, 0x0000, EventScript_0355_LocationInteraction_InspectFarmhouseTable } },
+    { { true, false, 0x0000, EventScript_0356_TV_ChannelDispatcher } },
+    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage } },
 };
 
 u8 const gMapFarmhouseUpgrade1TerrainGrid[][45] ALIGN(4) = {

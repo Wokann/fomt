@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapRoseSquareTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0198 } },
-    { { false, false, 0x0199, 0x0000 } },
-    { { false, false, 0x019A, 0x0000 } },
-    { { false, false, 0x019B, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0408_LocationInteraction_InspectSquaresStreetLamp } },
+    { { false, false, EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance, 0x0000 } },
+    { { false, false, EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance, 0x0000 } },
+    { { false, false, EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0192 } },
-    { { true, false, 0x0000, 0x0193 } },
-    { { true, false, 0x0000, 0x0195 } },
-    { { true, false, 0x0000, 0x0198 } },
+    { { true, false, 0x0000, EventScript_0402_LocationInteraction_InspectSquaresBench } },
+    { { true, false, 0x0000, EventScript_0403_SystemMenu_FestivalCalendar } },
+    { { true, false, 0x0000, EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway } },
+    { { true, false, 0x0000, EventScript_0408_LocationInteraction_InspectSquaresStreetLamp } },
 };
 
 u8 const gMapRoseSquareTerrainGrid[][60] ALIGN(4) = {

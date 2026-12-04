@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapZackHouseTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0099, 0x0000 } },
+    { { false, false, EventScript_0153_LocationTransition_ExitSeasideLodge, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0091 } },
-    { { true, false, 0x0000, 0x0092 } },
-    { { true, false, 0x0000, 0x0093 } },
-    { { true, false, 0x0000, 0x0094 } },
-    { { true, false, 0x0000, 0x0095 } },
-    { { true, false, 0x0000, 0x0096 } },
-    { { true, false, 0x0000, 0x0097 } },
-    { { true, false, 0x0000, 0x0098 } },
-    { { true, false, 0x0000, 0x01D3 } },
+    { { true, false, 0x0000, EventScript_0145_LocationInteraction_InspectZackHouseBarrel } },
+    { { true, false, 0x0000, EventScript_0146_LocationInteraction_InspectBasket } },
+    { { true, false, 0x0000, EventScript_0147_LocationInteraction_InspectZackHouseBed } },
+    { { true, false, 0x0000, EventScript_0148_LocationInteraction_InspectZackHouseBookshelf } },
+    { { true, false, 0x0000, EventScript_0149_LocationInteraction_InspectZackHouseKitchen } },
+    { { true, false, 0x0000, EventScript_0150_LocationInteraction_InspectZackHouseLilliaPhoto } },
+    { { true, false, 0x0000, EventScript_0151_LocationInteraction_InspectZackHouseRefrigerator } },
+    { { true, false, 0x0000, EventScript_0152_LocationInteraction_InspectZackHouseWoodBox } },
+    { { true, false, 0x0000, EventScript_0467_NPCEvent_Won_ShopCounter } },
 };
 
 u8 const gMapZackHouseTerrainGrid[][30] ALIGN(4) = {

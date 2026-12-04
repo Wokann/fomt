@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapEllenHouseTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x00BC, 0x0000 } },
+    { { false, false, EventScript_0188_LocationTransition_ExitEllenHouseWithEventStateCleanup, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00B4 } },
-    { { true, false, 0x0000, 0x00B6 } },
-    { { true, false, 0x0000, 0x00B7 } },
-    { { true, false, 0x0000, 0x00B8 } },
-    { { true, false, 0x0000, 0x00B9 } },
-    { { true, false, 0x0000, 0x00BA } },
-    { { true, false, 0x0000, 0x00BB } },
-    { { true, false, 0x0000, 0x00BD } },
-    { { true, false, 0x0000, 0x00BF } },
+    { { true, false, 0x0000, EventScript_0180_LocationInteraction_InspectEllenHouseBed } },
+    { { true, false, 0x0000, EventScript_0182_LocationInteraction_InspectEllenHouseChair } },
+    { { true, false, 0x0000, EventScript_0183_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen } },
+    { { true, false, 0x0000, EventScript_0184_LocationInteraction_InspectEllenHousePlant } },
+    { { true, false, 0x0000, EventScript_0185_LocationInteraction_InspectEllenHouseRefrigerator } },
+    { { true, false, 0x0000, EventScript_0186_LocationInteraction_InspectEllenHouseKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0187_LocationInteraction_InspectEllenHouseTable } },
+    { { true, false, 0x0000, EventScript_0189_LocationInteraction_InspectEllenHouseVase } },
+    { { true, false, 0x0000, EventScript_0191_LocationInteraction_InspectEllenHouseAndSupermarketResidenceBookshelf } },
 };
 
 u8 const gMapEllenHouseTerrainGrid[][30] ALIGN(4) = {

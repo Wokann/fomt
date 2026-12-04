@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapBeachHouseTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x01AE, 0x0000 } },
+    { { false, false, EventScript_0430_LocationTransition_EnterMineralBeachWithFestivalDispatch, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00E3 } },
-    { { true, false, 0x0000, 0x01A9 } },
-    { { true, false, 0x0000, 0x01AA } },
-    { { true, false, 0x0000, 0x01AB } },
-    { { true, false, 0x0000, 0x01AC } },
-    { { true, false, 0x0000, 0x01AD } },
-    { { true, false, 0x0000, 0x01AF } },
+    { { true, false, 0x0000, EventScript_0227_LocationInteraction_InspectMountainAndBeachCottageTable } },
+    { { true, false, 0x0000, EventScript_0425_LocationInteraction_FarmhouseBedSleepChoice } },
+    { { true, false, 0x0000, EventScript_0426_LocationInteraction_OpenBeachCottageCalendar } },
+    { { true, false, 0x0000, EventScript_0427_LocationInteraction_InspectBeachCottageClock } },
+    { { true, false, 0x0000, EventScript_0428_LocationInteraction_OpenBeachCottageClock } },
+    { { true, false, 0x0000, EventScript_0429_LocationInteraction_InspectBeachHousePlant } },
+    { { true, false, 0x0000, EventScript_0431_LocationInteraction_InspectBeachHouseWindow } },
 };
 
 u8 const gMapBeachHouseTerrainGrid[][30] ALIGN(4) = {

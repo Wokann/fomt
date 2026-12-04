@@ -1,17 +1,17 @@
 FieldRenderTileAttributes const gMapLibrary1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0131, 0x0000 } },
-    { { false, false, 0x0132, 0x0000 } },
+    { { false, false, EventScript_0305_NPCEvent_Mary_BlocksLibraryUpstairsAccess, 0x0000 } },
+    { { false, false, EventScript_0306_LocationTransition_ExitLibraryWithEventStateCleanup, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x012D } },
-    { { true, false, 0x0000, 0x012E } },
-    { { true, false, 0x0000, 0x012F } },
-    { { true, false, 0x0000, 0x0130 } },
-    { { true, false, 0x0000, 0x0134 } },
-    { { true, false, 0x0000, 0x0135 } },
-    { { true, false, 0x0000, 0x0136 } },
-    { { true, false, 0x0000, 0x0137 } },
-    { { true, false, 0x0000, 0x0138 } },
+    { { true, false, 0x0000, EventScript_0301_LocationInteraction_InspectLibraryChair } },
+    { { true, false, 0x0000, EventScript_0302_LocationInteraction_InspectLibrary1FCounter } },
+    { { true, false, 0x0000, EventScript_0303_LocationInteraction_InspectLibraryTable } },
+    { { true, false, 0x0000, EventScript_0304_LocationInteraction_InspectLibrary1FLadder } },
+    { { true, false, 0x0000, EventScript_0308_SystemMenu_ReferenceGuide_OpenHarvestSpriteMinigamesPage } },
+    { { true, false, 0x0000, EventScript_0309_SystemMenu_ReferenceGuide_ShowFestivalMinigames } },
+    { { true, false, 0x0000, EventScript_0310_SystemMenu_ReferenceGuide_ShowControls } },
+    { { true, false, 0x0000, EventScript_0311_SystemMenu_ReferenceGuide_ShowRaisingCrops } },
+    { { true, false, 0x0000, EventScript_0312_SystemMenu_ReferenceGuide_ShowSeasonalCrops } },
 };
 
 u8 const gMapLibrary1FTerrainGrid[][30] ALIGN(4) = {

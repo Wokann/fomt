@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapInn1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x010F } },
-    { { false, false, 0x0110, 0x0000 } },
-    { { false, false, 0x0111, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch } },
+    { { false, false, EventScript_0272_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess, 0x0000 } },
+    { { false, false, EventScript_0273_LocationTransition_ExitInnWithEventStateCleanup, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00FB } },
-    { { true, false, 0x0000, 0x00FC } },
-    { { true, false, 0x0000, 0x00FD } },
-    { { true, false, 0x0000, 0x010D } },
-    { { true, false, 0x0000, 0x010E } },
-    { { true, false, 0x0000, 0x011D } },
-    { { true, false, 0x0000, 0x01E4 } },
+    { { true, false, 0x0000, EventScript_0251_LocationInteraction_InspectInn1FBarrel } },
+    { { true, false, 0x0000, EventScript_0252_LocationInteraction_InspectInn1FChair } },
+    { { true, false, 0x0000, EventScript_0253_LocationInteraction_InspectLiquorShelf } },
+    { { true, false, 0x0000, EventScript_0269_LocationInteraction_InspectInn1FShelf } },
+    { { true, false, 0x0000, EventScript_0270_LocationInteraction_InspectInn1FTable } },
+    { { true, false, 0x0000, EventScript_0285_TV_Shopping_PhoneOrder } },
+    { { true, false, 0x0000, EventScript_0484_ShopEvent_Inn_Counter } },
 };
 
 u8 const gMapInn1FTerrainGrid[][46] ALIGN(4) = {

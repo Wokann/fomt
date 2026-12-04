@@ -1,13 +1,13 @@
 FieldRenderTileAttributes const gMapMountainCottageTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x00E4, 0x0000 } },
+    { { false, false, EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00DF } },
-    { { true, false, 0x0000, 0x00E0 } },
-    { { true, false, 0x0000, 0x00E1 } },
-    { { true, false, 0x0000, 0x00E2 } },
-    { { true, false, 0x0000, 0x00E3 } },
-    { { true, false, 0x0000, 0x0213 } },
+    { { true, false, 0x0000, EventScript_0223_SystemMenu_ConfirmSleepForDay } },
+    { { true, false, 0x0000, EventScript_0224_CollectibleEvent_MountainCottageCalendarJewelOfTruth } },
+    { { true, false, 0x0000, EventScript_0225_SystemMenu_ClockCalendarDisplay } },
+    { { true, false, 0x0000, EventScript_0226_LocationInteraction_OpenMountainCottageClock } },
+    { { true, false, 0x0000, EventScript_0227_LocationInteraction_InspectMountainAndBeachCottageTable } },
+    { { true, false, 0x0000, EventScript_0531_LocationInteraction_Fireplace } },
 };
 
 u8 const gMapMountainCottageTerrainGrid[][30] ALIGN(4) = {

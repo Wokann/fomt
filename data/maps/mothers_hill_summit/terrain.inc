@@ -1,8 +1,8 @@
 FieldRenderTileAttributes const gMapMothersHillSummitTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0214, 0x0000 } },
+    { { false, false, EventScript_0532_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0214, 0x0000 } },
+    { { true, false, EventScript_0532_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard, 0x0000 } },
 };
 
 u8 const gMapMothersHillSummitTerrainGrid[][60] ALIGN(4) = {

@@ -1,12 +1,12 @@
 FieldRenderTileAttributes const gMapAjaWineryStorage1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x019F, 0x0000 } },
-    { { false, false, 0x01A0, 0x0000 } },
+    { { false, false, EventScript_0415_RivalEvent_AnnAndCliff_04_OrangeHeart_ExitWineryStorageToNorthTown, 0x0000 } },
+    { { false, false, EventScript_0416_LocationTransition_EnterWineryBasement, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x019C } },
-    { { true, false, 0x0000, 0x019D } },
-    { { true, false, 0x0000, 0x019E } },
-    { { true, false, 0x0000, 0x01A1 } },
+    { { true, false, 0x0000, EventScript_0412_LocationInteraction_InspectAjaWineryStorageBarrel } },
+    { { true, false, 0x0000, EventScript_0413_LocationInteraction_InspectWineBottles } },
+    { { true, false, 0x0000, EventScript_0414_LocationInteraction_InspectAjaWineryStorageShelf } },
+    { { true, false, 0x0000, EventScript_0417_LocationInteraction_InspectAjaWineryStorageWoodBox } },
 };
 
 u8 const gMapAjaWineryStorage1FTerrainGrid[][30] ALIGN(4) = {

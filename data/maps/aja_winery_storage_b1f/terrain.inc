@@ -1,11 +1,11 @@
 FieldRenderTileAttributes const gMapAjaWineryStorageB1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x01A6, 0x0000 } },
+    { { false, false, EventScript_0422_LocationTransition_AjaWineryStorageB1FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01A2 } },
-    { { true, false, 0x0000, 0x01A3 } },
-    { { true, false, 0x0000, 0x01A4 } },
-    { { true, false, 0x0000, 0x01A5 } },
+    { { true, false, 0x0000, EventScript_0418_LocationInteraction_InspectLargeBarrel } },
+    { { true, false, 0x0000, EventScript_0419_LocationInteraction_InspectAjaWineryBasementBarrelShelf } },
+    { { true, false, 0x0000, EventScript_0420_LocationInteraction_InspectWineRack } },
+    { { true, false, 0x0000, EventScript_0421_LocationInteraction_InspectAjaWineryBasementShelf } },
 };
 
 u8 const gMapAjaWineryStorageB1FTerrainGrid[][30] ALIGN(4) = {

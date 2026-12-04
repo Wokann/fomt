@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapHarvestSpritesHutTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0143 } },
-    { { false, false, 0x0149, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0323_LocationInteraction_InspectHarvestSpritesHutBed } },
+    { { false, false, EventScript_0329_LocationTransition_ExitHarvestSpritesHut, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0143 } },
-    { { true, false, 0x0000, 0x0144 } },
-    { { true, false, 0x0000, 0x0145 } },
-    { { true, false, 0x0000, 0x0146 } },
-    { { true, false, 0x0000, 0x0147 } },
-    { { true, false, 0x0000, 0x0148 } },
+    { { true, false, 0x0000, EventScript_0323_LocationInteraction_InspectHarvestSpritesHutBed } },
+    { { true, false, 0x0000, EventScript_0324_LocationInteraction_InspectHarvestSpritesHutChair } },
+    { { true, false, 0x0000, EventScript_0325_LocationInteraction_InspectHarvestSpritesHutKitchen } },
+    { { true, false, 0x0000, EventScript_0326_LocationInteraction_InspectHarvestSpritesHutPlant } },
+    { { true, false, 0x0000, EventScript_0327_LocationInteraction_InspectHarvestSpritesHutShelf } },
+    { { true, false, 0x0000, EventScript_0328_LocationInteraction_InspectHarvestSpritesHutTable } },
 };
 
 u8 const gMapHarvestSpritesHutTerrainGrid[][30] ALIGN(4) = {

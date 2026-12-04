@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapBlacksmithTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0207, 0x0000 } },
+    { { false, false, EventScript_0519_LocationTransition_ExitBlacksmithWithEventStateCleanupAndDispatch, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01E7 } },
-    { { true, false, 0x0000, 0x01FF } },
-    { { true, false, 0x0000, 0x0200 } },
-    { { true, false, 0x0000, 0x0202 } },
-    { { true, false, 0x0000, 0x0203 } },
-    { { true, false, 0x0000, 0x0204 } },
-    { { true, false, 0x0000, 0x0205 } },
-    { { true, false, 0x0000, 0x0206 } },
-    { { true, false, 0x0000, 0x0208 } },
+    { { true, false, 0x0000, EventScript_0487_ShopEvent_Blacksmith_OrderCounter } },
+    { { true, false, 0x0000, EventScript_0511_LocationInteraction_InspectBlacksmithBed } },
+    { { true, false, 0x0000, EventScript_0512_LocationInteraction_InspectBlacksmithBookshelf } },
+    { { true, false, 0x0000, EventScript_0514_LocationInteraction_InspectBlacksmithSmeltingFurnace } },
+    { { true, false, 0x0000, EventScript_0515_LocationInteraction_InspectBlacksmithHammer } },
+    { { true, false, 0x0000, EventScript_0516_LocationInteraction_InspectBlacksmithShovel } },
+    { { true, false, 0x0000, EventScript_0517_LocationInteraction_InspectBlacksmithStove } },
+    { { true, false, 0x0000, EventScript_0518_LocationInteraction_InspectBlacksmithTable } },
+    { { true, false, 0x0000, EventScript_0520_LocationInteraction_InspectBlacksmithWaterTrough } },
 };
 
 u8 const gMapBlacksmithTerrainGrid[][30] ALIGN(4) = {

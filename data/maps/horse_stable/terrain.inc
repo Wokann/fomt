@@ -1,12 +1,12 @@
 FieldRenderTileAttributes const gMapHorseStableTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0061, 0x0000 } },
+    { { false, false, EventScript_0097_LocationTransition_ExitHorseStable, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x005E } },
-    { { true, false, 0x0000, 0x005F } },
-    { { true, false, 0x0000, 0x0060 } },
-    { { true, false, 0x0000, 0x0062 } },
-    { { true, false, 0x0000, 0x0063 } },
+    { { true, false, 0x0000, EventScript_0094_LocationInteraction_InspectBucket } },
+    { { true, false, 0x0000, EventScript_0095_LocationInteraction_InspectStraw } },
+    { { true, false, 0x0000, EventScript_0096_LocationInteraction_InspectTools } },
+    { { true, false, 0x0000, EventScript_0098_LocationInteraction_InspectWaterTank } },
+    { { true, false, 0x0000, EventScript_0099_LocationInteraction_InspectHorseStableWoodBox } },
 };
 
 u8 const gMapHorseStableTerrainGrid[][30] ALIGN(4) = {

@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapKaiRestaurantTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x01B8, 0x0000 } },
+    { { false, false, EventScript_0440_LocationTransition_ExitKaiRestaurantWithEventStateCleanup, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01B0 } },
-    { { true, false, 0x0000, 0x01B1 } },
-    { { true, false, 0x0000, 0x01B2 } },
-    { { true, false, 0x0000, 0x01B3 } },
-    { { true, false, 0x0000, 0x01B4 } },
-    { { true, false, 0x0000, 0x01B5 } },
-    { { true, false, 0x0000, 0x01B6 } },
-    { { true, false, 0x0000, 0x01B7 } },
-    { { true, false, 0x0000, 0x01E6 } },
+    { { true, false, 0x0000, EventScript_0432_LocationInteraction_InspectKaiRestaurantChair } },
+    { { true, false, 0x0000, EventScript_0433_LocationInteraction_InspectKaiRestaurantKitchen } },
+    { { true, false, 0x0000, EventScript_0434_LocationInteraction_InspectMenu } },
+    { { true, false, 0x0000, EventScript_0435_LocationInteraction_InspectKaiRestaurantCookingUtensils } },
+    { { true, false, 0x0000, EventScript_0436_LocationInteraction_InspectKaiRestaurantPoster } },
+    { { true, false, 0x0000, EventScript_0437_LocationInteraction_InspectKaiRestaurantRefrigerator } },
+    { { true, false, 0x0000, EventScript_0438_LocationInteraction_InspectKaiRestaurantKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0439_LocationInteraction_InspectKaiRestaurantTable } },
+    { { true, false, 0x0000, EventScript_0486_ShopEvent_BeachCafe_Counter } },
 };
 
 u8 const gMapKaiRestaurantTerrainGrid[][30] ALIGN(4) = {

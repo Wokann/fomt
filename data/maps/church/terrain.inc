@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapChurchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0088 } },
-    { { false, false, 0x0000, 0x008B } },
-    { { false, false, 0x008F, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard } },
+    { { false, false, 0x0000, EventScript_0139_LocationInteraction_ChurchConfessional } },
+    { { false, false, EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0089 } },
-    { { true, false, 0x0000, 0x008A } },
-    { { true, false, 0x0000, 0x008C } },
-    { { true, false, 0x0000, 0x008D } },
-    { { true, false, 0x0000, 0x0090 } },
+    { { true, false, 0x0000, EventScript_0137_LocationInteraction_InspectCandlesticks } },
+    { { true, false, 0x0000, EventScript_0138_LocationInteraction_InspectChurchChair } },
+    { { true, false, 0x0000, EventScript_0140_LocationInteraction_InspectOrgan } },
+    { { true, false, 0x0000, EventScript_0141_LocationInteraction_InspectChurchTable } },
+    { { true, false, 0x0000, EventScript_0144_LocationInteraction_InspectChurchWindow } },
 };
 
 u8 const gMapChurchTerrainGrid[][46] ALIGN(4) = {

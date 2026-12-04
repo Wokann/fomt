@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapTownCottageTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x021D, 0x0000 } },
+    { { false, false, EventScript_0541_LocationTransition_EnterSouthSideTownWithWeatherCheck, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0213 } },
-    { { true, false, 0x0000, 0x0215 } },
-    { { true, false, 0x0000, 0x0216 } },
-    { { true, false, 0x0000, 0x0217 } },
-    { { true, false, 0x0000, 0x0218 } },
-    { { true, false, 0x0000, 0x0219 } },
-    { { true, false, 0x0000, 0x021A } },
-    { { true, false, 0x0000, 0x021B } },
-    { { true, false, 0x0000, 0x021C } },
+    { { true, false, 0x0000, EventScript_0531_LocationInteraction_Fireplace } },
+    { { true, false, 0x0000, EventScript_0533_LocationInteraction_MountainCottageBedSleepChoice } },
+    { { true, false, 0x0000, EventScript_0534_LocationInteraction_OpenTownCottageCalendar } },
+    { { true, false, 0x0000, EventScript_0535_LocationInteraction_InspectTownCottageChair } },
+    { { true, false, 0x0000, EventScript_0536_LocationInteraction_InspectTownCottageClock } },
+    { { true, false, 0x0000, EventScript_0537_LocationInteraction_OpenTownCottageClock } },
+    { { true, false, 0x0000, EventScript_0538_LocationInteraction_InspectMirror } },
+    { { true, false, 0x0000, EventScript_0539_LocationInteraction_InspectTownCottageDesk } },
+    { { true, false, 0x0000, EventScript_0540_TV_EntertainmentChannel } },
 };
 
 u8 const gMapTownCottageTerrainGrid[][30] ALIGN(4) = {

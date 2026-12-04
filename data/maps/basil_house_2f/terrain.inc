@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapBasilHouse2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0129 } },
-    { { false, false, 0x012C, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0297_LocationInteraction_InspectBasilHouse2FPlant } },
+    { { false, false, EventScript_0300_LocationTransition_BasilHouse2FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0126 } },
-    { { true, false, 0x0000, 0x0127 } },
-    { { true, false, 0x0000, 0x0128 } },
-    { { true, false, 0x0000, 0x0129 } },
-    { { true, false, 0x0000, 0x012A } },
-    { { true, false, 0x0000, 0x012B } },
+    { { true, false, 0x0000, EventScript_0294_LocationInteraction_InspectBasilHouse2FBed } },
+    { { true, false, 0x0000, EventScript_0295_LocationInteraction_InspectBasilHouse2FBookshelf } },
+    { { true, false, 0x0000, EventScript_0296_LocationInteraction_InspectBasilHouse2FTable } },
+    { { true, false, 0x0000, EventScript_0297_LocationInteraction_InspectBasilHouse2FPlant } },
+    { { true, false, 0x0000, EventScript_0298_LocationInteraction_InspectBasilHouse2FShelf } },
+    { { true, false, 0x0000, EventScript_0299_LocationInteraction_InspectBasilHouse2FFireplace } },
 };
 
 u8 const gMapBasilHouse2FTerrainGrid[][30] ALIGN(4) = {

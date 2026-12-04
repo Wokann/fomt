@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapBasilHouse1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0124, 0x0000 } },
-    { { false, false, 0x0125, 0x0000 } },
+    { { false, false, EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess, 0x0000 } },
+    { { false, false, EventScript_0293_LocationTransition_ExitBasilHouse, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x011E } },
-    { { true, false, 0x0000, 0x011F } },
-    { { true, false, 0x0000, 0x0120 } },
-    { { true, false, 0x0000, 0x0121 } },
-    { { true, false, 0x0000, 0x0122 } },
-    { { true, false, 0x0000, 0x0123 } },
+    { { true, false, 0x0000, EventScript_0286_LocationInteraction_InspectBasilHouse1FChair } },
+    { { true, false, 0x0000, EventScript_0287_LocationInteraction_InspectBasilHouse1FKitchen } },
+    { { true, false, 0x0000, EventScript_0288_LocationInteraction_InspectBasilHouse1FCookingUtensils } },
+    { { true, false, 0x0000, EventScript_0289_LocationInteraction_InspectBasilHouse1FRefrigerator } },
+    { { true, false, 0x0000, EventScript_0290_LocationInteraction_InspectBasilHouse1FKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0291_LocationInteraction_InspectBasilHouse1FTable } },
 };
 
 u8 const gMapBasilHouse1FTerrainGrid[][30] ALIGN(4) = {

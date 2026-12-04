@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapGotzHouseTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0226, 0x0000 } },
+    { { false, false, EventScript_0550_LocationTransition_ExitGotzHouseWithEventStateCleanupAndDispatch, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01E8 } },
-    { { true, false, 0x0000, 0x021E } },
-    { { true, false, 0x0000, 0x021F } },
-    { { true, false, 0x0000, 0x0221 } },
-    { { true, false, 0x0000, 0x0222 } },
-    { { true, false, 0x0000, 0x0223 } },
-    { { true, false, 0x0000, 0x0224 } },
-    { { true, false, 0x0000, 0x0225 } },
-    { { true, false, 0x0000, 0x0227 } },
+    { { true, false, 0x0000, EventScript_0488_ShopEvent_Carpenter_Counter } },
+    { { true, false, 0x0000, EventScript_0542_LocationInteraction_InspectGotzHouseBed } },
+    { { true, false, 0x0000, EventScript_0543_LocationInteraction_InspectGotzHouseChair } },
+    { { true, false, 0x0000, EventScript_0545_LocationInteraction_InspectGotzHouseKitchen } },
+    { { true, false, 0x0000, EventScript_0546_LocationInteraction_InspectGotzHousePlant } },
+    { { true, false, 0x0000, EventScript_0547_LocationInteraction_InspectGotzHouseKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0548_LocationInteraction_InspectGotzHouseFireplace } },
+    { { true, false, 0x0000, EventScript_0549_LocationInteraction_InspectGotzHouseTable } },
+    { { true, false, 0x0000, EventScript_0551_LocationInteraction_InspectGotzHouseWoodBox } },
 };
 
 u8 const gMapGotzHouseTerrainGrid[][30] ALIGN(4) = {

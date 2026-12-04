@@ -1,9 +1,9 @@
 FieldRenderTileAttributes const gMapBehindChurchTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0168, 0x0000 } },
-    { { false, false, 0x0169, 0x0000 } },
+    { { false, false, EventScript_0360_LocationTransition_EnterChurchRearDoor, 0x0000 } },
+    { { false, false, EventScript_0361_LocationTransition_ExitChurchFrontDoor, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x016A } },
+    { { true, false, 0x0000, EventScript_0362_LocationTransition_EnterHarvestSpritesHutWithAccessGuard } },
 };
 
 u8 const gMapBehindChurchTerrainGrid[][64] ALIGN(4) = {

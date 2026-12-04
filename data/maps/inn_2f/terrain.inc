@@ -1,15 +1,15 @@
 FieldRenderTileAttributes const gMapInn2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x011C, 0x0000 } },
+    { { false, false, EventScript_0284_LocationTransition_Inn2FTo1FWithEventStateCleanup, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0114 } },
-    { { true, false, 0x0000, 0x0115 } },
-    { { true, false, 0x0000, 0x0116 } },
-    { { true, false, 0x0000, 0x0117 } },
-    { { true, false, 0x0000, 0x0118 } },
-    { { true, false, 0x0000, 0x0119 } },
-    { { true, false, 0x0000, 0x011A } },
-    { { true, false, 0x0000, 0x011B } },
+    { { true, false, 0x0000, EventScript_0276_LocationInteraction_InspectInn2FWestBed } },
+    { { true, false, 0x0000, EventScript_0277_LocationInteraction_InspectInn2FWestChair } },
+    { { true, false, 0x0000, EventScript_0278_LocationInteraction_InspectInn2FWestTable } },
+    { { true, false, 0x0000, EventScript_0279_LocationInteraction_InspectInn2FWestVase } },
+    { { true, false, 0x0000, EventScript_0280_LocationInteraction_InspectInn2FEastBed } },
+    { { true, false, 0x0000, EventScript_0281_LocationInteraction_InspectInn2FEastChair } },
+    { { true, false, 0x0000, EventScript_0282_LocationInteraction_InspectInn2FEastTable } },
+    { { true, false, 0x0000, EventScript_0283_LocationInteraction_InspectInn2FEastVase } },
 };
 
 u8 const gMapInn2FTerrainGrid[][46] ALIGN(4) = {

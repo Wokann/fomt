@@ -1,17 +1,17 @@
 FieldRenderTileAttributes const gMapPoultryFarmHouse1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x007B, 0x0000 } },
-    { { false, false, 0x007C, 0x0000 } },
+    { { false, false, EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess, 0x0000 } },
+    { { false, false, EventScript_0124_LocationTransition_ExitPoultryFarmHouse, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0074 } },
-    { { true, false, 0x0000, 0x0075 } },
-    { { true, false, 0x0000, 0x0076 } },
-    { { true, false, 0x0000, 0x0077 } },
-    { { true, false, 0x0000, 0x0078 } },
-    { { true, false, 0x0000, 0x0079 } },
-    { { true, false, 0x0000, 0x007A } },
-    { { true, false, 0x0000, 0x007D } },
-    { { true, false, 0x0000, 0x01D2 } },
+    { { true, false, 0x0000, EventScript_0116_LocationInteraction_InspectLilliaHouse1FChair } },
+    { { true, false, 0x0000, EventScript_0117_LocationInteraction_InspectLilliaHouse1FKitchen } },
+    { { true, false, 0x0000, EventScript_0118_LocationInteraction_InspectLilliaHouse1FRefrigerator } },
+    { { true, false, 0x0000, EventScript_0119_LocationInteraction_InspectLilliaHouse1FKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0120_LocationInteraction_InspectLilliaHouse1FSofa } },
+    { { true, false, 0x0000, EventScript_0121_LocationInteraction_InspectLilliaHouse1FFireplace } },
+    { { true, false, 0x0000, EventScript_0122_LocationInteraction_InspectLilliaHouse1FTable } },
+    { { true, false, 0x0000, EventScript_0125_LocationInteraction_InspectLilliaHouse1FWoodBox } },
+    { { true, false, 0x0000, EventScript_0466_NPCEvent_Lillia_ShopCounter } },
 };
 
 u8 const gMapPoultryFarmHouse1FTerrainGrid[][30] ALIGN(4) = {

@@ -1,15 +1,15 @@
 FieldRenderTileAttributes const gMapChickenCoopTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x00DE, 0x0000 } },
+    { { false, false, EventScript_0222_LocationTransition_ExitChickenCoop, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x00D1 } },
-    { { true, false, 0x0000, 0x00D2 } },
-    { { true, false, 0x0000, 0x00D3 } },
-    { { true, false, 0x0000, 0x00D4 } },
-    { { true, false, 0x0000, 0x00D9 } },
-    { { true, false, 0x0000, 0x00DA } },
-    { { true, false, 0x0000, 0x00DD } },
-    { { true, false, 0x0000, 0x01D0 } },
+    { { true, false, 0x0000, EventScript_0209_LocationInteraction_InspectChickenCoopChickenSlot01FeedBox } },
+    { { true, false, 0x0000, EventScript_0210_LocationInteraction_InspectChickenCoopChickenSlot02FeedBox } },
+    { { true, false, 0x0000, EventScript_0211_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox } },
+    { { true, false, 0x0000, EventScript_0212_LocationInteraction_InspectChickenCoopChickenSlot04FeedBox } },
+    { { true, false, 0x0000, EventScript_0217_LocationInteraction_InspectChickenCoopFeedStorageEmptyNotice } },
+    { { true, false, 0x0000, EventScript_0218_LocationInteraction_InspectChickenCoopSouthIncubator } },
+    { { true, false, 0x0000, EventScript_0221_LocationInteraction_InspectChickenFeedStockpile } },
+    { { true, false, 0x0000, EventScript_0464_LocationInteraction_InspectShipmentBoxInstructions } },
 };
 
 u8 const gMapChickenCoopTerrainGrid[][30] ALIGN(4) = {

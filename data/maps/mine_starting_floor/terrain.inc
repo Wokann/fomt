@@ -1,6 +1,6 @@
 FieldRenderTileAttributes const gMapMineStartingFloorTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0153, 0x0000 } },
+    { { false, false, EventScript_0339_MineEvent_ReturnToMothersHillDispatcher, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
 };
 

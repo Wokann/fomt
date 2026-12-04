@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapMothersHillMiddleTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0055 } },
-    { { false, false, 0x0058, 0x0000 } },
-    { { false, false, 0x0059, 0x0000 } },
-    { { false, false, 0x005A, 0x0000 } },
-    { { false, false, 0x005C, 0x0000 } },
-    { { false, false, 0x005D, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0085_LocationInteraction_EnterHotSpring } },
+    { { false, false, EventScript_0088_LocationTransition_WarpToForestEntrance, 0x0000 } },
+    { { false, false, EventScript_0089_LocationTransition_EnterSpringMine, 0x0000 } },
+    { { false, false, EventScript_0090_LocationTransition_ExitMountainCottage, 0x0000 } },
+    { { false, false, EventScript_0092_LocationTransition_EnterLakeMineWithFloorGeneration, 0x0000 } },
+    { { false, false, EventScript_0093_LocationTransition_EnterMothersHillSummitWithFestivalAndCharacterEventDispatch, 0x0000 } },
     { { false, true, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x01EA } },
-    { { true, false, 0x0000, 0x01EB } },
-    { { true, false, 0x0058, 0x0000 } },
+    { { true, false, 0x0000, EventScript_0490_LocationInteraction_InspectHotSpringSign } },
+    { { true, false, 0x0000, EventScript_0491_LocationInteraction_InspectHotSpringEggSign } },
+    { { true, false, EventScript_0088_LocationTransition_WarpToForestEntrance, 0x0000 } },
 };
 
 u8 const gMapMothersHillMiddleTerrainGrid[][150] ALIGN(4) = {

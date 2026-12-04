@@ -1,16 +1,16 @@
 FieldRenderTileAttributes const gMapPoultryFarmHouse2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0086, 0x0000 } },
+    { { false, false, EventScript_0134_LocationTransition_PoultryFarmHouse2FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x007E } },
-    { { true, false, 0x0000, 0x007F } },
-    { { true, false, 0x0000, 0x0080 } },
-    { { true, false, 0x0000, 0x0081 } },
-    { { true, false, 0x0000, 0x0082 } },
-    { { true, false, 0x0000, 0x0083 } },
-    { { true, false, 0x0000, 0x0084 } },
-    { { true, false, 0x0000, 0x0085 } },
-    { { true, false, 0x0000, 0x0087 } },
+    { { true, false, 0x0000, EventScript_0126_LocationInteraction_InspectLilliaHouse2FBed } },
+    { { true, false, 0x0000, EventScript_0127_LocationInteraction_InspectLilliaHouse2FBookshelf } },
+    { { true, false, 0x0000, EventScript_0128_LocationInteraction_InspectLilliaHouse2FChair } },
+    { { true, false, 0x0000, EventScript_0129_LocationInteraction_InspectFlowerPainting } },
+    { { true, false, 0x0000, EventScript_0130_LocationInteraction_InspectLilliaHouse2FLamp } },
+    { { true, false, 0x0000, EventScript_0131_LocationInteraction_InspectMountainPainting } },
+    { { true, false, 0x0000, EventScript_0132_LocationInteraction_InspectPhotograph } },
+    { { true, false, 0x0000, EventScript_0133_LocationInteraction_InspectLilliaHouse2FTable } },
+    { { true, false, 0x0000, EventScript_0135_LocationInteraction_InspectDrawers } },
 };
 
 u8 const gMapPoultryFarmHouse2FTerrainGrid[][30] ALIGN(4) = {

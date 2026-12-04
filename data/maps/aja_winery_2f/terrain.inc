@@ -1,14 +1,14 @@
 FieldRenderTileAttributes const gMapAjaWinery2FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, 0x0188 } },
-    { { false, false, 0x018F, 0x0000 } },
+    { { false, false, 0x0000, EventScript_0392_LocationInteraction_InspectAjaWinery2FBed } },
+    { { false, false, EventScript_0399_LocationTransition_AjaWinery2FTo1F, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0188 } },
-    { { true, false, 0x0000, 0x0189 } },
-    { { true, false, 0x0000, 0x018A } },
-    { { true, false, 0x0000, 0x018C } },
-    { { true, false, 0x0000, 0x018D } },
-    { { true, false, 0x0000, 0x018E } },
+    { { true, false, 0x0000, EventScript_0392_LocationInteraction_InspectAjaWinery2FBed } },
+    { { true, false, 0x0000, EventScript_0393_LocationInteraction_InspectAjaWinery2FBookshelf } },
+    { { true, false, 0x0000, EventScript_0394_LocationInteraction_InspectAjaWinery2FChair } },
+    { { true, false, 0x0000, EventScript_0396_LocationInteraction_InspectAjaWinery2FMountainPainting } },
+    { { true, false, 0x0000, EventScript_0397_LocationInteraction_InspectAjaWinery2FPlant } },
+    { { true, false, 0x0000, EventScript_0398_LocationInteraction_InspectAjaWinery2FTable } },
 };
 
 u8 const gMapAjaWinery2FTerrainGrid[][30] ALIGN(4) = {

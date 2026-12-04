@@ -1,17 +1,17 @@
 FieldRenderTileAttributes const gMapAjaWinery1FTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0185, 0x0000 } },
-    { { false, false, 0x0186, 0x0000 } },
+    { { false, false, EventScript_0389_LocationTransition_ExitAjaWinery, 0x0000 } },
+    { { false, false, EventScript_0390_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpstairs, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x017E } },
-    { { true, false, 0x0000, 0x017F } },
-    { { true, false, 0x0000, 0x0180 } },
-    { { true, false, 0x0000, 0x0181 } },
-    { { true, false, 0x0000, 0x0182 } },
-    { { true, false, 0x0000, 0x0183 } },
-    { { true, false, 0x0000, 0x0184 } },
-    { { true, false, 0x0000, 0x0187 } },
-    { { true, false, 0x0000, 0x01E5 } },
+    { { true, false, 0x0000, EventScript_0382_LocationInteraction_InspectAjaWinery1FBarrel } },
+    { { true, false, 0x0000, EventScript_0383_LocationInteraction_InspectAjaWinery1FChair } },
+    { { true, false, 0x0000, EventScript_0384_LocationInteraction_InspectAjaWinery1FKitchen } },
+    { { true, false, 0x0000, EventScript_0385_LocationInteraction_InspectAjaWinery1FCookingUtensils } },
+    { { true, false, 0x0000, EventScript_0386_LocationInteraction_InspectAjaWinery1FRefrigerator } },
+    { { true, false, 0x0000, EventScript_0387_LocationInteraction_InspectAjaWinery1FKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0388_LocationInteraction_InspectAjaWinery1FTable } },
+    { { true, false, 0x0000, EventScript_0391_LocationInteraction_InspectAjaWinery1FWoodBox } },
+    { { true, false, 0x0000, EventScript_0485_ShopEvent_Winery_Counter } },
 };
 
 u8 const gMapAjaWinery1FTerrainGrid[][30] ALIGN(4) = {

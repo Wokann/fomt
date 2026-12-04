@@ -1,6 +1,6 @@
 FieldRenderTileAttributes const gMapLakeMineEntranceTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0190, 0x0000 } },
+    { { false, false, EventScript_0400_LocationTransition_LakeMineEntranceToInterior, 0x0000 } },
     { { false, true, 0x0000, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
 };

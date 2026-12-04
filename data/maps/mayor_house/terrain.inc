@@ -1,15 +1,15 @@
 FieldRenderTileAttributes const gMapMayorHouseTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0152, 0x0000 } },
+    { { false, false, EventScript_0338_LocationTransition_ExitMayorHouse, 0x0000 } },
     { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x014A } },
-    { { true, false, 0x0000, 0x014B } },
-    { { true, false, 0x0000, 0x014C } },
-    { { true, false, 0x0000, 0x014D } },
-    { { true, false, 0x0000, 0x014E } },
-    { { true, false, 0x0000, 0x014F } },
-    { { true, false, 0x0000, 0x0150 } },
-    { { true, false, 0x0000, 0x0151 } },
+    { { true, false, 0x0000, EventScript_0330_LocationInteraction_InspectMayorHouseBed } },
+    { { true, false, 0x0000, EventScript_0331_LocationInteraction_InspectMayorHouseBookshelf } },
+    { { true, false, 0x0000, EventScript_0332_LocationInteraction_InspectMayorHouseChair } },
+    { { true, false, 0x0000, EventScript_0333_LocationInteraction_InspectMayorHouseClock } },
+    { { true, false, 0x0000, EventScript_0334_LocationInteraction_InspectMayorHouseKitchen } },
+    { { true, false, 0x0000, EventScript_0335_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth } },
+    { { true, false, 0x0000, EventScript_0336_LocationInteraction_InspectMayorHouseKitchenCabinet } },
+    { { true, false, 0x0000, EventScript_0337_LocationInteraction_InspectMayorHouseTable } },
 };
 
 u8 const gMapMayorHouseTerrainGrid[][30] ALIGN(4) = {
