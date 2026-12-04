@@ -8064,12 +8064,12 @@ bool GameSceneWorld::UseHammerAtLocation(Location const & location, u32 level)
 {
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
-        bool accepted = HitFarmPlotWithHammer(*this, hit.column, hit.row, gUnk_080F0800[level]);
+        bool accepted = HitFarmPlotWithHammer(*this, hit.column, hit.row, gHammerPowerByChargeLevel[level]);
         return accepted;
     }
 
     GameSceneFieldItemToolResult result;
-    ApplyFieldItemToolAtLocation(*this, location, gUnk_080F0800[level], true, result);
+    ApplyFieldItemToolAtLocation(*this, location, gHammerPowerByChargeLevel[level], true, result);
     if (result.removed) {
         switch (result.kind) {
         case GameSceneFieldItemToolResult::KIND_LARGE_STONE:
@@ -8112,7 +8112,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
     bool hit = false;
     if (map_id == MAP_FARM) {
         u32 row = 0;
-        u8 const & power = gUnk_080F0800[level];
+        u8 const & power = gHammerPowerByChargeLevel[level];
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
                 u32 effect = save->farm.field.PlotAt(column, row).method_0800A238(power);
@@ -8128,7 +8128,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
                 if (item.map == map_id) {
                     GameSceneFieldItemToolResult result;
                     func_080174C8(save->farm, save->field_items, index, season,
-                        gUnk_080F0800[level], true, result);
+                        gHammerPowerByChargeLevel[level], true, result);
                     hit |= !result.rejected;
                 }
             }
@@ -8206,12 +8206,12 @@ bool GameSceneWorld::UseAxeAtLocation(Location const & location, u32 level)
 {
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
-        bool accepted = HitFarmPlotWithAxe(*this, hit.column, hit.row, gUnk_080F0807[level]);
+        bool accepted = HitFarmPlotWithAxe(*this, hit.column, hit.row, gAxePowerByChargeLevel[level]);
         return accepted;
     }
 
     GameSceneFieldItemToolResult result;
-    ApplyFieldItemToolAtLocation(*this, location, gUnk_080F0807[level], false, result);
+    ApplyFieldItemToolAtLocation(*this, location, gAxePowerByChargeLevel[level], false, result);
     if (result.removed) {
         switch (result.kind) {
         default:
@@ -8233,7 +8233,7 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
     if (map_id == MAP_FARM) {
         u32 row = 0;
         GameStateSaveImage * const & saveData = save;
-        u8 const & power = gUnk_080F0807[level];
+        u8 const & power = gAxePowerByChargeLevel[level];
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
                 u32 effect = saveData->farm.field.PlotAt(column, row).method_0800A33C(power);
@@ -8251,7 +8251,7 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
                 if (item.map == map_id) {
                     GameSceneFieldItemToolResult result;
                     func_080174C8(save->farm, save->field_items, index, season,
-                        gUnk_080F0807[level], false, result);
+                        gAxePowerByChargeLevel[level], false, result);
                     hit |= !result.rejected;
                 }
             }
@@ -10000,7 +10000,7 @@ asm_unified(
     "    str r0, [sp]\n"
     "    movs r3, #0\n"
     "    adds r4, r6, #0\n"
-    "    ldr r2, .Lworld_clock_ebbc @ =gUnk_080F0748\n"
+    "    ldr r2, .Lworld_clock_ebbc @ =gWorldSubminuteTickEntitySlots\n"
     ".Lworld_clock_eb18:\n"
     "    ldr r0, [r2]\n"
     "    lsls r0, r0, #2\n"
@@ -10038,7 +10038,7 @@ asm_unified(
     "    movs r0, #0\n"
     "    str r0, [r1]\n"
     "    movs r5, #0\n"
-    "    ldr r4, .Lworld_clock_ebc0 @ =gUnk_080F0770\n"
+    "    ldr r4, .Lworld_clock_ebc0 @ =gWorldMinuteTickEntitySlots\n"
     ".Lworld_clock_eb5e:\n"
     "    ldr r0, [r4]\n"
     "    lsls r0, r0, #2\n"
@@ -10087,8 +10087,8 @@ asm_unified(
     ".Lworld_clock_ebb0: .word 0xFFFFFCB0\n"
     ".Lworld_clock_ebb4: .word 0x00001038\n"
     ".Lworld_clock_ebb8: .word 0x0000103C\n"
-    ".Lworld_clock_ebbc: .word gUnk_080F0748\n"
-    ".Lworld_clock_ebc0: .word gUnk_080F0770\n"
+    ".Lworld_clock_ebbc: .word gWorldSubminuteTickEntitySlots\n"
+    ".Lworld_clock_ebc0: .word gWorldMinuteTickEntitySlots\n"
     ".Lworld_clock_ebc4:\n"
     "    movs r0, #0\n"
     "    mov r1, r8\n"

@@ -179,7 +179,7 @@ their original-order tables. `0873D6D8` selects one additional DE OAM entry
 and eight additional DE tiles. Neither uses a ROM-template rebuild or a
 post-link patch.
 
-`gUnk_0874F34C` has 22 drawable groups in all regions. Its selector,
+`gCalendarUiIndexedResourceArchive` has 22 drawable groups in all regions. Its selector,
 three palettes, and final index are byte-identical, while JP, US/EU and DE
 have different descriptor, OAM, and tile tables.
 

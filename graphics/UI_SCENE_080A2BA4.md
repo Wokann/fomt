@@ -55,7 +55,7 @@ affe9000551cfe131462a85c89847ac8d7909a7883a8201e3109a5e577fdb54d
 
 The overseas routine copies exactly `0x200` bytes from `gCalendarBackgroundPalette` to BG
 palette RAM. The existing assembly label boundary after its first `0x60` bytes is
-`gUnk_0874F34C`, and that latter label is also constructed as an
+`gCalendarUiIndexedResourceArchive`, and that latter label is also constructed as an
 `IndexedResourceArchive` by nearby code. Therefore the range is **not** an
 independently editable palette source: changing it as artwork could damage the
 archive's other consumer.

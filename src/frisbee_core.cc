@@ -48,7 +48,7 @@ extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11] ALIGN(1) = {
 };
 
 // Both native resource-selection readers load these IDs with LDRH.
-extern u16 const gUnk_080FA36C[] ALIGN(2) = {
+extern u16 const gFrisbeeContestantPaletteResourceIds[] ALIGN(2) = {
     0x0635, 0x0641, 0x064D,
 };
 
@@ -5296,7 +5296,7 @@ asm_unified(
     "    adds r0, #1\n"
     "    b .Lauto_08055554\n"
     ".Lraw_code_0803EE94_6970_0: .word 0x00002324\n"
-    ".Lraw_code_0803EE94_6971_0: .word gUnk_080FA36C\n"
+    ".Lraw_code_0803EE94_6971_0: .word gFrisbeeContestantPaletteResourceIds\n"
     ".Lraw_code_0803EE94_6972_0: .word 0x05000200\n"
     ".Lraw_code_0803EE94_6972_4: .word 0x06010000\n"
     ".Lraw_code_0803EE94_6973_0: .word 0x000022E0\n"
@@ -7412,7 +7412,7 @@ asm_unified(
     ".Lraw_code_0803EE94_8958_8: .word 0x00002324\n"
     ".Lraw_code_0803EE94_8958_12: .word 0x000022E0\n"
     ".Lraw_code_0803EE94_8959_0: .word 0x00002330\n"
-    ".Lraw_code_0803EE94_8960_0: .word gUnk_080FA36C\n"
+    ".Lraw_code_0803EE94_8960_0: .word gFrisbeeContestantPaletteResourceIds\n"
     ".Lraw_code_0803EE94_8961_0: .word 0x0000091B\n"
     ".Lraw_code_0803EE94_8961_4: .word 0x06010000\n"
     "    .Lauto_08056558:\n"

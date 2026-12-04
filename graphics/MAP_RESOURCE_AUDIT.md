@@ -45,7 +45,7 @@ and uses the same native format/ladder in all four regions:
 The 272 references do **not** form one uninterrupted archive. A previous
 boundary assumption used the next MapData pointer as the current stream's
 end. For example, US `0x6977C8` consumes `0x158` compressed bytes and ends at
-`0x697920`, where the separate `gUnk_08697920` VRAM resource begins. Its next
+`0x697920`, where the separate `gFarmFallFieldDetailTiles` VRAM resource begins. Its next
 MapData pointer is at `0x69B3B8`; treating that whole gap as one editable
 stream would overwrite independent data.
 

@@ -36,16 +36,16 @@ void FarmingTutorialMap::LoadTilemaps()
     }
 }
 
-extern "C" u8 const gUnk_086D5508[];
-extern "C" u8 const gUnk_08698E14[];
+extern "C" u8 const gFarmNonWinterFieldBaseTiles[];
+extern "C" u8 const gFarmSpringFieldDetailTiles[];
 
 void FarmingTutorialMap::LoadTiles(HardwareDmaQueue & queue)
 {
     GameSceneWorldMap::LoadTiles(queue);
     if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
-        QueueHardwareDmaTransfer(&queue, gUnk_086D5508,
+        QueueHardwareDmaTransfer(&queue, gFarmNonWinterFieldBaseTiles,
             reinterpret_cast<void *>(BG_VRAM + 766 * TILE_SIZE_4BPP), 0xE60);
-        QueueHardwareDmaTransfer(&queue, gUnk_08698E14,
+        QueueHardwareDmaTransfer(&queue, gFarmSpringFieldDetailTiles,
             reinterpret_cast<void *>(BG_VRAM + 881 * TILE_SIZE_4BPP), 0x11E0);
     }
 }

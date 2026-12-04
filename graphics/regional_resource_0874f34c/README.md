@@ -1,6 +1,6 @@
 # Regional resource `0874F34C`
 
-`gUnk_0874F34C` has 22 drawable OAM groups in every retail region but three
+`gCalendarUiIndexedResourceArchive` has 22 drawable OAM groups in every retail region but three
 regional descriptor, OAM, and tile layouts. US and EU are byte-identical;
 the selector table, three palettes, empty count, and final index are common
 to all four regions.
@@ -18,7 +18,7 @@ Each `full/native.png` stores its region's tiles in physical ROM order:
 `archive.inc` places the common and regional tables around these products
 in the original archive order without a JSON layout sidecar. The JP ROM
 label and its code reference now use the
-same `gUnk_0874F34C` symbol as the other regions.
+same `gCalendarUiIndexedResourceArchive` symbol as the other regions.
 
 `full/group_*.png` and `preview/` are old OAM-composited reference views,
 not compilation inputs. Native PNG and PAL round trips recover every original

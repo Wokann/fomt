@@ -15,12 +15,12 @@ FieldPlot::FieldPlot(u32 arg_1, u32 arg_2, u32 arg_3)
 
 // TODO: move those around
 
-extern u8 SHOULD_BE(const) gUnk_086D6518[];
-extern u8 SHOULD_BE(const) gUnk_086D6520[];
-extern u8 SHOULD_BE(const) gUnk_086D6528[];
+extern u8 SHOULD_BE(const) gFieldPlotUntilledGroundTiles[];
+extern u8 SHOULD_BE(const) gFieldPlotTilledGroundTiles[];
+extern u8 SHOULD_BE(const) gFieldPlotWateredGroundTiles[];
 
-extern FieldPlotRenderData SHOULD_BE(const) gUnk_086D6458;
-extern FieldPlotRenderData SHOULD_BE(const) gUnk_086D6608;
+extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotEmptyOverlayTiles;
+extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotSeededOverlayTiles;
 
 u32 FieldPlot::method_0800A014() const
 {
@@ -1053,13 +1053,13 @@ void const * FieldPlot::method_0800AF20() const
     switch (GetUnk0_2())
     {
         case 0:
-            return gUnk_086D6518;
+            return gFieldPlotUntilledGroundTiles;
 
         case 1:
-            return gUnk_086D6520;
+            return gFieldPlotTilledGroundTiles;
 
         case 2:
-            return gUnk_086D6528;
+            return gFieldPlotWateredGroundTiles;
 
         case 3:
             return nullptr;
@@ -1077,10 +1077,10 @@ FieldPlotRenderData const * FieldPlot::method_0800AF5C(FieldPlot const * arg_1, 
     fu8 r4 = UINT8_MAX;
 
     if (static_cast<int>(unk_00_08) == 0)
-        return &gUnk_086D6458;
+        return &gFieldPlotEmptyOverlayTiles;
 
     if (static_cast<int>(unk_00_08) == 1)
-        return &gUnk_086D6608;
+        return &gFieldPlotSeededOverlayTiles;
 
     if (GetUnk2() != 0x14)
     {

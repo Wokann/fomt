@@ -957,7 +957,7 @@ asm_unified(
     "    muls r4, r1, r4\n"
     "    movs r1, #0x34\n"
     "    muls r0, r1, r0\n"
-    "    ldr r1, .Ljp_080207E4 @ =gUnk_080F0838\n"
+    "    ldr r1, .Ljp_080207E4 @ =gDogBehaviorTimings\n"
     "    adds r0, r0, r1\n"
     "    adds r4, r4, r0\n"
     "    adds r0, r4, #0\n"
@@ -998,7 +998,7 @@ asm_unified(
     "    strh r4, [r3]\n"
     "    b .Ljp_08020E34\n"
     "    .align 2, 0\n"
-    ".Ljp_080207E4: .word gUnk_080F0838\n"
+    ".Ljp_080207E4: .word gDogBehaviorTimings\n"
     ".Ljp_080207E8:\n"
     "    mov r4, sl\n"
     "    adds r4, #0x24\n"
@@ -2219,7 +2219,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     u32 hour = world.GetClock()->calendar.time.clock_hour;
                     u32 night = hour - 6 > 14;
                     u32 stage = saved->GetGrowthStage();
-                    ActorBehaviorTiming const * table = gUnk_080F093C[night][stage];
+                    ActorBehaviorTiming const * table = gHorseBehaviorTimings[night][stage];
                     u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
                     ActorBehaviorTiming const & timing = table[behavior];
                     remaining = SelectAnimalBehaviorDuration(timing, 60);
@@ -2620,7 +2620,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
             u32 hour = world.GetClock()->calendar.time.clock_hour;
             u32 night = hour - 6 > 14;
             u32 growth = saved->GetGrowthStage();
-            ActorBehaviorTiming const * table = gUnk_080F09C8[night][growth][saved->IsSick()];
+            ActorBehaviorTiming const * table = gChickenBehaviorTimings[night][growth][saved->IsSick()];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 5);
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = SelectAnimalBehaviorDuration(timing, 60);
@@ -2907,7 +2907,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         } else if (IsAnimationComplete()) {
             u32 hour = world.GetClock()->calendar.time.clock_hour;
             u32 night = hour - 6 > 14;
-            ActorBehaviorTiming const (*profile)[2][7] = gUnk_080F0A7C[night];
+            ActorBehaviorTiming const (*profile)[2][7] = gCowBehaviorTimings[night];
             i32 sick = saved->IsSick();
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->GetGrowthStage()][sick];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
@@ -3350,7 +3350,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         } else if (IsAnimationComplete()) {
             u32 hour = world.GetClock()->calendar.time.clock_hour;
             u32 night = hour - 6 > 14;
-            ActorBehaviorTiming const (*profile)[2][7] = gUnk_080F0C74[night];
+            ActorBehaviorTiming const (*profile)[2][7] = gSheepBehaviorTimings[night];
             i32 sick = saved->IsSick();
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->IsSheared() ? 2 : saved->GetGrowthStage()][sick];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
@@ -3742,7 +3742,7 @@ EC Box MakeAnimalActorBounds(i32 x, i32 y)
 
 #include FOMT_TEXT_INCLUDE(animal_actor.cc)
 
-ActorBehaviorTiming const gUnk_080F0838[2][2][13] ALIGN(1)
+ActorBehaviorTiming const gDogBehaviorTimings[2][2][13] ALIGN(1)
     = {
     {
         {
@@ -3789,7 +3789,7 @@ u16 const gDogBehaviorAnimations[2][13] ALIGN(1) = {
     },
 };
 
-ActorBehaviorTiming const gUnk_080F093C[2][2][7] ALIGN(1) = {
+ActorBehaviorTiming const gHorseBehaviorTimings[2][2][7] ALIGN(1) = {
     {
         {
             { 20, 1, 1, 0 },
@@ -3837,7 +3837,7 @@ u16 const gHorseBehaviorAnimations[2][7] ALIGN(1) = {
     { 0x077A, 0x077E, 0x0782, 0x0786, 0x078A, 0x078E, 0x0792 },
 };
 
-ActorBehaviorTiming const gUnk_080F09C8[2][2][2][5] = {
+ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][5] = {
     {
         {
             {
@@ -3913,7 +3913,7 @@ u16 const gChickenBehaviorAnimations[2][5] = {
     { 0x071C, 0x0720, 0x0724, 0x072C, 0x0728 },
 };
 
-ActorBehaviorTiming const gUnk_080F0A7C[2][4][2][7] = {
+ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][7] = {
     {
         {
             {
@@ -4087,7 +4087,7 @@ u16 const gCowBehaviorAnimations[4][7] = {
     { 0x02E4, 0x02B0, 0x02E8, 0x02EC, 0x02F0, 0x02F4, 0x02F8 },
 };
 
-ActorBehaviorTiming const gUnk_080F0C74[2][4][2][7] = {
+ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][7] = {
     {
         {
             {

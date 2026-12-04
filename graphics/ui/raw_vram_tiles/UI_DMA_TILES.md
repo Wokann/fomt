@@ -34,10 +34,10 @@ the JP, US, EU, and DE retail ROMs. The earlier JP offset for
 
 `gUnk_08750C8C` is copied in both `0x1A0`-byte and `0x1C0`-byte forms. The
 managed source therefore preserves its complete proven `0x1C0`-byte record;
-the smaller call consumes its leading subrange. `gUnk_0875290C` is deliberately
+the smaller call consumes its leading subrange. `gFarmStatusHarvestSpriteCakeIconTiles` is deliberately
 absent from this table because it is the complete ninth Farm Status icon record
 and is owned by `farm_status/creature_icons/shared/icon_09.png`, together with
-its adjacent `gUnk_0875298C` palette. A second manual audit confirms that the
+its adjacent `gFarmStatusHarvestSpriteCakeIconPalette` palette. A second manual audit confirms that the
 remaining raw records include nineteen character-VRAM uploads and four
 palette-RAM uploads. `gFarmStatusHarvestSpriteTaskIconTiles` and its adjacent palette
 `gFarmStatusHarvestSpriteTaskIconPalette` are no longer raw records: their one-tile layout is proven

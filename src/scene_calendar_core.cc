@@ -278,7 +278,7 @@ asm_unified(
     "b .Lcalendar_0_0266\n"
     ".align 2, 0\n"
     ".Lcalendar_0_0250: .word __vt_17CalendarSceneCore\n"
-    ".Lcalendar_0_0254: .word gUnk_0874F34C\n"
+    ".Lcalendar_0_0254: .word gCalendarUiIndexedResourceArchive\n"
     ".Lcalendar_0_0258: .word gCalendarMarkerIndexedResourceArchive\n"
     ".Lcalendar_0_025c: .word gUiHandCursorArchive\n"
     ".Lcalendar_0_0260: .word __vt_21CalendarTextVariables\n"

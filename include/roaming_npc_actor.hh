@@ -97,14 +97,14 @@ RoamingNpcActor * CreateInnSecondFloorRoamingNpc(GameObject * game_object,
 
 EXTERN_C_END
 
-extern "C" ActorBehaviorTiming const gUnk_080F1538[];
-extern "C" u16 const gUnk_080F1560[];
-extern "C" ActorBehaviorTiming const gUnk_080F156C[];
-extern "C" u16 const gUnk_080F15A4[];
-extern "C" ActorBehaviorTiming const gUnk_080F15B4[];
-extern "C" u16 const gUnk_080F161C[];
-extern "C" ActorBehaviorTiming const gUnk_080F1638[];
-extern "C" u16 const gUnk_080F1644[];
+extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[];
+extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[];
+extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[];
+extern "C" u16 const gYodelRanchHouseRoamingNpcBehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gInnSecondFloorRoamingNpcBehaviorTimings[];
+extern "C" u16 const gInnSecondFloorRoamingNpcBehaviorAnimations[];
 
 
 extern "C" char const gCppRuntimeError_EntityUiSecond[];

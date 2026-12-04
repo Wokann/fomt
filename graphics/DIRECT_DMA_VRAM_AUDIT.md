@@ -24,11 +24,11 @@ different video-RAM locations.
 
 | Source label | Static copy size(s) | Audit state |
 | --- | ---: | --- |
-| `gUnk_086D5508` | `0xE60` | Managed raw 4bpp field leading variant. |
-| `gUnk_086D6698` | `0xE60` | Managed raw 4bpp field leading variant. |
-| `gUnk_08697920` | `0x11E0` | Managed raw 4bpp field tail variant. |
-| `gUnk_08698E14` | `0x11E0` | Managed raw 4bpp field tail variant. |
-| `gUnk_0869A0A4` | `0x11E0` | Managed raw 4bpp field tail variant. |
+| `gFarmNonWinterFieldBaseTiles` | `0xE60` | Managed raw 4bpp field leading variant. |
+| `gFarmWinterFieldBaseTiles` | `0xE60` | Managed raw 4bpp field leading variant. |
+| `gFarmFallFieldDetailTiles` | `0x11E0` | Managed raw 4bpp field tail variant. |
+| `gFarmSpringFieldDetailTiles` | `0x11E0` | Managed raw 4bpp field tail variant. |
+| `gFarmSummerFieldDetailTiles` | `0x11E0` | Managed raw 4bpp field tail variant. |
 | `gUnk_0875196C` | `0x80` | Existing Animal Festival icon 01 source. |
 | `gAnimalAffectionHeartIconTiles` | `0x20` | Existing Farm Status UI icon record 03 source. |
 | `gUnk_08752F8C` | `0x80` | Existing Farm Status UI icon record 11 source. |
@@ -52,7 +52,7 @@ different video-RAM locations.
 | `gFarmStatusHarvestSpritesTile072` | `0x20` | Farm Status Harvest Sprite List native tile at BG slot `0x072`; final layout unproven. |
 | `gFarmStatusHarvestSpritesTiles073` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x073`–`0x076`; final layout unproven. |
 | `gFarmStatusHarvestSpritesTiles077` | `0x80` | Farm Status Harvest Sprite List native tiles at contiguous BG slots `0x077`–`0x07A`; final layout unproven. |
-| `gUnk_0875290C` | `0x80` | Existing Farm Status UI icon record 09 source; its adjacent `gUnk_0875298C` is the paired BGR555 palette. |
+| `gFarmStatusHarvestSpriteCakeIconTiles` | `0x80` | Existing Farm Status UI icon record 09 source; its adjacent `gFarmStatusHarvestSpriteCakeIconPalette` is the paired BGR555 palette. |
 | `gFarmStatusToolsTile058` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x058`; final layout unproven. |
 | `gFarmStatusToolsPaletteBank1` | `0x20` | Farm Status Tool Level List BGR555 palette record; `func_08068344` copies it directly to palette RAM. |
 | `gFarmStatusToolsTile059` | `0x20` | Farm Status Tool Level List native tile at BG slot `0x059`; final layout unproven. |
@@ -71,10 +71,10 @@ remain native sources because their tile arrangement is not proven.
 | --- | --- | --- |
 | `gAnimalAffectionHeartIconPalette` | Palette for Farm Status UI icon record 03. | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_087519EC` | Immediately follows Animal Festival icon record 01 (`gUnk_0875196C`). | Managed by the Animal Festival icon PNG pipeline. |
-| `gUnk_0875298C` | Immediately follows Farm Status UI icon record 09 (`gUnk_0875290C`). | Managed by the Farm Status icon PNG pipeline. |
+| `gFarmStatusHarvestSpriteCakeIconPalette` | Immediately follows Farm Status UI icon record 09 (`gFarmStatusHarvestSpriteCakeIconTiles`). | Managed by the Farm Status icon PNG pipeline. |
 | `gUnk_0875300C` | Immediately follows Farm Status UI icon record 11 (`gUnk_08752F8C`). | Managed by the Farm Status icon PNG pipeline. |
-| `gUnk_0875314C` | Immediately follows Farm Status UI icon record 13 (`gUnk_087530CC`). | Managed by the Farm Status icon PNG pipeline. |
-| `gUnk_0875350C` | Immediately follows Farm Status UI icon record 19 (`gUnk_0875348C`). | Managed by the Farm Status icon PNG pipeline. |
+| `gFarmStatusPowerBerryIconPalette` | Immediately follows Farm Status UI icon record 13 (`gFarmStatusPowerBerryIconTiles`). | Managed by the Farm Status icon PNG pipeline. |
+| `gFarmStatusMysticBerryIconPalette` | Immediately follows Farm Status UI icon record 19 (`gFarmStatusMysticBerryIconTiles`). | Managed by the Farm Status icon PNG pipeline. |
 | `gFarmStatusHarvestSpriteTaskIconPalette` | Immediately follows the single-tile `gFarmStatusHarvestSpriteTaskIconTiles` record. | Managed by the Farm Status Harvest Sprite task UI tile PNG pipeline. |
 | `gFarmStatusHarvestSpritesPagePalette` | `func_080645F0` (Farm Status Harvest Sprite List) copies it to palette RAM immediately after loading `gFarmStatusHarvestSpritesTiles0AE`. | Native tile/palette pair; final layout remains unproven. |
 | `gFarmStatusToolsPagePalette` | `func_08068344` uploads it to palette RAM beside the Tool Level List tiles. | Shared native BGR555 source; final screen layout remains unproven. |

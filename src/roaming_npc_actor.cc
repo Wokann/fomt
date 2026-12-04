@@ -10,7 +10,7 @@
 #include FOMT_TEXT_INCLUDE(roaming_npc_actor.cc)
 // These weighted behavior-timing records share the animal-table layout.
 // The fourth byte remains unnamed until a caller establishes its meaning.
-extern "C" ActorBehaviorTiming const gUnk_080F1538[] ALIGN(4) = {
+extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[] ALIGN(4) = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x32, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
@@ -25,11 +25,11 @@ extern "C" ActorBehaviorTiming const gUnk_080F1538[] ALIGN(4) = {
 
 // The following physical ROM range is byte-identical in both revisions.
 // Keep address-derived names until a native caller establishes a semantic one.
-extern "C" u16 const gUnk_080F1560[] = {
+extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[] = {
     0x071C, 0x0720, 0x0724, 0x072C, 0x0728, 0x0000,
 };
 
-extern "C" ActorBehaviorTiming const gUnk_080F156C[] = {
+extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[] = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x2D, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
@@ -46,12 +46,12 @@ extern "C" ActorBehaviorTiming const gUnk_080F156C[] = {
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-extern "C" u16 const gUnk_080F15A4[] = {
+extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[] = {
     0x02AC, 0x02B0, 0x02B4, 0x02B8,
     0x02BC, 0x02C0, 0x02C4, 0x0000,
 };
 
-extern "C" ActorBehaviorTiming const gUnk_080F15B4[] = {
+extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[] = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
     { 0x0A, 0x01, 0x02, 0x00 },
@@ -80,18 +80,18 @@ extern "C" ActorBehaviorTiming const gUnk_080F15B4[] = {
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-extern "C" u16 const gUnk_080F161C[] = {
+extern "C" u16 const gYodelRanchHouseRoamingNpcBehaviorAnimations[] = {
     0x0379, 0x037D, 0x0381, 0x0385, 0x0389, 0x038D, 0x0391,
     0x0395, 0x0399, 0x039D, 0x03A1, 0x03A5, 0x03AA, 0x0000,
 };
 
-extern "C" ActorBehaviorTiming const gUnk_080F1638[] = {
+extern "C" ActorBehaviorTiming const gInnSecondFloorRoamingNpcBehaviorTimings[] = {
     { 0x28, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
 };
 
-extern "C" u16 const gUnk_080F1644[] = {
+extern "C" u16 const gInnSecondFloorRoamingNpcBehaviorAnimations[] = {
     0x0207, 0x020B, 0x020F, 0x0000,
 };
 
@@ -272,7 +272,7 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gUnk_080F1538 + night * 5;
+    ActorBehaviorTiming const * table = gSouthTownRoamingNpc1BehaviorTimings + night * 5;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 5, behavior);
     u32 duration = SelectRoamingBehaviorDuration(timing, 60);
@@ -312,7 +312,7 @@ void SouthTownRoamingNpc1::ResetLocation()
 
 u32 SouthTownRoamingNpc1::GetBehaviorAnimation(u32 behavior) const
 {
-    return gUnk_080F1560[behavior];
+    return gSouthTownRoamingNpc1BehaviorAnimations[behavior];
 }
 
 i32 SouthTownRoamingNpc1::GetBehaviorSpeed(u32 behavior) const
@@ -332,7 +332,7 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gUnk_080F156C + night * 7;
+    ActorBehaviorTiming const * table = gSouthTownRoamingNpc2BehaviorTimings + night * 7;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 7, behavior);
     u32 duration = SelectRoamingBehaviorDuration(timing, 60);
@@ -372,7 +372,7 @@ void SouthTownRoamingNpc2::ResetLocation()
 
 u32 SouthTownRoamingNpc2::GetBehaviorAnimation(u32 behavior) const
 {
-    return gUnk_080F15A4[behavior];
+    return gSouthTownRoamingNpc2BehaviorAnimations[behavior];
 }
 
 i32 SouthTownRoamingNpc2::GetBehaviorSpeed(u32 behavior) const
@@ -392,7 +392,7 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gUnk_080F15B4 + night * 13;
+    ActorBehaviorTiming const * table = gYodelRanchHouseRoamingNpcBehaviorTimings + night * 13;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 13, behavior);
     u32 duration = SelectRoamingBehaviorDuration(timing, 60);
@@ -423,7 +423,7 @@ void YodelRanchHouseRoamingNpc::ResetLocation()
 
 u32 YodelRanchHouseRoamingNpc::GetBehaviorAnimation(u32 behavior) const
 {
-    return gUnk_080F161C[behavior];
+    return gYodelRanchHouseRoamingNpcBehaviorAnimations[behavior];
 }
 
 i32 YodelRanchHouseRoamingNpc::GetBehaviorSpeed(u32 behavior) const
@@ -451,7 +451,7 @@ i32 YodelRanchHouseRoamingNpc::GetBehaviorSpeed(u32 behavior) const
 
 u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
 {
-    ActorBehaviorTiming const * table = gUnk_080F1638;
+    ActorBehaviorTiming const * table = gInnSecondFloorRoamingNpcBehaviorTimings;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 3, behavior);
     u32 duration = SelectRoamingBehaviorDuration(timing, 60);
@@ -482,7 +482,7 @@ void InnSecondFloorRoamingNpc::ResetLocation()
 
 u32 InnSecondFloorRoamingNpc::GetBehaviorAnimation(u32 behavior) const
 {
-    return gUnk_080F1644[behavior];
+    return gInnSecondFloorRoamingNpcBehaviorAnimations[behavior];
 }
 
 i32 InnSecondFloorRoamingNpc::GetBehaviorSpeed(u32 behavior) const

@@ -1,4 +1,4 @@
-# `gUnk_08697920` native VRAM tile group
+# `gFarmFallFieldDetailTiles` native VRAM tile group
 
 `func_080A748C` queues this complete `0x11E0`-byte range for DMA to
 `0x06006E20`.  In 4bpp units that destination is tile `0x371`; the payload

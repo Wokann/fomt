@@ -133,11 +133,11 @@ extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[6][7] AL
 extern "C" AnimalInteractionPredicate const gAnimalToolHitPredicate =
     &AnimalActor::CanBeHit;
 
-extern "C" u8 const gUnk_080F1178[] ALIGN(1) = {
+extern "C" u8 const gPlayerToolEffectReachByChargeLevel[] ALIGN(1) = {
     0x01, 0x02, 0x03, 0x04, 0x06, 0x0C, 0x12,
 };
 
-extern "C" u8 const gUnk_080F117F[] ALIGN(1) = {
+extern "C" u8 const gPlayerFootstepIntervalsByMovementMode[] ALIGN(1) = {
     0x00, 0x18, 0x12, 0x00, 0x00,
 };
 
@@ -16770,7 +16770,7 @@ asm_unified(
     "    bl Start__23HardwareMusicPlayerSlotUs\n"
     "    b .LPlayerAction_2EE42\n"
     "    .align 2, 0\n"
-    ".LPlayerAction_2EDCC: .word gUnk_080F117F\n"
+    ".LPlayerAction_2EDCC: .word gPlayerFootstepIntervalsByMovementMode\n"
     ".LPlayerAction_2EDD0:\n"
     "    ldr r0, [r4]\n"
     "    b .LPlayerAction_2EE02\n"
@@ -18964,7 +18964,7 @@ asm_unified(
     "    strb r4, [r0]\n"
     "    b .LPlayerAction_2FFEE\n"
     "    .align 2, 0\n"
-    ".LPlayerAction_2FFAC: .word gUnk_080F1178\n"
+    ".LPlayerAction_2FFAC: .word gPlayerToolEffectReachByChargeLevel\n"
     ".LPlayerAction_2FFB0:\n"
     "    cmp r0, #5\n"
     "    bhi .LPlayerAction_2FFD2\n"

@@ -27,14 +27,14 @@ gFarmMapBackgroundPalette:
     .incbin "graphics/ui/farm_status/shared/base_palettes.gbapal"
     .global gFarmMapDoghouseStyleTiles
 gFarmMapDoghouseStyleTiles:
-    .hword (.L08529994_frame_1 - .L08529994_frame_0) / 32
-    .hword (.L08529994_frames_end - .L08529994_frame_0) / (.L08529994_frame_1 - .L08529994_frame_0)
-.L08529994_frame_0:
+    .hword (.Lfarm_map_doghouse_style_frame_1 - .Lfarm_map_doghouse_style_frame_0) / 32
+    .hword (.Lfarm_map_doghouse_style_frames_end - .Lfarm_map_doghouse_style_frame_0) / (.Lfarm_map_doghouse_style_frame_1 - .Lfarm_map_doghouse_style_frame_0)
+.Lfarm_map_doghouse_style_frame_0:
     .incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_00.4bpp"
-.L08529994_frame_1:
+.Lfarm_map_doghouse_style_frame_1:
     .incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_01.4bpp"
     .incbin "graphics/ui/farm_status/shared/exterior_styles/doghouse/style_02.4bpp"
-.L08529994_frames_end:
+.Lfarm_map_doghouse_style_frames_end:
 
     @ Farm Status preview tilemap labels.  Every table entry selects one raw
     @ BG map; the non-map spans between them stay native ROM data.
@@ -355,14 +355,7 @@ gWorldMapSpriteArchive:
 
     .global gCommonIndexedResourceArchive
 gCommonIndexedResourceArchive:
-    @ fomtmap looks up the legacy labels next to the include.
-    .ifdef REGION_JP
-gUnk_083ED9FC:
     .include "graphics/common_resource_archive/archive.inc"
-    .else
-gUnk_086678A0:
-    .include "graphics/common_resource_archive/archive.inc"
-    .endif
 
     .ifdef REGION_DE
 	@ Direct DE gMapData resource labels recovered from the matched pointer table.
@@ -496,8 +489,8 @@ gUnk_MapDataResource_322:
     .include "graphics/maps/shared/map_data.inc"
     .endif
 
-    .global gUnk_08697920
-gUnk_08697920:
+    .global gFarmFallFieldDetailTiles
+gFarmFallFieldDetailTiles:
     .incbin "graphics/ui/raw_vram_tiles/08697920/shared/tiles.4bpp"
     .global gFarmFallPalette
 gFarmFallPalette:
@@ -584,8 +577,8 @@ gUnk_FieldPlotRenderRecord_008:
 gUnk_FieldPlotRenderRecord_013:
     .hword 0xC3FF, 0xC3FF, 0xE3C3, 0xE3C4, 0xE3C5, 0xE3C6, 0xE3C7, 0xE3C8
     .hword 0xE3C9, 0xE3CA, 0xE3CB, 0xE3CC
-    .global gUnk_08698E14
-gUnk_08698E14:
+    .global gFarmSpringFieldDetailTiles
+gFarmSpringFieldDetailTiles:
     .incbin "graphics/ui/raw_vram_tiles/08698e14/shared/tiles.4bpp"
     .global gFarmSpringPalette
 gFarmSpringPalette:
@@ -602,8 +595,8 @@ gUnk_FieldPlotRenderRecord_003:
     .hword 0xE3FF, 0xE3FF, 0xE392, 0xE393, 0xE394, 0xE395, 0xE3FF, 0xE3FF
     .hword 0xE396, 0xE397, 0xE398, 0xE399, 0xE3FF, 0xE3FF, 0xE39A, 0xE39B
     .hword 0xE39C, 0xE39D, 0xF3FF, 0xF3FF, 0xF37F, 0xF380, 0xF381, 0xF382
-    .global gUnk_0869A0A4
-gUnk_0869A0A4:
+    .global gFarmSummerFieldDetailTiles
+gFarmSummerFieldDetailTiles:
     .incbin "graphics/ui/raw_vram_tiles/0869a0a4/shared/tiles.4bpp"
     .global gFarmSummerPalette
 gFarmSummerPalette:
@@ -993,8 +986,8 @@ gUnk_MapDataResource_041:
     .global gUnk_MapDataResource_038
 gUnk_MapDataResource_038:
     .incbin "graphics/maps/shared/map_05/layer_2.gbapal.lz"
-    .global gUnk_086D5508
-gUnk_086D5508:
+    .global gFarmNonWinterFieldBaseTiles
+gFarmNonWinterFieldBaseTiles:
     .incbin "graphics/ui/raw_vram_tiles/086d5508/shared/tiles.4bpp"
     .global gFarmDayPalette
 gFarmDayPalette:
@@ -1029,8 +1022,8 @@ gUnk_FieldPlotRenderRecord_025:
     .hword 0x93FF, 0x93FF, 0xA329, 0xA32A, 0xA32B, 0xA32C, 0xA3FF, 0xA3FF
     .hword 0xA329, 0xA32A, 0xA32B, 0xA32C
 
-    .global gUnk_086D6458
-gUnk_086D6458:
+    .global gFieldPlotEmptyOverlayTiles
+gFieldPlotEmptyOverlayTiles:
     .hword 0x93FF, 0x93FF, 0x93FF, 0x93FF, 0x93FF, 0x93FF
     .global gUnk_FieldPlotRenderRecord_026
 gUnk_FieldPlotRenderRecord_026:
@@ -1049,16 +1042,16 @@ gUnk_FieldPlotRenderRecord_020:
     .hword 0xB359, 0xB35A, 0x93FF, 0x93FF, 0xB357, 0xB358, 0xB359, 0xB35A
     .hword 0x93FF, 0x93FF, 0xB36D, 0xB36E, 0xB36F, 0xB370
 
-    .global gUnk_086D6518
-gUnk_086D6518:
+    .global gFieldPlotUntilledGroundTiles
+gFieldPlotUntilledGroundTiles:
     .hword 0x92FE, 0x92FF, 0x9300, 0x9301
 
-    .global gUnk_086D6520
-gUnk_086D6520:
+    .global gFieldPlotTilledGroundTiles
+gFieldPlotTilledGroundTiles:
     .hword 0x9349, 0x934A, 0x934B, 0x934C
 
-    .global gUnk_086D6528
-gUnk_086D6528:
+    .global gFieldPlotWateredGroundTiles
+gFieldPlotWateredGroundTiles:
     .hword 0x934D, 0x934E, 0x934F, 0x9350
     .global gUnk_FieldPlotRenderRecord_024
 gUnk_FieldPlotRenderRecord_024:
@@ -1090,8 +1083,8 @@ gUnk_FieldPlotRenderRecord_036:
     .hword 0x93FF, 0x93FF, 0xA314, 0x93FF, 0xA317, 0xA318, 0xA3FF, 0xA3FF
     .hword 0xA314, 0xA3FF, 0xA317, 0xA318
 
-    .global gUnk_086D6608
-gUnk_086D6608:
+    .global gFieldPlotSeededOverlayTiles
+gFieldPlotSeededOverlayTiles:
     .hword 0x93FF, 0x93FF, 0x9351, 0x9352, 0x9353, 0x9354
     .global gUnk_FieldPlotRenderRecord_022
 gUnk_FieldPlotRenderRecord_022:
@@ -1117,8 +1110,8 @@ gUnk_FieldPlotRenderRecord_028:
 gUnk_FieldPlotRenderRecord_021:
     .hword 0x93FF, 0x93FF, 0xB345, 0xB346, 0xB347, 0xB348
 
-    .global gUnk_086D6698
-gUnk_086D6698:
+    .global gFarmWinterFieldBaseTiles
+gFarmWinterFieldBaseTiles:
     .incbin "graphics/ui/raw_vram_tiles/086d6698/shared/tiles.4bpp"
     .global gFarmWinterPalette
 gFarmWinterPalette:
@@ -1219,10 +1212,6 @@ gMineFloorDownLadderTilemap:
     .global gMineFloorUpLadderTilemap
 gMineFloorUpLadderTilemap:
     .hword 0x03FF, 0x03FF, 0x20B0, 0x20B1, 0x20B2, 0x20B3
-
-    .ifdef REGION_JP
-jp_data_08462550_start:
-    .endif
 
     .global gMineFloorRockTilemap
 gMineFloorRockTilemap:
@@ -8837,63 +8826,33 @@ gMinigameGoldenSwirlArchive:
     .global gWateringMinigameSeedlingArchive
 gWateringMinigameSeedlingArchive:
 
-    .ifdef REGION_JP
-    .word (.LgUnk_084C6A70_selections_end - .LgUnk_084C6A70_selections) / 4
-.LgUnk_084C6A70_selections:
+    .word (.Lwatering_seedling_selections_end - .Lwatering_seedling_selections) / 4
+.Lwatering_seedling_selections:
     .hword 1, 0
-.LgUnk_084C6A70_selections_end:
-    .word (.LgUnk_084C6A70_groups_end - .LgUnk_084C6A70_groups) / 16
-.LgUnk_084C6A70_groups:
+.Lwatering_seedling_selections_end:
+    .word (.Lwatering_seedling_groups_end - .Lwatering_seedling_groups) / 16
+.Lwatering_seedling_groups:
     .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_084C6A70_groups_end:
-    .word (.LgUnk_084C6A70_sprites_end - .LgUnk_084C6A70_sprites) / 8
-.LgUnk_084C6A70_sprites:
+.Lwatering_seedling_groups_end:
+    .word (.Lwatering_seedling_sprites_end - .Lwatering_seedling_sprites) / 8
+.Lwatering_seedling_sprites:
     .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_084C6A70_sprites_end:
-    .word (.LgUnk_084C6A70_tiles_end - .LgUnk_084C6A70_tiles) / 32
-.LgUnk_084C6A70_tiles:
+.Lwatering_seedling_sprites_end:
+    .word (.Lwatering_seedling_tiles_end - .Lwatering_seedling_tiles) / 32
+.Lwatering_seedling_tiles:
     .incbin "graphics/shared_resource_08740908/full/group_000.4bpp"
-.LgUnk_084C6A70_tiles_end:
-    .word (.LgUnk_084C6A70_palettes_end - .LgUnk_084C6A70_palettes) / 32
-.LgUnk_084C6A70_palettes:
+.Lwatering_seedling_tiles_end:
+    .word (.Lwatering_seedling_palettes_end - .Lwatering_seedling_palettes) / 32
+.Lwatering_seedling_palettes:
     .incbin "graphics/shared_resource_08740908/full/group_000.gbapal"
-.LgUnk_084C6A70_palettes_end:
-    .word (.LgUnk_084C6A70_sixth_end - .LgUnk_084C6A70_sixth) / 8
-.LgUnk_084C6A70_sixth:
-.LgUnk_084C6A70_sixth_end:
-    .word (.LgUnk_084C6A70_entries_end - .LgUnk_084C6A70_entries) / 4
-.LgUnk_084C6A70_entries:
+.Lwatering_seedling_palettes_end:
+    .word (.Lwatering_seedling_sixth_end - .Lwatering_seedling_sixth) / 8
+.Lwatering_seedling_sixth:
+.Lwatering_seedling_sixth_end:
+    .word (.Lwatering_seedling_entries_end - .Lwatering_seedling_entries) / 4
+.Lwatering_seedling_entries:
     .hword 0, 0
-.LgUnk_084C6A70_entries_end:
-    .else
-    .word (.LgUnk_08740908_selections_end - .LgUnk_08740908_selections) / 4
-.LgUnk_08740908_selections:
-    .hword 1, 0
-.LgUnk_08740908_selections_end:
-    .word (.LgUnk_08740908_groups_end - .LgUnk_08740908_groups) / 16
-.LgUnk_08740908_groups:
-    .hword 1, 0, 4, 0, 1, 0, 0, 0
-.LgUnk_08740908_groups_end:
-    .word (.LgUnk_08740908_sprites_end - .LgUnk_08740908_sprites) / 8
-.LgUnk_08740908_sprites:
-    .hword 0x0000, 0x4000, 0x0000, 0x0000
-.LgUnk_08740908_sprites_end:
-    .word (.LgUnk_08740908_tiles_end - .LgUnk_08740908_tiles) / 32
-.LgUnk_08740908_tiles:
-	.incbin "graphics/shared_resource_08740908/full/group_000.4bpp"
-.LgUnk_08740908_tiles_end:
-    .word (.LgUnk_08740908_palettes_end - .LgUnk_08740908_palettes) / 32
-.LgUnk_08740908_palettes:
-	.incbin "graphics/shared_resource_08740908/full/group_000.gbapal"
-.LgUnk_08740908_palettes_end:
-    .word (.LgUnk_08740908_sixth_end - .LgUnk_08740908_sixth) / 8
-.LgUnk_08740908_sixth:
-.LgUnk_08740908_sixth_end:
-    .word (.LgUnk_08740908_entries_end - .LgUnk_08740908_entries) / 4
-.LgUnk_08740908_entries:
-    .hword 0, 0
-.LgUnk_08740908_entries_end:
-    .endif
+.Lwatering_seedling_entries_end:
 
     .global gChickenFestivalVersusBadgeArchive
 gChickenFestivalVersusBadgeArchive:
@@ -9125,8 +9084,8 @@ gCalendarBackgroundPalette:
     .hword 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
     .hword 0x7C92, 0x7F1F, 0x759F, 0x5B3F, 0x2ADF, 0x47BF, 0x02FF, 0x47FA
     .hword 0x0FEB, 0x67F8, 0x4BE1, 0x7BF8, 0x7FE4, 0x7F9A, 0x7F13, 0x7FFF
-    .global gUnk_0874F34C
-gUnk_0874F34C:
+    .global gCalendarUiIndexedResourceArchive
+gCalendarUiIndexedResourceArchive:
     .include "graphics/regional_resource_0874f34c/archive.inc"
     .global gCalendarMarkerIndexedResourceArchive
 gCalendarMarkerIndexedResourceArchive:
@@ -9178,11 +9137,11 @@ gFarmStatusEarningsPagePalette:
     .global gFarmStatusHarvestSpritesTiles09C
 gFarmStatusHarvestSpritesTiles09C:
     .incbin "graphics/ui/raw_vram_tiles/087517ac/shared/tiles.4bpp"
-    .global gUnk_087518CC
-gUnk_087518CC:
+    .global gFarmStatusFarmerPortraitTiles
+gFarmStatusFarmerPortraitTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_00.4bpp"
-    .global gUnk_0875194C
-gUnk_0875194C:
+    .global gFarmStatusFarmerPortraitPalette
+gFarmStatusFarmerPortraitPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_00.gbapal"
     .global gAnimalFestivalIcon01Tiles
 gAnimalFestivalIcon01Tiles:
@@ -9190,17 +9149,17 @@ gAnimalFestivalIcon01Tiles:
     .global gAnimalFestivalIcon01Palette
 gAnimalFestivalIcon01Palette:
     .incbin "graphics/ui/animal_festival/shared/icon_01.gbapal"
-    .global gUnk_08751A0C
-gUnk_08751A0C:
+    .global gFarmStatusPopuriPortraitTiles
+gFarmStatusPopuriPortraitTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_02.4bpp"
-    .global gUnk_08751A8C
-gUnk_08751A8C:
+    .global gFarmStatusPopuriPortraitPalette
+gFarmStatusPopuriPortraitPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_02.gbapal"
-    .global gUnk_08751AAC
-gUnk_08751AAC:
+    .global gFarmStatusChildPortraitTiles
+gFarmStatusChildPortraitTiles:
     .incbin "graphics/ui/animal_festival/shared/icon_03.4bpp"
-    .global gUnk_08751B2C
-gUnk_08751B2C:
+    .global gFarmStatusChildPortraitPalette
+gFarmStatusChildPortraitPalette:
     .incbin "graphics/ui/animal_festival/shared/icon_03.gbapal"
     .global gAdultCowIconTiles
 gAdultCowIconTiles:
@@ -9282,23 +9241,23 @@ gRecordsMinigameTask06Tiles:
     .global gRecordsMinigameTask06Palette
 gRecordsMinigameTask06Palette:
     .incbin "graphics/ui/records_minigame/shared/task_06.gbapal"
-    .global gUnk_0875236C
-gUnk_0875236C:
+    .global gFarmStatusCowCountIconTiles
+gFarmStatusCowCountIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_00.4bpp"
-    .global gUnk_087523EC
-gUnk_087523EC:
+    .global gFarmStatusCowCountIconPalette
+gFarmStatusCowCountIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_00.gbapal"
-    .global gUnk_0875240C
-gUnk_0875240C:
+    .global gFarmStatusHarvestGoddessPortraitTiles
+gFarmStatusHarvestGoddessPortraitTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_01.4bpp"
-    .global gUnk_0875248C
-gUnk_0875248C:
+    .global gFarmStatusHarvestGoddessPortraitPalette
+gFarmStatusHarvestGoddessPortraitPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_01.gbapal"
-    .global gUnk_087524AC
-gUnk_087524AC:
+    .global gFarmStatusKarenPortraitTiles
+gFarmStatusKarenPortraitTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_02.4bpp"
-    .global gUnk_0875252C
-gUnk_0875252C:
+    .global gFarmStatusKarenPortraitPalette
+gFarmStatusKarenPortraitPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_02.gbapal"
     .global gAnimalAffectionHeartIconTiles
 gAnimalAffectionHeartIconTiles:
@@ -9306,11 +9265,11 @@ gAnimalAffectionHeartIconTiles:
     .global gAnimalAffectionHeartIconPalette
 gAnimalAffectionHeartIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_03.gbapal"
-    .global gUnk_087525EC
-gUnk_087525EC:
+    .global gFarmStatusChickenCountIconTiles
+gFarmStatusChickenCountIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_04.4bpp"
-    .global gUnk_0875266C
-gUnk_0875266C:
+    .global gFarmStatusChickenCountIconPalette
+gFarmStatusChickenCountIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_04.gbapal"
     .global gAdultChickenIconTiles
 gAdultChickenIconTiles:
@@ -9318,29 +9277,29 @@ gAdultChickenIconTiles:
     .global gAdultChickenIconPalette
 gAdultChickenIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_05.gbapal"
-    .global gUnk_0875272C
-gUnk_0875272C:
+    .global gChickIconTiles
+gChickIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_06.4bpp"
-    .global gUnk_087527AC
-gUnk_087527AC:
+    .global gChickIconPalette
+gChickIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_06.gbapal"
-    .global gUnk_087527CC
-gUnk_087527CC:
+    .global gFarmStatusHorsePortraitTiles
+gFarmStatusHorsePortraitTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_07.4bpp"
-    .global gUnk_0875284C
-gUnk_0875284C:
+    .global gFarmStatusHorsePortraitPalette
+gFarmStatusHorsePortraitPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_07.gbapal"
-    .global gUnk_0875286C
-gUnk_0875286C:
+    .global gFarmStatusAnnPortraitTiles
+gFarmStatusAnnPortraitTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_08.4bpp"
-    .global gUnk_087528EC
-gUnk_087528EC:
+    .global gFarmStatusAnnPortraitPalette
+gFarmStatusAnnPortraitPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_08.gbapal"
-    .global gUnk_0875290C
-gUnk_0875290C:
+    .global gFarmStatusHarvestSpriteCakeIconTiles
+gFarmStatusHarvestSpriteCakeIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_09.4bpp"
-    .global gUnk_0875298C
-gUnk_0875298C:
+    .global gFarmStatusHarvestSpriteCakeIconPalette
+gFarmStatusHarvestSpriteCakeIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_09.gbapal"
     .global gFarmStatusHarvestSpritesTile072
 gFarmStatusHarvestSpritesTile072:
@@ -9379,17 +9338,17 @@ gFarmStatusHarvestSpritesTiles073:
 gFarmStatusHarvestSpritesTile070:
     .incbin "graphics/ui/raw_vram_tiles/08752dcc/shared/tiles.4bpp"
     .space 3 * 32, 0 @ Three blank 4bpp tile slots.
-    .global gUnk_08752E4C
-gUnk_08752E4C:
+    .global gFarmStatusMaryPortraitTiles
+gFarmStatusMaryPortraitTiles:
     .incbin "graphics/ui/farm_status/shared/auxiliary_icons/selector_case_09.4bpp"
-    .global gUnk_08752ECC
-gUnk_08752ECC:
+    .global gFarmStatusMaryPortraitPalette
+gFarmStatusMaryPortraitPalette:
     .incbin "graphics/ui/farm_status/shared/auxiliary_icons/selector_case_09.gbapal"
-    .global gUnk_08752EEC
-gUnk_08752EEC:
+    .global gFarmStatusLearnedRecipeCountIconTiles
+gFarmStatusLearnedRecipeCountIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_10.4bpp"
-    .global gUnk_08752F6C
-gUnk_08752F6C:
+    .global gFarmStatusLearnedRecipeCountIconPalette
+gFarmStatusLearnedRecipeCountIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_10.gbapal"
     .global gFarmStatusCreatureIcon11Tiles
 gFarmStatusCreatureIcon11Tiles:
@@ -9397,23 +9356,23 @@ gFarmStatusCreatureIcon11Tiles:
     .global gFarmStatusCreatureIcon11Palette
 gFarmStatusCreatureIcon11Palette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_11.gbapal"
-    .global gUnk_0875302C
-gUnk_0875302C:
+    .global gFarmStatusElliPortraitTiles
+gFarmStatusElliPortraitTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_12.4bpp"
-    .global gUnk_087530AC
-gUnk_087530AC:
+    .global gFarmStatusElliPortraitPalette
+gFarmStatusElliPortraitPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_12.gbapal"
-    .global gUnk_087530CC
-gUnk_087530CC:
+    .global gFarmStatusPowerBerryIconTiles
+gFarmStatusPowerBerryIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_13.4bpp"
-    .global gUnk_0875314C
-gUnk_0875314C:
+    .global gFarmStatusPowerBerryIconPalette
+gFarmStatusPowerBerryIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_13.gbapal"
-    .global gUnk_0875316C
-gUnk_0875316C:
+    .global gFarmStatusSheepCountIconTiles
+gFarmStatusSheepCountIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_14.4bpp"
-    .global gUnk_087531EC
-gUnk_087531EC:
+    .global gFarmStatusSheepCountIconPalette
+gFarmStatusSheepCountIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_14.gbapal"
     .global gAdultSheepIconTiles
 gAdultSheepIconTiles:
@@ -9439,11 +9398,11 @@ gLambIconTiles:
     .global gLambIconPalette
 gLambIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_18.gbapal"
-    .global gUnk_0875348C
-gUnk_0875348C:
+    .global gFarmStatusMysticBerryIconTiles
+gFarmStatusMysticBerryIconTiles:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_19.4bpp"
-    .global gUnk_0875350C
-gUnk_0875350C:
+    .global gFarmStatusMysticBerryIconPalette
+gFarmStatusMysticBerryIconPalette:
     .incbin "graphics/ui/farm_status/creature_icons/shared/icon_19.gbapal"
     .global gBlacksmithMayonnaiseMakerArchive
 gBlacksmithMayonnaiseMakerArchive:

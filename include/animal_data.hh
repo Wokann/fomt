@@ -22,10 +22,10 @@ extern FarmHouseEntityPosition const gFarmHouseOriginalRelocationPositions[];
 extern FarmHouseEntityPosition const gFarmHouseFirstExtensionRelocationPositions[];
 extern FarmHouseEntityPosition const gFarmHouseSecondExtensionRelocationPositions[];
 
-extern u32 const gUnk_080F0748[];
-extern u32 const gUnk_080F0770[];
-extern u8 const gUnk_080F0800[];
-extern u8 const gUnk_080F0807[];
+extern u32 const gWorldSubminuteTickEntitySlots[];
+extern u32 const gWorldMinuteTickEntitySlots[];
+extern u8 const gHammerPowerByChargeLevel[];
+extern u8 const gAxePowerByChargeLevel[];
 
 
 
