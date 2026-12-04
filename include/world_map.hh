@@ -16,6 +16,7 @@ struct FieldPlotRenderData;
 struct Location;
 struct HardwareDmaQueue;
 struct HardwareDisplayState;
+struct IndexedResourcePaletteBank;
 
 // The map controller stores Q16.16 camera coordinates. Native integer
 // readers sign-extend their high halfwords; movement writes the whole word.
@@ -65,7 +66,8 @@ struct GameSceneWorldMap {
     GameSceneCameraCoordinate x;
     GameSceneCameraCoordinate y;
     u16 * tile_layers[3];
-    u16 * time_palette_buffers[3];
+    enum { TIME_PALETTE_BANK_COUNT = 15 };
+    IndexedResourcePaletteBank * time_palette_buffers[3];
     u8 tiles_changed;
     bool view_changed;
     bool time_palette_changed;

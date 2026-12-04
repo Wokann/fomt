@@ -11,6 +11,7 @@
 #include "hardware_dma.hh"
 #include "hardware_context.hh"
 #include "hardware_dma_queue.hh"
+#include "resource_archive.hh"
 #include "time_of_day_types.hh"
 #include "gbasvc.h"
 #include "gbaio.h"
@@ -23,7 +24,7 @@ GameSceneWorldMap::GameSceneWorldMap()
       tile_attributes(nullptr), shipment_box_animation_frames(0), movement_frames(0)
 {
     for (u32 layer = 0; layer < ARRAY_COUNT(time_palette_buffers); ++layer)
-        time_palette_buffers[layer] = new u16[240];
+        time_palette_buffers[layer] = new IndexedResourcePaletteBank[TIME_PALETTE_BANK_COUNT];
     for (u32 layer = 0; layer < ARRAY_COUNT(tile_layers); ++layer)
         tile_layers[layer] = new u16[0x3C80];
     tile_attributes = new FieldRenderTileAttributes[0x3C80];
@@ -132,7 +133,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
     }
     if (time_palette_changed) {
         QueueHardwareDmaTransfer(&queue, time_palette_buffers[2],
-            reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), 15 * PLTT_SIZE_4BPP);
+            reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), TIME_PALETTE_BANK_COUNT * sizeof(IndexedResourcePaletteBank));
         time_palette_changed = false;
     }
     switch (map_data_id) {

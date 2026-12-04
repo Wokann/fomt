@@ -4,6 +4,7 @@
 #include "compression.hh"
 #include "hardware_dma.hh"
 #include "hardware_dma_queue.hh"
+#include "resource_archive.hh"
 #include "gbaio.h"
 #include <string.h>
 
@@ -20,8 +21,10 @@ void FarmingTutorialMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
 {
     Unpack(GetMapData(map_data_id)->palettes[0], time_palette_buffers[buffer_index]);
     if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
-        CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[buffer_index] + 8 * 16, 3 * 16 * sizeof(u16));
-        CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[buffer_index] + 11 * 16, 4 * 16 * sizeof(u16));
+        CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[buffer_index] + 8,
+            3 * sizeof(IndexedResourcePaletteBank));
+        CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[buffer_index] + 11,
+            4 * sizeof(IndexedResourcePaletteBank));
     }
 }
 
