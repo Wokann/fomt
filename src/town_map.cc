@@ -1316,7 +1316,7 @@ asm_unified(
     "    ldr r0, [r7, #8]\n"
     "    ldr r1, [r0, #8]\n"
     "    adds r0, r4, #0\n"
-    "\tbl SetMapClockStatusHudUnkSelector\n"
+    "\tbl SetMapClockStatusHudWeather\n"
     "    adds r0, r7, #0\n"
     "    adds r0, #0x18\n"
     "\tbl OpenUiWindowImmediately\n"

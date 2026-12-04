@@ -60,9 +60,9 @@ struct MapClockStatusHudWidget : ControlWidget {
 };
 
 EXTERN_C
-void ClearMapClockStatusWidgetUnkValue(MapClockStatusHudWidget const * widget);
-void SetMapClockStatusWidgetUnkValue(MapClockStatusHudWidget const * widget, u32 value);
-void SetMapClockStatusWidgetUnkSelector(MapClockStatusHudWidget const * widget, u32 value);
+void ClearMapClockStatusWidgetToolIcon(MapClockStatusHudWidget const * widget);
+void SetMapClockStatusWidgetToolIcon(MapClockStatusHudWidget const * widget, u32 icon_id);
+void SetMapClockStatusWidgetWeather(MapClockStatusHudWidget const * widget, u32 weather);
 void SetMapClockStatusWidgetMinuteDigits(MapClockStatusHudWidget const * widget, u32 value);
 void SetMapClockStatusWidgetColonVisible(MapClockStatusHudWidget const * widget, u8 visible);
 void SetMapClockStatusWidgetHour(MapClockStatusHudWidget const * widget, u32 hour);
@@ -94,10 +94,10 @@ void SetMapClockStatusHudColonVisible(MapClockStatusHudContent const * hud, u8 v
 void SetMapClockStatusHudMinuteDigits(MapClockStatusHudContent const * hud, u32 value);
 // Values above 4 leave the selector unchanged. The visual meaning of
 // these five native states is not established; do not infer weather.
-void SetMapClockStatusHudUnkSelector(MapClockStatusHudContent const * hud, u32 value);
+void SetMapClockStatusHudWeather(MapClockStatusHudContent const * hud, u32 weather);
 // Compare the full input word before storing its low 16 bits.
-void SetMapClockStatusHudUnkValue(MapClockStatusHudContent const * hud, u32 value);
-void ClearMapClockStatusHudUnkValue(MapClockStatusHudContent const * hud);
+void SetMapClockStatusHudToolIcon(MapClockStatusHudContent const * hud, u32 icon_id);
+void ClearMapClockStatusHudToolIcon(MapClockStatusHudContent const * hud);
 EXTERN_C_END
 
 

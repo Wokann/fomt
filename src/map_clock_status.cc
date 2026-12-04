@@ -14,11 +14,11 @@ static inline u8 const * GetMapClockStatusGlyph(u32 index)
 }
 
 inline MapClockStatusHudData::MapClockStatusHudData()
-    : unk_archive_000(gMapClockStatusHudSpriteArchive),
-      unk_archive_030(gCommonIndexedResourceArchive),
-      palette_dirty(1), unk_selector(0), unk_state_2D0(2),
-      unk_selector_dirty(1), unk_value_active(0), unk_state_314(2),
-      unk_value_dirty(1), unk_state_338(2), unk_358(1)
+    : weather_and_button_archive(gMapClockStatusHudSpriteArchive),
+      tool_icon_archive(gCommonIndexedResourceArchive),
+      palette_dirty(1), weather(0), weather_tiles(2),
+      weather_tiles_dirty(1), tool_icon_visible(0), tool_icon_tiles(2),
+      tool_icon_dirty(1), tool_button_tiles(2), tool_button_tiles_dirty(1)
 {
 #if defined(REGION_DE)
     u8 const * middle_glyph = GetMapClockStatusGlyph(29);
@@ -103,8 +103,8 @@ static inline u32 HudPaletteBank(ObjPaletteCollectionEntry & entry)
 static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
     i32 x, i32 y, u32 palette, HardwareSpriteBufferState * buffer, HardwareLinkedList * queue)
 {
-    if (HudHasHandle(tiles.state)) {
-        u32 tile = tiles.state.GetTileIndex();
+    if (HudHasHandle(tiles.tile_allocation)) {
+        u32 tile = tiles.tile_allocation.GetTileIndex();
         if (tiles.dirty && !tiles.upload.IsQueued()) {
             QueueHudCopy(tiles.upload, tiles.tiles,
                 reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 256, queue);
@@ -130,7 +130,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     u32 palette = HudPaletteBank(state->palette);
     if (state->palette_dirty && !state->palette_upload.IsQueued()) {
         QueueHudCopy(state->palette_upload,
-            state->unk_archive_000.GetGroupData(0).palettes.data,
+            state->weather_and_button_archive.GetGroupData(0).palettes.data,
             reinterpret_cast<void *>(OBJ_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
         state->palette_dirty = 0;
     }
@@ -141,13 +141,13 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     HardwareSpriteOamRecord base = {};
     base.mosaic = 1;
     base.size = 1;
-    if (HudHasHandle(state->unk_state_2D0)) {
-        u32 tile = state->unk_state_2D0.GetTileIndex();
-        if (state->unk_selector_dirty && !state->unk_dma_2D8.IsQueued()) {
-            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->unk_archive_000, state->unk_selector);
-            QueueHudCopy(state->unk_dma_2D8, group.tiles.data,
+    if (HudHasHandle(state->weather_tiles)) {
+        u32 tile = state->weather_tiles.GetTileIndex();
+        if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, state->weather);
+            QueueHudCopy(state->weather_tile_upload, group.tiles.data,
                 reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
-            state->unk_selector_dirty = 0;
+            state->weather_tiles_dirty = 0;
         }
         HardwareSpriteOamRecord sprite = base;
         sprite.y = draw_y;
@@ -156,36 +156,36 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         sprite.palette_bank = static_cast<u16>(palette);
         SubmitHudSprite(buffer, sprite);
     }
-    if (!HudHasHandle(state->unk_state_314) || !HudHasHandle(state->unk_pool_2F4)) return;
+    if (!HudHasHandle(state->tool_icon_tiles) || !HudHasHandle(state->tool_icon_palette)) return;
     HardwareSpriteOamRecord sprite = base;
     sprite.y = draw_y;
     sprite.x = draw_x + 88;
-    if (state->unk_value_active) {
-        u32 tile = state->unk_state_314.GetTileIndex();
-        u32 value_palette = HudPaletteBank(state->unk_pool_2F4);
-        if (state->unk_value_dirty) {
-            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->unk_archive_030, state->unk_value);
-            if (!state->unk_dma_31C.IsQueued()) {
-                QueueHudCopy(state->unk_dma_31C, group.tiles.data,
+    if (state->tool_icon_visible) {
+        u32 tile = state->tool_icon_tiles.GetTileIndex();
+        u32 tool_palette = HudPaletteBank(state->tool_icon_palette);
+        if (state->tool_icon_dirty) {
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->tool_icon_archive, state->tool_icon_id);
+            if (!state->tool_tile_upload.IsQueued()) {
+                QueueHudCopy(state->tool_tile_upload, group.tiles.data,
                     reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
             }
-            if (!state->unk_dma_2FC.IsQueued()) {
-                QueueHudCopy(state->unk_dma_2FC, group.palettes.data,
-                    reinterpret_cast<void *>(OBJ_PLTT + value_palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
+            if (!state->tool_palette_upload.IsQueued()) {
+                QueueHudCopy(state->tool_palette_upload, group.palettes.data,
+                    reinterpret_cast<void *>(OBJ_PLTT + tool_palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
             }
-            state->unk_value_dirty = 0;
+            state->tool_icon_dirty = 0;
         }
         sprite.tile_index = tile;
-        sprite.palette_bank = static_cast<u16>(value_palette);
+        sprite.palette_bank = static_cast<u16>(tool_palette);
         SubmitHudSprite(buffer, sprite);
     }
-    if (HudHasHandle(state->unk_state_338)) {
-        u32 tile = state->unk_state_338.GetTileIndex();
-        if (state->unk_358 && !state->unk_dma_340.IsQueued()) {
-            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->unk_archive_000, 5);
-            QueueHudCopy(state->unk_dma_340, group.tiles.data,
+    if (HudHasHandle(state->tool_button_tiles)) {
+        u32 tile = state->tool_button_tiles.GetTileIndex();
+        if (state->tool_button_tiles_dirty && !state->tool_button_upload.IsQueued()) {
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, 5);
+            QueueHudCopy(state->tool_button_upload, group.tiles.data,
                 reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
-            state->unk_358 = 0;
+            state->tool_button_tiles_dirty = 0;
         }
         HardwareSpriteOamRecord & record = sprite;
         record.tile_index = tile;
@@ -1448,55 +1448,55 @@ void SetMapClockStatusHudMinuteDigits(MapClockStatusHudContent const * hud, u32 
     state->time_tiles.dirty = 1;
 }
 
-void SetMapClockStatusHudUnkSelector(MapClockStatusHudContent const * hud, u32 value)
+void SetMapClockStatusHudWeather(MapClockStatusHudContent const * hud, u32 weather)
 {
     MapClockStatusHudData * state = hud->state;
-    u32 next = state->unk_selector;
-    switch (value) {
-    case 0: next = 0; break;
-    case 1: next = 1; break;
-    case 2: next = 2; break;
-    case 3: next = 3; break;
-    case 4: next = 4; break;
+    u32 next = state->weather;
+    switch (weather) {
+    case WEATHER_SUNNY:     next = WEATHER_SUNNY;     break;
+    case WEATHER_RAIN:      next = WEATHER_RAIN;      break;
+    case WEATHER_SNOW:      next = WEATHER_SNOW;      break;
+    case WEATHER_TYPHOON:   next = WEATHER_TYPHOON;   break;
+    case WEATHER_SNOWSTORM: next = WEATHER_SNOWSTORM; break;
     }
-    if (next != state->unk_selector) {
-        state->unk_selector = next;
-        state->unk_selector_dirty = 1;
+    if (next != state->weather) {
+        state->weather = next;
+        state->weather_tiles_dirty = 1;
     }
 }
 
-void SetMapClockStatusHudUnkValue(MapClockStatusHudContent const * hud, u32 value)
+void SetMapClockStatusHudToolIcon(MapClockStatusHudContent const * hud, u32 icon_id)
 {
     MapClockStatusHudData * state = hud->state;
-    if (state->unk_value_active == 0 || value != state->unk_value) {
-        state->unk_value_active = 1;
-        state->unk_value = value;
-        state->unk_value_dirty = 1;
+    if (state->tool_icon_visible == 0 || icon_id != state->tool_icon_id) {
+        state->tool_icon_visible = 1;
+        state->tool_icon_id = icon_id;
+        state->tool_icon_dirty = 1;
     }
 }
 
-void ClearMapClockStatusHudUnkValue(MapClockStatusHudContent const * hud)
+void ClearMapClockStatusHudToolIcon(MapClockStatusHudContent const * hud)
 {
     MapClockStatusHudData * state = hud->state;
-    if (state->unk_value_active != 0) {
-        state->unk_value_active = 0;
-        state->unk_value_dirty = 1;
+    if (state->tool_icon_visible != 0) {
+        state->tool_icon_visible = 0;
+        state->tool_icon_dirty = 1;
     }
 }
 
-void ClearMapClockStatusWidgetUnkValue(MapClockStatusHudWidget const * widget)
+void ClearMapClockStatusWidgetToolIcon(MapClockStatusHudWidget const * widget)
 {
-    ClearMapClockStatusHudUnkValue(&widget->content);
+    ClearMapClockStatusHudToolIcon(&widget->content);
 }
 
-void SetMapClockStatusWidgetUnkValue(MapClockStatusHudWidget const * widget, u32 value)
+void SetMapClockStatusWidgetToolIcon(MapClockStatusHudWidget const * widget, u32 icon_id)
 {
-    SetMapClockStatusHudUnkValue(&widget->content, value);
+    SetMapClockStatusHudToolIcon(&widget->content, icon_id);
 }
 
-void SetMapClockStatusWidgetUnkSelector(MapClockStatusHudWidget const * widget, u32 value)
+void SetMapClockStatusWidgetWeather(MapClockStatusHudWidget const * widget, u32 weather)
 {
-    SetMapClockStatusHudUnkSelector(&widget->content, value);
+    SetMapClockStatusHudWeather(&widget->content, weather);
 }
 
 void SetMapClockStatusWidgetMinuteDigits(MapClockStatusHudWidget const * widget, u32 value)

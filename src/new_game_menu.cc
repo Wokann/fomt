@@ -1,16 +1,16 @@
 #include "new_game_data.hh"
 #include FOMT_TEXT_INCLUDE(new_game_menu_1.cc)
 
-// Six native rows, each with a label and its two choices. JP shares the data
-// labels with the control row; overseas ROMs have distinct control text.
+// Six native rows, each with a label and its two choices. JP shares the numbered
+// choices with the control row; overseas ROMs have distinct control text.
 extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
     { gText_NewGameMenu_Diary, gText_NewGameMenu_Save, gText_NewGameMenu_Load },
-    { gText_NewGameMenu_Blank, gText_NewGameMenu_Data1, gText_NewGameMenu_Data2 },
+    { gText_NewGameMenu_Blank, gText_NewGameMenu_ChoiceNumber1, gText_NewGameMenu_ChoiceNumber2 },
     {
         gText_NewGameMenu_ControlSettings,
 #if defined(REGION_JP)
-        gText_NewGameMenu_Data1,
-        gText_NewGameMenu_Data2,
+        gText_NewGameMenu_ChoiceNumber1,
+        gText_NewGameMenu_ChoiceNumber2,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         gText_NewGameMenu_ControlOption1,
         gText_NewGameMenu_ControlOption2,

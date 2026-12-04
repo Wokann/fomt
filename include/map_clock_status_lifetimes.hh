@@ -13,11 +13,11 @@
 // The state entry owns eight OBJ tiles; the DMA link follows its dirty byte.
 struct MapClockStatusHudTileBuffer {
     u32 tiles[8][8];
-    ObjTileCollectionEntry state;
+    ObjTileCollectionEntry tile_allocation;
     u8 dirty;
     HardwareDmaCopyLink upload;
 
-    MapClockStatusHudTileBuffer() : state(3), dirty(1) {}
+    MapClockStatusHudTileBuffer() : tile_allocation(3), dirty(1) {}
     void SetTile(u32 (&tile)[8], u8 const * glyph)
     {
         memcpy(tile, glyph, 32);
@@ -30,29 +30,29 @@ struct MapClockStatusHudTileBuffer {
     }
 };
 
-// Full native 0x35C allocation; unresolved selector/value storage stays unk.
+// Weather, the equipped tool and its B button share the clock display.
 struct MapClockStatusHudData {
-    IndexedResourceArchive unk_archive_000;
-    IndexedResourceArchive unk_archive_030;
+    IndexedResourceArchive weather_and_button_archive;
+    IndexedResourceArchive tool_icon_archive;
     ObjPaletteCollectionEntry palette;
     HardwareDmaCopyLink palette_upload;
     u8 palette_dirty;
     MapClockStatusHudTileBuffer date_tiles;
     MapClockStatusHudTileBuffer time_tiles;
-    u8 unk_selector;
-    ObjTileCollectionEntry unk_state_2D0;
-    HardwareDmaCopyLink unk_dma_2D8;
-    u8 unk_selector_dirty;
-    u8 unk_value_active;
-    u16 unk_value;
-    ObjPaletteCollectionEntry unk_pool_2F4;
-    HardwareDmaCopyLink unk_dma_2FC;
-    ObjTileCollectionEntry unk_state_314;
-    HardwareDmaCopyLink unk_dma_31C;
-    u8 unk_value_dirty;
-    ObjTileCollectionEntry unk_state_338;
-    HardwareDmaCopyLink unk_dma_340;
-    u8 unk_358;
+    u8 weather;
+    ObjTileCollectionEntry weather_tiles;
+    HardwareDmaCopyLink weather_tile_upload;
+    u8 weather_tiles_dirty;
+    u8 tool_icon_visible;
+    u16 tool_icon_id;
+    ObjPaletteCollectionEntry tool_icon_palette;
+    HardwareDmaCopyLink tool_palette_upload;
+    ObjTileCollectionEntry tool_icon_tiles;
+    HardwareDmaCopyLink tool_tile_upload;
+    u8 tool_icon_dirty;
+    ObjTileCollectionEntry tool_button_tiles;
+    HardwareDmaCopyLink tool_button_upload;
+    u8 tool_button_tiles_dirty;
 
     ~MapClockStatusHudData();
 

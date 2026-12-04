@@ -10,10 +10,10 @@ extern char const gText_NewGameMenu_Load[] ALIGN(4) =
 extern char const gText_NewGameMenu_Blank[] ALIGN(4) =
     "";
 
-extern char const gText_NewGameMenu_Data1[] ALIGN(4) =
+extern char const gText_NewGameMenu_ChoiceNumber1[] ALIGN(4) =
     "Data 1";
 
-extern char const gText_NewGameMenu_Data2[] ALIGN(4) =
+extern char const gText_NewGameMenu_ChoiceNumber2[] ALIGN(4) =
     "Data 2";
 
 extern char const gText_NewGameMenu_ControlSettings[] ALIGN(4) =
