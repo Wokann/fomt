@@ -33,8 +33,8 @@ i32 GetShiftJisGlyphMapIndex(i32 character)
 }
 
 // Resolves an encoded character to its glyph and writes it to the renderer's
-// 16x16-tile scratch buffer. The return value is the display width in tiles.
-i32 DrawCharacterGlyph(void *destination, i32 character)
+// 16-by-16-pixel scratch buffer. The return value is the display width in tiles.
+i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
 {
     i32 glyph_width = 0;
     i32 glyph_index = -1;
@@ -92,7 +92,7 @@ i32 DrawCharacterGlyph(void *destination, i32 character)
 #elif defined(REGION_JP)
     if (character == 0x81CD) {
         u8 const *glyph = gFontSpecialGlyph81CD;
-        void *output = destination;
+        FontGlyphTiles *output = destination;
 
         DrawGlyph2Tile(glyph, output);
         return 2;
@@ -125,7 +125,7 @@ i32 DrawCharacterGlyph(void *destination, i32 character)
                 DrawGlyph1Tile(glyph, destination);
             }
         } else {
-            memset(destination, 0, 0x80);
+            memset(destination, 0, sizeof(*destination));
         }
     }
 
@@ -141,8 +141,8 @@ asm_unified(
     ".include \"asm/macro.inc\"\n"
     "arm_func_start DrawGlyph2Tile\n"
     "DrawGlyph2Tile:\n"
-    "    @ r0 is a 24-byte, 16-pixel-wide 1bpp glyph; r1 is the 16x16-tile\n"
-    "    @ scratch buffer. Each source row becomes 4bpp pixels plus its shadow.\n"
+    "    @ r0 points to a 24-byte 1bpp glyph; r1 points to four 4bpp tiles.\n"
+    "    @ Each source row becomes 4bpp pixels plus its shadow.\n"
     "    push {r4, r5, r6, r7, r8, r9, sl, lr}\n"
     "    sub sp, sp, #4\n"
     "    mov sl, r0\n"

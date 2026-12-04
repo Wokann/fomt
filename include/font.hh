@@ -7,15 +7,18 @@
 extern "C" {
 #endif
 
+// Four 4bpp tiles in upper-left, upper-right, lower-left, lower-right order.
+typedef u32 FontGlyphTiles[4][8];
+
 // These native glyph expanders run in ARM IWRAM. Thumb callers use the
 // compiler's normal interworking long call to their real entry points.
-void DrawGlyph2Tile(u8 const *glyph, void *destination) __attribute__((long_call));
-void DrawGlyph1Tile(u8 const *glyph, void *destination) __attribute__((long_call));
+void DrawGlyph2Tile(u8 const *glyph, FontGlyphTiles *destination) __attribute__((long_call));
+void DrawGlyph1Tile(u8 const *glyph, FontGlyphTiles *destination) __attribute__((long_call));
 
 // Converts one Shift-JIS two-byte code to the index used by the font's
 // double-width glyph map. Returns -1 for a code outside that map.
 i32 GetShiftJisGlyphMapIndex(i32 character);
-i32 DrawCharacterGlyph(void *destination, i32 character);
+i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character);
 
 // Native runtime literal retained until its original emission is recovered.
 

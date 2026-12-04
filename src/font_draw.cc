@@ -24,9 +24,8 @@ static inline void CopyFontTile(void *destination, u32 const (&source)[8])
 i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
     i32 character)
 {
-    // Native tile order: upper-left, upper-right, lower-left, lower-right.
-    u32 glyph[4][8];
-    u32 glyph_width = DrawCharacterGlyph(glyph, character);
+    FontGlyphTiles glyph;
+    u32 glyph_width = DrawCharacterGlyph(&glyph, character);
     if (glyph_width - 1 <= 1)
     {
         u32 const &column = static_cast<u32>(x) >> 3;
@@ -93,8 +92,8 @@ static inline void RecolorFontTile(uptr base, uptr byte_offset, u32 const (&tile
 i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
     i32 character, i32 background, i32 foreground)
 {
-    u32 glyph[4][8];
-    u32 glyph_width = DrawCharacterGlyph(glyph, character);
+    FontGlyphTiles glyph;
+    u32 glyph_width = DrawCharacterGlyph(&glyph, character);
     if (glyph_width - 1 <= 1)
     {
         u32 column = static_cast<u32>(x) >> 3;
