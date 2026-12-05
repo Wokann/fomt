@@ -194,13 +194,13 @@ struct FrisbeeCore : HardwareContext {
     u8 pause_flags;
     i16 countdown_frames;
     bool contest;
-    u8 unk_2325;
+    u8 round_throw_count;
     u8 daily_throw_count;
     u8 unk_2327;
     i16 round_phase;
     u8 unk_232A[2];
-    u16 unk_232C;
-    u8 unk_232E[2];
+    i16 dialogue_phase;
+    i16 dialogue_choice;
     u16 course_scroll_x;
     u8 unk_2332[2];
     u32 interface_sprite_tile_offsets[27];

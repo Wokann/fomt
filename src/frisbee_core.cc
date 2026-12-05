@@ -130,10 +130,10 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     visible_distance_flags = 7;
     distance_flash_mask = 0;
     distance_flash_timer = 0;
-    unk_2325 = 0;
+    round_throw_count = 0;
     daily_throw_count = save->dog.frisbee_throws_today;
     pause_flags = 0;
-    unk_232C = 2;
+    dialogue_phase = 2;
 }
 
 asm_unified(
