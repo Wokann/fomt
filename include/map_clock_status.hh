@@ -92,8 +92,7 @@ void SetMapClockStatusHudHour(MapClockStatusHudContent const * hud, u32 hour);
 void SetMapClockStatusHudColonVisible(MapClockStatusHudContent const * hud, u8 visible);
 // Copies both decimal tiles; rounding and range policy belong to callers.
 void SetMapClockStatusHudMinuteDigits(MapClockStatusHudContent const * hud, u32 value);
-// Values above 4 leave the selector unchanged. The visual meaning of
-// these five native states is not established; do not infer weather.
+// Weather values outside the five weather groups leave the displayed icon unchanged.
 void SetMapClockStatusHudWeather(MapClockStatusHudContent const * hud, u32 weather);
 // Compare the full input word before storing its low 16 bits.
 void SetMapClockStatusHudToolIcon(MapClockStatusHudContent const * hud, u32 icon_id);

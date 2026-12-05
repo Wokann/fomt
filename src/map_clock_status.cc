@@ -8,6 +8,11 @@
 
 #include <string.h>
 
+enum {
+    MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT = 4,
+    MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP = 5,
+};
+
 static inline u8 const * GetMapClockStatusGlyph(u32 index)
 {
     return gMapClockStatusGlyphTiles[index];
@@ -16,7 +21,7 @@ static inline u8 const * GetMapClockStatusGlyph(u32 index)
 inline MapClockStatusHudData::MapClockStatusHudData()
     : weather_and_button_archive(gMapClockStatusHudSpriteArchive),
       tool_icon_archive(gCommonIndexedResourceArchive),
-      palette_dirty(1), weather(0), weather_tiles(2),
+      palette_dirty(1), weather(WEATHER_SUNNY), weather_tiles(2),
       weather_tiles_dirty(1), tool_icon_visible(0), tool_icon_tiles(2),
       tool_icon_dirty(1), tool_button_tiles(2), tool_button_tiles_dirty(1)
 {
@@ -130,7 +135,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     u32 palette = HudPaletteBank(state->palette);
     if (state->palette_dirty && !state->palette_upload.IsQueued()) {
         QueueHudCopy(state->palette_upload,
-            state->weather_and_button_archive.GetGroupData(0).palettes.data,
+            state->weather_and_button_archive.GetGroupData(WEATHER_SUNNY).palettes.data,
             reinterpret_cast<void *>(OBJ_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
         state->palette_dirty = 0;
     }
@@ -146,7 +151,8 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, state->weather);
             QueueHudCopy(state->weather_tile_upload, group.tiles.data,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
+                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP),
+                MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->weather_tiles_dirty = 0;
         }
         HardwareSpriteOamRecord sprite = base;
@@ -182,9 +188,11 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     if (HudHasHandle(state->tool_button_tiles)) {
         u32 tile = state->tool_button_tiles.GetTileIndex();
         if (state->tool_button_tiles_dirty && !state->tool_button_upload.IsQueued()) {
-            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, 5);
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(
+                &state->weather_and_button_archive, MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP);
             QueueHudCopy(state->tool_button_upload, group.tiles.data,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
+                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP),
+                MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->tool_button_tiles_dirty = 0;
         }
         HardwareSpriteOamRecord & record = sprite;
