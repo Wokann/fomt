@@ -93,12 +93,12 @@ struct FestivalSelectionNameRow {
 
 struct FestivalSelectionSprite {
     FestivalSelectionSprite(IndexedResourceProvider * provider, u32 index)
-        : x(0), y(0), resource(provider, index, 256), parameters(), unk_34(0) {}
+        : x(0), y(0), resource(provider, index, 256), parameters(), visible(0) {}
     i16 x;
     i16 y;
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_34;
+    u8 visible;
 };
 
 // Up and down select one of three visible rows at these screen Y positions.
@@ -133,6 +133,35 @@ struct FestivalAnimalSelectionResult {
     i32 animal_index; // -1 means the selection was cancelled.
 };
 
+// The list stores the original coop or barn slot for each displayed animal.
+struct FestivalSelectionAnimalSlots {
+    FestivalSelectionAnimalSlots() : count(0) {}
+    u32 count;
+    u32 slots[16];
+};
+
+enum FestivalSelectionEligibility {
+    FESTIVAL_SELECTION_UNCHECKED,
+    FESTIVAL_SELECTION_ELIGIBLE,
+    FESTIVAL_SELECTION_TOO_YOUNG,
+    FESTIVAL_SELECTION_SICK,
+    FESTIVAL_SELECTION_PREGNANT,
+    FESTIVAL_SELECTION_SHEARED,
+};
+
+enum FestivalSelectionPhase {
+    FESTIVAL_SELECTION_BROWSE,
+    FESTIVAL_SELECTION_SHOW_ELIGIBILITY,
+    FESTIVAL_SELECTION_DISMISS_INELIGIBLE,
+    FESTIVAL_SELECTION_CONFIRM_ANIMAL,
+    FESTIVAL_SELECTION_ASK_TO_CANCEL,
+    FESTIVAL_SELECTION_CONFIRM_CANCEL,
+    FESTIVAL_SELECTION_DISMISS_RETRY,
+    FESTIVAL_SELECTION_FINISH_CANCELLED,
+    FESTIVAL_SELECTION_FINISH_ACCEPTED,
+    FESTIVAL_SELECTION_FADING_OUT,
+};
+
 struct FestivalSelectionRowPalette : ObjPaletteCollectionEntry {
     FestivalSelectionRowPalette() : ObjPaletteCollectionEntry(false) {}
 };
@@ -159,14 +188,14 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     MaryFestivalAnimalKind kind;
     FestivalAnimalSelectionResult result;
     FestivalSelectionScrollOwner scroll;
-    u16 unk_20;
-    IndexedResourceArchive archive;
+    i16 scroll_position;
+    IndexedResourceArchive arrow_archive;
     IndexedResourceArchive cursor_archive;
     FestivalSelectionSprite up_arrow;
     FestivalSelectionSprite down_arrow;
     FestivalSelectionCursor cursor;
     UiStateOwner ui;
-    u32 unk_138;
+    FestivalSelectionEligibility eligibility;
 #if defined(REGION_JP)
     NewGameTextTileBuffer<6> healthy_label;
     NewGameTextTileBuffer<6> unhappy_label;
@@ -191,17 +220,16 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     NewGameTextTileBuffer<12> name_tiles[16];
     FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> portrait_rows;
     FestivalSelectionRecords<FestivalSelectionNameRow, 16> name_rows;
-    u32 unk_4068_count;
-    u32 unk_406C[16];
-    u32 unk_40AC;
-    ObjTileCollectionEntry tiles_40B0;
-    ObjPaletteCollectionEntry palette_40B8;
-    ObjTileCollectionEntry tiles_40C0;
-    ObjPaletteCollectionEntry palette_40C8;
+    FestivalSelectionAnimalSlots animal_slots;
+    u32 selected_row;
+    ObjTileCollectionEntry cursor_tiles;
+    ObjPaletteCollectionEntry cursor_palette;
+    ObjTileCollectionEntry arrow_tiles;
+    ObjPaletteCollectionEntry arrow_palette;
     ObjTileCollectionEntry row_tiles[10];
     FestivalSelectionRowPalette row_palettes[10];
     HardwareMusicPlayerSlot music;
-    u32 unk_4174;
+    FestivalSelectionPhase phase;
 };
 
 

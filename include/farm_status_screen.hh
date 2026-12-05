@@ -278,7 +278,16 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
             ".LFarmStatusHarvestSpritesPage_draw_6: .word 0x00002164\n"
         );
     }
-    u8 unk_5B8[0x2164 - 0x5B8];
+#if defined(REGION_DE)
+    enum { DAYS_REMAINING_WIDTH = 6, WORK_ASSIGNMENT_WIDTH = 6 };
+#else
+    enum { DAYS_REMAINING_WIDTH = 4, WORK_ASSIGNMENT_WIDTH = 8 };
+#endif
+    NewGameTextTileBuffer<2> day_unit;
+    NewGameTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
+    NewGameTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
+    NewGameTextTileBuffer<12> not_assigned;
+    NewGameTextTileBuffer<12> name_tiles[7];
     FarmStatusEntries<FarmStatusMarkerRow, 21> markers;
 };
 
@@ -724,11 +733,26 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
         );
     }
 #endif
+    NewGameTextTileBuffer<2> day_and_gold_unit;
+    NewGameTextTileBuffer<2> plus_sign;
+    NewGameTextTileBuffer<2> minus_sign;
+    u8 unk_744[0x7C8 - 0x744];
 #if defined(REGION_JP)
-    u8 unk_5B8[0xDE8 - 0x5B8];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    u8 unk_5B8[0x1264 - 0x5B8];
+    enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
+#else
+    enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
+    NewGameTextTileBuffer<4> year;
 #endif
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> spring;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> summer;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> winter;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<4> month;
+    NewGameTextTileBuffer<4> year;
+#endif
+    NewGameTextTileBuffer<INCOME_LABEL_WIDTH> income;
+    NewGameTextTileBuffer<EXPENSE_LABEL_WIDTH> expenses;
     FarmStatusEntries<FarmStatusMarkerRow, 61> markers_1264;
     FarmStatusEntries<FarmStatusMarkerRow, 60> markers_1638;
 };
@@ -740,7 +764,9 @@ struct FarmStatusToolsPage : ScrollMenuPage {
         ScrollMenuPage::Draw();
         return 1;
     }
-    u8 unk_5B8[0x9C4 - 0x5B8];
+    NewGameTextTileBuffer<2> percent_sign;
+    NewGameTextTileBuffer<6> upgrade_status_label;
+    NewGameTextTileBuffer<8> upgrade_offer_label;
     IndexedResourceArchive archive;
 };
 

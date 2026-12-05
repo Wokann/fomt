@@ -7,12 +7,12 @@ extern u8 const gUiNavigationArrowArchive[];
 
 FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner next,
     GameStateSaveImage * image, MaryFestivalAnimalKind animal_kind)
-    : continuation(next), save(image), kind(animal_kind), result(), scroll(), unk_20(0),
-      archive(gUiNavigationArrowArchive), cursor_archive(gUiHandCursorArchive),
-      up_arrow(&archive, 0), down_arrow(&archive, 1), cursor(&cursor_archive),
+    : continuation(next), save(image), kind(animal_kind), result(), scroll(), scroll_position(0),
+      arrow_archive(gUiNavigationArrowArchive), cursor_archive(gUiHandCursorArchive),
+      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1), cursor(&cursor_archive),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection()),
-      unk_138(0), unk_4068_count(0), unk_40AC(0), tiles_40B0(1),
-      tiles_40C0(2), music(1), unk_4174(0)
+      eligibility(FESTIVAL_SELECTION_UNCHECKED), animal_slots(), selected_row(0),
+      cursor_tiles(1), arrow_tiles(2), music(1), phase(FESTIVAL_SELECTION_BROWSE)
 {
     switch (animal_kind) {
     default:
