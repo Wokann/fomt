@@ -64,6 +64,12 @@ struct PACKED GameDate
         Season value : 2;
 
         explicit SeasonValue(Season input) : value(input) {}
+        SeasonValue & operator+=(u32 seasons)
+        {
+            value = static_cast<Season>(static_cast<u32>(value) + seasons);
+            return *this;
+        }
+
         SeasonValue & operator-=(u32 seasons)
         {
             value = static_cast<Season>(static_cast<u32>(value) - seasons);
@@ -81,7 +87,45 @@ struct PACKED GameDate
 
     Season GetSeason() const { return season; }
     unsigned int GetDay() const { return day; }
-    bool operator==(GameDate const & other) const { return season == other.season && day == other.day; }
+    bool operator==(GameDate other) const { return season == other.season && day == other.day; }
+    GameDate & operator++()
+    {
+        u32 next_day = day;
+        if (++next_day == 30) {
+            SeasonValue next_season(GetSeason());
+            next_season.value = static_cast<Season>(next_season.value + 1);
+            season = next_season.value;
+            next_day = 0;
+        }
+        day = next_day;
+        return *this;
+    }
+    GameDate & operator+=(u32 days)
+    {
+        u32 remainder;
+        u32 seasons;
+        if (days < 30) {
+            remainder = days;
+            seasons = 0;
+        } else {
+            remainder = days % 30;
+            seasons = days / 30;
+        }
+        u32 next_day = GetDay() + remainder;
+        if (next_day > 29) {
+            ++seasons;
+            next_day -= 30;
+        }
+        SeasonValue next_season(GetSeason());
+        next_season += seasons;
+        season = next_season.value;
+        day = next_day;
+        return *this;
+    }
+    GameDate const operator+(u32 days) const
+    {
+        return GameDate(*this) += days;
+    }
     GameDate & operator-=(u32 days)
     {
         u32 remainder;

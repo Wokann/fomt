@@ -62,6 +62,9 @@ struct ALIGN(4) WeddingDate
 
     WeddingDate() : encoded_year(0), date(SEASON_SPRING, 0) {}
 
+    WeddingDate(EncodedGameYear const & stored_year, GameDate const & packed_date)
+        : encoded_year(stored_year.encoded), date(packed_date) {}
+
     u32 GetYear() const { return EncodedGameYear(encoded_year).GetYear(); }
 };
 
