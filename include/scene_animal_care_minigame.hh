@@ -9,6 +9,7 @@
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
 #include "new_game_ui.hh"
+#include "sprite_oam.h"
 
 struct HarvestSpriteAnimalCareSetup {
     HarvestSpriteAnimalCareSetup() : sprite_variant(2), experience(18) {}
@@ -103,7 +104,8 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareMinigameArchiveOwner archive_434;
     AnimalCareMinigameArchiveOwner archive_438;
     HardwareBlendOwner blend;
-    u8 unk_440[0x20];
+    HardwareSpriteOamEntry timer_sprite;
+    HardwareSpriteOamEntry result_sprites[3];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     AnimalCareMinigameResourceHandleOwner sprite_460_handle;
     AnimalCareMinigameSpriteParametersOwner sprite_460_parameters;
@@ -144,7 +146,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     HardwareSoundMainCommand sound_main;
     u32 phase;
     u32 animations_paused;
-    u32 unk_840;
+    u32 result_phase;
     i32 selection_index;      /* +0x844, indexes the husbandry selection values */
     AnimalCareChickenPhase chicken_phases[5];
     i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
@@ -171,9 +173,9 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 chicken_graphics_dirty[5];
     u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
     u8 feed_count_pending[5];
-    u8 unk_929;
-    u8 unk_92A;
-    u8 unk_92B;               /* +0x92B */
+    u8 animation_dirty;
+    u8 show_score_summary;
+    u8 show_result_sprite;
     bool succeeded;
     u8 unk_92D[0x930 - 0x92D];
     u32 sprite_variant;

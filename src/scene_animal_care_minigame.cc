@@ -5435,11 +5435,11 @@ void HarvestSpriteAnimalCareCore::ResetState()
     feed_slot_index = 2;
     phase = 0;
     animations_paused = 0;
-    unk_840 = 0;
+    result_phase = 0;
     feed_action_ready = 1;
-    unk_929 = 1;
-    unk_92A = 0;
-    unk_92B = 0;
+    animation_dirty = 1;
+    show_score_summary = 0;
+    show_result_sprite = 0;
     succeeded = 0;
 }
 
@@ -10824,14 +10824,14 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
                 UpdateAnimalCareFeedSlotIndex(core);
                 if (core->feed_slot_index != 5) {
                     core->selection_index = 0;
-                    core->unk_929 = 1;
+                    core->animation_dirty = 1;
                 }
             } else if ((held & DPAD_LEFT) && core->selection_index != 1) {
                 core->selection_index = 1;
-                core->unk_929 = 1;
+                core->animation_dirty = 1;
             } else if ((held & DPAD_RIGHT) && core->selection_index != 2) {
                 core->selection_index = 2;
-                core->unk_929 = 1;
+                core->animation_dirty = 1;
             }
         }
         break;
@@ -10841,17 +10841,17 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
         if (core->selection_index == 0) {
             if (held & DPAD_LEFT) {
                 core->selection_index = 1;
-                core->unk_929 = 1;
+                core->animation_dirty = 1;
             } else if (held & DPAD_RIGHT) {
                 core->selection_index = 2;
-                core->unk_929 = 1;
+                core->animation_dirty = 1;
             }
         }
         break;
     case 3:
         if (++core->feed_action_frames > 30) {
             core->selection_index = 0;
-            core->unk_929 = 1;
+            core->animation_dirty = 1;
             core->feed_action_frames = 0;
             if (held & A_BUTTON)
                 core->feed_action_ready = 0;
@@ -11243,7 +11243,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
 {
     UpdateAnimalCareFeedSlotIndex(core);
     core->selection_index = 3;
-    core->unk_929 = 1;
+    core->animation_dirty = 1;
     if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_IDLE) {
         if (core->chicken_phases[core->feed_slot_index] == ANIMAL_CARE_CHICKEN_WAITING) {
             core->chicken_phase_frames[core->feed_slot_index] = 0;
