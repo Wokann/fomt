@@ -10868,325 +10868,82 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
         ToggleAnimalCareAnimationPause(core);
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start UpdateAnimalCareChickenStates\n"
-    "UpdateAnimalCareChickenStates:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "adds r5, r0, #0\n"
-    "movs r7, #0\n"
-    ".Lanimal_care_21_000a:\n"
-    "ldr r1, .Lanimal_care_wait_interval_pending\n"
-    "adds r0, r5, r1\n"
-    "adds r6, r0, r7\n"
-    "ldrb r0, [r6]\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_21_0036\n"
-    "movs r4, #0xb4\n"
-    "bl rand\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "adds r1, r0, #0\n"
-    "muls r1, r4, r1\n"
-    "asrs r1, r1, #0x10\n"
-    "lsls r2, r7, #1\n"
-    "ldr r3, .Lanimal_care_wait_interval_table\n"
-    "adds r0, r5, r3\n"
-    "adds r0, r0, r2\n"
-    "movs r2, #0\n"
-    "adds r1, #0xb4\n"
-    "strh r1, [r0]\n"
-    "strb r2, [r6]\n"
-    ".Lanimal_care_21_0036:\n"
-    "lsls r0, r7, #2\n"
-    "ldr r4, .Lanimal_care_21_005c\n"
-    "adds r1, r5, r4\n"
-    "adds r1, r1, r0\n"
-    "ldr r1, [r1]\n"
-    "subs r1, #1\n"
-    "adds r4, r0, #0\n"
-    "cmp r1, #5\n"
-    "bls .Lanimal_care_21_004a\n"
-    "b .Lanimal_care_21_0270\n"
-    ".Lanimal_care_21_004a:\n"
-    "lsls r0, r1, #2\n"
-    "ldr r1, .Lanimal_care_21_0060\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_wait_interval_pending: .word 0x915\n"
-    ".Lanimal_care_wait_interval_table: .word 0x8e6\n"
-    ".Lanimal_care_21_005c: .word 0x848\n"
-    ".Lanimal_care_21_0060: .word .Lanimal_care_21_0064\n"
-    ".Lanimal_care_21_0064:\n"
-    ".word .Lanimal_care_21_018c\n"
-    ".word .Lanimal_care_21_021c\n"
-    ".word .Lanimal_care_21_007c\n"
-    ".word .Lanimal_care_21_00e8\n"
-    ".word .Lanimal_care_21_0270\n"
-    ".word .Lanimal_care_21_014c\n"
-    ".Lanimal_care_21_007c:\n"
-    "ldr r6, .Lanimal_care_21_00d0\n"
-    "adds r0, r5, r6\n"
-    "adds r1, r0, r7\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0x70\n"
-    "bls .Lanimal_care_21_008c\n"
-    "subs r0, #1\n"
-    "strb r0, [r1]\n"
-    ".Lanimal_care_21_008c:\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0x70\n"
-    "beq .Lanimal_care_21_0094\n"
-    "b .Lanimal_care_21_0270\n"
-    ".Lanimal_care_21_0094:\n"
-    "ldr r1, .Lanimal_care_21_00d4\n"
-    "adds r0, r5, r1\n"
-    "adds r0, r0, r4\n"
-    "movs r3, #1\n"
-    "str r3, [r0]\n"
-    "ldr r2, .Lanimal_care_21_00d8\n"
-    "adds r0, r5, r2\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #2\n"
-    "str r1, [r0]\n"
-    "ldr r4, .Lanimal_care_wait_interval_refresh\n"
-    "adds r0, r5, r4\n"
-    "adds r0, r0, r7\n"
-    "movs r2, #0\n"
-    "strb r3, [r0]\n"
-    "lsls r1, r7, #1\n"
-    "movs r6, #0x8f\n"
-    "lsls r6, r6, #4\n"
-    "adds r0, r5, r6\n"
-    "adds r0, r0, r1\n"
-    "strh r2, [r0]\n"
-    "ldr r1, .Lanimal_care_21_00e0\n"
-    "adds r0, r5, r1\n"
-    "adds r0, r0, r7\n"
-    "strb r3, [r0]\n"
-    "ldr r2, .Lanimal_care_21_00e4\n"
-    "adds r0, r5, r2\n"
-    "adds r0, r0, r7\n"
-    "strb r3, [r0]\n"
-    "b .Lanimal_care_21_0270\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_21_00d0: .word 0x8e1\n"
-    ".Lanimal_care_21_00d4: .word 0x848\n"
-    ".Lanimal_care_21_00d8: .word 0x85c\n"
-    ".Lanimal_care_wait_interval_refresh: .word 0x915\n"
-    ".Lanimal_care_21_00e0: .word 0x91a\n"
-    ".Lanimal_care_21_00e4: .word 0x91f\n"
-    ".Lanimal_care_21_00e8:\n"
-    "ldr r3, .Lanimal_care_21_0138\n"
-    "adds r1, r5, r3\n"
-    "adds r1, r1, r7\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0xa8\n"
-    "beq .Lanimal_care_21_00fe\n"
-    "b .Lanimal_care_21_0270\n"
-    ".Lanimal_care_21_00fe:\n"
-    "ldr r6, .Lanimal_care_21_013c\n"
-    "adds r0, r5, r6\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #5\n"
-    "str r1, [r0]\n"
-    "ldr r1, .Lanimal_care_21_0140\n"
-    "adds r0, r5, r1\n"
-    "adds r0, r0, r4\n"
-    "movs r2, #1\n"
-    "str r2, [r0]\n"
-    "adds r3, #0x2c\n"
-    "adds r1, r5, r3\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r4, .Lanimal_care_21_0144\n"
-    "adds r0, r5, r4\n"
-    "adds r0, r0, r7\n"
-    "strb r2, [r0]\n"
-    "adds r6, #0xd7\n"
-    "adds r0, r5, r6\n"
-    "adds r0, r0, r7\n"
-    "strb r2, [r0]\n"
-    "ldr r1, .Lanimal_care_21_0148\n"
-    "adds r0, r5, r1\n"
-    "movs r1, #0xc7\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lanimal_care_21_0270\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_21_0138: .word 0x8e1\n"
-    ".Lanimal_care_21_013c: .word 0x848\n"
-    ".Lanimal_care_21_0140: .word 0x85c\n"
-    ".Lanimal_care_21_0144: .word 0x91a\n"
-    ".Lanimal_care_21_0148: .word 0x814\n"
-    ".Lanimal_care_21_014c:\n"
-    "lsls r1, r7, #1\n"
-    "ldr r2, .Lanimal_care_21_0180\n"
-    "adds r0, r5, r2\n"
-    "adds r2, r0, r1\n"
-    "ldrh r1, [r2]\n"
-    "adds r1, #1\n"
-    "movs r3, #0\n"
-    "strh r1, [r2]\n"
-    "lsls r1, r1, #0x10\n"
-    "movs r0, #0x96\n"
-    "lsls r0, r0, #0x11\n"
-    "cmp r1, r0\n"
-    "beq .Lanimal_care_21_0168\n"
-    "b .Lanimal_care_21_0270\n"
-    ".Lanimal_care_21_0168:\n"
-    "strh r3, [r2]\n"
-    "ldr r3, .Lanimal_care_21_0184\n"
-    "adds r0, r5, r3\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #3\n"
-    "str r1, [r0]\n"
-    "ldr r4, .Lanimal_care_21_0188\n"
-    "adds r0, r5, r4\n"
-    "adds r0, r0, r7\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "b .Lanimal_care_21_0270\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_21_0180: .word 0x8fc\n"
-    ".Lanimal_care_21_0184: .word 0x848\n"
-    ".Lanimal_care_21_0188: .word 0x91a\n"
-    ".Lanimal_care_21_018c:\n"
-    "lsls r2, r7, #1\n"
-    "movs r6, #0x8f\n"
-    "lsls r6, r6, #4\n"
-    "adds r0, r5, r6\n"
-    "adds r3, r0, r2\n"
-    "ldrh r1, [r3]\n"
-    "adds r1, #1\n"
-    "movs r0, #0\n"
-    "mov ip, r0\n"
-    "movs r6, #0\n"
-    "mov r8, r6\n"
-    "strh r1, [r3]\n"
-    "ldr r6, .Lanimal_care_wait_interval_first_half\n"
-    "adds r0, r5, r6\n"
-    "adds r0, r0, r2\n"
-    "ldrh r0, [r0]\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "lsrs r0, r0, #1\n"
-    "cmp r1, r0\n"
-    "bne .Lanimal_care_21_01d8\n"
-    "mov r0, r8\n"
-    "strh r0, [r3]\n"
-    "ldr r1, .Lanimal_care_21_0208\n"
-    "adds r0, r5, r1\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #2\n"
-    "str r1, [r0]\n"
-    "movs r2, #0x87\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r5, r2\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "ldr r3, .Lanimal_care_21_020c\n"
-    "adds r0, r5, r3\n"
-    "adds r0, r0, r7\n"
-    "strb r1, [r0]\n"
-    ".Lanimal_care_21_01d8:\n"
-    "ldr r4, .Lanimal_care_feed_count_pending\n"
-    "adds r0, r5, r4\n"
-    "adds r2, r0, r7\n"
-    "ldrb r0, [r2]\n"
-    "cmp r0, #0\n"
-    "beq .Lanimal_care_21_0270\n"
-    "ldr r6, .Lanimal_care_feeds_counted\n"
-    "adds r0, r5, r6\n"
-    "ldrb r1, [r0]\n"
-    "adds r1, #1\n"
-    "strb r1, [r0]\n"
-    "mov r1, ip\n"
-    "strb r1, [r2]\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #5\n"
-    "bls .Lanimal_care_21_0270\n"
-    "ldr r2, .Lanimal_care_21_0218\n"
-    "adds r0, r5, r2\n"
-    "movs r1, #0xbc\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "b .Lanimal_care_21_0270\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_wait_interval_first_half: .word 0x8e6\n"
-    ".Lanimal_care_21_0208: .word 0x848\n"
-    ".Lanimal_care_21_020c: .word 0x91a\n"
-    ".Lanimal_care_feed_count_pending: .word 0x924\n"
-    ".Lanimal_care_feeds_counted: .word 0x90c\n"
-    ".Lanimal_care_21_0218: .word 0x81c\n"
-    ".Lanimal_care_21_021c:\n"
-    "lsls r2, r7, #1\n"
-    "movs r3, #0x8f\n"
-    "lsls r3, r3, #4\n"
-    "adds r0, r5, r3\n"
-    "adds r3, r0, r2\n"
-    "ldrh r1, [r3]\n"
-    "adds r1, #1\n"
-    "movs r6, #0\n"
-    "mov r8, r6\n"
-    "strh r1, [r3]\n"
-    "ldr r6, .Lanimal_care_wait_interval_second_half\n"
-    "adds r0, r5, r6\n"
-    "adds r0, r0, r2\n"
-    "ldrh r0, [r0]\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "lsrs r0, r0, #1\n"
-    "cmp r1, r0\n"
-    "bne .Lanimal_care_21_0270\n"
-    "mov r0, r8\n"
-    "strh r0, [r3]\n"
-    "ldr r1, .Lanimal_care_21_0288\n"
-    "adds r0, r5, r1\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #4\n"
-    "str r1, [r0]\n"
-    "movs r2, #0x87\n"
-    "lsls r2, r2, #4\n"
-    "adds r0, r5, r2\n"
-    "adds r0, r0, r4\n"
-    "movs r1, #2\n"
-    "str r1, [r0]\n"
-    "ldr r3, .Lanimal_care_21_028c\n"
-    "adds r0, r5, r3\n"
-    "adds r0, r0, r7\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "ldr r4, .Lanimal_care_21_0290\n"
-    "adds r0, r5, r4\n"
-    "movs r1, #0xa6\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".Lanimal_care_21_0270:\n"
-    "adds r7, #1\n"
-    "cmp r7, #4\n"
-    "bgt .Lanimal_care_21_0278\n"
-    "b .Lanimal_care_21_000a\n"
-    ".Lanimal_care_21_0278:\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lanimal_care_wait_interval_second_half: .word 0x8e6\n"
-    ".Lanimal_care_21_0288: .word 0x848\n"
-    ".Lanimal_care_21_028c: .word 0x91a\n"
-    ".Lanimal_care_21_0290: .word 0x814\n"
-    "\n"
-);
+extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core)
+{
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->wait_intervals)); ++index) {
+        if (core->needs_wait_interval[index]) {
+            i32 const minimum_wait = 180;
+            i32 interval_range = 180;
+            u16 sample = rand();
+            i32 scaled_wait = (sample * interval_range) >> 16;
+            i32 const byte_offset = index * sizeof(core->wait_intervals[0]);
+            u8 * timer_address = reinterpret_cast<u8 *>(&core->wait_intervals);
+            timer_address += byte_offset;
+            u16 & timer = *reinterpret_cast<u16 *>(timer_address);
+            bool request_pending = false;
+            timer = scaled_wait + minimum_wait;
+            core->needs_wait_interval[index] = request_pending;
+        }
+        switch (core->chicken_phases[index]) {
+        case ANIMAL_CARE_CHICKEN_ENTERING:
+            if (core->chicken_y[index] > 112)
+                --core->chicken_y[index];
+            if (core->chicken_y[index] == 112) {
+                core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_WAITING;
+                core->timers[index] = 2;
+                core->needs_wait_interval[index] = true;
+                core->chicken_phase_frames[index] = 0;
+                core->chicken_graphics_dirty[index] = 1;
+                core->phase_flags[index] = 1;
+            }
+            break;
+        case ANIMAL_CARE_CHICKEN_LEAVING:
+            ++core->chicken_y[index];
+            if (core->chicken_y[index] == 168) {
+                core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_OUTSIDE;
+                core->timers[index] = 1;
+                ++core->feeding_mistakes;
+                core->chicken_graphics_dirty[index] = 1;
+                core->phase_flags[index] = 1;
+                core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
+            }
+            break;
+        case ANIMAL_CARE_CHICKEN_REENTRY_DELAY:
+            ++core->chicken_reentry_frames[index];
+            if (core->chicken_reentry_frames[index] == 300) {
+                core->chicken_reentry_frames[index] = 0;
+                core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_ENTERING;
+                core->chicken_graphics_dirty[index] = 1;
+            }
+            break;
+        case ANIMAL_CARE_CHICKEN_WAITING:
+            ++core->chicken_phase_frames[index];
+            if (core->chicken_phase_frames[index] == (core->wait_intervals[index] >> 1)) {
+                core->chicken_phase_frames[index] = 0;
+                core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_HUNGRY;
+                core->feed_states[index] = ANIMAL_CARE_FEED_REQUESTED;
+                core->chicken_graphics_dirty[index] = 1;
+            }
+            if (core->feed_count_pending[index]) {
+                ++core->feeds_counted;
+                core->feed_count_pending[index] = 0;
+                if (core->feeds_counted > 5)
+                    core->music_players[4].Start(AUDIO_SFX_STAR_SPARKLE);
+            }
+            break;
+        case ANIMAL_CARE_CHICKEN_HUNGRY:
+            ++core->chicken_phase_frames[index];
+            if (core->chicken_phase_frames[index] == (core->wait_intervals[index] >> 1)) {
+                core->chicken_phase_frames[index] = 0;
+                core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_LEAVING;
+                core->feed_states[index] = ANIMAL_CARE_FEED_HIDDEN;
+                core->chicken_graphics_dirty[index] = 1;
+                core->music_players[2].Start(AUDIO_SEQUENCE_166);
+            }
+            break;
+        }
+    }
+}
 
 extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core)
 {
