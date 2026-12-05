@@ -38,7 +38,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       score_summary_decoration_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       harvesting_sprite_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      secondary_actor_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      actor_shadow_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       emotion_bubble_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       result_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       music_player_0(0), music_player_1(1), music_player_2(2), music_player_3(3),
@@ -129,7 +129,7 @@ EC void ResetHarvestingMinigameTiles(HarvestSpriteHarvestingCore * core)
     core->tiles.golden_swirl.Reset(5);
     core->tiles.emotion_bubble.Reset(2);
     core->tiles.harvesting_sprite.Reset(4);
-    core->tiles.secondary_actor.Reset(2);
+    core->tiles.actor_shadow.Reset(2);
     core->tiles.result_banner.Reset(6);
 }
 
@@ -240,19 +240,19 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->harvesting_sprite_parameters.value->priority = 1;
     core->harvesting_sprite_parameters.value->mosaic = 1;
 
-    core->secondary_actor_handle.Reset(new IndexedResourceHandle(core->actor_archive.value, 0, 256));
-    core->secondary_actor_parameters.Reset(new IndexedResourceSpriteParameters);
-    ResolveIndexedResourceHandle(core->secondary_actor_handle.value, ANIMATION_ID_2330);
-    IndexedResourceSpriteParameters * const secondary_actor_parameters = core->secondary_actor_parameters.value;
-    secondary_actor_parameters->tile_offset = core->tiles.secondary_actor.GetTileIndex();
-    core->secondary_actor_parameters.value->palette_offset = 8;
-    core->secondary_actor_parameters.value->priority = 1;
-    core->secondary_actor_parameters.value->mosaic = 1;
-    core->secondary_actor_group = core->secondary_actor_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->secondary_actor_group.tiles.GetData(),
-        core->tiles.secondary_actor.GetTileIndex(), 0, core->secondary_actor_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->secondary_actor_group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + 8 * PLTT_SIZE_4BPP), core->secondary_actor_group.palettes.GetByteCount());
+    core->actor_shadow_handle.Reset(new IndexedResourceHandle(core->actor_archive.value, 0, 256));
+    core->actor_shadow_parameters.Reset(new IndexedResourceSpriteParameters);
+    ResolveIndexedResourceHandle(core->actor_shadow_handle.value, ANIMATION_ID_2330);
+    IndexedResourceSpriteParameters * const actor_shadow_parameters = core->actor_shadow_parameters.value;
+    actor_shadow_parameters->tile_offset = core->tiles.actor_shadow.GetTileIndex();
+    core->actor_shadow_parameters.value->palette_offset = 8;
+    core->actor_shadow_parameters.value->priority = 1;
+    core->actor_shadow_parameters.value->mosaic = 1;
+    core->actor_shadow_group = core->actor_shadow_handle->GetGroupData();
+    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->actor_shadow_group.tiles.GetData(),
+        core->tiles.actor_shadow.GetTileIndex(), 0, core->actor_shadow_group.tiles.GetByteCount());
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->actor_shadow_group.palettes.GetData(),
+        reinterpret_cast<void *>(OBJ_PLTT + 8 * PLTT_SIZE_4BPP), core->actor_shadow_group.palettes.GetByteCount());
 }
 
 asm_unified(

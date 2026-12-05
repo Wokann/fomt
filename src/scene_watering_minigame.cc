@@ -687,7 +687,7 @@ EC void ResetWateringMinigameTiles(HarvestSpriteWateringCore * core)
     core->tiles.golden_swirl.Reset(5);
     core->tiles.emotion_bubble.Reset(2);
     core->tiles.player.Reset(3);
-    core->tiles.unk_48.Reset(2);
+    core->tiles.actor_shadow.Reset(2);
     core->tiles.result_banner.Reset(6);
     core->tiles.result_score.Reset(5);
     core->tiles.result_actor.Reset(3);

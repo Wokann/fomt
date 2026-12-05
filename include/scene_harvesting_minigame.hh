@@ -59,7 +59,7 @@ struct HarvestingMinigameTileHandles {
     ObjTileCollectionEntry golden_swirl;
     ObjTileCollectionEntry emotion_bubble;
     ObjTileCollectionEntry result_banner;
-    ObjTileCollectionEntry secondary_actor;
+    ObjTileCollectionEntry actor_shadow;
     ObjTileCollectionEntry harvesting_sprite;
 };
 
@@ -118,9 +118,9 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HarvestingMinigameHandleOwner harvesting_sprite_handle;
     HarvestingMinigameParametersOwner harvesting_sprite_parameters;
     IndexedResourceGroupResult harvesting_sprite_group;
-    HarvestingMinigameHandleOwner secondary_actor_handle;
-    HarvestingMinigameParametersOwner secondary_actor_parameters;
-    IndexedResourceGroupResult secondary_actor_group;
+    HarvestingMinigameHandleOwner actor_shadow_handle;
+    HarvestingMinigameParametersOwner actor_shadow_parameters;
+    IndexedResourceGroupResult actor_shadow_group;
     HarvestingMinigameHandleOwner emotion_bubble_handle;
     HarvestingMinigameParametersOwner emotion_bubble_parameters;
     IndexedResourceGroupResult emotion_bubble_group;

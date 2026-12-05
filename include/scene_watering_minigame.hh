@@ -55,7 +55,7 @@ struct WateringMinigameTileHandles {
     ObjTileCollectionEntry emotion_bubble;
     ObjTileCollectionEntry result_banner;
     ObjTileCollectionEntry player;
-    ObjTileCollectionEntry unk_48;
+    ObjTileCollectionEntry actor_shadow;
     ObjTileCollectionEntry result_score;
     ObjTileCollectionEntry result_actor;
 };
@@ -143,9 +143,9 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameHandleOwner sprite_5A0_handle;
     WateringMinigameParametersOwner sprite_5A0_parameters;
     IndexedResourceGroupResult sprite_5A0_group;
-    WateringMinigameHandleOwner sprite_5C8_handle;
-    WateringMinigameParametersOwner sprite_5C8_parameters;
-    IndexedResourceGroupResult sprite_5C8_group;
+    WateringMinigameHandleOwner actor_shadow_handle;
+    WateringMinigameParametersOwner actor_shadow_parameters;
+    IndexedResourceGroupResult actor_shadow_group;
     WateringMinigameHandleOwner sprite_5F0_handle;
     WateringMinigameParametersOwner sprite_5F0_parameters;
     IndexedResourceGroupResult sprite_5F0_group;
