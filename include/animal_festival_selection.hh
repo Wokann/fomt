@@ -92,6 +92,8 @@ struct FestivalSelectionNameRow {
 };
 
 struct FestivalSelectionSprite {
+    FestivalSelectionSprite(IndexedResourceProvider * provider, u32 index)
+        : x(0), y(0), resource(provider, index, 256), parameters(), unk_34(0) {}
     i16 x;
     i16 y;
     IndexedResourceHandle resource;
@@ -99,28 +101,45 @@ struct FestivalSelectionSprite {
     u8 unk_34;
 };
 
+// Up and down select one of three visible rows at these screen Y positions.
+struct FestivalSelectionCursorRow {
+    enum Position { TOP = 24, MIDDLE = 72, BOTTOM = 120 };
+    explicit FestivalSelectionCursorRow(Position initial) : position(initial) {}
+    i32 position;
+};
+
 struct FestivalSelectionCursor {
-    u16 unk_00;
-    u32 unk_04;
+    explicit FestivalSelectionCursor(IndexedResourceProvider * provider)
+        : x(12), row(FestivalSelectionCursorRow::TOP), resource(provider, 0, 256), parameters(), visible(1),
+          scroll_frames(0) {}
+    u16 x;
+    FestivalSelectionCursorRow row;
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_38;
+    u8 visible;
+    i32 scroll_frames;
 };
 
 struct FestivalSelectionScrollOwner {
+    FestivalSelectionScrollOwner() : value(nullptr) {}
     ScrollState * value;
     ~FestivalSelectionScrollOwner() { delete value; }
+};
+
+// The native selection keeps the requested kind even when no animal is chosen.
+struct FestivalAnimalSelectionResult {
+    FestivalAnimalSelectionResult() : kind(FESTIVAL_ANIMAL_CHICKEN), animal_index(-1) {}
+    MaryFestivalAnimalKind kind;
+    i32 animal_index; // -1 means the selection was cancelled.
+};
+
+struct FestivalSelectionRowPalette : ObjPaletteCollectionEntry {
+    FestivalSelectionRowPalette() : ObjPaletteCollectionEntry(false) {}
 };
 
 #pragma interface "animal_festival_selection.hh"
 
 struct FestivalAnimalSelectionCore;
-
-// The native selection keeps the requested kind even when no animal is chosen.
-struct FestivalAnimalSelectionResult {
-    MaryFestivalAnimalKind kind;
-    i32 animal_index; // -1 means the selection was cancelled.
-};
 
 struct FestivalAnimalSelectionScene : AScene {
     FestivalAnimalSelectionScene(SceneTransitionOwner next, GameStateSaveImage * image,
@@ -131,7 +150,6 @@ struct FestivalAnimalSelectionScene : AScene {
     SmartPtr<FestivalAnimalSelectionCore> core;
 };
 
-// Construction and Run still use their complete named native implementations.
 // Only constructed ranges and owned resources participate in destruction.
 struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalAnimalSelectionCore(SceneTransitionOwner next, GameStateSaveImage * image,
@@ -144,9 +162,9 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     u16 unk_20;
     IndexedResourceArchive archive;
     IndexedResourceArchive cursor_archive;
-    FestivalSelectionSprite sprites[2];
+    FestivalSelectionSprite up_arrow;
+    FestivalSelectionSprite down_arrow;
     FestivalSelectionCursor cursor;
-    u32 unk_130;
     UiStateOwner ui;
     u32 unk_138;
 #if defined(REGION_JP)
@@ -181,7 +199,7 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     ObjTileCollectionEntry tiles_40C0;
     ObjPaletteCollectionEntry palette_40C8;
     ObjTileCollectionEntry row_tiles[10];
-    ObjPaletteCollectionEntry row_palettes[10];
+    FestivalSelectionRowPalette row_palettes[10];
     HardwareMusicPlayerSlot music;
     u32 unk_4174;
 };
