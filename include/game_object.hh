@@ -65,11 +65,11 @@ struct GameObjectBase
     virtual i32 GetSpritePaletteBank(u32 index) = 0;
     virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) = 0;
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() = 0;
-    virtual IndexedResourceArchive * vfunc_5C() = 0;
-    virtual IndexedResourceArchive * vfunc_60() = 0;
-    virtual IndexedResourceArchive * vfunc_64() = 0;
-    virtual IndexedResourceArchive * vfunc_68() = 0; // actor-animation archive
-    virtual IndexedResourceArchive * vfunc_6C() = 0;
+    virtual IndexedResourceArchive * GetTelevisionProgramArchive() = 0;
+    virtual IndexedResourceArchive * GetFireplaceSpriteArchive() = 0;
+    virtual IndexedResourceArchive * GetObjectIconArchive() = 0;
+    virtual IndexedResourceArchive * GetActorAnimationArchive() = 0; // actor-animation archive
+    virtual IndexedResourceArchive * GetEmotionBubbleArchive() = 0;
     virtual IndexedResourceArchive * GetNewYearSunriseArchive() = 0;
     virtual IndexedResourceArchive * GetMoonViewingArchive() = 0;
     virtual IndexedResourceArchive * GetEventStarSparkleArchive() = 0;

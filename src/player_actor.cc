@@ -10268,7 +10268,7 @@ void PlayerActor::EatFood(Food const & food)
     if (controller != nullptr) {
         u16 icon_index = food.GetIconId();
         controller->held_actor_sprite.SetResource(
-            controller->entity->GetGameObject()->vfunc_64(), icon_index);
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
     }
     ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
     if (!food.IsDrink())
@@ -10296,7 +10296,7 @@ update_sprite:
     if (controller != nullptr)
     {
         controller->held_actor_sprite.SetResource(
-            controller->entity->GetGameObject()->vfunc_64(), resource_index);
+            controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
     }
 }
 
@@ -10312,7 +10312,7 @@ void PlayerActor::ShowSelectedToolGraphic()
         Farmer const * source = farmer;
         u16 icon_index = source->GetUpgradedTool(source->held_tool.GetTool()).GetIconId();
         controller->held_actor_sprite.SetResource(
-            controller->entity->GetGameObject()->vfunc_64(), icon_index);
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
     }
 }
 
@@ -10337,7 +10337,7 @@ void PlayerActor::RefreshHeldItemGraphic()
             PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
             if (IsHeldItemWrapped(&held))
                 controller->held_actor_sprite.SetResource(
-                    controller->entity->GetGameObject()->vfunc_64(), ICON_WRAPPED_GIFT);
+                    controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_WRAPPED_GIFT);
             else
             {
                 switch (held.GetKind())
@@ -10346,7 +10346,7 @@ void PlayerActor::RefreshHeldItemGraphic()
                 {
                     u16 icon_index = GetHeldFood(&held).GetIconId();
                     controller->held_actor_sprite.SetResource(
-                        controller->entity->GetGameObject()->vfunc_64(), icon_index);
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
                     break;
                 }
                 case HeldItem::KIND_ARTICLE:
@@ -10354,46 +10354,46 @@ void PlayerActor::RefreshHeldItemGraphic()
                     {
                         if (IsOnOverworld())
                             controller->held_actor_sprite.SetResource(
-                                controller->entity->GetGameObject()->vfunc_64(), ICON_ALEXANDRITE_OUTSIDE);
+                                controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_ALEXANDRITE_OUTSIDE);
                         else
                             controller->held_actor_sprite.SetResource(
-                                controller->entity->GetGameObject()->vfunc_64(), ICON_ALEXANDRITE_INSIDE);
+                                controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_ALEXANDRITE_INSIDE);
                     }
                     else
                     {
                         u16 icon_index = held.GetArticle().GetIconId();
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->vfunc_64(), icon_index);
+                            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
                     }
                     break;
                 case HeldItem::KIND_DOG:
                     if (save_image->dog.GetGrowthStage() == Dog::STAGE_0)
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->vfunc_68(), ANIMATION_ID_0986);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0986);
                     else
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->vfunc_68(), ANIMATION_ID_0884);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0884);
                     break;
                 case HeldItem::KIND_CHICKEN:
                 {
                     int slot = GetHeldChickenSlot(&held);
                     if (save_image->farm.coop.GetChicken(slot)->GetGrowthStage() == Chicken::STAGE_0)
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->vfunc_68(), ANIMATION_ID_1853);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_1853);
                     else
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->vfunc_68(), ANIMATION_CHICKEN_HELD);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_CHICKEN_HELD);
                     break;
                 }
                 case HeldItem::KIND_BASKET:
                     controller->held_actor_sprite.SetResource(
-                        controller->entity->GetGameObject()->vfunc_64(), ICON_BASKET);
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET);
                     break;
                 case HeldItem::KIND_ACTOR_GRAPHIC:
                 {
                     int icon_index = GetHeldActorGraphicIndex(&held);
                     controller->held_actor_sprite.SetResource(
-                        controller->entity->GetGameObject()->vfunc_64(), icon_index);
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
                     break;
                 }
                 }
@@ -10944,11 +10944,11 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
 PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
     : EntitySpriteController(player, 6, gPlayerSpritePaletteKinds, 3,
           ENTITY_AUX_RENDER_DEFAULT, 0, 1, true),
-      held_actor_sprite(player->game_object->vfunc_64(), 0, player->GetGameObject(), 2, 1, false),
+      held_actor_sprite(player->game_object->GetObjectIconArchive(), 0, player->GetGameObject(), 2, 1, false),
       footprints(), palette_refresh_requested(0)
 {
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
-        footprints.Push(PlayerSpriteSlot(player->game_object->vfunc_68(), GetGameWorld(*player)));
+        footprints.Push(PlayerSpriteSlot(player->game_object->GetActorAnimationArchive(), GetGameWorld(*player)));
     next_footprint = 0;
 }
 
@@ -11696,7 +11696,7 @@ void FarmingTutorialPlayer::ShowHoldingTool(MaryItemToolId tool_id)
     if (controller != 0) {
         Tool tool(tool_id);
         u16 index = tool.GetIconId();
-        controller->resource_sprite.SetResource(controller->entity->GetGameObject()->vfunc_64(), index);
+        controller->resource_sprite.SetResource(controller->entity->GetGameObject()->GetObjectIconArchive(), index);
         controller->resource_index = index;
     }
     action = 4;
@@ -11719,9 +11719,9 @@ void FarmingTutorialPlayer::BeginHoldingGraphic(u16 resource_index, bool alterna
         static_cast<FarmingTutorialPlayerSpriteController *>(unk_10.Get());
     if (controller != 0) {
         if (!alternate_archive)
-            controller->resource_sprite.SetResource(controller->entity->GetGameObject()->vfunc_64(), resource_index);
+            controller->resource_sprite.SetResource(controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
         else
-            controller->resource_sprite.SetResource(controller->entity->GetGameObject()->vfunc_68(), resource_index);
+            controller->resource_sprite.SetResource(controller->entity->GetGameObject()->GetActorAnimationArchive(), resource_index);
     }
     action = 3;
     switch (static_cast<i32>(GetFacing())) {
@@ -11760,7 +11760,7 @@ void FarmingTutorialPlayer::UseHeldItem()
 FarmingTutorialPlayerSpriteController::FarmingTutorialPlayerSpriteController(AActorEntity * entity)
     : EntitySpriteController(entity, 6, gFarmingTutorialPlayerSpritePaletteKinds,
           3, ENTITY_AUX_RENDER_DEFAULT, 0, 0, true),
-      resource_sprite(entity->game_object->vfunc_64(), 0, entity->GetGameObject(),
+      resource_sprite(entity->game_object->GetObjectIconArchive(), 0, entity->GetGameObject(),
           2, 1, false),
       resource_index(0xFFFF)
 {
@@ -12070,18 +12070,18 @@ extern "C" FarmingTutorialPlayer * CreateFarmingTutorialPlayer(FarmingTutorialWo
 
 void FarmingTutorialPlayerSpriteController::SetItemResourceAndIndex(u32 index)
 {
-    resource_sprite.SetResource(entity->GetGameObject()->vfunc_64(), index);
+    resource_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
     resource_index = index;
 }
 
 void FarmingTutorialPlayerSpriteController::SetActorResource(u32 index)
 {
-    resource_sprite.SetResource(entity->GetGameObject()->vfunc_68(), index);
+    resource_sprite.SetResource(entity->GetGameObject()->GetActorAnimationArchive(), index);
 }
 
 void FarmingTutorialPlayerSpriteController::SetItemResource(u32 index)
 {
-    resource_sprite.SetResource(entity->GetGameObject()->vfunc_64(), index);
+    resource_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
 }
 
 bool FarmingTutorialPlayer::IsActionActive() const
@@ -22803,12 +22803,12 @@ void PlayerSpriteController::RequestPaletteRefresh()
 
 void PlayerSpriteController::SetActorResource(u32 index)
 {
-    held_actor_sprite.SetResource(entity->GetGameObject()->vfunc_68(), index);
+    held_actor_sprite.SetResource(entity->GetGameObject()->GetActorAnimationArchive(), index);
 }
 
 void PlayerSpriteController::SetItemResource(u32 index)
 {
-    held_actor_sprite.SetResource(entity->GetGameObject()->vfunc_64(), index);
+    held_actor_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
 }
 
 AnimalActor * PlayerActor::GetSelectedAnimal() const

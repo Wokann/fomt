@@ -50,7 +50,7 @@ EntityVisualController * CoopEggEntity::CreateVisualController()
 
 CoopEggVisualController::CoopEggVisualController(CoopEggEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->vfunc_64(), 125, entity->GetGameObject(), 2, 10)
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), 125, entity->GetGameObject(), 2, 10)
 {
 }
 
@@ -180,7 +180,7 @@ Box ShippingBasketEntity::GetBox() const
 
 ShippingBasketVisualController::ShippingBasketVisualController(ShippingBasketEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->vfunc_64(), 53, entity->GetGameObject(), 2, 8),
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), 53, entity->GetGameObject(), 2, 8),
       bounce_countdown(0)
 {
 }
@@ -592,7 +592,7 @@ void DogBallEntity::StopBeingCarried()
 
 DogBallVisualController::DogBallVisualController(DogBallEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->vfunc_64(), entity->animation,
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), entity->animation,
           entity->GetGameObject(), 2, 7, false)
 {
 }

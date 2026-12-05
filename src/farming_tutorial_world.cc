@@ -1185,7 +1185,7 @@ u32 FarmingTutorialWorld::ShowItemLanding(Location const & location, u16 resourc
     MapTerrainView terrain = GetMapTerrain(location.map);
     bool on_land = !IsMapTerrainFootprintOnWater(terrain, location.x, location.y);
     Vec2 position(location.x, location.y);
-    return data.item_landing_graphic.Reset(vfunc_64(), resource_index, this, position, on_land);
+    return data.item_landing_graphic.Reset(GetObjectIconArchive(), resource_index, this, position, on_land);
 }
 
 void FarmingTutorialWorld::SpawnEffect(i32 x, i32 y, u32 kind)
@@ -1291,7 +1291,7 @@ void FarmingTutorialWorld::StartShipmentBoxDepositAnimation()
 
 extern "C" IndexedResourceArchive * func_080AD9DC(FarmingTutorialWorld * world)
 {
-    return &world->data.unk_FF0;
+    return &world->data.beach_house_sprite_archive;
 }
 
 IndexedResourceArchive * FarmingTutorialWorld::GetEventScrollingSpriteArchive()
@@ -1316,7 +1316,7 @@ IndexedResourceArchive * FarmingTutorialWorld::GetNewYearSunriseArchive()
 
 extern "C" IndexedResourceArchive * func_080ADA18(FarmingTutorialWorld * world)
 {
-    return &world->data.unk_F00;
+    return &world->data.map_sprite_archive;
 }
 
 extern "C" IndexedResourceArchive * func_080ADA24(FarmingTutorialWorld * world)
@@ -1329,27 +1329,27 @@ extern "C" IndexedResourceArchive * func_080ADA30(FarmingTutorialWorld * world)
     return &world->data.snow_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_6C()
+IndexedResourceArchive * FarmingTutorialWorld::GetEmotionBubbleArchive()
 {
-    return &data.unk_E70;
+    return &data.emotion_bubble_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_60()
+IndexedResourceArchive * FarmingTutorialWorld::GetFireplaceSpriteArchive()
 {
-    return &data.unk_E40;
+    return &data.fireplace_sprite_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_5C()
+IndexedResourceArchive * FarmingTutorialWorld::GetTelevisionProgramArchive()
 {
-    return &data.unk_E10;
+    return &data.television_program_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_64()
+IndexedResourceArchive * FarmingTutorialWorld::GetObjectIconArchive()
 {
-    return &data.unk_DE0;
+    return &data.object_icon_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_68()
+IndexedResourceArchive * FarmingTutorialWorld::GetActorAnimationArchive()
 {
     return &data.actor_archive;
 }

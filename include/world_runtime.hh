@@ -115,25 +115,25 @@ struct GameSceneWorldData {
     u32 unk_194;
     GameScenePaletteCache palette_cache;
     IndexedResourceArchive actor_archive;
-    IndexedResourceArchive unk_DE0;
-    IndexedResourceArchive unk_E10;
-    IndexedResourceArchive unk_E40;
-    IndexedResourceArchive unk_E70;
+    IndexedResourceArchive object_icon_archive;
+    IndexedResourceArchive television_program_archive;
+    IndexedResourceArchive fireplace_sprite_archive;
+    IndexedResourceArchive emotion_bubble_archive;
     IndexedResourceArchive snow_archive;
     IndexedResourceArchive rain_archive;
-    IndexedResourceArchive unk_F00;
+    IndexedResourceArchive map_sprite_archive;
     IndexedResourceArchive new_year_sunrise_archive;
     IndexedResourceArchive moon_viewing_archive;
     IndexedResourceArchive event_star_sparkle_archive;
     IndexedResourceArchive event_scrolling_sprite_archive;
-    IndexedResourceArchive unk_FF0;
+    IndexedResourceArchive beach_house_sprite_archive;
     SmartPtr<EntityAuxiliarySprites> entity_auxiliary_sprites;
     SmartPtr<WorldSpriteEffects> sprite_effects;
     WorldItemLandingGraphic item_landing_graphic;
 
     AEntity ** EntitiesEnd() { return entities + ARRAY_COUNT(entities); }
 
-    IndexedResourceArchive * GetMapSpriteArchive() { return &unk_F00; }
+    IndexedResourceArchive * GetMapSpriteArchive() { return &map_sprite_archive; }
 
     GameSceneWorldData(GameSceneWorldMapOwner source);
     ~GameSceneWorldData();

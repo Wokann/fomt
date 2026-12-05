@@ -13,7 +13,7 @@ EC GameSceneWorldInstanceOwner CreateGameWorld(GameStateSaveImage * save, GameSc
 
 EC IndexedResourceArchive * func_0801FBDC(GameSceneWorld & world)
 {
-    return &world.data.unk_FF0;
+    return &world.data.beach_house_sprite_archive;
 }
 
 IndexedResourceArchive * GameSceneWorld::GetEventScrollingSpriteArchive()
@@ -55,31 +55,31 @@ EC IndexedResourceArchive * func_0801FC30(GameSceneWorld & world)
     return &world.data.snow_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_6C()
+IndexedResourceArchive * GameSceneWorld::GetEmotionBubbleArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_E70;
+    return &world.data.emotion_bubble_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_60()
+IndexedResourceArchive * GameSceneWorld::GetFireplaceSpriteArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_E40;
+    return &world.data.fireplace_sprite_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_5C()
+IndexedResourceArchive * GameSceneWorld::GetTelevisionProgramArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_E10;
+    return &world.data.television_program_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_64()
+IndexedResourceArchive * GameSceneWorld::GetObjectIconArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_DE0;
+    return &world.data.object_icon_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_68()
+IndexedResourceArchive * GameSceneWorld::GetActorAnimationArchive()
 {
     GameSceneWorld & world = *this;
     return &world.data.actor_archive;

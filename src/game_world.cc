@@ -714,7 +714,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
                 Vec2 position(location.x, location.y);
-                data.item_landing_graphic.Reset(vfunc_64(), 0x1A9, this, position);
+                data.item_landing_graphic.Reset(GetObjectIconArchive(), 0x1A9, this, position);
             } else {
                 QueueScript(GameSceneScriptRequest(
                     EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
@@ -7904,7 +7904,7 @@ void GameSceneWorld::SpawnPendingFarmMoles()
         if (entry.State() == 2) {
             entry.state = 1;
             entry.phase = 0;
-            entry.sprite = new GameSceneIndexedSprite(vfunc_68(),
+            entry.sprite = new GameSceneIndexedSprite(GetActorAnimationArchive(),
                 ANIMATION_ID_2159, this, 3, 26, false);
             created = true;
         }
@@ -7955,7 +7955,7 @@ void GameSceneWorld::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
     record.location.y = y;
     record.layer = layer;
     record.icon_id = icon_id;
-    event_icon_sprites[slot] = new GameSceneGroupSprite(vfunc_64(), icon_id, this, 2, 0x1B);
+    event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id, this, 2, 0x1B);
 }
 
 void GameSceneWorld::RemoveEventIcon(MaryEventIconSlot slot)
@@ -8700,12 +8700,12 @@ EC void UpdateWorldBackgroundAudio(GameSceneWorld & world)
 void GameSceneWorld::SetTelevisionProgram(MaryTelevisionProgramId index)
 {
     GameSceneWorld & world = *this;
-    GameSceneIndexedSprite * sprite = world.unk_1058.Get();
+    GameSceneIndexedSprite * sprite = world.television_sprite.Get();
     if (sprite != nullptr) {
         sprite->SetAnimation(index);
     } else {
-        world.unk_1058 = new GameSceneIndexedSprite(
-            reinterpret_cast<IndexedResourceProvider *>(world.vfunc_5C()),
+        world.television_sprite = new GameSceneIndexedSprite(
+            reinterpret_cast<IndexedResourceProvider *>(world.GetTelevisionProgramArchive()),
             index, &world, 3, 0x1B, true);
     }
 }
@@ -8713,7 +8713,7 @@ void GameSceneWorld::SetTelevisionProgram(MaryTelevisionProgramId index)
 void GameSceneWorld::EndTelevisionProgram()
 {
     GameSceneWorld & world = *this;
-    world.unk_1058 = nullptr;
+    world.television_sprite = nullptr;
 }
 
 void GameSceneWorld::vfunc_114()
@@ -10815,7 +10815,7 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
     default:
         return;
     }
-    world.fireplace_sprite = new GameSceneIndexedSprite(world.vfunc_60(), animation,
+    world.fireplace_sprite = new GameSceneIndexedSprite(world.GetFireplaceSpriteArchive(), animation,
         &world, 2, 0x1B, false);
 }
 
@@ -10824,19 +10824,19 @@ void RefreshWorldBeachHouseSprite(GameSceneWorld & world)
     if (world.vfunc_14() == MAP_BEACH_HOUSE) {
         u32 hour = world.save->clock.calendar.time.clock_hour;
         if (hour <= 3) {
-            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.unk_FF0, 3,
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
                 &world, 5, 0x1B, false);
         } else if (hour <= 8) {
-            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.unk_FF0, 0,
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 0,
                 &world, 5, 0x1B, false);
         } else if (hour <= 15) {
-            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.unk_FF0, 1,
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 1,
                 &world, 5, 0x1B, false);
         } else if (hour <= 18) {
-            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.unk_FF0, 2,
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 2,
                 &world, 5, 0x1B, false);
         } else {
-            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.unk_FF0, 3,
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
                 &world, 5, 0x1B, false);
         }
     } else {
@@ -10860,10 +10860,10 @@ void RefreshWorldVase(GameSceneWorld & world)
             u16 icon_id = article.GetIconId();
             GameSceneGroupSprite * sprite = world.vase_sprite.Get();
             if (sprite != nullptr) {
-                sprite->group = ReadWorldVaseResourceGroup(world.vfunc_64(), icon_id);
+                sprite->group = ReadWorldVaseResourceGroup(world.GetObjectIconArchive(), icon_id);
                 sprite->upload_pending = 1;
             } else {
-                world.vase_sprite = new GameSceneGroupSprite(world.vfunc_64(), icon_id,
+                world.vase_sprite = new GameSceneGroupSprite(world.GetObjectIconArchive(), icon_id,
                     &world, 2, 0x1B);
             }
         }
@@ -10890,7 +10890,7 @@ void GameSceneWorld::LightFireplaceAtLocation(MaryMapId map)
     }
     if (vfunc_14() == map) {
         unk_1060 = 1;
-        fireplace_sprite = new GameSceneIndexedSprite(vfunc_60(), 2, this,
+        fireplace_sprite = new GameSceneIndexedSprite(GetFireplaceSpriteArchive(), 2, this,
             2, 0x1B, false);
     }
 }

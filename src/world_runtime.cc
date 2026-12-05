@@ -12,18 +12,18 @@ inline WorldItemLandingGraphic::WorldItemLandingGraphic()
 
 GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
     : map(source), unk_194(0), actor_archive(gActorIndexedResourceArchive),
-      unk_DE0(gCommonIndexedResourceArchive),
-      unk_E10(gWorldTelevisionProgramArchive),
-      unk_E40(gWorldFireplaceSpriteArchive),
-      unk_E70(gCharacterEmotionBubbleArchive),
+      object_icon_archive(gCommonIndexedResourceArchive),
+      television_program_archive(gWorldTelevisionProgramArchive),
+      fireplace_sprite_archive(gWorldFireplaceSpriteArchive),
+      emotion_bubble_archive(gCharacterEmotionBubbleArchive),
       snow_archive(gWorldSnowSpriteArchive),
       rain_archive(gWorldRainSpriteArchive),
-      unk_F00(gWorldMapSpriteArchive),
+      map_sprite_archive(gWorldMapSpriteArchive),
       new_year_sunrise_archive(gNewYearSunriseSpriteArchive),
       moon_viewing_archive(gMoonViewingSpriteArchive),
       event_star_sparkle_archive(gEventStarSparkleSpriteArchive),
       event_scrolling_sprite_archive(gEventScrollingSpriteArchive),
-      unk_FF0(gWorldBeachHouseSpriteArchive)
+      beach_house_sprite_archive(gWorldBeachHouseSpriteArchive)
 {
     std::fill(entities, EntitiesEnd(), static_cast<AEntity *>(nullptr));
 }

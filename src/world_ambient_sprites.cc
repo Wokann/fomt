@@ -9,9 +9,9 @@
 WorldAmbientSprite::WorldAmbientSprite(GameObject * world, u32 animation,
     u32 draw_shadow)
     : world(world), animation(animation),
-      sprite(world->vfunc_68(), animation, world, 3, 27, false),
+      sprite(world->GetActorAnimationArchive(), animation, world, 3, 27, false),
       shadow(draw_shadow == 1
-          ? new GameSceneGroupSprite(world->vfunc_68(), 0x91A, world, 2, 15)
+          ? new GameSceneGroupSprite(world->GetActorAnimationArchive(), 0x91A, world, 2, 15)
           : nullptr)
 {
 }

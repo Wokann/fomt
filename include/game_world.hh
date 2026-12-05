@@ -119,11 +119,11 @@ struct GameSceneWorld : GameObject {
     // The final byte is retained by the resource; its role remains unknown.
     virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) asm("SetWorldSpritePaletteColors");
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() asm("GetWorldEntityAuxiliarySprites");
-    virtual IndexedResourceArchive * vfunc_5C() asm("func_0801FC54");
-    virtual IndexedResourceArchive * vfunc_60() asm("func_0801FC48");
-    virtual IndexedResourceArchive * vfunc_64() asm("func_0801FC60");
-    virtual IndexedResourceArchive * vfunc_68() asm("GetWorldActorAnimationArchive");
-    virtual IndexedResourceArchive * vfunc_6C() asm("func_0801FC3C");
+    virtual IndexedResourceArchive * GetTelevisionProgramArchive() asm("GetWorldTelevisionProgramArchive");
+    virtual IndexedResourceArchive * GetFireplaceSpriteArchive() asm("GetWorldFireplaceSpriteArchive");
+    virtual IndexedResourceArchive * GetObjectIconArchive() asm("GetWorldObjectIconArchive");
+    virtual IndexedResourceArchive * GetActorAnimationArchive() asm("GetWorldActorAnimationArchive");
+    virtual IndexedResourceArchive * GetEmotionBubbleArchive() asm("GetWorldEmotionBubbleArchive");
     virtual IndexedResourceArchive * GetNewYearSunriseArchive();
     virtual IndexedResourceArchive * GetMoonViewingArchive();
     virtual IndexedResourceArchive * GetEventStarSparkleArchive();
@@ -202,7 +202,7 @@ struct GameSceneWorld : GameObject {
     u8 unk_104D[3];
     FieldRenderTileAttributes * farm_tile_attributes;
     GameScene * scene;
-    SmartPtr<GameSceneIndexedSprite> unk_1058;
+    SmartPtr<GameSceneIndexedSprite> television_sprite;
     SmartPtr<GameSceneIndexedSprite> fireplace_sprite;
     u8 unk_1060;
     u8 unk_1061[3];
