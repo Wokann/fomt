@@ -46,18 +46,18 @@ struct WateringMinigameArchiveOwner {
 struct WateringMinigameTileHandles {
     WateringMinigameTileHandles();
     ~WateringMinigameTileHandles();
-    ObjTileCollectionEntry unk_00;
-    ObjTileCollectionEntry unk_08;
-    ObjTileCollectionEntry unk_10;
-    ObjTileCollectionEntry unk_18;
-    ObjTileCollectionEntry unk_20;
-    ObjTileCollectionEntry unk_28;
-    ObjTileCollectionEntry unk_30;
-    ObjTileCollectionEntry unk_38;
-    ObjTileCollectionEntry unk_40;
+    ObjTileCollectionEntry timer;
+    ObjTileCollectionEntry round_banner;
+    ObjTileCollectionEntry cell_effect;
+    ObjTileCollectionEntry seedlings;
+    ObjTileCollectionEntry soil;
+    ObjTileCollectionEntry golden_swirl;
+    ObjTileCollectionEntry emotion_bubble;
+    ObjTileCollectionEntry result_banner;
+    ObjTileCollectionEntry player;
     ObjTileCollectionEntry unk_48;
-    ObjTileCollectionEntry unk_50;
-    ObjTileCollectionEntry unk_58;
+    ObjTileCollectionEntry result_score;
+    ObjTileCollectionEntry result_actor;
 };
 
 #pragma interface "scene_watering_minigame.hh"
@@ -215,8 +215,8 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 miss_frame;
     u8 seconds_remaining;
     u8 target_score;
-    u8 unk_97D;
-    u8 unk_97E;
+    u8 cell_effect_x;
+    u8 cell_effect_y;
     u8 watered_count;
     u32 sprite_variant;
     u32 instruction_portrait_index;

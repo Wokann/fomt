@@ -679,18 +679,18 @@ void HarvestSpriteWateringCore::PrepareDisplay()
 
 EC void ResetWateringMinigameTiles(HarvestSpriteWateringCore * core)
 {
-    core->tiles.unk_00.Reset(3);
-    core->tiles.unk_08.Reset(6);
-    core->tiles.unk_10.Reset(3);
-    core->tiles.unk_18.Reset(2);
-    core->tiles.unk_20.Reset(2);
-    core->tiles.unk_28.Reset(5);
-    core->tiles.unk_30.Reset(2);
-    core->tiles.unk_40.Reset(3);
+    core->tiles.timer.Reset(3);
+    core->tiles.round_banner.Reset(6);
+    core->tiles.cell_effect.Reset(3);
+    core->tiles.seedlings.Reset(2);
+    core->tiles.soil.Reset(2);
+    core->tiles.golden_swirl.Reset(5);
+    core->tiles.emotion_bubble.Reset(2);
+    core->tiles.player.Reset(3);
     core->tiles.unk_48.Reset(2);
-    core->tiles.unk_38.Reset(6);
-    core->tiles.unk_50.Reset(5);
-    core->tiles.unk_58.Reset(3);
+    core->tiles.result_banner.Reset(6);
+    core->tiles.result_score.Reset(5);
+    core->tiles.result_actor.Reset(3);
 }
 
 
@@ -6177,7 +6177,7 @@ extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 fr
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
-            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.unk_00.GetTileIndex() * TILE_SIZE_4BPP),
+            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
             core->watered_count = 0;
@@ -6242,8 +6242,8 @@ void HarvestSpriteWateringCore::ResetState()
     cell_offset_y = 0;
     cell_offset_x = 0;
     seconds_remaining = 25;
-    unk_97E = 0;
-    unk_97D = 0;
+    cell_effect_y = 0;
+    cell_effect_x = 0;
     watered_count = 0;
 }
 
