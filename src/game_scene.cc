@@ -700,16 +700,16 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
     if (fade_out != 0) {
         EndHardwareBlend(current->screen_blend.value, step, mode, mosaic);
         current->script_state = 0x12;
-        current->unk_E8 = 0;
-        current->unk_E9 = mode == 2;
+        current->world_display_hidden = 0;
+        current->fade_uses_black = mode == 2;
     } else {
         // The third callable uses this same path but suppresses the hook.
         if (call_scene_hook != 0)
             current->game_object.value->RefreshMapTimeOfDayPalette();
         BeginHardwareBlend(current->screen_blend.value, step, mode, mosaic);
         current->script_state = 0x13;
-        current->unk_E8 = fade_out;
-        current->unk_E9 = mode == 2;
+        current->world_display_hidden = fade_out;
+        current->fade_uses_black = mode == 2;
         // Keep native halfword writes: these are the DISPCNT and BLDCNT
         // shadows, not an unrelated scene flag word or a 32-bit update.
         WriteHardwareDisplayHalfword(current->display.control.dispcnt,

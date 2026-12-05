@@ -204,8 +204,8 @@ struct GameSceneState {
     u16 wait_frames;
     u16 unk_E2;
     AActorEntity * waiting_entity;
-    u8 unk_E8;
-    u8 unk_E9;
+    u8 world_display_hidden;
+    u8 fade_uses_black;
     u8 screen_flash_active;
     u16 screen_flash_color;
     u8 screen_flash_strength;
@@ -221,7 +221,7 @@ inline GameSceneState::GameSceneState(GameScene * owner, GameStateSaveImage * im
       game_object(nullptr), text_variables(nullptr), bgm_player(0), music_player_1(1),
       music_player_2(2), music_player_3(3), music_player_4(4)
 {
-    unk_E8 = 0;
+    world_display_hidden = 0;
     screen_flash_active = 0;
     memorial_text = nullptr;
 }
