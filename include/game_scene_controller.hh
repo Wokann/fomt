@@ -63,7 +63,7 @@ struct GameSceneScriptController : AScene {
     ScriptEngine script_engine;
     u8 unk_364;
     u8 unk_365[3];
-    u32 unk_368;
+    u32 cooking_festival_player_dish_id;
     GameScenePreservedPlayerLocation preserved_player_location;
     GameSceneScriptQueues queues;
     GameSceneEventIconRecord event_icon_records[6];
@@ -79,7 +79,7 @@ GameSceneControllerActorRecord * GetSceneActorRecords(void);
 GameSceneEventIconRecord * GetSceneEventIconRecords(void);
 GameSceneScriptQueue<2> * GetSceneScriptQueue0(void);
 GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void);
-u8 * func_08010138(void);
+u32 * GetCookingFestivalPlayerDishIdAddress(void);
 u32 func_08010148(void);
 ScriptEngine * GetSceneScriptEngine(void);
 

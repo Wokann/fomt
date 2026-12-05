@@ -54,9 +54,9 @@ GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void)
     return &controller->preserved_player_location;
 }
 
-u8 * func_08010138(void)
+u32 * GetCookingFestivalPlayerDishIdAddress(void)
 {
-    return reinterpret_cast<u8 *>(&gCurrentGameSceneScriptController->unk_368);
+    return &gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
 }
 
 u32 func_08010148(void)

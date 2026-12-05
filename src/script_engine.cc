@@ -12612,7 +12612,7 @@ int ScriptEngine::VarGet(u32 variable_id)
         return 0;
     }
     case VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID:
-        return gCurrentGameSceneScriptController->unk_368;
+        return gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
     case VAR_KAREN_BLACK_HEART_EVENT_STATE:
         return GetScriptRomanceEventProgress(engine, VAR_KAREN_BLACK_HEART_EVENT_STATE, CHARACTER_KAREN, 1, false);
     case VAR_KAREN_PURPLE_HEART_EVENT_STATE:
