@@ -2,6 +2,7 @@
 #define GAME_MENU_PANELS_HH
 
 #include "prelude.h"
+#include <stddef.h>
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
 #include "resource_handle.hh"
@@ -42,6 +43,7 @@ enum GameMenuItemIconId {
 // A menu icon borrows its archive data. The first word is the quantity
 // displayed as a decimal number when it exceeds one.
 struct GameMenuItemIcon {
+    GameMenuItemIcon() asm("InitializeMenuItemIcon");
     inline IndexedResourceTileUnit const * GetTiles() const;
     inline IndexedResourcePaletteBank const * GetPalette() const;
     u32 quantity;
@@ -58,14 +60,18 @@ static inline bool IsMenuItemIconEmpty(GameMenuItemIcon const * icon)
 // Retain their counted lifetime instead of interpreting unused slots as items.
 #pragma interface "game_menu.hh"
 struct GameMenuIconList {
-    GameMenuItemIcon & operator[](u32 index) { return items[index]; }
+    inline GameMenuIconList(u32 const & size, GameMenuItemIcon const & value);
+    GameMenuItemIcon * Begin() { return reinterpret_cast<GameMenuItemIcon *>(storage); }
+    GameMenuItemIcon & operator[](u32 index) { return *reinterpret_cast<GameMenuItemIcon *>(&storage[index]); }
 
     u32 count;
-    GameMenuItemIcon items[8];
+    struct Slot { u32 words[sizeof(GameMenuItemIcon) / sizeof(u32)]; };
+    Slot storage[8];
     ~GameMenuIconList()
     {
-        GameMenuItemIcon * last = items + count;
-        GameMenuItemIcon * item = items;
+        GameMenuItemIcon * last = reinterpret_cast<GameMenuItemIcon *>(
+            reinterpret_cast<u8 *>(this) + (offsetof(GameMenuIconList, storage) + count * sizeof(Slot)));
+        GameMenuItemIcon * item = Begin();
         while (item != last) {
             item->~GameMenuItemIcon();
             ++item;
@@ -73,6 +79,7 @@ struct GameMenuIconList {
     }
 };
 
+// Common field offsets for the two concrete panels when accessed through GameMenuPanel.
 struct GameMenuPanelState {
     GameMenuIconList icons;
     HardwareDmaQueue * dma_queue;
@@ -101,7 +108,16 @@ struct GameMenuTilemapPanel : GameMenuPanel {
     void SetCellQuantity(u32 index, u32 quantity) asm("SetMenuGridCellQuantity");
     void ClearHeaderIcon() asm("ClearMenuGridHeaderIcon");
     void SetHeaderQuantity(u32 quantity) asm("SetMenuGridHeaderQuantity");
-    GameMenuPanelState state;
+    GameMenuIconList icons;
+    HardwareDmaQueue * dma_queue;
+    u8 show_header;
+    GameMenuItemIcon header_icon;
+    FixedStr<8> heading;
+    u32 item_count;
+};
+
+struct GameMenuSpritePaletteSlot : ObjPaletteCollectionEntry {
+    inline GameMenuSpritePaletteSlot();
 };
 
 struct GameMenuSpritePanel : GameMenuPanel {
@@ -120,11 +136,16 @@ struct GameMenuSpritePanel : GameMenuPanel {
     void SetHeaderIcon(IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity) asm("SetSpriteMenuHeaderIconFromData");
     void ClearHeaderIcon() asm("ClearSpriteMenuHeaderIcon");
-    GameMenuPanelState state;
+    GameMenuIconList icons;
+    HardwareDmaQueue * dma_queue;
+    u8 show_header;
+    GameMenuItemIcon header_icon;
+    FixedStr<8> heading;
+    u32 item_count;
     ObjTileCollectionEntry header_tiles;
-    ObjPaletteCollectionEntry header_palette;
+    GameMenuSpritePaletteSlot header_palette;
     ObjTileCollectionEntry item_tiles[8];
-    ObjPaletteCollectionEntry item_palettes[8];
+    GameMenuSpritePaletteSlot item_palettes[8];
 };
 
 
@@ -159,7 +180,6 @@ void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel *, IndexedResourceTileUn
     IndexedResourcePaletteBank const *, u32 quantity);
 void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel *, u8 const * archive,
     u16 icon, u32 quantity);
-void InitializeMenuItemIcon(GameMenuItemIcon *);
 GameMenuItemIcon * InitializeMenuItemIconFromArchive(GameMenuItemIcon *,
     u8 const * archive, u16 index, u32 quantity);
 GameMenuItemIcon * InitializeMenuItemIconFromData(GameMenuItemIcon *,

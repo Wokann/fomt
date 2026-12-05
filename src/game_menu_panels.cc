@@ -1,3 +1,4 @@
+#include "utility/container_algorithms.hh"
 #include "game_menu_item_icon_ops.hh"
 #include "game_menu_command_queue_ops.hh"
 #include "game_menu_panels.hh"
@@ -21,11 +22,9 @@ static inline MenuGridPosition GetSpriteMenuTilePosition(MenuGridPosition const 
 }
 
 
-void InitializeMenuItemIcon(GameMenuItemIcon * icon)
+GameMenuItemIcon::GameMenuItemIcon()
+    : quantity(0), tiles(nullptr), palette(nullptr)
 {
-    icon->quantity = 0;
-    icon->tiles = nullptr;
-    icon->palette = nullptr;
 }
 
 GameMenuItemIcon * InitializeMenuItemIconFromArchive(GameMenuItemIcon * icon, u8 const * data, u16 index, u32 quantity)
@@ -133,116 +132,25 @@ void GameMenuPanel::PruneCompletedCommands()
     }
 }
 
+inline GameMenuIconList::GameMenuIconList(u32 const & size, GameMenuItemIcon const & value)
+{
+    u32 const requested_count = size;
+    GameMenuItemIcon const * prototype = &value;
+    count = 0;
+    if (requested_count <= ARRAY_COUNT(storage)) {
+        uninitialized_fill_n_ptrs(Begin(), requested_count, *prototype);
+        count = requested_count;
+    }
+}
+
+GameMenuTilemapPanel::GameMenuTilemapPanel(HardwareDmaQueue * queue,
+    HardwareLinkedList * list, u32 count, char const * title, bool show)
+    : GameMenuPanel(list), icons(count, GameMenuItemIcon()), dma_queue(queue),
+      show_header(show), header_icon(), heading(title), item_count(count)
+{
+}
+
 asm_unified(
-    "thumb_func_start __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "__20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x14\n"
-    "adds r5, r0, #0\n"
-    "mov sb, r1\n"
-    "adds r1, r2, #0\n"
-    "mov sl, r3\n"
-    "add r0, sp, #0x38\n"
-    "ldrb r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r5, #0\n"
-    "bl __13GameMenuPanelP18HardwareLinkedList\n"
-    "movs r0, #0x84\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r5, r0\n"
-    "ldr r0, .Lmenu_1_18_00c8\n"
-    "str r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl InitializeMenuItemIcon\n"
-    "movs r1, #0x85\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r5, r1\n"
-    "str r1, [sp, #0xc]\n"
-    "mov ip, sl\n"
-    "mov r4, sp\n"
-    "str r4, [sp, #0x10]\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "mov r6, sl\n"
-    "cmp r6, #8\n"
-    "bhi .Lmenu_1_18_006e\n"
-    "mov r3, sl\n"
-    "movs r7, #0x86\n"
-    "lsls r7, r7, #2\n"
-    "adds r2, r5, r7\n"
-    "cmp r6, #0\n"
-    "beq .Lmenu_1_18_0068\n"
-    ".Lmenu_1_18_0054:\n"
-    "cmp r2, #0\n"
-    "beq .Lmenu_1_18_0060\n"
-    "adds r1, r2, #0\n"
-    "ldr r0, [sp, #0x10]\n"
-    "ldm r0!, {r4, r6, r7}\n"
-    "stm r1!, {r4, r6, r7}\n"
-    ".Lmenu_1_18_0060:\n"
-    "subs r3, #1\n"
-    "adds r2, #0xc\n"
-    "cmp r3, #0\n"
-    "bne .Lmenu_1_18_0054\n"
-    ".Lmenu_1_18_0068:\n"
-    "mov r0, ip\n"
-    "ldr r1, [sp, #0xc]\n"
-    "str r0, [r1]\n"
-    ".Lmenu_1_18_006e:\n"
-    "movs r4, #0x9e\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r5, r4\n"
-    "mov r6, sb\n"
-    "str r6, [r0]\n"
-    "movs r7, #0x9f\n"
-    "lsls r7, r7, #2\n"
-    "adds r0, r5, r7\n"
-    "mov r1, r8\n"
-    "strb r1, [r0]\n"
-    "adds r4, #8\n"
-    "adds r0, r5, r4\n"
-    "bl InitializeMenuItemIcon\n"
-    "adds r7, #0x10\n"
-    "adds r6, r5, r7\n"
-    "ldr r0, [sp, #0x34]\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #8\n"
-    "bls .Lmenu_1_18_009c\n"
-    "movs r4, #8\n"
-    ".Lmenu_1_18_009c:\n"
-    "adds r0, r6, #0\n"
-    "ldr r1, [sp, #0x34]\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0xa6\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r5, r1\n"
-    "mov r4, sl\n"
-    "str r4, [r0]\n"
-    "adds r0, r5, #0\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-#if defined(REGION_JP)
-    ".Lmenu_1_18_00c8: .word __vt_20GameMenuTilemapPanel\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lmenu_1_18_00c8: .word __vt_20GameMenuTilemapPanel\n"
-#endif
-    "\n"
     "thumb_func_start DrawFrame__20GameMenuTilemapPanel\n"
     "DrawFrame__20GameMenuTilemapPanel:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -556,28 +464,27 @@ asm_unified(
 
 GameMenuItemIcon * GetMenuPanelItemIcon(GameMenuTilemapPanel * panel, u32 index)
 {
-    GameMenuPanelState * state = &panel->state;
-    return &state->icons.items[index];
+    return &panel->icons[index];
 }
 
 GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuTilemapPanel * panel)
 {
-    return &panel->state.header_icon;
+    return &panel->header_icon;
 }
 
 extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32 index,
     u8 const * archive, u16 icon, u32 quantity)
 {
-    LoadMenuItemIconFromArchive(&panel->state.icons[index], archive, icon, quantity);
+    LoadMenuItemIconFromArchive(&panel->icons[index], archive, icon, quantity);
     {
-        IndexedResourceTileUnit const * source = panel->state.icons[index].GetTiles();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourceTileUnit const * source = panel->icons[index].GetTiles();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)), 4 * TILE_SIZE_4BPP);
     }
     {
-        IndexedResourcePaletteBank const * source = panel->state.icons[index].GetPalette();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourcePaletteBank const * source = panel->icons[index].GetPalette();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_PLTT + (index + 3) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -599,16 +506,16 @@ extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32
 extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 index,
     IndexedResourceTileUnit const * tiles, IndexedResourcePaletteBank const * palette, u32 quantity)
 {
-    SetMenuItemIconData(&panel->state.icons[index], tiles, palette, quantity);
+    SetMenuItemIconData(&panel->icons[index], tiles, palette, quantity);
     {
         IndexedResourceTileUnit const * source = tiles;
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)), 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = palette;
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_PLTT + (index + 3) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -630,7 +537,7 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
 
 extern "C" void SetMenuGridCellQuantity(GameMenuTilemapPanel * panel, u32 index, u32 quantity)
 {
-    SetMenuItemIconQuantity(&panel->state.icons[index], quantity);
+    SetMenuItemIconQuantity(&panel->icons[index], quantity);
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
@@ -643,7 +550,7 @@ extern "C" void SetMenuGridCellQuantity(GameMenuTilemapPanel * panel, u32 index,
 
 extern "C" void SetMenuGridHeaderQuantity(GameMenuTilemapPanel * panel, u32 quantity)
 {
-    SetMenuItemIconQuantity(&panel->state.header_icon, quantity);
+    SetMenuItemIconQuantity(&panel->header_icon, quantity);
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
@@ -656,7 +563,7 @@ extern "C" void SetMenuGridHeaderQuantity(GameMenuTilemapPanel * panel, u32 quan
 
 extern "C" void ClearMenuGridCellIcon(GameMenuTilemapPanel * panel, u32 index)
 {
-    ClearMenuItemIcon(&panel->state.icons[index]);
+    ClearMenuItemIcon(&panel->icons[index]);
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
@@ -669,16 +576,16 @@ extern "C" void ClearMenuGridCellIcon(GameMenuTilemapPanel * panel, u32 index)
 extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
     u8 const * archive, u16 icon, u32 quantity)
 {
-    LoadMenuItemIconFromArchive(&panel->state.header_icon, archive, icon, quantity);
+    LoadMenuItemIconFromArchive(&panel->header_icon, archive, icon, quantity);
     {
-        IndexedResourceTileUnit const * source = panel->state.header_icon.GetTiles();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x30 * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
     }
     {
-        IndexedResourcePaletteBank const * source = panel->state.header_icon.GetPalette();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -690,8 +597,8 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
-    if (GetMenuItemIconQuantity(&panel->state.header_icon) > 1)
-        QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->state.header_icon),
+    if (GetMenuItemIconQuantity(&panel->header_icon) > 1)
+        QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->header_icon),
             &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
@@ -701,16 +608,16 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
 extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
     IndexedResourceTileUnit const * tiles, IndexedResourcePaletteBank const * palette, u32 quantity)
 {
-    SetMenuItemIconData(&panel->state.header_icon, tiles, palette, quantity);
+    SetMenuItemIconData(&panel->header_icon, tiles, palette, quantity);
     {
-        IndexedResourceTileUnit const * source = panel->state.header_icon.GetTiles();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x30 * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
     }
     {
-        IndexedResourcePaletteBank const * source = panel->state.header_icon.GetPalette();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -722,8 +629,8 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
-    if (GetMenuItemIconQuantity(&panel->state.header_icon) > 1)
-        QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->state.header_icon),
+    if (GetMenuItemIconQuantity(&panel->header_icon) > 1)
+        QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->header_icon),
             &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
@@ -731,7 +638,7 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
 
 extern "C" void ClearMenuGridHeaderIcon(GameMenuTilemapPanel * panel)
 {
-    ClearMenuItemIcon(&panel->state.header_icon);
+    ClearMenuItemIcon(&panel->header_icon);
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
@@ -757,220 +664,27 @@ void GameMenuTilemapPanel::PruneCompletedCommands()
     GameMenuPanel::PruneCompletedCommands();
 }
 
+inline GameMenuSpritePaletteSlot::GameMenuSpritePaletteSlot()
+    : ObjPaletteCollectionEntry(false)
+{
+}
+
+GameMenuSpritePanel::GameMenuSpritePanel(HardwareDmaQueue * queue,
+    HardwareLinkedList * list, u32 count, char const * title, bool show)
+    : GameMenuPanel(list), icons(count, GameMenuItemIcon()), dma_queue(queue),
+      show_header(show), header_icon(), heading(title), item_count(count)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(item_tiles); ++i) {
+        item_tiles[i].Reset(2);
+        item_palettes[i].Reset();
+    }
+    if (show) {
+        header_tiles.Reset(2);
+        header_palette.Reset();
+    }
+}
+
 asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb\n"
-    "__19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x14\n"
-    "adds r7, r0, #0\n"
-    "mov sb, r1\n"
-    "adds r1, r2, #0\n"
-    "str r3, [sp, #0xc]\n"
-    "add r0, sp, #0x38\n"
-    "ldrb r0, [r0]\n"
-    "mov sl, r0\n"
-    "adds r0, r7, #0\n"
-    "bl __13GameMenuPanelP18HardwareLinkedList\n"
-    "movs r0, #0x84\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, .Lmenu_2_1_01b0\n"
-    "str r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl InitializeMenuItemIcon\n"
-    "movs r1, #0x85\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r7\n"
-    "mov ip, r1\n"
-    "ldr r4, [sp, #0xc]\n"
-    "mov r8, r4\n"
-    "mov r5, sp\n"
-    "str r5, [sp, #0x10]\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "cmp r4, #8\n"
-    "bhi .Lmenu_2_1_006e\n"
-    "ldr r3, [sp, #0xc]\n"
-    "movs r6, #0x86\n"
-    "lsls r6, r6, #2\n"
-    "adds r2, r7, r6\n"
-    "cmp r4, #0\n"
-    "beq .Lmenu_2_1_0068\n"
-    ".Lmenu_2_1_0054:\n"
-    "cmp r2, #0\n"
-    "beq .Lmenu_2_1_0060\n"
-    "adds r1, r2, #0\n"
-    "ldr r0, [sp, #0x10]\n"
-    "ldm r0!, {r4, r5, r6}\n"
-    "stm r1!, {r4, r5, r6}\n"
-    ".Lmenu_2_1_0060:\n"
-    "subs r3, #1\n"
-    "adds r2, #0xc\n"
-    "cmp r3, #0\n"
-    "bne .Lmenu_2_1_0054\n"
-    ".Lmenu_2_1_0068:\n"
-    "mov r0, r8\n"
-    "mov r1, ip\n"
-    "str r0, [r1]\n"
-    ".Lmenu_2_1_006e:\n"
-    "movs r4, #0x9e\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "mov r5, sb\n"
-    "str r5, [r0]\n"
-    "movs r6, #0x9f\n"
-    "lsls r6, r6, #2\n"
-    "adds r0, r7, r6\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    "mov r4, sl\n"
-    "strb r4, [r0]\n"
-    "movs r5, #0xa0\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r7, r5\n"
-    "bl InitializeMenuItemIcon\n"
-    "adds r6, #0x10\n"
-    "adds r5, r7, r6\n"
-    "ldr r0, [sp, #0x34]\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #8\n"
-    "bls .Lmenu_2_1_00a2\n"
-    "movs r4, #8\n"
-    ".Lmenu_2_1_00a2:\n"
-    "adds r0, r5, #0\n"
-    "ldr r1, [sp, #0x34]\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r5, r4\n"
-    "mov r1, r8\n"
-    "strb r1, [r0]\n"
-    "movs r4, #0xa6\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r5, [sp, #0xc]\n"
-    "str r5, [r0]\n"
-    "movs r6, #0xa7\n"
-    "lsls r6, r6, #2\n"
-    "adds r4, r7, r6\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r0, r8\n"
-    "str r0, [r4, #4]\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #2\n"
-    "adds r4, r7, r1\n"
-    "adds r0, r4, #0\n"
-    "bl ConstructObjPalettePoolOwner\n"
-    "mov r5, r8\n"
-    "str r5, [r4, #4]\n"
-    "adds r6, #0x10\n"
-    "adds r4, r7, r6\n"
-    "movs r5, #7\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "movs r6, #1\n"
-    "rsbs r6, r6, #0\n"
-    ".Lmenu_2_1_00ea:\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "mov r1, r8\n"
-    "str r1, [r4, #4]\n"
-    "adds r4, #8\n"
-    "subs r5, #1\n"
-    "cmp r5, r6\n"
-    "bne .Lmenu_2_1_00ea\n"
-    "movs r5, #0xbb\n"
-    "lsls r5, r5, #2\n"
-    "adds r4, r7, r5\n"
-    "movs r5, #7\n"
-    "movs r6, #0\n"
-    "mov r8, r6\n"
-    "subs r6, #1\n"
-    ".Lmenu_2_1_010a:\n"
-    "adds r0, r4, #0\n"
-    "bl ConstructObjPalettePoolOwner\n"
-    "mov r0, r8\n"
-    "str r0, [r4, #4]\n"
-    "adds r4, #8\n"
-    "subs r5, #1\n"
-    "cmp r5, r6\n"
-    "bne .Lmenu_2_1_010a\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    "movs r4, #0xac\n"
-    "lsls r4, r4, #2\n"
-    "adds r6, r7, r4\n"
-    ".Lmenu_2_1_0126:\n"
-    "mov r0, r8\n"
-    "lsls r5, r0, #3\n"
-    "adds r4, r5, r7\n"
-    "movs r1, #0xab\n"
-    "lsls r1, r1, #2\n"
-    "adds r4, r4, r1\n"
-    "ldr r1, [r6]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl AllocateObjTileHandle\n"
-    "str r0, [r6]\n"
-    "adds r5, r5, r7\n"
-    "movs r4, #0xbb\n"
-    "lsls r4, r4, #2\n"
-    "adds r5, r5, r4\n"
-    "ldr r1, [r6, #0x40]\n"
-    "adds r0, r5, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r5, #0\n"
-    "bl AllocateObjPaletteHandle\n"
-    "str r0, [r6, #0x40]\n"
-    "adds r6, #8\n"
-    "movs r5, #1\n"
-    "add r8, r5\n"
-    "mov r0, r8\n"
-    "cmp r0, #7\n"
-    "bls .Lmenu_2_1_0126\n"
-    "mov r1, sl\n"
-    "cmp r1, #0\n"
-    "beq .Lmenu_2_1_019c\n"
-    "movs r5, #0xa7\n"
-    "lsls r5, r5, #2\n"
-    "adds r4, r7, r5\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl AllocateObjTileHandle\n"
-    "str r0, [r4, #4]\n"
-    "movs r6, #0xa9\n"
-    "lsls r6, r6, #2\n"
-    "adds r4, r7, r6\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "bl ReleaseObjPaletteHandle\n"
-    "adds r0, r4, #0\n"
-    "bl AllocateObjPaletteHandle\n"
-    "str r0, [r4, #4]\n"
-    ".Lmenu_2_1_019c:\n"
-    "adds r0, r7, #0\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lmenu_2_1_01b0: .word __vt_19GameMenuSpritePanel\n"
-    "\n"
     "thumb_func_start DrawFrame__19GameMenuSpritePanel\n"
     "DrawFrame__19GameMenuSpritePanel:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -1493,13 +1207,12 @@ asm_unified(
 
 extern "C" GameMenuItemIcon * GetSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
 {
-    GameMenuPanelState * state = &panel->state;
-    return &state->icons.items[index];
+    return &panel->icons[index];
 }
 
 extern "C" GameMenuItemIcon * GetSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
 {
-    return &panel->state.header_icon;
+    return &panel->header_icon;
 }
 
 asm_unified(
@@ -1932,19 +1645,19 @@ asm_unified(
 extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 index,
     IndexedResourceTileUnit const * tiles, IndexedResourcePaletteBank const * palette, u32 quantity)
 {
-    SetMenuItemIconData(&panel->state.icons[index], tiles, palette, quantity);
+    SetMenuItemIconData(&panel->icons[index], tiles, palette, quantity);
     u32 tile_index = panel->item_tiles[index].GetTileIndex();
     u32 palette_bank = panel->item_palettes[index].GetIndex();
     MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     {
         IndexedResourceTileUnit const * source = tiles;
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = palette;
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(OBJ_PLTT + palette_bank * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -1962,7 +1675,7 @@ extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 i
 
 extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index, u32 quantity)
 {
-    SetMenuItemIconQuantity(&panel->state.icons[index], quantity);
+    SetMenuItemIconQuantity(&panel->icons[index], quantity);
     MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
@@ -1975,7 +1688,7 @@ extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index
 
 extern "C" void ClearSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
 {
-    ClearMenuItemIcon(&panel->state.icons[index]);
+    ClearMenuItemIcon(&panel->icons[index]);
     MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
@@ -2396,18 +2109,18 @@ asm_unified(
 extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
     IndexedResourceTileUnit const * tiles, IndexedResourcePaletteBank const * palette, u32 quantity)
 {
-    SetMenuItemIconData(&panel->state.header_icon, tiles, palette, quantity);
+    SetMenuItemIconData(&panel->header_icon, tiles, palette, quantity);
     u32 tile_index = panel->header_tiles.GetTileIndex();
     u32 palette_bank = panel->header_palette.GetIndex();
     {
-        IndexedResourceTileUnit const * source = panel->state.header_icon.GetTiles();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
     }
     {
-        IndexedResourcePaletteBank const * source = panel->state.header_icon.GetPalette();
-        HardwareDmaQueue * queue = panel->state.dma_queue;
+        IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
+        HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
             reinterpret_cast<void *>(OBJ_PLTT + palette_bank * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
@@ -2424,7 +2137,7 @@ extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
 
 extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 quantity)
 {
-    SetMenuItemIconQuantity(&panel->state.header_icon, quantity);
+    SetMenuItemIconQuantity(&panel->header_icon, quantity);
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
@@ -2437,7 +2150,7 @@ extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 qua
 
 extern "C" void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
 {
-    ClearMenuItemIcon(&panel->state.header_icon);
+    ClearMenuItemIcon(&panel->header_icon);
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
         reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),

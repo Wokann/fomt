@@ -16,8 +16,8 @@ asm_unified(
 
 inline void GameSceneMenuCursorData::RefreshBounds()
 {
-    left_limit = core->left_panel.value->state.item_count;
-    right_limit = core->right_panel.value->state.item_count + 9;
+    left_limit = core->left_panel.value->item_count;
+    right_limit = core->right_panel.value->item_count + 9;
 }
 
 GameSceneMenuCorePrefix::GameSceneMenuCorePrefix(GameStateSaveImage * image)
@@ -373,14 +373,14 @@ void GameSceneMenuCorePrefix::Update()
 
 u32 GetMenuPanelItemCount(GameMenuPanel const * panel)
 {
-    GameMenuPanelState const * state = reinterpret_cast<GameMenuPanelState const *>(panel + 1);
-    return state->item_count;
+    u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
+    return *reinterpret_cast<u32 const *>(storage + offsetof(GameMenuPanelState, item_count));
 }
 
 u8 GetMenuPanelHeaderEnabled(GameMenuPanel const * panel)
 {
-    GameMenuPanelState const * state = reinterpret_cast<GameMenuPanelState const *>(panel + 1);
-    return state->show_header;
+    u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
+    return *reinterpret_cast<u8 const *>(storage + offsetof(GameMenuPanelState, show_header));
 }
 
 GameMenuTilemapPanel::~GameMenuTilemapPanel()
@@ -430,7 +430,7 @@ i32 GameSceneMenuCursorData::MoveUp()
     if (next <= 8)
     {
         old = selection;
-        if (next == 0 && core->left_panel.value->state.show_header == 0)
+        if (next == 0 && core->left_panel.value->show_header == 0)
             next = old + 4;
         while (next > left_limit)
             next = gMenuGridNavigation[next].up;
@@ -438,7 +438,7 @@ i32 GameSceneMenuCursorData::MoveUp()
     else
     {
         old = selection;
-        if (next == 9 && core->right_panel.value->state.show_header == 0)
+        if (next == 9 && core->right_panel.value->show_header == 0)
             next = old + 4;
         while (next > right_limit)
             next = gMenuGridNavigation[next].up;
@@ -478,7 +478,7 @@ i32 GameSceneMenuCursorData::MoveDown()
         old = selection;
         if (next == 0)
         {
-            u8 header = core->left_panel.value->state.show_header;
+            u8 header = core->left_panel.value->show_header;
             if (header == 0)
                 next = old - 4;
         }
@@ -486,8 +486,10 @@ i32 GameSceneMenuCursorData::MoveDown()
         {
             next = gMenuGridNavigation[next].down;
             if (next == 0) {
-                GameMenuPanelState const & state = core->left_panel.value->state;
-                next = state.show_header ? 0 : old;
+                GameMenuPanel const * panel = core->left_panel.value;
+                u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
+                u8 header = storage[offsetof(GameMenuPanelState, show_header)];
+                next = header ? 0 : old;
             }
         }
     }
@@ -496,7 +498,7 @@ i32 GameSceneMenuCursorData::MoveDown()
         old = selection;
         if (next == 9)
         {
-            u8 header = core->right_panel.value->state.show_header;
+            u8 header = core->right_panel.value->show_header;
             if (header == 0)
                 next = old - 4;
         }
@@ -504,8 +506,10 @@ i32 GameSceneMenuCursorData::MoveDown()
         {
             next = gMenuGridNavigation[next].down;
             if (next == 9) {
-                GameMenuPanelState const & state = core->right_panel.value->state;
-                next = state.show_header ? 9 : old;
+                GameMenuPanel const * panel = core->right_panel.value;
+                u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
+                u8 header = storage[offsetof(GameMenuPanelState, show_header)];
+                next = header ? 9 : old;
             }
         }
     }
@@ -525,7 +529,7 @@ i32 GameSceneMenuCursorData::MoveLeft()
     {
         if (next == 0)
         {
-            u8 header = core->left_panel.value->state.show_header;
+            u8 header = core->left_panel.value->show_header;
             if (header == 0)
                 next = selection;
         }
@@ -546,7 +550,7 @@ i32 GameSceneMenuCursorData::MoveLeft()
     {
         if (next == 9)
         {
-            u8 header = core->right_panel.value->state.show_header;
+            u8 header = core->right_panel.value->show_header;
             if (header == 0)
                 next = 0;
         }

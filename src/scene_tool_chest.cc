@@ -483,7 +483,6 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
 void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
 {
     GameMenuItemIcon icon;
-    InitializeMenuItemIcon(&icon);
     if (selection == 0)
         icon = *GetMenuPanelHeaderIcon(left_panel.value);
     else if (selection <= 8)
