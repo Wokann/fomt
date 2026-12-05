@@ -9,6 +9,7 @@
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
 #include "new_game_ui.hh"
+#include "sprite_oam.h"
 
 struct WateringMinigameCellPosition {
     u8 x;
@@ -121,17 +122,17 @@ struct HarvestSpriteWateringCore : HardwareContext {
     NewGameTextTileBuffer<4> timer_tiles;
     UiTextTileBuffer4x2 result_tiles[4];
     GameSceneTalkWindowOwner ui_state;
-    WateringMinigameArchiveOwner archive_520;
-    WateringMinigameArchiveOwner archive_524;
-    WateringMinigameArchiveOwner archive_528;
-    WateringMinigameArchiveOwner archive_52C;
-    WateringMinigameArchiveOwner archive_530;
-    WateringMinigameArchiveOwner archive_534;
-    WateringMinigameArchiveOwner archive_538;
-    WateringMinigameArchiveOwner archive_53C;
-    WateringMinigameArchiveOwner archive_540;
+    WateringMinigameArchiveOwner start_banner_archive;
+    WateringMinigameArchiveOwner pause_banner_archive;
+    WateringMinigameArchiveOwner golden_swirl_archive;
+    WateringMinigameArchiveOwner actor_archive;
+    WateringMinigameArchiveOwner soil_tile_archive;
+    WateringMinigameArchiveOwner seedling_archive;
+    WateringMinigameArchiveOwner emotion_bubble_archive;
+    WateringMinigameArchiveOwner clear_banner_archive;
+    WateringMinigameArchiveOwner miss_banner_archive;
     HardwareBlendOwner blend;
-    HardwareSpriteOamRecord timer_oam;
+    HardwareSpriteOamEntry timer_sprite;
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     WateringMinigameHandleOwner sprite_550_handle;
     WateringMinigameParametersOwner sprite_550_parameters;
@@ -157,10 +158,10 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameHandleOwner sprite_728_handle;
     WateringMinigameParametersOwner sprite_728_parameters;
     IndexedResourceGroupResult sprite_728_group;
-    WateringMinigameHandleOwner sprite_750_handle;
-    WateringMinigameParametersOwner sprite_750_parameters;
-    IndexedResourceGroupResult sprite_750_group;
-    HardwareSpriteOamRecord result_oam[4];
+    WateringMinigameHandleOwner result_banner_handle;
+    WateringMinigameParametersOwner result_banner_parameters;
+    IndexedResourceGroupResult result_banner_group;
+    HardwareSpriteOamEntry result_sprites[4];
     WateringMinigameHandleOwner sprite_798_handle;
     WateringMinigameParametersOwner sprite_798_parameters;
     IndexedResourceGroupResult sprite_798_group;
@@ -181,7 +182,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u32 phase;
     u32 unk_8A0;
     u32 animations_paused;
-    u32 unk_8A8;
+    u32 result_phase;
     u32 unk_8AC;
     u32 difficulty_index;
     u8 sprite_x;
@@ -201,10 +202,10 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 input_enabled;
     u8 watering_order_broken;
     bool succeeded;
-    u8 unk_96B;
+    u8 show_score_summary;
     u8 unk_96C;
-    u8 unk_96D;
-    u8 unk_96E;
+    u8 show_result_banner;
+    u8 total_watering_attempt_count;
     u8 watering_attempt_count;
     u8 ordered_watering_count;
     u8 unk_971[3];
