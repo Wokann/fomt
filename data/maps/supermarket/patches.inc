@@ -1,0 +1,36 @@
+    /* FIELD_RENDER_PATCH_SUPERMARKET_RUCKSACK_DISPLAY */ {
+        0x02, 0x03,
+        { nullptr, gSupermarketRucksackDisplayTilemapLayer1, nullptr },
+        gSupermarketRucksackDisplayTerrainAttributes,
+        gSupermarketRucksackDisplayTerrainGrid[0],
+    },
+    /* FIELD_RENDER_PATCH_SUPERMARKET_BLUE_FEATHER_DISPLAY */ {
+        0x02, 0x03,
+        { nullptr, gSupermarketBlueFeatherDisplayTilemapLayer1, nullptr },
+        gSupermarketBlueFeatherDisplayTerrainAttributes,
+        gSupermarketBlueFeatherDisplayTerrainGrid[0],
+    },
+    /* FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY */ {
+        0x02, 0x03,
+        { nullptr, gSupermarketEmptyItemDisplayTilemap, nullptr },
+        gFieldRenderBlockedTileAttributes,
+        gFieldRenderBlockedPatchIndices[0],
+    },
+    /* FIELD_RENDER_PATCH_SUPERMARKET_SPRING_DISPLAY */ {
+        0x09, 0x05,
+        { nullptr, gSupermarketSpringDisplayTilemapLayer1, nullptr },
+        gSupermarketSpringDisplayTerrainAttributes,
+        gSupermarketSpringDisplayTerrainGrid[0],
+    },
+    /* FIELD_RENDER_PATCH_SUPERMARKET_SUMMER_DISPLAY */ {
+        0x09, 0x05,
+        { nullptr, gSupermarketSummerDisplayTilemapLayer1, nullptr },
+        gSupermarketSummerDisplayTerrainAttributes,
+        gSupermarketSummerDisplayTerrainGrid[0],
+    },
+    /* FIELD_RENDER_PATCH_SUPERMARKET_FALL_DISPLAY */ {
+        0x09, 0x05,
+        { nullptr, gSupermarketFallDisplayTilemapLayer1, nullptr },
+        gSupermarketFallDisplayTerrainAttributes,
+        gSupermarketFallDisplayTerrainGrid[0],
+    },

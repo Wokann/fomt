@@ -330,175 +330,18 @@ asm_unified(
 // Terrain attribute dictionaries and index grids follow their physical ROM order.
 // Byte-grid tail alignment is not an extra row or an attribute record.
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_146[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0091_LocationTransition_EnterMountainCottage } },
-};
-
-u8 const gUnk_FieldRenderResource_147[][17] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0, 1 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
+#include "data/maps/mothers_hill_middle/mountain_cottage_exterior_terrain.inc"
 
 #include "data/maps/mothers_hill_middle/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_120[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { false, false, EventScript_0092_LocationTransition_EnterLakeMineWithFloorGeneration, 0x0000 } },
-    { { false, true, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0087_CollectibleEvent_CollectPowerBerry } },
-};
-
-u8 const gUnk_FieldRenderResource_121[][42] ALIGN(4) = {
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2 },
-    { 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2 },
-    { 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2 },
-    { 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 3, 3, 3 },
-    { 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3 },
-    { 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3 },
-    { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 1, 1, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 1, 1, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 1, 1, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3 },
-    { 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3 },
-    { 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3 },
-    { 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
+#include "data/maps/mothers_hill_middle/mothers_hill_frozen_lake_terrain.inc"
 
 #include "data/maps/horse_stable/terrain.inc"
 
 #include "data/maps/mineral_beach/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_137[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0101_LocationInteraction_InspectParasol } },
-    { { true, true, 0x0000, 0x0000 } },
-};
+#include "data/maps/mineral_beach/cottage_and_parasol_terrain.inc"
 
-u8 const gUnk_FieldRenderResource_138[][22] ALIGN(4) = {
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_130[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { false, true, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0102_LocationInteraction_InspectSnowman } },
-    { { true, false, 0x0000, EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup } },
-};
-
-u8 const gUnk_FieldRenderResource_131[][17] ALIGN(4) = {
-    { 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1 },
-    { 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1 },
-    { 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1 },
-    { 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1 },
-    { 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1 },
-    { 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1 },
-    { 0, 0, 1, 1, 1, 2, 2, 2, 4, 4, 4, 2, 2, 2, 2, 0, 1 },
-    { 0, 0, 1, 1, 1, 2, 2, 2, 4, 4, 4, 2, 2, 2, 2, 0, 1 },
-    { 0, 0, 1, 1, 1, 3, 3, 2, 4, 4, 4, 2, 2, 3, 3, 0, 1 },
-    { 0, 0, 1, 1, 1, 3, 3, 0, 0, 0, 0, 0, 0, 3, 3, 0, 1 },
-    { 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_141[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice } },
-};
-
-u8 const gUnk_FieldRenderResource_142[][6] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 0 },
-    { 1, 1, 1, 1, 1, 0 },
-    { 1, 1, 1, 1, 1, 0 },
-    { 0, 0, 0, 0, 0, 0 },
-};
 
 #include "data/maps/poultry_farm_house_1f/terrain.inc"
 
@@ -698,15 +541,7 @@ u8 const gBarnLevel0PatchTerrainGrid[][12] ALIGN(4) = {
 
 #include "data/maps/supermarket_back_room/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_155[] = {
-    { { true, false, 0x0000, EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase } },
-};
-
-u8 const gUnk_FieldRenderResource_156[][2] ALIGN(4) = {
-    { 0, 0 },
-    { 0, 0 },
-    { 0, 0 },
-};
+#include "data/maps/supermarket/supermarket_blue_feather_display_terrain.inc"
 
 FieldRenderTileAttributes const gMapSupermarketBackRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard } },
@@ -722,64 +557,9 @@ u8 const gMapSupermarketBackRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
 
 #include "data/maps/supermarket/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_152[] = {
-    { { true, false, 0x0000, EventScript_0479_ShopEvent_Rucksack_PurchaseChoice } },
-};
+#include "data/maps/supermarket/sale_display_terrain.inc"
 
-u8 const gUnk_FieldRenderResource_153[][2] ALIGN(4) = {
-    { 0, 0 },
-    { 0, 0 },
-    { 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_167[] = {
-    { { true, false, 0x0000, EventScript_0468_ShopEvent_Supermarket_OpenEntry01 } },
-};
-
-u8 const gUnk_FieldRenderResource_168[][9] ALIGN(4) = {
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_161[] = {
-    { { true, false, 0x0000, EventScript_0480_ShopEvent_Supermarket_OpenEntry02 } },
-};
-
-u8 const gUnk_FieldRenderResource_162[][9] ALIGN(4) = {
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_164[] = {
-    { { true, false, 0x0000, EventScript_0481_ShopEvent_Supermarket_OpenEntry03 } },
-};
-
-u8 const gUnk_FieldRenderResource_165[][9] ALIGN(4) = {
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_108[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0220_LocationInteraction_InspectMayonnaiseMaker } },
-};
-
-u8 const gUnk_FieldRenderResource_109[][3] ALIGN(4) = {
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 0, 0, 0 },
-};
+#include "data/maps/chicken_coop/coop_mayonnaise_maker_terrain.inc"
 
 #include "data/maps/chicken_coop_upgrade_1/terrain.inc"
 
@@ -855,16 +635,7 @@ u8 const gMapInnDougRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
 
 #include "data/maps/inn_back_room/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_171[] = {
-    { { true, false, 0x0000, EventScript_0465_NPCEvent_Van_ShopCounter } },
-};
-
-u8 const gUnk_FieldRenderResource_172[][3] ALIGN(4) = {
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-};
+#include "data/maps/inn_2f/inn_2f_van_counter_terrain.inc"
 
 FieldRenderTileAttributes const gMapInn2FWestDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0274_LocationInteraction_OpenInnDoorEntity05 } },
@@ -916,86 +687,15 @@ u8 const gMapFarmhouseBathroomDoorClosedTerrainGrid[][3] ALIGN(4) = {
     { 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_090[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0343_NPCEvent_Spouse_BedtimeDialogue } },
-};
-
-u8 const gUnk_FieldRenderResource_091[][6] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 0, 0, 0, 0, 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_100[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { false, false, 0x0000, EventScript_0354_LocationInteraction_FarmhouseStockingGiftCollection } },
-    { { true, false, 0x0000, EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay } },
-};
-
-u8 const gUnk_FieldRenderResource_101[][3] ALIGN(4) = {
-    { 1, 2, 2 },
-    { 1, 2, 2 },
-    { 1, 2, 2 },
-    { 1, 2, 2 },
-    { 0, 2, 2 },
-    { 0, 0, 0 },
-};
-
-FieldRenderTileAttributes const gUnk_FieldRenderResource_084[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0349_SystemMenu_Kitchen } },
-};
-
-u8 const gUnk_FieldRenderResource_085[][10] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 2, 2, 2, 2, 2, 2, 2, 2, 1 },
-    { 1, 2, 2, 2, 2, 2, 2, 2, 2, 1 },
-    { 0, 2, 2, 2, 2, 2, 2, 2, 2, 0 },
-    { 0, 2, 2, 2, 2, 2, 2, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 2, 2, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
+#include "data/maps/farmhouse/furniture_terrain.inc"
 
 #include "data/maps/farmhouse_upgrade_2/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_097[] = {
-    { { true, false, 0x0000, EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages } },
-};
-
-u8 const gUnk_FieldRenderResource_098[][3] ALIGN(4) = {
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-};
+#include "data/maps/farmhouse/farmhouse_mirror_terrain.inc"
 
 #include "data/maps/farmhouse_upgrade_1/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_072[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0351_LocationInteraction_RecordPlayer } },
-};
-
-u8 const gUnk_FieldRenderResource_073[][4] ALIGN(4) = {
-    { 0, 0, 0, 0 },
-    { 1, 1, 1, 1 },
-    { 1, 1, 1, 1 },
-};
+#include "data/maps/farmhouse/farmhouse_record_player_absent_terrain.inc"
 
 FieldRenderTileAttributes const gFarmhouseRecordPlayerEmptyTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
@@ -1076,22 +776,7 @@ u8 const gFarmhouseRecipeMenuTerrainGrid[][4] ALIGN(4) = {
     { 0, 0, 0, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_087[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0531_LocationInteraction_Fireplace } },
-};
-
-u8 const gUnk_FieldRenderResource_088[][6] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 2, 2, 1, 1 },
-    { 1, 1, 2, 2, 1, 1 },
-    { 1, 1, 2, 2, 1, 1 },
-    { 0, 1, 2, 2, 1, 0 },
-    { 0, 0, 0, 0, 0, 0 },
-};
+#include "data/maps/farmhouse/farmhouse_fireplace_terrain.inc"
 
 #include "data/maps/farmhouse/terrain.inc"
 
@@ -1123,15 +808,7 @@ u8 const gFarmhouseClockMenuTerrainGrid[][4] ALIGN(4) = {
     { 1, 1, 1, 0 },
 };
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_094[] = {
-    { { true, false, 0x0000, EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice } },
-};
-
-u8 const gUnk_FieldRenderResource_095[][2] ALIGN(4) = {
-    { 0, 0 },
-    { 0, 0 },
-    { 0, 0 },
-};
+#include "data/maps/farmhouse/farmhouse_vase_terrain.inc"
 
 #include "data/maps/behind_church/terrain.inc"
 
@@ -1288,35 +965,13 @@ u8 const gUnk_FarmHouseVisualResource_027[][24] ALIGN(4) = {
 
 #include "data/maps/kai_restaurant/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_116[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0441_LocationInteraction_InspectCheeseMaker } },
-};
-
-u8 const gUnk_FieldRenderResource_117[][3] ALIGN(4) = {
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 0, 0, 0 },
-};
+#include "data/maps/barn/barn_cheese_maker_terrain.inc"
 
 #include "data/maps/barn_upgrade_1/terrain.inc"
 
 #include "data/maps/barn/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_112[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0463_LocationInteraction_InspectYarnMakerPlaceWoolInHere } },
-};
-
-u8 const gUnk_FieldRenderResource_113[][3] ALIGN(4) = {
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 1, 1, 1 },
-    { 0, 0, 0 },
-};
+#include "data/maps/barn/barn_yarn_maker_terrain.inc"
 
 FieldRenderTileAttributes const gMapSaibaraPrivateRoomDoorClosedTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0513_LocationInteraction_SaibaraPrivateRoomDoor } },
@@ -1334,31 +989,7 @@ u8 const gMapSaibaraPrivateRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
 
 #include "data/maps/south_side_town/terrain.inc"
 
-FieldRenderTileAttributes const gUnk_FieldRenderResource_124[] = {
-    { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0509_LocationInteraction_InspectPlayerCottageSign } },
-    { { true, false, 0x0000, EventScript_0529_LocationTransition_EnterTownCottage } },
-};
-
-u8 const gUnk_FieldRenderResource_125[][14] ALIGN(4) = {
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
+#include "data/maps/south_side_town/town_cottage_exterior_terrain.inc"
 
 #include "data/maps/mothers_hill_summit/terrain.inc"
 
