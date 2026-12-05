@@ -6667,7 +6667,7 @@ u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, 
 }
 
 
-u32 GameSceneWorld::vfunc_48(i32 kind)
+u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
 {
     switch (kind) {
     case 0: return 0;

@@ -1090,7 +1090,7 @@ void FarmingTutorialWorld::vfunc_38(u32 entity_id)
     }
 }
 
-u32 FarmingTutorialWorld::vfunc_48(i32 kind)
+u32 FarmingTutorialWorld::ClaimSpritePaletteResource(i32 kind)
 {
     switch (static_cast<u32>(kind)) {
     case 0: return 0;
@@ -1380,11 +1380,11 @@ void FarmingTutorialWorld::SetSpritePaletteColors(u8 const * colors, u32 index, 
 
 i32 FarmingTutorialWorld::GetSpritePaletteBank(u32 index)
 {
-    i32 bank = data.palette_cache.encoded_palette_banks[index] - 0x10;
+    i32 bank = data.palette_cache.encoded_palette_banks[index] - GameScenePaletteCache::BANK_CACHE_BIAS;
     if (bank < 0)
     {
         bank = data.palette_cache.AcquirePaletteBank(index);
-        data.palette_cache.encoded_palette_banks[index] = bank + 0x10;
+        data.palette_cache.encoded_palette_banks[index] = bank + GameScenePaletteCache::BANK_CACHE_BIAS;
     }
     return bank;
 }

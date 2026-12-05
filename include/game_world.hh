@@ -112,12 +112,12 @@ struct GameSceneWorld : GameObject {
     virtual void RemoveEntity(u32 index) asm("RemoveWorldEntity");
     virtual AEntity * GetEntity(u32 id);
     virtual AEntity * GetEntity(u32 id) const;
-    virtual u32 vfunc_48(i32 kind) asm("func_0801B5C0");
+    virtual u32 ClaimSpritePaletteResource(i32 kind) asm("ClaimWorldSpritePaletteResource");
     // Resource byte +0x81 is cleared; its complete role remains unknown.
     virtual void ClearSpritePaletteResourceFlag(u32 index) asm("ClearWorldSpritePaletteResourceFlag");
     virtual i32 GetSpritePaletteBank(u32 index) asm("GetWorldSpritePaletteBank");
     // The final byte is retained by the resource; its role remains unknown.
-    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 unk) asm("SetWorldSpritePaletteColors");
+    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) asm("SetWorldSpritePaletteColors");
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() asm("GetWorldEntityAuxiliarySprites");
     virtual IndexedResourceArchive * vfunc_5C() asm("func_0801FC54");
     virtual IndexedResourceArchive * vfunc_60() asm("func_0801FC48");

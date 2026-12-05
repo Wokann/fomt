@@ -9,13 +9,14 @@
 
 struct GameObject;
 
+// Maps each source OAM palette number to a world palette resource index.
 struct GameScenePaletteIndices {
 private:
     void Initialize(u32 input_count, u8 const & initial)
     {
         count = 0;
-        if (input_count <= ARRAY_COUNT(values)) {
-            memset(values, initial, input_count);
+        if (input_count <= ARRAY_COUNT(resource_indices)) {
+            memset(resource_indices, initial, input_count);
             count = input_count;
         }
     }
@@ -26,8 +27,8 @@ public:
     GameScenePaletteIndices(GameScenePaletteIndices const & other) : count(0)
     {
         u32 input_count = other.count;
-        u8 const * first = other.values;
-        u8 * destination = values;
+        u8 const * first = other.resource_indices;
+        u8 * destination = resource_indices;
         u8 const * last = first + input_count;
         if (last != first)
             memmove(destination, first, last - first);
@@ -41,13 +42,13 @@ public:
 
     u32 count;
     union {
-        u8 values[16];
+        u8 resource_indices[16];
         u32 storage[4];
     };
 
     u8 * End() { return &reinterpret_cast<u8 *>(storage)[count]; }
 
-    u8 & operator[](u32 index) { return values[index]; }
+    u8 & operator[](u32 index) { return resource_indices[index]; }
 };
 
 
@@ -79,7 +80,7 @@ struct GameSceneSpriteBase {
     virtual ~GameSceneSpriteBase();
 
     void QueueTileUpload(HardwareDmaQueue & queue, IndexedResourceTileRange const & range);
-    void UploadPalettes(IndexedResourcePaletteRange const & range, u8 unk);
+    void UploadPalettes(IndexedResourcePaletteRange const & range, u8 apply_environment_tint);
 
     u32 Submit(WorldSpriteDrawBuffer * buffer, i32 x, i32 y, u32 priorities,
         u32 sort_key, IndexedResourceSpriteRange const & range, GameObjectBase * palette_source) const;

@@ -14,13 +14,13 @@ GameSceneSpriteBase::GameSceneSpriteBase(GameObjectBase * source, u32 size_shift
 {
     i32 const * current = palette_kinds;
     for (u32 index = 0; index < palette_count; ++index)
-        palettes[index] = source->vfunc_48(*current++);
+        palettes[index] = source->ClaimSpritePaletteResource(*current++);
 }
 
 GameSceneSpriteBase::GameSceneSpriteBase(GameObjectBase * source, u32 size_shift, i32 palette_kind)
     : world(source), tiles(size_shift), tile_index(tiles.GetTileIndex()), palettes(1)
 {
-    palettes[0] = source->vfunc_48(palette_kind);
+    palettes[0] = source->ClaimSpritePaletteResource(palette_kind);
 }
 
 
@@ -44,7 +44,8 @@ void GameSceneSpriteBase::QueueTileUpload(HardwareDmaQueue & queue,
     }
 }
 
-void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & range, u8 unk)
+void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & range,
+    u8 apply_environment_tint)
 {
     u32 byte_count = range.data ? range.byte_count : 0;
     if (byte_count != 0) {
@@ -52,7 +53,7 @@ void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & ran
         u32 count = byte_count / PLTT_SIZE_4BPP;
         u8 const * current = reinterpret_cast<u8 const *>(range.data);
         for (u32 index = 0; index < count; ++index, current += PLTT_SIZE_4BPP) {
-            object->SetSpritePaletteColors(current, palettes[index], unk);
+            object->SetSpritePaletteColors(current, palettes[index], apply_environment_tint);
         }
     }
 }

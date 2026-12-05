@@ -80,10 +80,10 @@ struct FarmingTutorialWorldBase : GameObjectBase {
     virtual void RemoveEntity(u32 index) = 0;
     virtual AEntity * GetEntity(u32 id) = 0;
     virtual AEntity * GetEntity(u32 id) const = 0;
-    virtual u32 vfunc_48(i32 kind) = 0;
+    virtual u32 ClaimSpritePaletteResource(i32 kind) = 0;
     virtual void ClearSpritePaletteResourceFlag(u32 index) = 0;
     virtual i32 GetSpritePaletteBank(u32 index) = 0;
-    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 unk) = 0;
+    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) = 0;
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() = 0;
     virtual IndexedResourceArchive * vfunc_5C() = 0;
     virtual IndexedResourceArchive * vfunc_60() = 0;
@@ -141,10 +141,10 @@ struct FarmingTutorialWorld : FarmingTutorialWorldBase {
     virtual void RemoveEntity(u32 index);
     virtual AEntity * GetEntity(u32 id);
     virtual AEntity * GetEntity(u32 id) const;
-    virtual u32 vfunc_48(i32 kind);
+    virtual u32 ClaimSpritePaletteResource(i32 kind);
     virtual void ClearSpritePaletteResourceFlag(u32 index);
     virtual i32 GetSpritePaletteBank(u32 index);
-    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 unk);
+    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint);
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites();
     virtual IndexedResourceArchive * vfunc_5C();
     virtual IndexedResourceArchive * vfunc_60();

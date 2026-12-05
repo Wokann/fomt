@@ -18,7 +18,7 @@ static inline void AppendWeatherRecord(WorldWeatherRecords<T, Capacity> & record
 
 static inline void AppendWeatherPalette(GameScenePaletteIndices & palettes, u32 value)
 {
-    if (palettes.count < ARRAY_COUNT(palettes.values)) {
+    if (palettes.count < ARRAY_COUNT(palettes.resource_indices)) {
         std::construct(palettes.End(), value);
         ++palettes.count;
     }
@@ -44,7 +44,7 @@ GameSceneWeatherEffect::GameSceneWeatherEffect(GameObject * source,
         palette_kind = 17;
         break;
     }
-    u32 palette = source->vfunc_48(palette_kind);
+    u32 palette = source->ClaimSpritePaletteResource(palette_kind);
     AppendWeatherPalette(palette_indices, palette);
     u32 frames = 0;
     for (u32 index = 0; index < resource_count; ++index)
