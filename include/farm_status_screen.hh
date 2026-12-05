@@ -113,9 +113,24 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     void AddAnimalRow(u32 row, Livestock const & animal,
         u8 const * tiles, u8 const * palette);
 #if defined(REGION_JP)
-    u8 unk_5B8[0xD5C - 0x5B8];
+    enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2 };
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    u8 unk_5B8[0x12DC - 0x5B8];
+    enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6 };
+#endif
+    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
+    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
+    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    NewGameTextTileBuffer<2> age_label;
+    NewGameTextTileBuffer<2> count_label;
+#endif
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> spring_label;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
+    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
+#if defined(REGION_JP)
+    NewGameTextTileBuffer<2> age_label;
+    NewGameTextTileBuffer<2> count_label;
 #endif
     NewGameTextTileBuffer<12> name_tiles[16];
 };
