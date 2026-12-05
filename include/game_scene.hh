@@ -280,7 +280,7 @@ struct GameScene : AScene {
     bool IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id);
     MaryHeldItemKind GetPresentedItemKind();
     i32 GetPresentedItemId();
-    bool IsPresentedItemGiftWrapped();
+    i32 IsPresentedItemGiftWrapped();
     FishingCatchResult const * GetCaughtFish();
     bool IsBackgroundMusicActive();
     void StartWorldBackgroundMusic();

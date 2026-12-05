@@ -96,7 +96,7 @@ struct PlayerActorBase : AActorEntity {
     /* vt+80 */ virtual void ObtainPowerBerry() = 0;
     /* vt+84 */ virtual MaryHeldItemKind GetPresentedItemKind() = 0;
     /* vt+88 */ virtual i32 GetPresentedItemId() = 0;
-    /* vt+8C */ virtual bool IsPresentedItemGiftWrapped() = 0;
+    /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped() = 0;
     /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish() = 0;
     // Native byte getter at +0xC1; its gameplay role remains unknown.
     /* vt+94 */ virtual u8 vfunc_94() const = 0;

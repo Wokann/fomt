@@ -4206,7 +4206,7 @@ i32 GameScene::GetPresentedItemId()
         ENTITY_PLAYER))->GetPresentedItemId();
 }
 
-bool GameScene::IsPresentedItemGiftWrapped()
+i32 GameScene::IsPresentedItemGiftWrapped()
 {
     return static_cast<PlayerActor *>(state->game_object.value->GetEntity(
         ENTITY_PLAYER))->IsPresentedItemGiftWrapped();

@@ -22871,7 +22871,7 @@ u8 PlayerActor::vfunc_94() const
     return unk_C1;
 }
 
-bool PlayerActor::IsPresentedItemGiftWrapped()
+i32 PlayerActor::IsPresentedItemGiftWrapped()
 {
     return presented_item_wrapped;
 }

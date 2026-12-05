@@ -148,7 +148,7 @@ struct PlayerActor : PlayerActorBase {
     /* vt+80 */ virtual void ObtainPowerBerry();
     /* vt+84 */ virtual MaryHeldItemKind GetPresentedItemKind();
     /* vt+88 */ virtual i32 GetPresentedItemId();
-    /* vt+8C */ virtual bool IsPresentedItemGiftWrapped();
+    /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped();
     /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish();
     // Native byte getter at +0xC1; its gameplay role remains unknown.
     /* vt+94 */ virtual u8 vfunc_94() const;
