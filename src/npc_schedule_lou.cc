@@ -4,8 +4,7 @@
 extern "C" u32 IsLouSundayScheduleActive(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & state = *context;
-    GameDayDate date;
-    DecodeGameDayDate(&date, &state.clock.calendar);
+    GameDayDate date(state.clock.calendar);
     u8 const weekday = date.weekday;
     u32 const introduction = state.event_state.lou_or_ruby_introduction_event_state;
     if (introduction == 2 && weekday == DAY_OF_WEEK_SUNDAY)

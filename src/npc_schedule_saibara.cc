@@ -5,14 +5,13 @@
 extern "C" u32 SelectSaibaraSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
     u8 season;
     u8 day;
     u8 weekday;
     Saibara const * saibara;
     if (save.event_state.mary_and_gray_rival_wedding_routing_state)
         return 0;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     season = date.season;
     day = date.day;
     weekday = date.weekday;

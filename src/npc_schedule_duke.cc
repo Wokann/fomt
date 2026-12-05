@@ -4,12 +4,11 @@
 extern "C" u32 SelectDukeSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
     u8 season;
     u8 day;
     u8 weekday;
     u8 saved;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     season = date.season;
     day = date.day;
     weekday = date.weekday;

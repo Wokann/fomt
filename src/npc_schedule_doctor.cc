@@ -4,7 +4,6 @@
 extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
     u8 season;
     u8 day;
     u8 weekday;
@@ -16,7 +15,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     if (rival_wedding != 0)
         return 0;
 
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
 
     season = date.season;
     day = date.day;

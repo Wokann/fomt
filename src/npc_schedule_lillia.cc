@@ -4,7 +4,6 @@
 extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
     u8 season;
     u8 day;
     u8 weekday;
@@ -12,7 +11,7 @@ extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context)
         || save.event_state.popuri_and_kai_rival_wedding_routing_state)
         return 0;
 
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
 
     season = date.season;
     day = date.day;

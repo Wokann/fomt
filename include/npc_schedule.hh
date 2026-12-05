@@ -82,14 +82,12 @@ struct GameCalendar;
 // times before 06:00 still belong to the preceding game day.
 struct GameDayDate
 {
+    explicit GameDayDate(GameCalendar const & calendar);
     u8 year;
     u8 season;
     u8 day;
     u8 weekday;
 };
-
-// Writes the decoded date and returns the supplied output pointer.
-extern "C" GameDayDate * DecodeGameDayDate(GameDayDate * output, GameCalendar const * calendar);
 
 extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day);
 

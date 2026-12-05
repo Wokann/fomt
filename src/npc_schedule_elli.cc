@@ -6,8 +6,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
     if (save->event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
 
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save->clock.calendar);
+    GameDayDate date(save->clock.calendar);
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;

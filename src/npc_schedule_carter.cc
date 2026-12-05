@@ -4,7 +4,6 @@
 extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
     u8 season;
     u8 day;
     u8 weekday;
@@ -14,7 +13,7 @@ extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
         || (u32)save.event_state.elli_and_doctor_rival_wedding_routing_state != 0
         || (u32)save.event_state.ann_and_cliff_rival_wedding_routing_state != 0)
         return 0;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     season = date.season;
     day = date.day;
     weekday = date.weekday;

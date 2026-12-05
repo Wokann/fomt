@@ -4,8 +4,7 @@
 extern "C" u32 SelectZackSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     if ((u8)IsNpcScheduleDateListed(date.season, date.day))
         return 2;
     return 1;

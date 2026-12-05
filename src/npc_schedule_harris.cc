@@ -6,8 +6,7 @@ extern "C" u32 SelectHarrisSchedule(GameStateSaveImage const * context)
     GameStateSaveImage const & save = *context;
     if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     if ((u8)IsNpcScheduleDateListed(date.season, date.day))
         return 2;
     return 1;

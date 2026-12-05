@@ -4,8 +4,7 @@
 extern "C" u32 SelectGotzSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;

@@ -7,8 +7,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     if (save.event_state.mary_and_gray_rival_wedding_routing_state)
         return 0;
 
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;

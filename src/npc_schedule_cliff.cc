@@ -7,8 +7,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
         return 0;
 
-    GameDayDate date;
-    DecodeGameDayDate(&date, &save.clock.calendar);
+    GameDayDate date(save.clock.calendar);
     u8 year = date.year;
     u8 season = date.season;
     u8 day = date.day;

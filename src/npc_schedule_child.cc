@@ -12,8 +12,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
             if (spouse == CHARACTER_HARVEST_GODDESS)
                 return 3;
 
-            GameDayDate date;
-            DecodeGameDayDate(&date, &save.clock.calendar);
+            GameDayDate date(save.clock.calendar);
             u8 season = date.season;
             u8 day = date.day;
             u8 weekday = date.weekday;
