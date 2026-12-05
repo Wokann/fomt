@@ -6864,7 +6864,7 @@ u32 GameSceneWorld::vfunc_48(i32 kind)
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
     case MAP_MOTHERS_HILL_SUMMIT_RAIN:
     case MAP_MOTHERS_HILL_SUMMIT_SNOW:
-    case MAP_TUTORIAL_FIELD:
+    case MAP_MOTHERS_HILL_SUMMIT_WINTER:
         break;
     }
     GameScenePaletteCache & cache = this->data.palette_cache;

@@ -20,7 +20,7 @@ extern "C" u8 const gFarmSpringPalette[];
 void FarmingTutorialMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
 {
     Unpack(GetMapData(map_data_id)->palettes[0], time_palette_buffers[buffer_index]);
-    if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
+    if (map_data_id == MAP_DATA_TUTORIAL_CROP_FIELD) {
         CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[buffer_index] + 8,
             3 * sizeof(IndexedResourcePaletteBank));
         CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[buffer_index] + 11,
@@ -31,7 +31,7 @@ void FarmingTutorialMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
 void FarmingTutorialMap::LoadTilemaps()
 {
     GameSceneWorldMap::LoadTilemaps();
-    if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
+    if (map_data_id == MAP_DATA_TUTORIAL_CROP_FIELD) {
         for (u32 y = 0; y < 7; ++y)
             for (u32 x = 0; x < 12; ++x)
                 DrawPlot(x * 2, y * 2 + 7, field.PlotAt(x, y),
@@ -45,7 +45,7 @@ extern "C" u8 const gFarmSpringFieldDetailTiles[];
 void FarmingTutorialMap::LoadTiles(HardwareDmaQueue & queue)
 {
     GameSceneWorldMap::LoadTiles(queue);
-    if (map_data_id == MAP_DATA_TUTORIAL_ANIMAL_FIELD) {
+    if (map_data_id == MAP_DATA_TUTORIAL_CROP_FIELD) {
         QueueHardwareDmaTransfer(&queue, gFarmNonWinterFieldBaseTiles,
             reinterpret_cast<void *>(BG_VRAM + 766 * TILE_SIZE_4BPP), 0xE60);
         QueueHardwareDmaTransfer(&queue, gFarmSpringFieldDetailTiles,

@@ -212,9 +212,9 @@ const u8 gMapMineralBeachWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mine
 
 const u8 gMapMineralBeachWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz");
 
-const u8 gMapFarmAnimalBuildingsAndMineEntranceTilesLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_and_mine_entrance_tiles.4bpp.lz");
+const u8 gMapFarmAnimalBuildingsTilesLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_tiles.4bpp.lz");
 
-const u8 gMapFarmAnimalBuildingsAndMineEntrancePaletteLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_and_mine_entrance_palette.gbapal.lz");
+const u8 gMapFarmAnimalBuildingsPaletteLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_palette.gbapal.lz");
 
 const u8 gMapPoultryFarmHouse1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_1f_layer_0.map.lz");
 
@@ -2938,9 +2938,13 @@ const u8 gMapTownCottageTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/town_cottag
 
 const u8 gMapTownCottageTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/town_cottage/town_cottage_layer_2.map.lz");
 
-const u8 gMapTutorialAnimalFieldTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_animal_field/tutorial_animal_field_layer_0.map.lz");
+const u8 gMapTutorialCropFieldTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_crop_field/tutorial_crop_field_layer_0.map.lz");
 
-const u8 gMapTutorialAnimalFieldTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_animal_field/tutorial_animal_field_layer_1.map.lz");
+const u8 gMapTutorialCropFieldTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_crop_field/tutorial_crop_field_layer_1.map.lz");
+
+const u8 gMapTutorialPastureTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_pasture/tutorial_pasture_layer_0.map.lz");
+
+const u8 gMapTutorialPastureTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_pasture/tutorial_pasture_layer_1.map.lz");
 
 const u8 gMapTutorialChickenCoopTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz");
 
@@ -2949,10 +2953,6 @@ const u8 gMapTutorialChickenCoopTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tut
 const u8 gMapTutorialBarnTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_barn/tutorial_barn_layer_0.map.lz");
 
 const u8 gMapTutorialBarnTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_barn/tutorial_barn_layer_1.map.lz");
-
-const u8 gMapSpringMineEntranceTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/spring_mine_entrance/spring_mine_entrance_layer_0.map.lz");
-
-const u8 gMapSpringMineEntranceTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/spring_mine_entrance/spring_mine_entrance_layer_1.map.lz");
 
 const u8 gMapGotzHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/gotz_house/gotz_house_layer_0.map.lz");
 

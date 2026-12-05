@@ -1,6 +1,6 @@
     {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        gMapFarmAnimalBuildingsTilesLz,
+        { gMapFarmAnimalBuildingsPaletteLz, gMapFarmAnimalBuildingsPaletteLz },
         { gMapHorseStableTilemapLayer0Lz, gMapHorseStableTilemapLayer1Lz, gMapHorseStableTilemapLayer2Lz },
         gMapHorseStableTerrainAttributes,
         gMapHorseStableTerrainGrid,

@@ -886,7 +886,7 @@ u8 const gMapSaibaraPrivateRoomDoorClosedTerrainGrid[][3] ALIGN(4) = {
 
 #include "data/maps/town_cottage/terrain.inc"
 
-#include "data/maps/tutorial_animal_field/terrain.inc"
+#include "data/maps/tutorial_crop_field/terrain.inc"
 
 #include "data/maps/gotz_house/terrain.inc"
 

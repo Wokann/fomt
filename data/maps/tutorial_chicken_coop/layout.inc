@@ -1,6 +1,6 @@
     {
-        gMapFarmAndTutorialTilesLz,
-        { gMapFarmDayAndTutorialPaletteLz, gMapFarmDayAndTutorialPaletteLz },
+        gMapFarmAnimalBuildingsTilesLz,
+        { gMapFarmAnimalBuildingsPaletteLz, gMapFarmAnimalBuildingsPaletteLz },
         { gMapTutorialChickenCoopTilemapLayer0Lz, gMapTutorialChickenCoopTilemapLayer1Lz, nullptr },
         nullptr,
         nullptr,

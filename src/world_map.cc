@@ -81,8 +81,8 @@ void GameSceneWorldMap::Update()
         map->south_town_platform_animation.Tick(gSouthTownRiversidePlatformWinterTileAnimation);
         break;
     case 0:
-    case 62:
-    case 63:
+    case MAP_DATA_TUTORIAL_CROP_FIELD:
+    case MAP_DATA_TUTORIAL_PASTURE:
         map->farm_river_animation.Tick(gFarmRiverTileAnimation);
         map->farm_west_riverbank_animation.Tick(gFarmWestRiverbankTileAnimation);
         break;
@@ -168,8 +168,8 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
         QueueMapAnimationFrame(south_town_platform_animation, this, gSouthTownRiversidePlatformWinterTileAnimation, queue);
         break;
     case 0:
-    case 62:
-    case 63:
+    case MAP_DATA_TUTORIAL_CROP_FIELD:
+    case MAP_DATA_TUTORIAL_PASTURE:
         if (shipment_box_animation_frames) {
             --shipment_box_animation_frames;
             if (shipment_box_animation_frames == 0)
@@ -195,8 +195,8 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
     case 37:
     case 38:
     case 39:
-    case 64:
-    case 65:
+    case MAP_DATA_TUTORIAL_CHICKEN_COOP:
+    case MAP_DATA_TUTORIAL_BARN:
         if (shipment_box_animation_frames) {
             --shipment_box_animation_frames;
             if (shipment_box_animation_frames == 0)
@@ -593,11 +593,11 @@ struct PACKED FeedTroughTilePosition
 struct FieldRenderPatchArgumentData
 {
     u8 coop_feed_x[8];
-    u8 tutorial_coop_feed_x[4];
+    u8 tutorial_chicken_coop_feed_x[4];
     FeedTroughTilePosition barn_pregnancy_feed[16];
     // The basic and expanded barns use 16 positions starting at entries 0 and 8.
     FeedTroughTilePosition barn_feed[24];
-    u8 spring_mine_entrance_feed_x[4];
+    u8 tutorial_barn_feed_x[4];
 };
 
 extern FieldRenderPatchArgumentData const gFieldRenderPatchArgumentData;
@@ -610,10 +610,10 @@ EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
         ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH],
             gFieldRenderPatchArgumentData.coop_feed_x[index], 8);
         break;
-    case MAP_DATA_TUTORIAL_BARN:
+    case MAP_DATA_TUTORIAL_CHICKEN_COOP:
     {
         FieldRenderRectDescriptor const & patch = gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH];
-        u8 const * coordinates = gFieldRenderPatchArgumentData.tutorial_coop_feed_x;
+        u8 const * coordinates = gFieldRenderPatchArgumentData.tutorial_chicken_coop_feed_x;
         ApplyMapTilePatch(map, patch,
             coordinates[index], 4);
         break;
@@ -844,7 +844,7 @@ EC void ShowWorldMapRecordPlayerWithAlbum(GameSceneWorldMap * map)
 EC void RefreshWorldMapCoopIncubator(GameSceneWorldMap * map, u32 incubator)
 {
     switch (static_cast<i32>(map->map_data_id)) {
-    case MAP_DATA_TUTORIAL_BARN:
+    case MAP_DATA_TUTORIAL_CHICKEN_COOP:
         ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, 0xD);
         break;
     case MAP_DATA_CHICKEN_COOP:

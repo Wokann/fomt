@@ -18,7 +18,7 @@ asm_unified(
 FarmingTutorialWorld::FarmingTutorialWorld(GameSceneWorldMapOwner map)
     : data(map)
 {
-    data.map->SetLocation(Location(MAP_TUTORIAL_ANIMAL_FIELD, 0, 0), 0, 0, 30);
+    data.map->SetLocation(Location(MAP_TUTORIAL_CROP_FIELD, 0, 0), 0, 0, 30);
     data.entity_auxiliary_sprites = new EntityAuxiliarySprites(this);
     data.sprite_effects = nullptr;
     data.sprite_effects = new WorldSpriteEffects(this, data.map->map_data_id);

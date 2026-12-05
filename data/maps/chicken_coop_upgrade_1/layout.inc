@@ -1,6 +1,6 @@
     {
-        gMapFarmAnimalBuildingsAndMineEntranceTilesLz,
-        { gMapFarmAnimalBuildingsAndMineEntrancePaletteLz, gMapFarmAnimalBuildingsAndMineEntrancePaletteLz },
+        gMapFarmAnimalBuildingsTilesLz,
+        { gMapFarmAnimalBuildingsPaletteLz, gMapFarmAnimalBuildingsPaletteLz },
         { gMapChickenCoopUpgrade1TilemapLayer0Lz, gMapChickenCoopUpgrade1TilemapLayer1Lz, gMapChickenCoopUpgrade1TilemapLayer2Lz },
         gMapChickenCoopUpgrade1TerrainAttributes,
         gMapChickenCoopUpgrade1TerrainGrid,

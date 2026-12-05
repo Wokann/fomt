@@ -173,8 +173,8 @@ extern u8 const gMapBasilHouse1FTilemapLayer2Lz[];
 extern u8 const gMapBasilHouse2FTilemapLayer0Lz[];
 extern u8 const gMapBasilHouse2FTilemapLayer1Lz[];
 extern u8 const gMapBasilHouse2FTilemapLayer2Lz[];
-extern u8 const gMapFarmAnimalBuildingsAndMineEntranceTilesLz[];
-extern u8 const gMapFarmAnimalBuildingsAndMineEntrancePaletteLz[];
+extern u8 const gMapFarmAnimalBuildingsTilesLz[];
+extern u8 const gMapFarmAnimalBuildingsPaletteLz[];
 extern u8 const gMapChickenCoopTilemapLayer0Lz[];
 extern u8 const gMapChickenCoopTilemapLayer1Lz[];
 extern u8 const gMapChickenCoopTilemapLayer2Lz[];
@@ -269,14 +269,14 @@ extern u8 const gMapLakeMineEntranceTilemapLayer2Lz[];
 extern u8 const gMapLakeMineUndergroundLakeTilemapLayer0Lz[];
 extern u8 const gMapLakeMineUndergroundLakeTilemapLayer1Lz[];
 extern u8 const gMapLakeMineUndergroundLakeTilemapLayer2Lz[];
-extern u8 const gMapTutorialAnimalFieldTilemapLayer0Lz[];
-extern u8 const gMapTutorialAnimalFieldTilemapLayer1Lz[];
+extern u8 const gMapTutorialCropFieldTilemapLayer0Lz[];
+extern u8 const gMapTutorialCropFieldTilemapLayer1Lz[];
+extern u8 const gMapTutorialPastureTilemapLayer0Lz[];
+extern u8 const gMapTutorialPastureTilemapLayer1Lz[];
 extern u8 const gMapTutorialChickenCoopTilemapLayer0Lz[];
 extern u8 const gMapTutorialChickenCoopTilemapLayer1Lz[];
 extern u8 const gMapTutorialBarnTilemapLayer0Lz[];
 extern u8 const gMapTutorialBarnTilemapLayer1Lz[];
-extern u8 const gMapSpringMineEntranceTilemapLayer0Lz[];
-extern u8 const gMapSpringMineEntranceTilemapLayer1Lz[];
 
 // Each resource label names its payload, not an EU-only archive header.
 MapData const gMapData[MAP_DATA_COUNT] = {
@@ -342,10 +342,10 @@ MapData const gMapData[MAP_DATA_COUNT] = {
 #include "data/maps/mine_standard_floor/layout.inc"
 #include "data/maps/lake_mine_entrance/layout.inc"
 #include "data/maps/lake_mine_underground_lake/layout.inc"
-#include "data/maps/tutorial_animal_field/layout.inc"
+#include "data/maps/tutorial_crop_field/layout.inc"
+#include "data/maps/tutorial_pasture/layout.inc"
 #include "data/maps/tutorial_chicken_coop/layout.inc"
 #include "data/maps/tutorial_barn/layout.inc"
-#include "data/maps/spring_mine_entrance/layout.inc"
 };
 
 }

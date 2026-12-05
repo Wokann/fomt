@@ -347,7 +347,7 @@ $(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz: 
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_layer_0.map.lz $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 8,10,14 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_and_mine_entrance_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
+$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
 $(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/mountain_cottage/cottages_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,12 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,4
@@ -364,7 +364,7 @@ $(MAP_DATA_SOURCE_DIR)/church/church_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz
 $(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=3
 $(MAP_DATA_SOURCE_DIR)/poultry_farm_house_2f/poultry_farm_house_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,10 --filter=3
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,6
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_and_mine_entrance_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
+$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,5 --filter=3
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6
 $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,10,14
@@ -487,14 +487,14 @@ $(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_nig
 $(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange
 $(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
 $(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/tutorial_animal_field/tutorial_animal_field_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,8
-$(MAP_DATA_SOURCE_DIR)/tutorial_animal_field/tutorial_animal_field_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,8
-$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 2,5,7 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=quick
-$(MAP_DATA_SOURCE_DIR)/spring_mine_entrance/spring_mine_entrance_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8
-$(MAP_DATA_SOURCE_DIR)/spring_mine_entrance/spring_mine_entrance_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange
+$(MAP_DATA_SOURCE_DIR)/tutorial_crop_field/tutorial_crop_field_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,8
+$(MAP_DATA_SOURCE_DIR)/tutorial_crop_field/tutorial_crop_field_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,8
+$(MAP_DATA_SOURCE_DIR)/tutorial_pasture/tutorial_pasture_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 2,5,7 --greedy --tie=exchange
+$(MAP_DATA_SOURCE_DIR)/tutorial_pasture/tutorial_pasture_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
+$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=quick
+$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8
+$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange
 $(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,9 --tie=reverse
 $(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10 --filter=3
 $(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,9,9 --filter=4
