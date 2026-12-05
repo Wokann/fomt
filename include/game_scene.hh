@@ -28,8 +28,7 @@ struct GameSceneTownMapSelection {
 };
 
 // The return transition and the native GameScene constructor copy this whole
-// three-word record. Only its first word is initialized by the shop commands;
-// the remaining payload is not assumed to be zero or given guessed meanings.
+// three-word record. Shop commands initialize only kind.
 struct GameSceneResumeRequest {
     enum Kind {
 #if defined(REGION_JP)
@@ -116,9 +115,10 @@ struct GameSceneResumeRequest {
         GameSceneTownMapSelection town_map_selection;
         MaryGameCubeLinkResult gamecube_link_result;
         bool harvest_sprite_minigame_succeeded;
+        i32 festival_animal_index;  // Original livestock slot, or -1 on cancellation.
     };
 
-    // Native requests initialize only kind; the remaining payload is opaque.
+    // The returning scene writes the payload for its request kind.
     GameSceneResumeRequest() {}
     explicit GameSceneResumeRequest(i32 value) : kind(value) {}
     GameSceneResumeRequest(GameSceneResumeRequest const & other)
