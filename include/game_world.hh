@@ -286,8 +286,8 @@ bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
 bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,
     GameSceneFarmPlotLocation & output);
 i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot);
-u32 func_0801746C(FieldPlot const & plot);
-bool func_080174C8(Farm & farm, FieldItemState & items, u32 index, i32 season,
+u32 GetLargeFieldPlotObstacleKind(FieldPlot const & plot);
+bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, i32 season,
     i32 power, bool hammer, GameSceneFieldItemToolResult & result);
 RucksackItem PickUpFieldItemAtLocation(GameSceneWorld & world, Location const & location);
 // Native world sprite refresh implementations.

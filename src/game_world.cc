@@ -78,7 +78,7 @@ EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
     }
 }
 
-EC u32 func_0801746C(FieldPlot const & plot)
+EC u32 GetLargeFieldPlotObstacleKind(FieldPlot const & plot)
 {
     switch (plot.GetContentsType()) {
     case 0x1B:
@@ -100,7 +100,7 @@ EC u32 func_0801746C(FieldPlot const & plot)
     }
 }
 
-EC bool func_080174C8(Farm & farm, FieldItemState & items, u32 index, i32 season,
+EC bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, i32 season,
     i32 power, bool hammer, GameSceneFieldItemToolResult & result)
 {
     FieldItemInstance const & record = items.GetRecord(index);
@@ -8127,7 +8127,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
                 FieldItemInstance item = items.GetRecord(index);
                 if (item.map == map_id) {
                     GameSceneFieldItemToolResult result;
-                    func_080174C8(save->farm, save->field_items, index, season,
+                    ApplyToolHitToFieldItem(save->farm, save->field_items, index, season,
                         gHammerPowerByChargeLevel[level], true, result);
                     hit |= !result.rejected;
                 }
@@ -8250,7 +8250,7 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
                 FieldItemInstance item = items.GetRecord(index);
                 if (item.map == map_id) {
                     GameSceneFieldItemToolResult result;
-                    func_080174C8(save->farm, save->field_items, index, season,
+                    ApplyToolHitToFieldItem(save->farm, save->field_items, index, season,
                         gAxePowerByChargeLevel[level], false, result);
                     hit |= !result.rejected;
                 }
@@ -8344,7 +8344,7 @@ asm_unified(
     "    str r2, [sp, #8]\n"
     "    adds r2, r4, #0\n"
     "    mov r3, r8\n"
-    "    bl func_080174C8\n"
+    "    bl ApplyToolHitToFieldItem\n"
     "    mov r3, sb\n"
     "    ldrb r0, [r3]\n"
     "    cmp r0, #0\n"
