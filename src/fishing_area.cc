@@ -2,20 +2,20 @@
 #include "actor.hh"
 
 FishingAreaBoundary const gFishingAreaBoundaries[] = {
-    { 0x00000000, 0x00000021, 0x0000002A, 0x00000048, 0x00000044, 0x00000000 },
-    { 0x00000000, 0x00000035, 0x00000020, 0x0000007D, 0x00000029, 0x00000001 },
-    { 0x00000000, 0x00000075, 0x0000002A, 0x00000095, 0x00000033, 0x00000002 },
-    { 0x00000002, 0x00000000, 0x0000002F, 0x0000007F, 0x00000057, 0x00000003 },
-    { 0x00000001, 0x00000019, 0x00000000, 0x0000003F, 0x00000049, 0x00000004 },
-    { 0x0000002B, 0x00000001, 0x00000000, 0x0000001C, 0x0000000A, 0x00000005 },
-    { 0x00000000, 0x0000006E, 0x00000038, 0x00000075, 0x0000003D, 0x00000006 },
-    { 0x00000007, 0x00000020, 0x0000003A, 0x000000AC, 0x0000003F, 0x00000003 },
+    { MAP_MOTHERS_HILL_MIDDLE,   33, 42,  72, 68, FISHING_AREA_MOUNTAIN_LAKE      },
+    { MAP_MOTHERS_HILL_MIDDLE,   53, 32, 125, 41, FISHING_AREA_UPSTREAM           },
+    { MAP_MOTHERS_HILL_MIDDLE,  117, 42, 149, 51, FISHING_AREA_GODDESS_POND       },
+    { MAP_FARM,                  0, 47, 127, 87, FISHING_AREA_DOWNSTREAM         },
+    { MAP_MINERAL_BEACH,        25,  0,  63, 73, FISHING_AREA_SEA                },
+    { MAP_LAKE_MINE_ENTRANCE,     1,  0,  28, 10, FISHING_AREA_LAKE_MINE_ENTRANCE },
+    { MAP_MOTHERS_HILL_MIDDLE,  110, 56, 117, 61, FISHING_AREA_HOT_SPRING         },
+    { MAP_SOUTH_SIDE_TOWN,      32, 58, 172, 63, FISHING_AREA_DOWNSTREAM         },
 };
 
 // Coordinates are signed pixels / 8; rectangles include both endpoints.
 extern "C" u32 GetFishingArea(Location const & location)
 {
-    u32 result = 7;
+    u32 result = FISHING_AREA_NONE;
     i32 x = location.x / 8;
     i32 y = location.y / 8;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gFishingAreaBoundaries)); ++index) {

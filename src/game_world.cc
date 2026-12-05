@@ -661,7 +661,7 @@ GameSceneWorld::~GameSceneWorld()
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
             FindWorldExitSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
-            if (GetFishingArea(location) != 2) {
+            if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
             } else {
                 GameSceneWorld::QueueScript(GameSceneScriptRequest(
@@ -711,7 +711,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
             FindWorldUpdateSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
-            if (GetFishingArea(location) != 2) {
+            if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
                 Vec2 position(location.x, location.y);
                 data.item_landing_graphic.Reset(vfunc_64(), 0x1A9, this, position);

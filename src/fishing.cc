@@ -415,13 +415,13 @@ extern "C" FishingAttemptParameters GetFishingAttemptParameters(Location const &
         i32 reaction_units = 0;
         i32 sample = rand() >> 8;
         switch (result.area) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case FISHING_AREA_MOUNTAIN_LAKE:
+        case FISHING_AREA_UPSTREAM:
+        case FISHING_AREA_GODDESS_POND:
+        case FISHING_AREA_DOWNSTREAM:
+        case FISHING_AREA_SEA:
+        case FISHING_AREA_LAKE_MINE_ENTRANCE:
+        case FISHING_AREA_HOT_SPRING:
             reaction_units = sample % 6 + 5;
             break;
         }
