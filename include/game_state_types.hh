@@ -71,9 +71,9 @@ struct GameStateLinkRecord {
     u32 last_partner_save_id;
     u8 received_milestones[8];
     u8 local_milestones[4];
-    FixedStr<14> name_14; // Received name 0: farm (<cf>, PLACE2).
-    FixedStr<14> name_24; // Received name 1: player (<cp>, PASSERBY1).
-    FixedStr<14> name_34; // Received name 2: <cs>, PASSERBY2.
+    /* +14 */ FixedStr<14> partner_farm_name;
+    /* +24 */ FixedStr<14> partner_player_name;
+    /* +34 */ FixedStr<14> partner_child_name;
 };
 
 

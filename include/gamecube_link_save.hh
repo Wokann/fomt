@@ -22,7 +22,9 @@ struct PACKED GameCubeLinkOutgoingPacket {
 
 struct PACKED GameCubeLinkIncomingPacket {
     // Decoded into the three 16-byte SRAM name fields at record +14/+24/+34.
-    u8 names[3][GAMECUBE_LINK_ENCODED_NAME_SIZE];
+    u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
+    u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
+    u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 milestones[8];
 };
 
@@ -59,9 +61,9 @@ u32 GetGameCubeLinkOutgoingSize(GameCubeLinkSaveData const * data);
 GameCubeLinkIncomingPacket * GetGameCubeLinkIncomingPacket(GameCubeLinkSaveData * data);
 u32 GetGameCubeLinkIncomingSize(GameCubeLinkSaveData const * data);
 u32 GetGameCubeLinkReceivedSaveId(GameCubeLinkSaveData const * data);
-void DecodeGameCubeLinkReceivedName0(GameCubeLinkSaveData const * data, char * output);
-void DecodeGameCubeLinkReceivedName1(GameCubeLinkSaveData const * data, char * output);
-void DecodeGameCubeLinkReceivedName2(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedFarmName(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedPlayerName(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedChildName(GameCubeLinkSaveData const * data, char * output);
 u8 const * GetGameCubeLinkReceivedMilestones(GameCubeLinkSaveData const * data);
 void CopyGameCubeLinkPayloadBytes(GameCubeLinkSaveData const * data, u8 * output, u8 const * input, u32 count);
 void EncodeGameCubeLinkName(GameCubeLinkSaveData const * data, u8 * output, char const * input);
@@ -88,9 +90,9 @@ extern u8 const gLinkCommunicationCharacterCodeTable[];
 
 // These legacy entry copies decode the same three incoming-name fields.
 EXTERN_C
-void func_08094914(GameCubeLinkSaveData const * data, char * output);
-void func_08094920(GameCubeLinkSaveData const * data, char * output);
-void func_08094930(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedFarmName_2(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedPlayerName_2(GameCubeLinkSaveData const * data, char * output);
+void DecodeGameCubeLinkReceivedChildName_2(GameCubeLinkSaveData const * data, char * output);
 EXTERN_C_END
 
 #endif // GAMECUBE_LINK_SAVE_HH

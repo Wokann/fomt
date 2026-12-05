@@ -51,7 +51,7 @@ u32 GetGameCubeLinkRemoteGameCode(GameCubeLinkSaveData const *)
     return gLinkCommunicationGameCodeGYW.game_code;
 }
 
-extern "C" u32 * func_080948F8(GameCubeLinkSaveData * data)
+extern "C" u32 * GetGameCubeLinkLocalSaveIdAddress(GameCubeLinkSaveData * data)
 {
     return &data->save_ids.local_save_id;
 }
@@ -86,34 +86,34 @@ u32 GetGameCubeLinkReceivedSaveId(GameCubeLinkSaveData const * data)
     return data->save_ids.received_partner_save_id;
 }
 
-void func_08094914(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedFarmName_2(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[0]);
+    DecodeGameCubeLinkName(data, output, data->incoming->farm_name);
 }
 
-void func_08094920(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedPlayerName_2(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[1]);
+    DecodeGameCubeLinkName(data, output, data->incoming->player_name);
 }
 
-void func_08094930(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedChildName_2(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[2]);
+    DecodeGameCubeLinkName(data, output, data->incoming->child_name);
 }
 
-void DecodeGameCubeLinkReceivedName0(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedFarmName(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[0]);
+    DecodeGameCubeLinkName(data, output, data->incoming->farm_name);
 }
 
-void DecodeGameCubeLinkReceivedName1(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedPlayerName(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[1]);
+    DecodeGameCubeLinkName(data, output, data->incoming->player_name);
 }
 
-void DecodeGameCubeLinkReceivedName2(GameCubeLinkSaveData const * data, char * output)
+void DecodeGameCubeLinkReceivedChildName(GameCubeLinkSaveData const * data, char * output)
 {
-    DecodeGameCubeLinkName(data, output, data->incoming->names[2]);
+    DecodeGameCubeLinkName(data, output, data->incoming->child_name);
 }
 
 u8 const * GetGameCubeLinkReceivedMilestones(GameCubeLinkSaveData const * data)

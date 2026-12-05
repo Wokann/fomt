@@ -150,15 +150,15 @@ void GameCubeLinkUiCore::Run()
                     result = GAMECUBE_LINK_RESULT_SUCCESS;
                     save->link_record.SetPartnerSaveId(GetGameCubeLinkReceivedSaveId(data.value));
                     save->link_record.SetReceivedMilestones(GetGameCubeLinkReceivedMilestones(data.value));
-                    char name0[16];
-                    DecodeGameCubeLinkReceivedName0(data.value, name0);
-                    save->link_record.name_14 = name0;
-                    char name1[16];
-                    DecodeGameCubeLinkReceivedName1(data.value, name1);
-                    save->link_record.name_24 = name1;
-                    char name2[16];
-                    DecodeGameCubeLinkReceivedName2(data.value, name2);
-                    save->link_record.name_34 = name2;
+                    char farm_name[16];
+                    DecodeGameCubeLinkReceivedFarmName(data.value, farm_name);
+                    save->link_record.partner_farm_name = farm_name;
+                    char player_name[16];
+                    DecodeGameCubeLinkReceivedPlayerName(data.value, player_name);
+                    save->link_record.partner_player_name = player_name;
+                    char child_name[16];
+                    DecodeGameCubeLinkReceivedChildName(data.value, child_name);
+                    save->link_record.partner_child_name = child_name;
                 } else {
                     SetPhase(6);
                 }

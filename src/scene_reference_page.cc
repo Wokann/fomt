@@ -779,11 +779,11 @@ void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, c
                 bytes[2] = text[2];
                 char const * name = nullptr;
                 if (bytes[2] == 'p')
-                    name = core->save->link_record.name_24;
+                    name = core->save->link_record.partner_player_name;
                 else if (bytes[2] == 'f')
-                    name = core->save->link_record.name_14;
+                    name = core->save->link_record.partner_farm_name;
                 else if (bytes[2] == 's')
-                    name = core->save->link_record.name_34;
+                    name = core->save->link_record.partner_child_name;
                 if (name)
                     for (i32 index = 0; index <= 16 && name[index]; ++index)
                         *output++ = name[index];

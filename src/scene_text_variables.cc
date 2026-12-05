@@ -40,11 +40,11 @@ UiTextSubstitution GameSceneTextVariables::Lookup(u32 code)
     case VAR4:
         return UiTextSubstitution(true, FixedStr<31>(values[code - VAR1]));
     case PLACE2:
-        return MakeSceneTextSubstitution(save->link_record.name_14);
+        return MakeSceneTextSubstitution(save->link_record.partner_farm_name);
     case PASSERBY1:
-        return MakeSceneTextSubstitution(save->link_record.name_24);
+        return MakeSceneTextSubstitution(save->link_record.partner_player_name);
     case PASSERBY2:
-        return MakeSceneTextSubstitution(save->link_record.name_34);
+        return MakeSceneTextSubstitution(save->link_record.partner_child_name);
     }
     return UiTextSubstitution(false, FixedStr<31>());
 }
