@@ -180,7 +180,7 @@ mary_callable_table
     /* 0x0A3 */ OpenNameEntry,
     /* 0x0A4 */ StartFarmInheritanceFlashback,
     /* 0x0A5 */ OpenNameEntryKeyboard,
-    /* 0x0A6 */ OpenRucksackMenu,
+    /* 0x0A6 */ OpenTownMap,
     /* 0x0A7 */ SelectFestivalAnimal,
     /* 0x0A8 */ RunStaffCredits,
     /* 0x0A9 */ OpenFarmingTutorial,
@@ -2910,27 +2910,12 @@ void StartFarmInheritanceFlashback(void);
 void OpenNameEntryKeyboard(void);
 
 /*
- * Opens the player's full rucksack interface and waits until it closes. ROM
- * code constructs separate "Tools" and "Items" panels, their cursors, and the
- * item-transfer controls. The surrounding system script then checks whether a
- * rucksack action such as using the Teleport Stone changed the current map.
+ * Opens the town map and waits for the scene to return.
+ * Parameter: allow_teleport enables destination selection when nonzero.
  *
- * unused_stack_value preserves an original bytecode operand (vanilla passes
- * 1). All four native handlers leave it unconsumed and the rucksack task never
- * reads it, so it must not be interpreted as a menu mode or Boolean option.
- * Parameter: unused_stack_value preserves that original stack operand; the
- * native handler does not consume its value.
- *
- * 打开玩家的完整背包界面并等待关闭。ROM 代码会分别构造“Tools”和“Items”
- * 面板、光标和物品交换控制；外围系统脚本随后检查使用飞行石等背包操作是否改变
- * 了当前地图。
- *
- * unused_stack_value 只用于保留原始字节码操作数（原版传入 1）。四个 native
- * handler 均不消费该值，背包任务也不会读取它，因此不能将其解释成菜单模式或
- * 布尔选项。
- * 参数：unused_stack_value 保留原始栈操作数；原生 handler 不消费其值。
+ * 打开城镇地图并等待场景返回。allow_teleport 非零时允许选择传送目的地。
  */
-void OpenRucksackMenu(int unused_stack_value);
+void OpenTownMap(MaryBool allow_teleport);
 
 /*
  * Opens the festival-entry selector for one livestock family.

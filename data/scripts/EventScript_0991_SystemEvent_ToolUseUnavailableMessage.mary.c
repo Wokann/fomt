@@ -29,7 +29,7 @@ void EventScript_0991_SystemEvent_ToolUseUnavailableMessage(void)
         return;
     }
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    OpenRucksackMenu(1);
+    OpenTownMap(TRUE);
     if (GetEntityLocation(ENTITY_PLAYER) != var_6)
     {
         switch (GetEntityLocation(ENTITY_PLAYER))

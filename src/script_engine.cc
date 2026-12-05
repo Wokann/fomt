@@ -231,7 +231,7 @@ asm_unified(
     "    .word .LscriptCall_3C56 @ 0x0A3 OpenNameEntry\n"
     "    .word .LscriptCall_2C5C @ 0x0A4 StartFarmInheritanceFlashback\n"
     "    .word .LscriptCall_2C74 @ 0x0A5 OpenNameEntryKeyboard\n"
-    "    .word .LscriptCall_2C8C @ 0x0A6 OpenRucksackMenu\n"
+    "    .word .LscriptCall_2C8C @ 0x0A6 OpenTownMap\n"
     "    .word .LscriptCall_2CC0 @ 0x0A7 SelectFestivalAnimal\n"
     "    .word .LscriptCall_2CEE @ 0x0A8 RunStaffCredits\n"
     "    .word .LscriptCall_2D06 @ 0x0A9 OpenFarmingTutorial\n"
