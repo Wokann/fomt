@@ -1,5 +1,20 @@
 #include "script_engine.hh"
 #include "config.h"
+#include "child.hh"
+#include "game_scene_controller.hh"
+#include "game_scene.hh"
+#include "game_scene_state.hh"
+#include "game_state_types.hh"
+#include <string.h>
+#include "thomas_stocking.hh"
+#include "cooking_festival.hh"
+#include "spouse_gift.hh"
+#include "scene_text_variables.hh"
+#include <stdlib.h>
+#include "horse_race.hh"
+#include "held_item.hh"
+#include "gbaio.h"
+#include "fishing.hh"
 
 ScriptEngine::ScriptEngine(GameStateSaveImage * image)
 {
@@ -40,11380 +55,3055 @@ asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
     ".include \"asm/gba.inc\"\n"
-    "\n"
-    "    thumb_func_start OnCall__12ScriptEnginei\n"
-    "OnCall__12ScriptEnginei:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x40\n"
-    "    adds r5, r0, #0\n"
-    "    @ Native callable IDs 0x000 through 0x146.\n"
-    "    movs r0, #0xa3\n"
-    "    lsls r0, r0, #1\n"
-    "    cmp r1, r0\n"
-    "    bls .LscriptCall_001A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_001A:\n"
-    "    lsls r0, r1, #2\n"
-    "    ldr r1, .LscriptCall_0024 @ =.LnativeScriptCallHandlers\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0024: .word .LnativeScriptCallHandlers\n"
-    ".LnativeScriptCallHandlers: @ jump table\n"
-    "    .word .LscriptCall_0544 @ 0x000 NULL\n"
-    "    .word .LscriptCall_054C @ 0x001 NULL\n"
-    "    .word .LscriptCall_0564 @ 0x002 SetEntityPosition\n"
-    "    .word .LscriptCall_05D6 @ 0x003 GetEntityX\n"
-    "    .word .LscriptCall_0610 @ 0x004 GetEntityY\n"
-    "    .word .LscriptCall_064A @ 0x005 SetEntityFacing\n"
-    "    .word .LscriptCall_072E @ 0x006 GetEntityFacing\n"
-    "    .word .LscriptCall_06E8 @ 0x007 SetEntitySpritePriority\n"
-    "    .word .LscriptCall_0768 @ 0x008 MoveEntityXTo\n"
-    "    .word .LscriptCall_07C2 @ 0x009 MoveEntityXToRaw\n"
-    "    .word .LscriptCall_081A @ 0x00A MoveEntityYTo\n"
-    "    .word .LscriptCall_0874 @ 0x00B MoveEntityYToRaw\n"
-    "    .word .LscriptCall_08CC @ 0x00C WaitForEntityMovement\n"
-    "    .word .LscriptCall_08FA @ 0x00D SetEntityAnim\n"
-    "    .word .LscriptCall_0940 @ 0x00E NoOp014\n"
-    "    .word .LscriptCall_096E @ 0x00F HideEntity\n"
-    "    .word .LscriptCall_0A22 @ 0x010 SetEntityAuxRenderProfile\n"
-    "    .word .LscriptCall_099C @ 0x011 StartEntityEffect\n"
-    "    .word .LscriptCall_09F4 @ 0x012 StopEntityEffect\n"
-    "    .word .LscriptCall_18E8 @ 0x013 GetOppositeFacing\n"
-    "    .word .LscriptCall_1984 @ 0x014 GetEntityLocation\n"
-    "    .word .LscriptCall_0690 @ 0x015 OffsetEntityPosition\n"
-    "    .word .LscriptCall_0A68 @ 0x016 ChangeMap\n"
-    "    .word .LscriptCall_0AD0 @ 0x017 PanCameraTo\n"
-    "    .word .LscriptCall_0B28 @ 0x018 WaitForCameraMovement\n"
-    "    .word .LscriptCall_0B40 @ 0x019 PlayBGM\n"
-    "    .word .LscriptCall_0BA4 @ 0x01A StopBGM\n"
-    "    .word .LscriptCall_0BBC @ 0x01B PlaySong\n"
-    "    .word .LscriptCall_0C02 @ 0x01C StopAllSongs\n"
-    "    .word .LscriptCall_5BA8 @ 0x01D FadeOutBGM\n"
-    "    .word .LscriptCall_0C1A @ 0x01E ResetTalkUi\n"
-    "    .word .LscriptCall_0C32 @ 0x01F TalkOpen\n"
-    "    .word .LscriptCall_0C4A @ 0x020 TalkClose\n"
-    "    .word .LscriptCall_0D00 @ 0x021 TalkMessage\n"
-    "    .word .LscriptCall_0C62 @ 0x022 TalkMessageSlow\n"
-    "    .word .LscriptCall_0CB0 @ 0x023 TalkAppendMessage\n"
-    "    .word .LscriptCall_0DE4 @ 0x024 TalkPromptChoice2\n"
-    "    .word .LscriptCall_0EA0 @ 0x025 TalkPromptChoice3\n"
-    "    .word .LscriptCall_0F8C @ 0x026 TalkPromptChoice4\n"
-    "    .word .LscriptCall_10A4 @ 0x027 TalkChoice2\n"
-    "    .word .LscriptCall_1134 @ 0x028 TalkChoice3\n"
-    "    .word .LscriptCall_11F0 @ 0x029 TalkChoice4\n"
-    "    .word .LscriptCall_12DC @ 0x02A TalkChoice5\n"
-    "    .word .LscriptCall_13F8 @ 0x02B TalkChoice6\n"
-    "    .word .LscriptCall_0D50 @ 0x02C SetTalkNameplateCharacter\n"
-    "    .word .LscriptCall_0D7E @ 0x02D SetTalkNameplateText\n"
-    "    .word .LscriptCall_0DCC @ 0x02E ClearTalkNameplate\n"
-    "    .word .LscriptCall_1540 @ 0x02F SetTalkPortrait\n"
-    "    .word .LscriptCall_156E @ 0x030 ClearTalkPortrait\n"
-    "    .word .LscriptCall_1586 @ 0x031 ShowTalkHeartIndicator\n"
-    "    .word .LscriptCall_15B4 @ 0x032 HideTalkHeartIndicator\n"
-    "    .word .LscriptCall_15CC @ 0x033 FadeOutScreen\n"
-    "    .word .LscriptCall_161A @ 0x034 FadeInScreen\n"
-    "    .word .LscriptCall_1668 @ 0x035 FadeInScreenWithoutSceneHook\n"
-    "    .word .LscriptCall_16B6 @ 0x036 WaitFrames\n"
-    "    .word .LscriptCall_16E0 @ 0x037 CallScript\n"
-    "    .word .LscriptCall_1710 @ 0x038 SetTextVariableNumber\n"
-    "    .word .LscriptCall_1756 @ 0x039 SetTextVariableNumberFieldWidth\n"
-    "    .word .LscriptCall_17AE @ 0x03A SetTextVariableString\n"
-    "    .word .LscriptCall_1814 @ 0x03B RandomU15\n"
-    "    .word .LscriptCall_1830 @ 0x03C RandomIntInclusive\n"
-    "    .word .LscriptCall_1888 @ 0x03D VarGet\n"
-    "    .word .LscriptCall_18B0 @ 0x03E VarSet\n"
-    "    .word .LscriptCall_19BE @ 0x03F IsPlayerHoldingNothing\n"
-    "    .word .LscriptCall_1A56 @ 0x040 GetPlayerHeldItemKind\n"
-    "    .word .LscriptCall_1AA8 @ 0x041 IsPlayerHeldItemWrapped\n"
-    "    .word .LscriptCall_1AFA @ 0x042 GetPlayerHeldFoodId\n"
-    "    .word .LscriptCall_1B60 @ 0x043 GetPlayerHeldArticleId\n"
-    "    .word .LscriptCall_1BC8 @ 0x044 GetPlayerHeldChickenId\n"
-    "    .word .LscriptCall_1C24 @ 0x045 UsePlayerHeldItem\n"
-    "    .word .LscriptCall_1C38 @ 0x046 ClearPlayerHeldItem\n"
-    "    .word .LscriptCall_1C50 @ 0x047 SetPlayerHeldFood\n"
-    "    .word .LscriptCall_1CA4 @ 0x048 SetPlayerHeldArticle\n"
-    "    .word .LscriptCall_1CE4 @ 0x049 SetPlayerHeldWrappedFood\n"
-    "    .word .LscriptCall_1D36 @ 0x04A SetPlayerHeldWrappedArticle\n"
-    "    .word .LscriptCall_19DC @ 0x04B CanDiscardPlayerHeldArticle\n"
-    "    .word .LscriptCall_1D76 @ 0x04C TryShipPlayerHeldItem\n"
-    "    .word .LscriptCall_1DB4 @ 0x04D ThrowPlayerHeldItem\n"
-    "    .word .LscriptCall_1DC6 @ 0x04E GetPlayerHeldToolId\n"
-    "    .word .LscriptCall_1E18 @ 0x04F GetPlayerHeldToolStackCount\n"
-    "    .word .LscriptCall_1E60 @ 0x050 SetPlayerHeldTool\n"
-    "    .word .LscriptCall_1F84 @ 0x051 ClearPlayerHeldTool\n"
-    "    .word .LscriptCall_1FA8 @ 0x052 FindFoodInRucksack\n"
-    "    .word .LscriptCall_1FE0 @ 0x053 FindArticleInRucksack\n"
-    "    .word .LscriptCall_2018 @ 0x054 ClearRucksackItemSlot\n"
-    "    .word .LscriptCall_2054 @ 0x055 GetFirstFreeRucksackToolSlot\n"
-    "    .word .LscriptCall_206C @ 0x056 GetFirstFreeRucksackItemSlot\n"
-    "    .word .LscriptCall_2090 @ 0x057 AddArticleToRucksack\n"
-    "    .word .LscriptCall_20D8 @ 0x058 AddFoodToRucksack\n"
-    "    .word .LscriptCall_2120 @ 0x059 AddToolToRucksack\n"
-    "    .word .LscriptCall_5B7A @ 0x05A ShowPlayerHoldingTool\n"
-    "    .word .LscriptCall_49B0 @ 0x05B ChangePlayerStaminaAndFatigue\n"
-    "    .word .LscriptCall_4702 @ 0x05C IsPlayerHoldingTool\n"
-    "    .word .LscriptCall_47F2 @ 0x05D PlayerOwnsTool\n"
-    "    .word .LscriptCall_481C @ 0x05E PlayerOwnsFood\n"
-    "    .word .LscriptCall_4846 @ 0x05F PlayerOwnsArticle\n"
-    "    .word .LscriptCall_5912 @ 0x060 RemoveAllOwnedArticles\n"
-    "    .word .LscriptCall_51B8 @ 0x061 ObtainPowerBerry\n"
-    "    .word .LscriptCall_51D0 @ 0x062 ObtainMysticBerry\n"
-    "    .word .LscriptCall_51E8 @ 0x063 IsPlayerRidingHorse\n"
-    "    .word .LscriptCall_56C4 @ 0x064 EnterHotSpringBathingState\n"
-    "    .word .LscriptCall_56D8 @ 0x065 ExitHotSpringBathingState\n"
-    "    .word .LscriptCall_56EC @ 0x066 PreservePlayerLocationForNextDay\n"
-    "    .word .LscriptCall_5700 @ 0x067 ClearPreservedPlayerLocation\n"
-    "    .word .LscriptCall_5714 @ 0x068 GetPreservedPlayerMapId\n"
-    "    .word .LscriptCall_5734 @ 0x069 EatRandomMeal\n"
-    "    .word .LscriptCall_574C @ 0x06A PreparePlayerForScriptedAnimation\n"
-    "    .word .LscriptCall_5760 @ 0x06B RestorePlayerAfterScriptedAnimation\n"
-    "    .word .LscriptCall_520C @ 0x06C GetPresentedItemKind\n"
-    "    .word .LscriptCall_522E @ 0x06D GetPresentedItemId\n"
-    "    .word .LscriptCall_5250 @ 0x06E IsPresentedItemGiftWrapped\n"
-    "    .word .LscriptCall_4774 @ 0x06F CanReceiveTool\n"
-    "    .word .LscriptCall_479E @ 0x070 CanReceiveFood\n"
-    "    .word .LscriptCall_47C8 @ 0x071 CanReceiveArticle\n"
-    "    .word .LscriptCall_492A @ 0x072 GivePlayerBasket\n"
-    "    .word .LscriptCall_4958 @ 0x073 PlayerHasBasket\n"
-    "    .word .LscriptCall_4980 @ 0x074 UpgradeRucksack\n"
-    "    .word .LscriptCall_4998 @ 0x075 GetRucksackUpgradeLevel\n"
-    "    .word .LscriptCall_58E2 @ 0x076 SetPlayerActorUpdateSuspended\n"
-    "    .word .LscriptCall_2168 @ 0x077 HasLocalLinkMilestone\n"
-    "    .word .LscriptCall_21B0 @ 0x078 HasReceivedLinkMilestone\n"
-    "    .word .LscriptCall_21F8 @ 0x079 SetLocalLinkMilestone\n"
-    "    .word .LscriptCall_223C @ 0x07A ClearLocalLinkMilestone\n"
-    "    .word .LscriptCall_2280 @ 0x07B IsCharacterBirthdayToday\n"
-    "    .word .LscriptCall_22F0 @ 0x07C GetNpcFriendship\n"
-    "    .word .LscriptCall_2334 @ 0x07D AddNpcFriendship\n"
-    "    .word .LscriptCall_2388 @ 0x07E SetNpcFriendship\n"
-    "    .word .LscriptCall_23DC @ 0x07F GetDaysSinceLastSpokenToNpc\n"
-    "    .word .LscriptCall_2420 @ 0x080 MarkNpcSpokenTo\n"
-    "    .word .LscriptCall_245C @ 0x081 WasNpcSpokenToToday\n"
-    "    .word .LscriptCall_24A4 @ 0x082 WasNpcSpokenToJustNow\n"
-    "    .word .LscriptCall_24EC @ 0x083 HasMetNpc\n"
-    "    .word .LscriptCall_2534 @ 0x084 MarkNpcGifted\n"
-    "    .word .LscriptCall_2570 @ 0x085 WasNpcGiftedToday\n"
-    "    .word .LscriptCall_25B8 @ 0x086 GetCharacterLove\n"
-    "    .word .LscriptCall_25FC @ 0x087 AddCharacterLove\n"
-    "    .word .LscriptCall_2650 @ 0x088 SetCharacterLove\n"
-    "    .word .LscriptCall_26A4 @ 0x089 SetEntityEventScript\n"
-    "    .word .LscriptCall_26EA @ 0x08A ClearEntityEventScript\n"
-    "    .word .LscriptCall_2718 @ 0x08B OpenSupermarketShop\n"
-    "    .word .LscriptCall_2730 @ 0x08C PurchaseSupermarketItem\n"
-    "    .word .LscriptCall_278E @ 0x08D OpenWonShop\n"
-    "    .word .LscriptCall_27A6 @ 0x08E OpenCarpenterShop\n"
-    "    .word .LscriptCall_27BE @ 0x08F OpenBlacksmithShop\n"
-    "    .word .LscriptCall_27D6 @ 0x090 OpenClinicShop\n"
-    "    .word .LscriptCall_27EE @ 0x091 OpenBeachCafeShop\n"
-    "    .word .LscriptCall_2806 @ 0x092 OpenYodelRanchShop\n"
-    "    .word .LscriptCall_281E @ 0x093 OpenWineryShop\n"
-    "    .word .LscriptCall_2836 @ 0x094 OpenInnShop\n"
-    "    .word .LscriptCall_284E @ 0x095 OpenPoultryFarmShop\n"
-    "    .word .LscriptCall_275E @ 0x096 OpenSpecialMerchantShop\n"
-    "    .word .LscriptCall_2776 @ 0x097 OpenGiftWrappingMenu\n"
-    "    .word .LscriptCall_2866 @ 0x098 ShowReferencePage\n"
-    "    .word .LscriptCall_2894 @ 0x099 OpenBookList\n"
-    "    .word .LscriptCall_28AC @ 0x09A OpenLetterList\n"
-    "    .word .LscriptCall_28C4 @ 0x09B OpenCalendar\n"
-    "    .word .LscriptCall_28DC @ 0x09C OpenToolChest (Mary: OpenShelf)\n"
-    "    .word .LscriptCall_28F4 @ 0x09D OpenRefrigerator (Mary: OpenToolChest)\n"
-    "    .word .LscriptCall_290C @ 0x09E OpenShelf (Mary: OpenRefrigerator)\n"
-    "    .word .LscriptCall_2924 @ 0x09F OpenClock\n"
-    "    .word .LscriptCall_2C14 @ 0x0A0 OpenCookingMenu\n"
-    "    .word .LscriptCall_2C2C @ 0x0A1 OpenRecipeList\n"
-    "    .word .LscriptCall_2C44 @ 0x0A2 RunGameCubeLink\n"
-    "    .word .LscriptCall_3C56 @ 0x0A3 OpenNameEntry\n"
-    "    .word .LscriptCall_2C5C @ 0x0A4 StartFarmInheritanceFlashback\n"
-    "    .word .LscriptCall_2C74 @ 0x0A5 OpenNameEntryKeyboard\n"
-    "    .word .LscriptCall_2C8C @ 0x0A6 OpenTownMap\n"
-    "    .word .LscriptCall_2CC0 @ 0x0A7 SelectFestivalAnimal\n"
-    "    .word .LscriptCall_2CEE @ 0x0A8 RunStaffCredits\n"
-    "    .word .LscriptCall_2D06 @ 0x0A9 OpenFarmingTutorial\n"
-    "    .word .LscriptCall_293C @ 0x0AA PrepareClockMenuTransition\n"
-    "    .word .LscriptCall_2954 @ 0x0AB RestoreAfterClockMenu\n"
-    "    .word .LscriptCall_296C @ 0x0AC PrepareCookingMenuTransition\n"
-    "    .word .LscriptCall_2984 @ 0x0AD RestoreAfterCookingMenu\n"
-    "    .word .LscriptCall_299C @ 0x0AE PrepareRecipeMenuTransition\n"
-    "    .word .LscriptCall_29B4 @ 0x0AF RestoreAfterRecipeMenu\n"
-    "    .word .LscriptCall_2B5A @ 0x0B0 RecordPlayerHasAlbum\n"
-    "    .word .LscriptCall_2B82 @ 0x0B1 SwapRecordPlayerAlbum\n"
-    "    .word .LscriptCall_2BF2 @ 0x0B2 RemoveRecordPlayerAlbum\n"
-    "    .word .LscriptCall_3D6C @ 0x0B3 LightFireplaceAtLocation\n"
-    "    .word .LscriptCall_3D9A @ 0x0B4 IsFireplaceLitAtLocation\n"
-    "    .word .LscriptCall_3E3C @ 0x0B5 SetVaseArticleId\n"
-    "    .word .LscriptCall_3E6A @ 0x0B6 GetVaseArticleId\n"
-    "    .word .LscriptCall_29CC @ 0x0B7 IsChickenFeedTroughFilled\n"
-    "    .word .LscriptCall_2A02 @ 0x0B8 FillChickenFeedTrough\n"
-    "    .word .LscriptCall_3EBC @ 0x0B9 BeginEggIncubation\n"
-    "    .word .LscriptCall_3EEA @ 0x0BA IsIncubatorOccupied\n"
-    "    .word .LscriptCall_5272 @ 0x0BB GetIncubatorCapacity\n"
-    "    .word .LscriptCall_5294 @ 0x0BC IsEggReadyToHatch\n"
-    "    .word .LscriptCall_52C8 @ 0x0BD AttemptEggHatch\n"
-    "    .word .LscriptCall_2A46 @ 0x0BE IsBarnFeedTroughFilled\n"
-    "    .word .LscriptCall_2A9C @ 0x0BF FillBarnFeedTrough\n"
-    "    .word .LscriptCall_2AFC @ 0x0C0 StartShipmentBoxDepositAnimation\n"
-    "    .word .LscriptCall_5322 @ 0x0C1 GetPregnancyStallCapacity\n"
-    "    .word .LscriptCall_5344 @ 0x0C2 IsBarnAnimalReadyToGiveBirth\n"
-    "    .word .LscriptCall_5378 @ 0x0C3 AttemptBarnAnimalBirth\n"
-    "    .word .LscriptCall_5560 @ 0x0C4 BuildMountainCottage\n"
-    "    .word .LscriptCall_556E @ 0x0C5 BuildSeasideCottage\n"
-    "    .word .LscriptCall_3C9C @ 0x0C6 HasGoldenLumberOnFarm\n"
-    "    .word .LscriptCall_557C @ 0x0C7 OpenDoor\n"
-    "    .word .LscriptCall_55A6 @ 0x0C8 CloseDoor\n"
-    "    .word .LscriptCall_2BC2 @ 0x0C9 RedrawRucksackShelfAfterPurchase\n"
-    "    .word .LscriptCall_2BDA @ 0x0CA RedrawBlueFeatherShelfAfterPurchase\n"
-    "    .word .LscriptCall_2D34 @ 0x0CB GetHarvestSpriteCurrentTask\n"
-    "    .word .LscriptCall_2D78 @ 0x0CC GetHarvestSpriteWorkDaysLeft\n"
-    "    .word .LscriptCall_2DBC @ 0x0CD GetHarvestSpriteTaskExperience\n"
-    "    .word .LscriptCall_2E14 @ 0x0CE HasHarvestSpritePlayedMinigameToday\n"
-    "    .word .LscriptCall_2E5C @ 0x0CF HasHarvestSpriteMinigameExperience\n"
-    "    .word .LscriptCall_2EC4 @ 0x0D0 StartHarvestSpriteTask\n"
-    "    .word .LscriptCall_2F2C @ 0x0D1 ScheduleHarvestSpriteTaskToEndAfterToday\n"
-    "    .word .LscriptCall_2F68 @ 0x0D2 IsHarvestSpriteDailyWorkComplete\n"
-    "    .word .LscriptCall_2FA2 @ 0x0D3 RunHarvestSpriteAnimalCareMinigame\n"
-    "    .word .LscriptCall_2FFE @ 0x0D4 RunHarvestSpriteHarvestingMinigame\n"
-    "    .word .LscriptCall_2FD0 @ 0x0D5 RunHarvestSpriteWateringMinigame\n"
-    "    .word .LscriptCall_302C @ 0x0D6 RunChickenFestivalContest\n"
-    "    .word .LscriptCall_3044 @ 0x0D7 RunHorseRace\n"
-    "    .word .LscriptCall_3072 @ 0x0D8 PrepareHorseRaceEntries\n"
-    "    .word .LscriptCall_30CC @ 0x0D9 OpenHorseRaceMedalExchange\n"
-    "    .word .LscriptCall_30E4 @ 0x0DA RunFrisbeeGame\n"
-    "    .word .LscriptCall_3118 @ 0x0DB RunFrisbeeTournamentRound\n"
-    "    .word .LscriptCall_3130 @ 0x0DC PrepareAnimalFestivalOpponents\n"
-    "    .word .LscriptCall_3158 @ 0x0DD GetTVShoppingSelection\n"
-    "    .word .LscriptCall_317C @ 0x0DE GetPendingTVShoppingItem\n"
-    "    .word .LscriptCall_31A0 @ 0x0DF IsTVShoppingDeliveryReady\n"
-    "    .word .LscriptCall_31C8 @ 0x0E0 SetTVShoppingSelection\n"
-    "    .word .LscriptCall_31F8 @ 0x0E1 ConfirmTVShoppingOrder\n"
-    "    .word .LscriptCall_3210 @ 0x0E2 CompleteTVShoppingDelivery\n"
-    "    .word .LscriptCall_33BC @ 0x0E3 IsVacationVillaBuilt\n"
-    "    .word .LscriptCall_33E0 @ 0x0E4 AreAllRequiredVillagersAtMaxFriendship\n"
-    "    .word .LscriptCall_3408 @ 0x0E5 HasShippedOneOfEachCrop\n"
-    "    .word .LscriptCall_343E @ 0x0E6 AreAllFarmAnimalsAtMaxAffection\n"
-    "    .word .LscriptCall_345C @ 0x0E7 HasShippedOneOfEachMineral\n"
-    "    .word .LscriptCall_3472 @ 0x0E8 HasCaughtEveryFishSpecies\n"
-    "    .word .LscriptCall_3496 @ 0x0E9 GetTotalFishCaught\n"
-    "    .word .LscriptCall_34B8 @ 0x0EA HasObtainedMythicTool\n"
-    "    .word .LscriptCall_3428 @ 0x0EB HasShippedOneOfEachProduct\n"
-    "    .word .LscriptCall_34D6 @ 0x0EC GetMoney\n"
-    "    .word .LscriptCall_34F8 @ 0x0ED AddMoney\n"
-    "    .word .LscriptCall_3528 @ 0x0EE SubtractMoney\n"
-    "    .word .LscriptCall_3D3C @ 0x0EF EnableScriptedNpcControl\n"
-    "    .word .LscriptCall_3D54 @ 0x0F0 DisableScriptedNpcControl\n"
-    "    .word .LscriptCall_3F20 @ 0x0F1 GetBlacksmithOrderId\n"
-    "    .word .LscriptCall_3F44 @ 0x0F2 IsBlacksmithOrderReady\n"
-    "    .word .LscriptCall_3F6C @ 0x0F3 CollectBlacksmithOrder\n"
-    "    .word .LscriptCall_44E0 @ 0x0F4 SetGameTime\n"
-    "    .word .LscriptCall_4554 @ 0x0F5 IsLetterWaiting\n"
-    "    .word .LscriptCall_458A @ 0x0F6 HasReceivedLetter\n"
-    "    .word .LscriptCall_45C0 @ 0x0F7 DeliverLetter\n"
-    "    .word .LscriptCall_45EC @ 0x0F8 MarkLetterRead\n"
-    "    .word .LscriptCall_4618 @ 0x0F9 GetWaitingLetterCount\n"
-    "    .word .LscriptCall_462E @ 0x0FA GetSavedLetterCount\n"
-    "    .word .LscriptCall_5514 @ 0x0FB ShowTelevisionMessage\n"
-    "    .word .LscriptCall_2B14 @ 0x0FC SetTelevisionProgram\n"
-    "    .word .LscriptCall_2B42 @ 0x0FD EndTelevisionProgram\n"
-    "    .word .LscriptCall_49F6 @ 0x0FE RefreshAllNpcSchedules\n"
-    "    .word .LscriptCall_4A0E @ 0x0FF DoesAnimalExist\n"
-    "    .word .LscriptCall_4A5A @ 0x100 CreateFarmHorse\n"
-    "    .word .LscriptCall_4AE4 @ 0x101 RemoveFarmHorse\n"
-    "    .word .LscriptCall_4B2A @ 0x102 GetAnimalName\n"
-    "    .word .LscriptCall_4B96 @ 0x103 GetInteractingAnimalIndex\n"
-    "    .word .LscriptCall_4BB0 @ 0x104 HasAnimalBeenTalkedTo\n"
-    "    .word .LscriptCall_4BFA @ 0x105 SetAnimalTalkedTo\n"
-    "    .word .LscriptCall_4C86 @ 0x106 AddAnimalAffection\n"
-    "    .word .LscriptCall_4CDE @ 0x107 IsAnimalUnhappy\n"
-    "    .word .LscriptCall_4D28 @ 0x108 IsAnimalSick\n"
-    "    .word .LscriptCall_4D72 @ 0x109 IsAnimalPregnant\n"
-    "    .word .LscriptCall_4DBC @ 0x10A GetAnimalHealthyPregnancyDays\n"
-    "    .word .LscriptCall_4C3E @ 0x10B GetAnimalAge\n"
-    "    .word .LscriptCall_4E04 @ 0x10C GetAnimalAffection\n"
-    "    .word .LscriptCall_4E4C @ 0x10D GetAnimalGrowthStage\n"
-    "    .word .LscriptCall_4F3A @ 0x10E IsSheepSheared\n"
-    "    .word .LscriptCall_5036 @ 0x10F CountAnimalsByLifeState\n"
-    "    .word .LscriptCall_5158 @ 0x110 ShowLivestockNeglectDeathSummary\n"
-    "    .word .LscriptCall_5170 @ 0x111 RemoveLivestockDeadFromNeglect\n"
-    "    .word .LscriptCall_5188 @ 0x112 ShowNaturalLivestockDeathSummary\n"
-    "    .word .LscriptCall_51A0 @ 0x113 RemoveNaturallyDeadLivestock\n"
-    "    .word .LscriptCall_53D2 @ 0x114 IsCowAtBarnSlot\n"
-    "    .word .LscriptCall_48D0 @ 0x115 GetCowCount\n"
-    "    .word .LscriptCall_48E6 @ 0x116 GetSheepCount\n"
-    "    .word .LscriptCall_4908 @ 0x117 GetChickenCount\n"
-    "    .word .LscriptCall_4F74 @ 0x118 SetContestAnimal\n"
-    "    .word .LscriptCall_4FBA @ 0x119 ClearContestAnimal\n"
-    "    .word .LscriptCall_4FE8 @ 0x11A GetContestAnimalIndex\n"
-    "    .word .LscriptCall_547C @ 0x11B SetTextVariableToCaughtFishName\n"
-    "    .word .LscriptCall_54B4 @ 0x11C GetCaughtFishSize\n"
-    "    .word .LscriptCall_54D4 @ 0x11D IsCaughtFishMaximumSize\n"
-    "    .word .LscriptCall_54F4 @ 0x11E IsCaughtFishKing\n"
-    "    .word .LscriptCall_3558 @ 0x11F SelectMoonViewingPartner\n"
-    "    .word .LscriptCall_387E @ 0x120 GetCookingFestivalDishRating\n"
-    "    .word .LscriptCall_3B7C @ 0x121 SelectThomasStockingGift\n"
-    "    .word .LscriptCall_3BA8 @ 0x122 GetRandomSpouseGiftArticleId\n"
-    "    .word .LscriptCall_3BDE @ 0x123 UnlockNextVanAlbum\n"
-    "    .word .LscriptCall_3C04 @ 0x124 AreAllVanAlbumsAvailable\n"
-    "    .word .LscriptCall_3CB2 @ 0x125 SetPlayerNicknameForSpouse\n"
-    "    .word .LscriptCall_4650 @ 0x126 PlacePlayerAtFarmhouseBed\n"
-    "    .word .LscriptCall_46A0 @ 0x127 FlashScreenColor\n"
-    "    .word .LscriptCall_475C @ 0x128 RebuildMapEntitiesForNewDay\n"
-    "    .word .LscriptCall_5AF0 @ 0x129 CureAllSickLivestock\n"
-    "    .word .LscriptCall_5A4E @ 0x12A AddAffectionToAllFarmAnimals\n"
-    "    .word .LscriptCall_4870 @ 0x12B EnableShootingStarShippingBonus\n"
-    "    .word .LscriptCall_4888 @ 0x12C GetAmountShipped\n"
-    "    .word .LscriptCall_544C @ 0x12D CreatePlayerChildEntity\n"
-    "    .word .LscriptCall_5B04 @ 0x12E RelocateEntityToMap\n"
-    "    .word .LscriptCall_566C @ 0x12F CreateNewYearSunriseEffect\n"
-    "    .word .LscriptCall_5680 @ 0x130 PlayNewYearSunriseEffect\n"
-    "    .word .LscriptCall_5698 @ 0x131 DestroyNewYearSunriseEffect\n"
-    "    .word .LscriptCall_56AC @ 0x132 PlayStarSparkleEffect\n"
-    "    .word .LscriptCall_5BBA @ 0x133 GetKnownRecipeCount\n"
-    "    .word .LscriptCall_4716 @ 0x134 GenerateMineFloorLayout\n"
-    "    .word .LscriptCall_5464 @ 0x135 DescendMineFloor\n"
-    "    .word .LscriptCall_55D0 @ 0x136 IsToolCursed\n"
-    "    .word .LscriptCall_5604 @ 0x137 AdvanceCursedToolLiftProgress\n"
-    "    .word .LscriptCall_5638 @ 0x138 AttemptChurchCursedToolRemoval\n"
-    "    .word .LscriptCall_5778 @ 0x139 CreateEventIcon\n"
-    "    .word .LscriptCall_5806 @ 0x13A RemoveEventIcon\n"
-    "    .word .LscriptCall_585E @ 0x13B GetFoodIconId\n"
-    "    .word .LscriptCall_589E @ 0x13C GetArticleIconId\n"
-    "    .word .LscriptCall_5830 @ 0x13D GetToolIconId\n"
-    "    .word .LscriptCall_5C96 @ 0x13E NoOpTutorialFieldTile\n"
-    "    .word .LscriptCall_5C96 @ 0x13F NoOpTutorialFieldObject\n"
-    "    .word .LscriptCall_5C96 @ 0x140 NoOpTutorialEggDefinition\n"
-    "    .word .LscriptCall_5C96 @ 0x141 NoOpTutorialEggSelection\n"
-    "    .word .LscriptCall_5BEC @ 0x142 BeginHoldingActorGraphic\n"
-    "    .word .LscriptCall_5C96 @ 0x143 NoOpAnimalEventEntityInitialization\n"
-    "    .word .LscriptCall_5C42 @ 0x144 SetTextVariableToProductName\n"
-    "    .word .LscriptCall_5C1E @ 0x145 GetEventContextValue\n"
-    "    .word .LscriptCall_1EB8 @ 0x146 CycleBackwardToNonCursedTool\n"
-    ".LnativeScriptCallHandlersEnd:\n"
-    ".LscriptCall_0544:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    b .LscriptCall_0552\n"
-    ".LscriptCall_054C:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r5, r2\n"
-    ".LscriptCall_0552:\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_055C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_055C:\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0564:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r2, r5, r3\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0582\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0582:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0594\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0594:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_05A6\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_05A6:\n"
-    "    ldr r4, [r2]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_05B8\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_05B8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_05C8\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_05C8:\n"
-    "    mov r6, r8\n"
-    "    str r6, [sp]\n"
-    "    adds r2, r7, #0\n"
-    "    bl SetEntityPosition__9GameSceneUiiiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_05D6:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_05F2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_05F2:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_0602\n"
-    "    bl .LscriptCall_501E\n"
-    ".LscriptCall_0602:\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    bl GetEntityX__9GameSceneUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_0610:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_062C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_062C:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_063C\n"
-    "    bl .LscriptCall_501E\n"
-    ".LscriptCall_063C:\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    bl GetEntityY__9GameSceneUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_064A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0666\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0666:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_0678\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0678:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0688\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0688:\n"
-    "    bl SetEntityFacing__9GameSceneUiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0690:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r6, r5, r4\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_06AC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_06AC:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_06BE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_06BE:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_06D0\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_06D0:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_06E0\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_06E0:\n"
-    "    bl OffsetEntityPosition__9GameSceneUiii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_06E8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0704\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0704:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_0716\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0716:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0726\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0726:\n"
-    "    bl SetEntitySpritePriority__9GameSceneUiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_072E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_074A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_074A:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_075A\n"
-    "    bl .LscriptCall_501E\n"
-    ".LscriptCall_075A:\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    bl GetEntityFacing__9GameSceneUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_0768:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r6, r5, r2\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0784\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0784:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0796\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0796:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_07A8\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_07A8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_07B8\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_07B8:\n"
-    "    lsls r3, r3, #0x10\n"
-    "    bl MoveEntityXTo__9GameSceneUiUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_07C2:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_07DE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_07DE:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_07F0\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_07F0:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_0802\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0802:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0812\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0812:\n"
-    "    bl MoveEntityXTo__9GameSceneUiUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_081A:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0836\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0836:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0848\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0848:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_085A\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_085A:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_086A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_086A:\n"
-    "    lsls r3, r3, #0x10\n"
-    "    bl MoveEntityYTo__9GameSceneUiUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0874:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0890\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0890:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_08A2\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_08A2:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_08B4\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_08B4:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_08C4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_08C4:\n"
-    "    bl MoveEntityYTo__9GameSceneUiUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_08CC:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_08E2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_08E2:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_08F2\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_08F2:\n"
-    "    bl WaitForEntityMovement__9GameSceneUi\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_08FA:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0916\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0916:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_0928\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0928:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0938\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0938:\n"
-    "    bl SetEntityAnim__9GameSceneUiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0940:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_0956\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0956:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0966\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0966:\n"
-    "    bl NoOp014__9GameScenei\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_096E:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_0984\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0984:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0994\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0994:\n"
-    "    bl HideEntity__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_099C:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_09B8\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_09B8:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_09CA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_09CA:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_09DC\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_09DC:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_09EC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_09EC:\n"
-    "    bl StartEntityEffect__9GameSceneUiUiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_09F4:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_0A0A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0A0A:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0A1A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0A1A:\n"
-    "    bl StopEntityEffect__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0A22:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0A3E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0A3E:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_0A50\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0A50:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0A60\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0A60:\n"
-    "    bl SetEntityAuxRenderProfile__9GameSceneUiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0A68:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0A84\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0A84:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0A96\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0A96:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_0AA8\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0AA8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_0AB8\n"
-    "    bl ChangeMap__9GameSceneUiii\n"
-    ".LscriptCall_0AB8:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_0ACC @ =0x000034D8\n"
-    "    adds r0, r0, r1\n"
-    "    bl ClearAll__13MapPatchFlags\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0ACC: .word 0x000034D8\n"
-    ".LscriptCall_0AD0:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r6, r5, r2\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0AEC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0AEC:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0AFE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0AFE:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_0B10\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_0B10:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0B20\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0B20:\n"
-    "    bl PanCameraTo__9GameSceneiiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0B28:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0B38\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0B38:\n"
-    "    bl WaitForCameraMovement__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0B40:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0B5C\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0B5C:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_0B6E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0B6E:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    bne .LscriptCall_0B7E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0B7E:\n"
-    "    add r0, sp, #0xc\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0\n"
-    "    movs r1, #0x80\n"
-    "    lsls r1, r1, #1\n"
-    "    strh r1, [r0]\n"
-    "    strh r1, [r0, #2]\n"
-    "    strh r3, [r0, #4]\n"
-    "    strb r2, [r0, #6]\n"
-    "    strb r2, [r0, #7]\n"
-    "    strb r2, [r0, #8]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r7, #0\n"
-    "    add r3, sp, #0xc\n"
-    "    bl PlayBGM__9GameSceneiUiRC20GameSceneBgmSettings\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0BA4:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0BB4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0BB4:\n"
-    "    bl StopBGM__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0BBC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0BD8\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0BD8:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_0BEA\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_0BEA:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0BFA\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0BFA:\n"
-    "    bl PlaySong__9GameSceneiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0C02:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0C12\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0C12:\n"
-    "    bl StopAllSongs__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0C1A:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0C2A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0C2A:\n"
-    "    bl TalkResetUi__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0C32:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0C42\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0C42:\n"
-    "    bl TalkOpen__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0C4A:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0C5A\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0C5A:\n"
-    "    bl TalkClose__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0C62:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0C78\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0C78:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0C88\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0C88:\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r3, r0\n"
-    "    bhi .LscriptCall_0C9E\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_0CA0\n"
-    ".LscriptCall_0C9E:\n"
-    "    ldr r1, .LscriptCall_0CAC @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0CA0:\n"
-    "    adds r0, r2, #0\n"
-    "    movs r2, #0x40\n"
-    "    bl TalkMessage__9GameScenePCcUi\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0CAC: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0CB0:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0CC6\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0CC6:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0CD6\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0CD6:\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r3, r0\n"
-    "    bhi .LscriptCall_0CEC\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_0CEE\n"
-    ".LscriptCall_0CEC:\n"
-    "    ldr r1, .LscriptCall_0CFC @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0CEE:\n"
-    "    adds r0, r2, #0\n"
-    "    movs r2, #0\n"
-    "    bl TalkMessage__9GameScenePCcUi\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0CFC: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0D00:\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r2, r5, r3\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0D16\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0D16:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0D26\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0D26:\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r3, r0\n"
-    "    bhi .LscriptCall_0D3C\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_0D3E\n"
-    ".LscriptCall_0D3C:\n"
-    "    ldr r1, .LscriptCall_0D4C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0D3E:\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r4, #0\n"
-    "    bl TalkMessage__9GameScenePCcUi\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0D4C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0D50:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_0D66\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_0D66:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0D76\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0D76:\n"
-    "    bl TalkSetNameplateCharacter__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0D7E:\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r2, r5, r3\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0D94\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0D94:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0DA4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0DA4:\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r3, r0\n"
-    "    bhi .LscriptCall_0DBA\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_0DBC\n"
-    ".LscriptCall_0DBA:\n"
-    "    ldr r1, .LscriptCall_0DC8 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0DBC:\n"
-    "    adds r0, r2, #0\n"
-    "    bl TalkSetNameplateText__9GameScenePCc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0DC8: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0DCC:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0DDC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0DDC:\n"
-    "    bl TalkClearNameplate__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_0DE4:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0E02\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0E02:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0E14\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0E14:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0E26\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0E26:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0E36\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0E36:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_0E4A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r6, r1, r0\n"
-    "    b .LscriptCall_0E4C\n"
-    ".LscriptCall_0E4A:\n"
-    "    ldr r6, .LscriptCall_0E60 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0E4C:\n"
-    "    cmp r7, r4\n"
-    "    bhi .LscriptCall_0E64\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r7, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_0E66\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0E60: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0E64:\n"
-    "    ldr r2, .LscriptCall_0E7C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0E66:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_0E80\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_0E82\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0E7C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0E80:\n"
-    "    ldr r3, .LscriptCall_0E9C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0E82:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    adds r1, r6, #0\n"
-    "    bl TalkPromptChoices__9GameScenePCcN41\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0E9C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0EA0:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0EBE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0EBE:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0ED2\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0ED2:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0EE4\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0EE4:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0EF6\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0EF6:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_0F06\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_0F06:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_0F1A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r7, r1, r0\n"
-    "    b .LscriptCall_0F1C\n"
-    ".LscriptCall_0F1A:\n"
-    "    ldr r7, .LscriptCall_0F30 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F1C:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_0F34\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_0F36\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0F30: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F34:\n"
-    "    ldr r2, .LscriptCall_0F4C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F36:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_0F50\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_0F52\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0F4C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F50:\n"
-    "    ldr r3, .LscriptCall_0F68 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F52:\n"
-    "    cmp sb, r4\n"
-    "    bhi .LscriptCall_0F6C\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r4, sb\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_0F6E\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0F68: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F6C:\n"
-    "    ldr r1, .LscriptCall_0F88 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F6E:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    str r1, [sp]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #4]\n"
-    "    adds r1, r7, #0\n"
-    "    bl TalkPromptChoices__9GameScenePCcN41\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_0F88: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_0F8C:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sl, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0FAA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0FAA:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0FBE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0FBE:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0FD2\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0FD2:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0FE4\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0FE4:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_0FF6\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_0FF6:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1006\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_1006:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_101A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r7, r1, r0\n"
-    "    b .LscriptCall_101C\n"
-    ".LscriptCall_101A:\n"
-    "    ldr r7, .LscriptCall_1030 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_101C:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_1034\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_1036\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1030: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1034:\n"
-    "    ldr r2, .LscriptCall_104C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1036:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_1050\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_1052\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_104C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1050:\n"
-    "    ldr r3, .LscriptCall_1068 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1052:\n"
-    "    cmp sb, r4\n"
-    "    bhi .LscriptCall_106C\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r6, sb\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r6, r1, r0\n"
-    "    b .LscriptCall_106E\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1068: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_106C:\n"
-    "    ldr r6, .LscriptCall_1084 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_106E:\n"
-    "    cmp sl, r4\n"
-    "    bhi .LscriptCall_1088\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r4, sl\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_108A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1084: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1088:\n"
-    "    ldr r1, .LscriptCall_10A0 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_108A:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    str r6, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    adds r1, r7, #0\n"
-    "    bl TalkPromptChoices__9GameScenePCcN41\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_10A0: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_10A4:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_10C0\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_10C0:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_10D2\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_10D2:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_10E2\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_10E2:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_10F6\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_10F8\n"
-    ".LscriptCall_10F6:\n"
-    "    ldr r3, .LscriptCall_110C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_10F8:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_1110\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_1112\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_110C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1110:\n"
-    "    ldr r2, .LscriptCall_1130 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1112:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    adds r1, r3, #0\n"
-    "    movs r3, #0\n"
-    "    bl TalkChoices__9GameScenePCcN51\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1130: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1134:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1152\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1152:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1164\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1164:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1176\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1176:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1186\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_1186:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_119A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r6, r1, r0\n"
-    "    b .LscriptCall_119C\n"
-    ".LscriptCall_119A:\n"
-    "    ldr r6, .LscriptCall_11B0 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_119C:\n"
-    "    cmp r7, r4\n"
-    "    bhi .LscriptCall_11B4\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r7, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_11B6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_11B0: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_11B4:\n"
-    "    ldr r2, .LscriptCall_11CC @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_11B6:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_11D0\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_11D2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_11CC: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_11D0:\n"
-    "    ldr r3, .LscriptCall_11EC @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_11D2:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    adds r1, r6, #0\n"
-    "    bl TalkChoices__9GameScenePCcN51\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_11EC: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_11F0:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_120E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_120E:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1222\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1222:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1234\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1234:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1246\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1246:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1256\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_1256:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_126A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r7, r1, r0\n"
-    "    b .LscriptCall_126C\n"
-    ".LscriptCall_126A:\n"
-    "    ldr r7, .LscriptCall_1280 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_126C:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_1284\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_1286\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1280: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1284:\n"
-    "    ldr r2, .LscriptCall_129C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1286:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_12A0\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_12A2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_129C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_12A0:\n"
-    "    ldr r3, .LscriptCall_12B8 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_12A2:\n"
-    "    cmp sb, r4\n"
-    "    bhi .LscriptCall_12BC\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r4, sb\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_12BE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_12B8: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_12BC:\n"
-    "    ldr r1, .LscriptCall_12D8 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_12BE:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    str r1, [sp]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    adds r1, r7, #0\n"
-    "    bl TalkChoices__9GameScenePCcN51\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_12D8: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_12DC:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sl, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_12FA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_12FA:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_130E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_130E:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1322\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1322:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1334\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1334:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1346\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1346:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1356\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_1356:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_136A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r7, r1, r0\n"
-    "    b .LscriptCall_136C\n"
-    ".LscriptCall_136A:\n"
-    "    ldr r7, .LscriptCall_1380 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_136C:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_1384\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_1386\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1380: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1384:\n"
-    "    ldr r2, .LscriptCall_139C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1386:\n"
-    "    cmp r8, r4\n"
-    "    bhi .LscriptCall_13A0\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r3, r8\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_13A2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_139C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13A0:\n"
-    "    ldr r3, .LscriptCall_13B8 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13A2:\n"
-    "    cmp sb, r4\n"
-    "    bhi .LscriptCall_13BC\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r6, sb\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r6, r1, r0\n"
-    "    b .LscriptCall_13BE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_13B8: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13BC:\n"
-    "    ldr r6, .LscriptCall_13D4 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13BE:\n"
-    "    cmp sl, r4\n"
-    "    bhi .LscriptCall_13D8\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r4, sl\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_13DA\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_13D4: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13D8:\n"
-    "    ldr r1, .LscriptCall_13F4 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13DA:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    str r6, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #8]\n"
-    "    adds r1, r7, #0\n"
-    "    bl TalkChoices__9GameScenePCcN51\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_13F4: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_13F8:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov ip, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1416\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1416:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sl, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_142A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_142A:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_143E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_143E:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1450\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1450:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1462\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1462:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1474\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_1474:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1484\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_1484:\n"
-    "    ldr r4, [r5, #0x10]\n"
-    "    cmp r3, r4\n"
-    "    bhi .LscriptCall_149A\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    mov r8, r1\n"
-    "    b .LscriptCall_149E\n"
-    ".LscriptCall_149A:\n"
-    "    ldr r2, .LscriptCall_14B0 @ =gText_ScriptEngineUi_Error\n"
-    "    mov r8, r2\n"
-    ".LscriptCall_149E:\n"
-    "    cmp r6, r4\n"
-    "    bhi .LscriptCall_14B4\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_14B6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_14B0: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14B4:\n"
-    "    ldr r2, .LscriptCall_14C8 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14B6:\n"
-    "    cmp r7, r4\n"
-    "    bhi .LscriptCall_14CC\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r7, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r3, r1, r0\n"
-    "    b .LscriptCall_14CE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_14C8: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14CC:\n"
-    "    ldr r3, .LscriptCall_14E4 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14CE:\n"
-    "    cmp sb, r4\n"
-    "    bhi .LscriptCall_14E8\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r6, sb\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r7, r1, r0\n"
-    "    b .LscriptCall_14EA\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_14E4: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14E8:\n"
-    "    ldr r7, .LscriptCall_1500 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_14EA:\n"
-    "    cmp sl, r4\n"
-    "    bhi .LscriptCall_1504\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r6, sl\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r6, r1, r0\n"
-    "    b .LscriptCall_1506\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1500: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1504:\n"
-    "    ldr r6, .LscriptCall_151C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1506:\n"
-    "    cmp ip, r4\n"
-    "    bhi .LscriptCall_1520\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    mov r4, ip\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_1522\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_151C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1520:\n"
-    "    ldr r1, .LscriptCall_153C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1522:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    str r7, [sp]\n"
-    "    str r6, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    mov r1, r8\n"
-    "    bl TalkChoices__9GameScenePCcN51\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_153C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1540:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1556\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1556:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1566\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1566:\n"
-    "    bl TalkSetPortrait__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_156E:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_157E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_157E:\n"
-    "    bl TalkClearPortrait__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1586:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_159C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_159C:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_15AC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_15AC:\n"
-    "    bl TalkShowHeartIndicator__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_15B4:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_15C4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_15C4:\n"
-    "    bl TalkHideHeartIndicator__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_15CC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_15E8\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_15E8:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_15FA\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_15FA:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_1608\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1608:\n"
-    "    mov r3, sp\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r3]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r6, #0\n"
-    "    movs r3, #1\n"
-    "    bl FadeScreen__9GameSceneUiibT3\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_161A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1636\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1636:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_1648\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1648:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_1656\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1656:\n"
-    "    mov r3, sp\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r3]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r6, #0\n"
-    "    movs r3, #0\n"
-    "    bl FadeScreen__9GameSceneUiibT3\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1668:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1684\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1684:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_1696\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1696:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_16A4\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_16A4:\n"
-    "    mov r3, sp\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r3]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r6, #0\n"
-    "    movs r3, #0\n"
-    "    bl FadeScreen__9GameSceneUiibT3\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_16B6:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_16CC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_16CC:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_16DA\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_16DA:\n"
-    "    bl WaitFrames__9GameScenei\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_16E0:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_16F6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_16F6:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1706\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1706:\n"
-    "    movs r2, #0\n"
-    "    bl CallScript__9GameSceneii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1710:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_172C\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_172C:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_173E\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_173E:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_174E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_174E:\n"
-    "    bl TextVariableSetNumber__9GameSceneUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1756:\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1772\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_1772:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1784\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_1784:\n"
-    "    ldr r4, [r6]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_1796\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_1796:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_17A6\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_17A6:\n"
-    "    bl TextVariableSetNumberFieldWidth__9GameSceneUiiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_17AE:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_17CA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_17CA:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_17DC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_17DC:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_17EC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_17EC:\n"
-    "    adds r3, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r6, r0\n"
-    "    bhi .LscriptCall_1802\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r1, r0\n"
-    "    b .LscriptCall_1804\n"
-    ".LscriptCall_1802:\n"
-    "    ldr r2, .LscriptCall_1810 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1804:\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl TextVariableSetString__9GameSceneUiPCc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1810: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_1814:\n"
-    "    bl rand\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, .LscriptCall_182C @ =0x00007FFF\n"
-    "    ands r4, r0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_182C: .word 0x00007FFF\n"
-    ".LscriptCall_1830:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_184C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_184C:\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_185E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_185E:\n"
-    "    cmp r5, r7\n"
-    "    bgt .LscriptCall_1874\n"
-    "    bl rand\n"
-    "    subs r1, r7, r5\n"
-    "    adds r1, #1\n"
-    "    bl __modsi3\n"
-    "    adds r2, r0, r5\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_1874:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bls .LscriptCall_187E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_187E:\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    movs r1, #0\n"
-    "    bl .LscriptCall_541A\n"
-    ".LscriptCall_1888:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_18A4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_18A4:\n"
-    "    adds r0, r5, #0\n"
-    "    bl VarGet__12ScriptEngineUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_18B0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_18CC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_18CC:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_18DE\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_18DE:\n"
-    "    adds r0, r5, #0\n"
-    "    bl VarSet__12ScriptEngineUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_18E8:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r4, [r1]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r2, r0\n"
-    "    ldr r3, [r0]\n"
-    "    adds r6, r1, #0\n"
-    "    mov r8, r2\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_1908\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_1908:\n"
-    "    cmp r3, #1\n"
-    "    beq .LscriptCall_1934\n"
-    "    cmp r3, #1\n"
-    "    bgt .LscriptCall_1916\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_1920\n"
-    "    b .LscriptCall_1970\n"
-    ".LscriptCall_1916:\n"
-    "    cmp r3, #2\n"
-    "    beq .LscriptCall_1948\n"
-    "    cmp r3, #3\n"
-    "    beq .LscriptCall_195C\n"
-    "    b .LscriptCall_1970\n"
-    ".LscriptCall_1920:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_192A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_192A:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #1\n"
-    "    bl .LscriptCall_3E32\n"
-    ".LscriptCall_1934:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_193E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_193E:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #0\n"
-    "    bl .LscriptCall_3E32\n"
-    ".LscriptCall_1948:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1952\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1952:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #3\n"
-    "    bl .LscriptCall_3E32\n"
-    ".LscriptCall_195C:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1966\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1966:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #2\n"
-    "    bl .LscriptCall_3E32\n"
-    ".LscriptCall_1970:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_197A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_197A:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #1\n"
-    "    bl .LscriptCall_3E32\n"
-    ".LscriptCall_1984:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_19A0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_19A0:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_19B0\n"
-    "    bl .LscriptCall_501E\n"
-    ".LscriptCall_19B0:\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    bl GetEntityMap__9GameSceneUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_19BE:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_19D8 @ =0x00001C2C\n"
-    "    adds r0, r0, r3\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    bl .LscriptCall_5BCC\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_19D8: .word 0x00001C2C\n"
-    ".LscriptCall_19DC:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_1A34 @ =0x00001C2C\n"
-    "    adds r4, r0, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1A38\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r6, #1\n"
-    "    bne .LscriptCall_1A38\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    adds r1, r0, #0\n"
-    "    add r0, sp, #0x18\n"
-    "    strb r1, [r0]\n"
-    "    bl CanBeDiscarded__C7Article\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_1A38\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1A2A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1A2A:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r6, [r0]\n"
-    "    bl .LscriptCall_5BE2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1A34: .word 0x00001C2C\n"
-    ".LscriptCall_1A38:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1A4C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1A4C:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1A56:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1A84 @ =0x00001C2C\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1A88\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1A84: .word 0x00001C2C\n"
-    ".LscriptCall_1A88:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1A9C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1A9C:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1AA8:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1AD8 @ =0x00001C2C\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1ADC\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemWrapped\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1AD8: .word 0x00001C2C\n"
-    ".LscriptCall_1ADC:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1AF0\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1AF0:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1AFA:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1B3C @ =0x00001C2C\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1B40\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1B40\n"
-    "    add r0, sp, #0xc\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetHeldFood\n"
-    "    add r0, sp, #0xc\n"
-    "    bl GetId__C4Food\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1B3C: .word 0x00001C2C\n"
-    ".LscriptCall_1B40:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1B54\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1B54:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1B60:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1BA4 @ =0x00001C2C\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1BA8\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #1\n"
-    "    bne .LscriptCall_1BA8\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x19\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C7Article\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1BA4: .word 0x00001C2C\n"
-    ".LscriptCall_1BA8:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1BBC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1BBC:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1BC8:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1C00 @ =0x00001C2C\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1C04\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #3\n"
-    "    bne .LscriptCall_1C04\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetHeldChickenSlot\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1C00: .word 0x00001C2C\n"
-    ".LscriptCall_1C04:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1C18\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1C18:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_1C24:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1C32\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1C32:\n"
-    "    bl UsePlayerHeldItem__9GameScene\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1C38:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1C48\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1C48:\n"
-    "    bl ClearPlayerHeldItem__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1C50:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r3, r5, r2\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1C66\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1C66:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    bne .LscriptCall_1C74\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1C74:\n"
-    "    add r4, sp, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    bl __4FoodUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x11\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r0, r1\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0x12\n"
-    "    ldrb r1, [r1]\n"
-    "    lsls r1, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItemG4Food\n"
-    "    adds r0, r5, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #0\n"
-    "    bl SetPlayerHeldItem__9GameSceneRC12RucksackItemb\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1CA4:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1CBA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1CBA:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    beq .LscriptCall_1DAE\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1a\n"
-    "    adds r0, r4, #0\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItemG7Article\n"
-    "    adds r0, r5, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #0\n"
-    "    bl SetPlayerHeldItem__9GameSceneRC12RucksackItemb\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1CE4:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1CFA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1CFA:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    beq .LscriptCall_1DAE\n"
-    "    add r4, sp, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    bl __4FoodUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x11\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r0, r1\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0x12\n"
-    "    ldrb r1, [r1]\n"
-    "    lsls r1, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItemG4Food\n"
-    "    adds r0, r5, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #1\n"
-    "    bl SetPlayerHeldItem__9GameSceneRC12RucksackItemb\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1D36:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1D4C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1D4C:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    beq .LscriptCall_1DAE\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1b\n"
-    "    adds r0, r4, #0\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItemG7Article\n"
-    "    adds r0, r5, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #1\n"
-    "    bl SetPlayerHeldItem__9GameSceneRC12RucksackItemb\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1D76:\n"
-    "    movs r4, #0\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_1D8C\n"
-    "    bl TryShipPlayerHeldItem__9GameScene\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    ".LscriptCall_1D8C:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bhi .LscriptCall_1DA6\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r4, [r0]\n"
-    "    adds r0, r3, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_1DA6:\n"
-    "    cmp r4, #0\n"
-    "    bne .LscriptCall_1DAE\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1DAE:\n"
-    "    movs r0, #1\n"
-    "    bl .LscriptCall_5C98\n"
-    ".LscriptCall_1DB4:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_1DAE\n"
-    "    bl ThrowPlayerHeldItem__9GameScene\n"
-    "    b .LscriptCall_1DAE\n"
-    ".LscriptCall_1DC6:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_1E14 @ =0x00001C34\n"
-    "    adds r4, r0, r1\n"
-    "    movs r6, #1\n"
-    "    rsbs r6, r6, #0\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1DF4\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    add r0, sp, #0x1c\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    adds r6, r0, #0\n"
-    ".LscriptCall_1DF4:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1E08\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1E08:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r6, [r0]\n"
-    "    bl .LscriptCall_5BE2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1E14: .word 0x00001C34\n"
-    ".LscriptCall_1E18:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_1E5C @ =0x00001C34\n"
-    "    adds r4, r0, r6\n"
-    "    movs r6, #1\n"
-    "    rsbs r6, r6, #0\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_1E3C\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetAmount__C9ToolStack\n"
-    "    adds r6, r0, #0\n"
-    ".LscriptCall_1E3C:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_1E50\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1E50:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r6, [r0]\n"
-    "    bl .LscriptCall_5BE2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1E5C: .word 0x00001C34\n"
-    ".LscriptCall_1E60:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r3, r5, r1\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_1E7C\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1E7C:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1E8E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_1E8E:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r5, [r0]\n"
-    "    ldr r3, .LscriptCall_1EB4 @ =0x00001C34\n"
-    "    adds r5, r5, r3\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x1d\n"
-    "    adds r0, r4, #0\n"
-    "    bl __4ToolUi\n"
-    "    ldrb r1, [r4]\n"
-    "    add r0, sp, #0xc\n"
-    "    adds r2, r6, #0\n"
-    "    bl __9ToolStackG4ToolUi\n"
-    "    adds r0, r5, #0\n"
-    "    b .LscriptCall_1F98\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1EB4: .word 0x00001C34\n"
-    ".LscriptCall_1EB8:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_1EC8 @ =0x00001BD8\n"
-    "    adds r7, r0, r6\n"
-    "    movs r6, #0\n"
-    "    b .LscriptCall_1F54\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1EC8: .word 0x00001BD8\n"
-    ".LscriptCall_1ECC:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x1e\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #5\n"
-    "    beq .LscriptCall_1F52\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x1f\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0xd\n"
-    "    beq .LscriptCall_1F52\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    add r0, sp, #0x20\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x15\n"
-    "    beq .LscriptCall_1F52\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x21\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x1d\n"
-    "    beq .LscriptCall_1F52\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x22\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x25\n"
-    "    beq .LscriptCall_1F52\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x23\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x2d\n"
-    "    beq .LscriptCall_1F52\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1F52:\n"
-    "    adds r6, #1\n"
-    ".LscriptCall_1F54:\n"
-    "    cmp r6, #9\n"
-    "    bls .LscriptCall_1F5C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_1F5C:\n"
-    "    adds r0, r7, #0\n"
-    "    bl CycleFarmerToolBackward\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_1F80 @ =0x00001C34\n"
-    "    adds r4, r0, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_1ECC\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1F80: .word 0x00001C34\n"
-    ".LscriptCall_1F84:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r6, .LscriptCall_1FA4 @ =0x00001C34\n"
-    "    adds r4, r4, r6\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __9ToolStack\n"
-    "    adds r0, r4, #0\n"
-    ".LscriptCall_1F98:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #2\n"
-    "    bl memcpy\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1FA4: .word 0x00001C34\n"
-    ".LscriptCall_1FA8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1FC4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1FC4:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_1FDC @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetFirstSlotWithFood__C8RucksackUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_1FDC: .word 0x00001C38\n"
-    ".LscriptCall_1FE0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_1FFC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_1FFC:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2014 @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetFirstSlotWithArticle__C8RucksackUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2014: .word 0x00001C38\n"
-    ".LscriptCall_2018:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_202E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_202E:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_2050 @ =0x00001C38\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetItemAt__8RucksackUi\n"
-    "    adds r4, r0, #0\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    str r0, [r4]\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2050: .word 0x00001C38\n"
-    ".LscriptCall_2054:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_2068 @ =0x00001C38\n"
-    "    adds r0, r0, r4\n"
-    "    bl GetFirstFreeToolSlot__C8Rucksack\n"
-    "    bl .LscriptCall_5BCA\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2068: .word 0x00001C38\n"
-    ".LscriptCall_206C:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_208C @ =0x00001C38\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetFirstFreeItemSlot__C8Rucksack\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_208C: .word 0x00001C38\n"
-    ".LscriptCall_2090:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_20AC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_20AC:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_20BE\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_20BE:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_20D4 @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddAmountOfArticle__8RucksackUiUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_20D4: .word 0x00001C38\n"
-    ".LscriptCall_20D8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_20F4\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_20F4:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_2106\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2106:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_211C @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddAmountOfFood__8RucksackUiUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_211C: .word 0x00001C38\n"
-    ".LscriptCall_2120:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_213C\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_213C:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_214E\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_214E:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2164 @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddAmountOfTool__8RucksackUiUi\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2164: .word 0x00001C38\n"
-    ".LscriptCall_2168:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2184\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2184:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r3, #0\n"
-    "    cmp r3, #0\n"
-    "    bge .LscriptCall_2194\n"
-    "    adds r2, r3, #7\n"
-    ".LscriptCall_2194:\n"
-    "    asrs r2, r2, #3\n"
-    "    lsls r1, r2, #3\n"
-    "    subs r1, r3, r1\n"
-    "    ldr r3, .LscriptCall_21AC @ =0x000021DC\n"
-    "    adds r0, r0, r3\n"
-    "    adds r0, r0, r2\n"
-    "    ldrb r2, [r0]\n"
-    "    asrs r2, r1\n"
-    "    movs r0, #1\n"
-    "    ands r2, r0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_21AC: .word 0x000021DC\n"
-    ".LscriptCall_21B0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_21CC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_21CC:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    adds r2, r3, #0\n"
-    "    cmp r3, #0\n"
-    "    bge .LscriptCall_21DC\n"
-    "    adds r2, r3, #7\n"
-    ".LscriptCall_21DC:\n"
-    "    asrs r2, r2, #3\n"
-    "    lsls r1, r2, #3\n"
-    "    subs r1, r3, r1\n"
-    "    ldr r3, .LscriptCall_21F4 @ =0x000021D4\n"
-    "    adds r0, r0, r3\n"
-    "    adds r0, r0, r2\n"
-    "    ldrb r2, [r0]\n"
-    "    asrs r2, r1\n"
-    "    movs r0, #1\n"
-    "    ands r2, r0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_21F4: .word 0x000021D4\n"
-    ".LscriptCall_21F8:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r1, r5, r4\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_220E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_220E:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r2, [r0]\n"
-    "    adds r0, r3, #0\n"
-    "    cmp r3, #0\n"
-    "    bge .LscriptCall_221E\n"
-    "    adds r0, r3, #7\n"
-    ".LscriptCall_221E:\n"
-    "    asrs r0, r0, #3\n"
-    "    lsls r1, r0, #3\n"
-    "    subs r1, r3, r1\n"
-    "    ldr r3, .LscriptCall_2238 @ =0x000021DC\n"
-    "    adds r2, r2, r3\n"
-    "    adds r2, r2, r0\n"
-    "    movs r0, #1\n"
-    "    lsls r0, r1\n"
-    "    ldrb r1, [r2]\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2238: .word 0x000021DC\n"
-    ".LscriptCall_223C:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_2252\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_2252:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r2, [r0]\n"
-    "    adds r1, r3, #0\n"
-    "    cmp r3, #0\n"
-    "    bge .LscriptCall_2262\n"
-    "    adds r1, r3, #7\n"
-    ".LscriptCall_2262:\n"
-    "    asrs r1, r1, #3\n"
-    "    lsls r0, r1, #3\n"
-    "    subs r0, r3, r0\n"
-    "    ldr r3, .LscriptCall_227C @ =0x000021DC\n"
-    "    adds r2, r2, r3\n"
-    "    adds r2, r2, r1\n"
-    "    movs r1, #1\n"
-    "    lsls r1, r0\n"
-    "    ldrb r0, [r2]\n"
-    "    bics r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_227C: .word 0x000021DC\n"
-    ".LscriptCall_2280:\n"
-    "    movs r4, #0x24\n"
-    "    adds r4, r4, r5\n"
-    "    mov r8, r4\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    ldr r2, [r6]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    add r0, r8\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_229E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_229E:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldrb r5, [r0, #0x11]\n"
-    "    ldr r2, .LscriptCall_22E8 @ =0x00001CD4\n"
-    "    adds r4, r0, r2\n"
-    "    ldr r3, .LscriptCall_22EC @ =0x00001BD8\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetBirthday__C6Farmer\n"
-    "    add r2, sp, #0x24\n"
-    "    strb r0, [r2]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetCharacterBirthday__C13NpcCollectionUiRC8GameDate\n"
-    "    movs r3, #0\n"
-    "    movs r1, #0x7f\n"
-    "    adds r2, r1, #0\n"
-    "    ands r2, r5\n"
-    "    ands r1, r0\n"
-    "    cmp r2, r1\n"
-    "    bne .LscriptCall_22D0\n"
-    "    movs r3, #1\n"
-    ".LscriptCall_22D0:\n"
-    "    adds r2, r3, #0\n"
-    "    ldr r1, [r6]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_22DC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_22DC:\n"
-    "    lsls r0, r1, #2\n"
-    "    add r0, r8\n"
-    "    str r2, [r0]\n"
-    "    bl .LscriptCall_5150\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_22E8: .word 0x00001CD4\n"
-    ".LscriptCall_22EC: .word 0x00001BD8\n"
-    ".LscriptCall_22F0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_230C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_230C:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2330 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2326\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2326:\n"
-    "    bl GetFriendship__C3Npc\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2330: .word 0x00001CD4\n"
-    ".LscriptCall_2334:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2350\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2350:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2362\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2362:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_2384 @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_237A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_237A:\n"
-    "    adds r1, r4, #0\n"
-    "    bl AddFriendship__3Npci\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2384: .word 0x00001CD4\n"
-    ".LscriptCall_2388:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_23A4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_23A4:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_23B6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_23B6:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_23D8 @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_23CE\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_23CE:\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetFriendship__3Npci\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_23D8: .word 0x00001CD4\n"
-    ".LscriptCall_23DC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_23F8\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_23F8:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_241C @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2412\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2412:\n"
-    "    bl GetDaysSinceLastSpoken__C3Npc\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_241C: .word 0x00001CD4\n"
-    ".LscriptCall_2420:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2436\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2436:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_2458 @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_244E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_244E:\n"
-    "    bl SetSpokenTo__3Npc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2458: .word 0x00001CD4\n"
-    ".LscriptCall_245C:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2478\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2478:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_24A0 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2492\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2492:\n"
-    "    bl HasBeenSpokenToToday__C3Npc\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_24A0: .word 0x00001CD4\n"
-    ".LscriptCall_24A4:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_24C0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_24C0:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_24E8 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_24DA\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_24DA:\n"
-    "    bl HasBeenSpokenToJustNow__C3Npc\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_24E8: .word 0x00001CD4\n"
-    ".LscriptCall_24EC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2508\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2508:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2530 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2522\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2522:\n"
-    "    bl HasBeenMet__C3Npc\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2530: .word 0x00001CD4\n"
-    ".LscriptCall_2534:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_254A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_254A:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_256C @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2562\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2562:\n"
-    "    bl SetGifted__3Npc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_256C: .word 0x00001CD4\n"
-    ".LscriptCall_2570:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_258C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_258C:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_25B4 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_25A6\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_25A6:\n"
-    "    bl HasBeenGiftedToday__C3Npc\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_25B4: .word 0x00001CD4\n"
-    ".LscriptCall_25B8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_25D4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_25D4:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_25F8 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetBachelorette__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_25EE\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_25EE:\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_25F8: .word 0x00001CD4\n"
-    ".LscriptCall_25FC:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2618\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2618:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_262A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_262A:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_264C @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetBachelorette__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2642\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2642:\n"
-    "    adds r1, r4, #0\n"
-    "    bl AddLove__12Bachelorettei\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_264C: .word 0x00001CD4\n"
-    ".LscriptCall_2650:\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_266C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_266C:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_267E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_267E:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_26A0 @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetBachelorette__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2696\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2696:\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetLove__12Bachelorettei\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_26A0: .word 0x00001CD4\n"
-    ".LscriptCall_26A4:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_26C0\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_26C0:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_26D2\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_26D2:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_26E2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_26E2:\n"
-    "    bl SetEntityEventScript__9GameSceneUii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_26EA:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2700\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2700:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2710\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2710:\n"
-    "    bl ClearEntityEventScript__9GameSceneUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2718:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2728\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2728:\n"
-    "    bl OpenSupermarketShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2730:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2746\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2746:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2756\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2756:\n"
-    "    bl OpenSupermarketPurchase__9GameScene21MarySupermarketItemId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_275E:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_276E\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_276E:\n"
-    "    bl OpenSpecialMerchantShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2776:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2786\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2786:\n"
-    "    bl OpenGiftWrappingMenu__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_278E:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_279E\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_279E:\n"
-    "    bl OpenWonShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27A6:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_27B6\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27B6:\n"
-    "    bl OpenCarpenterShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27BE:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_27CE\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27CE:\n"
-    "    bl OpenBlacksmithShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27D6:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_27E6\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27E6:\n"
-    "    bl OpenClinicShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27EE:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_27FE\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_27FE:\n"
-    "    bl OpenBeachCafeShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2806:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2816\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2816:\n"
-    "    bl OpenYodelRanchShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_281E:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_282E\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_282E:\n"
-    "    bl OpenWineryShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2836:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2846\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2846:\n"
-    "    bl OpenInnShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_284E:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_285E\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_285E:\n"
-    "    bl OpenPoultryFarmShop__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2866:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r3, r5, r2\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_287C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_287C:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_288C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_288C:\n"
-    "    bl ShowReferencePage__9GameScenei\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2894:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_28A4\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28A4:\n"
-    "    bl OpenBookList__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28AC:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_28BC\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28BC:\n"
-    "    bl OpenLetterList__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28C4:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_28D4\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28D4:\n"
-    "    bl OpenCalendar__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28DC:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_28EC\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28EC:\n"
-    "    bl OpenToolChest__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_28F4:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2904\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2904:\n"
-    "    bl OpenRefrigerator__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_290C:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_291C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_291C:\n"
-    "    bl OpenShelf__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2924:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2934\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2934:\n"
-    "    bl OpenClock__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_293C:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_294C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_294C:\n"
-    "    bl PrepareClockMenuTransition__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2954:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2964\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2964:\n"
-    "    bl RestoreAfterClockMenu__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_296C:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_297C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_297C:\n"
-    "    bl PrepareCookingMenuTransition__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2984:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2994\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2994:\n"
-    "    bl RestoreAfterCookingMenu__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_299C:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_29AC\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_29AC:\n"
-    "    bl PrepareRecipeMenuTransition__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_29B4:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_29C4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_29C4:\n"
-    "    bl RestoreAfterRecipeMenu__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_29CC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_29E8\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_29E8:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl HasBushelForEnt__C4CoopUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2A02:\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r4, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2A18\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_2A18:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetEntBushel__4CoopUi\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2A3C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2A3C:\n"
-    "    adds r1, r4, #0\n"
-    "    bl RefreshChickenFeedTrough__9GameScene30MaryChickenCoopFeedTroughIndex\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2A46:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2A62\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2A62:\n"
-    "    cmp r1, #0xf\n"
-    "    ble .LscriptCall_2A82\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    subs r1, #0x10\n"
-    "    bl HasBushelForPregnancyStall__C4BarnUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2A82:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl HasBushelForStall__C4BarnUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2A9C:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r1, r5, r4\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r4, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2AB2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_2AB2:\n"
-    "    cmp r4, #0xf\n"
-    "    ble .LscriptCall_2ACE\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    subs r1, #0x10\n"
-    "    bl SetBushelForPregnancyStall__4BarnUi\n"
-    "    b .LscriptCall_2AE2\n"
-    ".LscriptCall_2ACE:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetBushelForStall__4BarnUi\n"
-    ".LscriptCall_2AE2:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2AF2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2AF2:\n"
-    "    adds r1, r4, #0\n"
-    "    bl RefreshBarnFeedTrough__9GameScene23MaryBarnFeedTroughIndex\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2AFC:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2B0C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B0C:\n"
-    "    bl StartShipmentBoxDepositAnimation__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B14:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r3, r5, r2\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2B2A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2B2A:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2B3A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B3A:\n"
-    "    bl SetTelevisionProgram__9GameScene23MaryTelevisionProgramId\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B42:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2B52\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B52:\n"
-    "    bl EndTelevisionProgram__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2B5A:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetRecordPlayer__9FarmHouse\n"
-    "    bl HasAlbum__C12RecordPlayer\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_2B82:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2B9E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2B9E:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_2BB0\n"
-    "    bl SwapRecordPlayerAlbum__9GameScene17MaryItemArticleId\n"
-    "    adds r1, r0, #0\n"
-    ".LscriptCall_2BB0:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bls .LscriptCall_2BBA\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2BBA:\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    bl .LscriptCall_541A\n"
-    ".LscriptCall_2BC2:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2BD2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2BD2:\n"
-    "    bl RedrawRucksackShelfAfterPurchase__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2BDA:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2BEA\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2BEA:\n"
-    "    bl RedrawBlueFeatherShelfAfterPurchase__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2BF2:\n"
-    "    movs r4, #0\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_2C06\n"
-    "    bl RemoveRecordPlayerAlbum__9GameScene\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_2C06:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_2C14:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2C24\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C24:\n"
-    "    bl OpenCookingMenu__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C2C:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2C3C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C3C:\n"
-    "    bl OpenRecipeList__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C44:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2C54\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C54:\n"
-    "    bl RunGameCubeLink__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C5C:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2C6C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C6C:\n"
-    "    bl StartFarmInheritanceFlashback__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C74:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2C84\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C84:\n"
-    "    bl OpenRucksackMenu__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2C8C:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2CA2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_2CA2:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2CB2\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2CB2:\n"
-    "    rsbs r1, r3, #0\n"
-    "    orrs r1, r3\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    bl OpenTownMap__9GameSceneUc\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2CC0:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r3, r5, r2\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2CD6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2CD6:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2CE6\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2CE6:\n"
-    "    bl SelectFestivalAnimal__9GameScene22MaryFestivalAnimalKind\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2CEE:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2CFE\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2CFE:\n"
-    "    bl RunStaffCredits__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2D06:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2D1C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2D1C:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2D2C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2D2C:\n"
-    "    bl OpenFarmingTutorial__9GameScene23MaryFarmingTutorialKind\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2D34:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2D50\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2D50:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2D74 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    movs r2, #3\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2D6A\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2D6A:\n"
-    "    bl GetCurrentTask__C13HarvestSprite\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2D74: .word 0x00001CD4\n"
-    ".LscriptCall_2D78:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2D94\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2D94:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2DB8 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2DAE\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2DAE:\n"
-    "    bl GetWorkDaysLeft__C13HarvestSprite\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2DB8: .word 0x00001CD4\n"
-    ".LscriptCall_2DBC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2DD8\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2DD8:\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2DEA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2DEA:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2E10 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2E04\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2E04:\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2E10: .word 0x00001CD4\n"
-    ".LscriptCall_2E14:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2E30\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2E30:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2E58 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2E4A\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2E4A:\n"
-    "    bl HasPlayedMinigameToday__C13HarvestSprite\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2E58: .word 0x00001CD4\n"
-    ".LscriptCall_2E5C:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2E78\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2E78:\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2E8A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2E8A:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2EC0 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    movs r1, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_2EAC\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetMinigameExp__C13HarvestSpriteQ213HarvestSprite4Task\n"
-    "    rsbs r1, r0, #0\n"
-    "    orrs r1, r0\n"
-    "    lsrs r1, r1, #0x1f\n"
-    ".LscriptCall_2EAC:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bls .LscriptCall_2EB6\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2EB6:\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    bl .LscriptCall_541A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2EC0: .word 0x00001CD4\n"
-    ".LscriptCall_2EC4:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_2EE0\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2EE0:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2EF2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2EF2:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2F04\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2F04:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_2F28 @ =0x00001CD4\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2F1C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2F1C:\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r7, #0\n"
-    "    bl StartTask__13HarvestSpriteQ213HarvestSprite4Taski\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2F28: .word 0x00001CD4\n"
-    ".LscriptCall_2F2C:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2F42\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2F42:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_2F64 @ =0x00001CD4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetHarvestSpriteByCharacterId__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2F5A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_2F5A:\n"
-    "    bl method_0809E6EC__13HarvestSprite\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_2F64: .word 0x00001CD4\n"
-    ".LscriptCall_2F68:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2F84\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_2F84:\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2F96\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2F96:\n"
-    "    bl IsHarvestSpriteDailyWorkComplete__9GameScene15MaryCharacterId\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_2FA2:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2FB8\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2FB8:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2FC8\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2FC8:\n"
-    "    bl RunHarvestSpriteAnimalCareMinigame__9GameScene15MaryCharacterId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2FD0:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_2FE6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_2FE6:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_2FF6\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2FF6:\n"
-    "    bl RunHarvestSpriteWateringMinigame__9GameScene15MaryCharacterId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_2FFE:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_3014\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_3014:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3024\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3024:\n"
-    "    bl RunHarvestSpriteHarvestingMinigame__9GameScene15MaryCharacterId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_302C:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_303C\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_303C:\n"
-    "    bl RunChickenFestivalContest__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3044:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r3, r5, r2\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_305A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_305A:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_306A\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_306A:\n"
-    "    bl RunHorseRace__9GameScene25MaryFestivalHorseRaceMode\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3072:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_3088\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_3088:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .LscriptCall_30C8 @ =0x00002C1C\n"
-    "    adds r5, r1, r0\n"
-    "    rsbs r0, r3, #0\n"
-    "    orrs r0, r3\n"
-    "    lsrs r4, r0, #0x1f\n"
-    "    movs r3, #0xc8\n"
-    "    str r3, [sp, #0x28]\n"
-    "    ldrb r0, [r1, #0x10]\n"
-    "    lsrs r2, r0, #3\n"
-    "    lsls r1, r2, #3\n"
-    "    subs r1, r1, r2\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    lsrs r0, r0, #0x1d\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #0x2c]\n"
-    "    add r0, sp, #0x2c\n"
-    "    add r2, sp, #0x28\n"
-    "    cmp r3, r1\n"
-    "    bls .LscriptCall_30B8\n"
-    "    adds r2, r0, #0\n"
-    ".LscriptCall_30B8:\n"
-    "    ldr r2, [r2]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl PrepareHorseRaceEntries\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_30C8: .word 0x00002C1C\n"
-    ".LscriptCall_30CC:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_30DC\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_30DC:\n"
-    "    bl OpenHorseRaceMedalExchange__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_30E4:\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r5, r2\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_30FA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_30FA:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_310A\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_310A:\n"
-    "    rsbs r1, r3, #0\n"
-    "    orrs r1, r3\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    bl RunFrisbeeGame__9GameSceneb\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3118:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3128\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3128:\n"
-    "    bl ShowFrisbeeScoreboard__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3130:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, .LscriptCall_3150 @ =0x00002C4C\n"
-    "    adds r0, r1, r2\n"
-    "    ldr r3, .LscriptCall_3154 @ =0x00001C9C\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    lsls r1, r1, #0xb\n"
-    "    lsrs r1, r1, #0x18\n"
-    "    bl Generate__23AnimalFestivalOpponentsUi\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3150: .word 0x00002C4C\n"
-    ".LscriptCall_3154: .word 0x00001C9C\n"
-    ".LscriptCall_3158:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_3178 @ =0x00002C74\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetTVShoppingSelection\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3178: .word 0x00002C74\n"
-    ".LscriptCall_317C:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_319C @ =0x00002C74\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetTVShoppingPendingItem\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_319C: .word 0x00002C74\n"
-    ".LscriptCall_31A0:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_31C4 @ =0x00002C74\n"
-    "    adds r0, r0, r6\n"
-    "    bl IsTVShoppingDeliveryReady\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_31C4: .word 0x00002C74\n"
-    ".LscriptCall_31C8:\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r3, r5, r1\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_31DE\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_31DE:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_31F4 @ =0x00002C74\n"
-    "    adds r0, r0, r3\n"
-    "    bl SetTVShoppingSelection\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_31F4: .word 0x00002C74\n"
-    ".LscriptCall_31F8:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_320C @ =0x00002C74\n"
-    "    adds r0, r0, r6\n"
-    "    bl ConfirmTVShoppingOrder\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_320C: .word 0x00002C74\n"
-    ".LscriptCall_3210:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_3230 @ =0x00002C74\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetTVShoppingPendingItem\n"
-    "    cmp r0, #0xf\n"
-    "    bls .LscriptCall_3226\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3226:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_3234 @ =.LscriptCall_3238\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3230: .word 0x00002C74\n"
-    ".LscriptCall_3234: .word .LscriptCall_3238\n"
-    ".LscriptCall_3238: @ jump table\n"
-    "    .word .LscriptCall_3278 @ case 0\n"
-    "    .word .LscriptCall_328C @ case 1\n"
-    "    .word .LscriptCall_32A0 @ case 2\n"
-    "    .word .LscriptCall_32B4 @ case 3\n"
-    "    .word .LscriptCall_32C8 @ case 4\n"
-    "    .word .LscriptCall_32DC @ case 5\n"
-    "    .word .LscriptCall_32F0 @ case 6\n"
-    "    .word .LscriptCall_3304 @ case 7\n"
-    "    .word .LscriptCall_3318 @ case 8\n"
-    "    .word .LscriptCall_332C @ case 9\n"
-    "    .word .LscriptCall_3340 @ case 10\n"
-    "    .word .LscriptCall_3354 @ case 11\n"
-    "    .word .LscriptCall_3368 @ case 12\n"
-    "    .word .LscriptCall_337C @ case 13\n"
-    "    .word .LscriptCall_3390 @ case 14\n"
-    "    .word .LscriptCall_33A2 @ case 15\n"
-    ".LscriptCall_3278:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r4, #0xfa\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r0, r0, r4\n"
-    "    bl AddClock__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_328C:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl AddMirror__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_32A0:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xfa\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddFridge__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_32B4:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0xfa\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r0, r0, r6\n"
-    "    bl AddShelf__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_32C8:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl AddKitchen__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_32DC:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r4, #0xfa\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r0, r0, r4\n"
-    "    bl AddCarpet__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_32F0:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl AddLargeBed__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3304:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xfa\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddKitchenKnife__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3318:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0xfa\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r0, r0, r6\n"
-    "    bl AddKitchenFryingPan__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_332C:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl AddKitchenPot__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3340:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r4, #0xfa\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r0, r0, r4\n"
-    "    bl AddKitchenMixer__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3354:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl AddKitchenWhisk__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3368:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xfa\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    bl KitchenRollingPin__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_337C:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0xfa\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r0, r0, r6\n"
-    "    bl AddKitchenOven__9FarmHouse\n"
-    "    b .LscriptCall_33A2\n"
-    ".LscriptCall_3390:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl AddKitchenSeasoningSet__9FarmHouse\n"
-    ".LscriptCall_33A2:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_33B8 @ =0x00002C74\n"
-    "    adds r0, r0, r4\n"
-    "    bl CompleteTVShoppingDelivery\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_33B8: .word 0x00002C74\n"
-    ".LscriptCall_33BC:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_33DC @ =0x00001AA8\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r0, [r0, #4]\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    lsrs r4, r0, #0x1f\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_33DC: .word 0x00001AA8\n"
-    ".LscriptCall_33E0:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_3404 @ =0x00001CD4\n"
-    "    adds r0, r0, r6\n"
-    "    bl HasRequiredFriendshipLevels__C13NpcCollection\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3404: .word 0x00001CD4\n"
-    ".LscriptCall_3408:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x54\n"
-    "    bl HasShippedOneOfEachCrop__C11ShippingBin\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_3428:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x54\n"
-    "    bl HasShippedOneOfEachProduct__C11ShippingBin\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    bl .LscriptCall_5BCC\n"
-    ".LscriptCall_343E:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    bl AllAnimalsHaveHighAffection__C18GameStateSaveImage\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_345C:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x54\n"
-    "    bl HasShippedOneOfEachMineral__C11ShippingBin\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    bl .LscriptCall_5BCC\n"
-    ".LscriptCall_3472:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xb2\n"
-    "    lsls r2, r2, #6\n"
-    "    adds r0, r0, r2\n"
-    "    bl HasCaughtEveryFishSpecies__C14FishingRecords\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_3496:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0xb2\n"
-    "    lsls r6, r6, #6\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetTotalFishCaught__C14FishingRecords\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_34B8:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    bl HasObtainedMythicTool__C18GameStateSaveImage\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_34D6:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_34F4 @ =0x00001AA8\n"
-    "    adds r0, r0, r6\n"
-    "    ldr r4, [r0]\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_34F4: .word 0x00001AA8\n"
-    ".LscriptCall_34F8:\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r3, r5, r1\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_350E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_350E:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_3524 @ =0x00001AA8\n"
-    "    adds r0, r0, r3\n"
-    "    bl AddMoneyToAccount\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3524: .word 0x00001AA8\n"
-    ".LscriptCall_3528:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_353E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_353E:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_3554 @ =0x00001AA8\n"
-    "    adds r0, r0, r2\n"
-    "    bl SubtractMoneyFromAccount\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3554: .word 0x00001AA8\n"
-    ".LscriptCall_3558:\n"
-    "    movs r3, #0x64\n"
-    "    mov sb, r3\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r4, r5, r6\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_3594 @ =0x00001CD4\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetSpouseCharacterId__C13NpcCollection\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r6, #0\n"
-    "    beq .LscriptCall_3574\n"
-    "    b .LscriptCall_36E6\n"
-    ".LscriptCall_3574:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, .LscriptCall_3598 @ =0x00001D6C\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_359C\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r3, .LscriptCall_3598 @ =0x00001D6C\n"
-    "    adds r0, r0, r3\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    add r1, sp, #0xc\n"
-    "    strh r0, [r1]\n"
-    "    b .LscriptCall_35A0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3594: .word 0x00001CD4\n"
-    ".LscriptCall_3598: .word 0x00001D6C\n"
-    ".LscriptCall_359C:\n"
-    "    add r0, sp, #0xc\n"
-    "    strh r6, [r0]\n"
-    ".LscriptCall_35A0:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r4, r5, r6\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_35C4 @ =0x00001E28\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_35C8\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, .LscriptCall_35C4 @ =0x00001E28\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    add r1, sp, #0xc\n"
-    "    b .LscriptCall_35CC\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_35C4: .word 0x00001E28\n"
-    ".LscriptCall_35C8:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r0, #0\n"
-    ".LscriptCall_35CC:\n"
-    "    strh r0, [r1, #2]\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r6, .LscriptCall_35F0 @ =0x00001EB8\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_35F4\n"
-    "    ldr r0, [r4]\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    add r1, sp, #0xc\n"
-    "    b .LscriptCall_35F8\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_35F0: .word 0x00001EB8\n"
-    ".LscriptCall_35F4:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r0, #0\n"
-    ".LscriptCall_35F8:\n"
-    "    strh r0, [r1, #4]\n"
-    "    movs r0, #0xd4\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_361C @ =0x00001EE4\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_3620\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, .LscriptCall_361C @ =0x00001EE4\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    add r1, sp, #0xc\n"
-    "    b .LscriptCall_3624\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_361C: .word 0x00001EE4\n"
-    ".LscriptCall_3620:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r0, #0\n"
-    ".LscriptCall_3624:\n"
-    "    strh r0, [r1, #6]\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r6, .LscriptCall_3648 @ =0x00001F38\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_364C\n"
-    "    ldr r0, [r4]\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetLove__C12Bachelorette\n"
-    "    add r1, sp, #0xc\n"
-    "    b .LscriptCall_3650\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3648: .word 0x00001F38\n"
-    ".LscriptCall_364C:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r0, #0\n"
-    ".LscriptCall_3650:\n"
-    "    strh r0, [r1, #8]\n"
-    "    movs r7, #1\n"
-    "    rsbs r7, r7, #0\n"
-    "    ldr r2, .LscriptCall_3674 @ =0x00007530\n"
-    "    movs r4, #0\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    adds r5, #0x24\n"
-    "    mov r8, r5\n"
-    "    add r5, sp, #0xc\n"
-    ".LscriptCall_3666:\n"
-    "    ldrh r0, [r5]\n"
-    "    cmp r0, r2\n"
-    "    bls .LscriptCall_3678\n"
-    "    adds r7, r4, #0\n"
-    "    adds r2, r0, #0\n"
-    "    b .LscriptCall_3698\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3674: .word 0x00007530\n"
-    ".LscriptCall_3678:\n"
-    "    cmp r0, r2\n"
-    "    bne .LscriptCall_3698\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    cmp r7, r0\n"
-    "    beq .LscriptCall_3696\n"
-    "    str r2, [sp, #0x3c]\n"
-    "    bl rand\n"
-    "    asrs r0, r0, #8\n"
-    "    movs r1, #1\n"
-    "    ands r0, r1\n"
-    "    ldr r2, [sp, #0x3c]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3698\n"
-    ".LscriptCall_3696:\n"
-    "    adds r7, r4, #0\n"
-    ".LscriptCall_3698:\n"
-    "    adds r5, #2\n"
-    "    adds r4, #1\n"
-    "    cmp r4, #4\n"
-    "    ble .LscriptCall_3666\n"
-    "    cmp r7, #4\n"
-    "    bls .LscriptCall_36A6\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36A6:\n"
-    "    lsls r0, r7, #2\n"
-    "    ldr r1, .LscriptCall_36B0 @ =.LscriptCall_36B4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_36B0: .word .LscriptCall_36B4\n"
-    ".LscriptCall_36B4: @ jump table\n"
-    "    .word .LscriptCall_36C8 @ case 0\n"
-    "    .word .LscriptCall_36CE @ case 1\n"
-    "    .word .LscriptCall_36D4 @ case 2\n"
-    "    .word .LscriptCall_36DA @ case 3\n"
-    "    .word .LscriptCall_36E0 @ case 4\n"
-    ".LscriptCall_36C8:\n"
-    "    movs r1, #3\n"
-    "    mov sb, r1\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36CE:\n"
-    "    movs r2, #0xc\n"
-    "    mov sb, r2\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36D4:\n"
-    "    movs r3, #0x13\n"
-    "    mov sb, r3\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36DA:\n"
-    "    movs r4, #0x15\n"
-    "    mov sb, r4\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36E0:\n"
-    "    movs r0, #0x19\n"
-    "    mov sb, r0\n"
-    "    b .LscriptCall_37A6\n"
-    ".LscriptCall_36E6:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_370C @ =0x00001CD4\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetSpouseCharacterId__C13NpcCollection\n"
-    "    subs r0, #3\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r6, r5, r2\n"
-    "    movs r3, #0x24\n"
-    "    adds r3, r3, r5\n"
-    "    mov r8, r3\n"
-    "    cmp r0, #0x16\n"
-    "    bhi .LscriptCall_37A6\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_3710 @ =.LscriptCall_3714\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_370C: .word 0x00001CD4\n"
-    ".LscriptCall_3710: .word .LscriptCall_3714\n"
-    ".LscriptCall_3714: @ jump table\n"
-    "    .word .LscriptCall_3770 @ case 0\n"
-    "    .word .LscriptCall_37A6 @ case 1\n"
-    "    .word .LscriptCall_37A6 @ case 2\n"
-    "    .word .LscriptCall_37A6 @ case 3\n"
-    "    .word .LscriptCall_37A6 @ case 4\n"
-    "    .word .LscriptCall_37A6 @ case 5\n"
-    "    .word .LscriptCall_37A6 @ case 6\n"
-    "    .word .LscriptCall_37A6 @ case 7\n"
-    "    .word .LscriptCall_37A6 @ case 8\n"
-    "    .word .LscriptCall_377C @ case 9\n"
-    "    .word .LscriptCall_37A6 @ case 10\n"
-    "    .word .LscriptCall_37A6 @ case 11\n"
-    "    .word .LscriptCall_37A6 @ case 12\n"
-    "    .word .LscriptCall_37A6 @ case 13\n"
-    "    .word .LscriptCall_37A6 @ case 14\n"
-    "    .word .LscriptCall_37A6 @ case 15\n"
-    "    .word .LscriptCall_3780 @ case 16\n"
-    "    .word .LscriptCall_37A6 @ case 17\n"
-    "    .word .LscriptCall_378C @ case 18\n"
-    "    .word .LscriptCall_37A6 @ case 19\n"
-    "    .word .LscriptCall_37A6 @ case 20\n"
-    "    .word .LscriptCall_37A6 @ case 21\n"
-    "    .word .LscriptCall_3798 @ case 22\n"
-    ".LscriptCall_3770:\n"
-    "    movs r4, #3\n"
-    "    mov sb, r4\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    b .LscriptCall_37A2\n"
-    ".LscriptCall_377C:\n"
-    "    movs r1, #0xc\n"
-    "    b .LscriptCall_379A\n"
-    ".LscriptCall_3780:\n"
-    "    movs r3, #0x13\n"
-    "    mov sb, r3\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r6, r5, r4\n"
-    "    b .LscriptCall_37A2\n"
-    ".LscriptCall_378C:\n"
-    "    movs r6, #0x15\n"
-    "    mov sb, r6\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r6, r5, r0\n"
-    "    b .LscriptCall_37A2\n"
-    ".LscriptCall_3798:\n"
-    "    movs r1, #0x19\n"
-    ".LscriptCall_379A:\n"
-    "    mov sb, r1\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r6, r5, r2\n"
-    ".LscriptCall_37A2:\n"
-    "    adds r5, #0x24\n"
-    "    mov r8, r5\n"
-    ".LscriptCall_37A6:\n"
-    "    mov r3, sb\n"
-    "    cmp r3, #0x64\n"
-    "    bne .LscriptCall_37B0\n"
-    "    movs r4, #3\n"
-    "    mov sb, r4\n"
-    ".LscriptCall_37B0:\n"
-    "    mov r0, sb\n"
-    "    subs r0, #3\n"
-    "    cmp r0, #0x16\n"
-    "    bhi .LscriptCall_3824\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_37C4 @ =.LscriptCall_37C8\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_37C4: .word .LscriptCall_37C8\n"
-    ".LscriptCall_37C8: @ jump table\n"
-    "    .word .LscriptCall_3848 @ case 0\n"
-    "    .word .LscriptCall_3824 @ case 1\n"
-    "    .word .LscriptCall_3824 @ case 2\n"
-    "    .word .LscriptCall_3824 @ case 3\n"
-    "    .word .LscriptCall_3824 @ case 4\n"
-    "    .word .LscriptCall_3824 @ case 5\n"
-    "    .word .LscriptCall_3824 @ case 6\n"
-    "    .word .LscriptCall_3824 @ case 7\n"
-    "    .word .LscriptCall_3824 @ case 8\n"
-    "    .word .LscriptCall_385A @ case 9\n"
-    "    .word .LscriptCall_3824 @ case 10\n"
-    "    .word .LscriptCall_3824 @ case 11\n"
-    "    .word .LscriptCall_3824 @ case 12\n"
-    "    .word .LscriptCall_3824 @ case 13\n"
-    "    .word .LscriptCall_3824 @ case 14\n"
-    "    .word .LscriptCall_3824 @ case 15\n"
-    "    .word .LscriptCall_3824 @ case 16\n"
-    "    .word .LscriptCall_3824 @ case 17\n"
-    "    .word .LscriptCall_386C @ case 18\n"
-    "    .word .LscriptCall_3824 @ case 19\n"
-    "    .word .LscriptCall_3824 @ case 20\n"
-    "    .word .LscriptCall_3824 @ case 21\n"
-    "    .word .LscriptCall_3836 @ case 22\n"
-    ".LscriptCall_3824:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_382E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_382E:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #0\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_3836:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3840\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3840:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #1\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_3848:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3852\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3852:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #2\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_385A:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3864\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3864:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #3\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_386C:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3876\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3876:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #4\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_387E:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r7, [r0]\n"
-    "    ldr r0, .LscriptCall_38B4 @ =0x00001C2C\n"
-    "    adds r4, r7, r0\n"
-    "    movs r6, #5\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_38A2\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_38BC\n"
-    ".LscriptCall_38A2:\n"
-    "    ldr r0, .LscriptCall_38B8 @ =gCurrentGameSceneScriptController\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r0, r1\n"
-    "    movs r1, #0xab\n"
-    "    str r1, [r0]\n"
-    "    b .LscriptCall_3B5E\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_38B4: .word 0x00001C2C\n"
-    ".LscriptCall_38B8: .word gCurrentGameSceneScriptController\n"
-    ".LscriptCall_38BC:\n"
-    "    add r0, sp, #0xc\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetHeldFood\n"
-    "    add r6, sp, #0xc\n"
-    "    ldr r0, .LscriptCall_38F4 @ =gCurrentGameSceneScriptController\n"
-    "    ldr r4, [r0]\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r4, r4, r2\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    str r0, [r4]\n"
-    "    ldr r3, .LscriptCall_38F8 @ =0x0000219B\n"
-    "    adds r0, r7, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1c\n"
-    "    lsrs r7, r0, #0x1d\n"
-    "    movs r4, #0\n"
-    "    cmp r7, #4\n"
-    "    bls .LscriptCall_38EA\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_38EA:\n"
-    "    lsls r0, r7, #2\n"
-    "    ldr r1, .LscriptCall_38FC @ =.LscriptCall_3900\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_38F4: .word gCurrentGameSceneScriptController\n"
-    ".LscriptCall_38F8: .word 0x0000219B\n"
-    ".LscriptCall_38FC: .word .LscriptCall_3900\n"
-    ".LscriptCall_3900: @ jump table\n"
-    "    .word .LscriptCall_3914 @ case 0\n"
-    "    .word .LscriptCall_395E @ case 1\n"
-    "    .word .LscriptCall_3A90 @ case 2\n"
-    "    .word .LscriptCall_3ABC @ case 3\n"
-    "    .word .LscriptCall_3AD0 @ case 4\n"
-    ".LscriptCall_3914:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    cmp r0, #0x5c\n"
-    "    bne .LscriptCall_3920\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_3920:\n"
-    "    cmp r0, #0x5c\n"
-    "    bgt .LscriptCall_393E\n"
-    "    cmp r0, #0x3e\n"
-    "    bne .LscriptCall_392A\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_392A:\n"
-    "    cmp r0, #0x3e\n"
-    "    bge .LscriptCall_3930\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3930:\n"
-    "    cmp r0, #0x5a\n"
-    "    ble .LscriptCall_3936\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3936:\n"
-    "    cmp r0, #0x54\n"
-    "    bge .LscriptCall_393C\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_393C:\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_393E:\n"
-    "    cmp r0, #0x6f\n"
-    "    bne .LscriptCall_3944\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_3944:\n"
-    "    cmp r0, #0x6f\n"
-    "    bgt .LscriptCall_3950\n"
-    "    cmp r0, #0x64\n"
-    "    bne .LscriptCall_394E\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_394E:\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3950:\n"
-    "    cmp r0, #0x91\n"
-    "    bne .LscriptCall_3956\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_3956:\n"
-    "    cmp r0, #0x9b\n"
-    "    beq .LscriptCall_395C\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_395C:\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_395E:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    subs r0, #0x65\n"
-    "    cmp r0, #0x44\n"
-    "    bls .LscriptCall_396C\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_396C:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_3978 @ =.LscriptCall_397C\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3978: .word .LscriptCall_397C\n"
-    ".LscriptCall_397C: @ jump table\n"
-    "    .word .LscriptCall_3B0C @ case 0\n"
-    "    .word .LscriptCall_3B08 @ case 1\n"
-    "    .word .LscriptCall_3B08 @ case 2\n"
-    "    .word .LscriptCall_3B0C @ case 3\n"
-    "    .word .LscriptCall_3B0C @ case 4\n"
-    "    .word .LscriptCall_3B08 @ case 5\n"
-    "    .word .LscriptCall_3B08 @ case 6\n"
-    "    .word .LscriptCall_3B08 @ case 7\n"
-    "    .word .LscriptCall_3B08 @ case 8\n"
-    "    .word .LscriptCall_3B08 @ case 9\n"
-    "    .word .LscriptCall_3B08 @ case 10\n"
-    "    .word .LscriptCall_3B08 @ case 11\n"
-    "    .word .LscriptCall_3B0C @ case 12\n"
-    "    .word .LscriptCall_3B08 @ case 13\n"
-    "    .word .LscriptCall_3B0C @ case 14\n"
-    "    .word .LscriptCall_3B08 @ case 15\n"
-    "    .word .LscriptCall_3B0C @ case 16\n"
-    "    .word .LscriptCall_3B08 @ case 17\n"
-    "    .word .LscriptCall_3B08 @ case 18\n"
-    "    .word .LscriptCall_3B08 @ case 19\n"
-    "    .word .LscriptCall_3B08 @ case 20\n"
-    "    .word .LscriptCall_3B08 @ case 21\n"
-    "    .word .LscriptCall_3B08 @ case 22\n"
-    "    .word .LscriptCall_3B08 @ case 23\n"
-    "    .word .LscriptCall_3B08 @ case 24\n"
-    "    .word .LscriptCall_3B08 @ case 25\n"
-    "    .word .LscriptCall_3B08 @ case 26\n"
-    "    .word .LscriptCall_3B08 @ case 27\n"
-    "    .word .LscriptCall_3B08 @ case 28\n"
-    "    .word .LscriptCall_3B08 @ case 29\n"
-    "    .word .LscriptCall_3B08 @ case 30\n"
-    "    .word .LscriptCall_3B08 @ case 31\n"
-    "    .word .LscriptCall_3B08 @ case 32\n"
-    "    .word .LscriptCall_3B08 @ case 33\n"
-    "    .word .LscriptCall_3B08 @ case 34\n"
-    "    .word .LscriptCall_3B08 @ case 35\n"
-    "    .word .LscriptCall_3B08 @ case 36\n"
-    "    .word .LscriptCall_3B08 @ case 37\n"
-    "    .word .LscriptCall_3B0C @ case 38\n"
-    "    .word .LscriptCall_3B0C @ case 39\n"
-    "    .word .LscriptCall_3B08 @ case 40\n"
-    "    .word .LscriptCall_3B0C @ case 41\n"
-    "    .word .LscriptCall_3B0C @ case 42\n"
-    "    .word .LscriptCall_3B0C @ case 43\n"
-    "    .word .LscriptCall_3B08 @ case 44\n"
-    "    .word .LscriptCall_3B08 @ case 45\n"
-    "    .word .LscriptCall_3B08 @ case 46\n"
-    "    .word .LscriptCall_3B0C @ case 47\n"
-    "    .word .LscriptCall_3B08 @ case 48\n"
-    "    .word .LscriptCall_3B0C @ case 49\n"
-    "    .word .LscriptCall_3B0C @ case 50\n"
-    "    .word .LscriptCall_3B0C @ case 51\n"
-    "    .word .LscriptCall_3B08 @ case 52\n"
-    "    .word .LscriptCall_3B08 @ case 53\n"
-    "    .word .LscriptCall_3B08 @ case 54\n"
-    "    .word .LscriptCall_3B08 @ case 55\n"
-    "    .word .LscriptCall_3B0C @ case 56\n"
-    "    .word .LscriptCall_3B08 @ case 57\n"
-    "    .word .LscriptCall_3B08 @ case 58\n"
-    "    .word .LscriptCall_3B08 @ case 59\n"
-    "    .word .LscriptCall_3B08 @ case 60\n"
-    "    .word .LscriptCall_3B08 @ case 61\n"
-    "    .word .LscriptCall_3B08 @ case 62\n"
-    "    .word .LscriptCall_3B08 @ case 63\n"
-    "    .word .LscriptCall_3B08 @ case 64\n"
-    "    .word .LscriptCall_3B08 @ case 65\n"
-    "    .word .LscriptCall_3B0C @ case 66\n"
-    "    .word .LscriptCall_3B08 @ case 67\n"
-    "    .word .LscriptCall_3B0C @ case 68\n"
-    ".LscriptCall_3A90:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    cmp r0, #0x7c\n"
-    "    bgt .LscriptCall_3AA8\n"
-    "    cmp r0, #0x7a\n"
-    "    bge .LscriptCall_3B0C\n"
-    "    cmp r0, #0x40\n"
-    "    beq .LscriptCall_3B0C\n"
-    "    cmp r0, #0x53\n"
-    "    beq .LscriptCall_3B0C\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3AA8:\n"
-    "    cmp r0, #0x93\n"
-    "    bgt .LscriptCall_3AB6\n"
-    "    cmp r0, #0x92\n"
-    "    bge .LscriptCall_3B0C\n"
-    "    cmp r0, #0x7e\n"
-    "    beq .LscriptCall_3B0C\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3AB6:\n"
-    "    cmp r0, #0x9e\n"
-    "    bne .LscriptCall_3B08\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_3ABC:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    cmp r0, #0x83\n"
-    "    blt .LscriptCall_3B08\n"
-    "    cmp r0, #0x86\n"
-    "    ble .LscriptCall_3B0C\n"
-    "    cmp r0, #0x9f\n"
-    "    bne .LscriptCall_3B08\n"
-    "    b .LscriptCall_3B0C\n"
-    ".LscriptCall_3AD0:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetId__C4Food\n"
-    "    cmp r0, #0x79\n"
-    "    bgt .LscriptCall_3AF6\n"
-    "    cmp r0, #0x76\n"
-    "    bge .LscriptCall_3B06\n"
-    "    cmp r0, #0x4d\n"
-    "    beq .LscriptCall_3B06\n"
-    "    cmp r0, #0x4d\n"
-    "    bgt .LscriptCall_3AEC\n"
-    "    cmp r0, #0x3f\n"
-    "    beq .LscriptCall_3B06\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3AEC:\n"
-    "    cmp r0, #0x51\n"
-    "    beq .LscriptCall_3B06\n"
-    "    cmp r0, #0x6d\n"
-    "    beq .LscriptCall_3B06\n"
-    "    b .LscriptCall_3B08\n"
-    ".LscriptCall_3AF6:\n"
-    "    cmp r0, #0x81\n"
-    "    beq .LscriptCall_3B06\n"
-    "    cmp r0, #0x81\n"
-    "    blt .LscriptCall_3B08\n"
-    "    cmp r0, #0xa6\n"
-    "    bgt .LscriptCall_3B08\n"
-    "    cmp r0, #0xa3\n"
-    "    blt .LscriptCall_3B08\n"
-    ".LscriptCall_3B06:\n"
-    "    movs r4, #1\n"
-    ".LscriptCall_3B08:\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_3B5C\n"
-    ".LscriptCall_3B0C:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetStaminaGain__C4Food\n"
-    "    adds r4, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetFatigueGain__C4Food\n"
-    "    subs r4, r4, r0\n"
-    "    ldr r2, .LscriptCall_3B2C @ =gCookingFestivalDishCategoryRatingThresholds\n"
-    "    lsls r1, r7, #2\n"
-    "    adds r0, r1, r2\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r4, r0\n"
-    "    ble .LscriptCall_3B30\n"
-    "    movs r6, #0\n"
-    "    b .LscriptCall_3B5E\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3B2C: .word gCookingFestivalDishCategoryRatingThresholds\n"
-    ".LscriptCall_3B30:\n"
-    "    adds r0, r2, #1\n"
-    "    adds r0, r1, r0\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r4, r0\n"
-    "    ble .LscriptCall_3B3E\n"
-    "    movs r6, #1\n"
-    "    b .LscriptCall_3B5E\n"
-    ".LscriptCall_3B3E:\n"
-    "    adds r0, r2, #2\n"
-    "    adds r0, r1, r0\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r4, r0\n"
-    "    ble .LscriptCall_3B4C\n"
-    "    movs r6, #2\n"
-    "    b .LscriptCall_3B5E\n"
-    ".LscriptCall_3B4C:\n"
-    "    adds r0, r2, #3\n"
-    "    adds r0, r1, r0\n"
-    "    movs r6, #4\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r4, r0\n"
-    "    ble .LscriptCall_3B5E\n"
-    "    movs r6, #3\n"
-    "    b .LscriptCall_3B5E\n"
-    ".LscriptCall_3B5C:\n"
-    "    movs r6, #5\n"
-    ".LscriptCall_3B5E:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r1, r5, r4\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3B72\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3B72:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r6, [r0]\n"
-    "    bl .LscriptCall_5BE2\n"
-    ".LscriptCall_3B7C:\n"
-    "    bl rand\n"
-    "    asrs r1, r0, #4\n"
-    "    movs r0, #0xff\n"
-    "    ands r1, r0\n"
-    "    movs r2, #0\n"
-    "    ldr r3, .LscriptCall_3B98 @ =gThomasStockingGiftSelectionWeights\n"
-    ".LscriptCall_3B8A:\n"
-    "    adds r0, r2, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r1, r0\n"
-    "    bhi .LscriptCall_3B9C\n"
-    "    adds r4, r2, #1\n"
-    "    bl .LscriptCall_5BCC\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3B98: .word gThomasStockingGiftSelectionWeights\n"
-    ".LscriptCall_3B9C:\n"
-    "    subs r1, r1, r0\n"
-    "    adds r2, #1\n"
-    "    cmp r2, #4\n"
-    "    bls .LscriptCall_3B8A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3BA8:\n"
-    "    bl rand\n"
-    "    asrs r1, r0, #4\n"
-    "    movs r0, #0xff\n"
-    "    ands r1, r0\n"
-    "    movs r3, #0\n"
-    "    ldr r2, .LscriptCall_3BCC @ =gSpouseGiftArticleSelectionEntries\n"
-    ".LscriptCall_3BB6:\n"
-    "    ldrb r0, [r2]\n"
-    "    cmp r1, r0\n"
-    "    bhi .LscriptCall_3BD0\n"
-    "    ldrh r4, [r2, #2]\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3BCC: .word gSpouseGiftArticleSelectionEntries\n"
-    ".LscriptCall_3BD0:\n"
-    "    subs r1, r1, r0\n"
-    "    adds r2, #4\n"
-    "    adds r3, #1\n"
-    "    cmp r3, #4\n"
-    "    bls .LscriptCall_3BB6\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3BDE:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_3C00 @ =0x00001FE4\n"
-    "    adds r0, r0, r2\n"
-    "    bl UnlockNextAlbum__3Van\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3C00: .word 0x00001FE4\n"
-    ".LscriptCall_3C04:\n"
-    "    movs r4, #1\n"
-    "    mov sb, r4\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_3C24 @ =0x00001FE4\n"
-    "    adds r7, r0, r1\n"
-    "    movs r4, #0\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r6, r5, r2\n"
-    "    adds r5, #0x24\n"
-    "    mov r8, r5\n"
-    "    b .LscriptCall_3C2A\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3C24: .word 0x00001FE4\n"
-    ".LscriptCall_3C28:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_3C2A:\n"
-    "    cmp r4, #9\n"
-    "    bhi .LscriptCall_3C40\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl IsAlbumAvailable__C3VanUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3C28\n"
-    "    movs r3, #0\n"
-    "    mov sb, r3\n"
-    ".LscriptCall_3C40:\n"
-    "    ldr r1, [r6]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_3C4A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3C4A:\n"
-    "    lsls r0, r1, #2\n"
-    "    add r0, r8\n"
-    "    mov r4, sb\n"
-    "    str r4, [r0]\n"
-    "    bl .LscriptCall_5150\n"
-    ".LscriptCall_3C56:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_3C72\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_3C72:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_3C84\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_3C84:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3C94\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3C94:\n"
-    "    bl OpenNameEntry__9GameScene17MaryNameEntryKindi\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_3C9C:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x14\n"
-    "    bl HasGoldenLumber__C4Farm\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    bl .LscriptCall_5BCC\n"
-    ".LscriptCall_3CB2:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r2, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_3CC8\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_3CC8:\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r2, r0\n"
-    "    bhi .LscriptCall_3CDC\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r4, r1, r0\n"
-    "    b .LscriptCall_3CDE\n"
-    ".LscriptCall_3CDC:\n"
-    "    ldr r4, .LscriptCall_3D14 @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_3CDE:\n"
-    "    adds r0, r4, #0\n"
-    "    bl strlen\n"
-    "    cmp r0, #1\n"
-    "    bls .LscriptCall_3D20\n"
-    "    ldrb r0, [r4]\n"
-    "    lsls r0, r0, #8\n"
-    "    ldrb r1, [r4, #1]\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, .LscriptCall_3D18 @ =0x0000FF21\n"
-    "    cmp r0, r1\n"
-    "    bne .LscriptCall_3D20\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r2, .LscriptCall_3D1C @ =0x00001BD8\n"
-    "    adds r4, r4, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetName__C6Farmer\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r4, #0\n"
-    "    bl SetSpouseNickname__6FarmerPCc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3D14: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_3D18: .word 0x0000FF21\n"
-    ".LscriptCall_3D1C: .word 0x00001BD8\n"
-    ".LscriptCall_3D20:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_3D38 @ =0x00001BD8\n"
-    "    adds r0, r0, r6\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetSpouseNickname__6FarmerPCc\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3D38: .word 0x00001BD8\n"
-    ".LscriptCall_3D3C:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3D4C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D4C:\n"
-    "    bl EnableScriptedNpcControl__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D54:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3D64\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D64:\n"
-    "    bl DisableScriptedNpcControl__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D6C:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_3D82\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_3D82:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3D92\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D92:\n"
-    "    bl LightFireplaceAtLocation__9GameScene9MaryMapId\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3D9A:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    ldr r3, [r1]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r2, r0\n"
-    "    ldr r4, [r0]\n"
-    "    adds r6, r1, #0\n"
-    "    mov r8, r2\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_3DBA\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_3DBA:\n"
-    "    cmp r4, #0x1d\n"
-    "    beq .LscriptCall_3DDE\n"
-    "    cmp r4, #0x1d\n"
-    "    bgt .LscriptCall_3DC8\n"
-    "    cmp r4, #0x12\n"
-    "    beq .LscriptCall_3E08\n"
-    "    b .LscriptCall_3DCC\n"
-    ".LscriptCall_3DC8:\n"
-    "    cmp r4, #0x27\n"
-    "    beq .LscriptCall_3E16\n"
-    ".LscriptCall_3DCC:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3DD6\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3DD6:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    "    movs r1, #0\n"
-    "    b .LscriptCall_3E32\n"
-    ".LscriptCall_3DDE:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl IsFireplaceLighted__C9FarmHouse\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    ldr r1, [r6]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_3DFE\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3DFE:\n"
-    "    lsls r0, r1, #2\n"
-    "    add r0, r8\n"
-    "    str r2, [r0]\n"
-    "    bl .LscriptCall_5150\n"
-    ".LscriptCall_3E08:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldrb r0, [r0, #3]\n"
-    "    lsrs r1, r0, #7\n"
-    "    b .LscriptCall_3E24\n"
-    ".LscriptCall_3E16:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldrb r0, [r0, #4]\n"
-    "    lsls r0, r0, #0x1f\n"
-    "    lsrs r1, r0, #0x1f\n"
-    ".LscriptCall_3E24:\n"
-    "    ldr r3, [r6]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3E2E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3E2E:\n"
-    "    lsls r0, r3, #2\n"
-    "    add r0, r8\n"
-    ".LscriptCall_3E32:\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r3, #1\n"
-    "    str r0, [r6]\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3E3C:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_3E52\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_3E52:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3E62\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3E62:\n"
-    "    bl SetVaseArticleId__9GameScene17MaryItemArticleId\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3E6A:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r0, [r4]\n"
-    "    movs r6, #0xfa\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetVaseArticleId__C9FarmHouse\n"
-    "    cmp r0, #0x5f\n"
-    "    bne .LscriptCall_3EA0\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_3E94\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3E94:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r1, r0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    bl .LscriptCall_5C3A\n"
-    ".LscriptCall_3EA0:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetVaseArticleId__C9FarmHouse\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_3EBC:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_3ED2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_3ED2:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_3EE2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3EE2:\n"
-    "    bl BeginEggIncubation__9GameScene29MaryChickenCoopIncubatorIndex\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_3EEA:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_3F06\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_3F06:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0x82\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl IsIncubatorOccupied__C4CoopUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_3F20:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_3F40 @ =0x00001DAC\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetOrder__C7Saibara\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3F40: .word 0x00001DAC\n"
-    ".LscriptCall_3F44:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_3F68 @ =0x00001DAC\n"
-    "    adds r0, r0, r2\n"
-    "    bl IsOrderComplete__C7Saibara\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3F68: .word 0x00001DAC\n"
-    ".LscriptCall_3F6C:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_3F94 @ =0x00001DAC\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetOrder__C7Saibara\n"
-    "    mov sl, r0\n"
-    "    movs r6, #0x51\n"
-    "    movs r7, #0x5f\n"
-    "    subs r0, #1\n"
-    "    cmp r0, #0x24\n"
-    "    bls .LscriptCall_3F8A\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_3F8A:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_3F98 @ =.LscriptCall_3F9C\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_3F94: .word 0x00001DAC\n"
-    ".LscriptCall_3F98: .word .LscriptCall_3F9C\n"
-    ".LscriptCall_3F9C: @ jump table\n"
-    "    .word .LscriptCall_4030 @ case 0\n"
-    "    .word .LscriptCall_4030 @ case 1\n"
-    "    .word .LscriptCall_4030 @ case 2\n"
-    "    .word .LscriptCall_4030 @ case 3\n"
-    "    .word .LscriptCall_4030 @ case 4\n"
-    "    .word .LscriptCall_409C @ case 5\n"
-    "    .word .LscriptCall_409C @ case 6\n"
-    "    .word .LscriptCall_409C @ case 7\n"
-    "    .word .LscriptCall_409C @ case 8\n"
-    "    .word .LscriptCall_409C @ case 9\n"
-    "    .word .LscriptCall_4108 @ case 10\n"
-    "    .word .LscriptCall_4108 @ case 11\n"
-    "    .word .LscriptCall_4108 @ case 12\n"
-    "    .word .LscriptCall_4108 @ case 13\n"
-    "    .word .LscriptCall_4108 @ case 14\n"
-    "    .word .LscriptCall_4174 @ case 15\n"
-    "    .word .LscriptCall_4174 @ case 16\n"
-    "    .word .LscriptCall_4174 @ case 17\n"
-    "    .word .LscriptCall_4174 @ case 18\n"
-    "    .word .LscriptCall_4174 @ case 19\n"
-    "    .word .LscriptCall_41E0 @ case 20\n"
-    "    .word .LscriptCall_41E0 @ case 21\n"
-    "    .word .LscriptCall_41E0 @ case 22\n"
-    "    .word .LscriptCall_41E0 @ case 23\n"
-    "    .word .LscriptCall_41E0 @ case 24\n"
-    "    .word .LscriptCall_424C @ case 25\n"
-    "    .word .LscriptCall_424C @ case 26\n"
-    "    .word .LscriptCall_424C @ case 27\n"
-    "    .word .LscriptCall_424C @ case 28\n"
-    "    .word .LscriptCall_424C @ case 29\n"
-    "    .word .LscriptCall_42B8 @ case 30\n"
-    "    .word .LscriptCall_42BC @ case 31\n"
-    "    .word .LscriptCall_42C0 @ case 32\n"
-    "    .word .LscriptCall_42C4 @ case 33\n"
-    "    .word .LscriptCall_42C6 @ case 34\n"
-    "    .word .LscriptCall_42C6 @ case 35\n"
-    "    .word .LscriptCall_42C6 @ case 36\n"
-    ".LscriptCall_4030:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_407C\n"
-    "    mov r0, sl\n"
-    "    subs r0, #1\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_4068\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_4050 @ =.LscriptCall_4054\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4050: .word .LscriptCall_4054\n"
-    ".LscriptCall_4054: @ jump table\n"
-    "    .word .LscriptCall_4068 @ case 0\n"
-    "    .word .LscriptCall_406C @ case 1\n"
-    "    .word .LscriptCall_4070 @ case 2\n"
-    "    .word .LscriptCall_4074 @ case 3\n"
-    "    .word .LscriptCall_4078 @ case 4\n"
-    ".LscriptCall_4068:\n"
-    "    movs r6, #1\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_406C:\n"
-    "    movs r6, #2\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4070:\n"
-    "    movs r6, #3\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4074:\n"
-    "    movs r6, #4\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4078:\n"
-    "    movs r6, #7\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_407C:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_4098 @ =0x00001BD8\n"
-    "    adds r0, r0, r2\n"
-    "    movs r1, #1\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #0\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4098: .word 0x00001BD8\n"
-    ".LscriptCall_409C:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #8\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_40E8\n"
-    "    mov r0, sl\n"
-    "    subs r0, #6\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_40D4\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_40BC @ =.LscriptCall_40C0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_40BC: .word .LscriptCall_40C0\n"
-    ".LscriptCall_40C0: @ jump table\n"
-    "    .word .LscriptCall_40D4 @ case 0\n"
-    "    .word .LscriptCall_40D8 @ case 1\n"
-    "    .word .LscriptCall_40DC @ case 2\n"
-    "    .word .LscriptCall_40E0 @ case 3\n"
-    "    .word .LscriptCall_40E4 @ case 4\n"
-    ".LscriptCall_40D4:\n"
-    "    movs r6, #9\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_40D8:\n"
-    "    movs r6, #0xa\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_40DC:\n"
-    "    movs r6, #0xb\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_40E0:\n"
-    "    movs r6, #0xc\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_40E4:\n"
-    "    movs r6, #0xf\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_40E8:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_4104 @ =0x00001BD8\n"
-    "    adds r0, r0, r4\n"
-    "    movs r1, #0\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #8\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4104: .word 0x00001BD8\n"
-    ".LscriptCall_4108:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x10\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_4154\n"
-    "    mov r0, sl\n"
-    "    subs r0, #0xb\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_4140\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_4128 @ =.LscriptCall_412C\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4128: .word .LscriptCall_412C\n"
-    ".LscriptCall_412C: @ jump table\n"
-    "    .word .LscriptCall_4140 @ case 0\n"
-    "    .word .LscriptCall_4144 @ case 1\n"
-    "    .word .LscriptCall_4148 @ case 2\n"
-    "    .word .LscriptCall_414C @ case 3\n"
-    "    .word .LscriptCall_4150 @ case 4\n"
-    ".LscriptCall_4140:\n"
-    "    movs r6, #0x11\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4144:\n"
-    "    movs r6, #0x12\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4148:\n"
-    "    movs r6, #0x13\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_414C:\n"
-    "    movs r6, #0x14\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4150:\n"
-    "    movs r6, #0x17\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4154:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .LscriptCall_4170 @ =0x00001BD8\n"
-    "    adds r0, r0, r1\n"
-    "    movs r1, #2\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #0x10\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4170: .word 0x00001BD8\n"
-    ".LscriptCall_4174:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x18\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_41C0\n"
-    "    mov r0, sl\n"
-    "    subs r0, #0x10\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_41AC\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_4194 @ =.LscriptCall_4198\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4194: .word .LscriptCall_4198\n"
-    ".LscriptCall_4198: @ jump table\n"
-    "    .word .LscriptCall_41AC @ case 0\n"
-    "    .word .LscriptCall_41B0 @ case 1\n"
-    "    .word .LscriptCall_41B4 @ case 2\n"
-    "    .word .LscriptCall_41B8 @ case 3\n"
-    "    .word .LscriptCall_41BC @ case 4\n"
-    ".LscriptCall_41AC:\n"
-    "    movs r6, #0x19\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_41B0:\n"
-    "    movs r6, #0x1a\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_41B4:\n"
-    "    movs r6, #0x1b\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_41B8:\n"
-    "    movs r6, #0x1c\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_41BC:\n"
-    "    movs r6, #0x1f\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_41C0:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_41DC @ =0x00001BD8\n"
-    "    adds r0, r0, r3\n"
-    "    movs r1, #3\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #0x18\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_41DC: .word 0x00001BD8\n"
-    ".LscriptCall_41E0:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x20\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_422C\n"
-    "    mov r0, sl\n"
-    "    subs r0, #0x15\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_4218\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_4200 @ =.LscriptCall_4204\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4200: .word .LscriptCall_4204\n"
-    ".LscriptCall_4204: @ jump table\n"
-    "    .word .LscriptCall_4218 @ case 0\n"
-    "    .word .LscriptCall_421C @ case 1\n"
-    "    .word .LscriptCall_4220 @ case 2\n"
-    "    .word .LscriptCall_4224 @ case 3\n"
-    "    .word .LscriptCall_4228 @ case 4\n"
-    ".LscriptCall_4218:\n"
-    "    movs r6, #0x21\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_421C:\n"
-    "    movs r6, #0x22\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4220:\n"
-    "    movs r6, #0x23\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4224:\n"
-    "    movs r6, #0x24\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4228:\n"
-    "    movs r6, #0x27\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_422C:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_4248 @ =0x00001BD8\n"
-    "    adds r0, r0, r6\n"
-    "    movs r1, #4\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #0x20\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4248: .word 0x00001BD8\n"
-    ".LscriptCall_424C:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x28\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_4298\n"
-    "    mov r0, sl\n"
-    "    subs r0, #0x1a\n"
-    "    cmp r0, #4\n"
-    "    bhi .LscriptCall_4284\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_426C @ =.LscriptCall_4270\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_426C: .word .LscriptCall_4270\n"
-    ".LscriptCall_4270: @ jump table\n"
-    "    .word .LscriptCall_4284 @ case 0\n"
-    "    .word .LscriptCall_4288 @ case 1\n"
-    "    .word .LscriptCall_428C @ case 2\n"
-    "    .word .LscriptCall_4290 @ case 3\n"
-    "    .word .LscriptCall_4294 @ case 4\n"
-    ".LscriptCall_4284:\n"
-    "    movs r6, #0x29\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4288:\n"
-    "    movs r6, #0x2a\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_428C:\n"
-    "    movs r6, #0x2b\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4290:\n"
-    "    movs r6, #0x2c\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4294:\n"
-    "    movs r6, #0x2f\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_4298:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_42B4 @ =0x00001BD8\n"
-    "    adds r0, r0, r2\n"
-    "    movs r1, #5\n"
-    "    bl GetMutableFarmerToolLevel\n"
-    "    bl ApplyPendingToolUpgrade\n"
-    "    movs r6, #0x28\n"
-    "    b .LscriptCall_42C6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_42B4: .word 0x00001BD8\n"
-    ".LscriptCall_42B8:\n"
-    "    movs r7, #0x2c\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_42BC:\n"
-    "    movs r7, #0x2d\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_42C0:\n"
-    "    movs r7, #0x2e\n"
-    "    b .LscriptCall_42C6\n"
-    ".LscriptCall_42C4:\n"
-    "    movs r7, #0x2f\n"
-    ".LscriptCall_42C6:\n"
-    "    movs r3, #3\n"
-    "    mov sb, r3\n"
-    "    movs r4, #0\n"
-    "    mov r8, r4\n"
-    "    cmp r6, #0x51\n"
-    "    bne .LscriptCall_42D4\n"
-    "    b .LscriptCall_442A\n"
-    ".LscriptCall_42D4:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_4314 @ =0x00001C34\n"
-    "    adds r7, r0, r2\n"
-    "    adds r0, r7, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_4318\n"
-    "    add r4, sp, #0x30\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl __4ToolUi\n"
-    "    ldrb r1, [r4]\n"
-    "    add r0, sp, #0xc\n"
-    "    movs r2, #1\n"
-    "    bl __9ToolStackG4ToolUi\n"
-    "    adds r0, r7, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #2\n"
-    "    bl memcpy\n"
-    "    movs r3, #0\n"
-    "    mov sb, r3\n"
-    "    movs r4, #1\n"
-    "    mov r8, r4\n"
-    "    b .LscriptCall_439C\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4314: .word 0x00001C34\n"
-    ".LscriptCall_4318:\n"
-    "    movs r4, #0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x31\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, r6\n"
-    "    bne .LscriptCall_433C\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetAmount__C9ToolStack\n"
-    "    cmp r0, #0x62\n"
-    "    bhi .LscriptCall_433C\n"
-    "    movs r4, #1\n"
-    ".LscriptCall_433C:\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_4352\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    bl AddAmount__9ToolStackUi\n"
-    "    movs r6, #0\n"
-    "    mov sb, r6\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    "    b .LscriptCall_439C\n"
-    ".LscriptCall_4352:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, .LscriptCall_4374 @ =0x00001C38\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #1\n"
-    "    bl AddAmountOfTool__8RucksackUiUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4378\n"
-    "    movs r3, #1\n"
-    "    mov sb, r3\n"
-    "    mov r8, r3\n"
-    "    b .LscriptCall_439C\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4374: .word 0x00001C38\n"
-    ".LscriptCall_4378:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r4, #0xe0\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r0, r4\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #1\n"
-    "    bl AddAmountOf__9ToolChestUiUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4394\n"
-    "    movs r6, #2\n"
-    "    mov sb, r6\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    ".LscriptCall_4394:\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_439C\n"
-    "    b .LscriptCall_44BC\n"
-    ".LscriptCall_439C:\n"
-    "    mov r0, sl\n"
-    "    subs r0, #5\n"
-    "    cmp r0, #0x19\n"
-    "    bls .LscriptCall_43A6\n"
-    "    b .LscriptCall_44A6\n"
-    ".LscriptCall_43A6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LscriptCall_43B0 @ =.LscriptCall_43B4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_43B0: .word .LscriptCall_43B4\n"
-    ".LscriptCall_43B4: @ jump table\n"
-    "    .word .LscriptCall_441C @ case 0\n"
-    "    .word .LscriptCall_44A6 @ case 1\n"
-    "    .word .LscriptCall_44A6 @ case 2\n"
-    "    .word .LscriptCall_44A6 @ case 3\n"
-    "    .word .LscriptCall_44A6 @ case 4\n"
-    "    .word .LscriptCall_441C @ case 5\n"
-    "    .word .LscriptCall_44A6 @ case 6\n"
-    "    .word .LscriptCall_44A6 @ case 7\n"
-    "    .word .LscriptCall_44A6 @ case 8\n"
-    "    .word .LscriptCall_44A6 @ case 9\n"
-    "    .word .LscriptCall_441C @ case 10\n"
-    "    .word .LscriptCall_44A6 @ case 11\n"
-    "    .word .LscriptCall_44A6 @ case 12\n"
-    "    .word .LscriptCall_44A6 @ case 13\n"
-    "    .word .LscriptCall_44A6 @ case 14\n"
-    "    .word .LscriptCall_441C @ case 15\n"
-    "    .word .LscriptCall_44A6 @ case 16\n"
-    "    .word .LscriptCall_44A6 @ case 17\n"
-    "    .word .LscriptCall_44A6 @ case 18\n"
-    "    .word .LscriptCall_44A6 @ case 19\n"
-    "    .word .LscriptCall_441C @ case 20\n"
-    "    .word .LscriptCall_44A6 @ case 21\n"
-    "    .word .LscriptCall_44A6 @ case 22\n"
-    "    .word .LscriptCall_44A6 @ case 23\n"
-    "    .word .LscriptCall_44A6 @ case 24\n"
-    "    .word .LscriptCall_441C @ case 25\n"
-    ".LscriptCall_441C:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    bl MarkMythicToolObtained__18GameStateSaveImage\n"
-    "    b .LscriptCall_44A6\n"
-    ".LscriptCall_442A:\n"
-    "    cmp r7, #0x5f\n"
-    "    beq .LscriptCall_44A2\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_4460 @ =0x00001C2C\n"
-    "    adds r6, r0, r1\n"
-    "    adds r0, r6, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_4464\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x32\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetHeldArticle\n"
-    "    movs r2, #0\n"
-    "    mov sb, r2\n"
-    "    b .LscriptCall_44AC\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4460: .word 0x00001C2C\n"
-    ".LscriptCall_4464:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r3, .LscriptCall_447C @ =0x00001C38\n"
-    "    adds r0, r0, r3\n"
-    "    adds r1, r7, #0\n"
-    "    movs r2, #1\n"
-    "    bl AddAmountOfArticle__8RucksackUiUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4480\n"
-    "    movs r4, #1\n"
-    "    mov sb, r4\n"
-    "    b .LscriptCall_44AC\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_447C: .word 0x00001C38\n"
-    ".LscriptCall_4480:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r6, #0xfa\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetShelf__9FarmHouse\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_44A6\n"
-    "    adds r1, r7, #0\n"
-    "    movs r2, #1\n"
-    "    bl AddAmountOf__5ShelfUiUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_44A6\n"
-    "    movs r0, #2\n"
-    "    mov sb, r0\n"
-    "    b .LscriptCall_44AC\n"
-    ".LscriptCall_44A2:\n"
-    "    movs r1, #1\n"
-    "    mov r8, r1\n"
-    ".LscriptCall_44A6:\n"
-    "    mov r2, r8\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_44BC\n"
-    ".LscriptCall_44AC:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_44DC @ =0x00001DAC\n"
-    "    adds r0, r0, r4\n"
-    "    bl CollectOrder__7Saibara\n"
-    ".LscriptCall_44BC:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r1, r5, r6\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_44D0\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_44D0:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    mov r2, sb\n"
-    "    str r2, [r0]\n"
-    "    bl .LscriptCall_5BE2\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_44DC: .word 0x00001DAC\n"
-    ".LscriptCall_44E0:\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r4, r5, r6\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_44FC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_44FC:\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_450E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_450E:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    bne .LscriptCall_451E\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_451E:\n"
-    "    lsls r3, r3, #0x18\n"
-    "    lsrs r3, r3, #0x18\n"
-    "    lsls r2, r2, #0x18\n"
-    "    lsrs r2, r2, #0x18\n"
-    "    add r1, sp, #0x34\n"
-    "    movs r0, #0x1f\n"
-    "    ands r3, r0\n"
-    "    ldrb r4, [r1]\n"
-    "    subs r0, #0x3f\n"
-    "    ands r0, r4\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r1]\n"
-    "    movs r0, #0x3f\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #5\n"
-    "    ldrh r3, [r1]\n"
-    "    ldr r0, .LscriptCall_4550 @ =0xFFFFF81F\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r2\n"
-    "    strh r0, [r1]\n"
-    "    adds r0, r5, #0\n"
-    "    bl SetGameTime__9GameSceneRC8GameTime\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4550: .word 0xFFFFF81F\n"
-    ".LscriptCall_4554:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4570\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4570:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl IsLetterWaiting__C11FarmMailboxUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_458A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_45A6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_45A6:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0x80\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl HasReceivedLetter__C11FarmMailboxUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_45C0:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_45D6\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_45D6:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl DeliverLetter__11FarmMailboxUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_45EC:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4602\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_4602:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl MarkLetterRead__11FarmMailboxUi\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4618:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r4, #0x80\n"
-    "    lsls r4, r4, #3\n"
-    "    adds r0, r0, r4\n"
-    "    bl GetWaitingLetterCount__C11FarmMailbox\n"
-    "    bl .LscriptCall_5BCA\n"
-    ".LscriptCall_462E:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetSavedLetterCount__C11FarmMailbox\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_4650:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r6, r5, r4\n"
-    "    ldr r0, [r6]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4660\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4660:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetUpgradeLevel__C9FarmHouse\n"
-    "    ldr r2, [r6]\n"
-    "    ldr r1, .LscriptCall_469C @ =gFarmHouseBedXPositions\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r0, r0, r1\n"
-    "    ldrh r4, [r0]\n"
-    "    adds r0, r2, #0\n"
-    "    movs r1, #0x1d\n"
-    "    adds r2, r4, #0\n"
-    "    movs r3, #0x70\n"
-    "    bl ChangeMap__9GameSceneUiii\n"
-    "    ldr r0, [r6]\n"
-    "    movs r1, #2\n"
-    "    str r1, [sp]\n"
-    "    movs r1, #0\n"
-    "    adds r2, r4, #0\n"
-    "    movs r3, #0x70\n"
-    "    bl SetEntityPosition__9GameSceneUiiiUi\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_469C: .word gFarmHouseBedXPositions\n"
-    ".LscriptCall_46A0:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r3, r5, r6\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_46BC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_46BC:\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_46CE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_46CE:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_46E0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_46E0:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_46F0\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_46F0:\n"
-    "    lsls r0, r6, #5\n"
-    "    orrs r1, r0\n"
-    "    lsls r0, r7, #0xa\n"
-    "    orrs r1, r0\n"
-    "    adds r0, r2, #0\n"
-    "    bl FlashScreenColor__9GameSceneUi\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_4702:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    bl IsPlayerHoldingTool__9GameScene\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    bl .LscriptCall_5BCC\n"
-    ".LscriptCall_4716:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4732\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4732:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4744\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4744:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4754\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4754:\n"
-    "    bl GenerateMineFloorLayout\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_475C:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_476C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_476C:\n"
-    "    bl RebuildMapEntitiesForNewDay__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4774:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4790\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4790:\n"
-    "    adds r0, r5, #0\n"
-    "    bl CanStoreScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_479E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_47BA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_47BA:\n"
-    "    adds r0, r5, #0\n"
-    "    bl CanStoreScriptFood\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_47C8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_47E4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_47E4:\n"
-    "    adds r0, r5, #0\n"
-    "    bl CanStoreScriptArticle\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_47F2:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_480E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_480E:\n"
-    "    adds r0, r5, #0\n"
-    "    bl HasScriptTool\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_481C:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4838\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4838:\n"
-    "    adds r0, r5, #0\n"
-    "    bl HasScriptFood\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4846:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4862\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4862:\n"
-    "    adds r0, r5, #0\n"
-    "    bl HasScriptArticle\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4870:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_4884 @ =0x000034C5\n"
-    "    adds r0, r0, r3\n"
-    "    movs r1, #1\n"
-    "    strb r1, [r0]\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4884: .word 0x000034C5\n"
-    ".LscriptCall_4888:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_48A4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_48A4:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r5, r5, r1\n"
-    "    ldr r0, [r5]\n"
-    "    adds r0, #0x54\n"
-    "    adds r1, r7, #0\n"
-    "    bl IsDisplayEnabled__C11ShippingBini\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_48C0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_48C0:\n"
-    "    ldr r0, [r5]\n"
-    "    adds r0, #0x54\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetAmountShipped__C11ShippingBini\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_48D0:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl CountCows__C4Barn\n"
-    "    bl .LscriptCall_5BCA\n"
-    ".LscriptCall_48E6:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl CountSheeps__C4Barn\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_4908:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0x82\n"
-    "    lsls r6, r6, #3\n"
-    "    adds r0, r0, r6\n"
-    "    bl CountChickens__C4Coop\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_492A:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_4954 @ =0x00001BD8\n"
-    "    adds r0, r0, r2\n"
-    "    bl MarkShippingBasketOwned__6Farmer\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_494A\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_494A:\n"
-    "    bl GivePlayerBasket__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4954: .word 0x00001BD8\n"
-    ".LscriptCall_4958:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .LscriptCall_497C @ =0x00001BD8\n"
-    "    adds r0, r0, r6\n"
-    "    bl HasShippingBasket__C6Farmer\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_497C: .word 0x00001BD8\n"
-    ".LscriptCall_4980:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_4994 @ =0x00001C38\n"
-    "    adds r0, r0, r2\n"
-    "    bl Upgrade__8Rucksack\n"
-    "    bl .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4994: .word 0x00001C38\n"
-    ".LscriptCall_4998:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_49AC @ =0x00001C38\n"
-    "    adds r0, r0, r4\n"
-    "    bl GetUpgradeLevel__C8Rucksack\n"
-    "    bl .LscriptCall_5BCA\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_49AC: .word 0x00001C38\n"
-    ".LscriptCall_49B0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_49CC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_49CC:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_49DE\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_49DE:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_49EE\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_49EE:\n"
-    "    bl ChangePlayerStaminaAndFatigue__9GameSceneii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_49F6:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4A06\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4A06:\n"
-    "    bl RefreshAllNpcSchedules__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4A0E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4A2A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4A2A:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4A3C\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4A3C:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    rsbs r1, r0, #0\n"
-    "    orrs r1, r0\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bls .LscriptCall_4A52\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4A52:\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    bl .LscriptCall_541A\n"
-    ".LscriptCall_4A5A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r2, r5, r1\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4A78\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_4A78:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4A8C\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_4A8C:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4A9E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_4A9E:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4AB0\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_4AB0:\n"
-    "    ldr r4, [r2]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_4AC2\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_4AC2:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4AD2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4AD2:\n"
-    "    mov r4, r8\n"
-    "    str r4, [sp]\n"
-    "    mov r6, sb\n"
-    "    str r6, [sp, #4]\n"
-    "    adds r2, r7, #0\n"
-    "    bl CreateFarmHorse__9GameScene8MaryBool23MaryAnimalHorseAgeStage9MaryMapIdii\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4AE4:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4B00\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4B00:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4B12\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4B12:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4B22\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4B22:\n"
-    "    bl RemoveFarmHorse__9GameScene8MaryBooli\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4B2A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4B46\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4B46:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4B58\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4B58:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4B6A\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4B6A:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_4B7A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4B7A:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    bne .LscriptCall_4B8A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4B8A:\n"
-    "    adds r0, r1, #0\n"
-    "    bl GetName__C6Animal\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_54AA\n"
-    ".LscriptCall_4B96:\n"
-    "    movs r4, #0\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4BA8\n"
-    "    bl .LscriptCall_5BCC\n"
-    ".LscriptCall_4BA8:\n"
-    "    bl GetInteractingAnimalIndex__9GameScene\n"
-    "    bl .LscriptCall_5BCA\n"
-    ".LscriptCall_4BB0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4BCC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4BCC:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4BDE\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4BDE:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4BEE\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4BEE:\n"
-    "    bl HasBeenTalkedTo__C6Animal\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4BFA:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4C16\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4C16:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4C28\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4C28:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4C36\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4C36:\n"
-    "    bl SetTalkedTo__6Animal\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4C3E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4C5A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4C5A:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4C6C\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4C6C:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4C7C\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4C7C:\n"
-    "    bl GetAge__C6Animal\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4C86:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4CA2\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4CA2:\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4CB4\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4CB4:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4CC6\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4CC6:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4CD4\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4CD4:\n"
-    "    adds r1, r7, #0\n"
-    "    bl AddAffection__6Animali\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4CDE:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4CFA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4CFA:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4D0C\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4D0C:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4D1C\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4D1C:\n"
-    "    bl IsUnhappy__C9Livestock\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4D28:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4D44\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4D44:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4D56\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4D56:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4D66\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4D66:\n"
-    "    bl IsSick__C9Livestock\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4D72:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r5, r2\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4D8E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4D8E:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4DA0\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4DA0:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4DB0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4DB0:\n"
-    "    bl IsPregnant__C10BarnAnimal\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4DBC:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4DD8\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4DD8:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4DEA\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4DEA:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4DFA\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4DFA:\n"
-    "    bl GetDaysPregnantHealthy__C10BarnAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4E04:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4E20\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4E20:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4E32\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4E32:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetScriptAnimal\n"
-    "    movs r2, #0\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4E42\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4E42:\n"
-    "    bl GetAffection__C6Animal\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4E4C:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r3, [r1]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r2, r0\n"
-    "    ldr r4, [r0]\n"
-    "    adds r6, r1, #0\n"
-    "    mov r8, r2\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4E6C\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_4E6C:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    add r0, r8\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4E7E\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_4E7E:\n"
-    "    movs r7, #0\n"
-    "    cmp r2, #4\n"
-    "    bls .LscriptCall_4E86\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4E86:\n"
-    "    lsls r0, r2, #2\n"
-    "    ldr r1, .LscriptCall_4E90 @ =.LscriptCall_4E94\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4E90: .word .LscriptCall_4E94\n"
-    ".LscriptCall_4E94: @ jump table\n"
-    "    .word .LscriptCall_4EA8 @ case 0\n"
-    "    .word .LscriptCall_4ED8 @ case 1\n"
-    "    .word .LscriptCall_4EF8 @ case 2\n"
-    "    .word .LscriptCall_4F18 @ case 3\n"
-    "    .word .LscriptCall_4EC2 @ case 4\n"
-    ".LscriptCall_4EA8:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x14\n"
-    "    bl GetHorse__4Farm\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4EBC\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4EBC:\n"
-    "    bl GetGrowthStage__C5Horse\n"
-    "    b .LscriptCall_4F36\n"
-    ".LscriptCall_4EC2:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_4ED4 @ =0x00001C70\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetGrowthStage__C3Dog\n"
-    "    b .LscriptCall_4F36\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_4ED4: .word 0x00001C70\n"
-    ".LscriptCall_4ED8:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetCow__4BarnUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4EF2\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4EF2:\n"
-    "    bl GetGrowthStage__C3Cow\n"
-    "    b .LscriptCall_4F36\n"
-    ".LscriptCall_4EF8:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetSheep__4BarnUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4F12\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4F12:\n"
-    "    bl GetGrowthStage__C5Sheep\n"
-    "    b .LscriptCall_4F36\n"
-    ".LscriptCall_4F18:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetChicken__4CoopUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4F32\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4F32:\n"
-    "    bl GetGrowthStage__C7Chicken\n"
-    ".LscriptCall_4F36:\n"
-    "    adds r7, r0, #0\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_4F3A:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4F56\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4F56:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #2\n"
-    "    bl GetScriptAnimal\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_4F68\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4F68:\n"
-    "    bl IsSheared__C5Sheep\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_4F74:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_4F90\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4F90:\n"
-    "    ldr r3, [r4]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_4FA2\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_4FA2:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4FB2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4FB2:\n"
-    "    bl SetContestAnimal__9GameScene14MaryAnimalKind19MaryAnimalSlotIndex\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4FBA:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_4FD0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_4FD0:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_4FE0\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4FE0:\n"
-    "    bl ClearContestAnimal__9GameScene14MaryAnimalKind\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_4FE8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5004\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5004:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_501E\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r3, #0\n"
-    "    bl GetContestAnimalIndex__9GameScene14MaryAnimalKind\n"
-    "    adds r2, r0, #0\n"
-    "    bl .LscriptCall_588A\n"
-    ".LscriptCall_501E:\n"
-    "    ldr r3, [r4]\n"
-    "    cmp r3, #0x63\n"
-    "    bls .LscriptCall_5028\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5028:\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r3, #1\n"
-    "    str r0, [r4]\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5036:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r3, [r1]\n"
-    "    lsls r0, r3, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r2, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    adds r6, r1, #0\n"
-    "    mov r8, r2\n"
-    "    cmp r3, #0\n"
-    "    beq .LscriptCall_5058\n"
-    "    subs r0, r3, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_5058:\n"
-    "    ldr r1, [r6]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    add r0, r8\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_506A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    ".LscriptCall_506A:\n"
-    "    movs r7, #0\n"
-    "    cmp r2, #4\n"
-    "    bhi .LscriptCall_5140\n"
-    "    lsls r0, r2, #2\n"
-    "    ldr r1, .LscriptCall_507C @ =.LscriptCall_5080\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_507C: .word .LscriptCall_5080\n"
-    ".LscriptCall_5080: @ jump table\n"
-    "    .word .LscriptCall_5140 @ case 0\n"
-    "    .word .LscriptCall_5094 @ case 1\n"
-    "    .word .LscriptCall_50CE @ case 2\n"
-    "    .word .LscriptCall_5108 @ case 3\n"
-    "    .word .LscriptCall_5140 @ case 4\n"
-    ".LscriptCall_5094:\n"
-    "    movs r4, #0\n"
-    "    movs r0, #0xd4\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r5, r5, r0\n"
-    "    b .LscriptCall_50BC\n"
-    ".LscriptCall_509E:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetCow__4BarnUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_50BA\n"
-    "    bl GetLifeState__C9Livestock\n"
-    "    cmp r0, sb\n"
-    "    bne .LscriptCall_50BA\n"
-    "    adds r7, #1\n"
-    ".LscriptCall_50BA:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_50BC:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetCapacity__C4Barn\n"
-    "    cmp r4, r0\n"
-    "    blo .LscriptCall_509E\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_50CE:\n"
-    "    movs r4, #0\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r5, r5, r3\n"
-    "    b .LscriptCall_50F6\n"
-    ".LscriptCall_50D8:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetSheep__4BarnUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_50F4\n"
-    "    bl GetLifeState__C9Livestock\n"
-    "    cmp r0, sb\n"
-    "    bne .LscriptCall_50F4\n"
-    "    adds r7, #1\n"
-    ".LscriptCall_50F4:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_50F6:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetCapacity__C4Barn\n"
-    "    cmp r4, r0\n"
-    "    blo .LscriptCall_50D8\n"
-    "    b .LscriptCall_5140\n"
-    ".LscriptCall_5108:\n"
-    "    movs r4, #0\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r5, r5, r3\n"
-    "    b .LscriptCall_5130\n"
-    ".LscriptCall_5112:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetChicken__4CoopUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_512E\n"
-    "    bl GetLifeState__C9Livestock\n"
-    "    cmp r0, sb\n"
-    "    bne .LscriptCall_512E\n"
-    "    adds r7, #1\n"
-    ".LscriptCall_512E:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_5130:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetCapacity__C4Coop\n"
-    "    cmp r4, r0\n"
-    "    blo .LscriptCall_5112\n"
-    ".LscriptCall_5140:\n"
-    "    ldr r1, [r6]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_514A\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_514A:\n"
-    "    lsls r0, r1, #2\n"
-    "    add r0, r8\n"
-    "    str r7, [r0]\n"
-    ".LscriptCall_5150:\n"
-    "    adds r0, r1, #1\n"
-    "    str r0, [r6]\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5158:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5168\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5168:\n"
-    "    bl ShowLivestockNeglectDeathSummary\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5170:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5180\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5180:\n"
-    "    bl RemoveLivestockDeadFromNeglect\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5188:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5198\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5198:\n"
-    "    bl ShowNaturalLivestockDeathSummary\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_51A0:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_51B0\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_51B0:\n"
-    "    bl RemoveNaturallyDeadLivestock\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_51B8:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_51C8\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_51C8:\n"
-    "    bl ObtainPowerBerry__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_51D0:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_51E0\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_51E0:\n"
-    "    bl ObtainMysticBerry__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_51E8:\n"
-    "    movs r4, #0\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_51FE\n"
-    "    bl IsPlayerRidingHorse__9GameScene\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r4, r0, #0x18\n"
-    ".LscriptCall_51FE:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_520C:\n"
-    "    movs r4, #0\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5220\n"
-    "    bl GetPresentedItemKind__9GameScene\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_5220:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_522E:\n"
-    "    movs r4, #0\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5242\n"
-    "    bl GetPresentedItemId__9GameScene\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_5242:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_5250:\n"
-    "    movs r4, #0\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5264\n"
-    "    bl IsPresentedItemGiftWrapped__9GameScene\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_5264:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_5272:\n"
-    "    movs r4, #0xd4\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    movs r6, #0x82\n"
-    "    lsls r6, r6, #3\n"
-    "    adds r0, r0, r6\n"
-    "    bl GetIncubatorCapacity__C4Coop\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_5294:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_52B0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_52B0:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0x82\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl ShouldHatch__4CoopUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_52C8:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_52E4\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_52E4:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0x82\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl AttemptHatch__4CoopUi\n"
-    "    adds r1, r0, #0\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bhi .LscriptCall_5308\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5308:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5318\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5318:\n"
-    "    adds r1, #0x2e\n"
-    "    bl RefreshEntity__9GameScene12MaryEntityId\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5322:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetPregnancyStallCapacity__C4Barn\n"
-    "    adds r4, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    bl .LscriptCall_5BD6\n"
-    ".LscriptCall_5344:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5360\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5360:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl IsReadyToGiveBirth__C4BarnUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_5378:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5394\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5394:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    bl AttemptBirth__4BarnUi\n"
-    "    adds r1, r0, #0\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bhi .LscriptCall_53B8\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_53B8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_53C8\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_53C8:\n"
-    "    adds r1, #0x36\n"
-    "    bl RefreshEntity__9GameScene12MaryEntityId\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_53D2:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_53F0\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_53F0:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r5, r5, r1\n"
-    "    ldr r0, [r5]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    mov r1, r8\n"
-    "    bl GetCow__4BarnUi\n"
-    "    adds r7, r0, #0\n"
-    "    cmp r7, #0\n"
-    "    beq .LscriptCall_5424\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0x63\n"
-    "    bls .LscriptCall_5414\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5414:\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r6, r0\n"
-    "    movs r1, #1\n"
-    ".LscriptCall_541A:\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5424:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r3, #0xbe\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    mov r1, r8\n"
-    "    bl GetSheep__4BarnUi\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    bne .LscriptCall_543A\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_543A:\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_5444\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5444:\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r7, [r0]\n"
-    "    b .LscriptCall_5898\n"
-    ".LscriptCall_544C:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_545C\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_545C:\n"
-    "    bl CreatePlayerChildEntity__9GameScene\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5464:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5474\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_5474:\n"
-    "    bl DescendMineFloor\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_547C:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r6, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5492\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_5492:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    bne .LscriptCall_54A2\n"
-    "    bl .LscriptCall_5C96\n"
-    ".LscriptCall_54A2:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetCaughtFish__9GameScene\n"
-    "    ldr r2, [r0]\n"
-    ".LscriptCall_54AA:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl TextVariableSetString__9GameSceneUiPCc\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_54B4:\n"
-    "    movs r4, #0\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_54C8\n"
-    "    bl GetCaughtFish__9GameScene\n"
-    "    ldrh r4, [r0, #4]\n"
-    ".LscriptCall_54C8:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    b .LscriptCall_5BD6\n"
-    ".LscriptCall_54D4:\n"
-    "    movs r4, #0\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_54E8\n"
-    "    bl GetCaughtFish__9GameScene\n"
-    "    ldrb r4, [r0, #0x14]\n"
-    ".LscriptCall_54E8:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r5, r0\n"
-    "    b .LscriptCall_5BD6\n"
-    ".LscriptCall_54F4:\n"
-    "    movs r4, #0\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5508\n"
-    "    bl GetCaughtFish__9GameScene\n"
-    "    ldrb r4, [r0, #0xd]\n"
-    ".LscriptCall_5508:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    b .LscriptCall_5BD6\n"
-    ".LscriptCall_5514:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r5, r4\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_552A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_552A:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_553A\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_553A:\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    cmp r3, r0\n"
-    "    bhi .LscriptCall_5550\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r5, #0x18]\n"
-    "    ldr r0, [r0]\n"
-    "    adds r1, r1, r0\n"
-    "    b .LscriptCall_5552\n"
-    ".LscriptCall_5550:\n"
-    "    ldr r1, .LscriptCall_555C @ =gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_5552:\n"
-    "    adds r0, r2, #0\n"
-    "    bl TalkTelevisionMessage__9GameScenePCc\n"
-    "    bl .LscriptCall_1DAE\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_555C: .word gText_ScriptEngineUi_Error\n"
-    ".LscriptCall_5560:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    bl MarkMountainCottageOwned__18GameStateSaveImage\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_556E:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    bl MarkSeasideCottageOwned__18GameStateSaveImage\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_557C:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5592\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_5592:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_55A0\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_55A0:\n"
-    "    bl OpenDoor__9GameScene13MaryDoorIndex\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_55A6:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_55BC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_55BC:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_55CA\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_55CA:\n"
-    "    bl CloseDoor__9GameScene13MaryDoorIndex\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_55D0:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r4, r5, r3\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_55EC\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_55EC:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xd2\n"
-    "    lsls r3, r3, #6\n"
-    "    adds r0, r0, r3\n"
-    "    bl IsCursed__C15CursedToolStateUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_5604:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5620\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5620:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xd2\n"
-    "    lsls r3, r3, #6\n"
-    "    adds r0, r0, r3\n"
-    "    bl AdvanceEquippedDays__15CursedToolStateUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_5638:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5654\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_5654:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r3, #0xd2\n"
-    "    lsls r3, r3, #6\n"
-    "    adds r0, r0, r3\n"
-    "    bl AttemptChurchRemoval__15CursedToolStateUi\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    b .LscriptCall_588A\n"
-    ".LscriptCall_566C:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_567A\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_567A:\n"
-    "    bl CreateNewYearSunriseEffect__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5680:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5690\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5690:\n"
-    "    bl PlayNewYearSunriseEffect__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5698:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_56A6\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_56A6:\n"
-    "    bl DestroyNewYearSunriseEffect__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_56AC:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_56BC\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_56BC:\n"
-    "    bl PlayStarSparkleEffect__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_56C4:\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_56D4\n"
-    "    bl EnterHotSpringBathingState__9GameScene\n"
-    ".LscriptCall_56D4:\n"
-    "    movs r0, #2\n"
-    "    b .LscriptCall_5C98\n"
-    ".LscriptCall_56D8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_56E6\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_56E6:\n"
-    "    bl ExitHotSpringBathingState__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_56EC:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_56FA\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_56FA:\n"
-    "    bl PreservePlayerLocationForNextDay__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5700:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_570E\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_570E:\n"
-    "    bl ClearPreservedPlayerLocation__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5714:\n"
-    "    movs r4, #0x1d\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5728\n"
-    "    bl GetPreservedPlayerMapId__9GameScene\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_5728:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    b .LscriptCall_5BD6\n"
-    ".LscriptCall_5734:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5744\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5744:\n"
-    "    bl EatRandomMeal__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_574C:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_575A\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_575A:\n"
-    "    bl PreparePlayerForScriptedAnimation__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5760:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5770\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5770:\n"
-    "    bl RestorePlayerAfterScriptedAnimation__9GameScene\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5778:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r2, r5, r3\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_5796\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_5796:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_57AA\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_57AA:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_57BC\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_57BC:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_57CE\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_57CE:\n"
-    "    ldr r4, [r2]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_57E0\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_57E0:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_57EE\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_57EE:\n"
-    "    mov r0, r8\n"
-    "    str r0, [sp]\n"
-    "    mov r2, sb\n"
-    "    lsls r0, r2, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    str r0, [sp, #4]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r7, #0\n"
-    "    bl CreateEventIcon__9GameScene17MaryEventIconSlotii18MaryEventIconLayeri\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5806:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_581C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_581C:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_582A\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_582A:\n"
-    "    bl RemoveEventIcon__9GameScene17MaryEventIconSlot\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5830:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r5, r5, r0\n"
-    "    ldr r2, [r5]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_584C\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r5]\n"
-    ".LscriptCall_584C:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x36\n"
-    "    adds r0, r4, #0\n"
-    "    bl __4ToolUi\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetIconId__C4Tool\n"
-    "    b .LscriptCall_58CA\n"
-    ".LscriptCall_585E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r5, r1\n"
-    "    ldr r2, [r4]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_587A\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_587A:\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __4FoodUi\n"
-    "    add r0, sp, #0xc\n"
-    "    bl GetIconId__C4Food\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r2, r0, #0x10\n"
-    ".LscriptCall_588A:\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_5892\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5892:\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r2, [r0]\n"
-    ".LscriptCall_5898:\n"
-    "    adds r0, r1, #1\n"
-    "    str r0, [r4]\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_589E:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r2, #0xda\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r5, r5, r2\n"
-    "    ldr r2, [r5]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_58BA\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r5]\n"
-    ".LscriptCall_58BA:\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x37\n"
-    "    adds r0, r4, #0\n"
-    "    bl __7ArticleUi\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetIconId__C7Article\n"
-    ".LscriptCall_58CA:\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r2, r0, #0x10\n"
-    "    ldr r1, [r5]\n"
-    "    cmp r1, #0x63\n"
-    "    bls .LscriptCall_58D6\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_58D6:\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r6, r0\n"
-    "    str r2, [r0]\n"
-    "    adds r0, r1, #1\n"
-    "    str r0, [r5]\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_58E2:\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r3, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_58F8\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_58F8:\n"
-    "    movs r4, #0xd5\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r5, r4\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5906\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5906:\n"
-    "    rsbs r1, r3, #0\n"
-    "    orrs r1, r3\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    bl SetPlayerActorUpdateSuspended__9GameScene8MaryBool\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5912:\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r0, [r0, #0x20]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_592A\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_592A:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .LscriptCall_5980 @ =0x00001C2C\n"
-    "    adds r4, r0, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_596E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #1\n"
-    "    bne .LscriptCall_596E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    add r1, sp, #0x38\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r1, #0\n"
-    "    bl GetId__C7Article\n"
-    "    movs r1, #0\n"
-    "    cmp r0, r8\n"
-    "    bne .LscriptCall_5964\n"
-    "    movs r1, #1\n"
-    ".LscriptCall_5964:\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_596E\n"
-    "    adds r0, r4, #0\n"
-    "    bl ClearHeldItem\n"
-    ".LscriptCall_596E:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .LscriptCall_5984 @ =0x00001C38\n"
-    "    adds r7, r0, r4\n"
-    "    movs r6, #0\n"
-    "    b .LscriptCall_59D0\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_5980: .word 0x00001C2C\n"
-    ".LscriptCall_5984: .word 0x00001C38\n"
-    ".LscriptCall_5988:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl GetItemAt__8RucksackUi\n"
-    "    adds r4, r0, #0\n"
-    "    bl IsEmpty__C12RucksackItem\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_59CE\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C12RucksackItem\n"
-    "    cmp r0, #1\n"
-    "    bne .LscriptCall_59CE\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C12RucksackItem\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0x39\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r1, #0\n"
-    "    bl GetId__C7Article\n"
-    "    movs r1, #0\n"
-    "    cmp r0, r8\n"
-    "    bne .LscriptCall_59C0\n"
-    "    movs r1, #1\n"
-    ".LscriptCall_59C0:\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_59CE\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    str r0, [r4]\n"
-    ".LscriptCall_59CE:\n"
-    "    adds r6, #1\n"
-    ".LscriptCall_59D0:\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetSize__C8Rucksack\n"
-    "    cmp r6, r0\n"
-    "    blo .LscriptCall_5988\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r4, r5, r6\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetShelf__9FarmHouse\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_59F2\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_59F2:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetShelf__9FarmHouse\n"
-    "    adds r7, r0, #0\n"
-    "    movs r5, #0\n"
-    ".LscriptCall_5A02:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r5, #0\n"
-    "    bl GetArticleStackAt__5ShelfUi\n"
-    "    adds r4, r0, #0\n"
-    "    adds r6, r4, #0\n"
-    "    bl IsEmpty__C12ArticleStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5A46\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C12ArticleStack\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0x3a\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r1, #0\n"
-    "    bl GetId__C7Article\n"
-    "    movs r1, #0\n"
-    "    cmp r0, r8\n"
-    "    bne .LscriptCall_5A32\n"
-    "    movs r1, #1\n"
-    ".LscriptCall_5A32:\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_5A46\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __12ArticleStack\n"
-    "    adds r0, r6, #0\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #2\n"
-    "    bl memcpy\n"
-    ".LscriptCall_5A46:\n"
-    "    adds r5, #1\n"
-    "    cmp r5, #0x3f\n"
-    "    bls .LscriptCall_5A02\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5A4E:\n"
-    "    movs r3, #0xda\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r5, r3\n"
-    "    ldr r2, [r1]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r7, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5A64\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r1]\n"
-    ".LscriptCall_5A64:\n"
-    "    movs r6, #0xd4\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r4, r5, r6\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .LscriptCall_5A9C @ =0x00001C70\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r7, #0\n"
-    "    bl AddAffection__6Animali\n"
-    "    ldr r0, [r4]\n"
-    "    adds r0, #0x14\n"
-    "    bl GetHorse__4Farm\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5A90\n"
-    "    ldr r0, [r4]\n"
-    "    adds r0, #0x14\n"
-    "    bl GetHorse__4Farm\n"
-    "    adds r1, r7, #0\n"
-    "    bl AddAffection__6Animali\n"
-    ".LscriptCall_5A90:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r6, r0, r2\n"
-    "    movs r4, #0\n"
-    "    b .LscriptCall_5AB4\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_5A9C: .word 0x00001C70\n"
-    ".LscriptCall_5AA0:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetChicken__4CoopUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5AB2\n"
-    "    adds r1, r7, #0\n"
-    "    bl AddAffection__6Animali\n"
-    ".LscriptCall_5AB2:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_5AB4:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetCapacity__C4Coop\n"
-    "    cmp r4, r0\n"
-    "    blo .LscriptCall_5AA0\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r5, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r4, #0xbe\n"
-    "    lsls r4, r4, #3\n"
-    "    adds r5, r0, r4\n"
-    "    movs r4, #0\n"
-    "    b .LscriptCall_5AE4\n"
-    ".LscriptCall_5AD0:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetBarnAnimal__4BarnUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5AE2\n"
-    "    adds r1, r7, #0\n"
-    "    bl AddAffection__6Animali\n"
-    ".LscriptCall_5AE2:\n"
-    "    adds r4, #1\n"
-    ".LscriptCall_5AE4:\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetCapacity__C4Barn\n"
-    "    cmp r4, r0\n"
-    "    blo .LscriptCall_5AD0\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5AF0:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5AFE\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5AFE:\n"
-    "    bl CureAllSickLivestock__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5B04:\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r5, r0\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_5B22\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_5B22:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_5B34\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_5B34:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LscriptCall_5B46\n"
-    "    subs r0, r1, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_5B46:\n"
-    "    ldr r4, [r2]\n"
-    "    lsls r0, r4, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LscriptCall_5B58\n"
-    "    subs r0, r4, #1\n"
-    "    str r0, [r2]\n"
-    ".LscriptCall_5B58:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .LscriptCall_5B66\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5B66:\n"
-    "    mov r2, r8\n"
-    "    str r2, [sp]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #4]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r7, #0\n"
-    "    bl RelocateEntityToMap__9GameSceneiUiiiUi\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5B7A:\n"
-    "    movs r4, #0xda\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r3, r5, r4\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5B90\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_5B90:\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r5, r6\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5BA0\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5BA0:\n"
-    "    bl ShowPlayerHoldingTool__9GameScene14MaryItemToolId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5BA8:\n"
-    "    movs r1, #0xd5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LscriptCall_5C96\n"
-    "    bl FadeOutBackgroundMusic__9GameScene\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5BBA:\n"
-    "    movs r2, #0xd4\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .LscriptCall_5BE8 @ =0x00002214\n"
-    "    adds r0, r0, r3\n"
-    "    bl CountLearnedRecipes__C22CookingRecipeInventory\n"
-    ".LscriptCall_5BCA:\n"
-    "    adds r4, r0, #0\n"
-    ".LscriptCall_5BCC:\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x24\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r1, r5, r6\n"
-    ".LscriptCall_5BD6:\n"
-    "    ldr r3, [r1]\n"
-    "    cmp r3, #0x63\n"
-    "    bhi .LscriptCall_5C96\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r2, r0\n"
-    "    str r4, [r0]\n"
-    ".LscriptCall_5BE2:\n"
-    "    adds r0, r3, #1\n"
-    "    str r0, [r1]\n"
-    "    b .LscriptCall_5C96\n"
-    "    .align 2, 0\n"
-    ".LscriptCall_5BE8: .word 0x00002214\n"
-    ".LscriptCall_5BEC:\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    adds r0, r0, r5\n"
-    "    ldr r1, [r0, #0x20]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5C02\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_5C02:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LscriptCall_5C12\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5C12:\n"
-    "    lsls r1, r1, #0x10\n"
-    "    lsrs r1, r1, #0x10\n"
-    "    bl BeginHoldingActorGraphic__9GameScene15MaryAnimationId\n"
-    "    bl .LscriptCall_1DAE\n"
-    ".LscriptCall_5C1E:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r3, #0xd6\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r1, r5, r3\n"
-    "    movs r6, #0xda\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r2, r5, r6\n"
-    "    ldr r3, [r2]\n"
-    "    cmp r3, #0x63\n"
-    "    bhi .LscriptCall_5C96\n"
-    "    lsls r0, r3, #2\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r1]\n"
-    ".LscriptCall_5C3A:\n"
-    "    str r1, [r0]\n"
-    "    adds r0, r3, #1\n"
-    "    str r0, [r2]\n"
-    "    b .LscriptCall_5C96\n"
-    ".LscriptCall_5C42:\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x24\n"
-    "    movs r0, #0xda\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r3, r5, r0\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5C5E\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_5C5E:\n"
-    "    ldr r2, [r3]\n"
-    "    lsls r0, r2, #2\n"
-    "    subs r0, #4\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r6, [r0]\n"
-    "    cmp r2, #0\n"
-    "    beq .LscriptCall_5C70\n"
-    "    subs r0, r2, #1\n"
-    "    str r0, [r3]\n"
-    ".LscriptCall_5C70:\n"
-    "    movs r2, #0xd5\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r5, r2\n"
-    "    ldr r5, [r0]\n"
-    "    cmp r5, #0\n"
-    "    beq .LscriptCall_5C96\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x3b\n"
-    "    adds r0, r4, #0\n"
-    "    bl __7ProductUi\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetName__C7Product\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl TextVariableSetString__9GameSceneUiPCc\n"
-    ".LscriptCall_5C96:\n"
-    "    movs r0, #0\n"
-    ".LscriptCall_5C98:\n"
-    "    add sp, #0x40\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
 );
+
+extern "C" bool HasScriptTool(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 item_id);
+extern "C" bool HasScriptFood(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptFood(ScriptEngine * engine, u32 item_id);
+extern "C" bool HasScriptArticle(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptArticle(ScriptEngine * engine, u32 item_id);
+extern "C" Animal * GetScriptAnimal(ScriptEngine * engine, MaryAnimalKind kind, i32 index);
+extern "C" void RemoveLivestockDeadFromNeglect(GameScene *);
+extern "C" void RemoveNaturallyDeadLivestock(GameScene *);
+extern "C" void ShowLivestockNeglectDeathSummary(GameScene *);
+extern "C" void ShowNaturalLivestockDeathSummary(GameScene *);
+extern "C" void GenerateMineFloorLayout(GameScene *, i32, i32);
+extern "C" void DescendMineFloor(GameScene *);
+
+
+template<class T>
+static inline T const & min_ref_inl(T const & first, T const & second)
+{
+    return second < first ? second : first;
+}
+
+static inline char const * ScriptCallText(ScriptEngine const & engine, u32 id)
+{
+    if (id <= engine.string_count)
+        return engine.string_pool + engine.string_offset_table[id];
+    return gText_ScriptEngineUi_Error;
+}
+
+static inline char const * ScriptCallOptionalText(ScriptEngine const & engine, u32 id)
+{
+    return id == static_cast<u32>(-1) ? gText_ScriptEngineUi_FallbackNone
+        : ScriptCallText(engine, id);
+}
+
+static inline bool HasScriptMinigameExperience(HarvestSprite const & sprite, HarvestSprite::Task task)
+{
+    return sprite.GetMinigameExp(task) != 0;
+}
+
+int ScriptEngine::OnCall(int id)
+{
+    ScriptEngine * const engine = this;
+    switch (id) {
+    case 0x000:
+        engine->stack.Pop();
+        break;
+    case 0x001:
+        engine->stack.Pop();
+        break;
+    case 0x002: { // SetEntityPosition
+        i32 facing = engine->stack.Top();
+        engine->stack.Pop();
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntityPosition(static_cast<u32>(entity_id), x, y, static_cast<u32>(facing));
+        return 0;
+    }
+    case 0x003: { // GetEntityX
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            engine->stack.Push(scene->GetEntityX(static_cast<u32>(entity_id)));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x004: { // GetEntityY
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            engine->stack.Push(scene->GetEntityY(static_cast<u32>(entity_id)));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x005: { // SetEntityFacing
+        i32 facing = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntityFacing(static_cast<u32>(entity_id), static_cast<u32>(facing));
+        return 0;
+    }
+    case 0x015: { // OffsetEntityPosition
+        i32 delta_y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 delta_x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OffsetEntityPosition(static_cast<u32>(entity_id), delta_x, delta_y);
+        return 0;
+    }
+    case 0x007: { // SetEntitySpritePriority
+        i32 priority = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntitySpritePriority(static_cast<u32>(entity_id), static_cast<u32>(priority));
+        return 0;
+    }
+    case 0x006: { // GetEntityFacing
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            engine->stack.Push(scene->GetEntityFacing(static_cast<u32>(entity_id)));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x008: { // MoveEntityXTo
+        i32 speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->MoveEntityXTo(static_cast<u32>(entity_id), static_cast<u32>(x), static_cast<i32>(static_cast<u32>(speed) << 16));
+        return 0;
+    }
+    case 0x009: { // MoveEntityXToRaw
+        i32 speed_q16 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->MoveEntityXTo(static_cast<u32>(entity_id), static_cast<u32>(x), speed_q16);
+        return 0;
+    }
+    case 0x00A: { // MoveEntityYTo
+        i32 speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->MoveEntityYTo(static_cast<u32>(entity_id), static_cast<u32>(y), static_cast<i32>(static_cast<u32>(speed) << 16));
+        return 0;
+    }
+    case 0x00B: { // MoveEntityYToRaw
+        i32 speed_q16 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->MoveEntityYTo(static_cast<u32>(entity_id), static_cast<u32>(y), speed_q16);
+        return 0;
+    }
+    case 0x00C: { // WaitForEntityMovement
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->WaitForEntityMovement(static_cast<u32>(entity_id));
+        return 1;
+    }
+    case 0x00D: { // SetEntityAnim
+        i32 animation_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntityAnim(static_cast<u32>(entity_id), static_cast<u32>(animation_id));
+        return 0;
+    }
+    case 0x00E: { // NoOp014
+        i32 unused_value = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->NoOp014(unused_value);
+        return 0;
+    }
+    case 0x00F: { // HideEntity
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->HideEntity(static_cast<u32>(entity_id));
+        return 0;
+    }
+    case 0x011: { // StartEntityEffect
+        i32 persistent = engine->stack.Top();
+        engine->stack.Pop();
+        i32 effect_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StartEntityEffect(static_cast<u32>(entity_id), static_cast<u32>(effect_id), static_cast<u32>(persistent));
+        return 0;
+    }
+    case 0x012: { // StopEntityEffect
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StopEntityEffect(static_cast<u32>(entity_id));
+        return 0;
+    }
+    case 0x010: { // SetEntityAuxRenderProfile
+        i32 render_profile = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntityAuxRenderProfile(static_cast<u32>(entity_id), static_cast<u32>(render_profile));
+        return 0;
+    }
+    case 0x016: { // ChangeMap
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        u32 map = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->ChangeMap(map, x, y);
+        engine->save->map_patch_flags.ClearAll();
+        return 0;
+    }
+    case 0x017: { // PanCameraTo
+        i32 speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PanCameraTo(x, y, static_cast<u32>(speed));
+        return 0;
+    }
+    case 0x018: { // WaitForCameraMovement
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->WaitForCameraMovement();
+        return 1;
+    }
+    case 0x019: { // PlayBGM
+        i32 song_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 start_mode = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr) {
+            GameSceneBgmSettings settings;
+            scene->PlayBGM(start_mode, song_id, settings);
+        }
+        return 0;
+    }
+    case 0x01A: { // StopBGM
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StopBGM();
+        return 0;
+    }
+    case 0x01B: { // PlaySong
+        i32 sequence_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 start_mode = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PlaySong(start_mode, static_cast<u32>(sequence_id));
+        return 0;
+    }
+    case 0x01C: { // StopAllSongs
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StopAllSongs();
+        return 0;
+    }
+    case 0x01E: { // ResetTalkUi
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkResetUi();
+        return 0;
+    }
+    case 0x01F: { // TalkOpen
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkOpen();
+        return 1;
+    }
+    case 0x020: { // TalkClose
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkClose();
+        return 1;
+    }
+    case 0x022: { // TalkMessageSlow
+        i32 message = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(64));
+        return 1;
+    }
+    case 0x023: { // TalkAppendMessage
+        i32 message = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(0));
+        return 1;
+    }
+    case 0x021: { // TalkMessage
+        i32 message = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(256));
+        return 1;
+    }
+    case 0x02C: { // SetTalkNameplateCharacter
+        i32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkSetNameplateCharacter(static_cast<u32>(character_id));
+        return 0;
+    }
+    case 0x02D: { // SetTalkNameplateText
+        i32 text = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkSetNameplateText(ScriptCallText(*engine, text));
+        return 0;
+    }
+    case 0x02E: { // ClearTalkNameplate
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkClearNameplate();
+        return 0;
+    }
+    case 0x024: { // TalkPromptChoice2
+        i32 option_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_1 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 prompt = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), nullptr, nullptr);
+        return 1;
+    }
+    case 0x025: { // TalkPromptChoice3
+        i32 option_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_1 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 prompt = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), ScriptCallText(*engine, option_3), nullptr);
+        return 1;
+    }
+    case 0x026: { // TalkPromptChoice4
+        i32 option_4 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 option_1 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 prompt = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), ScriptCallText(*engine, option_3), ScriptCallText(*engine, option_4));
+        return 1;
+    }
+    case 0x027: { // TalkChoice2
+        i32 choice_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_1 = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), nullptr, nullptr, nullptr, nullptr);
+        return 1;
+    }
+    case 0x028: { // TalkChoice3
+        i32 choice_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_1 = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), nullptr, nullptr, nullptr);
+        return 1;
+    }
+    case 0x029: { // TalkChoice4
+        i32 choice_4 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_1 = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), nullptr, nullptr);
+        return 1;
+    }
+    case 0x02A: { // TalkChoice5
+        i32 choice_5 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_4 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_1 = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), ScriptCallText(*engine, choice_5), nullptr);
+        return 1;
+    }
+    case 0x02B: { // TalkChoice6
+        i32 choice_6 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_5 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_4 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_3 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_2 = engine->stack.Top();
+        engine->stack.Pop();
+        i32 choice_1 = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), ScriptCallText(*engine, choice_5), ScriptCallText(*engine, choice_6));
+        return 1;
+    }
+    case 0x02F: { // SetTalkPortrait
+        i32 portrait_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkSetPortrait(static_cast<u32>(portrait_id));
+        return 0;
+    }
+    case 0x030: { // ClearTalkPortrait
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkClearPortrait();
+        return 0;
+    }
+    case 0x031: { // ShowTalkHeartIndicator
+        i32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkShowHeartIndicator(static_cast<u32>(character_id));
+        return 0;
+    }
+    case 0x032: { // HideTalkHeartIndicator
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TalkHideHeartIndicator();
+        return 0;
+    }
+    case 0x033: { // FadeOutScreen
+        i32 fade_speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 fade_style = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->FadeScreen(static_cast<u32>(fade_style), fade_speed, true, true);
+        return 1;
+    }
+    case 0x034: { // FadeInScreen
+        i32 fade_speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 fade_style = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->FadeScreen(static_cast<u32>(fade_style), fade_speed, false, true);
+        return 1;
+    }
+    case 0x035: { // FadeInScreenWithoutSceneHook
+        i32 fade_speed = engine->stack.Top();
+        engine->stack.Pop();
+        i32 fade_style = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->FadeScreen(static_cast<u32>(fade_style), fade_speed, false, false);
+        return 1;
+    }
+    case 0x036: { // WaitFrames
+        i32 frame_count = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->WaitFrames(frame_count);
+        return 1;
+    }
+    case 0x037: { // CallScript
+        i32 script_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CallScript(script_id, 0);
+        return 0;
+    }
+    case 0x038: { // SetTextVariableNumber
+        i32 value = engine->stack.Top();
+        engine->stack.Pop();
+        i32 variable_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TextVariableSetNumber(static_cast<u32>(variable_index), value);
+        return 0;
+    }
+    case 0x039: { // SetTextVariableNumberFieldWidth
+        i32 field_width = engine->stack.Top();
+        engine->stack.Pop();
+        i32 value = engine->stack.Top();
+        engine->stack.Pop();
+        i32 variable_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TextVariableSetNumberFieldWidth(static_cast<u32>(variable_index), value, static_cast<u32>(field_width));
+        return 0;
+    }
+    case 0x03A: { // SetTextVariableString
+        i32 text = engine->stack.Top();
+        engine->stack.Pop();
+        i32 variable_index = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TextVariableSetString(static_cast<u32>(variable_index), ScriptCallText(*engine, text));
+        break;
+    }
+    case 0x03B: // RandomU15
+        engine->stack.Push(rand() & 0x7fff);
+        return 0;
+    case 0x03C: { // RandomIntInclusive
+        i32 maximum = engine->stack.Top();
+        engine->stack.Pop();
+        i32 minimum = engine->stack.Top();
+        engine->stack.Pop();
+        if (minimum <= maximum)
+            engine->stack.Push(rand() % (maximum - minimum + 1) + minimum);
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x03D: { // VarGet
+        u32 variable_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(engine->VarGet(variable_id));
+        break;
+    }
+    case 0x03E: { // VarSet
+        i32 value = engine->stack.Top();
+        engine->stack.Pop();
+        u32 variable_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->VarSet(variable_id, value);
+        break;
+    }
+    case 0x013: { // GetOppositeFacing
+        i32 facing = engine->stack.Top();
+        engine->stack.Pop();
+        switch (facing) {
+        case FACING_DOWN:
+            engine->stack.Push(FACING_UP);
+            break;
+        case FACING_UP:
+            engine->stack.Push(FACING_DOWN);
+            break;
+        case FACING_LEFT:
+            engine->stack.Push(FACING_RIGHT);
+            break;
+        case FACING_RIGHT:
+            engine->stack.Push(FACING_LEFT);
+            break;
+        default:
+            engine->stack.Push(FACING_UP);
+            break;
+        }
+        break;
+    }
+    case 0x014: { // GetEntityLocation
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            engine->stack.Push(scene->GetEntityMap(static_cast<u32>(entity_id)));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x03F: { // IsPlayerHoldingNothing
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(IsHeldItemEmpty(&save->farmer.held_item));
+        return 0;
+    }
+    case 0x04B: { // CanDiscardPlayerHeldArticle
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item)) {
+            HeldItem::Kind kind = item.GetKind();
+            if (kind == HeldItem::KIND_ARTICLE && item.GetArticle().CanBeDiscarded()) {
+                engine->stack.Push(kind);
+                break;
+            }
+        }
+        engine->stack.Push(0);
+        break;
+    }
+    case 0x040: { // GetPlayerHeldItemKind
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item))
+            engine->stack.Push(item.GetKind());
+        else
+            engine->stack.Push(HELD_ITEM_KIND_NONE);
+        return 0;
+    }
+    case 0x041: { // IsPlayerHeldItemWrapped
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item))
+            engine->stack.Push(IsHeldItemWrapped(&item));
+        else
+            engine->stack.Push(false);
+        return 0;
+    }
+    case 0x042: { // GetPlayerHeldFoodId
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_FOOD)
+            engine->stack.Push(GetHeldFood(&item).GetId());
+        else
+            engine->stack.Push(-1);
+        return 0;
+    }
+    case 0x043: { // GetPlayerHeldArticleId
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_ARTICLE)
+            engine->stack.Push(item.GetArticle().GetId());
+        else
+            engine->stack.Push(-1);
+        return 0;
+    }
+    case 0x044: { // GetPlayerHeldChickenId
+        HeldItem const & item = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_CHICKEN)
+            engine->stack.Push(GetHeldChickenSlot(&item));
+        else
+            engine->stack.Push(-1);
+        return 0;
+    }
+    case 0x045: { // UsePlayerHeldItem
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->UsePlayerHeldItem();
+        return 1;
+    }
+    case 0x046: { // ClearPlayerHeldItem
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ClearPlayerHeldItem();
+        return 0;
+    }
+    case 0x047: { // SetPlayerHeldFood
+        u32 item = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->SetPlayerHeldItem(RucksackItem(Food(item)), false);
+        return 1;
+    }
+    case 0x048: { // SetPlayerHeldArticle
+        u32 item = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->SetPlayerHeldItem(RucksackItem(Article(item)), false);
+        return 1;
+    }
+    case 0x049: { // SetPlayerHeldWrappedFood
+        u32 item = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->SetPlayerHeldItem(RucksackItem(Food(item)), true);
+        return 1;
+    }
+    case 0x04A: { // SetPlayerHeldWrappedArticle
+        u32 item = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->SetPlayerHeldItem(RucksackItem(Article(item)), true);
+        return 1;
+    }
+    case 0x04C: { // TryShipPlayerHeldItem
+        i32 shipped = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            shipped = static_cast<u8>(scene->TryShipPlayerHeldItem());
+        engine->stack.Push(shipped);
+        if (shipped == 0)
+            break;
+        return 1;
+    }
+    case 0x04D: { // ThrowPlayerHeldItem
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ThrowPlayerHeldItem();
+        return 1;
+    }
+    case 0x04E: { // GetPlayerHeldToolId
+        ToolStack const & held_tool = engine->save->farmer.held_tool;
+        i32 tool_id = -1;
+        if (!held_tool.IsEmpty())
+            tool_id = held_tool.GetTool().GetId();
+        engine->stack.Push(tool_id);
+        return 0;
+    }
+    case 0x04F: { // GetPlayerHeldToolStackCount
+        ToolStack const & held_tool = engine->save->farmer.held_tool;
+        i32 amount = -1;
+        if (!held_tool.IsEmpty())
+            amount = held_tool.GetAmount();
+        engine->stack.Push(amount);
+        return 0;
+    }
+    case 0x050: { // SetPlayerHeldTool
+        u32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        u32 id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->save->farmer.held_tool = ToolStack(Tool(id), amount);
+        return 0;
+    }
+    case 0x146: { // CycleBackwardToNonCursedTool
+        Farmer & farmer = engine->save->farmer;
+        for (u32 slot = 0; slot < 10; ++slot) {
+            CycleFarmerToolBackward(farmer);
+            ToolStack const & tool = engine->save->farmer.held_tool;
+            if (tool.IsEmpty())
+                break;
+            if (tool.GetTool().GetId() == ITEM_TOOL_SICKLE_CURSED)
+                continue;
+            if (tool.GetTool().GetId() == ITEM_TOOL_HOE_CURSED)
+                continue;
+            if (tool.GetTool().GetId() == ITEM_TOOL_AXE_CURSED)
+                continue;
+            if (tool.GetTool().GetId() == ITEM_TOOL_HAMMER_CURSED)
+                continue;
+            if (tool.GetTool().GetId() == ITEM_TOOL_WATERING_CAN_CURSED)
+                continue;
+            if (tool.GetTool().GetId() == ITEM_TOOL_FISHING_ROD_CURSED)
+                continue;
+            break;
+        }
+        return 0;
+    }
+    case 0x051: // ClearPlayerHeldTool
+        engine->save->farmer.held_tool = ToolStack();
+        break;
+    case 0x052: { // FindFoodInRucksack
+        i32 food_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.GetFirstSlotWithFood(static_cast<u32>(food_id)));
+        return 0;
+    }
+    case 0x053: { // FindArticleInRucksack
+        i32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.GetFirstSlotWithArticle(static_cast<u32>(article_id)));
+        return 0;
+    }
+    case 0x054: { // ClearRucksackItemSlot
+        u32 slot = engine->stack.Top();
+        engine->stack.Pop();
+        RucksackItem & item = engine->save->farmer.rucksack.GetItemAt(slot);
+        item = RucksackItem();
+        return 0;
+    }
+    case 0x055: { // GetFirstFreeRucksackToolSlot
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.GetFirstFreeToolSlot());
+        return 0;
+    }
+    case 0x056: { // GetFirstFreeRucksackItemSlot
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.GetFirstFreeItemSlot());
+        return 0;
+    }
+    case 0x057: { // AddArticleToRucksack
+        i32 requested_count = engine->stack.Top();
+        engine->stack.Pop();
+        i32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.AddAmountOfArticle(static_cast<u32>(article_id), static_cast<u32>(requested_count)));
+        return 0;
+    }
+    case 0x058: { // AddFoodToRucksack
+        i32 requested_count = engine->stack.Top();
+        engine->stack.Pop();
+        i32 food_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.AddAmountOfFood(static_cast<u32>(food_id), static_cast<u32>(requested_count)));
+        return 0;
+    }
+    case 0x059: { // AddToolToRucksack
+        i32 requested_count = engine->stack.Top();
+        engine->stack.Pop();
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.AddAmountOfTool(static_cast<u32>(tool_id), static_cast<u32>(requested_count)));
+        return 0;
+    }
+    case 0x077: { // HasLocalLinkMilestone
+        i32 id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage const * save = engine->save;
+        i32 byte_index = id / 8;
+        i32 bit_index = id % 8;
+        i32 bits = save->link_record.local_milestones[byte_index];
+        engine->stack.Push((bits >> bit_index) & 1);
+        break;
+    }
+    case 0x078: { // HasReceivedLinkMilestone
+        i32 id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage const * save = engine->save;
+        i32 byte_index = id / 8;
+        i32 bit_index = id % 8;
+        i32 bits = save->link_record.received_milestones[byte_index];
+        engine->stack.Push((bits >> bit_index) & 1);
+        break;
+    }
+    case 0x079: { // SetLocalLinkMilestone
+        i32 id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * save = engine->save;
+        i32 byte_index = id / 8;
+        i32 bit_index = id % 8;
+        save->link_record.local_milestones[byte_index] |= 1u << bit_index;
+        break;
+    }
+    case 0x07A: { // ClearLocalLinkMilestone
+        i32 id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * save = engine->save;
+        i32 byte_index = id / 8;
+        i32 bit_index = id % 8;
+        save->link_record.local_milestones[byte_index] &= ~(1u << bit_index);
+        break;
+    }
+    case 0x07B: { // IsCharacterBirthdayToday
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage const & save = *engine->save;
+        GameDate current_date = save.clock.calendar.date;
+        GameDate birthday = save.npcs.GetCharacterBirthday(character_id, save.farmer.GetBirthday());
+        engine->stack.Push(current_date == birthday);
+        break;
+    }
+    case 0x07C: { // GetNpcFriendship
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->GetFriendship();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x07D: { // AddNpcFriendship
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        if (character != nullptr)
+            character->AddFriendship(amount);
+        break;
+    }
+    case 0x07E: { // SetNpcFriendship
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        if (character != nullptr)
+            character->SetFriendship(amount);
+        break;
+    }
+    case 0x07F: { // GetDaysSinceLastSpokenToNpc
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->GetDaysSinceLastSpoken();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x080: { // MarkNpcSpokenTo
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        if (character != nullptr)
+            character->SetSpokenTo();
+        break;
+    }
+    case 0x081: { // WasNpcSpokenToToday
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->HasBeenSpokenToToday();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x082: { // WasNpcSpokenToJustNow
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->HasBeenSpokenToJustNow();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x083: { // HasMetNpc
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->HasBeenMet();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x084: { // MarkNpcGifted
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        if (character != nullptr)
+            character->SetGifted();
+        break;
+    }
+    case 0x085: { // WasNpcGiftedToday
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Npc * character = engine->save->npcs.GetNpc(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->HasBeenGiftedToday();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x086: { // GetCharacterLove
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Bachelorette * character = engine->save->npcs.GetBachelorette(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->GetLove();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x087: { // AddCharacterLove
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Bachelorette * character = engine->save->npcs.GetBachelorette(character_id);
+        if (character != nullptr)
+            character->AddLove(amount);
+        break;
+    }
+    case 0x088: { // SetCharacterLove
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        Bachelorette * character = engine->save->npcs.GetBachelorette(character_id);
+        if (character != nullptr)
+            character->SetLove(amount);
+        break;
+    }
+    case 0x089: { // SetEntityEventScript
+        i32 script_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetEntityEventScript(static_cast<u32>(entity_id), static_cast<MaryScriptId>(script_id));
+        return 0;
+    }
+    case 0x08A: { // ClearEntityEventScript
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ClearEntityEventScript(static_cast<u32>(entity_id));
+        return 0;
+    }
+    case 0x08B: { // OpenSupermarketShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenSupermarketShop();
+        return 1;
+    }
+    case 0x08C: { // PurchaseSupermarketItem
+        i32 item_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenSupermarketPurchase(static_cast<MarySupermarketItemId>(item_id));
+        return 1;
+    }
+    case 0x096: { // OpenSpecialMerchantShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenSpecialMerchantShop();
+        return 1;
+    }
+    case 0x097: { // OpenGiftWrappingMenu
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenGiftWrappingMenu();
+        return 1;
+    }
+    case 0x08D: { // OpenWonShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenWonShop();
+        return 1;
+    }
+    case 0x08E: { // OpenCarpenterShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenCarpenterShop();
+        return 1;
+    }
+    case 0x08F: { // OpenBlacksmithShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenBlacksmithShop();
+        return 1;
+    }
+    case 0x090: { // OpenClinicShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenClinicShop();
+        return 1;
+    }
+    case 0x091: { // OpenBeachCafeShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenBeachCafeShop();
+        return 1;
+    }
+    case 0x092: { // OpenYodelRanchShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenYodelRanchShop();
+        return 1;
+    }
+    case 0x093: { // OpenWineryShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenWineryShop();
+        return 1;
+    }
+    case 0x094: { // OpenInnShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenInnShop();
+        return 1;
+    }
+    case 0x095: { // OpenPoultryFarmShop
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenPoultryFarmShop();
+        return 1;
+    }
+    case 0x098: { // ShowReferencePage
+        i32 page_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ShowReferencePage(page_id);
+        return 1;
+    }
+    case 0x099: { // OpenBookList
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenBookList();
+        return 1;
+    }
+    case 0x09A: { // OpenLetterList
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenLetterList();
+        return 1;
+    }
+    case 0x09B: { // OpenCalendar
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenCalendar();
+        return 1;
+    }
+    case 0x09C: { // OpenToolChest
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenToolChest();
+        return 1;
+    }
+    case 0x09D: { // OpenRefrigerator
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenRefrigerator();
+        return 1;
+    }
+    case 0x09E: { // OpenShelf
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenShelf();
+        return 1;
+    }
+    case 0x09F: { // OpenClock
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenClock();
+        return 1;
+    }
+    case 0x0AA: { // PrepareClockMenuTransition
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PrepareClockMenuTransition();
+        return 0;
+    }
+    case 0x0AB: { // RestoreAfterClockMenu
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RestoreAfterClockMenu();
+        return 0;
+    }
+    case 0x0AC: { // PrepareCookingMenuTransition
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PrepareCookingMenuTransition();
+        return 0;
+    }
+    case 0x0AD: { // RestoreAfterCookingMenu
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RestoreAfterCookingMenu();
+        return 0;
+    }
+    case 0x0AE: { // PrepareRecipeMenuTransition
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PrepareRecipeMenuTransition();
+        return 0;
+    }
+    case 0x0AF: { // RestoreAfterRecipeMenu
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RestoreAfterRecipeMenu();
+        return 0;
+    }
+    case 0x0B7: { // IsChickenFeedTroughFilled
+        i32 trough_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.coop.HasBushelForEnt(static_cast<u32>(trough_index)));
+        return 0;
+    }
+    case 0x0B8: { // FillChickenFeedTrough
+        i32 trough_index = engine->stack.Top();
+        engine->stack.Pop();
+        engine->save->farm.coop.SetEntBushel(trough_index);
+        if (engine->scene != nullptr)
+            engine->scene->RefreshChickenFeedTrough(static_cast<MaryChickenCoopFeedTroughIndex>(trough_index));
+        return 0;
+    }
+    case 0x0BE: { // IsBarnFeedTroughFilled
+        i32 trough_index = engine->stack.Top();
+        engine->stack.Pop();
+        if (trough_index >= BARN_PREGNANCY_FEED_TROUGH_NORTH)
+            engine->stack.Push(engine->save->farm.barn.HasBushelForPregnancyStall(trough_index - BARN_PREGNANCY_FEED_TROUGH_NORTH));
+        else
+            engine->stack.Push(engine->save->farm.barn.HasBushelForStall(trough_index));
+        break;
+    }
+    case 0x0BF: { // FillBarnFeedTrough
+        i32 trough_index = engine->stack.Top();
+        engine->stack.Pop();
+        if (trough_index >= BARN_PREGNANCY_FEED_TROUGH_NORTH)
+            engine->save->farm.barn.SetBushelForPregnancyStall(trough_index - BARN_PREGNANCY_FEED_TROUGH_NORTH);
+        else
+            engine->save->farm.barn.SetBushelForStall(trough_index);
+        GameScene * scene = engine->scene;
+        if (scene != nullptr)
+            scene->RefreshBarnFeedTrough(static_cast<MaryBarnFeedTroughIndex>(trough_index));
+        break;
+    }
+    case 0x0C0: { // StartShipmentBoxDepositAnimation
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StartShipmentBoxDepositAnimation();
+        return 0;
+    }
+    case 0x0FC: { // SetTelevisionProgram
+        i32 program_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetTelevisionProgram(static_cast<MaryTelevisionProgramId>(program_id));
+        return 0;
+    }
+    case 0x0FD: { // EndTelevisionProgram
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->EndTelevisionProgram();
+        return 0;
+    }
+    case 0x0B0: // RecordPlayerHasAlbum
+        engine->stack.Push(engine->save->farm.farm_house.GetRecordPlayer()->HasAlbum());
+        break;
+    case 0x0B1: { // SwapRecordPlayerAlbum
+        i32 article = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            article = scene->SwapRecordPlayerAlbum(static_cast<MaryItemArticleId>(article));
+        engine->stack.Push(article);
+        return 0;
+    }
+    case 0x0C9: { // RedrawRucksackShelfAfterPurchase
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RedrawRucksackShelfAfterPurchase();
+        return 0;
+    }
+    case 0x0CA: { // RedrawBlueFeatherShelfAfterPurchase
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RedrawBlueFeatherShelfAfterPurchase();
+        return 0;
+    }
+    case 0x0B2: { // RemoveRecordPlayerAlbum
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->RemoveRecordPlayerAlbum();
+        engine->stack.Push(result);
+        return 0;
+    }
+    case 0x0A0: { // OpenCookingMenu
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenCookingMenu();
+        return 1;
+    }
+    case 0x0A1: { // OpenRecipeList
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenRecipeList();
+        return 1;
+    }
+    case 0x0A2: { // RunGameCubeLink
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunGameCubeLink();
+        return 1;
+    }
+    case 0x0A4: { // StartFarmInheritanceFlashback
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->StartFarmInheritanceFlashback();
+        return 1;
+    }
+    case 0x0A5: { // OpenNameEntryKeyboard
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenRucksackMenu();
+        return 1;
+    }
+    case 0x0A6: { // OpenTownMap
+        i32 allow_teleport = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenTownMap(allow_teleport != 0);
+        return 1;
+    }
+    case 0x0A7: { // SelectFestivalAnimal
+        i32 festival_kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SelectFestivalAnimal(static_cast<MaryFestivalAnimalKind>(festival_kind));
+        return 1;
+    }
+    case 0x0A8: { // RunStaffCredits
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunStaffCredits();
+        return 1;
+    }
+    case 0x0A9: { // OpenFarmingTutorial
+        i32 tutorial_kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenFarmingTutorial(static_cast<MaryFarmingTutorialKind>(tutorial_kind));
+        return 1;
+    }
+    case 0x0CB: { // GetHarvestSpriteCurrentTask
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        HarvestSprite::Task task = HarvestSprite::TASK_NONE;
+        if (character != nullptr)
+            task = character->GetCurrentTask();
+        engine->stack.Push(task);
+        break;
+    }
+    case 0x0CC: { // GetHarvestSpriteWorkDaysLeft
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->GetWorkDaysLeft();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0CD: { // GetHarvestSpriteTaskExperience
+        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->GetTaskExp(task);
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0CE: { // HasHarvestSpritePlayedMinigameToday
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        i32 result = 0;
+        if (character != nullptr)
+            result = character->HasPlayedMinigameToday();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0CF: { // HasHarvestSpriteMinigameExperience
+        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        i32 experienced = 0;
+        if (character != nullptr)
+            experienced = HasScriptMinigameExperience(*character, task);
+        engine->stack.Push(experienced);
+        break;
+    }
+    case 0x0D0: { // StartHarvestSpriteTask
+        i32 days = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        engine->stack.Pop();
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        if (character != nullptr)
+            character->StartTask(task, days);
+        break;
+    }
+    case 0x0D1: { // ScheduleHarvestSpriteTaskToEndAfterToday
+        u32 character_id = engine->stack.Top();
+        engine->stack.Pop();
+        HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
+        if (character != nullptr)
+            character->method_0809E6EC();
+        break;
+    }
+    case 0x0D2: { // IsHarvestSpriteDailyWorkComplete
+        i32 sprite_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->IsHarvestSpriteDailyWorkComplete(static_cast<MaryCharacterId>(sprite_id));
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0D3: { // RunHarvestSpriteAnimalCareMinigame
+        i32 sprite_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunHarvestSpriteAnimalCareMinigame(static_cast<MaryCharacterId>(sprite_id));
+        return 1;
+    }
+    case 0x0D5: { // RunHarvestSpriteWateringMinigame
+        i32 sprite_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunHarvestSpriteWateringMinigame(static_cast<MaryCharacterId>(sprite_id));
+        return 1;
+    }
+    case 0x0D4: { // RunHarvestSpriteHarvestingMinigame
+        i32 sprite_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunHarvestSpriteHarvestingMinigame(static_cast<MaryCharacterId>(sprite_id));
+        return 1;
+    }
+    case 0x0D6: { // RunChickenFestivalContest
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunChickenFestivalContest();
+        return 1;
+    }
+    case 0x0D7: { // RunHorseRace
+        i32 race_mode = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunHorseRace(static_cast<MaryFestivalHorseRaceMode>(race_mode));
+        return 1;
+    }
+    case 0x0D8: { // PrepareHorseRaceEntries
+        i32 entry_mode = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        PrepareHorseRaceEntries(&save->horse_race, entry_mode != 0, min_ref_inl<u32>(200, save->clock.calendar.GetYear()));
+        return 0;
+    }
+    case 0x0D9: { // OpenHorseRaceMedalExchange
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenHorseRaceMedalExchange();
+        return 1;
+    }
+    case 0x0DA: { // RunFrisbeeGame
+        i32 game_mode = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RunFrisbeeGame(game_mode != 0);
+        return 1;
+    }
+    case 0x0DB: { // RunFrisbeeTournamentRound
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ShowFrisbeeScoreboard();
+        return 1;
+    }
+    case 0x0DC: { // PrepareAnimalFestivalOpponents
+        GameStateSaveImage * const save = engine->save;
+        save->animal_festival_opponents.Generate(save->dog.frisbee_gauge_limit);
+        return 0;
+    }
+    case 0x0DD: { // GetTVShoppingSelection
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(GetTVShoppingSelection(&save->tv_shopping));
+        return 0;
+    }
+    case 0x0DE: { // GetPendingTVShoppingItem
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(GetTVShoppingPendingItem(&save->tv_shopping));
+        return 0;
+    }
+    case 0x0DF: { // IsTVShoppingDeliveryReady
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(IsTVShoppingDeliveryReady(&save->tv_shopping));
+        return 0;
+    }
+    case 0x0E0: { // SetTVShoppingSelection
+        i32 item_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        SetTVShoppingSelection(&save->tv_shopping, static_cast<u32>(item_id));
+        return 0;
+    }
+    case 0x0E1: { // ConfirmTVShoppingOrder
+        GameStateSaveImage * const save = engine->save;
+        ConfirmTVShoppingOrder(&save->tv_shopping);
+        return 0;
+    }
+    case 0x0E2: { // CompleteTVShoppingDelivery
+        switch (GetTVShoppingPendingItem(&engine->save->tv_shopping)) {
+        case TV_SHOPPING_ITEM_CLOCK: engine->save->farm.farm_house.AddClock(); break;
+        case TV_SHOPPING_ITEM_MIRROR: engine->save->farm.farm_house.AddMirror(); break;
+        case TV_SHOPPING_ITEM_REFRIGERATOR: engine->save->farm.farm_house.AddFridge(); break;
+        case TV_SHOPPING_ITEM_SHELF: engine->save->farm.farm_house.AddShelf(); break;
+        case TV_SHOPPING_ITEM_KITCHEN: engine->save->farm.farm_house.AddKitchen(); break;
+        case TV_SHOPPING_ITEM_CARPET: engine->save->farm.farm_house.AddCarpet(); break;
+        case TV_SHOPPING_ITEM_LARGE_BED: engine->save->farm.farm_house.AddLargeBed(); break;
+        case TV_SHOPPING_ITEM_KNIFE: engine->save->farm.farm_house.AddKitchenKnife(); break;
+        case TV_SHOPPING_ITEM_FRYING_PAN: engine->save->farm.farm_house.AddKitchenFryingPan(); break;
+        case TV_SHOPPING_ITEM_POT: engine->save->farm.farm_house.AddKitchenPot(); break;
+        case TV_SHOPPING_ITEM_MIXER: engine->save->farm.farm_house.AddKitchenMixer(); break;
+        case TV_SHOPPING_ITEM_WHISK: engine->save->farm.farm_house.AddKitchenWhisk(); break;
+        case TV_SHOPPING_ITEM_ROLLING_PIN: engine->save->farm.farm_house.KitchenRollingPin(); break;
+        case TV_SHOPPING_ITEM_OVEN: engine->save->farm.farm_house.AddKitchenOven(); break;
+        case TV_SHOPPING_ITEM_SEASONING_SET: engine->save->farm.farm_house.AddKitchenSeasoningSet(); break;
+        case TV_SHOPPING_ITEM_POWER_BERRY: break;
+        }
+        CompleteTVShoppingDelivery(&engine->save->tv_shopping);
+        return 0;
+    }
+    case 0x0E3: { // IsVacationVillaBuilt
+        MoneyAccount const & account = engine->save->money_account;
+        engine->stack.Push(account.unk_04_1);
+        break;
+    }
+    case 0x0E4: { // AreAllRequiredVillagersAtMaxFriendship
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->npcs.HasRequiredFriendshipLevels());
+        return 0;
+    }
+    case 0x0E5: { // HasShippedOneOfEachCrop
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachCrop());
+        return 0;
+    }
+    case 0x0EB: { // HasShippedOneOfEachProduct
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachProduct());
+        return 0;
+    }
+    case 0x0E6: { // AreAllFarmAnimalsAtMaxAffection
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->AllAnimalsHaveHighAffection());
+        return 0;
+    }
+    case 0x0E7: { // HasShippedOneOfEachMineral
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachMineral());
+        return 0;
+    }
+    case 0x0E8: { // HasCaughtEveryFishSpecies
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->fishing_records.HasCaughtEveryFishSpecies());
+        return 0;
+    }
+    case 0x0E9: { // GetTotalFishCaught
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->fishing_records.GetTotalFishCaught());
+        return 0;
+    }
+    case 0x0EA: { // HasObtainedMythicTool
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->HasObtainedMythicTool());
+        return 0;
+    }
+    case 0x0EC: // GetMoney
+        engine->stack.Push(engine->save->money_account.GetBalance());
+        break;
+    case 0x0ED: { // AddMoney
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        AddMoneyToAccount(&save->money_account, static_cast<u32>(amount));
+        return 0;
+    }
+    case 0x0EE: { // SubtractMoney
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        SubtractMoneyFromAccount(&save->money_account, static_cast<u32>(amount));
+        return 0;
+    }
+    case 0x11F: { // SelectMoonViewingPartner
+        enum { NO_PARTNER = 100 };
+        u32 partner = NO_PARTNER;
+        if (engine->save->npcs.GetSpouseCharacterId() == 0) {
+            u16 love[5];
+            if (engine->save->npcs.popuri.GetRivalEventCount() <= 4)
+                love[0] = engine->save->npcs.popuri.GetLove();
+            else
+                love[0] = 0;
+            if (engine->save->npcs.mary.GetRivalEventCount() <= 4)
+                love[1] = engine->save->npcs.mary.GetLove();
+            else
+                love[1] = 0;
+            if (engine->save->npcs.karen.GetRivalEventCount() <= 4)
+                love[2] = engine->save->npcs.karen.GetLove();
+            else
+                love[2] = 0;
+            if (engine->save->npcs.elli.GetRivalEventCount() <= 4)
+                love[3] = engine->save->npcs.elli.GetLove();
+            else
+                love[3] = 0;
+            if (engine->save->npcs.ann.GetRivalEventCount() <= 4)
+                love[4] = engine->save->npcs.ann.GetLove();
+            else
+                love[4] = 0;
+            i32 best = -1;
+            u32 highest_love = 30000;
+            i32 candidate = 0;
+            for (; candidate < 5; ++candidate) {
+                if (love[candidate] > highest_love) {
+                    best = candidate;
+                    highest_love = love[candidate];
+                } else if (love[candidate] == highest_love && (best == -1 || ((rand() >> 8) & 1) == 0)) {
+                    best = candidate;
+                }
+            }
+            switch (best) {
+            case 0: partner = CHARACTER_POPURI; break;
+            case 1: partner = CHARACTER_MARY; break;
+            case 2: partner = CHARACTER_KAREN; break;
+            case 3: partner = CHARACTER_ELLI; break;
+            case 4: partner = CHARACTER_ANN; break;
+            }
+        } else {
+            switch (engine->save->npcs.GetSpouseCharacterId()) {
+            case CHARACTER_POPURI: partner = CHARACTER_POPURI; break;
+            case CHARACTER_MARY: partner = CHARACTER_MARY; break;
+            case CHARACTER_KAREN: partner = CHARACTER_KAREN; break;
+            case CHARACTER_ELLI: partner = CHARACTER_ELLI; break;
+            case CHARACTER_ANN: partner = CHARACTER_ANN; break;
+            }
+        }
+        if (partner == NO_PARTNER)
+            partner = CHARACTER_POPURI;
+        switch (partner) {
+        case CHARACTER_KAREN:
+        default: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_KAREN); break;
+        case CHARACTER_ANN: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ANN); break;
+        case CHARACTER_POPURI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_POPURI); break;
+        case CHARACTER_MARY: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_MARY); break;
+        case CHARACTER_ELLI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ELLI); break;
+        }
+        break;
+    }
+    case 0x120: { // GetCookingFestivalDishRating
+        GameStateSaveImage const * save = engine->save;
+        HeldItem const & held = save->farmer.held_item;
+        u32 rating = FESTIVAL_COOKING_DISH_RATING_INELIGIBLE;
+        if (IsHeldItemEmpty(&held))
+            goto no_cooking_entry;
+        switch (held.GetKind()) {
+        default:
+        no_cooking_entry:
+            gCurrentGameSceneScriptController->cooking_festival_player_dish_id = ITEM_FOOD_NONE;
+            break;
+        case HeldItem::KIND_FOOD: {
+            Food const & food = GetHeldFood(&held);
+            u32 & entered_dish = gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
+            entered_dish = food.GetId();
+            u32 category = save->event_state.cooking_festival_dish_category;
+            bool eligible = false;
+            switch (category) {
+            case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
+                switch (food.GetId()) {
+                case ITEM_FOOD_GRAPE_JUICE:
+                case ITEM_FOOD_FRUIT_JUICE:
+                case ITEM_FOOD_VEGETABLE_JUICE:
+                case ITEM_FOOD_MIXED_JUICE:
+                case ITEM_FOOD_FRUIT_LATTE:
+                case ITEM_FOOD_VEGETABLE_LATTE:
+                case ITEM_FOOD_MIXED_LATTE:
+                case ITEM_FOOD_STRAWBERRY_MILK:
+                case ITEM_FOOD_TOMATO_JUICE:
+                case ITEM_FOOD_PINEAPPLE_JUICE:
+                case ITEM_FOOD_HOT_MILK:
+                case ITEM_FOOD_RELAXATION_TEA:
+                case ITEM_FOOD_FAILED_DRINK:
+                    eligible = true;
+                    break;
+                }
+                break;
+            case FESTIVAL_COOKING_DISH_CATEGORY_DESSERT:
+                switch (food.GetId()) {
+                case ITEM_FOOD_PUMPKIN_PUDDING:
+                case ITEM_FOOD_SWEET_POTATOES:
+                case ITEM_FOOD_BAKED_SWEET_POTATO:
+                case ITEM_FOOD_CHEESE_CAKE:
+                case ITEM_FOOD_APPLE_PIE:
+                case ITEM_FOOD_BAKED_APPLE:
+                case ITEM_FOOD_COOKIES:
+                case ITEM_FOOD_CHOCOLATE_COOKIES:
+                case ITEM_FOOD_ICE_CREAM:
+                case ITEM_FOOD_CAKE:
+                case ITEM_FOOD_CHOCOLATE_CAKE:
+                case ITEM_FOOD_PUDDING:
+                case ITEM_FOOD_MOON_DUMPLINGS:
+                case ITEM_FOOD_RICE_CAKE:
+                case ITEM_FOOD_ROASTED_RICE_CAKE:
+                case ITEM_FOOD_FAILED_DESSERT:
+                case ITEM_FOOD_PANCAKES:
+                case ITEM_FOOD_CANDIED_POTATO:
+                    eligible = true;
+                    break;
+                }
+                break;
+            case FESTIVAL_COOKING_DISH_CATEGORY_BREAD:
+                switch (food.GetId()) {
+                case ITEM_FOOD_BREAD:
+                case ITEM_FOOD_SANDWICH:
+                case ITEM_FOOD_JAM_BUN:
+                case ITEM_FOOD_DINNER_ROLL:
+                case ITEM_FOOD_RAISIN_BREAD:
+                case ITEM_FOOD_CURRY_BREAD:
+                case ITEM_FOOD_TOAST:
+                case ITEM_FOOD_FRENCH_TOAST:
+                case ITEM_FOOD_FAILED_BREAD:
+                    eligible = true;
+                    break;
+                }
+                break;
+            case FESTIVAL_COOKING_DISH_CATEGORY_NOODLES:
+                switch (food.GetId()) {
+                case ITEM_FOOD_NOODLES:
+                case ITEM_FOOD_CURRY_NOODLES:
+                case ITEM_FOOD_TEMPURA_NOODLES:
+                case ITEM_FOOD_FRIED_NOODLES:
+                case ITEM_FOOD_FAILED_NOODLES:
+                    eligible = true;
+                    break;
+                }
+                break;
+            case FESTIVAL_COOKING_DISH_CATEGORY_RICE:
+                switch (food.GetId()) {
+                case ITEM_FOOD_RICE_BALL:
+                case ITEM_FOOD_CURRY_RICE:
+                case ITEM_FOOD_FRIED_RICE:
+                case ITEM_FOOD_OMELET_RICE:
+                case ITEM_FOOD_MUSHROOM_RICE:
+                case ITEM_FOOD_BAMBOO_RICE:
+                case ITEM_FOOD_TRUFFLE_RICE:
+                case ITEM_FOOD_SUSHI:
+                case ITEM_FOOD_CHIRASHI_SUSHI:
+                case ITEM_FOOD_TOASTED_RICE_BALL:
+                case ITEM_FOOD_TEMPURA_RICE:
+                case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                case ITEM_FOOD_RICE_GRUEL:
+                    eligible = true;
+                    break;
+                }
+                break;
+            }
+            if (eligible) {
+                i32 stamina = food.GetStaminaGain();
+                i32 score = stamina - food.GetFatigueGain();
+                if (score > gCookingFestivalDishCategoryRatingThresholds[category][0])
+                    rating = FESTIVAL_COOKING_DISH_RATING_EXCELLENT;
+                else if (score > gCookingFestivalDishCategoryRatingThresholds[category][1])
+                    rating = FESTIVAL_COOKING_DISH_RATING_GREAT;
+                else if (score > gCookingFestivalDishCategoryRatingThresholds[category][2])
+                    rating = FESTIVAL_COOKING_DISH_RATING_GOOD;
+                else if (score > gCookingFestivalDishCategoryRatingThresholds[category][3])
+                    rating = FESTIVAL_COOKING_DISH_RATING_FAIR;
+                else
+                    rating = FESTIVAL_COOKING_DISH_RATING_POOR;
+            } else {
+                rating = FESTIVAL_COOKING_DISH_RATING_INELIGIBLE;
+            }
+        }
+        }
+        engine->stack.Push(rating);
+        return 0;
+    }
+    case 0x121: { // SelectThomasStockingGift
+        u32 roll = (rand() >> 4) & 0xFF;
+        for (u32 i = 0; i < ARRAY_COUNT(gThomasStockingGiftSelectionWeights); ++i) {
+            if (roll <= gThomasStockingGiftSelectionWeights[i]) {
+                engine->stack.Push(i + THOMAS_STOCKING_GIFT_MYSTRILE);
+                break;
+            }
+            roll -= gThomasStockingGiftSelectionWeights[i];
+        }
+        return 0;
+    }
+    case 0x122: { // GetRandomSpouseGiftArticleId
+        u32 roll = (rand() >> 4) & 0xFF;
+        u32 i = 0;
+        SpouseGiftArticleWeightEntry const * gift = gSpouseGiftArticleSelectionEntries;
+        for (; i < ARRAY_COUNT(gSpouseGiftArticleSelectionEntries); ++gift, ++i) {
+            if (roll <= gift->weight) {
+                engine->stack.Push(gift->article_id);
+                break;
+            }
+            roll -= gift->weight;
+        }
+        return 0;
+    }
+    case 0x123: { // UnlockNextVanAlbum
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->npcs.van.UnlockNextAlbum());
+        return 0;
+    }
+    case 0x124: { // AreAllVanAlbumsAvailable
+        bool all_available = true;
+        Van const & van = engine->save->npcs.van;
+        for (u32 album = 0; album < 10; ++album) {
+            if (!van.IsAlbumAvailable(album)) {
+                all_available = false;
+                break;
+            }
+        }
+        engine->stack.Push(all_available);
+        break;
+    }
+    case 0x0A3: { // OpenNameEntry
+        i32 target_index = engine->stack.Top();
+        engine->stack.Pop();
+        i32 kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenNameEntry(static_cast<MaryNameEntryKind>(kind), static_cast<MaryNameEntryTargetIndex>(target_index));
+        return 1;
+    }
+    case 0x0C6: { // HasGoldenLumberOnFarm
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.HasGoldenLumber());
+        return 0;
+    }
+    case 0x125: { // SetPlayerNicknameForSpouse
+        u32 id = engine->stack.Top();
+        engine->stack.Pop();
+        char const * nickname = ScriptCallText(*engine, id);
+        if (strlen(nickname) > 1
+            && ((static_cast<u8>(nickname[0]) << 8) + static_cast<u8>(nickname[1])) == GameSceneTextVariables::PLAYER)
+            engine->save->farmer.SetSpouseNickname(engine->save->farmer.GetName());
+        else
+            engine->save->farmer.SetSpouseNickname(nickname);
+        return 0;
+    }
+    case 0x0EF: { // EnableScriptedNpcControl
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->EnableScriptedNpcControl();
+        return 0;
+    }
+    case 0x0F0: { // DisableScriptedNpcControl
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->DisableScriptedNpcControl();
+        return 0;
+    }
+    case 0x0B3: { // LightFireplaceAtLocation
+        i32 map_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->LightFireplaceAtLocation(static_cast<MaryMapId>(map_id));
+        return 0;
+    }
+    case 0x0B4: { // IsFireplaceLitAtLocation
+        i32 map_id = engine->stack.Top();
+        engine->stack.Pop();
+        switch (map_id) {
+        default:
+            engine->stack.Push(false);
+            break;
+        case MAP_FARMHOUSE:
+            engine->stack.Push(engine->save->farm.farm_house.IsFireplaceLighted());
+            return 0;
+        case MAP_MOUNTAIN_COTTAGE:
+            engine->stack.Push(engine->save->mountain_cottage_fireplace_lit);
+            break;
+        case MAP_TOWN_COTTAGE:
+            engine->stack.Push(engine->save->town_cottage_fireplace_lit);
+            break;
+        }
+        break;
+    }
+    case 0x0B5: { // SetVaseArticleId
+        i32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetVaseArticleId(static_cast<MaryItemArticleId>(article_id));
+        return 0;
+    }
+    case 0x0B6: { // GetVaseArticleId
+        if (engine->save->farm.farm_house.GetVaseArticleId() == ITEM_ARTICLE_NONE) {
+            engine->stack.Push(-1);
+            return 0;
+        }
+        engine->stack.Push(engine->save->farm.farm_house.GetVaseArticleId());
+        break;
+    }
+    case 0x0B9: { // BeginEggIncubation
+        i32 incubator_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->BeginEggIncubation(static_cast<MaryChickenCoopIncubatorIndex>(incubator_index));
+        return 0;
+    }
+    case 0x0BA: { // IsIncubatorOccupied
+        i32 incubator_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.coop.IsIncubatorOccupied(static_cast<u32>(incubator_index)));
+        return 0;
+    }
+    case 0x0F1: { // GetBlacksmithOrderId
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->npcs.saibara.GetOrder());
+        return 0;
+    }
+    case 0x0F2: { // IsBlacksmithOrderReady
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->npcs.saibara.IsOrderComplete());
+        return 0;
+    }
+    case 0x0F3: { // CollectBlacksmithOrder
+        u32 order = engine->save->npcs.saibara.GetOrder();
+        u32 tool = ITEM_TOOL_NONE;
+        u32 article = ITEM_ARTICLE_NONE;
+        switch (order) {
+        case BLACKSMITH_ORDER_SICKLE_COPPER:
+        case BLACKSMITH_ORDER_SICKLE_SILVER:
+        case BLACKSMITH_ORDER_SICKLE_GOLD:
+        case BLACKSMITH_ORDER_SICKLE_MYSTRILE:
+        case BLACKSMITH_ORDER_SICKLE_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_SICKLE_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_SICKLE_COPPER:
+                default: tool = ITEM_TOOL_SICKLE_COPPER; break;
+                case BLACKSMITH_ORDER_SICKLE_SILVER: tool = ITEM_TOOL_SICKLE_SILVER; break;
+                case BLACKSMITH_ORDER_SICKLE_GOLD: tool = ITEM_TOOL_SICKLE_GOLD; break;
+                case BLACKSMITH_ORDER_SICKLE_MYSTRILE: tool = ITEM_TOOL_SICKLE_MYSTRILE; break;
+                case BLACKSMITH_ORDER_SICKLE_MYTHIC: tool = ITEM_TOOL_SICKLE_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 1));
+                tool = ITEM_TOOL_SICKLE_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_HOE_COPPER:
+        case BLACKSMITH_ORDER_HOE_SILVER:
+        case BLACKSMITH_ORDER_HOE_GOLD:
+        case BLACKSMITH_ORDER_HOE_MYSTRILE:
+        case BLACKSMITH_ORDER_HOE_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_HOE_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_HOE_COPPER:
+                default: tool = ITEM_TOOL_HOE_COPPER; break;
+                case BLACKSMITH_ORDER_HOE_SILVER: tool = ITEM_TOOL_HOE_SILVER; break;
+                case BLACKSMITH_ORDER_HOE_GOLD: tool = ITEM_TOOL_HOE_GOLD; break;
+                case BLACKSMITH_ORDER_HOE_MYSTRILE: tool = ITEM_TOOL_HOE_MYSTRILE; break;
+                case BLACKSMITH_ORDER_HOE_MYTHIC: tool = ITEM_TOOL_HOE_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 0));
+                tool = ITEM_TOOL_HOE_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_AXE_COPPER:
+        case BLACKSMITH_ORDER_AXE_SILVER:
+        case BLACKSMITH_ORDER_AXE_GOLD:
+        case BLACKSMITH_ORDER_AXE_MYSTRILE:
+        case BLACKSMITH_ORDER_AXE_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_AXE_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_AXE_COPPER:
+                default: tool = ITEM_TOOL_AXE_COPPER; break;
+                case BLACKSMITH_ORDER_AXE_SILVER: tool = ITEM_TOOL_AXE_SILVER; break;
+                case BLACKSMITH_ORDER_AXE_GOLD: tool = ITEM_TOOL_AXE_GOLD; break;
+                case BLACKSMITH_ORDER_AXE_MYSTRILE: tool = ITEM_TOOL_AXE_MYSTRILE; break;
+                case BLACKSMITH_ORDER_AXE_MYTHIC: tool = ITEM_TOOL_AXE_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 2));
+                tool = ITEM_TOOL_AXE_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_HAMMER_COPPER:
+        case BLACKSMITH_ORDER_HAMMER_SILVER:
+        case BLACKSMITH_ORDER_HAMMER_GOLD:
+        case BLACKSMITH_ORDER_HAMMER_MYSTRILE:
+        case BLACKSMITH_ORDER_HAMMER_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_HAMMER_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_HAMMER_COPPER:
+                default: tool = ITEM_TOOL_HAMMER_COPPER; break;
+                case BLACKSMITH_ORDER_HAMMER_SILVER: tool = ITEM_TOOL_HAMMER_SILVER; break;
+                case BLACKSMITH_ORDER_HAMMER_GOLD: tool = ITEM_TOOL_HAMMER_GOLD; break;
+                case BLACKSMITH_ORDER_HAMMER_MYSTRILE: tool = ITEM_TOOL_HAMMER_MYSTRILE; break;
+                case BLACKSMITH_ORDER_HAMMER_MYTHIC: tool = ITEM_TOOL_HAMMER_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 3));
+                tool = ITEM_TOOL_HAMMER_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_WATERING_CAN_COPPER:
+        case BLACKSMITH_ORDER_WATERING_CAN_SILVER:
+        case BLACKSMITH_ORDER_WATERING_CAN_GOLD:
+        case BLACKSMITH_ORDER_WATERING_CAN_MYSTRILE:
+        case BLACKSMITH_ORDER_WATERING_CAN_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_WATERING_CAN_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_WATERING_CAN_COPPER:
+                default: tool = ITEM_TOOL_WATERING_CAN_COPPER; break;
+                case BLACKSMITH_ORDER_WATERING_CAN_SILVER: tool = ITEM_TOOL_WATERING_CAN_SILVER; break;
+                case BLACKSMITH_ORDER_WATERING_CAN_GOLD: tool = ITEM_TOOL_WATERING_CAN_GOLD; break;
+                case BLACKSMITH_ORDER_WATERING_CAN_MYSTRILE: tool = ITEM_TOOL_WATERING_CAN_MYSTRILE; break;
+                case BLACKSMITH_ORDER_WATERING_CAN_MYTHIC: tool = ITEM_TOOL_WATERING_CAN_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 4));
+                tool = ITEM_TOOL_WATERING_CAN_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_FISHING_ROD_COPPER:
+        case BLACKSMITH_ORDER_FISHING_ROD_SILVER:
+        case BLACKSMITH_ORDER_FISHING_ROD_GOLD:
+        case BLACKSMITH_ORDER_FISHING_ROD_MYSTRILE:
+        case BLACKSMITH_ORDER_FISHING_ROD_MYTHIC:
+            if (HasScriptTool(engine, ITEM_TOOL_FISHING_ROD_IRON)) {
+                switch (order) {
+                case BLACKSMITH_ORDER_FISHING_ROD_COPPER:
+                default: tool = ITEM_TOOL_FISHING_ROD_COPPER; break;
+                case BLACKSMITH_ORDER_FISHING_ROD_SILVER: tool = ITEM_TOOL_FISHING_ROD_SILVER; break;
+                case BLACKSMITH_ORDER_FISHING_ROD_GOLD: tool = ITEM_TOOL_FISHING_ROD_GOLD; break;
+                case BLACKSMITH_ORDER_FISHING_ROD_MYSTRILE: tool = ITEM_TOOL_FISHING_ROD_MYSTRILE; break;
+                case BLACKSMITH_ORDER_FISHING_ROD_MYTHIC: tool = ITEM_TOOL_FISHING_ROD_MYTHIC; break;
+                }
+            } else {
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 5));
+                tool = ITEM_TOOL_FISHING_ROD_IRON;
+            }
+            break;
+        case BLACKSMITH_ORDER_BRACELET: article = ITEM_ARTICLE_BRACELET; break;
+        case BLACKSMITH_ORDER_NECKLACE: article = ITEM_ARTICLE_NECKLACE; break;
+        case BLACKSMITH_ORDER_EARRINGS: article = ITEM_ARTICLE_EARRINGS; break;
+        case BLACKSMITH_ORDER_BROOCH: article = ITEM_ARTICLE_BROOCH; break;
+        case BLACKSMITH_ORDER_MAYONNAISE_MAKER:
+        case BLACKSMITH_ORDER_CHEESE_MAKER:
+        case BLACKSMITH_ORDER_YARN_MAKER:
+            break;
+        }
+        u32 result = BLACKSMITH_COLLECTION_NO_SPACE;
+        bool complete = false;
+        if (tool != ITEM_TOOL_NONE) {
+            ToolStack & held = engine->save->farmer.held_tool;
+            if (held.IsEmpty()) {
+                held = ToolStack(Tool(tool), 1);
+                result = BLACKSMITH_COLLECTION_HELD;
+                complete = true;
+            } else if (held.GetTool().GetId() == tool && held.GetAmount() < 99) {
+                held.AddAmount(1);
+                result = BLACKSMITH_COLLECTION_HELD;
+                complete = true;
+            } else if (engine->save->farmer.rucksack.AddAmountOfTool(tool, 1) == 0) {
+                result = BLACKSMITH_COLLECTION_RUCKSACK;
+                complete = true;
+            } else if (engine->save->farm.farm_house.tool_chest.AddAmountOf(tool, 1) == 0) {
+                result = BLACKSMITH_COLLECTION_STORAGE;
+                complete = true;
+            }
+            if (complete) {
+                switch (order) {
+                case BLACKSMITH_ORDER_SICKLE_MYTHIC:
+                case BLACKSMITH_ORDER_HOE_MYTHIC:
+                case BLACKSMITH_ORDER_AXE_MYTHIC:
+                case BLACKSMITH_ORDER_HAMMER_MYTHIC:
+                case BLACKSMITH_ORDER_WATERING_CAN_MYTHIC:
+                case BLACKSMITH_ORDER_FISHING_ROD_MYTHIC:
+                    engine->save->MarkMythicToolObtained();
+                    break;
+                }
+            }
+        } else if (article != ITEM_ARTICLE_NONE) {
+            HeldItem & held = engine->save->farmer.held_item;
+            if (IsHeldItemEmpty(&held)) {
+                SetHeldArticle(&held, Article(article));
+                result = BLACKSMITH_COLLECTION_HELD;
+                complete = true;
+            } else if (engine->save->farmer.rucksack.AddAmountOfArticle(article, 1) == 0) {
+                result = BLACKSMITH_COLLECTION_RUCKSACK;
+                complete = true;
+            } else {
+                Shelf * shelf = engine->save->farm.farm_house.GetShelf();
+                if (shelf != nullptr && shelf->AddAmountOf(article, 1) == 0) {
+                    result = BLACKSMITH_COLLECTION_STORAGE;
+                    complete = true;
+                }
+            }
+        } else {
+            complete = true;
+        }
+        if (complete)
+            engine->save->npcs.saibara.CollectOrder();
+        engine->stack.Push(result);
+        return 0;
+    }
+    case 0x0F4: { // SetGameTime
+        i32 minute = engine->stack.Top();
+        engine->stack.Pop();
+        i32 hour = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr) {
+            GameTime time(hour, minute);
+            scene->SetGameTime(time);
+        }
+        return 0;
+    }
+    case 0x0F5: { // IsLetterWaiting
+        i32 letter_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.farm_house.mailbox.IsLetterWaiting(static_cast<u32>(letter_id)));
+        return 0;
+    }
+    case 0x0F6: { // HasReceivedLetter
+        i32 letter_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.farm_house.mailbox.HasReceivedLetter(static_cast<u32>(letter_id)));
+        return 0;
+    }
+    case 0x0F7: { // DeliverLetter
+        i32 letter_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        save->farm.farm_house.mailbox.DeliverLetter(static_cast<u32>(letter_id));
+        return 0;
+    }
+    case 0x0F8: { // MarkLetterRead
+        i32 letter_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        save->farm.farm_house.mailbox.MarkLetterRead(static_cast<u32>(letter_id));
+        return 0;
+    }
+    case 0x0F9: { // GetWaitingLetterCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.farm_house.mailbox.GetWaitingLetterCount());
+        return 0;
+    }
+    case 0x0FA: { // GetSavedLetterCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.farm_house.mailbox.GetSavedLetterCount());
+        return 0;
+    }
+    case 0x126: { // PlacePlayerAtFarmhouseBed
+        if (engine->scene != nullptr) {
+            u32 level = engine->save->farm.farm_house.GetUpgradeLevel();
+            GameScene * scene = engine->scene;
+            i32 x = gFarmHouseBedXPositions[level];
+            scene->ChangeMap(MAP_FARMHOUSE, x, 112);
+            engine->scene->SetEntityPosition(ENTITY_PLAYER, x, 112, FACING_LEFT);
+        }
+        return 0;
+    }
+    case 0x127: { // FlashScreenColor
+        u32 blue = engine->stack.Top();
+        engine->stack.Pop();
+        u32 green = engine->stack.Top();
+        engine->stack.Pop();
+        u32 red = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->FlashScreenColor(RGB(red, green, blue));
+        return 1;
+    }
+    case 0x05C: { // IsPlayerHoldingTool
+        engine->stack.Push(engine->scene->IsPlayerHoldingTool());
+        return 0;
+    }
+    case 0x134: { // GenerateMineFloorLayout
+        i32 floor = engine->stack.Top();
+        engine->stack.Pop();
+        i32 mine = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            GenerateMineFloorLayout(engine->scene, mine, floor);
+        return 0;
+    }
+    case 0x128: { // RebuildMapEntitiesForNewDay
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RebuildMapEntitiesForNewDay();
+        return 0;
+    }
+    case 0x06F: { // CanReceiveTool
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(CanStoreScriptTool(engine, static_cast<u32>(tool_id)));
+        return 0;
+    }
+    case 0x070: { // CanReceiveFood
+        i32 food_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(CanStoreScriptFood(engine, static_cast<u32>(food_id)));
+        return 0;
+    }
+    case 0x071: { // CanReceiveArticle
+        i32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(CanStoreScriptArticle(engine, static_cast<u32>(article_id)));
+        return 0;
+    }
+    case 0x05D: { // PlayerOwnsTool
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(HasScriptTool(engine, static_cast<u32>(tool_id)));
+        return 0;
+    }
+    case 0x05E: { // PlayerOwnsFood
+        i32 food_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(HasScriptFood(engine, static_cast<u32>(food_id)));
+        return 0;
+    }
+    case 0x05F: { // PlayerOwnsArticle
+        i32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(HasScriptArticle(engine, static_cast<u32>(article_id)));
+        return 0;
+    }
+    case 0x12B: // EnableShootingStarShippingBonus
+        engine->save->shooting_star_shipping_bonus = true;
+        break;
+    case 0x12C: { // GetAmountShipped
+        i32 product_id = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->save->farm.shipping_bin.IsDisplayEnabled(product_id))
+            engine->stack.Push(engine->save->farm.shipping_bin.GetAmountShipped(product_id));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x115: { // GetCowCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.barn.CountCows());
+        return 0;
+    }
+    case 0x116: { // GetSheepCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.barn.CountSheeps());
+        return 0;
+    }
+    case 0x117: { // GetChickenCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.coop.CountChickens());
+        return 0;
+    }
+    case 0x072: // GivePlayerBasket
+        engine->save->farmer.MarkShippingBasketOwned();
+        if (engine->scene != nullptr)
+            engine->scene->GivePlayerBasket();
+        return 1;
+    case 0x073: { // PlayerHasBasket
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.HasShippingBasket());
+        return 0;
+    }
+    case 0x074: { // UpgradeRucksack
+        GameStateSaveImage * const save = engine->save;
+        save->farmer.rucksack.Upgrade();
+        return 0;
+    }
+    case 0x075: { // GetRucksackUpgradeLevel
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farmer.rucksack.GetUpgradeLevel());
+        return 0;
+    }
+    case 0x05B: { // ChangePlayerStaminaAndFatigue
+        i32 fatigue_delta = engine->stack.Top();
+        engine->stack.Pop();
+        i32 stamina_delta = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ChangePlayerStaminaAndFatigue(static_cast<MaryStaminaDelta>(stamina_delta), static_cast<MaryFatigueDelta>(fatigue_delta));
+        return 0;
+    }
+    case 0x0FE: { // RefreshAllNpcSchedules
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RefreshAllNpcSchedules();
+        return 0;
+    }
+    case 0x0FF: { // DoesAnimalExist
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        i32 animal_kind = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(GetScriptAnimal(engine, static_cast<MaryAnimalKind>(animal_kind), animal_index) != nullptr);
+        return 0;
+    }
+    case 0x100: { // CreateFarmHorse
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 map_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 age_stage = engine->stack.Top();
+        engine->stack.Pop();
+        i32 skip_creation = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CreateFarmHorse(static_cast<MaryBool>(skip_creation), static_cast<MaryAnimalHorseAgeStage>(age_stage), static_cast<MaryMapId>(map_id), static_cast<MaryMapSpaceX>(x), static_cast<MaryMapSpaceY>(y));
+        return 0;
+    }
+    case 0x101: { // RemoveFarmHorse
+        i32 unused_value = engine->stack.Top();
+        engine->stack.Pop();
+        i32 skip_removal = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RemoveFarmHorse(static_cast<MaryBool>(skip_removal), unused_value);
+        return 0;
+    }
+    case 0x102: { // GetAnimalName
+        i32 index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        u32 text_slot = engine->stack.Top();
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, kind, index);
+        if (animal != nullptr && engine->scene != nullptr)
+            engine->scene->TextVariableSetString(text_slot, animal->GetName());
+        break;
+    }
+    case 0x103: { // GetInteractingAnimalIndex
+        i32 slot = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            slot = scene->GetInteractingAnimalIndex();
+        engine->stack.Push(slot);
+        return 0;
+    }
+    case 0x104: { // HasAnimalBeenTalkedTo
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
+        if (animal != nullptr)
+            engine->stack.Push(animal->HasBeenTalkedTo());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x105: { // SetAnimalTalkedTo
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
+        if (animal != nullptr)
+            animal->SetTalkedTo();
+        break;
+    }
+    case 0x10B: { // GetAnimalAge
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
+        if (animal != nullptr)
+            engine->stack.Push(animal->GetAge());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x106: { // AddAnimalAffection
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
+        if (animal != nullptr)
+            animal->AddAffection(amount);
+        break;
+    }
+    case 0x107: { // IsAnimalUnhappy
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Livestock * animal = static_cast<Livestock *>(GetScriptAnimal(engine, animal_kind, animal_index));
+        if (animal != nullptr)
+            engine->stack.Push(animal->IsUnhappy());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x108: { // IsAnimalSick
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Livestock * animal = static_cast<Livestock *>(GetScriptAnimal(engine, animal_kind, animal_index));
+        if (animal != nullptr)
+            engine->stack.Push(animal->IsSick());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x109: { // IsAnimalPregnant
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        BarnAnimal * animal = static_cast<BarnAnimal *>(GetScriptAnimal(engine, animal_kind, animal_index));
+        if (animal != nullptr)
+            engine->stack.Push(animal->IsPregnant());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x10A: { // GetAnimalHealthyPregnancyDays
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        BarnAnimal * animal = static_cast<BarnAnimal *>(GetScriptAnimal(engine, animal_kind, animal_index));
+        if (animal != nullptr)
+            engine->stack.Push(animal->GetDaysPregnantHealthy());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x10C: { // GetAnimalAffection
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        engine->stack.Pop();
+        Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
+        i32 result = 0;
+        if (animal != nullptr)
+            result = animal->GetAffection();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x10D: { // GetAnimalGrowthStage
+        u32 slot = engine->stack.Top();
+        engine->stack.Pop();
+        u32 kind = engine->stack.Top();
+        engine->stack.Pop();
+        u32 stage = 0;
+        switch (kind) {
+        case ANIMAL_KIND_HORSE: {
+            Horse const * horse = engine->save->farm.GetHorse();
+            if (horse != nullptr)
+                stage = horse->GetGrowthStage();
+            break;
+        }
+        case ANIMAL_KIND_DOG:
+            stage = engine->save->dog.GetGrowthStage();
+            break;
+        case ANIMAL_KIND_COW: {
+            Cow const * cow = engine->save->farm.barn.GetCow(slot);
+            if (cow != nullptr)
+                stage = cow->GetGrowthStage();
+            break;
+        }
+        case ANIMAL_KIND_SHEEP: {
+            Sheep const * sheep = engine->save->farm.barn.GetSheep(slot);
+            if (sheep != nullptr)
+                stage = sheep->GetGrowthStage();
+            break;
+        }
+        case ANIMAL_KIND_CHICKEN: {
+            Chicken const * chicken = engine->save->farm.coop.GetChicken(slot);
+            if (chicken != nullptr)
+                stage = chicken->GetGrowthStage();
+            break;
+        }
+        }
+        engine->stack.Push(stage);
+        return 0;
+    }
+    case 0x10E: { // IsSheepSheared
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        Sheep * animal = static_cast<Sheep *>(GetScriptAnimal(engine, ANIMAL_KIND_SHEEP, animal_index));
+        if (animal != nullptr)
+            engine->stack.Push(animal->IsSheared());
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x118: { // SetContestAnimal
+        i32 animal_index = engine->stack.Top();
+        engine->stack.Pop();
+        i32 animal_kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetContestAnimal(static_cast<MaryAnimalKind>(animal_kind), static_cast<MaryAnimalSlotIndex>(animal_index));
+        return 0;
+    }
+    case 0x119: { // ClearContestAnimal
+        i32 animal_kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ClearContestAnimal(static_cast<MaryAnimalKind>(animal_kind));
+        return 0;
+    }
+    case 0x11A: { // GetContestAnimalIndex
+        i32 animal_kind = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            engine->stack.Push(scene->GetContestAnimalIndex(static_cast<MaryAnimalKind>(animal_kind)));
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x10F: { // CountAnimalsByLifeState
+        u32 state = engine->stack.Top();
+        engine->stack.Pop();
+        u32 kind = engine->stack.Top();
+        engine->stack.Pop();
+        u32 count = 0;
+        switch (kind) {
+        case ANIMAL_KIND_COW:
+            for (u32 slot = 0; slot < engine->save->farm.barn.GetCapacity(); ++slot) {
+                Cow const * cow = engine->save->farm.barn.GetCow(slot);
+                if (cow != nullptr && cow->GetLifeState() == state)
+                    ++count;
+            }
+            break;
+        case ANIMAL_KIND_SHEEP:
+            for (u32 slot = 0; slot < engine->save->farm.barn.GetCapacity(); ++slot) {
+                Sheep const * sheep = engine->save->farm.barn.GetSheep(slot);
+                if (sheep != nullptr && sheep->GetLifeState() == state)
+                    ++count;
+            }
+            break;
+        case ANIMAL_KIND_CHICKEN:
+            for (u32 slot = 0; slot < engine->save->farm.coop.GetCapacity(); ++slot) {
+                Chicken const * chicken = engine->save->farm.coop.GetChicken(slot);
+                if (chicken != nullptr && chicken->GetLifeState() == state)
+                    ++count;
+            }
+            break;
+        case ANIMAL_KIND_HORSE:
+        case ANIMAL_KIND_DOG:
+            break;
+        }
+        engine->stack.Push(count);
+        return 0;
+    }
+    case 0x110: // ShowLivestockNeglectDeathSummary
+        if (engine->scene != nullptr)
+            ShowLivestockNeglectDeathSummary(engine->scene);
+        return 1;
+    case 0x111: // RemoveLivestockDeadFromNeglect
+        if (engine->scene != nullptr)
+            RemoveLivestockDeadFromNeglect(engine->scene);
+        return 0;
+    case 0x112: // ShowNaturalLivestockDeathSummary
+        if (engine->scene != nullptr)
+            ShowNaturalLivestockDeathSummary(engine->scene);
+        return 1;
+    case 0x113: // RemoveNaturallyDeadLivestock
+        if (engine->scene != nullptr)
+            RemoveNaturallyDeadLivestock(engine->scene);
+        return 0;
+    case 0x061: { // ObtainPowerBerry
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ObtainPowerBerry();
+        return 1;
+    }
+    case 0x062: { // ObtainMysticBerry
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ObtainMysticBerry();
+        return 1;
+    }
+    case 0x063: { // IsPlayerRidingHorse
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->IsPlayerRidingHorse();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x06C: { // GetPresentedItemKind
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->GetPresentedItemKind();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x06D: { // GetPresentedItemId
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->GetPresentedItemId();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x06E: { // IsPresentedItemGiftWrapped
+        i32 result = 0;
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            result = scene->IsPresentedItemGiftWrapped();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0BB: { // GetIncubatorCapacity
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.coop.GetIncubatorCapacity());
+        return 0;
+    }
+    case 0x0BC: { // IsEggReadyToHatch
+        u32 incubator_index = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(engine->save->farm.coop.ShouldHatch(incubator_index));
+        break;
+    }
+    case 0x0BD: { // AttemptEggHatch
+        u32 incubator_index = engine->stack.Top();
+        engine->stack.Pop();
+        i32 slot = engine->save->farm.coop.AttemptHatch(incubator_index);
+        engine->stack.Push(slot);
+        if (engine->scene != nullptr)
+            engine->scene->RefreshEntity(static_cast<MaryEntityId>(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot));
+        return 0;
+    }
+    case 0x0C1: { // GetPregnancyStallCapacity
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.barn.GetPregnancyStallCapacity());
+        return 0;
+    }
+    case 0x0C2: { // IsBarnAnimalReadyToGiveBirth
+        i32 pregnancy_stall_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->farm.barn.IsReadyToGiveBirth(static_cast<u32>(pregnancy_stall_index)));
+        return 0;
+    }
+    case 0x0C3: { // AttemptBarnAnimalBirth
+        u32 stall_index = engine->stack.Top();
+        engine->stack.Pop();
+        i32 slot = engine->save->farm.barn.AttemptBirth(stall_index);
+        engine->stack.Push(slot);
+        if (engine->scene != nullptr)
+            engine->scene->RefreshEntity(static_cast<MaryEntityId>(ENTITY_BARN_ANIMAL_SLOT_1 + slot));
+        return 0;
+    }
+    case 0x114: { // IsCowAtBarnSlot
+        u32 barn_slot = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->save->farm.barn.GetCow(barn_slot) != nullptr) {
+            engine->stack.Push(TRUE);
+            return 0;
+        }
+        if (engine->save->farm.barn.GetSheep(barn_slot) != nullptr)
+            engine->stack.Push(FALSE);
+        else
+            engine->stack.Push(0);
+        break;
+    }
+    case 0x12D: { // CreatePlayerChildEntity
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CreatePlayerChildEntity();
+        return 0;
+    }
+    case 0x135: // DescendMineFloor
+        if (engine->scene != nullptr)
+            DescendMineFloor(engine->scene);
+        return 0;
+    case 0x11B: { // SetTextVariableToCaughtFishName
+        u32 text_slot = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->TextVariableSetString(text_slot, scene->GetCaughtFish()->name);
+        break;
+    }
+    case 0x11C: { // GetCaughtFishSize
+        i32 result = 0;
+        if (GameScene * scene = engine->scene)
+            result = scene->GetCaughtFish()->size;
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x11D: { // IsCaughtFishMaximumSize
+        i32 result = 0;
+        if (GameScene * scene = engine->scene)
+            result = scene->GetCaughtFish()->new_size_record;
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x11E: { // IsCaughtFishKing
+        i32 result = 0;
+        if (GameScene * scene = engine->scene)
+            result = scene->GetCaughtFish()->king_fish;
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x0FB: { // ShowTelevisionMessage
+        i32 message = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TalkTelevisionMessage(ScriptCallText(*engine, message));
+        return 1;
+    }
+    case 0x0C4: { // BuildMountainCottage
+        GameStateSaveImage * const save = engine->save;
+        save->MarkMountainCottageOwned();
+        return 0;
+    }
+    case 0x0C5: { // BuildSeasideCottage
+        GameStateSaveImage * const save = engine->save;
+        save->MarkSeasideCottageOwned();
+        return 0;
+    }
+    case 0x0C7: { // OpenDoor
+        i32 door_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->OpenDoor(static_cast<MaryDoorIndex>(door_index));
+        return 0;
+    }
+    case 0x0C8: { // CloseDoor
+        i32 door_index = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CloseDoor(static_cast<MaryDoorIndex>(door_index));
+        return 0;
+    }
+    case 0x136: { // IsToolCursed
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->cursed_tools.IsCursed(static_cast<u32>(tool_id)));
+        return 0;
+    }
+    case 0x137: { // AdvanceCursedToolLiftProgress
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->cursed_tools.AdvanceEquippedDays(static_cast<u32>(tool_id)));
+        return 0;
+    }
+    case 0x138: { // AttemptChurchCursedToolRemoval
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->cursed_tools.AttemptChurchRemoval(static_cast<u32>(tool_id)));
+        return 0;
+    }
+    case 0x12F: { // CreateNewYearSunriseEffect
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CreateNewYearSunriseEffect();
+        return 0;
+    }
+    case 0x130: { // PlayNewYearSunriseEffect
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PlayNewYearSunriseEffect();
+        return 1;
+    }
+    case 0x131: { // DestroyNewYearSunriseEffect
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->DestroyNewYearSunriseEffect();
+        return 0;
+    }
+    case 0x132: { // PlayStarSparkleEffect
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PlayStarSparkleEffect();
+        return 1;
+    }
+    case 0x064: { // EnterHotSpringBathingState
+        if (engine->scene != nullptr)
+            engine->scene->EnterHotSpringBathingState();
+        return 2;
+    }
+    case 0x065: { // ExitHotSpringBathingState
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ExitHotSpringBathingState();
+        return 0;
+    }
+    case 0x066: { // PreservePlayerLocationForNextDay
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PreservePlayerLocationForNextDay();
+        return 0;
+    }
+    case 0x067: { // ClearPreservedPlayerLocation
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ClearPreservedPlayerLocation();
+        return 0;
+    }
+    case 0x068: { // GetPreservedPlayerMapId
+        i32 result = MAP_FARMHOUSE;
+        if (GameScene * scene = engine->scene)
+            result = scene->GetPreservedPlayerMapId();
+        engine->stack.Push(result);
+        break;
+    }
+    case 0x069: { // EatRandomMeal
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->EatRandomMeal();
+        return 1;
+    }
+    case 0x06A: { // PreparePlayerForScriptedAnimation
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->PreparePlayerForScriptedAnimation();
+        return 0;
+    }
+    case 0x06B: { // RestorePlayerAfterScriptedAnimation
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RestorePlayerAfterScriptedAnimation();
+        return 1;
+    }
+    case 0x139: { // CreateEventIcon
+        i32 icon_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 layer = engine->stack.Top();
+        engine->stack.Pop();
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 slot = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CreateEventIcon(static_cast<MaryEventIconSlot>(slot), static_cast<MaryMapSpaceX>(x), static_cast<MaryMapSpaceY>(y), static_cast<MaryEventIconLayer>(layer), static_cast<MaryEventIconId>(static_cast<u16>(icon_id)));
+        return 0;
+    }
+    case 0x13A: { // RemoveEventIcon
+        i32 slot = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RemoveEventIcon(static_cast<MaryEventIconSlot>(slot));
+        return 0;
+    }
+    case 0x13D: { // GetToolIconId
+        u32 id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(Tool(id).GetIconId());
+        return 0;
+    }
+    case 0x13B: { // GetFoodIconId
+        u32 id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(Food(id).GetIconId());
+        return 0;
+    }
+    case 0x13C: { // GetArticleIconId
+        u32 id = engine->stack.Top();
+        engine->stack.Pop();
+        engine->stack.Push(Article(id).GetIconId());
+        return 0;
+    }
+    case 0x076: { // SetPlayerActorUpdateSuspended
+        i32 suspended = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->SetPlayerActorUpdateSuspended(suspended != 0 ? TRUE : FALSE);
+        return 0;
+    }
+    case 0x060: { // RemoveAllOwnedArticles
+        u32 article_id = engine->stack.Top();
+        engine->stack.Pop();
+        HeldItem & held = engine->save->farmer.held_item;
+        if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_ARTICLE
+            && held.GetArticle().GetId() == article_id)
+            ClearHeldItem(&held);
+
+        Rucksack & rucksack = engine->save->farmer.rucksack;
+        for (u32 slot = 0; slot < rucksack.GetSize(); ++slot) {
+            RucksackItem & item = rucksack.GetItemAt(slot);
+            if (!item.IsEmpty() && item.GetKind() == RucksackItem::KIND_ARTICLE
+                && item.GetArticle().GetId() == article_id)
+                item = RucksackItem();
+        }
+
+        if (engine->save->farm.farm_house.GetShelf() != nullptr) {
+            Shelf & shelf = *engine->save->farm.farm_house.GetShelf();
+            for (u32 slot = 0; slot < Shelf::CAPACITY; ++slot) {
+                ArticleStack & item = *shelf.GetArticleStackAt(slot);
+                if (!item.IsEmpty() && item.GetArticle().GetId() == article_id)
+                    item = ArticleStack();
+            }
+        }
+        return 0;
+    }
+    case 0x12A: { // AddAffectionToAllFarmAnimals
+        i32 amount = engine->stack.Top();
+        engine->stack.Pop();
+        engine->save->dog.AddAffection(amount);
+        if (engine->save->farm.GetHorse() != nullptr)
+            engine->save->farm.GetHorse()->AddAffection(amount);
+
+        Coop & coop = engine->save->farm.coop;
+        for (u32 slot = 0; slot < coop.GetCapacity(); ++slot) {
+            Chicken * chicken = coop.GetChicken(slot);
+            if (chicken != nullptr)
+                chicken->AddAffection(amount);
+        }
+        Barn & barn = engine->save->farm.barn;
+        for (u32 slot = 0; slot < barn.GetCapacity(); ++slot) {
+            BarnAnimal * animal = barn.GetBarnAnimal(slot);
+            if (animal != nullptr)
+                animal->AddAffection(amount);
+        }
+        return 0;
+    }
+    case 0x129: { // CureAllSickLivestock
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->CureAllSickLivestock();
+        return 0;
+    }
+    case 0x12E: { // RelocateEntityToMap
+        i32 y = engine->stack.Top();
+        engine->stack.Pop();
+        i32 x = engine->stack.Top();
+        engine->stack.Pop();
+        i32 map_id = engine->stack.Top();
+        engine->stack.Pop();
+        i32 entity_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->RelocateEntityToMap(entity_id, static_cast<u32>(map_id), x, y, static_cast<u32>(0));
+        return 0;
+    }
+    case 0x05A: { // ShowPlayerHoldingTool
+        i32 tool_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->ShowPlayerHoldingTool(static_cast<MaryItemToolId>(tool_id));
+        return 1;
+    }
+    case 0x01D: { // FadeOutBGM
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->FadeOutBackgroundMusic();
+        return 0;
+    }
+    case 0x133: { // GetKnownRecipeCount
+        GameStateSaveImage * const save = engine->save;
+        engine->stack.Push(save->cooking_recipes.CountLearnedRecipes());
+        return 0;
+    }
+    case 0x142: { // BeginHoldingActorGraphic
+        i32 animation_id = engine->stack.Top();
+        engine->stack.Pop();
+        GameScene * const scene = engine->scene;
+        if (scene != nullptr)
+            scene->BeginHoldingActorGraphic(static_cast<MaryAnimationId>(static_cast<u16>(animation_id)));
+        return 1;
+    }
+    case 0x145: // GetEventContextValue
+        engine->stack.Push(engine->event_context);
+        return 0;
+    case 0x144: { // SetTextVariableToProductName
+        u32 product_id = engine->stack.Top();
+        engine->stack.Pop();
+        u32 text_slot = engine->stack.Top();
+        engine->stack.Pop();
+        if (engine->scene != nullptr)
+            engine->scene->TextVariableSetString(text_slot, Product(product_id).GetName());
+        return 0;
+    }
+    case 0x13E: // NoOpTutorialFieldTile
+    case 0x13F: // NoOpTutorialFieldObject
+    case 0x140: // NoOpTutorialEggDefinition
+    case 0x141: // NoOpTutorialEggSelection
+    case 0x143: // NoOpAnimalEventEntityInitialization
+        break;
+    }
+    return 0;
+}
 
 #include "game_state_types.hh"
 #include "game_scene.hh"
@@ -11933,13 +3623,6 @@ extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
     }
 }
 #endif
-
-
-template<class T>
-static inline T const & min_ref_inl(T const & first, T const & second)
-{
-    return second < first ? second : first;
-}
 
 
 int ScriptEngine::VarGet(u32 variable_id)
