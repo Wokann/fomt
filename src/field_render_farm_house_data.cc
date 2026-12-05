@@ -4,12 +4,12 @@
 // Resource symbols are defined at the actual regional source boundaries.
 // These tables keep real relocations to them; generated tiles, palettes and
 // tilemaps remain direct graphics build inputs.
-extern u8 const gUnk_FarmHouseTilePatchResource_000[];
-extern u8 const gUnk_FarmHouseTilePatchResource_001[];
-extern u8 const gUnk_FarmHouseTilePatchResource_002[];
-extern u8 const gUnk_FarmHouseTilePatchResource_003[];
-extern u8 const gUnk_FarmHouseTilePatchResource_004[];
-extern u8 const gUnk_FarmHouseTilePatchResource_005[];
+extern u8 const gFarmMailboxStyleFrames[];
+extern u8 const gFarmWinterMailboxStyleFrames[];
+extern u8 const gFarmDoghouseStyleFrames[];
+extern u8 const gFarmWinterDoghouseStyleFrames[];
+extern u8 const gFarmHouseWindowStyleFrames[];
+extern u8 const gFarmWinterHouseWindowStyleFrames[];
 extern u8 const gFarmhouseStockingFrames[];
 extern u8 const gFarmRiverAnimationFrames[];
 extern u8 const gFarmRiverWinterAnimationFrames[];
@@ -67,28 +67,28 @@ extern u16 const gRoseSquareHarvestFestivalTilemapLayer1[];
 extern u8 const gRoseSquareHarvestFestivalTilesLz[];
 extern u16 const gRoseSquareHarvestFestivalPalette0[];
 
-FarmHouseTilePatchDescriptor const gMapTilePatch0 = {
-    0x0099, gUnk_FarmHouseTilePatchResource_000,
+FarmHouseTilePatchDescriptor const gFarmMailboxStyleTilePatch = {
+    0x0099, gFarmMailboxStyleFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch1 = {
-    0x0099, gUnk_FarmHouseTilePatchResource_001,
+FarmHouseTilePatchDescriptor const gFarmWinterMailboxStyleTilePatch = {
+    0x0099, gFarmWinterMailboxStyleFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch2 = {
-    0x009F, gUnk_FarmHouseTilePatchResource_002,
+FarmHouseTilePatchDescriptor const gFarmDoghouseStyleTilePatch = {
+    0x009F, gFarmDoghouseStyleFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch3 = {
-    0x009F, gUnk_FarmHouseTilePatchResource_003,
+FarmHouseTilePatchDescriptor const gFarmWinterDoghouseStyleTilePatch = {
+    0x009F, gFarmWinterDoghouseStyleFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch4 = {
-    0x00AB, gUnk_FarmHouseTilePatchResource_004,
+FarmHouseTilePatchDescriptor const gFarmHouseWindowStyleTilePatch = {
+    0x00AB, gFarmHouseWindowStyleFrames,
 };
 
-FarmHouseTilePatchDescriptor const gMapTilePatch5 = {
-    0x00AB, gUnk_FarmHouseTilePatchResource_005,
+FarmHouseTilePatchDescriptor const gFarmWinterHouseWindowStyleTilePatch = {
+    0x00AB, gFarmWinterHouseWindowStyleFrames,
 };
 
 FarmHouseTilePatchDescriptor const gFarmhouseStockingTilePatch = {

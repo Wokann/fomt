@@ -1866,9 +1866,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_002_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_002 ALIGN(4) = {
+} gFarmDoghouseStyleFrames ALIGN(4) = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_002.tiles) / INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_002_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_002_FRAME_FILES
@@ -1905,9 +1905,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_000_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_000 = {
+} gFarmMailboxStyleFrames = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_000.tiles) / INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_000_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_000_FRAME_FILES
@@ -1973,9 +1973,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_004_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_004 = {
+} gFarmHouseWindowStyleFrames = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_004.tiles) / INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_004_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_004_FRAME_FILES
@@ -1988,9 +1988,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_003_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_003 = {
+} gFarmWinterDoghouseStyleFrames = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_003.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmWinterDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_003_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_003_FRAME_FILES
@@ -2027,9 +2027,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_001_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_001 = {
+} gFarmWinterMailboxStyleFrames = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_001.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmWinterMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_001_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_001_FRAME_FILES
@@ -2095,9 +2095,9 @@ const struct
     u16 tiles_per_frame;
     u16 frame_count;
     u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_005_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchResource_005 = {
+} gFarmWinterHouseWindowStyleFrames = {
     .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchResource_005.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp"),
+    .frame_count = sizeof(gFarmWinterHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp"),
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_005_FRAME_FILES),
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_005_FRAME_FILES

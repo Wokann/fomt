@@ -30,14 +30,13 @@ struct FarmHouseTilePatchAnimationDescriptor
 };
 
 
-// Each native consumer addresses these records independently. Numbered
-// names preserve physical order without guessing their visual roles.
-extern FarmHouseTilePatchDescriptor const gMapTilePatch0;
-extern FarmHouseTilePatchDescriptor const gMapTilePatch1;
-extern FarmHouseTilePatchDescriptor const gMapTilePatch2;
-extern FarmHouseTilePatchDescriptor const gMapTilePatch3;
-extern FarmHouseTilePatchDescriptor const gMapTilePatch4;
-extern FarmHouseTilePatchDescriptor const gMapTilePatch5;
+// Farm exterior style frames use the mailbox, doghouse and window style indices.
+extern FarmHouseTilePatchDescriptor const gFarmMailboxStyleTilePatch;
+extern FarmHouseTilePatchDescriptor const gFarmWinterMailboxStyleTilePatch;
+extern FarmHouseTilePatchDescriptor const gFarmDoghouseStyleTilePatch;
+extern FarmHouseTilePatchDescriptor const gFarmWinterDoghouseStyleTilePatch;
+extern FarmHouseTilePatchDescriptor const gFarmHouseWindowStyleTilePatch;
+extern FarmHouseTilePatchDescriptor const gFarmWinterHouseWindowStyleTilePatch;
 extern FarmHouseTilePatchDescriptor const gFarmhouseStockingTilePatch;
 extern FarmHouseTilePatchAnimationDescriptor const gFarmRiverTileAnimation;
 extern FarmHouseTilePatchAnimationDescriptor const gFarmRiverWinterTileAnimation;
@@ -73,7 +72,7 @@ struct FestivalMapVisual
 {
     FieldRenderRectDescriptor tile_patch;
     u8 const * tiles_lz;
-    u32 tiles_vram_offset;
+    u32 destination_tile;
     u16 const * palettes[2];
     u8 first_palette_bank; // One-based BG palette bank.
     u8 palette_bank_count;

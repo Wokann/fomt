@@ -62,19 +62,8 @@ void RefreshFieldPlotTiles(GameSceneWorldMap * map, u32 x, u32 y,
 
 EXTERN_C_END
 
-// Native setup indexes these three-byte tables with the selected exterior
-// style, then writes the result into a tile attribute's high nibble.  The
-// table names retain physical offsets because the three concrete display
-// groups are not fully named yet.
-// agbcp otherwise gives this all-u8 aggregate four-byte trailing padding.
-// Keep the compiler attribute directly: the original object is exactly 9 bytes.
-struct __attribute__((packed)) FarmHouseStyleNibbleLookupData
-{
-    u8 values_00[3];
-    u8 values_03[3];
-    u8 values_06[3];
-};
-
-extern FarmHouseStyleNibbleLookupData const gFarmHouseStyleNibbleLookupData;
+extern u8 const gFarmMailboxStylePaletteBanks[3];
+extern u8 const gFarmDoghouseStylePaletteBanks[3];
+extern u8 const gFarmWinterMailboxStylePaletteBanks[3];
 
 #endif // WORLD_SAVED_MAP_HH

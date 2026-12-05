@@ -4096,11 +4096,11 @@ asm_unified(
     "b .Lgame_map_after_animation_reset_225a\n"
     ".align 2, 0\n"
     ".Lgame_map_after_animation_reset_1fc4: .word gFarmShipmentBoxDepositTilePatch\n"
-    ".Lgame_map_after_animation_reset_1fc8: .word gMapTilePatch0\n"
-    ".Lgame_map_after_animation_reset_1fcc: .word gFarmHouseStyleNibbleLookupData\n"
-    ".Lgame_map_after_animation_reset_1fd0: .word gMapTilePatch2\n"
-    ".Lgame_map_after_animation_reset_1fd4: .word gFarmHouseStyleNibbleLookupData + 0x03\n"
-    ".Lgame_map_after_animation_reset_1fd8: .word gMapTilePatch4\n"
+    ".Lgame_map_after_animation_reset_1fc8: .word gFarmMailboxStyleTilePatch\n"
+    ".Lgame_map_after_animation_reset_1fcc: .word gFarmMailboxStylePaletteBanks\n"
+    ".Lgame_map_after_animation_reset_1fd0: .word gFarmDoghouseStyleTilePatch\n"
+    ".Lgame_map_after_animation_reset_1fd4: .word gFarmDoghouseStylePaletteBanks\n"
+    ".Lgame_map_after_animation_reset_1fd8: .word gFarmHouseWindowStyleTilePatch\n"
     ".Lgame_map_after_animation_reset_1fdc:\n"
     "ldr r1, .Lgame_map_after_animation_reset_201c\n"
     "add r0, sp, #0x30\n"
@@ -4440,11 +4440,11 @@ asm_unified(
     "bl .Lgame_map_after_animation_reset_2bc4\n"
     ".align 2, 0\n"
     ".Lgame_map_after_animation_reset_2278: .word gFarmShipmentBoxDepositWinterTilePatch\n"
-    ".Lgame_map_after_animation_reset_227c: .word gMapTilePatch1\n"
-    ".Lgame_map_after_animation_reset_2280: .word gFarmHouseStyleNibbleLookupData + 0x06\n"
-    ".Lgame_map_after_animation_reset_2284: .word gMapTilePatch3\n"
-    ".Lgame_map_after_animation_reset_2288: .word gFarmHouseStyleNibbleLookupData + 0x03\n"
-    ".Lgame_map_after_animation_reset_228c: .word gMapTilePatch5\n"
+    ".Lgame_map_after_animation_reset_227c: .word gFarmWinterMailboxStyleTilePatch\n"
+    ".Lgame_map_after_animation_reset_2280: .word gFarmWinterMailboxStylePaletteBanks\n"
+    ".Lgame_map_after_animation_reset_2284: .word gFarmWinterDoghouseStyleTilePatch\n"
+    ".Lgame_map_after_animation_reset_2288: .word gFarmDoghouseStylePaletteBanks\n"
+    ".Lgame_map_after_animation_reset_228c: .word gFarmWinterHouseWindowStyleTilePatch\n"
     ".Lgame_map_after_animation_reset_2290:\n"
     "add r5, sp, #0x30\n"
     "movs r0, #0\n"
@@ -8846,9 +8846,4 @@ extern "C" SavedMapTreeNode * GetSavedMapTreeEnd(SavedMapTree * tree)
 }
 
 
-// This packed nine-byte object follows the field-render resource data directly in ROM.
-FarmHouseStyleNibbleLookupData const gFarmHouseStyleNibbleLookupData ALIGN(1) = {
-    { 0x05, 0x06, 0x08 },
-    { 0x05, 0x06, 0x05 },
-    { 0x05, 0x01, 0x01 },
-};
+#include "data/maps/farm/farmhouse_style_palettes.inc"
