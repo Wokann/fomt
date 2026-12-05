@@ -3,18 +3,18 @@
 
 extern "C" {
 
-// EvaluateCookingRecipeWithFallback compares a recipe inventory bitfield to required_mask and
-// writes selected_value for the first matching row.
+// When no recipe matches, the first selected utensil in this table chooses
+// the failed dish. The last entry supplies the default result.
 CookingRecipeInventoryMaskEntry const gCookingRecipeInventoryMaskEntries[] = {
-    { 0x0008, 0x009C },
-    { 0x0020, 0x00A0 },
-    { 0x0040, 0x009E },
-    { 0x0004, 0x009D },
-    { 0x0002, 0x009F },
-    { 0x0001, 0x009B },
-    { 0x0010, 0x009E },
-    { 0x0F80, 0x009B },
-    { 0x0000, 0x009B },
+    { COOKING_UTENSIL_MIXER, ITEM_FOOD_FAILED_DRINK + 1 },
+    { COOKING_UTENSIL_ROLLING_PIN, ITEM_FOOD_FAILED_NOODLES + 1 },
+    { COOKING_UTENSIL_OVEN, ITEM_FOOD_FAILED_DESSERT + 1 },
+    { COOKING_UTENSIL_POT, ITEM_FOOD_FAILED_POT_DISH + 1 },
+    { COOKING_UTENSIL_FRYING_PAN, ITEM_FOOD_FAILED_BREAD + 1 },
+    { COOKING_UTENSIL_KNIFE, ITEM_FOOD_FAILED_DISH + 1 },
+    { COOKING_UTENSIL_WHISK, ITEM_FOOD_FAILED_DESSERT + 1 },
+    { COOKING_UTENSIL_SEASONING_SET, ITEM_FOOD_FAILED_DISH + 1 },
+    { 0, ITEM_FOOD_FAILED_DISH + 1 },
 };
 
 // The list contains 117 native definitions followed by this all-zero sentinel.
@@ -56,7 +56,10 @@ CookingRecipeDefinition const gCookingRecipeDefinitions[] = {
     /* 033 */ { 0x005D, 0x0014, -20, 0x0008, gCookingRecipeDefinitionPayload.recipe_033_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_033_optional_utensils },
     /* 034 */ { 0x0061, 0x0001, 0x0000, 0x0388, gCookingRecipeDefinitionPayload.recipe_034_required_ingredients, nullptr, nullptr },
     /* 035 */ { 0x0062, 0x001E, -1, 0x0002, gCookingRecipeDefinitionPayload.recipe_035_required_ingredients, gCookingRecipeDefinitionPayload.recipe_035_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_035_optional_utensils },
-    /* 036 */ { 0x0063, 0x000A, -2, 0x1020, gCookingRecipeDefinitionPayload.recipe_036_required_ingredients, gCookingRecipeDefinitionPayload.recipe_036_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_036_optional_utensils },
+    /* 036 */ { 0x0063, 0x000A, -2, COOKING_RECIPE_REQUIRE_FRYING_PAN_OR_OVEN | COOKING_UTENSIL_ROLLING_PIN,
+        gCookingRecipeDefinitionPayload.recipe_036_required_ingredients,
+        gCookingRecipeDefinitionPayload.recipe_036_optional_ingredients,
+        gCookingRecipeDefinitionPayload.recipe_036_optional_utensils },
     /* 037 */ { 0x0064, 0x0007, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_037_required_ingredients, gCookingRecipeDefinitionPayload.recipe_037_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_037_optional_utensils },
     /* 038 */ { 0x0065, 0x0005, -15, 0x0008, gCookingRecipeDefinitionPayload.recipe_038_required_ingredients, gCookingRecipeDefinitionPayload.recipe_038_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_038_optional_utensils },
     /* 039 */ { 0x0066, 0x0032, -10, 0x00C4, gCookingRecipeDefinitionPayload.recipe_039_required_ingredients, gCookingRecipeDefinitionPayload.recipe_039_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_039_optional_utensils },
@@ -107,7 +110,10 @@ CookingRecipeDefinition const gCookingRecipeDefinitions[] = {
     /* 084 */ { 0x008E, 0x0014, -2, 0x0002, gCookingRecipeDefinitionPayload.recipe_084_required_ingredients, gCookingRecipeDefinitionPayload.recipe_084_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_084_optional_utensils },
     /* 085 */ { 0x0096, 0x0028, -1, 0x0485, gCookingRecipeDefinitionPayload.recipe_085_required_ingredients, gCookingRecipeDefinitionPayload.recipe_085_optional_ingredients, nullptr },
     /* 086 */ { 0x0097, 0x0028, -3, 0x0080, gCookingRecipeDefinitionPayload.recipe_086_required_ingredients, nullptr, nullptr },
-    /* 087 */ { 0x0099, 0x000A, -2, 0x1000, gCookingRecipeDefinitionPayload.recipe_087_required_ingredients, gCookingRecipeDefinitionPayload.recipe_087_optional_ingredients, gCookingRecipeDefinitionPayload.recipe_087_optional_utensils },
+    /* 087 */ { 0x0099, 0x000A, -2, COOKING_RECIPE_REQUIRE_FRYING_PAN_OR_OVEN,
+        gCookingRecipeDefinitionPayload.recipe_087_required_ingredients,
+        gCookingRecipeDefinitionPayload.recipe_087_optional_ingredients,
+        gCookingRecipeDefinitionPayload.recipe_087_optional_utensils },
     /* 088 */ { 0x00A4, 0x0005, -1, 0x0040, gCookingRecipeDefinitionPayload.recipe_088_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_088_optional_utensils },
     /* 089 */ { 0x00A7, 0x0005, -3, 0x0104, gCookingRecipeDefinitionPayload.recipe_089_required_ingredients, gCookingRecipeDefinitionPayload.recipe_089_optional_ingredients, nullptr },
     /* 090 */ { 0x00A5, 0x001E, -2, 0x0000, gCookingRecipeDefinitionPayload.recipe_090_required_ingredients, nullptr, gCookingRecipeDefinitionPayload.recipe_090_optional_utensils },
@@ -208,7 +214,11 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         0x002C, 0x003E, 0x0035, 0x0000,
     },
     {
-        0x8003, 0x8006, 0x800C, 0x0005, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_TOMATO + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CARROT + 1),
+        0x0005,
+        0x0000,
     },
     {
         { 0x0003, 7, -3 },
@@ -325,7 +335,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0043, 0x0201, 0x0000,
+        0x0043, COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x0001, 5, 0 },
@@ -467,7 +477,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0040, 0x0042, 0x0200, 0x0000,
+        0x0040, 0x0042, COOKING_INGREDIENT_ANY_EGG, 0x0000,
     },
     {
         { 0x0003, 1, -1 },
@@ -518,7 +528,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0043, 0x0005, 0x0042, 0x0200, 0x0000,
+        0x0043, 0x0005, 0x0042, COOKING_INGREDIENT_ANY_EGG, 0x0000,
     },
     {
         { 0x0001, 2, 0 },
@@ -576,7 +586,11 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0041, 0x8003, 0x8006, 0x006F, 0x0000,
+        0x0041,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_TOMATO + 1),
+        0x006F,
+        0x0000,
     },
     {
         { 0x0071, 7, 0 },
@@ -628,7 +642,12 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8004, 0x8029, 0x8048, 0x8049, 0x004A, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_STRAWBERRY + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        0x004A,
+        0x0000,
     },
     {
         { 0x0048, 3, -3 },
@@ -651,7 +670,14 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0201, 0x800A, 0x8029, 0x802C, 0x8048, 0x8049, 0x804A, 0x0055,
+        COOKING_INGREDIENT_ANY_MILK,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_PINEAPPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_WILD_GRAPES + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_AEPFE_APPLE + 1),
+        0x0055,
         0x0000,
     },
     {
@@ -682,7 +708,10 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8003, 0x8005, 0x000C, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CABBAGE + 1),
+        0x000C,
+        0x0000,
     },
     {
         { 0x002B, 3, -1 },
@@ -711,7 +740,12 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0201, 0x8003, 0x8005, 0x800C, 0x0056, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CABBAGE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CARROT + 1),
+        0x0056,
+        0x0000,
     },
     {
         { 0x002B, 3, -1 },
@@ -747,8 +781,17 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8004, 0x800A, 0x8029, 0x8048, 0x8049, 0x804A, 0x002C, 0x8003,
-        0x8005, 0x000C, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_STRAWBERRY + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_PINEAPPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_AEPFE_APPLE + 1),
+        0x002C,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CABBAGE + 1),
+        0x000C,
+        0x0000,
     },
     {
         0x0055, 0x0056, 0x0000,
@@ -791,14 +834,24 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0201, 0x8004, 0x800A, 0x8029, 0x8048, 0x8049, 0x804A, 0x002C,
-        0x8003, 0x8005, 0x000C, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_STRAWBERRY + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_PINEAPPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_AEPFE_APPLE + 1),
+        0x002C,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CUCUMBER + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_CABBAGE + 1),
+        0x000C,
+        0x0000,
     },
     {
-        0x0201, 0x0057, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK, 0x0057, 0x0000,
     },
     {
-        0x0201, 0x0055, 0x0056, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK, 0x0055, 0x0056, 0x0000,
     },
     {
         { 0x0048, 3, -3 },
@@ -888,7 +941,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0004, 0x0201, 0x0000,
+        0x0004, COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x002A, 3, -2 },
@@ -981,7 +1034,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0201, 0x0009, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0009, 0x0000,
     },
     {
         { 0x002A, 1, -2 },
@@ -1027,7 +1080,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x000D, 0x0071, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x000D, 0x0071, 0x0000,
     },
     {
         { 0x0010, 3, -1 },
@@ -1064,7 +1117,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0042, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0042, 0x0000,
     },
     {
         { 0x0071, 3, 0 },
@@ -1090,7 +1143,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0201, 0x0042, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0042, 0x0000,
     },
     {
         { 0x0002, 7, -1 },
@@ -1145,7 +1198,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0201, 0x0040, 0x0042, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0040, 0x0042, 0x0000,
     },
     {
         { 0x0002, 7, -1 },
@@ -1200,7 +1253,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0000,
     },
     {
         { 0x0010, 3, -1 },
@@ -1222,7 +1275,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0201, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x002A, 1, -2 },
@@ -1259,7 +1312,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0201, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x001D, 2, -1 },
@@ -1275,7 +1328,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0201, 0x0000,
+        COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x001D, 2, 0 },
@@ -1291,7 +1344,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0202, 0x0200, 0x0201, 0x0000,
+        COOKING_INGREDIENT_ANY_CHEESE, COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x003E, 5, -2 },
@@ -1325,7 +1378,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0202, 0x0041, 0x0000,
+        COOKING_INGREDIENT_ANY_CHEESE, 0x0041, 0x0000,
     },
     {
         { 0x003E, 5, -2 },
@@ -1357,7 +1410,14 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8029, 0x8048, 0x8049, 0x004A, 0x0200, 0x0071, 0x0043, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        0x004A,
+        COOKING_INGREDIENT_ANY_EGG,
+        0x0071,
+        0x0043,
+        0x0000,
     },
     {
         { 0x0010, 3, -1 },
@@ -1377,7 +1437,11 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8029, 0x8048, 0x8049, 0x004A, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        0x004A,
+        0x0000,
     },
     {
         { 0x002A, 3, 0 },
@@ -1395,7 +1459,11 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x8029, 0x8048, 0x8049, 0x004A, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_SUGDW_APPLE + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_HMSGB_APPLE + 1),
+        0x004A,
+        0x0000,
     },
     {
         { 0x0042, 1, 0 },
@@ -1476,7 +1544,11 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0041, 0x8075, 0x807E, 0x005C, 0x0000,
+        0x0041,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_APPLE_JAM + 1),
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_GRAPE_JAM + 1),
+        0x005C,
+        0x0000,
     },
     {
         { 0x002A, 2, -1 },
@@ -1591,7 +1663,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0041, 0x0042, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0041, 0x0042, 0x0000,
     },
     {
         { 0x0010, 4, -1 },
@@ -1616,7 +1688,9 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x80A2, 0x00A3, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_MEDIUM_FISH + 1),
+        0x00A3,
+        0x0000,
     },
     {
         { 0x00A2, 5, 0 },
@@ -1658,7 +1732,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0202, 0x0043, 0x0061, 0x0000,
+        COOKING_INGREDIENT_ANY_CHEESE, 0x0043, 0x0061, 0x0000,
     },
     {
         { 0x0002, 7, 0 },
@@ -1984,7 +2058,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0043, 0x0042, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0043, 0x0042, 0x0000,
     },
     {
         { 0x0001, 3, -1 },
@@ -2093,7 +2167,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0040, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0040, 0x0000,
     },
     {
         { 0x0080, 2, 0 },
@@ -2110,17 +2184,19 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0002, 0x0008, 0x0042, 0x0043, 0x0200, 0x0000,
+        0x0002, 0x0008, 0x0042, 0x0043, COOKING_INGREDIENT_ANY_EGG, 0x0000,
     },
     {
         { 0x0400, 1, 0 },
         {},
     },
     {
-        0x80A2, 0x00A3, 0x0000,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_MEDIUM_FISH + 1),
+        0x00A3,
+        0x0000,
     },
     {
-        0x0200, 0x0043, 0x0071, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0043, 0x0071, 0x0000,
     },
     {
         { 0x0010, 1, -1 },
@@ -2133,7 +2209,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0043, 0x0071, 0x0046, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0043, 0x0071, 0x0046, 0x0000,
     },
     {
         0x0046, 0x008C, 0x0000,
@@ -2153,7 +2229,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0201, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, COOKING_INGREDIENT_ANY_MILK, 0x0000,
     },
     {
         { 0x0010, 2, -1 },
@@ -2186,7 +2262,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0043, 0x0071, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0043, 0x0071, 0x0000,
     },
     {
         { 0x003E, 5, -2 },
@@ -2215,7 +2291,7 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0200, 0x0043, 0x0071, 0x0046, 0x0000,
+        COOKING_INGREDIENT_ANY_EGG, 0x0043, 0x0071, 0x0046, 0x0000,
     },
     {
         { 0x003E, 5, -2 },
@@ -2244,7 +2320,13 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
         {},
     },
     {
-        0x0043, 0x0042, 0x0200, 0x0201, 0x8071, 0x002A, 0x0000,
+        0x0043,
+        0x0042,
+        COOKING_INGREDIENT_ANY_EGG,
+        COOKING_INGREDIENT_ANY_MILK,
+        COOKING_INGREDIENT_OR_NEXT | (ITEM_FOOD_BUTTER + 1),
+        0x002A,
+        0x0000,
     },
     {
         { 0x005C, 5, -1 },
@@ -2418,7 +2500,7 @@ asm_unified(
     "    mov ip, r2\n"
     "    mov r3, r8\n"
     "    ldrh r1, [r3, #6]\n"
-    "    movs r0, #0x80\n"
+    "    movs r0, #(" STRINGIFY(COOKING_RECIPE_REQUIRE_FRYING_PAN_OR_OVEN) " >> 5)\n"
     "    lsls r0, r0, #5\n"
     "    ands r0, r1\n"
     "    adds r5, r1, #0\n"
@@ -2511,34 +2593,34 @@ asm_unified(
     "    b .Ljp_0809A214\n"
     ".Ljp_0809A0C8:\n"
     "    mov r7, sp\n"
-    "    movs r0, #0x80\n"
+    "    movs r0, #(" STRINGIFY(COOKING_INGREDIENT_OR_NEXT) " >> 8)\n"
     "    lsls r0, r0, #8\n"
     "    mov sb, r0\n"
     ".Ljp_0809A0D0:\n"
     "    ldr r6, .Ljp_0809A0E8 @ =0x0000FFFF\n"
     "    ldrh r1, [r4]\n"
-    "    ldr r0, .Ljp_0809A0EC @ =0x00000201\n"
+    "    ldr r0, .LCookingIngredientAnyMilk\n"
     "    cmp r1, r0\n"
     "    beq .Ljp_0809A12A\n"
     "    cmp r1, r0\n"
     "    bgt .Ljp_0809A0F0\n"
-    "    subs r0, #1\n"
+    "    subs r0, #(" STRINGIFY(COOKING_INGREDIENT_ANY_MILK - COOKING_INGREDIENT_ANY_EGG) ")\n"
     "    cmp r1, r0\n"
     "    beq .Ljp_0809A104\n"
     "    b .Ljp_0809A1A4\n"
     "    .align 2, 0\n"
     ".Ljp_0809A0E8: .word 0x0000FFFF\n"
-    ".Ljp_0809A0EC: .word 0x00000201\n"
+    ".LCookingIngredientAnyMilk: .word " STRINGIFY(COOKING_INGREDIENT_ANY_MILK) "\n"
     ".Ljp_0809A0F0:\n"
-    "    ldr r0, .Ljp_0809A100 @ =0x00000202\n"
+    "    ldr r0, .LCookingIngredientAnyCheese\n"
     "    cmp r1, r0\n"
     "    beq .Ljp_0809A150\n"
-    "    adds r0, #1\n"
+    "    adds r0, #(" STRINGIFY(COOKING_INGREDIENT_ANY_MAYONNAISE - COOKING_INGREDIENT_ANY_CHEESE) ")\n"
     "    cmp r1, r0\n"
     "    beq .Ljp_0809A176\n"
     "    b .Ljp_0809A1A4\n"
     "    .align 2, 0\n"
-    ".Ljp_0809A100: .word 0x00000202\n"
+    ".LCookingIngredientAnyCheese: .word " STRINGIFY(COOKING_INGREDIENT_ANY_CHEESE) "\n"
     ".Ljp_0809A104:\n"
     "    movs r1, #0\n"
     "    ldrh r0, [r7]\n"
@@ -2632,7 +2714,7 @@ asm_unified(
     ".Ljp_0809A1A4:\n"
     "    movs r2, #0\n"
     "    ldrh r1, [r4]\n"
-    "    ldr r3, .Ljp_0809A1D8 @ =0x00000FFF\n"
+    "    ldr r3, .LCookingIngredientItemMask\n"
     "    ands r3, r1\n"
     "    mov r0, sb\n"
     "    ands r0, r1\n"
@@ -2647,7 +2729,7 @@ asm_unified(
     "    lsrs r6, r0, #0x10\n"
     "    cmp r5, #0\n"
     "    beq .Ljp_0809A1E4\n"
-    "    movs r2, #0x80\n"
+    "    movs r2, #(" STRINGIFY(COOKING_INGREDIENT_OR_NEXT) " >> 8)\n"
     "    lsls r2, r2, #8\n"
     ".Ljp_0809A1C8:\n"
     "    adds r4, #2\n"
@@ -2658,7 +2740,7 @@ asm_unified(
     "    bne .Ljp_0809A1C8\n"
     "    b .Ljp_0809A1E4\n"
     "    .align 2, 0\n"
-    ".Ljp_0809A1D8: .word 0x00000FFF\n"
+    ".LCookingIngredientItemMask: .word " STRINGIFY(COOKING_INGREDIENT_ITEM_MASK) "\n"
     ".Ljp_0809A1DC:\n"
     "    adds r1, #2\n"
     "    adds r2, #1\n"

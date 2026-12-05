@@ -43,21 +43,21 @@ CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
     recipe_count = image->cooking_recipes.record_count;
     owned_utensils = 0;
     if (image->farm.farm_house.HasKitchenKnife())
-        owned_utensils |= 0x0001;
+        owned_utensils |= COOKING_UTENSIL_KNIFE;
     if (image->farm.farm_house.HasKitchenFryingPan())
-        owned_utensils |= 0x0002;
+        owned_utensils |= COOKING_UTENSIL_FRYING_PAN;
     if (image->farm.farm_house.HasKitchenPot())
-        owned_utensils |= 0x0004;
+        owned_utensils |= COOKING_UTENSIL_POT;
     if (image->farm.farm_house.HasKitchenMixer())
-        owned_utensils |= 0x0008;
+        owned_utensils |= COOKING_UTENSIL_MIXER;
     if (image->farm.farm_house.HasKitchenWhisk())
-        owned_utensils |= 0x0010;
+        owned_utensils |= COOKING_UTENSIL_WHISK;
     if (image->farm.farm_house.HasKitchenRollingPin())
-        owned_utensils |= 0x0020;
+        owned_utensils |= COOKING_UTENSIL_ROLLING_PIN;
     if (image->farm.farm_house.HasKitchenOven())
-        owned_utensils |= 0x0040;
+        owned_utensils |= COOKING_UTENSIL_OVEN;
     if (image->farm.farm_house.HasKitchenSeasoningSet())
-        owned_utensils |= 0x0F80;
+        owned_utensils |= COOKING_UTENSIL_SEASONING_SET;
     rucksack_capacity = image->farmer.rucksack.GetSize();
     for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(ingredients)); ++i)
         ingredients[i] = RucksackItem();

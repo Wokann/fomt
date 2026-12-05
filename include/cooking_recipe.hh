@@ -6,6 +6,31 @@
 
 struct CookingRecipeRecord;
 
+enum CookingUtensilMask
+{
+    COOKING_UTENSIL_KNIFE         = 0x001,
+    COOKING_UTENSIL_FRYING_PAN    = 0x002,
+    COOKING_UTENSIL_POT           = 0x004,
+    COOKING_UTENSIL_MIXER         = 0x008,
+    COOKING_UTENSIL_WHISK         = 0x010,
+    COOKING_UTENSIL_ROLLING_PIN   = 0x020,
+    COOKING_UTENSIL_OVEN          = 0x040,
+    COOKING_UTENSIL_SEASONING_SET = 0xF80,
+};
+
+// This recipe flag requires exactly one of the frying pan and the oven.
+#define COOKING_RECIPE_REQUIRE_FRYING_PAN_OR_OVEN 0x1000
+
+// Required ingredient lists accept grade groups in addition to one-based item
+// codes. The egg group spans Regular through X quality and excludes Spa-Boiled.
+// OR_NEXT continues an alternative group with the following key.
+#define COOKING_INGREDIENT_ANY_EGG        0x0200
+#define COOKING_INGREDIENT_ANY_MILK       0x0201
+#define COOKING_INGREDIENT_ANY_CHEESE     0x0202
+#define COOKING_INGREDIENT_ANY_MAYONNAISE 0x0203
+#define COOKING_INGREDIENT_ITEM_MASK      0x0FFF
+#define COOKING_INGREDIENT_OR_NEXT        0x8000
+
 // The native evaluation result is copied as twenty bytes. It is not a saved
 // CookingRecipeRecord: only its first eight bytes have identified fields.
 struct CookingRecipeEvaluation
@@ -39,8 +64,8 @@ struct CookingRecipeInventoryMaskEntry
     u16 selected_value;
 };
 
-// Optional ingredients use a one-based ingredient ID. Optional utensils
-// use a bit mask. Both lists end with a zero key.
+// Optional ingredients compare the key directly with the selected item code.
+// Optional utensils use a bit mask. Both lists end with a zero key.
 struct ALIGN(4) CookingRecipeBonusEntry
 {
     u16 key;
@@ -55,7 +80,7 @@ struct CookingRecipeDefinition
     u16 base_stamina;
     i16 base_fatigue;
     u16 utensil_requirements;
-    u16 const * required_ingredients;
+    u16 const * required_ingredients; // Zero-terminated list of item or grade-group keys.
     CookingRecipeBonusEntry const * optional_ingredients;
     CookingRecipeBonusEntry const * optional_utensils;
 };
