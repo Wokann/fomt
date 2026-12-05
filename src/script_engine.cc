@@ -1612,7 +1612,8 @@ int ScriptEngine::OnCall(int id)
     }
     case 0x0E3: { // IsVacationVillaBuilt
         MoneyAccount const & account = engine->save->money_account;
-        engine->stack.Push(account.unk_04_1);
+        // The original script reads the balance milestone for this check.
+        engine->stack.Push(account.balance_exceeded_eight_digits);
         break;
     }
     case 0x0E4: { // AreAllRequiredVillagersAtMaxFriendship

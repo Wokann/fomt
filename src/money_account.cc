@@ -9,8 +9,8 @@ inline T LimitedAmount(T available, T amount)
 MoneyAccount * InitializeMoneyAccount(MoneyAccount * account)
 {
     account->balance = 500;
-    account->unk_04_0 = 0;
-    account->unk_04_1 = 0;
+    account->daily_total_exceeded_five_digits = 0;
+    account->balance_exceeded_eight_digits = 0;
     account->daily_history.count = 0;
     account->seasonal_history.count = 0;
     account->daily_maximum.income = 0;
@@ -31,14 +31,14 @@ void AddMoneyToAccount(MoneyAccount * account, u32 amount)
     u32 old_balance = account->GetBalance();
     account->balance = old_balance + LimitedAmount(1000000000u - old_balance, amount);
     if (account->balance > 99999999)
-        account->unk_04_1 = 1;
+        account->balance_exceeded_eight_digits = 1;
 
     MoneyAccountRecord & daily_record = account->daily_history.Last();
     MoneyAccountRecord & seasonal_record = account->seasonal_history.Last();
     daily_record.income += LimitedAmount(1000000000u - daily_record.income, amount);
     seasonal_record.income += LimitedAmount(1000000000u - seasonal_record.income, amount);
     if (daily_record.income > 99999)
-        account->unk_04_0 = 1;
+        account->daily_total_exceeded_five_digits = 1;
 }
 
 bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount)
@@ -58,7 +58,7 @@ bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount)
     daily_record.expense += LimitedAmount(1000000000u - daily_record.expense, amount);
     seasonal_record.expense += LimitedAmount(1000000000u - seasonal_record.expense, amount);
     if (daily_record.expense > 99999)
-        account->unk_04_0 = 1;
+        account->daily_total_exceeded_five_digits = 1;
     return true;
 }
 

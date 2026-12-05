@@ -4100,7 +4100,9 @@ Rucksack::~Rucksack()
 }
 
 MoneyAccount::MoneyAccount(MoneyAccount const & other)
-    : balance(other.balance), unk_04_0(other.unk_04_0), unk_04_1(other.unk_04_1),
+    : balance(other.balance),
+      daily_total_exceeded_five_digits(other.daily_total_exceeded_five_digits),
+      balance_exceeded_eight_digits(other.balance_exceeded_eight_digits),
       daily_history(other.daily_history), seasonal_history(other.seasonal_history),
       daily_maximum(other.daily_maximum), seasonal_maximum(other.seasonal_maximum)
 {
