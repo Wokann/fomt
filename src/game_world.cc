@@ -10803,10 +10803,10 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
         animation = world.save->farm.farm_house.IsFireplaceLighted() ? 1 : 0;
         break;
     case MAP_MOUNTAIN_COTTAGE:
-        animation = world.save->unk_31;
+        animation = world.save->mountain_cottage_fireplace_lit;
         break;
     case MAP_TOWN_COTTAGE:
-        animation = world.save->unk_32;
+        animation = world.save->town_cottage_fireplace_lit;
         break;
     case MAP_POULTRY_FARM_HOUSE_1F:
     case MAP_BASIL_HOUSE_2F:
@@ -10880,10 +10880,10 @@ void GameSceneWorld::LightFireplaceAtLocation(MaryMapId map)
             save->farm.farm_house.LightFireplace();
         break;
     case MAP_MOUNTAIN_COTTAGE:
-        save->unk_31 = true;
+        save->mountain_cottage_fireplace_lit = true;
         break;
     case MAP_TOWN_COTTAGE:
-        save->unk_32 = true;
+        save->town_cottage_fireplace_lit = true;
         break;
     default:
         return;
@@ -10927,7 +10927,7 @@ EC void RefreshWorldWinterAndFireplaceSprites(GameSceneWorld & world)
     world.winter_and_fireplace_sprites[1] = nullptr;
     switch (static_cast<i32>(world.vfunc_14())) {
     case MAP_SOUTH_SIDE_TOWN:
-        if (world.save->unk_32) {
+        if (world.save->town_cottage_fireplace_lit) {
             world.winter_and_fireplace_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
                 &world, 2, 0x1F, false);
         }
@@ -10943,7 +10943,7 @@ EC void RefreshWorldWinterAndFireplaceSprites(GameSceneWorld & world)
         }
         break;
     case MAP_MOTHERS_HILL_MIDDLE:
-        if (world.save->unk_31) {
+        if (world.save->mountain_cottage_fireplace_lit) {
             world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
                 &world, 2, 0x1F, false);
         }

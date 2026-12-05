@@ -67,7 +67,8 @@ static inline void PutInitialItem(Field<43, 25> & field, int id) {
 GameStateSaveImage::GameStateSaveImage(char const * farm_name, char const * player_name,
     GameDate birthday, char const * dog_name)
     : owns_mountain_cottage(false), owns_town_cottage(false), owns_seaside_cottage(false), obtained_mythic_tool(false), offered_small_fish_at_beach(false),
-      sprite_harvesting_record(0), sprite_animal_care_record(0), sprite_watering_record(0), unk_31(false), unk_32(false),
+      sprite_harvesting_record(0), sprite_animal_care_record(0), sprite_watering_record(0),
+      mountain_cottage_fireplace_lit(false), town_cottage_fireplace_lit(false),
       clock(GameCalendar(1, GameDate(SEASON_SPRING, BoundDayIndex(DAY_30 - 1, DAY_01 - 1) + 1), GameTime(6, 0))),
       farm(farm_name), farmer(player_name, birthday), dog(dog_name), ball_location(MAP_NONE, 0, 0),
       link_record(GenerateGameCubeLinkSaveId()), scripted_npc_control(0), shooting_star_shipping_bonus(0)

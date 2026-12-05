@@ -154,8 +154,8 @@ struct GameStateSaveImage {
     /* bit 13 */ u32 sprite_harvesting_record : 5;
     /* bit 18 */ u16 sprite_animal_care_record : 7;
     /* bit 25 */ u8 sprite_watering_record : 6;
-    /* bit 31 */ bool unk_31 : 1;
-    /* bit 32 */ bool unk_32 : 1;
+    /* bit 31 */ bool mountain_cottage_fireplace_lit : 1;
+    /* bit 32 */ bool town_cottage_fireplace_lit : 1;
     // +0x05..+0x07 are natural word-alignment padding, not saved array
     // elements. Both native initialization and field copying leave them alone.
     /* 0x0008 */ GameStateClock clock;
