@@ -15,7 +15,7 @@ struct MoonViewingEffectState {
     GameSceneGroupSprite sprite;
 
     MoonViewingEffectState(GameObject * world)
-        : sprite(world->vfunc_74(), 0, world, 6, 27) {}
+        : sprite(world->GetMoonViewingArchive(), 0, world, 6, 27) {}
 };
 
 struct NewYearSunriseEffectState {
@@ -41,7 +41,7 @@ struct EventScrollingSprite {
 
     EventScrollingSprite(GameObject * world, u32 animation, i32 x_q16,
         i16 y, i32 speed_q16, u8 width)
-        : sprite(world->vfunc_7C(), animation, world, 6, 29, false),
+        : sprite(world->GetEventScrollingSpriteArchive(), animation, world, 6, 29, false),
           x_q16(x_q16), y(y), speed_q16(speed_q16), width(width),
           draw_on_next_call(true) {}
 };

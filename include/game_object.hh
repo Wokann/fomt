@@ -70,10 +70,10 @@ struct GameObjectBase
     virtual IndexedResourceArchive * vfunc_64() = 0;
     virtual IndexedResourceArchive * vfunc_68() = 0; // actor-animation archive
     virtual IndexedResourceArchive * vfunc_6C() = 0;
-    virtual IndexedResourceArchive * vfunc_70() = 0;
-    virtual IndexedResourceArchive * vfunc_74() = 0;
-    virtual IndexedResourceArchive * vfunc_78() = 0;
-    virtual IndexedResourceArchive * vfunc_7C() = 0;
+    virtual IndexedResourceArchive * GetNewYearSunriseArchive() = 0;
+    virtual IndexedResourceArchive * GetMoonViewingArchive() = 0;
+    virtual IndexedResourceArchive * GetEventStarSparkleArchive() = 0;
+    virtual IndexedResourceArchive * GetEventScrollingSpriteArchive() = 0;
     virtual void StartShipmentBoxDepositAnimation() = 0;
     virtual void PrepareClockMenuTransition() = 0;
     virtual void RestoreAfterClockMenu() = 0;

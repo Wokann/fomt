@@ -19,10 +19,10 @@ GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
       snow_archive(gWorldSnowSpriteArchive),
       rain_archive(gWorldRainSpriteArchive),
       unk_F00(gWorldMapSpriteArchive),
-      unk_F30(gNewYearSunriseSpriteArchive),
-      unk_F60(gMoonViewingSpriteArchive),
-      unk_F90(gEventStarSparkleSpriteArchive),
-      unk_FC0(gEventScrollingSpriteArchive),
+      new_year_sunrise_archive(gNewYearSunriseSpriteArchive),
+      moon_viewing_archive(gMoonViewingSpriteArchive),
+      event_star_sparkle_archive(gEventStarSparkleSpriteArchive),
+      event_scrolling_sprite_archive(gEventScrollingSpriteArchive),
       unk_FF0(gWorldBeachHouseSpriteArchive)
 {
     std::fill(entities, EntitiesEnd(), static_cast<AEntity *>(nullptr));

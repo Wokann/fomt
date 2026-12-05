@@ -121,10 +121,10 @@ struct GameSceneWorldData {
     IndexedResourceArchive snow_archive;
     IndexedResourceArchive rain_archive;
     IndexedResourceArchive unk_F00;
-    IndexedResourceArchive unk_F30;
-    IndexedResourceArchive unk_F60;
-    IndexedResourceArchive unk_F90;
-    IndexedResourceArchive unk_FC0;
+    IndexedResourceArchive new_year_sunrise_archive;
+    IndexedResourceArchive moon_viewing_archive;
+    IndexedResourceArchive event_star_sparkle_archive;
+    IndexedResourceArchive event_scrolling_sprite_archive;
     IndexedResourceArchive unk_FF0;
     SmartPtr<EntityAuxiliarySprites> entity_auxiliary_sprites;
     SmartPtr<WorldSpriteEffects> sprite_effects;

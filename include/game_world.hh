@@ -124,10 +124,10 @@ struct GameSceneWorld : GameObject {
     virtual IndexedResourceArchive * vfunc_64() asm("func_0801FC60");
     virtual IndexedResourceArchive * vfunc_68() asm("GetWorldActorAnimationArchive");
     virtual IndexedResourceArchive * vfunc_6C() asm("func_0801FC3C");
-    virtual IndexedResourceArchive * vfunc_70() asm("func_0801FC0C");
-    virtual IndexedResourceArchive * vfunc_74() asm("func_0801FC00");
-    virtual IndexedResourceArchive * vfunc_78() asm("func_0801FBF4");
-    virtual IndexedResourceArchive * vfunc_7C() asm("func_0801FBE8");
+    virtual IndexedResourceArchive * GetNewYearSunriseArchive();
+    virtual IndexedResourceArchive * GetMoonViewingArchive();
+    virtual IndexedResourceArchive * GetEventStarSparkleArchive();
+    virtual IndexedResourceArchive * GetEventScrollingSpriteArchive();
     virtual void StartShipmentBoxDepositAnimation() asm("func_0801DD78");
     virtual void PrepareClockMenuTransition() asm("func_0801DD18");
     virtual void RestoreAfterClockMenu() asm("func_0801DD24");

@@ -16,28 +16,28 @@ EC IndexedResourceArchive * func_0801FBDC(GameSceneWorld & world)
     return &world.data.unk_FF0;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_7C()
+IndexedResourceArchive * GameSceneWorld::GetEventScrollingSpriteArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_FC0;
+    return &world.data.event_scrolling_sprite_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_78()
+IndexedResourceArchive * GameSceneWorld::GetEventStarSparkleArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_F90;
+    return &world.data.event_star_sparkle_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_74()
+IndexedResourceArchive * GameSceneWorld::GetMoonViewingArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_F60;
+    return &world.data.moon_viewing_archive;
 }
 
-IndexedResourceArchive * GameSceneWorld::vfunc_70()
+IndexedResourceArchive * GameSceneWorld::GetNewYearSunriseArchive()
 {
     GameSceneWorld & world = *this;
-    return &world.data.unk_F30;
+    return &world.data.new_year_sunrise_archive;
 }
 
 EC IndexedResourceArchive * GetWorldMapSpriteArchive(GameSceneWorld & world)

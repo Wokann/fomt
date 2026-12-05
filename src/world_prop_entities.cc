@@ -808,7 +808,7 @@ asm_unified(
 );
 
 inline NewYearSunriseEffectState::NewYearSunriseEffectState(GameObject * world)
-    : sprite(world->vfunc_70(), 0, world, 6, 27),
+    : sprite(world->GetNewYearSunriseArchive(), 0, world, 6, 27),
       y_q16(288 << 16), active(0), unk_51(0)
 {
 }
@@ -1432,15 +1432,15 @@ inline EntityStarSparkles::EntityStarSparkles(GameObject * world) : count(0)
     for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
         switch (index) {
         case 0:
-            Push(GameSceneIndexedSprite(world->vfunc_78(), 2, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 2, world, 4, 28, false));
             break;
         case 1:
         case 2:
-            Push(GameSceneIndexedSprite(world->vfunc_78(), 1, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 1, world, 4, 28, false));
             break;
         case 3:
         case 4:
-            Push(GameSceneIndexedSprite(world->vfunc_78(), 0, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 0, world, 4, 28, false));
             break;
         }
         complete[index] = false;

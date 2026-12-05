@@ -1294,24 +1294,24 @@ extern "C" IndexedResourceArchive * func_080AD9DC(FarmingTutorialWorld * world)
     return &world->data.unk_FF0;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_7C()
+IndexedResourceArchive * FarmingTutorialWorld::GetEventScrollingSpriteArchive()
 {
-    return &data.unk_FC0;
+    return &data.event_scrolling_sprite_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_78()
+IndexedResourceArchive * FarmingTutorialWorld::GetEventStarSparkleArchive()
 {
-    return &data.unk_F90;
+    return &data.event_star_sparkle_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_74()
+IndexedResourceArchive * FarmingTutorialWorld::GetMoonViewingArchive()
 {
-    return &data.unk_F60;
+    return &data.moon_viewing_archive;
 }
 
-IndexedResourceArchive * FarmingTutorialWorld::vfunc_70()
+IndexedResourceArchive * FarmingTutorialWorld::GetNewYearSunriseArchive()
 {
-    return &data.unk_F30;
+    return &data.new_year_sunrise_archive;
 }
 
 extern "C" IndexedResourceArchive * func_080ADA18(FarmingTutorialWorld * world)
