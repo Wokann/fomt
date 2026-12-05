@@ -92,8 +92,6 @@ struct FarmStatusScreenCore : ScrollMenu {
     u32 selected_page;
 };
 
-// The native constructors still draw into these unclassified RAM arenas.
-// Their extents come from allocation bounds, not invented ROM padding.
 struct FarmStatusOverviewPage : ScrollMenuPage {
     FarmStatusOverviewPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual inline u32 Draw()
@@ -101,7 +99,19 @@ struct FarmStatusOverviewPage : ScrollMenuPage {
         ScrollMenuPage::Draw();
         return 1;
     }
-    u8 unk_5B8[0x1B6C - 0x5B8];
+    NewGameTextTileBuffer<2> bird_count_label;
+    NewGameTextTileBuffer<2> head_count_label;
+    NewGameTextTileBuffer<2> animal_count_label;
+    NewGameTextTileBuffer<2> sheet_count_label;
+    NewGameTextTileBuffer<2> piece_count_label;
+    NewGameTextTileBuffer<2> lumber_count_label;
+    NewGameTextTileBuffer<2> gold_unit;
+    NewGameTextTileBuffer<12> farmer_name;
+    NewGameTextTileBuffer<12> spouse_name;
+    NewGameTextTileBuffer<12> child_name;
+    u8 unk_1260[0x1564 - 0x1260];
+    NewGameTextTileBuffer<12> dog_name;
+    NewGameTextTileBuffer<12> horse_name;
 };
 
 struct FarmStatusAnimalPage : ScrollMenuPage {

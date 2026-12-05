@@ -76,19 +76,19 @@ struct FestivalSelectionRecords {
     u32 storage[Capacity * sizeof(T) / sizeof(u32)];
 };
 
-// These two counted arrays have verified strides and lifetime bounds. Their
-// fields remain unnamed until the native selection code is further decoded.
-struct FestivalSelectionRow16 {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
+// Portrait rows are positioned in scroll-space pixels and submitted as OBJ.
+struct FestivalSelectionPortraitRow {
+    i16 y;
+    i32 x;
+    u8 const * tiles;
+    u16 const * palette;
 };
 
-struct FestivalSelectionRow12 {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
+// Names upload their tiles to BG VRAM when their row is in range.
+struct FestivalSelectionNameRow {
+    i16 y;
+    u32 const * tiles;
+    void * destination;
 };
 
 struct FestivalSelectionSprite {
@@ -171,8 +171,8 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     NewGameTextTileBuffer<6> winter_label;
 #endif
     NewGameTextTileBuffer<12> name_tiles[16];
-    FestivalSelectionRecords<FestivalSelectionRow16, 16> rows_3EA0;
-    FestivalSelectionRecords<FestivalSelectionRow12, 16> rows_3FA4;
+    FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> portrait_rows;
+    FestivalSelectionRecords<FestivalSelectionNameRow, 16> name_rows;
     u32 unk_4068_count;
     u32 unk_406C[16];
     u32 unk_40AC;
