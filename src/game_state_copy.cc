@@ -4093,7 +4093,7 @@ Farmer::Farmer(Farmer const & other)
       unk_4C_0F(other.unk_4C_0F),
       unk_50_0D(other.unk_50_0D),
       held_item(other.held_item),
-      unk_5C(other.unk_5C),
+      held_tool(other.held_tool),
       rucksack(other.rucksack)
 {
 }

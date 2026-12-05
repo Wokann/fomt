@@ -19,7 +19,7 @@ void operator delete(void *);
 RucksackMenuCore::RucksackMenuCore(GameStateSaveImage * image)
     : GameSceneMenuSelectionCore(image)
 {
-    held_tool = &save->farmer.unk_5C;
+    held_tool = &save->farmer.held_tool;
     held_item = &save->farmer.held_item;
     rucksack = &save->farmer.rucksack;
     phase = 0;

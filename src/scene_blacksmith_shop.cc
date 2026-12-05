@@ -683,9 +683,9 @@ bool BlacksmithShopSceneCore::IsToolUnowned(u32 tool_id) const
     else if (save->farmer.rucksack.GetFirstSlotWithTool(tool_id) != (u32)-1)
         unowned = false;
 
-    if (!save->farmer.unk_5C.IsEmpty())
+    if (!save->farmer.held_tool.IsEmpty())
     {
-        if (save->farmer.unk_5C.GetTool().GetId() == tool_id)
+        if (save->farmer.held_tool.GetTool().GetId() == tool_id)
             unowned = false;
     }
 

@@ -17,7 +17,7 @@ asm_unified(
 ToolChestSceneCore::ToolChestSceneCore(GameStateSaveImage * image)
     : GameSceneMenuSelectionCore(image)
 {
-    held_tool = &save->farmer.unk_5C;
+    held_tool = &save->farmer.held_tool;
     rucksack = &save->farmer.rucksack;
     tool_chest = &save->farm.farm_house.tool_chest;
     phase = 0;

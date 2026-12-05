@@ -308,7 +308,7 @@ EC void SetFarmerLocation(Farmer & self, ActorLocation const & location)
     self.location = location;
 }
 
-EC unsigned int func_0800EB3C(Farmer & self)
+EC unsigned int CycleFarmerItemBackward(Farmer & self)
 {
     if (self.rucksack.HasNoItems())
         return 0;
@@ -343,10 +343,8 @@ EC unsigned int func_0800EB3C(Farmer & self)
     return num_cycles;
 }
 
-EC unsigned int func_0800EBC4(Farmer & self)
+EC unsigned int CycleFarmerItemForward(Farmer & self)
 {
-    /* same as previous func but in reverse order (CycleItemFront rather than CycleItemBack) */
-
     if (self.rucksack.HasNoItems())
         return 0;
 
@@ -380,7 +378,7 @@ EC unsigned int func_0800EBC4(Farmer & self)
     return num_cycles;
 }
 
-EC unsigned int func_0800EC4C(Farmer & self)
+EC unsigned int CycleFarmerToolBackward(Farmer & self)
 {
     if (self.rucksack.HasNoTools())
         return 0;
@@ -389,14 +387,14 @@ EC unsigned int func_0800EC4C(Farmer & self)
 
     do
     {
-        self.unk_5C = self.rucksack.CycleToolBack(self.unk_5C);
+        self.held_tool = self.rucksack.CycleToolBack(self.held_tool);
         num_cycles++;
-    } while (self.unk_5C.IsEmpty());
+    } while (self.held_tool.IsEmpty());
 
     return num_cycles;
 }
 
-EC unsigned int func_0800ECB0(Farmer & self)
+EC unsigned int CycleFarmerToolForward(Farmer & self)
 {
     if (self.rucksack.HasNoTools())
         return 0;
@@ -405,9 +403,9 @@ EC unsigned int func_0800ECB0(Farmer & self)
 
     do
     {
-        self.unk_5C = self.rucksack.CycleToolFront(self.unk_5C);
+        self.held_tool = self.rucksack.CycleToolFront(self.held_tool);
         num_cycles++;
-    } while (self.unk_5C.IsEmpty());
+    } while (self.held_tool.IsEmpty());
 
     return num_cycles;
 }
@@ -449,7 +447,7 @@ void Farmer::RecordPedometerStep()
     if (step_count < Farmer::MAX_COUNT_STEPS)
     {
         bool has_pedometer =
-            (!unk_5C.IsEmpty() && unk_5C.GetTool().GetId() == ITEM_TOOL_PEDOMETER) || rucksack.GetFirstSlotWithTool(ITEM_TOOL_PEDOMETER) != -1;
+            (!held_tool.IsEmpty() && held_tool.GetTool().GetId() == ITEM_TOOL_PEDOMETER) || rucksack.GetFirstSlotWithTool(ITEM_TOOL_PEDOMETER) != -1;
 
         if (has_pedometer)
         {

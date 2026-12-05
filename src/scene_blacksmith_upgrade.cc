@@ -13,7 +13,7 @@ asm_unified(
 BlacksmithShopResultSceneCore::BlacksmithShopResultSceneCore(
     SceneTransitionOwner next, GameStateSaveImage * image, u8 purchased)
     : GameSceneMenuSelectionCore(image)
-    , held_tool(&save->farmer.unk_5C)
+    , held_tool(&save->farmer.held_tool)
     , held_item(&save->farmer.held_item)
     , rucksack(&save->farmer.rucksack)
     , phase(0)

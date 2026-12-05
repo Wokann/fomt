@@ -8241,7 +8241,7 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
     NpcCollection const & npcs = image->npcs;
     if (npcs.IsMarried() || npcs.GetPartnerCharacterId() != 0)
         return false;
-    ToolStack const & held = image->farmer.unk_5C;
+    ToolStack const & held = image->farmer.held_tool;
     bool owns_feather = (!held.IsEmpty() && held.GetTool().GetId() == ITEM_TOOL_BLUE_FEATHER)
         || image->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BLUE_FEATHER) != u32(-1)
         || image->farm.farm_house.tool_chest.GetFirstSlotWith(ITEM_TOOL_BLUE_FEATHER) != u32(-1);

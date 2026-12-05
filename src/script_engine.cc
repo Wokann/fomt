@@ -3802,7 +3802,7 @@ asm_unified(
     "    bl .LscriptCall_5C96\n"
     ".LscriptCall_1F5C:\n"
     "    adds r0, r7, #0\n"
-    "    bl func_0800EC4C\n"
+    "    bl CycleFarmerToolBackward\n"
     "    movs r1, #0xd4\n"
     "    lsls r1, r1, #2\n"
     "    adds r0, r5, r1\n"
@@ -15664,7 +15664,7 @@ extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id);
 bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
 {
     ToolStack & stack =
-        engine->save->farmer.unk_5C;
+        engine->save->farmer.held_tool;
 
     if (stack.IsEmpty())
         return true;
@@ -15745,7 +15745,7 @@ EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
 
 EC bool HasScriptTool(ScriptEngine * engine, u32 tool_id)
 {
-    ToolStack const & stack = engine->save->farmer.unk_5C;
+    ToolStack const & stack = engine->save->farmer.held_tool;
     if (!stack.IsEmpty()) {
         Tool tool = stack.GetTool();
         bool matches = tool.GetId() == tool_id;

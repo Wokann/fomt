@@ -73,7 +73,7 @@ struct Farmer
     u32 unk_4C_0F : 30;
     u32 unk_50_0D : 3;
     HeldItem held_item;
-    ToolStack unk_5C; /* held tool? */
+    ToolStack held_tool;
     Rucksack rucksack;
 };
 
@@ -102,10 +102,10 @@ EC void MarkFarmerMysticBerryObtained(Farmer & self);
 EC void AddFarmerPowerBerry(Farmer & self);
 EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx);
 EC void SetFarmerLocation(Farmer & self, ActorLocation const & location);
-EC unsigned int func_0800EB3C(Farmer & self);
-EC unsigned int func_0800EBC4(Farmer & self);
-EC unsigned int func_0800EC4C(Farmer & self);
-EC unsigned int func_0800ECB0(Farmer & self);
+EC unsigned int CycleFarmerItemBackward(Farmer & self);
+EC unsigned int CycleFarmerItemForward(Farmer & self);
+EC unsigned int CycleFarmerToolBackward(Farmer & self);
+EC unsigned int CycleFarmerToolForward(Farmer & self);
 EC void func_0800ED3C(Farmer & self, unsigned int arg_1);
 EC void func_0800ED54(Farmer & self, int arg_1);
 EC bool func_0800EE2C(Farmer & self);

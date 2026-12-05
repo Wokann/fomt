@@ -1908,9 +1908,9 @@ void PlayerActor::CycleRucksackWhileHolding(bool front)
 {
     u32 cycles;
     if (!front)
-        cycles = func_0800EB3C(*farmer);
+        cycles = CycleFarmerItemBackward(*farmer);
     else
-        cycles = func_0800EBC4(*farmer);
+        cycles = CycleFarmerItemForward(*farmer);
     if (cycles != 0) {
         action_state = 0x13;
         HideHeldGraphic();
@@ -1922,9 +1922,9 @@ void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
 {
     u32 cycles;
     if (!front)
-        cycles = func_0800EB3C(*farmer);
+        cycles = CycleFarmerItemBackward(*farmer);
     else
-        cycles = func_0800EBC4(*farmer);
+        cycles = CycleFarmerItemForward(*farmer);
     if (cycles != 0) {
         RefreshHeldItemGraphic();
         action_state = 0x14;
@@ -1953,7 +1953,7 @@ void PlayerActor::StoreHeldItemInRucksack()
 
 bool PlayerActor::IsSelectedToolCursed() const
 {
-    ToolStack const & selected = farmer->unk_5C;
+    ToolStack const & selected = farmer->held_tool;
     if (!selected.IsEmpty()) {
         Tool tool = farmer->GetUpgradedTool(selected.GetTool());
         switch (tool.GetId()) {
@@ -1977,9 +1977,9 @@ void PlayerActor::CycleSelectedTool(bool front)
     } else {
         u32 cycles;
         if (!front)
-            cycles = func_0800EC4C(*farmer);
+            cycles = CycleFarmerToolBackward(*farmer);
         else
-            cycles = func_0800ECB0(*farmer);
+            cycles = CycleFarmerToolForward(*farmer);
         if (cycles != 0) {
             action_state = 0x15;
             unk_3D = 20;
@@ -10310,7 +10310,7 @@ void PlayerActor::ShowSelectedToolGraphic()
     if (controller != 0)
     {
         Farmer const * source = farmer;
-        u16 icon_index = source->GetUpgradedTool(source->unk_5C.GetTool()).GetIconId();
+        u16 icon_index = source->GetUpgradedTool(source->held_tool.GetTool()).GetIconId();
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->vfunc_64(), icon_index);
     }
@@ -10725,7 +10725,7 @@ asm_unified(
 u32 PlayerActor::GetMaxWateringCanCapacity() const
 {
     u32 max_tier = 0;
-    ToolStack const & held = save_image->farmer.unk_5C;
+    ToolStack const & held = save_image->farmer.held_tool;
     if (!held.IsEmpty()) {
         Tool tool = save_image->farmer.GetUpgradedTool(held.GetTool());
         max_tier = AccumulateMaxWateringCanTier(0, tool);
@@ -12222,7 +12222,7 @@ void PlayerActor::BeginToolUse()
     ShowSelectedToolGraphic();
     FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
     Farmer & owner = *farmer;
-    Tool tool = owner.GetUpgradedTool(owner.unk_5C.GetTool());
+    Tool tool = owner.GetUpgradedTool(owner.held_tool.GetTool());
     if (tool.GetId() == ITEM_TOOL_TELEPORT_STONE)
         ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
     else
@@ -12250,11 +12250,11 @@ void PlayerActor::InitializeToolCharge()
 {
     tool_charge_level = 0;
     tool_charge_frames = 0;
-    if (farmer->unk_5C.IsEmpty()) {
+    if (farmer->held_tool.IsEmpty()) {
         tool_action_kind = PLAYER_TOOL_ACTION_NONE;
         return;
     }
-    switch (farmer->GetUpgradedTool(farmer->unk_5C.GetTool()).GetId()) {
+    switch (farmer->GetUpgradedTool(farmer->held_tool.GetTool()).GetId()) {
     case ITEM_TOOL_SICKLE_IRON:
     case ITEM_TOOL_SICKLE_COPPER:
     case ITEM_TOOL_SICKLE_SILVER:
@@ -12397,7 +12397,7 @@ void PlayerActor::InitializeToolCharge()
         tool_action_kind = PLAYER_TOOL_ACTION_NONE;
         break;
     }
-    switch (farmer->GetUpgradedTool(farmer->unk_5C.GetTool()).GetId()) {
+    switch (farmer->GetUpgradedTool(farmer->held_tool.GetTool()).GetId()) {
     case ITEM_TOOL_SICKLE_IRON:
     case ITEM_TOOL_HOE_IRON:
     case ITEM_TOOL_AXE_IRON:
