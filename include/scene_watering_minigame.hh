@@ -131,7 +131,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameArchiveOwner archive_53C;
     WateringMinigameArchiveOwner archive_540;
     HardwareBlendOwner blend;
-    u8 unk_548[8];
+    HardwareSpriteOamRecord timer_oam;
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     WateringMinigameHandleOwner sprite_550_handle;
     WateringMinigameParametersOwner sprite_550_parameters;
@@ -160,7 +160,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     WateringMinigameHandleOwner sprite_750_handle;
     WateringMinigameParametersOwner sprite_750_parameters;
     IndexedResourceGroupResult sprite_750_group;
-    u8 unk_778[0x20];
+    HardwareSpriteOamRecord result_oam[4];
     WateringMinigameHandleOwner sprite_798_handle;
     WateringMinigameParametersOwner sprite_798_parameters;
     IndexedResourceGroupResult sprite_798_group;
