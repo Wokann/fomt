@@ -104,7 +104,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HarvestingMinigameArchiveOwner archive_438;
     HardwareBlendOwner blend;
     HardwareSpriteOamEntry timer_sprite;
-    u8 unk_448[0x18];
+    HardwareSpriteOamEntry result_sprites[3];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     HarvestingMinigameHandleOwner sprite_460_handle;
     HarvestingMinigameParametersOwner sprite_460_parameters;

@@ -84,7 +84,7 @@ inline FrisbeeTextVariables::FrisbeeTextVariables() : article_id(0) {}
 inline FrisbeePaletteSlot::FrisbeePaletteSlot() : ObjPaletteCollectionEntry(false) {}
 
 inline FrisbeeSpriteState::FrisbeeSpriteState(IndexedResourceProvider * provider, u32 index)
-    : resource(provider, index, 0x100), unk_34(0) {}
+    : resource(provider, index, 0x100), visible(0) {}
 
 inline FrisbeeSpriteTiles::FrisbeeSpriteTiles() : tiles(4), palette(false) {}
 
@@ -132,7 +132,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     distance_flash_timer = 0;
     unk_2325 = 0;
     daily_throw_count = save->dog.frisbee_throws_today;
-    unk_2321 = 0;
+    pause_flags = 0;
     unk_232C = 2;
 }
 

@@ -57,14 +57,12 @@ struct FrisbeeTextVariables : ScriptTextVariableStore {
     u16 article_id;
 };
 
-// Eleven sprite records have a 0x38-byte stride. The word at +0x30 is not
-// initialized by the constructor; its meaning is still unknown.
 struct FrisbeeSpriteState {
     inline FrisbeeSpriteState(IndexedResourceProvider * provider, u32 index);
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u32 unk_30;
-    u8 unk_34;
+    IndexedResourceUpdateResult animation_update;
+    u8 visible;
 };
 
 struct FrisbeeSpriteTiles {
@@ -157,9 +155,25 @@ struct FrisbeeCore : HardwareContext {
     u32 unk_2260;
     i16 dog_gauge_limit;
     i16 dog_affection;
-    u8 unk_2268[0x2270 - 0x2268];
+    // Positions use 16.16 fixed point; course_scroll_x is in whole pixels.
+    i32 dog_x;
+    i32 dog_y;
     i32 throw_distance;
-    u8 unk_2274[0x22C4 - 0x2274];
+    i32 dog_target_speed;
+    i32 unk_2278;
+    i32 dog_speed;
+    u8 unk_2280[0x228C - 0x2280];
+    u16 reward_icon_rise;
+    u8 unk_228E[0x2294 - 0x228E];
+    i32 disc_x;
+    i32 disc_y;
+    i32 disc_flight_progress;
+    i32 disc_flight_distance;
+    i32 disc_progress_step;
+    i32 disc_progress_decay;
+    u8 unk_22AC[0x22C0 - 0x22AC];
+    i16 disc_phase;
+    i16 unk_22C2;
     i16 best_distance;
     i16 last_distance;
     i16 first_throw_distance;
@@ -167,21 +181,28 @@ struct FrisbeeCore : HardwareContext {
     u8 visible_distance_flags;
     u8 distance_flash_mask;
     u8 distance_flash_timer;
-    u8 unk_22CF[0x22D8 - 0x22CF];
+    u8 unk_22CF;
+    i32 power_gauge_velocity;
+    i32 power_gauge_acceleration;
     i16 power_gauge_cursor_y;
-    u8 unk_22DA[2];
+    i16 previous_power_gauge_cursor_y;
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD[3];
+    u8 unk_22DD;
+    i16 power_gauge_sweep_count;
     FrisbeeContestMarker contest_markers[16];
-    u8 unk_2320;
-    u8 unk_2321;
-    u8 unk_2322[2];
+    u8 throw_animation_groups;
+    u8 pause_flags;
+    i16 countdown_frames;
     bool contest;
     u8 unk_2325;
     u8 daily_throw_count;
-    u8 unk_2327[5];
+    u8 unk_2327;
+    i16 round_phase;
+    u8 unk_232A[2];
     u16 unk_232C;
-    u8 unk_232E[6];
+    u8 unk_232E[2];
+    u16 course_scroll_x;
+    u8 unk_2332[2];
     u32 interface_sprite_tile_offsets[27];
     FrisbeeTextVariables text_variables;
 };
