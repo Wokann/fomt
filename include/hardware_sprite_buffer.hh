@@ -79,7 +79,7 @@ struct HardwareSpriteBufferParameters {
 struct HardwareSpriteDimensions {
     u8 width;
     u8 height;
-} PACKED;
+} PACKED ALIGN(2);
 
 
 EXTERN_C
