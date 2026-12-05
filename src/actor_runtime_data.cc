@@ -1,8 +1,10 @@
 #include "actor_runtime_data.hh"
 
 WildDogRuntimeData::WildDogRuntimeData()
-    : Actor(ActorLocation(Location(MAP_NONE, 0, 0), 0)), attack_stamina(100), behavior_state(WILD_DOG_STATE_INACTIVE)
+    : Actor(ActorLocation(Location(MAP_NONE, 0, 0), 0))
 {
+    attack_stamina = 100;
+    behavior_state = WILD_DOG_STATE_INACTIVE;
 }
 
 extern "C" unsigned int GetWildDogAttackStamina(WildDogRuntimeData const & self)

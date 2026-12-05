@@ -65,7 +65,7 @@ struct Dog : public Pet
         AnimalReactionPayload reaction;
     } state_data;
     /* +2C */ u32 frisbee_record : 10;
-    /* +2D */ u32 unk_2D_2 : 3;
+    /* +2D */ u32 frisbee_throws_today : 3;
     /* +2D */ u32 frisbee_gauge_limit : 8;
 };
 

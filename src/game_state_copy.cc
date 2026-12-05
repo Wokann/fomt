@@ -4056,7 +4056,7 @@ Dog & Dog::operator=(Dog const & other)
     state = other.state;
     state_data = other.state_data;
     frisbee_record = other.frisbee_record;
-    unk_2D_2 = other.unk_2D_2;
+    frisbee_throws_today = other.frisbee_throws_today;
     frisbee_gauge_limit = other.frisbee_gauge_limit;
     return *this;
 }

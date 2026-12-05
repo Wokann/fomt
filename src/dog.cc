@@ -5,7 +5,7 @@ Dog::Dog(char const * name)
 {
     state = STATE_MOVEMENT;
     frisbee_record = 0;
-    unk_2D_2 = 0;
+    frisbee_throws_today = 0;
     frisbee_gauge_limit = 10;
     state_data.movement.frames_remaining = 0;
     state_data.movement.behavior = 0;
@@ -16,7 +16,7 @@ Dog::Dog()
 {
     state = STATE_MOVEMENT;
     frisbee_record = 0;
-    unk_2D_2 = 0;
+    frisbee_throws_today = 0;
     frisbee_gauge_limit = 0;
     state_data.movement.frames_remaining = 0;
     state_data.movement.behavior = 0;
@@ -71,6 +71,6 @@ void Dog::SetAttackState(DogAttackState const * param)
 
 void Dog::DayUpdate()
 {
-    Pet::DayUpdate(unk_2D_2 != 0);
-    unk_2D_2 = 0;
+    Pet::DayUpdate(frisbee_throws_today != 0);
+    frisbee_throws_today = 0;
 }

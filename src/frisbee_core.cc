@@ -131,7 +131,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     distance_flash_mask = 0;
     distance_flash_timer = 0;
     unk_2325 = 0;
-    daily_throw_count = save->dog.unk_2D_2;
+    daily_throw_count = save->dog.frisbee_throws_today;
     unk_2321 = 0;
     unk_232C = 2;
 }

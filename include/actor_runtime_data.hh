@@ -57,7 +57,11 @@ struct WildDogRuntimeData : Actor
 {
     WildDogRuntimeData();
 
-    u32 attack_stamina : 7;
+    // Save-image copying retains the entire storage word.
+    union {
+        u32 attack_stamina_storage;
+        u32 attack_stamina : 7;
+    };
     u32 behavior_state;
     union {
         u32 behavior_payload_word;
