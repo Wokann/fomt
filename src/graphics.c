@@ -2478,41 +2478,41 @@ const struct
 };
 #undef LAKE_MINE_ENTRANCE_WATER_ANIMATION_FRAMES_FRAME_FILES
 
-const u8 gUnk_FarmHouseVisualResource_004[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_00.4bpp.lz");
+const u8 gRoseSquareContestReceptionTilesLz[] = INCBIN_U8("graphics/maps/rose_square/contest_reception_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_005[] = INCBIN_U16("graphics/maps/farmhouse/palette_00_buffer_0.gbapal");
+const u16 gRoseSquareContestReceptionPalette0[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_000[] = INCBIN_U16("graphics/maps/farmhouse/patch_00_buffer_0.map");
+const u16 gRoseSquareContestReceptionTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_001[] = INCBIN_U16("graphics/maps/farmhouse/patch_00_buffer_1.map");
+const u16 gRoseSquareContestReceptionTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_layer_1.map");
 
-const u8 gUnk_FarmHouseVisualResource_010[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_01.4bpp.lz");
+const u8 gRoseSquareCookingFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/cooking_festival_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_011[] = INCBIN_U16("graphics/maps/farmhouse/palette_01_buffer_0.gbapal");
+const u16 gRoseSquareCookingFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/cooking_festival_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_006[] = INCBIN_U16("graphics/maps/farmhouse/patch_01_buffer_0.map");
+const u16 gRoseSquareCookingFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/cooking_festival_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_007[] ALIGN(4) = INCBIN_U16("graphics/maps/farmhouse/patch_01_buffer_1.map");
+const u16 gRoseSquareCookingFestivalTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/cooking_festival_layer_1.map");
 
-const u16 gUnk_FarmHouseVisualResource_012[] ALIGN(4) = INCBIN_U16("graphics/maps/farmhouse/palette_01_buffer_1.gbapal");
+const u16 gRoseSquareCookingFestivalPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/cooking_festival_palette_1.gbapal");
 
-const u8 gUnk_FarmHouseVisualResource_034[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_05.4bpp.lz");
+const u8 gRoseSquareRiceCakeFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/rice_cake_festival_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_035[] = INCBIN_U16("graphics/maps/farmhouse/palette_05_buffer_0.gbapal");
+const u16 gRoseSquareRiceCakeFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_030[] = INCBIN_U16("graphics/maps/farmhouse/patch_05_buffer_0.map");
+const u16 gRoseSquareRiceCakeFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_031[] = INCBIN_U16("graphics/maps/farmhouse/patch_05_buffer_1.map");
+const u16 gRoseSquareRiceCakeFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_layer_1.map");
 
-const u16 gUnk_FarmHouseVisualResource_036[] = INCBIN_U16("graphics/maps/farmhouse/palette_05_buffer_1.gbapal");
+const u16 gRoseSquareRiceCakeFestivalPalette1[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_palette_1.gbapal");
 
-const u8 gUnk_FarmHouseVisualResource_041[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_06.4bpp.lz");
+const u8 gRoseSquareHarvestFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/harvest_festival_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_042[] = INCBIN_U16("graphics/maps/farmhouse/palette_06_buffer_0.gbapal");
+const u16 gRoseSquareHarvestFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_037[] = INCBIN_U16("graphics/maps/farmhouse/patch_06_buffer_0.map");
+const u16 gRoseSquareHarvestFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_038[] = INCBIN_U16("graphics/maps/farmhouse/patch_06_buffer_1.map");
+const u16 gRoseSquareHarvestFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_layer_1.map");
 
 #define UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_001_FRAME_FILES \
     "graphics/maps/farm/tile_patch_animation_001_frame_00.4bpp", \
@@ -2544,31 +2544,31 @@ const struct
 };
 #undef UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_000_FRAME_FILES
 
-const u8 gUnk_FarmHouseVisualResource_022[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_03.4bpp.lz");
+const u8 gRoseSquareChickenFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/chicken_festival_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_023[] = INCBIN_U16("graphics/maps/farmhouse/palette_03_buffer_0.gbapal");
+const u16 gRoseSquareChickenFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_018[] = INCBIN_U16("graphics/maps/farmhouse/patch_03_buffer_0.map");
+const u16 gRoseSquareChickenFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_019[] = INCBIN_U16("graphics/maps/farmhouse/patch_03_buffer_1.map");
+const u16 gRoseSquareChickenFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_layer_1.map");
 
-const u8 gUnk_FarmHouseVisualResource_028[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_04.4bpp.lz");
+const u8 gRoseSquareHorseRaceTilesLz[] = INCBIN_U8("graphics/maps/rose_square/horse_race_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_029[] = INCBIN_U16("graphics/maps/farmhouse/palette_04_buffer_0.gbapal");
+const u16 gRoseSquareHorseRacePalette0[] = INCBIN_U16("graphics/maps/rose_square/horse_race_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_024[] = INCBIN_U16("graphics/maps/farmhouse/patch_04_buffer_0.map");
+const u16 gRoseSquareHorseRaceTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/horse_race_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_025[] = INCBIN_U16("graphics/maps/farmhouse/patch_04_buffer_1.map");
+const u16 gRoseSquareHorseRaceTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/horse_race_layer_1.map");
 
-const u8 gUnk_FarmHouseVisualResource_015[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_fixture_tiles_02.4bpp.lz");
+const u8 gRoseSquareNewYearsEveNoodlesTilesLz[] = INCBIN_U8("graphics/maps/rose_square/new_years_eve_noodles_tiles.4bpp.lz");
 
-const u16 gUnk_FarmHouseVisualResource_016[] = INCBIN_U16("graphics/maps/farmhouse/palette_02_buffer_0.gbapal");
+const u16 gRoseSquareNewYearsEveNoodlesPalette0[] = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_palette_0.gbapal");
 
-const u16 gUnk_FarmHouseVisualResource_013[] = INCBIN_U16("graphics/maps/farmhouse/patch_02_buffer_0.map");
+const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_layer_0.map");
 
-const u16 gUnk_FarmHouseVisualResource_014[] ALIGN(4) = INCBIN_U16("graphics/maps/farmhouse/patch_02_buffer_1.map");
+const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_layer_1.map");
 
-const u16 gUnk_FarmHouseVisualResource_017[] ALIGN(4) = INCBIN_U16("graphics/maps/farmhouse/palette_02_buffer_1.gbapal");
+const u16 gRoseSquareNewYearsEveNoodlesPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_palette_1.gbapal");
 
 #include "graphics/archives/beach_house_sprites/beach_house_sprites.c"
 

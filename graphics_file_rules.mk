@@ -65,12 +65,12 @@ $(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT :
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
 
 # The last BMP row can contain tiles outside the farmhouse fixture.
-FARM_HOUSE_VISUAL_SOURCE_DIR := graphics/maps/farmhouse
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_00.4bpp: GFX_TILE_COUNT := 64
-$(addprefix $(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_,$(addsuffix .4bpp,01 02 05)): GFX_TILE_COUNT := 63
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_03.4bpp: GFX_TILE_COUNT := 159
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_04.4bpp: GFX_TILE_COUNT := 351
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_06.4bpp: GFX_TILE_COUNT := 223
+ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/rose_square
+$(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp: GFX_TILE_COUNT := 64
+$(addprefix $(ROSE_SQUARE_FESTIVAL_DIR)/,$(addsuffix _tiles.4bpp,cooking_festival new_years_eve_noodles rice_cake_festival)): GFX_TILE_COUNT := 63
+$(ROSE_SQUARE_FESTIVAL_DIR)/chicken_festival_tiles.4bpp: GFX_TILE_COUNT := 159
+$(ROSE_SQUARE_FESTIVAL_DIR)/horse_race_tiles.4bpp: GFX_TILE_COUNT := 351
+$(ROSE_SQUARE_FESTIVAL_DIR)/harvest_festival_tiles.4bpp: GFX_TILE_COUNT := 223
 
 MAP_DATA_SOURCE_DIR := graphics/maps
 graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
@@ -214,13 +214,13 @@ $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_0.map.lz: FOMT_LZ_ENCODE
 $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_1.us.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz0 1,10
 $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_tiles.jp.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,10
 $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_1.jp.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 1,2,3,4,5,6,10 --tie=last
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_00.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,4,8 --greedy --tie=exchange
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_01.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,11 --filter=1
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_02.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,10 --filter=1
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_03.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,8,11 --greedy --tie=exchange
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_04.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,6,7,8,9,11,13 --tie=exchange
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_05.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,8
-$(FARM_HOUSE_VISUAL_SOURCE_DIR)/farmhouse_fixture_tiles_06.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,8,12 --greedy --tie=exchange
+$(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,4,8 --greedy --tie=exchange
+$(ROSE_SQUARE_FESTIVAL_DIR)/cooking_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,11 --filter=1
+$(ROSE_SQUARE_FESTIVAL_DIR)/new_years_eve_noodles_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,10 --filter=1
+$(ROSE_SQUARE_FESTIVAL_DIR)/chicken_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,8,11 --greedy --tie=exchange
+$(ROSE_SQUARE_FESTIVAL_DIR)/horse_race_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,6,7,8,9,11,13 --tie=exchange
+$(ROSE_SQUARE_FESTIVAL_DIR)/rice_cake_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,8
+$(ROSE_SQUARE_FESTIVAL_DIR)/harvest_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,8,12 --greedy --tie=exchange
 
 # The intro maps share the main BG2 profile except for frames 06, 07 and 09.
 $(addsuffix .lz,$(wildcard $(INTRO_TILEMAPS_SOURCE_DIR)/frame_0[0123458]_bg2.map)): FOMT_LZ_ENCODE := encode-lz3 1,5,9

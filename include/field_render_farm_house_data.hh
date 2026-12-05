@@ -61,26 +61,30 @@ extern FarmHouseTilePatchAnimationDescriptor const gChurchSideWallTileAnimation;
 extern FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfWinterTileAnimation;
 extern FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation;
 
-// These contiguous records follow gFarmHouseVisualDescriptors in ROM.
+// These animations follow the Rose Square festival visuals in ROM.
 // Native drawing and timer updates address them independently, not through
 // an indexed table. Keep neutral names until their visual roles are known.
 extern FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation0;
 extern FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation1;
 
-// These records start with the exact 0x18-byte tile-patch layout consumed by
-// func_080A5BD8.  Native setup also passes unk_18 to Unpack and derives a VRAM
-// destination from unk_1C.  The remaining resource fields are preserved with
-// deliberately neutral names until their higher-level roles are recovered.
-struct FarmHouseVisualDescriptor
+// The map loader applies the rectangle, unpacks its background tiles, and
+// copies palette banks for the selected background palette buffer.
+struct FestivalMapVisual
 {
     FieldRenderRectDescriptor tile_patch;
-    u8 const * unk_18;
-    u32 unk_1C;
-    u8 const * unk_20[2];
-    u8 unk_28;
-    u8 unk_29;
+    u8 const * tiles_lz;
+    u32 tiles_vram_offset;
+    u16 const * palettes[2];
+    u8 first_palette_bank; // One-based BG palette bank.
+    u8 palette_bank_count;
 };
 
-extern FarmHouseVisualDescriptor const gFarmHouseVisualDescriptors[7];
+extern FestivalMapVisual const gRoseSquareContestReceptionVisual;
+extern FestivalMapVisual const gRoseSquareCookingFestivalVisual;
+extern FestivalMapVisual const gRoseSquareNewYearsEveNoodlesVisual;
+extern FestivalMapVisual const gRoseSquareChickenFestivalVisual;
+extern FestivalMapVisual const gRoseSquareHorseRaceVisual;
+extern FestivalMapVisual const gRoseSquareRiceCakeFestivalVisual;
+extern FestivalMapVisual const gRoseSquareHarvestFestivalVisual;
 
 #endif // FIELD_RENDER_FARM_HOUSE_DATA_HH
