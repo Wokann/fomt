@@ -596,7 +596,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
       action_state(0), unk_3D(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
-      caught_fish(gText_NotAvailable), unk_78(0), unk_79(0), holding_tool(false),
+      caught_fish(gText_NotAvailable), action_had_effect(0), unk_79(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
       unk_A4(1), unk_A6(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),

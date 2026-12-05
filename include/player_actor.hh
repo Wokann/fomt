@@ -179,13 +179,38 @@ struct PlayerActor : PlayerActorBase {
     u8 tool_charge_frames;
     u8 unk_43;
     u16 tool_action_animation;
-    u8 unk_46[0x4E - 0x46];
-    // Advance the swing step when the animation timer expires.
-    u8 tool_swing_step;
-    u8 tool_swing_limit;
-    u8 unk_50[0x60 - 0x50];
+    u8 unk_46[2];
+    // Only the active tool uses its targeting view.
+    union ToolTarget {
+        struct {
+            u8 const * ranks;
+            u8 rank;
+            u8 last_rank;
+            u8 swing_step;
+            u8 swing_limit;
+        } spiral;
+        struct {
+            i8 first_column;
+            i8 first_row;
+            u8 column;
+            u8 row;
+            u8 columns;
+            u8 rows;
+        } rectangle;
+        struct {
+            u8 column;
+            u8 end_column;
+            u8 active_rows[5];
+        } hoe;
+    } tool_target;
+    u16 hoe_coins;
+    bool hoe_power_berry;
+    u8 unk_53;
+    u16 fishing_elapsed_frames;
+    u8 unk_56[2];
+    FishingAttemptParameters fishing_attempt;
     FishingCatchResult caught_fish;
-    u8 unk_78;
+    u8 action_had_effect;
     u8 unk_79;
     bool holding_tool;
     u16 tool_icon_override;
