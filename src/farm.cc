@@ -1,6 +1,7 @@
 #include "farm.hh"
 
 #include <algorithm>
+#include <new>
 
 Farm::Farm(char const * name)
     : name(name), stored_lumber_count(0), has_horse(false), beehive_honey_available(true), unk_0010_12(false)
@@ -82,10 +83,7 @@ void Farm::SetHorse(Horse const & a_horse)
 {
     if (!has_horse)
     {
-        Horse * horse = reinterpret_cast<Horse *>(&horse_storage);
-
-        if (horse != nullptr)
-            *horse = a_horse;
+        new (&horse_storage) Horse(a_horse);
 
         has_horse = true;
     }

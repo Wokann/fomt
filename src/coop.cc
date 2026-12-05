@@ -4,6 +4,7 @@
 
 #include <stdlib.h> // rand
 #include <algorithm>
+#include <new>
 
 Coop::Coop()
     : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), has_contest_animal(false), longest_lived_chicken_age(0)
@@ -362,10 +363,7 @@ bool Coop::Ent::Insert(Chicken const & to_copy)
 {
     if (!occupied)
     {
-        Chicken * chicken = reinterpret_cast<Chicken *>(&placeholder);
-
-        if (chicken != nullptr)
-            *chicken = to_copy;
+        new (&placeholder) Chicken(to_copy);
 
         occupied = true;
 

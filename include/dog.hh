@@ -44,7 +44,7 @@ struct Dog : public Pet
 
     Dog(char const * name);
     Dog();
-    Dog & operator=(Dog const & other);
+    Dog(Dog const & other);
 
     GrowthStage GetGrowthStage() const;
     void SetMovementState(DogMovementState const * param);

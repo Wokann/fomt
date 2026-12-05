@@ -59,7 +59,7 @@ struct Animal : public Actor
 {
     Animal(char const * name, ActorLocation const & location, u32 age);
     Animal(ActorLocation const & location, u32 age);
-    Animal & operator=(Animal const & other);
+    Animal(Animal const & other);
 
     char const * GetName() const;
     bool IsFestivalWinner() const;

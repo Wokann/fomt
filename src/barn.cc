@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 #include <algorithm>
+#include <new>
 
 Barn::Barn()
     : upgrade_level(0),
@@ -645,10 +646,7 @@ bool Barn::Ent::InsertCow(Cow const & to_copy)
 {
     if (!occupied)
     {
-        Cow * cow = reinterpret_cast<Cow *>(&placeholder);
-
-        if (cow != nullptr)
-            *cow = to_copy;
+        new (&placeholder) Cow(to_copy);
 
         kind = KIND_COW;
         occupied = true;
@@ -663,10 +661,7 @@ bool Barn::Ent::InsertSheep(Sheep const & to_copy)
 {
     if (!occupied)
     {
-        Sheep * sheep = reinterpret_cast<Sheep *>(&placeholder);
-
-        if (sheep != nullptr)
-            *sheep = to_copy;
+        new (&placeholder) Sheep(to_copy);
 
         kind = KIND_SHEEP;
         occupied = true;

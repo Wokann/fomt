@@ -119,7 +119,7 @@ asm_unified(
     "\tldr r1, .L080D4430 @ =0x00001C70\n"
     "\tadds r0, r5, r1\n"
     "\tadds r1, r6, r1\n"
-    "\tbl __as__3DogRC3Dog\n"
+    "\tbl __3DogRC3Dog\n"
     "\tmovs r0, #0xe5\n"
     "\tlsls r0, r0, #5\n"
     "\tadds r1, r5, r0\n"
@@ -4050,27 +4050,19 @@ Coop::Coop(Coop const & other)
 {
 }
 
-Dog & Dog::operator=(Dog const & other)
+Dog::Dog(Dog const & other)
+    : Pet(other), state(other.state), state_data(other.state_data),
+      frisbee_record(other.frisbee_record),
+      frisbee_throws_today(other.frisbee_throws_today),
+      frisbee_gauge_limit(other.frisbee_gauge_limit)
 {
-    Pet::operator=(other);
-    state = other.state;
-    state_data = other.state_data;
-    frisbee_record = other.frisbee_record;
-    frisbee_throws_today = other.frisbee_throws_today;
-    frisbee_gauge_limit = other.frisbee_gauge_limit;
-    return *this;
 }
 
-Animal & Animal::operator=(Animal const & other)
+Animal::Animal(Animal const & other)
+    : Actor(other), name(other.name), age(other.age),
+      festival_winner(other.festival_winner), brushed(other.brushed),
+      talked(other.talked), affection(other.affection)
 {
-    Actor::operator=(other);
-    name = other.name;
-    age = other.age;
-    festival_winner = other.festival_winner;
-    brushed = other.brushed;
-    talked = other.talked;
-    affection = other.affection;
-    return *this;
 }
 
 Farmer::Farmer(Farmer const & other)
