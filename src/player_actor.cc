@@ -632,7 +632,7 @@ PlayerActor::~PlayerActor()
             break;
         }
         case HeldItem::KIND_BASKET:
-            save_image->more_items.SetLocation(AEntity::GetLocation());
+            save_image->shipping_basket.SetLocation(AEntity::GetLocation());
             break;
         }
     }
@@ -5354,7 +5354,7 @@ asm_unified(
     "    movs r2, #0xe5\n"
     "    lsls r2, r2, #5\n"
     "    adds r0, r0, r2\n"
-    "    bl GetSize__C9MoreItems\n"
+    "    bl GetSize__C22ShippingBasketContents\n"
     "    cmp r0, #0\n"
     "    bne .L08027C3C\n"
     "    b .L08028182\n"
@@ -5363,13 +5363,13 @@ asm_unified(
     "    movs r3, #0xe5\n"
     "    lsls r3, r3, #5\n"
     "    adds r0, r0, r3\n"
-    "    bl Begin__9MoreItems\n"
+    "    bl Begin__22ShippingBasketContents\n"
     "    adds r4, r0, #0\n"
     "    ldr r0, [r6, #0x34]\n"
     "    movs r1, #0xe5\n"
     "    lsls r1, r1, #5\n"
     "    adds r0, r0, r1\n"
-    "    bl End__9MoreItems\n"
+    "    bl End__22ShippingBasketContents\n"
     "    adds r5, r0, #0\n"
     "    adds r7, r6, #0\n"
     "    adds r7, #0x88\n"
@@ -5401,7 +5401,7 @@ asm_unified(
     "    movs r3, #0xe5\n"
     "    lsls r3, r3, #5\n"
     "    adds r0, r0, r3\n"
-    "    bl Clear__9MoreItems\n"
+    "    bl Clear__22ShippingBasketContents\n"
     "    movs r0, #0\n"
     "    mov r8, r0\n"
     "    str r0, [r7, #4]\n"
@@ -15374,7 +15374,7 @@ asm_unified(
     "    bl _call_via_r2\n"
     "    adds r5, r0, #0\n"
     "    ldr r0, [r5, #0x18]\n"
-    "    bl GetSize__C9MoreItems\n"
+    "    bl GetSize__C22ShippingBasketContents\n"
     "    movs r1, #0\n"
     "    cmp r0, #0x1e\n"
     "    bne .LPlayerAction_2E34A\n"
@@ -17737,7 +17737,7 @@ asm_unified(
     "    orrs r5, r2\n"
     "    strh r5, [r6, #4]\n"
     "    mov r1, sp\n"
-    "    bl SetLocation__9MoreItemsRC8Location\n"
+    "    bl SetLocation__22ShippingBasketContentsRC8Location\n"
     "    mov r2, sl\n"
     "    ldr r0, [r2]\n"
     "    ldr r1, [r0]\n"

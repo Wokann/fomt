@@ -2739,7 +2739,7 @@ asm_unified(
     "movs r1, #0xe5\n"
     "lsls r1, r1, #5\n"
     "adds r0, r0, r1\n"
-    "bl GetSize__C9MoreItems\n"
+    "bl GetSize__C22ShippingBasketContents\n"
     "add r1, sp, #4\n"
     "movs r2, #0\n"
 #if defined(REGION_JP)

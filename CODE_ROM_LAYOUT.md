@@ -1201,6 +1201,8 @@ NPC、结婚候选和小精灵的三个只读查询使用现有 `NpcCollection` 
 
 SRAM 的 32 KiB 地址空间由 0x28 字节头和两个 0x3FEC 字节槽组成。每槽从长度字开始，接 0x34F4 字节 GameStateSaveImage 和校验和。剩余 0x0AF0 字节位于该记录的读写范围外。物理布局见 include/sram_image.hh，负载成员及偏移见 include/game_state_types.hh。
 
+出货篮记录位于存档负载的 `[+0x1CA0, +0x1CD0)`，由 [ShippingBasketContents](include/shipping_basket_contents.hh) 表示。记录先存 32 位商品数量，再存至多 30 个单字节商品 ID。六字节的 `Location` 从记录的 `+0x24` 开始。场景实体创建时读取位置，销毁时写回；出货时按有效商品范围遍历，清空后原有槽位字节保留。存档镜像的复制构造只写入有效商品和位置，SRAM 写入则覆盖完整存档负载。
+
 ## 指南画面主循环（2026-11-13）
 
 `ReferencePageSceneCore::Run` 在 JP、US、EU、DE 的起点依次为 `0x08078C6C`、`0x080790E4`、`0x080790F8`、`0x08078FDC`，各占 1,916 字节。文章滚动使用本帧持续按住的方向键，目录退出后回到外层状态循环。

@@ -4,7 +4,7 @@
 #include "entity.hh"
 #include "scene_sprite_indexed.hh"
 #include "scene_sprite_group.hh"
-#include "more_items.hh"
+#include "shipping_basket_contents.hh"
 #include "utility/container_algorithms.hh"
 
 struct GameEventState;
@@ -130,7 +130,7 @@ struct ShippingBasketVisualController : EntityVisualController {
 };
 
 struct ShippingBasketEntity : AEntity {
-    ShippingBasketEntity(GameObject * world, MoreItems * contents);
+    ShippingBasketEntity(GameObject * world, ShippingBasketContents * contents);
     virtual ~ShippingBasketEntity();
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
@@ -138,7 +138,7 @@ struct ShippingBasketEntity : AEntity {
     void AppendItem(Product const & product);
     bool IsFull() const;
     static Box GetBoxAt(i32 x, i32 y);
-    MoreItems * contents;
+    ShippingBasketContents * contents;
 };
 
 

@@ -5853,7 +5853,7 @@ asm_unified(
     "    lsls r1, r1, #5\n"
     "    adds r2, r2, r1\n"
     "    adds r1, r6, #0\n"
-    "    bl __20ShippingBasketEntityP10GameObjectP9MoreItems\n"
+    "    bl __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents\n"
     "    b .LuseCreatedEntity\n"
     "    .align 2, 0\n"
     ".L0801ADC0: .word 0x00001038\n"

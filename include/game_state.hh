@@ -6,7 +6,7 @@
 #include "farm.hh"
 #include "farmer.hh"
 #include "dog.hh"
-#include "more_items.hh"
+#include "shipping_basket_contents.hh"
 #include "time_of_day_types.hh"
 #include "money_account.hh"
 #include "mine_floor.hh"

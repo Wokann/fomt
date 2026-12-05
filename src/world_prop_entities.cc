@@ -147,7 +147,7 @@ asm_unified(
 );
 
 
-ShippingBasketEntity::ShippingBasketEntity(GameObject * world, MoreItems * contents)
+ShippingBasketEntity::ShippingBasketEntity(GameObject * world, ShippingBasketContents * contents)
     : AEntity(world, contents->GetLocation()), contents(contents)
 {
 }
@@ -1476,7 +1476,7 @@ Box ShippingBasketEntity::GetBoxAt(i32 x, i32 y)
 bool ShippingBasketEntity::IsFull() const
 {
     bool full;
-    if (contents->GetSize() == ARRAY_COUNT(contents->data))
+    if (contents->GetSize() == ARRAY_COUNT(contents->product_ids))
         full = true;
     else
         full = false;

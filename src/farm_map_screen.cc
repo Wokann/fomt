@@ -2705,7 +2705,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
 
     if (player.HasShippingBasket()
         && (IsHeldItemEmpty(&player.held_item) || player.held_item.GetKind() != HeldItem::KIND_BASKET))
-        AddFarmMapLocation(this, save->more_items.GetLocation(), 3);
+        AddFarmMapLocation(this, save->shipping_basket.GetLocation(), 3);
 
     if (player.HasDogBall()
         && (IsHeldItemEmpty(&player.held_item)
@@ -3060,7 +3060,7 @@ asm_unified(
     "    lsls r0, r0, #5\n"
     "    adds r1, r1, r0\n"
     "    add r0, sp, #12\n"
-    "    bl GetLocation__C9MoreItems\n"
+    "    bl GetLocation__C22ShippingBasketContents\n"
     "    ldrh r1, [r6, #0]\n"
     "    lsls r1, r1, #22\n"
     "    lsrs r1, r1, #22\n"

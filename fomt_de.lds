@@ -86,7 +86,7 @@ SECTIONS
         src/rucksack_item.o(.text);
         src/held_item.o(.text);
         src/rucksack.o(.text);
-        src/more_items.o(.text);
+        src/shipping_basket_contents.o(.text);
         src/game_scene_controller.o(.text);
         src/game_state.o(.text);
         src/game_scene.o(.text);

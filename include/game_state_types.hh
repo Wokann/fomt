@@ -6,7 +6,7 @@
 #include "farm.hh"
 #include "farmer_types.hh"
 #include "dog.hh"
-#include "more_items.hh"
+#include "shipping_basket_contents.hh"
 #include "time_of_day_types.hh"
 #include "money_account_types.hh"
 #include "mine_floor.hh"
@@ -163,7 +163,7 @@ struct GameStateSaveImage {
     /* 0x1AA8 */ MoneyAccount money_account;
     /* 0x1BD8 */ Farmer farmer;
     /* 0x1C70 */ Dog dog;
-    /* 0x1CA0 */ MoreItems more_items;
+    /* 0x1CA0 */ ShippingBasketContents shipping_basket;
     // Dropping ITEM_ARTICLE_BALL saves an AEntity's six-byte Location here;
     // mine generation and the town map read it when the ball is not carried
     // or shelved. The following two bytes are natural alignment padding.

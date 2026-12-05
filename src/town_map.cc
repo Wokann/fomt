@@ -1084,7 +1084,7 @@ asm_unified(
     "\tlsls r2, r2, #5\n"
     "\tadds r1, r1, r2\n"
     "\tadd r0, sp, #0x2c\n"
-    "\tbl GetLocation__C9MoreItems\n"
+    "\tbl GetLocation__C22ShippingBasketContents\n"
     "\tadds r0, r7, #0\n"
     "\tadd r1, sp, #0x2c\n"
     "\tmovs r2, #3\n"
