@@ -8712,6 +8712,11 @@ EC void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_p
     }
 }
 
+// Fall farm graphics already provide the apple tiles and palette.
+#define FARM_FALL_APPLE_FIRST_TILE          0x03E6
+#define FARM_FALL_APPLE_PALETTE_ROW         11
+#define SAVED_MAP_FIELD_ITEM_TILE_COUNT     4
+
 asm_unified(
     ".text\n"
     ".align 2, 0\n"
@@ -8726,15 +8731,15 @@ asm_unified(
     "adds r5, r1, #0\n"
     "str r2, [sp, #0x20]\n"
     "adds r0, r2, #0\n"
-    "cmp r0, #0xd\n"
+    "cmp r0, #0xd @ FIELD_ITEM_APPLE\n"
     "bne .Lsaved_map_tree_reset_after_0024\n"
     "ldr r0, .Lsaved_map_tree_reset_after_0020\n"
-    "movs r1, #0xb\n"
+    "movs r1, #" STRINGIFY(FARM_FALL_APPLE_PALETTE_ROW) "\n"
     "strh r0, [r7]\n"
     "strb r1, [r7, #2]\n"
     "b .Lsaved_map_tree_reset_after_00bc\n"
     ".align 2, 0\n"
-    ".Lsaved_map_tree_reset_after_0020: .word 0x000003E6\n"
+    ".Lsaved_map_tree_reset_after_0020: .word " STRINGIFY(FARM_FALL_APPLE_FIRST_TILE) "\n"
     ".Lsaved_map_tree_reset_after_0024:\n"
     "mov r8, sp\n"
     "adds r1, r5, #0\n"
@@ -8812,7 +8817,7 @@ asm_unified(
     "ldr r0, [sp, #8]\n"
     "str r0, [sp]\n"
     "ldr r0, [r5]\n"
-    "adds r0, #4\n"
+    "adds r0, #" STRINGIFY(SAVED_MAP_FIELD_ITEM_TILE_COUNT) "\n"
     "str r0, [r5]\n"
     "ldr r0, [r5, #4]\n"
     "adds r0, #1\n"

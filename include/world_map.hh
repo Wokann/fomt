@@ -119,9 +119,6 @@ struct GameSceneSavedMap;
 
 EXTERN_C
 
-// These callbacks keep the native tree traversal and destruction flags.
-// Missing keys reserve four tiles and one palette. Key 13 keeps its
-// original reserved slot (tile 0x3E6, palette 11).
 // Direct declaration of the existing C++ base destructor ABI, not a wrapper.
 void DestroyWorldMapBase(GameSceneWorldMap * map, int flags)
     asm("_._17GameSceneWorldMap");

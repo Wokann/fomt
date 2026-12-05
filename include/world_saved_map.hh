@@ -40,7 +40,9 @@ struct GameSceneSavedMap : GameSceneWorldMap {
 EXTERN_C
 
 void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_palette_index);
-SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, i32 key);
+// The fall apple uses the farm's reserved graphics. Other kinds share
+// one cached slot per kind, allocated on first use.
+SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, FieldItemKind kind);
 SavedMapTreeNode * GetFirstSavedMapTreeNode(SavedMapTree * tree);
 SavedMapTreeNode * GetSavedMapTreeEnd(SavedMapTree * tree);
 void UpdateSavedMapTileAnimationTimers(GameSceneSavedMap * map);
