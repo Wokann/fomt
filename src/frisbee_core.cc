@@ -111,7 +111,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       sprite_350(&dust_puff_archive, 1), sprite_388(&dust_puff_archive, 2),
       sprite_3C0(&actor_archive, 1601), sprite_3F8(&emotion_bubble_archive, 2),
       sprite_430(&common_archive, 167),
-      tiles_468(4), palette_470(), tiles_478(7), palette_480(),
+      tiles_468(4), palette_470(), interface_sprite_tiles(7), interface_sprite_palette(),
       tiles_488(3), palette_490(), tiles_498(6), palette_4A0(),
       tiles_4A8(2), palette_4B0(), tiles_4B8(2), palette_4C0(),
       tiles_4C8(3), tiles_4D0(3), palette_4D8(),
@@ -4864,7 +4864,7 @@ asm_unified(
     "    lsrs r0, r1, #5\n"
     "    adds r6, r6, r0\n"
     "    adds r5, #1\n"
-    "    cmp r5, #0x1a\n"
+    "    cmp r5, #(" STRINGIFY(FRISBEE_INTERFACE_GROUP_COUNT - 1) ")\n"
     "    ble .Lauto_0805511E\n"
     "    movs r5, #0xaa\n"
     "    lsls r5, r5, #2\n"
@@ -10058,8 +10058,8 @@ EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index)
     IndexedResourceGroupResult group = core->interface_archive.GetGroupData(index);
     parameters.x = x;
     parameters.y = y;
-    parameters.palette_offset = core->palette_480.GetIndex();
-    parameters.tile_offset = core->tiles_478.GetTileIndex()
+    parameters.palette_offset = core->interface_sprite_palette.GetIndex();
+    parameters.tile_offset = core->interface_sprite_tiles.GetTileIndex()
         + core->interface_sprite_tile_offsets[index];
     parameters.priority = 1;
     parameters.mosaic = 1;

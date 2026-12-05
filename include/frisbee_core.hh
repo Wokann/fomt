@@ -12,6 +12,9 @@
 #include "smart_ptr.hh"
 #include "item.hh"
 
+// The uploaded interface archive has one tile offset per sprite group.
+#define FRISBEE_INTERFACE_GROUP_COUNT 27
+
 // Native throw results indexed by the gauge and the dog's saved values.
 extern u8 const gFrisbeePracticeRefusalChance[5][6];
 extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11];
@@ -126,8 +129,8 @@ struct FrisbeeCore : HardwareContext {
     FrisbeeSpriteState sprite_430;
     ObjTileCollectionEntry tiles_468;
     ObjPaletteCollectionEntry palette_470;
-    ObjTileCollectionEntry tiles_478;
-    ObjPaletteCollectionEntry palette_480;
+    ObjTileCollectionEntry interface_sprite_tiles;
+    ObjPaletteCollectionEntry interface_sprite_palette;
     ObjTileCollectionEntry tiles_488;
     ObjPaletteCollectionEntry palette_490;
     ObjTileCollectionEntry tiles_498;
@@ -203,7 +206,7 @@ struct FrisbeeCore : HardwareContext {
     i16 dialogue_choice;
     u16 course_scroll_x;
     u8 unk_2332[2];
-    u32 interface_sprite_tile_offsets[27];
+    u32 interface_sprite_tile_offsets[FRISBEE_INTERFACE_GROUP_COUNT];
     FrisbeeTextVariables text_variables;
 };
 
