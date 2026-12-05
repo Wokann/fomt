@@ -13,10 +13,10 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       unk_44_17(0),
       step_count(0),
       unk_48_1D(0),
-      unk_4C_00(0),
+      consecutive_zero_fatigue_days(0),
       deepest_mine_floor(0),
       unk_4C_0F(0),
-      unk_50_0D(0)
+      days_since_first_rucksack_upgrade(0)
 {
 }
 
@@ -207,9 +207,9 @@ u32 Farmer::GetStepCount() const
     return step_count;
 }
 
-EC unsigned int func_0800E970(Farmer const & self)
+EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self)
 {
-    return self.unk_4C_00;
+    return self.consecutive_zero_fatigue_days;
 }
 
 EC unsigned int GetDeepestMineFloor(Farmer const & self)
@@ -222,9 +222,9 @@ EC unsigned int func_0800E988(Farmer const & self)
     return self.unk_4C_0F;
 }
 
-EC unsigned int func_0800E9A0(Farmer const & self)
+EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self)
 {
-    return self.unk_50_0D;
+    return self.days_since_first_rucksack_upgrade;
 }
 
 void Farmer::SetSpouseNickname(char const * value)
@@ -466,25 +466,25 @@ EC bool func_0800EE2C(Farmer & self)
     return wrap_around;
 }
 
-EC void func_0800EE60(Farmer & self)
+EC void UpdateFarmerDailyCounters(Farmer & self)
 {
     if (self.unk_44_0F == 0)
     {
-        if (self.unk_4C_00 < 0x7F)
+        if (self.consecutive_zero_fatigue_days < 0x7F)
         {
-            self.unk_4C_00++;
+            self.consecutive_zero_fatigue_days++;
         }
     }
     else
     {
-        self.unk_4C_00 = 0;
+        self.consecutive_zero_fatigue_days = 0;
     }
 
-    if (self.unk_50_0D <= 6)
+    if (self.days_since_first_rucksack_upgrade <= 6)
     {
         if (self.rucksack.GetUpgradeLevel() != Rucksack::LEVEL_0)
         {
-            self.unk_50_0D++;
+            self.days_since_first_rucksack_upgrade++;
         }
     }
 }

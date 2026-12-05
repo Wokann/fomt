@@ -4088,10 +4088,10 @@ Farmer::Farmer(Farmer const & other)
       unk_44_17(other.unk_44_17),
       step_count(other.step_count),
       unk_48_1D(other.unk_48_1D),
-      unk_4C_00(other.unk_4C_00),
+      consecutive_zero_fatigue_days(other.consecutive_zero_fatigue_days),
       deepest_mine_floor(other.deepest_mine_floor),
       unk_4C_0F(other.unk_4C_0F),
-      unk_50_0D(other.unk_50_0D),
+      days_since_first_rucksack_upgrade(other.days_since_first_rucksack_upgrade),
       held_item(other.held_item),
       held_tool(other.held_tool),
       rucksack(other.rucksack)

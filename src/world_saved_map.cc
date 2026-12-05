@@ -621,7 +621,7 @@ asm_unified(
     "ldr r0, [r3]\n"
     "ldr r1, .Lgame_map_after_animation_reset_053c\n"
     "adds r0, r0, r1\n"
-    "bl func_0800E9A0\n"
+    "bl GetDaysSinceFirstRucksackUpgrade\n"
     "cmp r0, #7\n"
     "bne .Lgame_map_after_animation_reset_0514\n"
     "ldr r1, .Lgame_map_after_animation_reset_0540\n"

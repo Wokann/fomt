@@ -430,7 +430,7 @@ asm_unified(
     "    ldr r0, .Ljp_080111E8 @ =0x00001BD8\n"
     "    adds r5, r6, r0\n"
     "    adds r0, r5, #0\n"
-    "    bl func_0800EE60\n"
+    "    bl UpdateFarmerDailyCounters\n"
     "    ldr r1, .Ljp_080111EC @ =0x00001C70\n"
     "    adds r0, r6, r1\n"
     "    bl DayUpdate__3Dog\n"

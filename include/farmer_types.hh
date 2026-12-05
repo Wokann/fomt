@@ -68,10 +68,10 @@ struct Farmer
     u32 unk_44_17 : 8;
     u32 step_count : 30;
     u32 unk_48_1D : 3;
-    u32 unk_4C_00 : 7;
+    u32 consecutive_zero_fatigue_days : 7; // Raw fatigue is zero at the daily update.
     u32 deepest_mine_floor : 8;
     u32 unk_4C_0F : 30;
-    u32 unk_50_0D : 3;
+    u32 days_since_first_rucksack_upgrade : 3; // The supermarket restocks at seven.
     HeldItem held_item;
     ToolStack held_tool;
     Rucksack rucksack;
@@ -88,10 +88,10 @@ EC unsigned int GetFarmerPowerBerryCount(Farmer const & self);
 EC bool HasFarmerMysticBerry(Farmer const & self);
 EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx);
 EC unsigned int func_0800E94C(Farmer const & self);
-EC unsigned int func_0800E970(Farmer const & self);
+EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
 EC unsigned int func_0800E988(Farmer const & self);
-EC unsigned int func_0800E9A0(Farmer const & self);
+EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self);
 EC void AdjustFarmerStamina(Farmer & self, int increase);
 EC void ReduceFarmerStamina(Farmer & self, int decrease);
 EC void RestoreFarmerStamina(Farmer & self);
@@ -109,7 +109,7 @@ EC unsigned int CycleFarmerToolForward(Farmer & self);
 EC void func_0800ED3C(Farmer & self, unsigned int arg_1);
 EC void func_0800ED54(Farmer & self, int arg_1);
 EC bool func_0800EE2C(Farmer & self);
-EC void func_0800EE60(Farmer & self);
+EC void UpdateFarmerDailyCounters(Farmer & self);
 EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);
 EC void func_0800EEF8(Farmer & self);
 

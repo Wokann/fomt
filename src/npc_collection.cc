@@ -787,7 +787,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
     }
     if (elli.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_ELLI)) {
-        u32 value = func_0800E970(farmer);
+        u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
         while (elli.method_0809E4BC() <= 4
             && value >= gUnk_BacheloretteLoveThresholds03[elli.method_0809E4BC()]) {
             elli.AddLove(2500);
