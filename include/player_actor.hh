@@ -205,7 +205,10 @@ struct PlayerActor : PlayerActorBase {
     u8 selected_animal_entity_id;
     u8 animal_push_timeout;
     u8 animal_push_duration;
-    u8 unk_B5[0xC0 - 0xB5];
+    u8 unk_B5[0xB8 - 0xB5];
+    // Reapply this velocity until the mounting animation finishes.
+    i32 mounting_velocity_x_q16;
+    i32 mounting_velocity_y_q16;
     u8 action_active;
     u8 unk_C1;
     u8 update_suspended;
