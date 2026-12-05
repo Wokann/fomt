@@ -20,7 +20,7 @@
 
 GameSceneSavedMap::GameSceneSavedMap(GameStateSaveImage * image)
     : GameSceneWorldMap(), save(image), stocking_tile_refresh_pending(false), saved_tree(),
-      tile_animation_0(), tile_animation_1()
+      harvest_festival_soup_animation(), harvest_festival_fire_animation()
 {
 }
 
@@ -30,8 +30,8 @@ EC void UpdateSavedMapTileAnimationTimers(GameSceneSavedMap * map)
     GameStateSaveImage * save = map->save;
     if (map->map == MAP_ROSE_SQUARE
         && save->event_state.harvest_festival_active == FESTIVAL_PHASE_INITIAL) {
-        map->tile_animation_0.Tick(gMapTilePatchAnimation0);
-        map->tile_animation_1.Tick(gMapTilePatchAnimation1);
+        map->harvest_festival_soup_animation.Tick(gRoseSquareHarvestFestivalSoupAnimation);
+        map->harvest_festival_fire_animation.Tick(gRoseSquareHarvestFestivalFireAnimation);
     }
 }
 
@@ -56,8 +56,10 @@ EC void DrawSavedWorldMap(GameSceneSavedMap * map, HardwareDmaQueue & queue,
         break;
     case MAP_ROSE_SQUARE:
         if (save->event_state.harvest_festival_active == FESTIVAL_PHASE_INITIAL) {
-            QueueMapAnimationFrame(map->tile_animation_0, map, gMapTilePatchAnimation0, queue);
-            QueueMapAnimationFrame(map->tile_animation_1, map, gMapTilePatchAnimation1, queue);
+            QueueMapAnimationFrame(map->harvest_festival_soup_animation, map,
+                gRoseSquareHarvestFestivalSoupAnimation, queue);
+            QueueMapAnimationFrame(map->harvest_festival_fire_animation, map,
+                gRoseSquareHarvestFestivalFireAnimation, queue);
         }
         break;
     }
@@ -67,8 +69,8 @@ EC void RefreshSavedWorldMapAppearance(GameSceneSavedMap * map, i32 period,
     u32 first_weight, u32 second_weight)
 {
     map->GameSceneWorldMap::RefreshAppearance(period, first_weight, second_weight);
-    map->tile_animation_0.ResetFrame();
-    map->tile_animation_1.ResetFrame();
+    map->harvest_festival_soup_animation.ResetFrame();
+    map->harvest_festival_fire_animation.ResetFrame();
 }
 
 asm_unified(

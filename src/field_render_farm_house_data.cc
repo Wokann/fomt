@@ -32,8 +32,8 @@ extern u8 const gMineralBeachSurfAnimationFrames[];
 extern u8 const gChurchSideWallAnimationFrames[];
 extern u8 const gMineralBeachSurfWinterAnimationFrames[];
 extern u8 const gLakeMineEntranceWaterAnimationFrames[];
-extern u8 const gUnk_FarmHouseTilePatchAnimationResource_000[];
-extern u8 const gUnk_FarmHouseTilePatchAnimationResource_001[];
+extern u8 const gRoseSquareHarvestFestivalSoupFrames[];
+extern u8 const gRoseSquareHarvestFestivalFireFrames[];
 
 extern u16 const gRoseSquareContestReceptionTilemapLayer0[];
 extern u16 const gRoseSquareContestReceptionTilemapLayer1[];
@@ -181,10 +181,10 @@ FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation 
 
 #include "data/maps/rose_square/festival_visuals.inc"
 
-FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation0 = {
-    { 0x0200, gUnk_FarmHouseTilePatchAnimationResource_000 }, 12,
+FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalSoupAnimation = {
+    { 0x0200, gRoseSquareHarvestFestivalSoupFrames }, 12,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation1 = {
-    { 0x0212, gUnk_FarmHouseTilePatchAnimationResource_001 }, 8,
+FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalFireAnimation = {
+    { 0x0212, gRoseSquareHarvestFestivalFireFrames }, 8,
 };

@@ -60,11 +60,9 @@ extern FarmHouseTilePatchAnimationDescriptor const gChurchSideWallTileAnimation;
 extern FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfWinterTileAnimation;
 extern FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation;
 
-// These animations follow the Rose Square festival visuals in ROM.
-// Native drawing and timer updates address them independently, not through
-// an indexed table. Keep neutral names until their visual roles are known.
-extern FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation0;
-extern FarmHouseTilePatchAnimationDescriptor const gMapTilePatchAnimation1;
+// The Harvest Festival updates the soup and fire tiles independently.
+extern FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalSoupAnimation;
+extern FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalFireAnimation;
 
 // The map loader applies the rectangle, unpacks its background tiles, and
 // copies palette banks for the selected background palette buffer.

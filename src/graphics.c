@@ -2514,35 +2514,35 @@ const u16 gRoseSquareHarvestFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/
 
 const u16 gRoseSquareHarvestFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_layer_1.map");
 
-#define UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_001_FRAME_FILES \
-    "graphics/maps/farm/tile_patch_animation_001_frame_00.4bpp", \
-    "graphics/maps/farm/tile_patch_animation_001_frames_01_onward.4bpp"
+#define HARVEST_FESTIVAL_FIRE_FRAME_FILES \
+    "graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp", \
+    "graphics/maps/rose_square/harvest_festival_fire_frames_01_onward.4bpp"
 const struct
 {
     u16 tiles_per_frame;
     u16 frame_count;
-    u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_001_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchAnimationResource_001 = {
-    .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/tile_patch_animation_001_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchAnimationResource_001.tiles) / INCBIN_SIZE("graphics/maps/farm/tile_patch_animation_001_frame_00.4bpp"),
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_001_FRAME_FILES),
+    u8 tiles[INCBIN_SIZE(HARVEST_FESTIVAL_FIRE_FRAME_FILES)];
+} gRoseSquareHarvestFestivalFireFrames = {
+    .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp") / 32,
+    .frame_count = sizeof(gRoseSquareHarvestFestivalFireFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp"),
+    .tiles = INCBIN_U8(HARVEST_FESTIVAL_FIRE_FRAME_FILES),
 };
-#undef UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_001_FRAME_FILES
+#undef HARVEST_FESTIVAL_FIRE_FRAME_FILES
 
-#define UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_000_FRAME_FILES \
-    "graphics/maps/farm/tile_patch_animation_000_frame_00.4bpp", \
-    "graphics/maps/farm/tile_patch_animation_000_frames_01_onward.4bpp"
+#define HARVEST_FESTIVAL_SOUP_FRAME_FILES \
+    "graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp", \
+    "graphics/maps/rose_square/harvest_festival_soup_frames_01_onward.4bpp"
 const struct
 {
     u16 tiles_per_frame;
     u16 frame_count;
-    u8 tiles[INCBIN_SIZE(UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_000_FRAME_FILES)];
-} gUnk_FarmHouseTilePatchAnimationResource_000 = {
-    .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/tile_patch_animation_000_frame_00.4bpp") / 32,
-    .frame_count = sizeof(gUnk_FarmHouseTilePatchAnimationResource_000.tiles) / INCBIN_SIZE("graphics/maps/farm/tile_patch_animation_000_frame_00.4bpp"),
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_000_FRAME_FILES),
+    u8 tiles[INCBIN_SIZE(HARVEST_FESTIVAL_SOUP_FRAME_FILES)];
+} gRoseSquareHarvestFestivalSoupFrames = {
+    .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp") / 32,
+    .frame_count = sizeof(gRoseSquareHarvestFestivalSoupFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp"),
+    .tiles = INCBIN_U8(HARVEST_FESTIVAL_SOUP_FRAME_FILES),
 };
-#undef UNK_FARM_HOUSE_TILE_PATCH_ANIMATION_RESOURCE_000_FRAME_FILES
+#undef HARVEST_FESTIVAL_SOUP_FRAME_FILES
 
 const u8 gRoseSquareChickenFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/chicken_festival_tiles.4bpp.lz");
 

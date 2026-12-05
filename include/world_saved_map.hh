@@ -30,8 +30,8 @@ struct GameSceneSavedMap : GameSceneWorldMap {
     GameStateSaveImage * save;
     bool stocking_tile_refresh_pending;
     SavedMapTree saved_tree;
-    MapTilePatchAnimationState tile_animation_0;
-    MapTilePatchAnimationState tile_animation_1;
+    MapTilePatchAnimationState harvest_festival_soup_animation;
+    MapTilePatchAnimationState harvest_festival_fire_animation;
 
     GameSceneSavedMap(GameStateSaveImage * image);
 };
