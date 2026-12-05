@@ -3,6 +3,7 @@
 
 #include "prelude.h"
 #include "fomt_constants.hh"
+#include "field_item_records.h"
 
 struct GameSceneSavedMap;
 struct GameSceneWorldMap;
@@ -16,10 +17,10 @@ struct __attribute__((packed)) FieldRenderSeasonalRecordRange
 };
 
 extern FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASONS];
-extern u16 const gSavedMapRecordResourceGroupIds[18][2];
+extern u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2];
 
 EXTERN_C
-u16 GetSavedMapRecordResourceGroupId(u32 record_index, u8 variant);
+u16 GetSavedMapFieldItemArchiveSelection(FieldItemKind kind, u8 use_night_palette);
 u32 SelectSavedWorldMapData(GameSceneSavedMap * map);
 void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination);
 u8 GetWorldMapEnvironment(GameSceneWorldMap * map);

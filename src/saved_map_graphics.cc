@@ -8,27 +8,28 @@ FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASON
         { FIELD_ITEM_RECORD_WINTER_BEGIN, FIELD_ITEM_RECORD_WINTER_END },
     };
 
-// Resource group selected for each saved map record and graphics variant.
-u16 const gSavedMapRecordResourceGroupIds[18][2] = {
-        { 0x0032, 0x0033 },
-        { 0x0135, 0x0136 },
-        { 0x0132, 0x0133 },
-        { 0x00F5, 0x00F6 },
-        { 0x0119, 0x011A },
-        { 0x0041, 0x0042 },
-        { 0x00D8, 0x00D9 },
-        { 0x0178, 0x0179 },
-        { 0x01EA, 0x01EB },
-        { 0x0142, 0x0143 },
-        { 0x0165, 0x0166 },
-        { 0x0100, 0x0101 },
-        { 0x01D9, 0x01DA },
-        { 0x0008, 0x0009 },
-        { 0x012F, 0x0130 },
-        { 0x0151, 0x0152 },
-        { 0x0110, 0x0111 },
-        { 0x01C4, 0x01C5 },
-    };
+// The tile loader and daytime palettes use the first selection.
+// The nighttime palette loader uses the second.
+u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2] = {
+    /* FIELD_ITEM_BAMBOO_SHOOT       */ { 0x0032, 0x0033 },
+    /* FIELD_ITEM_WILD_GRAPES        */ { 0x0135, 0x0136 },
+    /* FIELD_ITEM_MUSHROOM           */ { 0x0132, 0x0133 },
+    /* FIELD_ITEM_POISONOUS_MUSHROOM */ { 0x00F5, 0x00F6 },
+    /* FIELD_ITEM_TRUFFLE            */ { 0x0119, 0x011A },
+    /* FIELD_ITEM_BLUE_GRASS         */ { 0x0041, 0x0042 },
+    /* FIELD_ITEM_GREEN_GRASS        */ { 0x00D8, 0x00D9 },
+    /* FIELD_ITEM_RED_GRASS          */ { 0x0178, 0x0179 },
+    /* FIELD_ITEM_YELLOW_GRASS       */ { 0x01EA, 0x01EB },
+    /* FIELD_ITEM_ORANGE_GRASS       */ { 0x0142, 0x0143 },
+    /* FIELD_ITEM_PURPLE_GRASS       */ { 0x0165, 0x0166 },
+    /* FIELD_ITEM_INDIGO_GRASS       */ { 0x0100, 0x0101 },
+    /* FIELD_ITEM_WHITE_GRASS        */ { 0x01D9, 0x01DA },
+    /* FIELD_ITEM_APPLE              */ { 0x0008, 0x0009 },
+    /* FIELD_ITEM_MOON_DROP          */ { 0x012F, 0x0130 },
+    /* FIELD_ITEM_PINK_CAT           */ { 0x0151, 0x0152 },
+    /* FIELD_ITEM_MAGIC_BLUE         */ { 0x0110, 0x0111 },
+    /* FIELD_ITEM_TOY                */ { 0x01C4, 0x01C5 },
+};
 
 // These native readers use the real saved-image and map-selection APIs.
 // Keep their implementation dependencies after the physically earlier tables.
@@ -45,9 +46,9 @@ asm_unified(
     ".include \"asm/gba.inc\"\n"
 );
 
-u16 GetSavedMapRecordResourceGroupId(u32 record_index, u8 variant)
+u16 GetSavedMapFieldItemArchiveSelection(FieldItemKind kind, u8 use_night_palette)
 {
-    return gSavedMapRecordResourceGroupIds[record_index][variant];
+    return gSavedMapFieldItemArchiveSelections[kind][use_night_palette];
 }
 
 EC u32 SelectSavedWorldMapData(GameSceneSavedMap * map)
