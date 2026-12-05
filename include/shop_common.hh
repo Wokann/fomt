@@ -10,6 +10,7 @@
 #include "resource_handle.hh"
 #include "obj_tile_collection_storage.hh"
 #include "obj_palette_pool.hh"
+#include "new_game_ui.hh"
 
 struct GameStateSaveImage;
 
@@ -51,12 +52,12 @@ struct ShopScreenRow {
 
 struct ShopScreenSprite {
     explicit ShopScreenSprite(IndexedResourceProvider * provider)
-        : x(0), y(0), handle(provider, 0, 0x100), unk_34(0) {}
+        : x(0), y(0), handle(provider, 0, 0x100), visible(0) {}
     i16 x;
     i16 y;
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_34;
+    u8 visible;
 };
 
 // The cursor has a word-sized vertical position, unlike the other sprites.
@@ -65,8 +66,8 @@ struct ShopScreenCursor {
     i32 y;
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_38;
-    u32 unk_3C;
+    u8 visible;
+    i32 scroll_frames;
 };
 
 #pragma interface "shop_common.hh"
@@ -75,7 +76,7 @@ struct ShopScreenCore : HardwareContext {
     virtual ~ShopScreenCore();
 
     GameStateSaveImage * save;
-    u16 scroll_y;
+    i16 scroll_y;
     u32 selected_row;
     i32 previous_selected_row;
     HardwareMusicPlayerSlot music;
@@ -86,30 +87,29 @@ struct ShopScreenCore : HardwareContext {
     UiStateOwner dialog;
     i32 previous_dialog_state;
     i32 dialog_state;
-    ObjTileCollectionEntry tile_354;
-    ObjPaletteCollectionEntry palette_35C;
-    ObjTileCollectionEntry tile_364;
-    ObjPaletteCollectionEntry palette_36C;
-    ObjTileCollectionEntry tile_374;
-    ObjTileCollectionEntry tile_37C;
-    ObjPaletteCollectionEntry palette_384;
-    ObjTileCollectionEntry tile_38C;
-    ObjTileCollectionEntry tile_394;
-    ObjPaletteCollectionEntry palette_39C;
+    ObjTileCollectionEntry money_label_tiles;
+    ObjPaletteCollectionEntry money_label_palette;
+    ObjTileCollectionEntry cursor_tiles;
+    ObjPaletteCollectionEntry cursor_palette;
+    ObjTileCollectionEntry up_arrow_tiles;
+    ObjTileCollectionEntry down_arrow_tiles;
+    ObjPaletteCollectionEntry navigation_arrow_palette;
+    ObjTileCollectionEntry quantity_up_arrow_tiles;
+    ObjTileCollectionEntry quantity_down_arrow_tiles;
+    ObjPaletteCollectionEntry quantity_arrow_palette;
     ObjTileCollectionEntry item_tiles[9];
     ObjPaletteCollectionEntry item_palettes[9];
     // This mask uses SetInterruptNestingMask, not InterruptGuard's API.
     u16 interrupt_mask;
     UiVCountBinding vcount;
-    u32 unk_450;
-    u32 gold_unit_tiles[2 * 2 * 8];
+    NewGameTextTileBuffer<2> gold_unit;
     IndexedResourceArchive arrow_archive;
     IndexedResourceArchive cursor_archive;
-    IndexedResourceArchive unk_534;
+    IndexedResourceArchive quantity_arrow_archive;
     ShopScreenSprite up_arrow;
     ShopScreenSprite down_arrow;
-    ShopScreenSprite sprite_5D4;
-    ShopScreenSprite sprite_60C;
+    ShopScreenSprite quantity_up_arrow;
+    ShopScreenSprite quantity_down_arrow;
     ShopScreenCursor cursor;
     UiPurchaseQuantitySelector quantity_selector;
     u8 confirm_pending;
