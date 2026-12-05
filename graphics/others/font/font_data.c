@@ -1,6 +1,6 @@
 #include "font.hh"
 
-u8 const gFontSingleWidthGlyphData[] ALIGN(4) = INCBIN_U8("graphics/others/font/single_width_font.1bpp");
+FontSingleWidthGlyph const gFontSingleWidthGlyphData[] ALIGN(4) = INCBIN_U8("graphics/others/font/single_width_font.1bpp");
 
 i16 const gFontSingleByteGlyphIndices[256] = {
         -1,     -1,     -1,     -1,     -1,     -1,     -1,     -1,
@@ -58,7 +58,7 @@ i16 const gFontSingleByteGlyphIndices[256] = {
 #endif
 };
 
-u8 const gFontDoubleWidthGlyphData[] ALIGN(4) = INCBIN_U8("graphics/others/font/double_width_font.1bpp");
+FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[] ALIGN(4) = INCBIN_U8("graphics/others/font/double_width_font.1bpp");
 
 i16 const gFontShiftJisGlyphIndices[7938] = {
     0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
