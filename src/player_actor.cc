@@ -602,7 +602,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
       action_active(0), unk_C1(0),
-      update_suspended(false), condition_action(0), unk_C4(0), unk_C5(0)
+      update_suspended(false), condition_action(0), footstep_frames(0), item_landing_input_delay(0)
 {
     PlayerActorConstructionHook(this);
     SetAnimIfChanged(static_cast<u16>(SelectActionAnimation()));

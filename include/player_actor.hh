@@ -238,8 +238,8 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_C1;
     u8 update_suspended;
     u8 condition_action;
-    u8 unk_C4;
-    u8 unk_C5;
+    u8 footstep_frames;
+    u8 item_landing_input_delay;
 
 private:
     PlayerActor();
