@@ -121,22 +121,22 @@ struct GameStateSaveImage {
     // calendar day. This does not itself advance the saved calendar date.
     void DayUpdate();
 
-    bool GetFlag0() const;
-    bool GetFlag1() const;
-    bool GetFlag2() const;
-    bool GetFlag3() const;
+    bool HasMountainCottage() const;
+    bool HasTownCottage() const;
+    bool HasSeasideCottage() const;
+    bool HasObtainedMythicTool() const;
     bool AllAnimalsHaveHighAffection() const;
-    bool GetFlag4() const;
+    bool HasOfferedSmallFishAtBeach() const;
     u32 GetHarvestingMinigameRecord() const;
     u32 GetAnimalCareMinigameRecord() const;
     u32 GetWateringMinigameRecord() const;
-    void SetFlag0();
-    void SetFlag1();
-    void SetFlag2();
-    void SetFlag3();
+    void MarkMountainCottageOwned();
+    void MarkTownCottageOwned();
+    void MarkSeasideCottageOwned();
+    void MarkMythicToolObtained();
     // Consume one shipping total and any pending one-settlement bonus.
     bool CollectShippingRevenue();
-    void SetFlag4();
+    void MarkSmallFishOfferedAtBeach();
     // Native updates bound the argument at 99 before comparing, then store
     // only the field's original five, seven or six bits. Do not widen them.
     bool UpdateHarvestingMinigameRecord(u32 value);

@@ -208,7 +208,7 @@ asm_unified(
     "str r0, [r1]\n"
     ".Lcarpenter_2_015c:\n"
     "ldr r0, [r7, #8]\n"
-    "bl GetFlag1__C18GameStateSaveImage\n"
+    "bl HasTownCottage__C18GameStateSaveImage\n"
     "lsls r0, r0, #0x18\n"
     "cmp r0, #0\n"
     "bne .Lcarpenter_2_0188\n"

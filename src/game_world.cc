@@ -10504,7 +10504,7 @@ asm_unified(
     "    ldr r0, .Lworld_item_landing_eefc @ =0x00001038\n"
     "    add r0, sl\n"
     "    ldr r0, [r0]\n"
-    "    bl SetFlag4__18GameStateSaveImage\n"
+    "    bl MarkSmallFishOfferedAtBeach__18GameStateSaveImage\n"
     "    b .Lworld_item_landing_efa8\n"
     "    .align 2, 0\n"
     ".Lworld_item_landing_eefc: .word 0x00001038\n"

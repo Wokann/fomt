@@ -81,10 +81,10 @@ GameStateSaveImage::GameStateSaveImage(char const * farm_name, char const * play
     for (u32 i = 0; i < 50; ++i) PutInitialItem(farm.field, 0x17);
 }
 
-bool GameStateSaveImage::GetFlag0() const { return owns_mountain_cottage; }
-bool GameStateSaveImage::GetFlag1() const { return owns_town_cottage; }
-bool GameStateSaveImage::GetFlag2() const { return owns_seaside_cottage; }
-bool GameStateSaveImage::GetFlag3() const { return obtained_mythic_tool; }
+bool GameStateSaveImage::HasMountainCottage() const { return owns_mountain_cottage; }
+bool GameStateSaveImage::HasTownCottage() const { return owns_town_cottage; }
+bool GameStateSaveImage::HasSeasideCottage() const { return owns_seaside_cottage; }
+bool GameStateSaveImage::HasObtainedMythicTool() const { return obtained_mythic_tool; }
 
 // Every present animal must have affection >= 200. Missing horse, chicken,
 // cow or sheep slots are ignored; the dog is always checked. Do not return
@@ -115,14 +115,14 @@ bool GameStateSaveImage::AllAnimalsHaveHighAffection() const
     return result;
 }
 
-bool GameStateSaveImage::GetFlag4() const { return offered_small_fish_at_beach; }
+bool GameStateSaveImage::HasOfferedSmallFishAtBeach() const { return offered_small_fish_at_beach; }
 u32 GameStateSaveImage::GetHarvestingMinigameRecord() const { return sprite_harvesting_record; }
 u32 GameStateSaveImage::GetAnimalCareMinigameRecord() const { return sprite_animal_care_record; }
 u32 GameStateSaveImage::GetWateringMinigameRecord() const { return sprite_watering_record; }
-void GameStateSaveImage::SetFlag0() { owns_mountain_cottage = true; }
-void GameStateSaveImage::SetFlag1() { owns_town_cottage = true; }
-void GameStateSaveImage::SetFlag2() { owns_seaside_cottage = true; }
-void GameStateSaveImage::SetFlag3() { obtained_mythic_tool = true; }
+void GameStateSaveImage::MarkMountainCottageOwned() { owns_mountain_cottage = true; }
+void GameStateSaveImage::MarkTownCottageOwned() { owns_town_cottage = true; }
+void GameStateSaveImage::MarkSeasideCottageOwned() { owns_seaside_cottage = true; }
+void GameStateSaveImage::MarkMythicToolObtained() { obtained_mythic_tool = true; }
 
 asm_unified(
     ".text\n"
@@ -524,7 +524,7 @@ asm_unified(
     "    b .Ljp_080112F8\n"
     ".Ljp_08011274:\n"
     "    adds r0, r6, #0\n"
-    "    bl SetFlag1__18GameStateSaveImage\n"
+    "    bl MarkTownCottageOwned__18GameStateSaveImage\n"
     "    b .Ljp_080112F8\n"
     ".Ljp_0801127C:\n"
     "    movs r1, #0xfa\n"
@@ -717,7 +717,7 @@ bool GameStateSaveImage::CollectShippingRevenue()
     return value != 0;
 }
 
-void GameStateSaveImage::SetFlag4() { offered_small_fish_at_beach = true; }
+void GameStateSaveImage::MarkSmallFishOfferedAtBeach() { offered_small_fish_at_beach = true; }
 
 bool GameStateSaveImage::UpdateHarvestingMinigameRecord(u32 value)
 {

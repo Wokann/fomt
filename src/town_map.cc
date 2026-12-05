@@ -159,13 +159,13 @@ extern "C" void LoadTownMapBackground(TownMapUiCore * core)
         CopyBgMapRect(core, 30, 10, 10, 5, 3, gTownMapFallTilemapPatch);
     if (season == SEASON_SUMMER)
         CopyBgMapRect(core, 29, 24, 7, 3, 2, gTownMapSummerTilemapPatch);
-    if (core->save->GetFlag0())
+    if (core->save->HasMountainCottage())
         CopyBgMapRect(core, 29, 0, 5, 3, 2,
             winter ? gTownMapMountainCottageWinterTilemap : gTownMapMountainCottageTilemap);
-    if (core->save->GetFlag1())
+    if (core->save->HasTownCottage())
         CopyBgMapRect(core, 29, 14, 5, 2, 2,
             winter ? gTownMapTownCottageWinterTilemap : gTownMapTownCottageTilemap);
-    if (core->save->GetFlag2())
+    if (core->save->HasSeasideCottage())
         CopyBgMapRect(core, 29, 27, 6, 3, 3,
             winter ? gTownMapSeasideCottageWinterTilemap : gTownMapSeasideCottageTilemap);
 }
@@ -199,11 +199,11 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
     i32 hotspot = core->current_hotspot;
     if (delta_x != 0 || delta_y != 0) {
         hotspot = TOWN_MAP_HOTSPOT_COUNT;
-        if (core->save->GetFlag0() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[0]))
+        if (core->save->HasMountainCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[0]))
             hotspot = 0;
-        else if (core->save->GetFlag1() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[2]))
+        else if (core->save->HasTownCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[2]))
             hotspot = 2;
-        else if (core->save->GetFlag2() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[1]))
+        else if (core->save->HasSeasideCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[1]))
             hotspot = 1;
         else {
             i32 first = core->save->display_options.show_clock ? 3 : 9;

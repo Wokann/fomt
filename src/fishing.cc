@@ -1042,7 +1042,7 @@ asm_unified(
     "    cmp r0, #0\n"
     "    bne .Lscalar_8_72\n"
     "    mov r0, r9\n"
-    "    bl GetFlag4__C18GameStateSaveImage\n"
+    "    bl HasOfferedSmallFishAtBeach__C18GameStateSaveImage\n"
     "    lsls r0, r0, #24\n"
     "    cmp r0, #0\n"
     "    bne .Lscalar_8_73\n"

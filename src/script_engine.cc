@@ -6444,7 +6444,7 @@ asm_unified(
     "    lsls r1, r1, #2\n"
     "    adds r0, r5, r1\n"
     "    ldr r0, [r0]\n"
-    "    bl GetFlag3__C18GameStateSaveImage\n"
+    "    bl HasObtainedMythicTool__C18GameStateSaveImage\n"
     "    lsls r0, r0, #0x18\n"
     "    lsrs r4, r0, #0x18\n"
     "    adds r2, r5, #0\n"
@@ -8252,7 +8252,7 @@ asm_unified(
     "    lsls r2, r2, #2\n"
     "    adds r0, r5, r2\n"
     "    ldr r0, [r0]\n"
-    "    bl SetFlag3__18GameStateSaveImage\n"
+    "    bl MarkMythicToolObtained__18GameStateSaveImage\n"
     "    b .LscriptCall_44A6\n"
     ".LscriptCall_442A:\n"
     "    cmp r7, #0x5f\n"
@@ -10457,14 +10457,14 @@ asm_unified(
     "    lsls r1, r1, #2\n"
     "    adds r0, r5, r1\n"
     "    ldr r0, [r0]\n"
-    "    bl SetFlag0__18GameStateSaveImage\n"
+    "    bl MarkMountainCottageOwned__18GameStateSaveImage\n"
     "    b .LscriptCall_5C96\n"
     ".LscriptCall_556E:\n"
     "    movs r2, #0xd4\n"
     "    lsls r2, r2, #2\n"
     "    adds r0, r5, r2\n"
     "    ldr r0, [r0]\n"
-    "    bl SetFlag2__18GameStateSaveImage\n"
+    "    bl MarkSeasideCottageOwned__18GameStateSaveImage\n"
     "    b .LscriptCall_5C96\n"
     ".LscriptCall_557C:\n"
     "    movs r4, #0xda\n"
@@ -12480,11 +12480,11 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_BARN_UPGRADE_LEVEL:
         return engine->save->farm.barn.GetUpgradeLevel();
     case VAR_HAS_MOUNTAIN_COTTAGE:
-        return engine->save->GetFlag0();
+        return engine->save->HasMountainCottage();
     case VAR_HAS_TOWN_COTTAGE:
-        return engine->save->GetFlag1();
+        return engine->save->HasTownCottage();
     case VAR_HAS_SEASIDE_COTTAGE:
-        return engine->save->GetFlag2();
+        return engine->save->HasSeasideCottage();
     case VAR_HAS_BATHROOM:
         return engine->save->farm.farm_house.HasBathroom();
     case VAR_HAS_REFRIGERATOR:
