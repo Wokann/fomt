@@ -171,7 +171,7 @@ struct PlayerActor : PlayerActorBase {
     inline bool IsHoldingActorGraphic() const;
 
     u8 action_state;
-    u8 unk_3D;
+    u8 action_timer;
     u8 movement_mode;
     u8 tool_action_kind;
     u8 tool_charge_level;
@@ -222,7 +222,7 @@ struct PlayerActor : PlayerActorBase {
     PlayerHeldGraphic held_graphic;
     u8 unk_A4;
     u8 unk_A5;
-    u16 unk_A6;
+    u16 empty_handed_idle_frames;
     MaryHeldItemKind presented_item_kind;
     i32 presented_item_id;
     bool presented_item_wrapped;

@@ -51,7 +51,7 @@ struct FarmStatusPageEntry {
 
 // The overlay uses the signed Y and X fields. The final two words are copied
 // during insertion but their meaning is not yet established.
-struct FarmStatusMarkerRow {
+struct FarmStatusEarningsMarkerRow {
     i16 y;
     i32 x;
     u32 unk_08;
@@ -288,7 +288,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
     NewGameTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
     NewGameTextTileBuffer<12> not_assigned;
     NewGameTextTileBuffer<12> name_tiles[7];
-    FarmStatusEntries<FarmStatusMarkerRow, 21> markers;
+    FarmStatusEntries<ScrollMenuSpriteRow, 21> task_markers;
 };
 
 struct FarmStatusEarningsPage : ScrollMenuPage {
@@ -753,8 +753,8 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
 #endif
     NewGameTextTileBuffer<INCOME_LABEL_WIDTH> income;
     NewGameTextTileBuffer<EXPENSE_LABEL_WIDTH> expenses;
-    FarmStatusEntries<FarmStatusMarkerRow, 61> markers_1264;
-    FarmStatusEntries<FarmStatusMarkerRow, 60> markers_1638;
+    FarmStatusEntries<FarmStatusEarningsMarkerRow, 61> income_markers;
+    FarmStatusEntries<FarmStatusEarningsMarkerRow, 60> expense_markers;
 };
 
 struct FarmStatusToolsPage : ScrollMenuPage {

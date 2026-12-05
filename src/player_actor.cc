@@ -594,11 +594,11 @@ enum { NO_SELECTED_ANIMAL = 100 };
 
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
-      action_state(0), unk_3D(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
+      action_state(0), action_timer(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), unk_79(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
-      unk_A4(1), unk_A6(0), presented_item_kind(HELD_ITEM_KIND_NONE),
+      unk_A4(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
       action_active(0), unk_C1(0),
@@ -687,13 +687,13 @@ void PlayerActor::vfunc_A4()
 {
     action_state = 0;
     movement_mode = 0;
-    unk_A6 = 0;
+    empty_handed_idle_frames = 0;
 }
 
 void PlayerActor::EnterHotSpringBathingState()
 {
     action_state = 8;
-    unk_3D = 0xFF;
+    action_timer = 0xFF;
 }
 
 void PlayerActor::ExitHotSpringBathingState()
@@ -1982,7 +1982,7 @@ void PlayerActor::CycleSelectedTool(bool front)
             cycles = CycleFarmerToolForward(*farmer);
         if (cycles != 0) {
             action_state = 0x15;
-            unk_3D = 20;
+            action_timer = 20;
             ShowSelectedToolGraphic();
             FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
         }
@@ -12218,7 +12218,7 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 void PlayerActor::BeginToolUse()
 {
     action_state = 0x0A;
-    unk_3D = 20;
+    action_timer = 20;
     ShowSelectedToolGraphic();
     FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
     Farmer & owner = *farmer;
