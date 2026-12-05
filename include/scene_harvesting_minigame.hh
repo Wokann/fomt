@@ -9,6 +9,7 @@
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
 #include "new_game_ui.hh"
+#include "sprite_oam.h"
 
 struct HarvestSpriteHarvestingSetup {
     HarvestSpriteHarvestingSetup() : sprite_variant(4), experience(18) {}
@@ -20,12 +21,24 @@ struct HarvestingMinigameHandleOwner {
     HarvestingMinigameHandleOwner() : value(nullptr) {}
     ~HarvestingMinigameHandleOwner() { delete value; }
     IndexedResourceHandle * operator->() const { return value; }
+    void Reset(IndexedResourceHandle * replacement)
+    {
+        if (replacement != value)
+            delete value;
+        value = replacement;
+    }
     IndexedResourceHandle * value;
 };
 
 struct HarvestingMinigameParametersOwner {
     HarvestingMinigameParametersOwner() : value(nullptr) {}
     ~HarvestingMinigameParametersOwner() { delete value; }
+    void Reset(IndexedResourceSpriteParameters * replacement)
+    {
+        if (replacement != value)
+            delete value;
+        value = replacement;
+    }
     IndexedResourceSpriteParameters * value;
 };
 
@@ -90,7 +103,8 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HarvestingMinigameArchiveOwner archive_434;
     HarvestingMinigameArchiveOwner archive_438;
     HardwareBlendOwner blend;
-    u8 unk_440[0x20];
+    HardwareSpriteOamEntry timer_sprite;
+    u8 unk_448[0x18];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     HarvestingMinigameHandleOwner sprite_460_handle;
     HarvestingMinigameParametersOwner sprite_460_parameters;
