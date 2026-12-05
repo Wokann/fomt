@@ -6,10 +6,15 @@
 #include <stdlib.h>
 #include "allocation_failure.hh"
 
+#define SAVED_MAP_NO_TILE_INDEX    0xFFFF
+#define SAVED_MAP_NO_PALETTE_INDEX 0xFF
+
 // Tiles are copied to VRAM at tile_index * 32; palettes are copied to the
 // selected map palette buffer at palette_index * 32. The fourth byte is
 // ordinary structure padding, copied with the value by the native helpers.
 struct SavedMapGraphicsSlot {
+    SavedMapGraphicsSlot() : tile_index(SAVED_MAP_NO_TILE_INDEX), palette_index(SAVED_MAP_NO_PALETTE_INDEX) {}
+
     u16 tile_index;
     u8 palette_index;
 };
