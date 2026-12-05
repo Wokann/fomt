@@ -1,80 +1,54 @@
 #include "farm_terrain.hh"
 #include "farm.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .cpu arm7tdmi\n"
-    "\n"
-    "    @ Indexed terrain copying remains native until its C++ matches.\n"
-    "    @ Farm initialization is compiled from src/farm_terrain.cc.\n"
-    "    thumb_func_start ApplyMapTerrainPatch\n"
-    "ApplyMapTerrainPatch:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    adds r5, r0, #0\n"
-    "    adds r6, r1, #0\n"
-    "    adds r4, r2, #0\n"
-    "    cmp r5, #0\n"
-    "    beq .L080171EC\n"
-    "    cmp r6, #0\n"
-    "    beq .L080171EC\n"
-    "    ldr r2, [r4, #0x14]\n"
-    "    cmp r2, #0\n"
-    "    beq .L080171EC\n"
-    "    ldr r0, [r4, #0x10]\n"
-    "    mov r8, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .L080171EC\n"
-    "    ldrb r7, [r4]\n"
-    "    adds r0, r3, r7\n"
-    "    cmp r0, r6\n"
-    "    bhi .L080171EC\n"
-    "    lsls r1, r3, #2\n"
-    "    adds r1, r5, r1\n"
-    "    ldr r0, [sp, #0x1c]\n"
-    "    muls r0, r6, r0\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r5, r1, r0\n"
-    "    ldrb r4, [r4, #1]\n"
-    "    mov ip, r4\n"
-    "    movs r0, #0\n"
-    "    cmp r0, ip\n"
-    "    bhs .L080171EC\n"
-    "    lsls r6, r6, #2\n"
-    "    mov sb, r6\n"
-    ".L080171C6:\n"
-    "    movs r1, #0\n"
-    "    adds r6, r0, #1\n"
-    "    cmp r1, r7\n"
-    "    bhs .L080171E4\n"
-    "    mov r3, r8\n"
-    "    adds r4, r5, #0\n"
-    ".L080171D2:\n"
-    "    ldrb r0, [r2]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r0, r3\n"
-    "    ldr r0, [r0]\n"
-    "    stm r4!, {r0}\n"
-    "    adds r2, #1\n"
-    "    adds r1, #1\n"
-    "    cmp r1, r7\n"
-    "    blo .L080171D2\n"
-    ".L080171E4:\n"
-    "    add r5, sb\n"
-    "    adds r0, r6, #0\n"
-    "    cmp r0, ip\n"
-    "    blo .L080171C6\n"
-    ".L080171EC:\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-);
+#include <iterator>
+
+static inline void CopyTerrainPatchRows(FieldRenderTileAttributes * destination, u32 width,
+    u8 const * indices, FieldRenderTileAttributes const * attributes,
+    FieldRenderRectDescriptor const & patch, u32 columns, u32 x, u32 y)
+{
+    FieldRenderTileAttributes * first_column = &destination[x];
+    FieldRenderTileAttributes * first_cell = first_column + width * y;
+    u8 * row_bytes = reinterpret_cast<u8 *>(first_cell);
+    u32 height = patch.height;
+    u32 row = 0;
+    if (row < height) {
+        u32 row_stride = width * sizeof(*destination);
+        do {
+            u32 column = 0;
+            u32 next_row = row + 1;
+            if (column < columns) {
+                FieldRenderTileAttributes const * lookup = attributes;
+                FieldRenderTileAttributes * cell = reinterpret_cast<FieldRenderTileAttributes *>(row_bytes);
+                do {
+                    *cell++ = lookup[*indices++];
+                    ++column;
+                } while (column < columns);
+            }
+            std::advance(row_bytes, row_stride);
+            row = next_row;
+        } while (row < height);
+    }
+}
+
+EC void ApplyMapTerrainPatch(FieldRenderTileAttributes * destination, u32 width,
+    FieldRenderRectDescriptor const & patch, u32 x, u32 y)
+{
+    if (destination == nullptr || width == 0)
+        return;
+    u8 const * indices = patch.terrain_indices;
+    if (indices == nullptr)
+        return;
+    FieldRenderTileAttributes const * attributes = patch.terrain_attributes;
+    if (attributes == nullptr)
+        return;
+
+    u32 columns = patch.width;
+    if (x + columns > width)
+        return;
+
+    CopyTerrainPatchRows(destination, width, indices, attributes, patch, columns, x, y);
+}
 
 
 EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,

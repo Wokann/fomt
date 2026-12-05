@@ -7,7 +7,7 @@
 struct Farm;
 
 EXTERN_C
-// Still native: horizontal fit is checked, but destination height is not.
+// The caller supplies enough destination rows for the patch.
 void ApplyMapTerrainPatch(FieldRenderTileAttributes * destination, u32 width,
     FieldRenderRectDescriptor const & patch, u32 x, u32 y);
 // Winter uses the low input byte; nonzero selects the alternate map and patches.
