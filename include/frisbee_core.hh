@@ -147,9 +147,9 @@ struct FrisbeeCore : HardwareContext {
     ObjPaletteCollectionEntry palette_4F8;
     FrisbeeSpriteTiles sprite_tiles[4];
     FrisbeePalettePairTiles palette_pair_tiles;
-    u8 unk_558[0x1D58 - 0x558];
-    u8 unk_1D58;
-    u8 unk_1D59;
+    u32 background_animation_tiles[4][48 * TILE_SIZE_4BPP / sizeof(u32)];
+    u8 background_animation_frame;
+    u8 background_animation_tick;
     // Loaded by the background initializer and copied to BG screen block30.
     u16 background_tilemap[20][32];
     u8 unk_225A[2];

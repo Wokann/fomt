@@ -122,8 +122,8 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     dog_affection = save->dog.GetAffection();
     unk_225C = 0;
     unk_2260 = 0;
-    unk_1D58 = 0;
-    unk_1D59 = 0;
+    background_animation_frame = 0;
+    background_animation_tick = 0;
     first_throw_distance = 0;
     second_throw_distance = 0;
     last_distance = save->dog.frisbee_record;
@@ -4611,7 +4611,7 @@ extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
     Unpack(gBeachBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
     // Retail copies all BG banks, including 352 bytes beyond this palette.
     CopyHardwareDma3(gFrisbeeBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-    Unpack(gFrisbeeBackgroundAnimationTiles, core->unk_558);
+    Unpack(gFrisbeeBackgroundAnimationTiles, core->background_animation_tiles);
     void * const * context = reinterpret_cast<void * const *>(core);
     GetHardwareDisplayState(context)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
