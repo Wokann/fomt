@@ -115,6 +115,7 @@ struct GameSceneResumeRequest {
         GameSceneTownMapSelection town_map_selection;
         MaryGameCubeLinkResult gamecube_link_result;
         bool harvest_sprite_minigame_succeeded;
+        bool chicken_festival_won;
         i32 festival_animal_index;  // Original livestock slot, or -1 on cancellation.
     };
 
