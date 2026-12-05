@@ -235,7 +235,7 @@ asm_unified(
 #endif
 
 DogActor::DogActor(GameObject * world, Dog * saved, Location * ball_location)
-    : AnimalActor(world, Actor(*saved).location, ANIMATION_ID_0832),
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_ID_0832),
       dog(saved), ball_location(ball_location), jump_in_progress(false)
 {
     if (saved->state == Dog::STATE_RETURN_BALL) {
@@ -2113,7 +2113,7 @@ EntityVisualController * DogActor::CreateVisualController()
 
 
 HorseActor::HorseActor(GameObject * world, Horse * saved)
-    : AnimalActor(world, Actor(*saved).location, ANIMATION_ID_1922), horse(saved), jump_in_progress(false)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_ID_1922), horse(saved), jump_in_progress(false)
 {
     PlayerActor * player = static_cast<PlayerActor *>(world->GetEntity(ENTITY_PLAYER));
     rider_mounted = player != 0 && player->IsRidingHorse();
@@ -2534,7 +2534,7 @@ EntityVisualController * HorseActor::CreateVisualController()
 }
 
 ChickenActor::ChickenActor(GameObject * world, Chicken * saved)
-    : AnimalActor(world, Actor(*saved).location, 0x720)
+    : AnimalActor(world, saved->GetLocation(), 0x720)
 {
     livestock = saved;
 
@@ -2836,7 +2836,7 @@ EntityVisualController * ChickenActor::CreateVisualController()
 
 
 CowActor::CowActor(GameObject * world, Cow * saved)
-    : AnimalActor(world, Actor(*saved).location, 0x2B0)
+    : AnimalActor(world, saved->GetLocation(), 0x2B0)
 {
     livestock = saved;
 
@@ -3279,7 +3279,7 @@ EntityVisualController * CowActor::CreateVisualController()
 
 
 SheepActor::SheepActor(GameObject * world, Sheep * saved)
-    : AnimalActor(world, Actor(*saved).location, 0x921)
+    : AnimalActor(world, saved->GetLocation(), 0x921)
 {
     livestock = saved;
 

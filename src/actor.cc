@@ -5,9 +5,9 @@ Actor::Actor(ActorLocation const & a_location)
     location = a_location;
 }
 
-Actor::Actor(Actor const & other)
+ActorLocation Actor::GetLocation() const
 {
-    location = other.location;
+    return location;
 }
 
 void Actor::SetLocation(ActorLocation const & a_location)

@@ -281,7 +281,7 @@ void Coop::DayUpdate()
             else if (feed_count != 0)
             {
                 // TODO: what's up with that?
-                if (Actor(*chicken).location.GetMap() == 0x11)
+                if (chicken->GetLocation().GetMap() == 0x11)
                 {
                     feed_count--;
                     chicken->SetFed();
@@ -293,7 +293,7 @@ void Coop::DayUpdate()
 
         if (chicken->method_0809BCC0())
         {
-            egg[i] = Egg(Actor(*chicken).location, chicken->ConsumeProduct());
+            egg[i] = Egg(chicken->GetLocation(), chicken->ConsumeProduct());
         }
     }
 

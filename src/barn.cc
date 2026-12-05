@@ -482,7 +482,7 @@ void Barn::DayUpdate()
             if (!barn_animal->HasBeenFed() && !barn_animal->IsPregnant() && feed_count != 0)
             {
                 // TODO: what's up with that?
-                if (Actor(*barn_animal).location.GetMap() == 0x25)
+                if (barn_animal->GetLocation().GetMap() == 0x25)
                 {
                     feed_count--;
                     barn_animal->SetFed();

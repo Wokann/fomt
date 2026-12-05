@@ -37,7 +37,7 @@ struct ActorLocation : public Location
 struct Actor
 {
     Actor(ActorLocation const & location);
-    Actor(Actor const & other);
+    ActorLocation GetLocation() const;
 
     void SetLocation(ActorLocation const & location);
 

@@ -2669,9 +2669,9 @@ static inline void AddFarmMapLocation(FarmMapScreenCore * map, Location location
     map->AddLocationMarker(location.GetMap(), location.GetX(), location.GetY(), entry);
 }
 
-static inline void AddFarmMapActor(FarmMapScreenCore * map, Actor actor, u32 entry)
+static inline void AddFarmMapActor(FarmMapScreenCore * map, Actor const & actor, u32 entry)
 {
-    AddFarmMapLocation(map, actor.location, entry);
+    AddFarmMapLocation(map, actor.GetLocation(), entry);
 }
 
 inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next)
@@ -2957,7 +2957,7 @@ asm_unified(
     "    ldr r0, .Lscalar_6_18\n"
     "    adds r1, r2, r0\n"
     "    add r0, sp, #20\n"
-    "    bl __5ActorRC5Actor\n"
+    "    bl GetLocation__C5Actor\n"
     "    adds r0, r6, #0\n"
     "    add r1, sp, #20\n"
     "    movs r2, #6\n"
@@ -3009,7 +3009,7 @@ asm_unified(
     "    bne .Lscalar_6_6\n"
     "    add r0, sp, #20\n"
     "    adds r1, r3, #0\n"
-    "    bl __5ActorRC5Actor\n"
+    "    bl GetLocation__C5Actor\n"
     "    adds r0, r6, #0\n"
     "    add r1, sp, #20\n"
     "    movs r2, #6\n"
@@ -3449,7 +3449,7 @@ asm_unified(
     "    beq .Lscalar_6_27\n"
     ".Lscalar_6_26:\n"
     "    add r0, sp, #20\n"
-    "    bl __5ActorRC5Actor\n"
+    "    bl GetLocation__C5Actor\n"
     "    add r0, sp, #12\n"
     "    add r1, sp, #20\n"
     "    movs r2, #6\n"
@@ -3529,7 +3529,7 @@ asm_unified(
     ".Lscalar_6_31:\n"
     "    add r0, sp, #20\n"
     "    adds r1, r4, #0\n"
-    "    bl __5ActorRC5Actor\n"
+    "    bl GetLocation__C5Actor\n"
     "    add r0, sp, #12\n"
     "    add r1, sp, #20\n"
     "    movs r2, #6\n"
@@ -3605,7 +3605,7 @@ asm_unified(
     "    ldr r3, .Lscalar_6_43\n"
     "    adds r1, r1, r3\n"
     "    add r0, sp, #20\n"
-    "    bl __5ActorRC5Actor\n"
+    "    bl GetLocation__C5Actor\n"
     "    add r0, sp, #12\n"
     "    add r1, sp, #20\n"
     "    movs r2, #6\n"

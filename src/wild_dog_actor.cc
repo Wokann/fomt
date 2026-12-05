@@ -267,7 +267,7 @@ u32 WildDogState4::GetMotion(WildDogActor const * actor) const
 }
 
 WildDogActor::WildDogActor(GameObject * world, WildDogRuntimeData * saved)
-    : AnimalActor(world, Actor(*saved).location, 0x9C7), saved_model(saved)
+    : AnimalActor(world, saved->GetLocation(), 0x9C7), saved_model(saved)
 {
     behaviors[0] = new WildDogState0();
     behaviors[1] = new WildDogState1();

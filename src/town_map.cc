@@ -1056,7 +1056,7 @@ asm_unified(
     "\tldr r3, .Ljp_08078A20 @ =0x00001C70\n"
     "\tadds r1, r1, r3\n"
     "\tadd r0, sp, #0x2c\n"
-    "\tbl __5ActorRC5Actor\n"
+    "\tbl GetLocation__C5Actor\n"
     "\tadds r0, r7, #0\n"
     "\tadd r1, sp, #0x2c\n"
     "\tmovs r2, #1\n"
