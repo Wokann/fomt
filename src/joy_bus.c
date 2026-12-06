@@ -15,11 +15,6 @@ void InitializeJoyBusContext(JoyBusContext * context)
     gJoyBusContext->remote_code = 0;
 }
 
-asm_unified(
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
-
 void ResetJoyBusLinkRegisters(void)
 {
 #if defined(REGION_EU) || defined(REGION_DE)
@@ -359,233 +354,133 @@ void HandleJoyBusInterrupt(void)
     gJoyBusContext->command_timeout_ticks = 0;
 }
 
-asm_unified(
-    "    thumb_func_start HandleJoyBusReceivedPacket\n"
-    "HandleJoyBusReceivedPacket:\n"
-    "    push {r4, r5, lr}\n"
-    "    sub sp, #8\n"
-    "    adds r3, r0, #0\n"
-    "    ldr r0, .Ljoy_receive_0020\n"
-    "    ldr r2, [r0]\n"
-    "    ldr r1, [r2]\n"
-    "    adds r5, r0, #0\n"
-    "    cmp r1, #4\n"
-    "    bls .Ljoy_receive_0014\n"
-    "    b .Ljoy_receive_0180\n"
-    ".Ljoy_receive_0014:\n"
-    "    ldr r0, [r2]\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljoy_receive_0024\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljoy_receive_0020: .word gCurrentJoyBusCommand\n"
-    ".Ljoy_receive_0024: .word .Ljoy_receive_0028\n"
-    ".Ljoy_receive_0028: @ jump table\n"
-    "    .word .Ljoy_receive_0184 @ case 0\n"
-    "    .word .Ljoy_receive_003C @ case 1\n"
-    "    .word .Ljoy_receive_0070 @ case 2\n"
-    "    .word .Ljoy_receive_00AE @ case 3\n"
-    "    .word .Ljoy_receive_0070 @ case 4\n"
-    ".Ljoy_receive_003C:\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    cmp r0, #1\n"
-    "    bhi .Ljoy_receive_0046\n"
-    "    b .Ljoy_receive_0184\n"
-    ".Ljoy_receive_0046:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljoy_receive_004C\n"
-    "    b .Ljoy_receive_0184\n"
-    ".Ljoy_receive_004C:\n"
-    "    ldr r0, .Ljoy_receive_005C\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, [r3]\n"
-    "    ldr r0, [r0, #8]\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljoy_receive_0060\n"
-    "    movs r0, #1\n"
-    "    b .Ljoy_receive_0186\n"
-    "    .align 2, 0\n"
-    ".Ljoy_receive_005C: .word gJoyBusContext\n"
-    ".Ljoy_receive_0060:\n"
-    "    ldr r1, .Ljoy_receive_006C\n"
-    "    movs r0, #0x30\n"
-    "    strh r0, [r1]\n"
-    ".Ljoy_receive_0066:\n"
-    "    bl ResetJoyBusCommandResult\n"
-    "    b .Ljoy_receive_0184\n"
-    "    .align 2, 0\n"
-    ".Ljoy_receive_006C: .word REG_JOYSTAT\n"
-    ".Ljoy_receive_0070:\n"
-    "    ldr r4, [r5]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljoy_receive_00AA\n"
-    "    cmp r0, #1\n"
-    "    blo .Ljoy_receive_0082\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljoy_receive_00A4\n"
-    "    b .Ljoy_receive_0184\n"
-    ".Ljoy_receive_0082:\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0x42\n"
-    "    bne .Ljoy_receive_009C\n"
-    "    ldrb r0, [r3, #2]\n"
-    "    ldrb r1, [r3, #3]\n"
-    "    lsls r1, r1, #8\n"
-    "    orrs r0, r1\n"
-    "    ldr r1, [r4, #0x18]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljoy_receive_00D4\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0x43\n"
-    "    b .Ljoy_receive_0160\n"
-    ".Ljoy_receive_009C:\n"
-    "    cmp r0, #0x41\n"
-    "    bne .Ljoy_receive_0184\n"
-    "    movs r0, #5\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_00A4:\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0x46\n"
-    "    beq .Ljoy_receive_0066\n"
-    ".Ljoy_receive_00AA:\n"
-    "    movs r0, #7\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_00AE:\n"
-    "    ldr r4, [r5]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljoy_receive_00E6\n"
-    "    cmp r0, #1\n"
-    "    blo .Ljoy_receive_00C0\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljoy_receive_017C\n"
-    "    b .Ljoy_receive_0184\n"
-    ".Ljoy_receive_00C0:\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0x41\n"
-    "    bne .Ljoy_receive_00DE\n"
-    "    ldrb r0, [r3, #2]\n"
-    "    ldrb r1, [r3, #3]\n"
-    "    lsls r1, r1, #8\n"
-    "    orrs r0, r1\n"
-    "    ldr r1, [r4, #0x18]\n"
-    "    cmp r0, r1\n"
-    "    beq .Ljoy_receive_00D8\n"
-    ".Ljoy_receive_00D4:\n"
-    "    movs r0, #4\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_00D8:\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0x43\n"
-    "    b .Ljoy_receive_0160\n"
-    ".Ljoy_receive_00DE:\n"
-    "    cmp r0, #0x42\n"
-    "    bne .Ljoy_receive_0184\n"
-    "    movs r0, #6\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_00E6:\n"
-    "    ldr r1, [r4, #8]\n"
-    "    ldr r0, [r4, #0x18]\n"
-    "    cmp r1, r0\n"
-    "    bhs .Ljoy_receive_0144\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0x44\n"
-    "    bne .Ljoy_receive_017C\n"
-    "    ldrb r0, [r3, #1]\n"
-    "    ldr r1, [r4, #8]\n"
-    "    movs r2, #0xff\n"
-    "    ands r1, r2\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljoy_receive_017C\n"
-    "    ldr r0, [r4, #8]\n"
-    "    lsls r0, r0, #1\n"
-    "    ldr r1, [r4, #0x10]\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r1, [r3, #2]\n"
-    "    strb r1, [r0]\n"
-    "    ldrb r1, [r3, #3]\n"
-    "    strb r1, [r0, #1]\n"
-    "    ldr r2, [r5]\n"
-    "    ldr r0, [r2, #8]\n"
-    "    lsls r0, r0, #1\n"
-    "    ldr r1, [r2, #0x10]\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    ldrb r0, [r0, #1]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r1, r0\n"
-    "    ldrh r0, [r2, #0x1c]\n"
-    "    adds r1, r1, r0\n"
-    "    strh r1, [r2, #0x1c]\n"
-    "    ldr r0, [r2, #8]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r2, #8]\n"
-    "    ldr r0, .Ljoy_receive_0140\n"
-    "    ldr r1, [r0]\n"
-    "    movs r0, #0xc2\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r1, r0\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    "    b .Ljoy_receive_0184\n"
-    "    .align 2, 0\n"
-    ".Ljoy_receive_0140: .word gJoyBusContext\n"
-    ".Ljoy_receive_0144:\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0x45\n"
-    "    bne .Ljoy_receive_017C\n"
-    "    ldrb r0, [r3, #2]\n"
-    "    ldrb r1, [r3, #3]\n"
-    "    lsls r1, r1, #8\n"
-    "    orrs r0, r1\n"
-    "    ldrh r1, [r4, #0x1c]\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljoy_receive_015C\n"
-    "    movs r0, #3\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_015C:\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0x46\n"
-    ".Ljoy_receive_0160:\n"
-    "    movs r0, #0\n"
-    "    strb r2, [r1]\n"
-    "    strb r0, [r1, #1]\n"
-    "    strb r0, [r1, #2]\n"
-    "    strb r0, [r1, #3]\n"
-    "    ldr r1, .Ljoy_receive_0178\n"
-    "    ldr r0, [sp]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r4, #4]\n"
-    "    b .Ljoy_receive_0184\n"
-    "    .align 2, 0\n"
-    ".Ljoy_receive_0178: .word REG_JOY_TRANS\n"
-    ".Ljoy_receive_017C:\n"
-    "    movs r0, #8\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_0180:\n"
-    "    movs r0, #9\n"
-    "    b .Ljoy_receive_0186\n"
-    ".Ljoy_receive_0184:\n"
-    "    movs r0, #0\n"
-    ".Ljoy_receive_0186:\n"
-    "    add sp, #8\n"
-    "    pop {r4, r5}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-);
+enum {
+    JOY_BUS_SEND_HEADER = 'A',
+    JOY_BUS_RECEIVE_HEADER = 'B',
+    JOY_BUS_HEADER_ACK = 'C',
+    JOY_BUS_DATA_PACKET = 'D',
+    JOY_BUS_CHECKSUM_PACKET = 'E',
+    JOY_BUS_CHECKSUM_ACK = 'F',
+};
 
-enum { JOY_BUS_DATA_PACKET = 'D', JOY_BUS_CHECKSUM_PACKET = 'E' };
-
-// The interrupt handler takes separate snapshots of the active command words.
+// Take separate snapshots of command fields shared with the interrupt handler.
 #define READ_JOY_BUS_COMMAND_WORD(field) (*(u32 const volatile *)&(field))
+
+// The receive handler reserves eight bytes and sends the first four.
+typedef struct {
+    u8 bytes[8];
+} ALIGN(4) JoyBusAcknowledgment;
+
+static inline void SendJoyBusAcknowledgment(JoyBusCommand * command, JoyBusAcknowledgment * packet, u8 acknowledgment)
+{
+    u8 zero = 0;
+    u32 word;
+    packet->bytes[0] = acknowledgment;
+    packet->bytes[1] = zero;
+    packet->bytes[2] = zero;
+    packet->bytes[3] = zero;
+    {
+        volatile u32 * transmit = &REG_JOY_TRANS;
+        memcpy(&word, packet->bytes, sizeof(word));
+        *transmit = word;
+    }
+    ++command->phase;
+}
+
+u32 HandleJoyBusReceivedPacket(u32 const * received)
+{
+    u8 const * packet = (u8 const *)received;
+    JoyBusAcknowledgment acknowledgment;
+    JoyBusCommand * command;
+    JoyBusCommand * active = gCurrentJoyBusCommand;
+
+    switch (READ_JOY_BUS_COMMAND_WORD(active->kind)) {
+    case 0:
+        break;
+    case 1:
+        switch (gCurrentJoyBusCommand->phase) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            if (*(u32 const *)(void const *)packet != gJoyBusContext->remote_code)
+                return 1;
+            REG_JOYSTAT = 0x30;
+            ResetJoyBusCommandResult();
+            break;
+        }
+        break;
+    case 2:
+    case 4:
+        command = gCurrentJoyBusCommand;
+        switch (command->phase) {
+        case 0:
+            if (packet[0] == JOY_BUS_RECEIVE_HEADER) {
+                u32 size = packet[2] | (packet[3] << 8);
+                if (size != command->halfword_count)
+                    return 4;
+                SendJoyBusAcknowledgment(command, &acknowledgment, JOY_BUS_HEADER_ACK);
+            } else if (packet[0] == JOY_BUS_SEND_HEADER)
+                return 5;
+            break;
+        case 1:
+            return 7;
+        case 2:
+            if (packet[0] != JOY_BUS_CHECKSUM_ACK)
+                return 7;
+            ResetJoyBusCommandResult();
+            break;
+        }
+        break;
+    case 3:
+        command = gCurrentJoyBusCommand;
+        switch (command->phase) {
+        case 0:
+            if (packet[0] == JOY_BUS_SEND_HEADER) {
+                u32 size = packet[2] | (packet[3] << 8);
+                if (size != command->halfword_count)
+                    return 4;
+                SendJoyBusAcknowledgment(command, &acknowledgment, JOY_BUS_HEADER_ACK);
+            } else if (packet[0] == JOY_BUS_RECEIVE_HEADER)
+                return 6;
+            break;
+        case 1:
+            if (READ_JOY_BUS_COMMAND_WORD(command->halfword_index) < command->halfword_count) {
+                u8 * destination;
+                if (packet[0] != JOY_BUS_DATA_PACKET ||
+                    packet[1] != (READ_JOY_BUS_COMMAND_WORD(command->halfword_index) & 0xff))
+                    goto invalid_data;
+                destination = (u8 *)(2 * READ_JOY_BUS_COMMAND_WORD(command->halfword_index) + (u32)command->buffer);
+                destination[0] = packet[2];
+                destination[1] = packet[3];
+                {
+                    u8 const * payload;
+                    active = gCurrentJoyBusCommand;
+                    payload = (u8 const *)(2 * READ_JOY_BUS_COMMAND_WORD(active->halfword_index) + (u32)active->buffer);
+                    active->checksum += payload[0] | (payload[1] << 8);
+                    active->halfword_index = READ_JOY_BUS_COMMAND_WORD(active->halfword_index) + 1;
+                }
+                ++gJoyBusContext->transferred_halfwords;
+            } else {
+                u32 checksum;
+                if (packet[0] != JOY_BUS_CHECKSUM_PACKET)
+                    goto invalid_data;
+                checksum = packet[2] | (packet[3] << 8);
+                if (command->checksum != checksum)
+                    return 3;
+                SendJoyBusAcknowledgment(command, &acknowledgment, JOY_BUS_CHECKSUM_ACK);
+            }
+            break;
+        case 2:
+        invalid_data:
+            return 8;
+        }
+        break;
+    default:
+        return 9;
+    }
+    return 0;
+}
 
 u32 HandleJoyBusSend(void)
 {
