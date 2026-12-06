@@ -1,218 +1,63 @@
 #pragma implementation "world_prop_entities.hh"
 #include "world_prop_entities.hh"
-#include "entity_ui.hh"
 #include <stdlib.h>
 
-asm(".include \"asm/macro.inc\"\n");
+static inline u8 GetScrollingSpriteWidth(u32 kind)
+{
+    // Keep the width lookup independent of the animation index in agbcp.
+    i32 reverse_index = -static_cast<i32>(kind);
+    return (gEntityEventScrollingSpriteTypes - reverse_index)->width;
+}
 
-asm_unified(
-    ".text\n"
-    "    thumb_func_start __21EventScrollingSpritesP10GameObjectb\n"
-    "__21EventScrollingSpritesP10GameObjectb:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, r9\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #108\n"
-    "    mov r8, r0\n"
-    "    mov sl, r1\n"
-    "    lsls r2, r2, #24\n"
-    "    lsrs r2, r2, #24\n"
-    "    str r2, [sp, #92]\n"
-    "    movs r0, #0\n"
-    "    mov r1, r8\n"
-    "    str r0, [r1, #0]\n"
-    "    add r5, sp, #12\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #0]\n"
-    "    ldr r1, [r0, #124]\n"
-    "    mov r0, sl\n"
-    "    bl _call_via_r1\n"
-    "    adds r1, r0, #0\n"
-    "    ldr r3, [sp, #92]\n"
-    "    cmp r3, #0\n"
-    "    beq .Lscrolling_constructor_1\n"
-    "    ldr r0, .Lscrolling_constructor_0\n"
-    "    ldrh r2, [r0, #2]\n"
-    "    b .Lscrolling_constructor_2\n"
-    ".Lscrolling_constructor_0: .word gEntityEventScrollingSpriteTypes\n"
-    ".Lscrolling_constructor_1:\n"
-    "    ldr r0, .Lscrolling_constructor_6\n"
-    "    ldrh r2, [r0, #0]\n"
-    ".Lscrolling_constructor_2:\n"
-    "    movs r0, #6\n"
-    "    str r0, [sp, #0]\n"
-    "    movs r0, #29\n"
-    "    str r0, [sp, #4]\n"
-    "    add r4, sp, #8\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r4, #0]\n"
-    "    adds r0, r5, #0\n"
-    "    mov r3, sl\n"
-    "    bl __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib\n"
-    "    movs r0, #200\n"
-    "    lsls r0, r0, #15\n"
-    "    str r0, [r5, #64]\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #68\n"
-    "    movs r0, #150\n"
-    "    lsls r0, r0, #1\n"
-    "    strh r0, [r1, #0]\n"
-    "    ldr r0, .Lscrolling_constructor_7\n"
-    "    str r0, [r5, #72]\n"
-    "    ldr r0, .Lscrolling_constructor_6\n"
-    "    ldrb r1, [r0, #4]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #76\n"
-    "    strb r1, [r0, #0]\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #77\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1, #0]\n"
-    "    mov r0, r8\n"
-    "    ldr r1, [r0, #0]\n"
-    "    str r4, [sp, #104]\n"
-    "    cmp r1, #4\n"
-    "    bhi .Lscrolling_constructor_4\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #4\n"
-    "    adds r0, #4\n"
-    "    add r0, r8\n"
-    "    cmp r0, #0\n"
-    "    beq .Lscrolling_constructor_3\n"
-    "    add r1, sp, #12\n"
-    "    bl __20EventScrollingSpriteRC20EventScrollingSprite\n"
-    ".Lscrolling_constructor_3:\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1, #0]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1, #0]\n"
-    ".Lscrolling_constructor_4:\n"
-    "    add r0, sp, #12\n"
-    "    movs r1, #2\n"
-    "    bl _._19GameSceneSpriteBase\n"
-    "    movs r2, #0\n"
-    "    str r2, [sp, #96]\n"
-    "    add r7, sp, #12\n"
-    "    mov r3, sp\n"
-    "    adds r3, #89\n"
-    "    str r3, [sp, #100]\n"
-    ".Lscrolling_constructor_5:\n"
-    "    bl rand\n"
-    "    movs r1, #3\n"
-    "    bl __modsi3\n"
-    "    adds r6, r0, #0\n"
-    "    bl rand\n"
-    "    movs r1, #240\n"
-    "    lsls r1, r1, #1\n"
-    "    bl __umodsi3\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r4, .Lscrolling_constructor_8\n"
-    "    bl rand\n"
-    "    movs r1, #3\n"
-    "    bl __modsi3\n"
-    "    adds r0, r0, r4\n"
-    "    ldrb r4, [r0, #0]\n"
-    "    bl rand\n"
-    "    movs r1, #3\n"
-    "    bl __modsi3\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lscrolling_constructor_9\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0, #0]\n"
-    "    mov r9, r0\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #0]\n"
-    "    ldr r1, [r0, #124]\n"
-    "    mov r0, sl\n"
-    "    bl _call_via_r1\n"
-    "    adds r1, r0, #0\n"
-    "    ldr r3, [sp, #92]\n"
-    "    cmp r3, #0\n"
-    "    beq .Lscrolling_constructor_10\n"
-    "    lsls r0, r6, #3\n"
-    "    ldr r2, .Lscrolling_constructor_6\n"
-    "    adds r0, r0, r2\n"
-    "    ldrh r2, [r0, #2]\n"
-    "    b .Lscrolling_constructor_11\n"
-    "    .align 2, 0\n"
-    ".Lscrolling_constructor_6: .word gEntityEventScrollingSpriteTypes\n"
-    ".Lscrolling_constructor_7: .word 0x00002666\n"
-    ".Lscrolling_constructor_8: .word gEntityEventScrollingHeights\n"
-    ".Lscrolling_constructor_9: .word gEntityEventScrollingSpeeds\n"
-    ".Lscrolling_constructor_10:\n"
-    "    lsls r0, r6, #3\n"
-    "    ldr r3, .Lscrolling_constructor_14\n"
-    "    adds r0, r0, r3\n"
-    "    ldrh r2, [r0, #0]\n"
-    ".Lscrolling_constructor_11:\n"
-    "    movs r0, #6\n"
-    "    str r0, [sp, #0]\n"
-    "    movs r0, #29\n"
-    "    str r0, [sp, #4]\n"
-    "    movs r0, #0\n"
-    "    ldr r3, [sp, #104]\n"
-    "    strb r0, [r3, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    mov r3, sl\n"
-    "    bl __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib\n"
-    "    lsls r0, r5, #16\n"
-    "    str r0, [r7, #64]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #68\n"
-    "    strh r4, [r0, #0]\n"
-    "    mov r0, r9\n"
-    "    str r0, [r7, #72]\n"
-    "    lsls r0, r6, #3\n"
-    "    ldr r1, .Lscrolling_constructor_14\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r1, [r0, #4]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #76\n"
-    "    strb r1, [r0, #0]\n"
-    "    movs r0, #1\n"
-    "    ldr r2, [sp, #100]\n"
-    "    strb r0, [r2, #0]\n"
-    "    mov r3, r8\n"
-    "    ldr r1, [r3, #0]\n"
-    "    cmp r1, #4\n"
-    "    bhi .Lscrolling_constructor_13\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #4\n"
-    "    adds r0, #4\n"
-    "    add r0, r8\n"
-    "    cmp r0, #0\n"
-    "    beq .Lscrolling_constructor_12\n"
-    "    add r1, sp, #12\n"
-    "    bl __20EventScrollingSpriteRC20EventScrollingSprite\n"
-    ".Lscrolling_constructor_12:\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1, #0]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1, #0]\n"
-    ".Lscrolling_constructor_13:\n"
-    "    add r0, sp, #12\n"
-    "    movs r1, #2\n"
-    "    bl _._19GameSceneSpriteBase\n"
-    "    ldr r2, [sp, #96]\n"
-    "    adds r2, #1\n"
-    "    str r2, [sp, #96]\n"
-    "    cmp r2, #3\n"
-    "    bls .Lscrolling_constructor_5\n"
-    "    mov r0, r8\n"
-    "    add sp, #108\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov r9, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    ".Lscrolling_constructor_14: .word gEntityEventScrollingSpriteTypes\n"
-);
+inline EventScrollingSprite::EventScrollingSprite(IndexedResourceProvider * archive,
+    GameObject * world, u32 kind, bool new_year_sunrise, u32 x, i16 y, i32 speed)
+    : sprite(archive,
+          new_year_sunrise ? gEntityEventScrollingSpriteTypes[kind].sunrise_animation
+                           : gEntityEventScrollingSpriteTypes[kind].normal_animation,
+          world, 6, 29, false),
+      x_q16(x << 16), y(y), speed_q16(speed), width(GetScrollingSpriteWidth(kind)),
+      draw_on_next_call(true)
+{
+}
+
+inline EventScrollingSprite::EventScrollingSprite(GameObject * world, bool new_year_sunrise)
+    : sprite(world->GetEventScrollingSpriteArchive(),
+          new_year_sunrise ? gEntityEventScrollingSpriteTypes[0].sunrise_animation
+                           : gEntityEventScrollingSpriteTypes[0].normal_animation,
+          world, 6, 29, false),
+      x_q16(100 << 16), y(300), speed_q16(0x2666), width(GetScrollingSpriteWidth(0)),
+      draw_on_next_call(true)
+{
+}
+
+inline void EventScrollingSprites::Push(EventScrollingSprite const & value)
+{
+    if (count < CAPACITY) {
+        new (End()) EventScrollingSprite(value);
+        ++count;
+    }
+}
+
+EventScrollingSprites::EventScrollingSprites(GameObject * world, bool new_year_sunrise)
+    : count(0)
+{
+    {
+        EventScrollingSprite first(world, new_year_sunrise);
+        Push(first);
+    }
+
+    for (u32 index = 0; index < CAPACITY - 1; ++index) {
+        i32 kind = rand() % 3;
+        u32 x = rand();
+        u32 const & raw_x = x;
+        x = raw_x % 480u;
+        u8 y = gEntityEventScrollingHeights[rand() % 3];
+        i32 speed = gEntityEventScrollingSpeeds[rand() % 3];
+        EventScrollingSprite next(world->GetEventScrollingSpriteArchive(), world,
+            kind, new_year_sunrise, x, y, speed);
+        Push(next);
+    }
+}
 
 EventScrollingSprite::EventScrollingSprite(EventScrollingSprite const & other)
     : sprite(other.sprite), x_q16(other.x_q16), y(other.y),

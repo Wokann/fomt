@@ -31,6 +31,9 @@ struct NewYearSunriseEffectState {
 // its first 0x40-byte sprite. Padding between members is not copied.
 struct EventScrollingSprite {
     EventScrollingSprite(EventScrollingSprite const & other);
+    EventScrollingSprite(IndexedResourceProvider * archive, GameObject * world,
+        u32 kind, bool new_year_sunrise, u32 x, i16 y, i32 speed);
+    EventScrollingSprite(GameObject * world, bool new_year_sunrise);
 
     GameSceneIndexedSprite sprite;
     i32 x_q16;
