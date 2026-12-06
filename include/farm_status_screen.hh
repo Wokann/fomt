@@ -159,124 +159,45 @@ struct FarmStatusSheepPage : FarmStatusAnimalPage {
 
 struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
     FarmStatusHarvestSpritesPage(ScrollMenu * menu, GameStateSaveImage * image);
-    virtual inline NAKED u32 Draw()
+    virtual inline u32 Draw()
     {
-        asm_unified(
-            "    push {r4, r5, r6, r7, lr}\n"
-            "    mov r7, sl\n"
-            "    mov r6, r9\n"
-            "    mov r5, r8\n"
-            "    push {r5, r6, r7}\n"
-            "    sub sp, #24\n"
-            "    adds r7, r0, #0\n"
-            "    bl Draw__14ScrollMenuPage\n"
-            "    movs r0, #0\n"
-            "    mov r8, r0\n"
-            "    ldr r1, .LFarmStatusHarvestSpritesPage_draw_5\n"
-            "    adds r0, r7, r1\n"
-            "    movs r2, #0\n"
-            "    ldrsh r0, [r0, r2]\n"
-            "    adds r0, #48\n"
-            "    movs r3, #178\n"
-            "    lsls r3, r3, #3\n"
-            "    adds r1, r7, r3\n"
-            "    movs r2, #0\n"
-            "    ldrsh r1, [r1, r2]\n"
-            "    cmp r0, r1\n"
-            "    bge .LFarmStatusHarvestSpritesPage_draw_1\n"
-            "    adds r2, r1, #0\n"
-            "    ldr r3, .LFarmStatusHarvestSpritesPage_draw_5\n"
-            "    adds r1, r7, r3\n"
-            ".LFarmStatusHarvestSpritesPage_draw_0:\n"
-            "    adds r1, #16\n"
-            "    movs r0, #1\n"
-            "    add r8, r0\n"
-            "    movs r3, #0\n"
-            "    ldrsh r0, [r1, r3]\n"
-            "    adds r0, #48\n"
-            "    cmp r0, r2\n"
-            "    blt .LFarmStatusHarvestSpritesPage_draw_0\n"
-            ".LFarmStatusHarvestSpritesPage_draw_1:\n"
-            "    ldr r1, .LFarmStatusHarvestSpritesPage_draw_6\n"
-            "    adds r0, r7, r1\n"
-            "    ldr r0, [r0, #0]\n"
-            "    cmp r8, r0\n"
-            "    bcs .LFarmStatusHarvestSpritesPage_draw_4\n"
-            "    adds r2, r1, #0\n"
-            "    adds r2, r2, r7\n"
-            "    mov sl, r2\n"
-            "    movs r3, #178\n"
-            "    lsls r3, r3, #3\n"
-            "    adds r3, r3, r7\n"
-            "    mov r9, r3\n"
-            "    mov r1, r8\n"
-            "    lsls r0, r1, #4\n"
-            "    ldr r2, .LFarmStatusHarvestSpritesPage_draw_5\n"
-            "    adds r0, r0, r2\n"
-            "    adds r5, r0, r7\n"
-            ".LFarmStatusHarvestSpritesPage_draw_2:\n"
-            "    movs r3, #0\n"
-            "    ldrsh r1, [r5, r3]\n"
-            "    mov r2, r9\n"
-            "    movs r3, #0\n"
-            "    ldrsh r0, [r2, r3]\n"
-            "    adds r0, #160\n"
-            "    cmp r1, r0\n"
-            "    bgt .LFarmStatusHarvestSpritesPage_draw_3\n"
-            "    ldr r0, [r7, #0]\n"
-            "    bl GetHardwareSpriteBuffer\n"
-            "    adds r4, r0, #0\n"
-            "    movs r0, #0\n"
-            "    ldrsh r2, [r5, r0]\n"
-            "    mov r1, r9\n"
-            "    movs r3, #0\n"
-            "    ldrsh r0, [r1, r3]\n"
-            "    subs r2, r2, r0\n"
-            "    ldr r1, [r5, #4]\n"
-            "    movs r0, #1\n"
-            "    str r0, [sp, #0]\n"
-            "    str r0, [sp, #4]\n"
-            "    movs r0, #0\n"
-            "    str r0, [sp, #8]\n"
-            "    str r0, [sp, #12]\n"
-            "    add r6, sp, #16\n"
-            "    adds r0, r6, #0\n"
-            "    movs r3, #5\n"
-            "    bl InitializeMosaicSpriteOam\n"
-            "    ldrb r2, [r4, #0]\n"
-            "    cmp r2, #127\n"
-            "    bhi .LFarmStatusHarvestSpritesPage_draw_3\n"
-            "    lsls r1, r2, #3\n"
-            "    adds r1, #4\n"
-            "    adds r1, r4, r1\n"
-            "    ldr r0, [sp, #16]\n"
-            "    str r0, [r1, #0]\n"
-            "    ldrh r0, [r6, #4]\n"
-            "    strh r0, [r1, #4]\n"
-            "    adds r0, r2, #1\n"
-            "    strb r0, [r4, #0]\n"
-            ".LFarmStatusHarvestSpritesPage_draw_3:\n"
-            "    adds r5, #16\n"
-            "    movs r0, #1\n"
-            "    add r8, r0\n"
-            "    mov r1, sl\n"
-            "    ldr r0, [r1, #0]\n"
-            "    cmp r8, r0\n"
-            "    bcc .LFarmStatusHarvestSpritesPage_draw_2\n"
-            ".LFarmStatusHarvestSpritesPage_draw_4:\n"
-            "    movs r0, #1\n"
-            "    add sp, #24\n"
-            "    pop {r3, r4, r5}\n"
-            "    mov r8, r3\n"
-            "    mov r9, r4\n"
-            "    mov sl, r5\n"
-            "    pop {r4, r5, r6, r7}\n"
-            "    pop {r1}\n"
-            "    bx r1\n"
-            "    .align 2, 0\n"
-            ".LFarmStatusHarvestSpritesPage_draw_5: .word 0x00002168\n"
-            ".LFarmStatusHarvestSpritesPage_draw_6: .word 0x00002164\n"
-        );
+        ScrollMenuPage::Draw();
+        u32 index = 0;
+        while (task_markers[index].y + 48 < scroll_position)
+            ++index;
+
+        uptr const count_offset = reinterpret_cast<uptr>(&task_markers.count) - reinterpret_cast<uptr>(this);
+        u32 const initial_count = *reinterpret_cast<u32 const *>(reinterpret_cast<u8 const *>(this) + count_offset);
+        if (index < initial_count) {
+            // Keep the loop count address separate from the initial check in agbcp.
+            uptr const loop_count_offset = count_offset + (index % 2u) / 2u;
+            u32 const & count = *reinterpret_cast<u32 const *>(
+                reinterpret_cast<u8 const *>(this) + loop_count_offset);
+            i16 const & position = scroll_position;
+            uptr const first_row = reinterpret_cast<uptr>(task_markers.Begin()) - reinterpret_cast<uptr>(this);
+            uptr const row_offset = index * sizeof(ScrollMenuSpriteRow) + first_row;
+            ScrollMenuSpriteRow const * marker = reinterpret_cast<ScrollMenuSpriteRow const *>(
+                row_offset + reinterpret_cast<uptr>(this));
+            do {
+                if (marker->y <= position + 160) {
+                    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
+                        reinterpret_cast<void * const *>(menu));
+                    i32 y = marker->y - position;
+                    HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
+                        marker->x, y, 5, 1, 1, ST_OAM_SIZE_0, ST_OAM_SQUARE);
+                    u32 sprite_index = buffer->sprite_count;
+                    if (sprite_index < 128) {
+                        HardwareSpriteOamRecord & destination = buffer->sprites[sprite_index];
+                        memcpy(&destination, &sprite,
+                            offsetof(HardwareSpriteOamEntry, affine_coefficient));
+                        buffer->sprite_count = sprite_index + 1;
+                    }
+                }
+                ++marker;
+                ++index;
+            } while (index < count);
+        }
+        return 1;
     }
 #if defined(REGION_DE)
     enum { DAYS_REMAINING_WIDTH = 6, WORK_ASSIGNMENT_WIDTH = 6 };
