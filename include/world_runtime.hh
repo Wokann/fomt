@@ -112,7 +112,7 @@ struct WorldItemLandingGraphic {
 struct GameSceneWorldData {
     GameSceneWorldMapOwner map;
     AEntity * entities[100];
-    u32 unk_194;
+    u32 entity_draw_cursor;
     GameScenePaletteCache palette_cache;
     IndexedResourceArchive actor_archive;
     IndexedResourceArchive object_icon_archive;

@@ -11,7 +11,7 @@ inline WorldItemLandingGraphic::WorldItemLandingGraphic()
     : position(0, 0), remaining_frames(0) {}
 
 GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
-    : map(source), unk_194(0), actor_archive(gActorIndexedResourceArchive),
+    : map(source), entity_draw_cursor(0), actor_archive(gActorIndexedResourceArchive),
       object_icon_archive(gCommonIndexedResourceArchive),
       television_program_archive(gWorldTelevisionProgramArchive),
       fireplace_sprite_archive(gWorldFireplaceSpriteArchive),

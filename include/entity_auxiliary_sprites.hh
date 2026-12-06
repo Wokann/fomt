@@ -9,7 +9,7 @@ struct WorldSpriteDrawBuffer;
 struct HardwareDmaQueue;
 
 // Three retained resource groups selected by the entity auxiliary render
-// profile. The constructor remains native; the last byte is not yet named.
+// profile.
 struct EntityAuxiliarySpriteEntry {
     IndexedResourceGroupResult group;
     ObjTileCollectionEntry tiles;
@@ -20,7 +20,7 @@ struct EntityAuxiliarySprites {
     GameObjectBase * world;
     EntityAuxiliarySpriteEntry entries[3];
     GameScenePaletteIndices indices;
-    u8 unk_9C;
+    u8 resources_pending;
 
     // The shared native constructor implements this real C++ ABI.
     explicit EntityAuxiliarySprites(GameObjectBase * source)
