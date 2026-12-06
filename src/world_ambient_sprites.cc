@@ -20,230 +20,56 @@ WorldAmbientSprite::~WorldAmbientSprite()
 {
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "\n"
-    "\n"
-    "    thumb_func_start DrawWorldAmbientSprite\n"
-    "DrawWorldAmbientSprite:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #72\t@ 0x48\n"
-    "    mov\tsl, r0\n"
-    "    adds\tr4, r1, #0\n"
-    "    mov\tr9, r2\n"
-    "    mov\tr8, r3\n"
-    "    ldr\tr5, [sp, #104]\t@ 0x68\n"
-    "    ldr\tr6, [sp, #108]\t@ 0x6c\n"
-    "    ldr\tr7, [sp, #112]\t@ 0x70\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    ldr\tr1, [r0, #24]\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    subs\tr5, r5, r0\n"
-    "    str\tr5, [sp, #60]\t@ 0x3c\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    ldr\tr1, [r0, #28]\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    subs\tr0, r6, r0\n"
-    "    str\tr0, [sp, #64]\t@ 0x40\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    lsls\tr0, r0, #8\n"
-    "    subs\tr0, r0, r6\n"
-    "    str\tr0, [sp, #68]\t@ 0x44\n"
-    "    add\tr0, sp, #52\t@ 0x34\n"
-    "    mov\tr1, r8\n"
-    "    str\tr1, [sp, #52]\t@ 0x34\n"
-    "    mov\tr3, r9\n"
-    "    str\tr3, [r0, #4]\n"
-    "    adds\tr5, r7, #0\n"
-    "    mov\tr9, r0\n"
-    "    cmp\tr5, #0\n"
-    "    bge .Lambient_8\n"
-    "    negs\tr7, r5\n"
-    ".Lambient_8:\n"
-    "    ldr\tr4, [sp, #64]\t@ 0x40\n"
-    "    subs\tr4, r4, r7\n"
-    "    mov\tr8, r4\n"
-    "    mov\tr6, sl\n"
-    "    adds\tr6, #8\n"
-    "    movs\tr0, #3\n"
-    "    ldr\tr7, [sp, #116]\t@ 0x74\n"
-    "    ands\tr0, r7\n"
-    "    lsls\tr4, r0, #2\n"
-    "    orrs\tr4, r0\n"
-    "    lsls\tr1, r0, #4\n"
-    "    orrs\tr4, r1\n"
-    "    lsls\tr0, r0, #6\n"
-    "    orrs\tr4, r0\n"
-    "    mov\tr0, sl\n"
-    "    ldr\tr1, [r0, #48]\t@ 0x30\n"
-    "    ldr\tr3, [r1, #0]\n"
-    "    ldrh\tr2, [r0, #60]\t@ 0x3c\n"
-    "    lsls\tr2, r2, #2\n"
-    "    ldr\tr0, [r0, #52]\t@ 0x34\n"
-    "    adds\tr0, r0, r2\n"
-    "    ldrh\tr2, [r0, #0]\n"
-    "    add\tr0, sp, #20\n"
-    "    ldr\tr3, [r3, #16]\n"
-    "    bl _call_via_r3\n"
-    "    add\tr7, sp, #20\n"
-    "    mov\tr1, r9\n"
-    "    ldr\tr1, [r1, #4]\n"
-    "    mov\tip, r1\n"
-    "    mov\tr3, sl\n"
-    "    ldr\tr2, [r3, #8]\n"
-    "    ldr\tr1, [r3, #16]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lambient_10\n"
-    "    ldrh\tr0, [r6, #12]\n"
-    "    mov\tr1, sl\n"
-    "    adds\tr1, #24\n"
-    "    ldr\tr3, [sp, #68]\t@ 0x44\n"
-    "    str\tr3, [sp, #0]\n"
-    "    adds\tr3, r7, #0\n"
-    "    str\tr3, [sp, #4]\n"
-    "    str\tr2, [sp, #8]\n"
-    "    str\tr0, [sp, #12]\n"
-    "    str\tr1, [sp, #16]\n"
-    "    mov\tr0, ip\n"
-    "    ldr\tr1, [sp, #60]\t@ 0x3c\n"
-    "    mov\tr2, r8\n"
-    "    adds\tr3, r4, #0\n"
-    "    ldr r4, .Lambient_9\n"
-    "    bl _call_via_r4\n"
-    "    b .Lambient_11\n"
-    ".Lambient_9: .word SubmitWorldSpriteRecords\n"
-    ".Lambient_10:\n"
-    "    movs\tr0, #0\n"
-    ".Lambient_11:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lambient_14\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #60\t@ 0x3c\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    mov\tr8, r0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lambient_14\n"
-    "    ldr\tr1, [sp, #52]\t@ 0x34\n"
-    "    adds\tr2, r7, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #61\t@ 0x3d\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lambient_12\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    b .Lambient_13\n"
-    ".Lambient_12:\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #62\t@ 0x3e\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lambient_13\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lambient_13:\n"
-    "    movs\tr0, #0\n"
-    "    mov\tr4, r8\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lambient_14:\n"
-    "    mov\tr7, sl\n"
-    "    ldr\tr0, [r7, #72]\t@ 0x48\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lambient_18\n"
-    "    cmp\tr5, #0\n"
-    "    blt .Lambient_18\n"
-    "    adds\tr6, r0, #0\n"
-    "    mov\tr5, r9\n"
-    "    movs\tr0, #3\n"
-    "    ldr\tr1, [sp, #116]\t@ 0x74\n"
-    "    ands\tr0, r1\n"
-    "    lsls\tr3, r0, #2\n"
-    "    orrs\tr3, r0\n"
-    "    lsls\tr1, r0, #4\n"
-    "    orrs\tr3, r1\n"
-    "    lsls\tr0, r0, #6\n"
-    "    orrs\tr3, r0\n"
-    "    adds\tr7, r6, #0\n"
-    "    adds\tr7, #40\t@ 0x28\n"
-    "    ldr\tr4, [r5, #4]\n"
-    "    mov\tr8, r4\n"
-    "    adds\tr0, r6, #0\n"
-    "    ldmia\tr0!, {r2}\n"
-    "    ldr\tr1, [r0, #4]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lambient_16\n"
-    "    ldrh\tr0, [r6, #12]\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr1, #16\n"
-    "    ldr\tr4, [sp, #68]\t@ 0x44\n"
-    "    str\tr4, [sp, #0]\n"
-    "    str\tr7, [sp, #4]\n"
-    "    str\tr2, [sp, #8]\n"
-    "    str\tr0, [sp, #12]\n"
-    "    str\tr1, [sp, #16]\n"
-    "    mov\tr0, r8\n"
-    "    ldr\tr1, [sp, #60]\t@ 0x3c\n"
-    "    ldr\tr2, [sp, #64]\t@ 0x40\n"
-    "    ldr r4, .Lambient_15\n"
-    "    bl _call_via_r4\n"
-    "    b .Lambient_17\n"
-    "    .align 2, 0\n"
-    ".Lambient_15: .word SubmitWorldSpriteRecords\n"
-    ".Lambient_16:\n"
-    "    movs\tr0, #0\n"
-    ".Lambient_17:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lambient_18\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #72\t@ 0x48\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lambient_18\n"
-    "    ldr\tr1, [r5, #0]\n"
-    "    adds\tr2, r7, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lambient_18:\n"
-    "    add\tsp, #72\t@ 0x48\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
+static inline u32 AmbientSpritePriorities(u32 flags)
+{
+    u32 priority = flags & 3;
+    return priority | (priority << 2) | (priority << 4) | (priority << 6);
+}
 
-);
+static inline void DrawAmbientIndexedSprite(GameSceneIndexedSprite & sprite,
+    IndexedResourceGroupResult const & group, GameSceneSpriteDrawContext const & context,
+    i32 x, i32 y, u32 priorities, u32 sort_key)
+{
+    u32 submitted = SubmitGameSceneSprite(&sprite, context.buffer, x, y,
+        priorities, sort_key, group.sprites, sprite.world);
+    if (submitted != 0 && sprite.tiles_pending_upload) {
+        sprite.QueueTileUpload(*context.queue, group.tiles);
+        if (sprite.upload_palettes_each_group)
+            sprite.UploadPalettes(group.palettes, 1);
+        else if (!sprite.palette_uploaded) {
+            sprite.UploadPalettes(group.palettes, 1);
+            sprite.palette_uploaded = 1;
+        }
+        sprite.tiles_pending_upload = 0;
+    }
+}
+
+void DrawWorldAmbientSprite(WorldAmbientSprite * self, GameObject * world,
+    WorldSpriteDrawBuffer * buffer, HardwareDmaQueue * queue,
+    i32 x, i32 y, i32 vertical_offset, u32 flags)
+{
+    i32 projected_x = x - world->GetCameraX();
+    i32 projected_y = y - world->GetCameraY();
+    u32 sort_key = 0x8000 - y;
+    GameSceneSpriteDrawContext context(queue, buffer);
+    i32 signed_height = vertical_offset;
+    if (signed_height < 0)
+        vertical_offset = -signed_height;
+    i32 sprite_y = projected_y - vertical_offset;
+    GameSceneIndexedSprite & sprite = self->sprite;
+    u32 priorities = AmbientSpritePriorities(flags);
+    IndexedResourceGroupResult group = sprite.handle.GetGroupData();
+    DrawAmbientIndexedSprite(sprite, group, context,
+        projected_x, sprite_y, priorities, sort_key);
+
+    GameSceneGroupSprite * shadow_sprite = self->shadow.Get();
+    if (shadow_sprite != nullptr && signed_height >= 0) {
+        GameSceneGroupSprite & shadow = *shadow_sprite;
+        GameSceneSpriteDrawContext const & draw_context = context;
+        u32 shadow_priorities = AmbientSpritePriorities(flags);
+        shadow.Draw(draw_context, projected_x, projected_y, shadow_priorities, sort_key);
+    }
+}
 
 u32 SelectWorldAmbientSpawnPosition(WorldAmbientSprite * self,
     WorldAmbientMotion * motion, i8 position_index)
