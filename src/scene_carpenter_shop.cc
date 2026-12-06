@@ -1,3 +1,4 @@
+#include "shop_ui.hh"
 #include "money_account.hh"
 #include "rucksack.hh"
 #include "prelude.h"
@@ -636,122 +637,65 @@ asm_unified(
     "pop {r1}\n"
     "bx r1\n"
     "\n"
-    "thumb_func_start UpdateDescription__22CarpenterShopSceneCoreUi\n"
-    "UpdateDescription__22CarpenterShopSceneCoreUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0x18\n"
-    "adds r7, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "ldr r0, .Lcarpenter_4_0058\n"
-    "adds r6, r7, r0\n"
-    "ldr r2, .Lcarpenter_4_005c\n"
-    "mov r8, r2\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x7f\n"
-    "bls .Lcarpenter_4_0024\n"
-    "movs r4, #0x7f\n"
-    ".Lcarpenter_4_0024:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "lsls r3, r5, #2\n"
-    "adds r1, r3, r5\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_4_0060\n"
-    "mov r0, sp\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r4, r6}\n"
-    "stm r0!, {r2, r4, r6}\n"
-    "ldm r1!, {r4, r6}\n"
-    "stm r0!, {r4, r6}\n"
-    "ldr r6, [sp, #0x10]\n"
-    "cmp r5, #0x13\n"
-    "bhi .Lcarpenter_4_0120\n"
-    "ldr r0, .Lcarpenter_4_0064\n"
-    "adds r0, r3, r0\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_4_0058: .word 0x6170\n"
-    ".Lcarpenter_4_005c: .word gText_Carpenter_RebuildRequirements\n"
-    ".Lcarpenter_4_0060: .word gCarpenterCatalog\n"
-    ".Lcarpenter_4_0064: .word .Lcarpenter_4_0068\n"
-    ".Lcarpenter_4_0068: .word .Lcarpenter_4_00b8\n"
-    ".word .Lcarpenter_4_00c0\n"
-    ".word .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4, .Lcarpenter_4_00d4\n"
-    ".word .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de, .Lcarpenter_4_00de\n"
-    ".Lcarpenter_4_00b8:\n"
-    "add r4, sp, #0x14\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0x59\n"
-    "b .Lcarpenter_4_00c8\n"
-    ".Lcarpenter_4_00c0:\n"
-    "mov r4, sp\n"
-    "adds r4, #0x15\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0x5a\n"
-    ".Lcarpenter_4_00c8:\n"
-    "bl __7ArticleUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetDesc__C7Article\n"
-    "adds r6, r0, #0\n"
-    ".Lcarpenter_4_00d4:\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r6, #0\n"
-    "bl SetShopDescriptionText\n"
-    "b .Lcarpenter_4_0120\n"
-    ".Lcarpenter_4_00de:\n"
-    "ldr r0, .Lcarpenter_4_0130\n"
-    "adds r4, r7, r0\n"
-    "mov sb, r6\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r4, r4, r0\n"
-    "mov r8, r4\n"
-    "movs r1, #0x7f\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_4_0116\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_4_0104\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_4_0104:\n"
-    "mov r0, r8\n"
-    "adds r1, r6, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_4_0116:\n"
-    "ldr r4, .Lcarpenter_4_0130\n"
-    "adds r1, r7, r4\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    ".Lcarpenter_4_0120:\n"
-    "add sp, #0x18\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_4_0130: .word 0x6170\n"
-    "\n"
+);
+
+void CarpenterShopSceneCore::UpdateDescription(u32 selection)
+{
+    remodel_description = gText_Carpenter_RebuildRequirements;
+    CarpenterCatalogEntry entry = gCarpenterCatalog[selection];
+    char const * detail = entry.detail_text;
+    switch (selection) {
+    case 0: {
+        Article lumber(ITEM_ARTICLE_LUMBER);
+        detail = lumber.GetDesc();
+        SetShopDescriptionText(this, detail);
+        break;
+    }
+    case 1: {
+        Article golden_lumber(ITEM_ARTICLE_GOLDEN_LUMBER);
+        detail = golden_lumber.GetDesc();
+        SetShopDescriptionText(this, detail);
+        break;
+    }
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        SetShopDescriptionText(this, detail);
+        break;
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19: {
+        char * const prefix = &remodel_description[0];
+        // The byte-sized quotient is zero and keeps the length and copy operands separate in agbcp.
+        char const * detail_for_length = detail
+            + (static_cast<u8>(reinterpret_cast<unsigned long>(detail)) / 256u);
+        u32 const used = strlen(prefix);
+        char * const destination = prefix + used;
+        u32 const remaining = FixedStr<127>::MAX_LENGTH - used;
+        if (remaining != 0) {
+            u32 const length = min_inl<u32>(strlen(detail_for_length), remaining);
+            memcpy(destination, detail, length);
+            destination[length] = '\0';
+        }
+        SetShopDescriptionText(this, remodel_description);
+        break;
+    }
+    }
+}
+
+asm_unified(
     "thumb_func_start Run__22CarpenterShopSceneCore\n"
     "Run__22CarpenterShopSceneCore:\n"
     "push {r4, r5, r6, r7, lr}\n"
