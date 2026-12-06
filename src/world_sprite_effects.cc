@@ -492,135 +492,85 @@ void WorldSpriteEffects::Draw(WorldSpriteDrawBuffer * buffer, HardwareDmaQueue &
     state->Draw(buffer, queue);
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "thumb_func_start SpawnWorldSpriteEffect\n"
-    "SpawnWorldSpriteEffect:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #4\n"
-    "adds r5, r2, #0\n"
-    "adds r2, r3, #0\n"
-    "ldr r7, [r0]\n"
-    "movs r4, #0\n"
-    ".Lworld_sprite_effects_after_destruction_0012:\n"
-    "lsls r0, r4, #3\n"
-    "movs r3, #0xda\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "adds r3, r7, r0\n"
-    "ldrb r0, [r3, #4]\n"
-    "cmp r0, #0\n"
-    "bne .Lworld_sprite_effects_after_destruction_00e6\n"
-    "strh r1, [r3]\n"
-    "strh r5, [r3, #2]\n"
-    "movs r0, #1\n"
-    "strb r0, [r3, #4]\n"
-    "movs r0, #0xc\n"
-    "strb r0, [r3, #5]\n"
-    "strb r2, [r3, #6]\n"
-    "movs r0, #0x54\n"
-    "muls r0, r2, r0\n"
-    "adds r0, r0, r7\n"
-    "ldrb r0, [r0, #8]\n"
-    "movs r1, #0xd9\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r7\n"
-    "mov sb, r1\n"
-    "cmp r0, #0\n"
-    "bne .Lworld_sprite_effects_after_destruction_00dc\n"
-    "cmp r2, #9\n"
-    "bhi .Lworld_effect_tile_size_small_debris\n"
-    "lsls r0, r2, #2\n"
-    "ldr r1, .Lworld_sprite_effects_after_destruction_0054\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lworld_sprite_effects_after_destruction_0054: .word .Lworld_sprite_effects_after_destruction_0058\n"
-    ".Lworld_sprite_effects_after_destruction_0058:\n"
-    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_CUT_VEGETATION
-    ".word .Lworld_effect_tile_size_lumber\n" // WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER
-    ".word .Lworld_effect_tile_size_lumber\n" // WORLD_SPRITE_EFFECT_BREAK_LUMBER
-    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE
-    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_BRANCH
-    ".word .Lworld_effect_tile_size_small_debris\n" // WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK
-    ".word .Lworld_effect_tile_size_large_stone_or_stump\n" // WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE
-    ".word .Lworld_effect_tile_size_large_stone_or_stump\n" // WORLD_SPRITE_EFFECT_BREAK_STUMP
-    ".word .Lworld_effect_tile_size_large_plot_stone\n" // WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE
-    ".word .Lworld_effect_tile_size_huge_stone\n" // WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE
-    ".Lworld_effect_tile_size_lumber:\n"
-    "movs r1, #2\n"
-    "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_effect_tile_size_small_debris:\n"
-    "movs r1, #3\n"
-    "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_effect_tile_size_large_stone_or_stump:\n"
-    "movs r1, #5\n"
-    "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_effect_tile_size_large_plot_stone:\n"
-    "movs r1, #4\n"
-    "b .Lworld_sprite_effects_after_destruction_0092\n"
-    ".Lworld_effect_tile_size_huge_stone:\n"
-    "movs r1, #6\n"
-    ".Lworld_sprite_effects_after_destruction_0092:\n"
-    "movs r0, #0x54\n"
-    "adds r5, r2, #0\n"
-    "muls r5, r0, r5\n"
-    "adds r5, r5, r7\n"
-    "adds r5, #8\n"
-    "mov r8, r1\n"
-    "movs r6, #0\n"
-    "movs r3, #0xd9\n"
-    "lsls r3, r3, #2\n"
-    "adds r3, r3, r7\n"
-    "mov sb, r3\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0x44\n"
-    ".Lworld_sprite_effects_after_destruction_00ac:\n"
-    "ldr r1, [r4, #4]\n"
-    "adds r0, r4, #0\n"
-    "str r2, [sp]\n"
-    "bl ReleaseObjTileHandle\n"
-    "adds r0, r4, #0\n"
-    "mov r1, r8\n"
-    "bl AllocateObjTileHandle\n"
-    "str r0, [r4, #4]\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "ldr r2, [sp]\n"
-    "cmp r1, #0\n"
-    "bge .Lworld_sprite_effects_after_destruction_00d8\n"
-    "adds r4, #8\n"
-    "adds r6, #1\n"
-    "cmp r6, #1\n"
-    "bls .Lworld_sprite_effects_after_destruction_00ac\n"
-    "movs r0, #1\n"
-    "strb r0, [r5]\n"
-    "strb r0, [r5, #1]\n"
-    ".Lworld_sprite_effects_after_destruction_00d8:\n"
-    "movs r0, #1\n"
-    "strb r0, [r7, #5]\n"
-    ".Lworld_sprite_effects_after_destruction_00dc:\n"
-    "movs r0, #1\n"
-    "strb r0, [r7, #6]\n"
-    "mov r0, sb\n"
-    "strb r2, [r0]\n"
-    "b .Lworld_sprite_effects_after_destruction_00ec\n"
-    ".Lworld_sprite_effects_after_destruction_00e6:\n"
-    "adds r4, #1\n"
-    "cmp r4, #0xf\n"
-    "bls .Lworld_sprite_effects_after_destruction_0012\n"
-    ".Lworld_sprite_effects_after_destruction_00ec:\n"
-    "add sp, #4\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-);
+static inline u32 GetWorldEffectTileSizeShift(u32 kind)
+{
+    u32 size_shift;
+    switch (kind) {
+    case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
+    case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
+        size_shift = 2;
+        break;
+    case WORLD_SPRITE_EFFECT_CUT_VEGETATION:
+    case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
+    case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
+    case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
+    default:
+        size_shift = 3;
+        break;
+    case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
+    case WORLD_SPRITE_EFFECT_BREAK_STUMP:
+        size_shift = 5;
+        break;
+    case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
+        size_shift = 4;
+        break;
+    case WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE:
+        size_shift = 6;
+        break;
+    }
+    return size_shift;
+}
+
+static inline bool ResetWorldEffectTile(ObjTileCollectionEntry * const & tile, u32 size_shift)
+{
+    tile->Reset(size_shift);
+    return tile->HasHandle();
+}
+
+static inline void AllocateWorldEffectTiles(WorldSpriteEffectFrames & frame, u32 size_shift)
+{
+    u32 completed = 0;
+    ObjTileCollectionEntry * tile = frame.tiles;
+    do {
+        if (!ResetWorldEffectTile(tile, size_shift))
+            return;
+        ++tile;
+    } while (++completed < ARRAY_COUNT(frame.tiles));
+    frame.tiles_allocated = true;
+    frame.tiles_upload_pending = true;
+}
+
+static inline bool AreWorldEffectTilesAllocated(WorldSpriteEffectsState const & state, u32 kind)
+{
+    return (state.frames + kind)->tiles_allocated;
+}
+
+static inline u8 & PrepareWorldEffectPalette(WorldSpriteEffectsState & state, u32 kind)
+{
+    if (!AreWorldEffectTilesAllocated(state, kind)) {
+        AllocateWorldEffectTiles(state.frames[kind], GetWorldEffectTileSizeShift(kind));
+        state.tiles_upload_pending = true;
+    }
+    return state.palette_source_kind;
+}
+
+extern "C" void SpawnWorldSpriteEffect(WorldSpriteEffects * effects, i32 x, i32 y, u32 kind)
+{
+    WorldSpriteEffectsState & state = *effects->state;
+    for (u32 index = 0; index < ARRAY_COUNT(state.instances); ++index) {
+        WorldSpriteEffectInstance & instance = state.instances[index];
+        if (instance.active)
+            continue;
+
+        instance.x = x;
+        instance.y = y;
+        instance.active = true;
+        instance.lifetime = 12;
+        instance.kind = kind;
+
+        u8 & palette_source_kind = PrepareWorldEffectPalette(state, kind);
+        state.palette_upload_pending = true;
+        palette_source_kind = kind;
+        break;
+    }
+}
