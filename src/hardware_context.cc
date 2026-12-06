@@ -52,88 +52,37 @@ HardwareContext::~HardwareContext()
     delete state;
 }
 
-// These frame operations retain their native instruction order until the
-// C++ shadow update and command initialization reproduce the same schedule.
-// Member offsets remain checked against HardwareCoreState in the header.
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "thumb_func_start EnableHardwareForcedBlank\n"
-    "EnableHardwareForcedBlank:\n"
-    "    push {r4, lr}\n"
-    "    sub sp, #16\n"
-    "    ldr r4, [r0]\n"
-    "    adds r3, r4, #0\n"
-    "    adds r3, #0x34\n"
-    "    movs r2, #0\n"
-    "    ldrh r0, [r4, #0x34]\n"
-    "    movs r1, #" STRINGIFY(DISPCNT_FORCED_BLANK) "\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r4, #0x34]\n"
-    "    str r2, [sp]\n"
-    "    str r2, [sp, #4]\n"
-    "    ldr r0, .LEnableForcedBlankCommandTable\n"
-    "    str r0, [sp, #8]\n"
-    "    str r3, [sp, #12]\n"
-    "    movs r0, #0x92\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetHardwareManagerFrameCommands\n"
-    "    ldr r1, [r0, #8]\n"
-    "    ldr r2, [r1, #16]\n"
-    "    mov r1, sp\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl WaitForHardwareVBlank\n"
-    "    mov r0, sp\n"
-    "    movs r1, #2\n"
-    "    bl DestroyHardwareLinkBase\n"
-    "    add sp, #16\n"
-    "    pop {r4}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".LEnableForcedBlankCommandTable: .word __vt_22HardwareDisplayCommand\n"
-    "thumb_func_start DisableHardwareForcedBlank\n"
-    "DisableHardwareForcedBlank:\n"
-    "    push {r4, lr}\n"
-    "    sub sp, #16\n"
-    "    ldr r4, [r0]\n"
-    "    adds r3, r4, #0\n"
-    "    adds r3, #0x34\n"
-    "    movs r2, #0\n"
-    "    ldrh r1, [r4, #0x34]\n"
-    "    ldr r0, .LDisableForcedBlankMask\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r4, #0x34]\n"
-    "    str r2, [sp]\n"
-    "    str r2, [sp, #4]\n"
-    "    ldr r0, .LDisableForcedBlankCommandTable\n"
-    "    str r0, [sp, #8]\n"
-    "    str r3, [sp, #12]\n"
-    "    movs r0, #0x92\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetHardwareManagerFrameCommands\n"
-    "    ldr r1, [r0, #8]\n"
-    "    ldr r2, [r1, #16]\n"
-    "    mov r1, sp\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl WaitForHardwareVBlank\n"
-    "    mov r0, sp\n"
-    "    movs r1, #2\n"
-    "    bl DestroyHardwareLinkBase\n"
-    "    add sp, #16\n"
-    "    pop {r4}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".LDisableForcedBlankMask: .word 0xFFFF & ~" STRINGIFY(DISPCNT_FORCED_BLANK) "\n"
-    ".LDisableForcedBlankCommandTable: .word __vt_22HardwareDisplayCommand\n"
-);
+static inline void ApplyDisplayOnNextFrame(HardwareCoreState * state, HardwareDisplayState * display)
+{
+    HardwareDisplayCommand command(display);
+    HardwareManagerOwner * manager = &state->manager;
+    GetHardwareManagerFrameCommands(manager)->Append(&command);
+    WaitForHardwareVBlank(manager);
+}
+
+void EnableHardwareForcedBlank(HardwareContext * owner)
+{
+    HardwareCoreState * state = owner->state;
+    HardwareDisplayState * display = &state->display;
+    u16 clear_bits = 0;
+    u16 previous = display->control.dispcnt;
+    u16 set_bits = DISPCNT_FORCED_BLANK;
+    u16 flags = (previous & static_cast<u16>(~clear_bits)) | set_bits;
+    WriteHardwareDisplayHalfword(display->control.dispcnt, flags);
+    ApplyDisplayOnNextFrame(state, display);
+}
+
+void DisableHardwareForcedBlank(HardwareContext * owner)
+{
+    HardwareCoreState * state = owner->state;
+    HardwareDisplayState * display = &state->display;
+    u16 set_bits = 0;
+    // Preserve the separate DISPCNT shadow halfword read.
+    u16 control = static_cast<u16 const volatile &>(display->control.dispcnt);
+    u16 preserve = static_cast<u16>(~DISPCNT_FORCED_BLANK);
+    WriteHardwareDisplayHalfword(display->control.dispcnt, (preserve & control) | set_bits);
+    ApplyDisplayOnNextFrame(state, display);
+}
 
 void UpdateHardwareFrame(struct HardwareContext * owner)
 {
