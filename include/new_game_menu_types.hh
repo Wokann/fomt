@@ -121,7 +121,7 @@ bool TryLoadNewGameMenuSlot(struct NewGameMenuCore * core);
 // Clear the output, then append up to 127 encoded bytes and a terminator.
 // JP uses full-width digits; overseas text puts the year/day labels before
 // their numbers.
-// The first argument is unused by the native body, which remains assembly.
+// The first argument is unused and remains part of the original interface.
 void FormatNewGameSaveSlotSummary(struct NewGameMenuCore * core,
     NewGameMenuSaveSlotStatus & output, GameStateSaveImage const * snapshot);
 
