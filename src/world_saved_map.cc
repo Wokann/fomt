@@ -8260,392 +8260,136 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
     return false;
 }
 
-asm_unified(
-    "thumb_func_start ApplySavedMapFieldItemGraphics\n"
-    "ApplySavedMapFieldItemGraphics:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x1c\n"
-    "adds r6, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "ldr r1, [r4, #4]\n"
-    "ldr r0, [r6]\n"
-    "cmp r1, r0\n"
-    "beq .Lgame_map_after_flag_updates_00f2\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_00f2:\n"
-    "mov r2, sp\n"
-    "ldr r1, .Lgame_map_after_flag_updates_0120\n"
-    "mov r0, sp\n"
-    "strh r1, [r0]\n"
-    "movs r0, #" STRINGIFY(SAVED_MAP_NO_PALETTE_INDEX) "\n"
-    "strb r0, [r2, #2]\n"
-    "movs r5, #0\n"
-    "mov r8, r5\n"
-    "mov sl, r5\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0x10]\n"
-    "ldr r2, [r4]\n"
-    "cmp r2, #0x15\n"
-    "bls .Lgame_map_after_flag_updates_0114\n"
-    "b .Lgame_map_after_flag_updates_028c\n"
-    ".Lgame_map_after_flag_updates_0114:\n"
-    "lsls r0, r2, #2\n"
-    "ldr r1, .Lgame_map_after_flag_updates_0124\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0120: .word " STRINGIFY(SAVED_MAP_NO_TILE_INDEX) "\n"
-    ".Lgame_map_after_flag_updates_0124: .word .Lgame_map_after_flag_updates_0128\n"
-    ".Lgame_map_after_flag_updates_0128:\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_0180\n"
-    ".word .Lgame_map_after_flag_updates_01c0\n"
-    ".word .Lgame_map_after_flag_updates_0190\n"
-    ".word .Lgame_map_after_flag_updates_0264\n"
-    ".word .Lgame_map_after_flag_updates_0210\n"
-    ".Lgame_map_after_flag_updates_0180:\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x9c\n"
-    "add r0, sp, #4\n"
-    "bl GetOrAllocateSavedMapGraphicsSlot\n"
-    "ldr r0, [sp, #4]\n"
-    "str r0, [sp]\n"
-    "b .Lgame_map_after_flag_updates_028c\n"
-    ".Lgame_map_after_flag_updates_0190:\n"
-    "movs r5, #1\n"
-    "ldr r0, [r6, #4]\n"
-    "cmp r0, #0xe\n"
-    "beq .Lgame_map_after_flag_updates_019e\n"
-    "cmp r0, #0xf\n"
-    "beq .Lgame_map_after_flag_updates_01a8\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_019e:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_01a4\n"
-    "mov r8, r0\n"
-    "b .Lgame_map_after_flag_updates_01ac\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_01a4: .word gMothersHillMiddleLargeStoneTilemap\n"
-    ".Lgame_map_after_flag_updates_01a8:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_01b8\n"
-    "mov r8, r1\n"
-    ".Lgame_map_after_flag_updates_01ac:\n"
-    "movs r0, #4\n"
-    "mov sl, r0\n"
-    "movs r1, #4\n"
-    "str r1, [sp, #0xc]\n"
-    "ldr r0, .Lfield_item_large_stone_inspect_script\n"
-    "b .Lgame_map_after_flag_updates_028a\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_01b8: .word gMothersHillMiddleWinterLargeStoneTilemap\n"
-    ".Lfield_item_large_stone_inspect_script: .word 0x000003CB @ EventScript_0971_LocationInteraction_InspectUnbreakableStone\n"
-    ".Lgame_map_after_flag_updates_01c0:\n"
-    "movs r5, #1\n"
-    "ldr r0, [r6, #4]\n"
-    "cmp r0, #0xd\n"
-    "beq .Lgame_map_after_flag_updates_01fc\n"
-    "cmp r0, #0xd\n"
-    "bgt .Lgame_map_after_flag_updates_01d2\n"
-    "cmp r0, #0xc\n"
-    "beq .Lgame_map_after_flag_updates_01f0\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_01d2:\n"
-    "cmp r0, #0xe\n"
-    "beq .Lgame_map_after_flag_updates_01dc\n"
-    "cmp r0, #0xf\n"
-    "beq .Lgame_map_after_flag_updates_01e8\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_01dc:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_01e4\n"
-    "mov r8, r1\n"
-    "b .Lgame_map_after_flag_updates_0200\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_01e4: .word gMothersHillMiddleBranchesTilemap\n"
-    ".Lgame_map_after_flag_updates_01e8:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_01ec\n"
-    "b .Lgame_map_after_flag_updates_01fe\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_01ec: .word gMothersHillMiddleWinterBranchesTilemap\n"
-    ".Lgame_map_after_flag_updates_01f0:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_01f8\n"
-    "mov r8, r1\n"
-    "b .Lgame_map_after_flag_updates_0200\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_01f8: .word gForestBranchesTilemap\n"
-    ".Lgame_map_after_flag_updates_01fc:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_020c\n"
-    ".Lgame_map_after_flag_updates_01fe:\n"
-    "mov r8, r0\n"
-    ".Lgame_map_after_flag_updates_0200:\n"
-    "movs r1, #2\n"
-    "mov sl, r1\n"
-    "movs r0, #2\n"
-    "str r0, [sp, #0xc]\n"
-    "b .Lgame_map_after_flag_updates_028c\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_020c: .word gForestWinterBranchesTilemap\n"
-    ".Lgame_map_after_flag_updates_0210:\n"
-    "movs r5, #1\n"
-    "ldr r0, [r6, #4]\n"
-    "cmp r0, #0xd\n"
-    "beq .Lgame_map_after_flag_updates_024c\n"
-    "cmp r0, #0xd\n"
-    "bgt .Lgame_map_after_flag_updates_0222\n"
-    "cmp r0, #0xc\n"
-    "beq .Lgame_map_after_flag_updates_0240\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_0222:\n"
-    "cmp r0, #0xe\n"
-    "beq .Lgame_map_after_flag_updates_022c\n"
-    "cmp r0, #0xf\n"
-    "beq .Lgame_map_after_flag_updates_0238\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_022c:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_0234\n"
-    "mov r8, r1\n"
-    "b .Lgame_map_after_flag_updates_0250\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0234: .word gMothersHillMiddleStumpTilemap\n"
-    ".Lgame_map_after_flag_updates_0238:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_023c\n"
-    "b .Lgame_map_after_flag_updates_024e\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_023c: .word gMothersHillMiddleWinterStumpTilemap\n"
-    ".Lgame_map_after_flag_updates_0240:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_0248\n"
-    "mov r8, r1\n"
-    "b .Lgame_map_after_flag_updates_0250\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0248: .word gForestStumpTilemap\n"
-    ".Lgame_map_after_flag_updates_024c:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_0260\n"
-    ".Lgame_map_after_flag_updates_024e:\n"
-    "mov r8, r0\n"
-    ".Lgame_map_after_flag_updates_0250:\n"
-    "movs r1, #4\n"
-    "mov sl, r1\n"
-    "movs r0, #4\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r1, #0xf3 @ EventScript_0972_LocationInteraction_InspectUncuttableStump / 4\n"
-    "lsls r1, r1, #2\n"
-    "str r1, [sp, #0x10]\n"
-    "b .Lgame_map_after_flag_updates_028c\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0260: .word gForestWinterStumpTilemap\n"
-    ".Lgame_map_after_flag_updates_0264:\n"
-    "movs r5, #1\n"
-    "ldr r0, [r6, #4]\n"
-    "cmp r0, #0xe\n"
-    "beq .Lgame_map_after_flag_updates_0272\n"
-    "cmp r0, #0xf\n"
-    "beq .Lgame_map_after_flag_updates_027c\n"
-    "b .Lgame_map_after_flag_updates_03b6\n"
-    ".Lgame_map_after_flag_updates_0272:\n"
-    "ldr r0, .Lgame_map_after_flag_updates_0278\n"
-    "mov r8, r0\n"
-    "b .Lgame_map_after_flag_updates_0280\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0278: .word gMothersHillMiddleHugeStoneTilemap\n"
-    ".Lgame_map_after_flag_updates_027c:\n"
-    "ldr r1, .Lgame_map_after_flag_updates_0338\n"
-    "mov r8, r1\n"
-    ".Lgame_map_after_flag_updates_0280:\n"
-    "movs r0, #6\n"
-    "mov sl, r0\n"
-    "movs r1, #4\n"
-    "str r1, [sp, #0xc]\n"
-    "ldr r0, .Lfield_item_huge_stone_inspect_script\n"
-    ".Lgame_map_after_flag_updates_028a:\n"
-    "str r0, [sp, #0x10]\n"
-    ".Lgame_map_after_flag_updates_028c:\n"
-    "ldr r0, [r6, #4]\n"
-    "bl GetMapData\n"
-    "ldrh r0, [r0, #0x20]\n"
-    "str r0, [sp, #0x14]\n"
-    "movs r1, #8\n"
-    "ldrsh r0, [r4, r1]\n"
-    "cmp r0, #0\n"
-    "bge .Lgame_map_after_flag_updates_02a0\n"
-    "adds r0, #7\n"
-    ".Lgame_map_after_flag_updates_02a0:\n"
-    "asrs r2, r0, #3\n"
-    "movs r0, #0xa\n"
-    "ldrsh r1, [r4, r0]\n"
-    "cmp r1, #0\n"
-    "bge .Lgame_map_after_flag_updates_02ac\n"
-    "adds r1, #7\n"
-    ".Lgame_map_after_flag_updates_02ac:\n"
-    "asrs r1, r1, #3\n"
-    "add r0, sp, #8\n"
-    "strh r2, [r0]\n"
-    "strh r1, [r0, #2]\n"
-    "cmp r5, #0\n"
-    "beq .Lgame_map_after_flag_updates_0340\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x29\n"
-    "str r1, [sp, #0x18]\n"
-    "mov r0, r8\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_map_after_flag_updates_03b0\n"
-    "movs r7, #0\n"
-    "ldr r1, [sp, #0xc]\n"
-    "cmp r7, r1\n"
-    "bhs .Lgame_map_after_flag_updates_03b0\n"
-    ".Lgame_map_after_flag_updates_02cc:\n"
-    "movs r5, #0\n"
-    "adds r0, r7, #1\n"
-    "mov sb, r0\n"
-    "cmp r5, sl\n"
-    "bhs .Lgame_map_after_flag_updates_032c\n"
-    "mov r0, sl\n"
-    "muls r0, r7, r0\n"
-    "ldr r1, [sp, #0x10]\n"
-    "lsls r1, r1, #1\n"
-    "mov ip, r1\n"
-    "lsls r0, r0, #1\n"
-    "mov r1, r8\n"
-    "adds r4, r1, r0\n"
-    ".Lgame_map_after_flag_updates_02e6:\n"
-    "mov r0, sp\n"
-    "movs r1, #8\n"
-    "ldrsh r2, [r0, r1]\n"
-    "adds r2, r2, r5\n"
-    "add r0, sp, #8\n"
-    "movs r1, #2\n"
-    "ldrsh r0, [r0, r1]\n"
-    "adds r0, r0, r7\n"
-    "ldr r1, [sp, #0x14]\n"
-    "muls r0, r1, r0\n"
-    "adds r2, r2, r0\n"
-    "lsls r1, r2, #1\n"
-    "ldr r0, [r6, #0x14]\n"
-    "adds r0, r0, r1\n"
-    "ldrh r1, [r4]\n"
-    "strh r1, [r0]\n"
-    "ldr r3, [r6, #0x2c]\n"
-    "lsls r2, r2, #2\n"
-    "adds r3, r2, r3\n"
-    "ldrb r0, [r3]\n"
-    "movs r1, #1\n"
-    "orrs r0, r1\n"
-    "strb r0, [r3]\n"
-    "ldr r0, [r6, #0x2c]\n"
-    "adds r2, r2, r0\n"
-    "ldrh r1, [r2, #2]\n"
-    "movs r0, #1\n"
-    "ands r0, r1\n"
-    "mov r1, ip\n"
-    "orrs r0, r1\n"
-    "strh r0, [r2, #2]\n"
-    "adds r4, #2\n"
-    "adds r5, #1\n"
-    "cmp r5, sl\n"
-    "blo .Lgame_map_after_flag_updates_02e6\n"
-    ".Lgame_map_after_flag_updates_032c:\n"
-    "mov r7, sb\n"
-    "ldr r0, [sp, #0xc]\n"
-    "cmp r7, r0\n"
-    "blo .Lgame_map_after_flag_updates_02cc\n"
-    "b .Lgame_map_after_flag_updates_03b0\n"
-    ".align 2, 0\n"
-    ".Lgame_map_after_flag_updates_0338: .word gMothersHillMiddleWinterHugeStoneTilemap\n"
-    ".Lfield_item_huge_stone_inspect_script: .word 0x000003C9 @ EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer\n"
-    ".Lgame_map_after_flag_updates_0340:\n"
-    "movs r5, #0\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x29\n"
-    "str r1, [sp, #0x18]\n"
-    "mov r7, sp\n"
-    "ldr r0, [sp, #0x10]\n"
-    "lsls r0, r0, #1\n"
-    "mov sb, r0\n"
-    ".Lgame_map_after_flag_updates_0350:\n"
-    "movs r4, #0\n"
-    "lsls r1, r5, #1\n"
-    "mov ip, r1\n"
-    "adds r0, r5, #1\n"
-    "mov r8, r0\n"
-    ".Lgame_map_after_flag_updates_035a:\n"
-    "mov r1, sp\n"
-    "movs r0, #8\n"
-    "ldrsh r3, [r1, r0]\n"
-    "adds r3, r3, r4\n"
-    "add r0, sp, #8\n"
-    "movs r1, #2\n"
-    "ldrsh r0, [r0, r1]\n"
-    "adds r0, r0, r5\n"
-    "ldr r1, [sp, #0x14]\n"
-    "muls r0, r1, r0\n"
-    "adds r3, r3, r0\n"
-    "lsls r0, r3, #1\n"
-    "ldr r2, [r6, #0x14]\n"
-    "adds r2, r2, r0\n"
-    "ldrh r1, [r7]\n"
-    "adds r1, r1, r4\n"
-    "add r1, ip\n"
-    "ldrb r0, [r7, #2]\n"
-    "adds r0, #1\n"
-    "lsls r0, r0, #0xc\n"
-    "orrs r1, r0\n"
-    "strh r1, [r2]\n"
-    "ldr r2, [r6, #0x2c]\n"
-    "lsls r3, r3, #2\n"
-    "adds r2, r3, r2\n"
-    "ldrb r0, [r2]\n"
-    "movs r1, #1\n"
-    "orrs r0, r1\n"
-    "strb r0, [r2]\n"
-    "ldr r0, [r6, #0x2c]\n"
-    "adds r3, r3, r0\n"
-    "ldrh r1, [r3, #2]\n"
-    "movs r0, #1\n"
-    "ands r0, r1\n"
-    "mov r1, sb\n"
-    "orrs r0, r1\n"
-    "strh r0, [r3, #2]\n"
-    "adds r4, #1\n"
-    "cmp r4, #1\n"
-    "bls .Lgame_map_after_flag_updates_035a\n"
-    "mov r5, r8\n"
-    "cmp r5, #1\n"
-    "bls .Lgame_map_after_flag_updates_0350\n"
-    ".Lgame_map_after_flag_updates_03b0:\n"
-    "movs r0, #1\n"
-    "ldr r1, [sp, #0x18]\n"
-    "strb r0, [r1]\n"
-    ".Lgame_map_after_flag_updates_03b6:\n"
-    "add sp, #0x1c\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-);
+EC u16 const gForestBranchesTilemap[];
+EC u16 const gForestStumpTilemap[];
+EC u16 const gForestWinterBranchesTilemap[];
+EC u16 const gForestWinterStumpTilemap[];
+EC u16 const gMothersHillMiddleBranchesTilemap[];
+EC u16 const gMothersHillMiddleHugeStoneTilemap[];
+EC u16 const gMothersHillMiddleLargeStoneTilemap[];
+EC u16 const gMothersHillMiddleStumpTilemap[];
+EC u16 const gMothersHillMiddleWinterBranchesTilemap[];
+EC u16 const gMothersHillMiddleWinterHugeStoneTilemap[];
+EC u16 const gMothersHillMiddleWinterLargeStoneTilemap[];
+EC u16 const gMothersHillMiddleWinterStumpTilemap[];
+
+EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstance const * item)
+{
+    if (item->map != map->map)
+        return;
+
+    SavedMapGraphicsSlot slot;
+    bool fixed_tiles = false;
+    u16 const * tiles = nullptr;
+    u32 width = 0;
+    u32 height = 0;
+    MaryScriptId interaction = EventScript_None;
+    switch (item->kind) {
+    case FIELD_ITEM_BAMBOO_SHOOT:
+    case FIELD_ITEM_WILD_GRAPES:
+    case FIELD_ITEM_MUSHROOM:
+    case FIELD_ITEM_POISONOUS_MUSHROOM:
+    case FIELD_ITEM_TRUFFLE:
+    case FIELD_ITEM_BLUE_GRASS:
+    case FIELD_ITEM_GREEN_GRASS:
+    case FIELD_ITEM_RED_GRASS:
+    case FIELD_ITEM_YELLOW_GRASS:
+    case FIELD_ITEM_ORANGE_GRASS:
+    case FIELD_ITEM_PURPLE_GRASS:
+    case FIELD_ITEM_INDIGO_GRASS:
+    case FIELD_ITEM_WHITE_GRASS:
+    case FIELD_ITEM_APPLE:
+    case FIELD_ITEM_MOON_DROP:
+    case FIELD_ITEM_PINK_CAT:
+    case FIELD_ITEM_MAGIC_BLUE:
+    case FIELD_ITEM_TOY:
+        slot = GetOrAllocateSavedMapGraphicsSlot(&map->saved_tree, static_cast<FieldItemKind>(item->kind));
+        break;
+    case FIELD_ITEM_LARGE_STONE:
+        fixed_tiles = true;
+        switch (static_cast<i32>(map->map_data_id)) {
+        case MAP_DATA_MOTHERS_HILL_MIDDLE: tiles = gMothersHillMiddleLargeStoneTilemap; break;
+        case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER: tiles = gMothersHillMiddleWinterLargeStoneTilemap; break;
+        default: return;
+        }
+        width = 4;
+        height = 4;
+        interaction = EventScript_0971_LocationInteraction_InspectUnbreakableStone;
+        break;
+    case FIELD_ITEM_BRANCHES:
+        fixed_tiles = true;
+        switch (static_cast<i32>(map->map_data_id)) {
+        case MAP_DATA_MOTHERS_HILL_MIDDLE: tiles = gMothersHillMiddleBranchesTilemap; break;
+        case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER: tiles = gMothersHillMiddleWinterBranchesTilemap; break;
+        case MAP_DATA_FOREST: tiles = gForestBranchesTilemap; break;
+        case MAP_DATA_FOREST_WINTER: tiles = gForestWinterBranchesTilemap; break;
+        default: return;
+        }
+        width = 2;
+        height = 2;
+        break;
+    case FIELD_ITEM_STUMP:
+        fixed_tiles = true;
+        switch (static_cast<i32>(map->map_data_id)) {
+        case MAP_DATA_MOTHERS_HILL_MIDDLE: tiles = gMothersHillMiddleStumpTilemap; break;
+        case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER: tiles = gMothersHillMiddleWinterStumpTilemap; break;
+        case MAP_DATA_FOREST: tiles = gForestStumpTilemap; break;
+        case MAP_DATA_FOREST_WINTER: tiles = gForestWinterStumpTilemap; break;
+        default: return;
+        }
+        width = 4;
+        height = 4;
+        interaction = EventScript_0972_LocationInteraction_InspectUncuttableStump;
+        break;
+    case FIELD_ITEM_HUGE_STONE:
+        fixed_tiles = true;
+        switch (static_cast<i32>(map->map_data_id)) {
+        case MAP_DATA_MOTHERS_HILL_MIDDLE: tiles = gMothersHillMiddleHugeStoneTilemap; break;
+        case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER: tiles = gMothersHillMiddleWinterHugeStoneTilemap; break;
+        default: return;
+        }
+        width = 6;
+        height = 4;
+        interaction = EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer;
+        break;
+    }
+
+    u32 map_width = GetMapData(map->map_data_id)->width;
+    Vec2 position(item->x / 8, item->y / 8);
+    if (fixed_tiles) {
+        if (tiles) {
+            for (u32 y = 0; y < height; ++y) {
+                u32 x = 0;
+                if (x < width) {
+                    u32 const row_index = y * width;
+                    u32 column_byte_offset = 0;
+                    do {
+                        u32 index = position.x + x + (position.y + y) * map_width;
+                        u16 & destination = map->tile_layers[1][index];
+                        destination = reinterpret_cast<u16 const *>(
+                            reinterpret_cast<uptr>(tiles) + column_byte_offset)[row_index];
+                        map->tile_attributes[index].fields.blocks_movement = true;
+                        map->tile_attributes[index].fields.interaction_script_id = interaction;
+                        column_byte_offset += sizeof(*tiles);
+                    } while (++x < width);
+                }
+            }
+        }
+    } else {
+        for (u32 y = 0; y < 2; ++y) {
+            for (u32 x = 0; x < 2; ++x) {
+                u32 index = position.x + x + (position.y + y) * map_width;
+                u16 & destination = map->tile_layers[1][index];
+                destination = (slot.tile_index + x + y * 2)
+                    | ((slot.palette_index + 1) << 12);
+                map->tile_attributes[index].fields.blocks_movement = true;
+                map->tile_attributes[index].fields.interaction_script_id = interaction;
+            }
+        }
+    }
+    map->view_changed = true;
+}
+
 
 EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstance const * item);
 
