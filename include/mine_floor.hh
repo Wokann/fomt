@@ -6,6 +6,8 @@
 
 struct GameStateSaveImage;
 
+enum { MINE_EXCLUDED_POSITION_COUNT = 12 };
+
 enum MineFloorCellType {
     MINE_CELL_SOIL = 0,
     MINE_CELL_DUG_SOIL = 1,
@@ -29,6 +31,7 @@ struct PACKED ALIGN(2) MineFloorCell
 // bytes are known fields; the old C++ ABI supplies the remaining padding.
 struct MineFloorPosition {
     MineFloorPosition() : column(0), row(0) {}
+    MineFloorPosition(i32 x, i32 y) : column(x), row(y) {}
     u8 column;
     u8 row;
 };
