@@ -54,7 +54,6 @@ void ClipMapTerrainMovementIgnoringWater(MapTerrainView const & map, Box const &
 bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box);
 // Require water on every tile intersecting the inclusive 12x12-pixel
 // footprint [x-6,x+5] by [y-8,y+3]. Invalid/null views return false.
-// Shared native assembly is retained until the C++ implementation matches.
 bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, i32 y);
 
 

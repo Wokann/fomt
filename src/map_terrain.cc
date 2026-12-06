@@ -223,109 +223,45 @@ right_done:
     return;
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .align 2, 0\n"
-    "\n"
-    "    @ All tiles intersecting [x-6,x+5] x [y-8,y+3] must be water.\n"
-    "    @ The invalid/null-view paths return false. C++ matching is pending.\n"
-    "\n"
-    "\n"
-    "\tthumb_func_start IsMapTerrainFootprintOnWater\n"
-    "IsMapTerrainFootprintOnWater:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tadds r4, r0, #0\n"
-    "\tadds r0, r2, #0\n"
-    "\tsubs r0, #8\n"
-    "\tasrs r3, r0, #3\n"
-    "\tsubs r0, r1, #6\n"
-    "\tasrs r0, r0, #3\n"
-    "\tmov sl, r0\n"
-    "\tadds r2, #3\n"
-    "\tasrs r2, r2, #3\n"
-    "\tmov r8, r2\n"
-    "\tadds r1, #5\n"
-    "\tasrs r7, r1, #3\n"
-    "\tcmp r3, r8\n"
-    "\tbgt .Lwater_footprint_fail\n"
-    "\tcmp sl, r7\n"
-    "\tbgt .Lwater_footprint_fail\n"
-    "\tldrh r0, [r4, #8]\n"
-    "\tmov sb, r0\n"
-    "\tcmp r3, #0\n"
-    "\tblt .Lwater_footprint_fail\n"
-    "\tmov r1, sl\n"
-    "\tcmp r1, #0\n"
-    "\tblt .Lwater_footprint_fail\n"
-    "\tldrh r0, [r4, #0xa]\n"
-    "\tcmp r8, r0\n"
-    "\tbhs .Lwater_footprint_fail\n"
-    "\tcmp r7, sb\n"
-    "\tbhs .Lwater_footprint_fail\n"
-    "\tldr r6, [r4]\n"
-    "\tcmp r6, #0\n"
-    "\tbne .Lwater_footprint_scan\n"
-    ".Lwater_footprint_fail:\n"
-    "\tmovs r0, #0\n"
-    "\tb .Lwater_footprint_return\n"
-    ".Lwater_footprint_scan:\n"
-    "\tldr r4, [r4, #4]\n"
-    "\tmov ip, r4\n"
-    "\tadds r5, r3, #0\n"
-    "\tcmp r5, r8\n"
-    "\tbgt .Lwater_footprint_success\n"
-    "\tmov r4, sb\n"
-    "\tmuls r4, r5, r4\n"
-    ".Lwater_footprint_row:\n"
-    "\tmov r3, sl\n"
-    "\tcmp r3, r7\n"
-    "\tbgt .Lwater_footprint_next_row\n"
-    "\tadds r0, r3, r4\n"
-    "\tlsls r2, r0, #2\n"
-    "\tmov r1, ip\n"
-    "\tadds r0, r4, r1\n"
-    "\tadds r1, r3, r0\n"
-    ".Lwater_footprint_column:\n"
-    "\tmov r0, ip\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Lwater_footprint_direct\n"
-    "\tldrb r0, [r1]\n"
-    "\tlsls r0, r0, #2\n"
-    "\tadds r0, r6, r0\n"
-    "\tb .Lwater_footprint_test\n"
-    ".Lwater_footprint_direct:\n"
-    "\tadds r0, r6, r2\n"
-    ".Lwater_footprint_test:\n"
-    "\tldr r0, [r0]\n"
-    "\tlsls r0, r0, #0x1e\n"
-    "\tcmp r0, #0\n"
-    "\tbge .Lwater_footprint_fail\n"
-    "\tadds r2, #4\n"
-    "\tadds r1, #1\n"
-    "\tadds r3, #1\n"
-    "\tcmp r3, r7\n"
-    "\tble .Lwater_footprint_column\n"
-    ".Lwater_footprint_next_row:\n"
-    "\tadd r4, sb\n"
-    "\tadds r5, #1\n"
-    "\tcmp r5, r8\n"
-    "\tble .Lwater_footprint_row\n"
-    ".Lwater_footprint_success:\n"
-    "\tmovs r0, #1\n"
-    ".Lwater_footprint_return:\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-);
+static inline i32 FootprintTileCoordinate(i32 pixel, i32 offset)
+{
+    return static_cast<i32>(static_cast<u32>(pixel) + static_cast<u32>(offset)) >> 3;
+}
+
+extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, i32 y)
+{
+    // Shifting a signed pixel coordinate by three leaves a signed 29-bit row.
+    struct TileRow {
+        i32 index : 29;
+    } first_row;
+    first_row.index = FootprintTileCoordinate(y, -8);
+    i32 top = first_row.index;
+    i32 left = FootprintTileCoordinate(x, -6);
+    i32 bottom = FootprintTileCoordinate(y, 3);
+    i32 right = FootprintTileCoordinate(x, 5);
+    if (top > bottom || left > right)
+        return false;
+
+    u16 row_width = map.width;
+    if (top < 0 || left < 0 || static_cast<u32>(bottom) >= map.height || static_cast<u32>(right) >= row_width)
+        return false;
+
+    FieldRenderTileAttributes const * table = map.attributes;
+    if (table == nullptr)
+        return false;
+
+    u8 const * index_table = map.indices;
+    for (i32 row = top; row <= bottom; ++row) {
+        for (i32 column = left; column <= right; ++column) {
+            u32 index = static_cast<u32>(row) * row_width + static_cast<u32>(column);
+            FieldRenderTileAttributes const & tile = table[index_table != nullptr
+                ? index_table[index] : index];
+            if (!tile.fields.water)
+                return false;
+        }
+    }
+    return true;
+}
 
 // Terrain attribute dictionaries and index grids follow their physical ROM order.
 // Byte-grid tail alignment is not an extra row or an attribute record.
