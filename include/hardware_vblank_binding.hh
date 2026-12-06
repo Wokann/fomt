@@ -61,7 +61,6 @@ struct HardwareManagerVBlankBinding {
     InterruptHandler previous_handler;
 #ifdef __cplusplus
     HardwareManagerVBlankBinding(HardwareLinkedList * const & list);
-    // The real destructor entry remains native until its C++ body matches.
     virtual ~HardwareManagerVBlankBinding();
 #else
     HardwareLinkVirtualFunction const * vtable;
