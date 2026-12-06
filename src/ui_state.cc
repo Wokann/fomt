@@ -2092,66 +2092,24 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     return 1;
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "\n"
-    "    .global ShowPortrait__14UiStatePayloadUi\n"
-    "    .thumb_func\n"
-    "ShowPortrait__14UiStatePayloadUi: @ 0x08050864\n"
-    "    push {r4, r5, lr}\n"
-    "    adds r4, r0, #0\n"
-    "    adds r5, r1, #0\n"
-    "    cmp r5, #0\n"
-    "    blo .Ljp_08050876\n"
-    "    bl GetUiPortraitCount\n"
-    "    cmp r5, r0\n"
-    "    blo .Ljp_0805087E\n"
-    ".Ljp_08050876:\n"
-    "    adds r0, r4, #0\n"
-    "    bl HideUiPortrait\n"
-    "    b .Ljp_080508C2\n"
-    ".Ljp_0805087E:\n"
-    "    movs r0, #0xee\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r4, r0\n"
-    "    ldrb r1, [r2]\n"
-    "    lsls r0, r1, #0x1f\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0805089A\n"
-    "    movs r1, #0xf0\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, r5\n"
-    "    beq .Ljp_080508C2\n"
-    "    b .Ljp_080508A0\n"
-    ".Ljp_0805089A:\n"
-    "    movs r0, #1\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r2]\n"
-    ".Ljp_080508A0:\n"
-    "    movs r1, #0xf2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, r1\n"
-    "    adds r1, r5, #0\n"
-    "    bl Set__20UiPortraitGroupOwnerUi\n"
-    "    movs r1, #0xf0\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, r1\n"
-    "    str r5, [r0]\n"
-    "    movs r0, #0xee\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r2, r4, r0\n"
-    "    ldrb r0, [r2]\n"
-    "    movs r1, #2\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r2]\n"
-    ".Ljp_080508C2:\n"
-    "    pop {r4, r5}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-);
+void UiStatePayload::ShowPortrait(u32 index)
+{
+    // This yields zero after agbcp lowers the original unsigned range check.
+    u32 const first = (index % 2u) / 2u;
+    if (index < first || index >= GetUiPortraitCount()) {
+        HideUiPortrait(this);
+        return;
+    }
+    if (portrait_flags.active) {
+        if (portrait_id == index)
+            return;
+    } else {
+        portrait_flags.active = true;
+    }
+    portrait.Set(index);
+    portrait_id = index;
+    portrait_flags.changed = true;
+}
 
 extern "C" void HideUiPortrait(UiStatePayload * payload)
 {
