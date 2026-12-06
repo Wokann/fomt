@@ -222,22 +222,22 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
         text = gText_TownMap_Empty;
         break;
     case 29:
-        text = core->unk_14 ? core->farm_label : core->farm_description;
+        text = core->show_alternate_text ? core->farm_label : core->farm_description;
         break;
     case 10:
-        if (core->unk_14 && core->save->npcs.mary.GetRivalEventCount() > 4)
+        if (core->show_alternate_text && core->save->npcs.mary.GetRivalEventCount() > 4)
             text = gText_TownMap_LibraryOpeningHours;
         else
-            text = core->unk_14 ? gTownMapHotspots[10].alternate_text : gTownMapHotspots[10].primary_text;
+            text = core->show_alternate_text ? gTownMapHotspots[10].alternate_text : gTownMapHotspots[10].primary_text;
         break;
     default:
-        text = core->unk_14 ? gTownMapHotspots[hotspot].alternate_text : gTownMapHotspots[hotspot].primary_text;
+        text = core->show_alternate_text ? gTownMapHotspots[hotspot].alternate_text : gTownMapHotspots[hotspot].primary_text;
         break;
     }
     if (text == nullptr)
         text = gText_TownMap_Empty;
     if (text != core->description_text) {
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&core->ui, text, 0, nullptr);
         core->description_text = text;
     }
 }

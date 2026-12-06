@@ -105,8 +105,7 @@ struct ShippingRecordsPage : RecordsScreenPage {
     ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
 
-    u32 unk_4278;
-    u8 shipped_count_suffix_tiles[2 * 2 * 32];
+    NewGameTextTileBuffer<2> shipped_count_suffix;
 };
 
 // The native constructor draws and uploads these seven independent buffers.

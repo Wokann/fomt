@@ -488,7 +488,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                 dialogue_state = 0;
                 if (!player_competes_this_round)
                 {
-                    HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
+                    HideUiWindowPortrait(ui_state.value);
                     phase = 22;
                 }
                 else
@@ -510,7 +510,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             if (dialogue_state == 2)
             {
                 dialogue_state = 0;
-                HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
+                HideUiWindowPortrait(ui_state.value);
                 ++phase;
             }
             break;
@@ -617,7 +617,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 29:
             if (!blend.IsQueued())
             {
-                HideUiWindowPortrait(reinterpret_cast<void * const *>(ui_state.value));
+                HideUiWindowPortrait(ui_state.value);
                 dialogue_state = 0;
                 ++phase;
             }
@@ -760,7 +760,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
     case 3:
         if (core->dialogue_state == 5)
         {
-            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(core->ui_state.value);
             core->dialogue_state = 1;
         }
         else if (core->dialogue_state == 4)

@@ -36,7 +36,7 @@ struct AnimalCareMinigameArchiveOwner {
 // Native construction and cleanup visit these eleven handles individually.
 struct AnimalCareMinigameTileHandles {
     ~AnimalCareMinigameTileHandles();
-    ObjTileCollectionEntry unk_00;
+    ObjTileCollectionEntry timer;
     ObjTileCollectionEntry unk_08;
     ObjTileCollectionEntry unk_10;
     ObjTileCollectionEntry unk_18;
@@ -95,14 +95,14 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     NewGameTextTileBuffer<4> timer_tiles;
     UiTextTileBuffer4x2 result_tiles[3];
     GameSceneTalkWindowOwner ui_state;
-    AnimalCareMinigameArchiveOwner archive_41C;
-    AnimalCareMinigameArchiveOwner archive_420;
-    AnimalCareMinigameArchiveOwner archive_424;
-    AnimalCareMinigameArchiveOwner archive_428;
-    AnimalCareMinigameArchiveOwner archive_42C;
-    AnimalCareMinigameArchiveOwner archive_430;
-    AnimalCareMinigameArchiveOwner archive_434;
-    AnimalCareMinigameArchiveOwner archive_438;
+    AnimalCareMinigameArchiveOwner start_banner_archive;
+    AnimalCareMinigameArchiveOwner pause_banner_archive;
+    AnimalCareMinigameArchiveOwner golden_swirl_archive;
+    AnimalCareMinigameArchiveOwner actor_archive;
+    AnimalCareMinigameArchiveOwner feed_archive;
+    AnimalCareMinigameArchiveOwner emotion_bubble_archive;
+    AnimalCareMinigameArchiveOwner clear_banner_archive;
+    AnimalCareMinigameArchiveOwner miss_banner_archive;
     HardwareBlendOwner blend;
     HardwareSpriteOamEntry timer_sprite;
     HardwareSpriteOamEntry result_sprites[3];
@@ -141,7 +141,11 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     AnimalCareMinigameResourceHandleOwner sprite_7E4_handle;
     AnimalCareMinigameSpriteParametersOwner sprite_7E4_parameters;
     IndexedResourceGroupResult sprite_7E4_group;
-    HardwareMusicPlayerSlot music_players[5];
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_2;
+    HardwareMusicPlayerSlot music_player_3;
+    HardwareMusicPlayerSlot music_player_4;
     HardwareSoundVSyncCommand sound_vsync;
     HardwareSoundMainCommand sound_main;
     u32 phase;
@@ -183,8 +187,13 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 experience;
 };
 
-extern u32 const gUnk_080AE894InitialValues[5];
-extern u32 const gUnk_080AE894LayoutValues[10];
+struct AnimalCareSpritePosition {
+    u32 x;
+    u32 y;
+};
+
+extern u32 const gAnimalCareInitialSpriteXPositions[5];
+extern AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5];
 extern u32 const gUnk_080B0BB8FirstValues[5];
 extern u32 const gUnk_080B0BB8SecondValues[5];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];

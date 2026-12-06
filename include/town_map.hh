@@ -273,7 +273,7 @@ struct TownMapUiCore : HardwareContext {
     GameStateSaveImage * save;
     SceneTransitionOwner continuation;
     u32 allow_teleport;
-    u8 unk_14;
+    u8 show_alternate_text;
     UiStateOwner ui;
     MapClockStatusHudContent clock;
     ResourceSpriteRenderer renderer;

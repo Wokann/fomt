@@ -51,8 +51,8 @@ struct ShopScreenRow {
 };
 
 struct ShopScreenSprite {
-    explicit ShopScreenSprite(IndexedResourceProvider * provider)
-        : x(0), y(0), handle(provider, 0, 0x100), visible(0) {}
+    explicit ShopScreenSprite(IndexedResourceProvider * provider, u32 index = 0)
+        : x(0), y(0), handle(provider, index, 0x100), visible(0) {}
     i16 x;
     i16 y;
     IndexedResourceHandle handle;
@@ -62,6 +62,8 @@ struct ShopScreenSprite {
 
 // The cursor has a word-sized vertical position, unlike the other sprites.
 struct ShopScreenCursor {
+    explicit ShopScreenCursor(IndexedResourceProvider * provider)
+        : x(12), y(40), handle(provider, 0, 0x100), visible(1), scroll_frames(0) {}
     i16 x;
     i32 y;
     IndexedResourceHandle handle;

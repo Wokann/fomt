@@ -51,7 +51,7 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                 GameMenuItemIcon slot_icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 ToolStack previous = *held_tool;
                 if (IsCursedTool(previous.GetTool())) {
-                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(&ui, gItemDiscardCursedTextRef, 0, nullptr);
                     phase = 2;
                     success = false;
                 } else if (!IsMenuItemIconEmpty(&slot_icon)) {
@@ -1146,8 +1146,8 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         else
             icon = GetMenuPanelItemIcon(left_panel.value, GetItemIndex(selection, 0));
         if (!IsMenuItemIconEmpty(icon)) {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui,
+                gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 2;
             music.Start(0xC7);
         }
@@ -1162,8 +1162,8 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             break;
         case HeldItem::KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 2;
                 music.Start(0xC7);
             } else {
@@ -1173,8 +1173,8 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             }
             break;
         default:
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui,
+                gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 2;
             music.Start(0xC7);
             break;
@@ -1187,8 +1187,8 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.GetKind() == RucksackItem::KIND_ARTICLE) {
             if (!item.GetArticle().CanBeDiscarded()) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 2;
                 music.Start(0xC7);
             } else {
@@ -1349,16 +1349,16 @@ void RucksackMenuCore::UpdateDescription(i32 selection)
         break;
     }
     if (text)
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, text, 0, nullptr);
     else
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-            reinterpret_cast<u32>(gText_HomeStorage_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui,
+            gText_HomeStorage_EmptyDescription, 0, nullptr);
 }
 
 void RucksackMenuCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    func_080CE294(this);
+    InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
@@ -1477,7 +1477,7 @@ void RucksackMenuCore::Run()
                 UpdateDescription(cursor.value->selection);
             break;
         case 1:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 if (ui.GetChoiceResult() == 1)
                     DiscardItem(cursor.value->selection);
@@ -1486,7 +1486,7 @@ void RucksackMenuCore::Run()
             }
             break;
         case 2:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 UpdateDescription(previous);
                 phase = 0;

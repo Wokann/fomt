@@ -121,7 +121,7 @@ struct ScrollMenuSprite
     i16 y;
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_34;
+    u8 visible;
 };
 
 #pragma interface "scroll_menu.hh"

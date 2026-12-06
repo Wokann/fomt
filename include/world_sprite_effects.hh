@@ -31,6 +31,8 @@ enum WorldSpriteEffectKind
 
 
 struct WorldSpriteEffectFrames {
+    WorldSpriteEffectFrames() : tiles_allocated(false), tiles_upload_pending(false) {}
+
     // Allocated handles are released when every active instance expires.
     bool tiles_allocated;
     // Drawing clears this after uploading the cached groups.
@@ -53,6 +55,8 @@ struct WorldSpriteEffectFrames {
 
 
 struct WorldSpriteEffectInstance {
+    WorldSpriteEffectInstance() : active(false) {}
+
     i16 x;
     i16 y;
     bool active;

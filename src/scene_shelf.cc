@@ -133,9 +133,9 @@ void ShelfSceneCore::UpdateDescription(i32 selection)
         }
     }
     if (text)
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, text, 0, nullptr);
     else
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, gText_Shelf_EmptyDescription, 0, nullptr);
 }
 
 bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
@@ -217,7 +217,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             }
                         } else {
                             if (held.GetId() != stack.GetArticle().GetId()) {
-                                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
+                                SetUiWindowTextAtSpeedWithVariables(&ui, gText_Shelf_WrappedGiftWarning, 0, nullptr);
                                 phase = 1;
                             }
                             result = false;
@@ -232,7 +232,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                                     gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
-                            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_Shelf_WrappedGiftWarning), 0, 0);
+                            SetUiWindowTextAtSpeedWithVariables(&ui, gText_Shelf_WrappedGiftWarning, 0, nullptr);
                             phase = 1;
                             result = false;
                         }
@@ -2018,8 +2018,8 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             break;
         case HeldItem::KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 4;
                 music.Start(0xC7);
             } else {
@@ -2029,8 +2029,8 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             }
             break;
         default:
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui,
+                gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 4;
             music.Start(0xC7);
             break;
@@ -2043,8 +2043,8 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.GetKind() == RucksackItem::KIND_ARTICLE) {
             if (!item.GetArticle().CanBeDiscarded()) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 4;
                 music.Start(0xC7);
             } else {
@@ -2064,8 +2064,8 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
         if (IsMenuItemIconEmpty(&icon))
             return;
         if (!item.GetArticle().CanBeDiscarded()) {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui,
+                gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 4;
             music.Start(0xC7);
         } else {
@@ -2104,7 +2104,7 @@ void ShelfSceneCore::DiscardItem(i32 selection)
 void ShelfSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    func_080CE294(this);
+    InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
@@ -2249,14 +2249,14 @@ void ShelfSceneCore::Run()
                 UpdateDescription(cursor.value->selection);
             break;
         case 1:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 SetUiWindowChoices(&ui, gText_Shelf_Yes, gText_Shelf_No, nullptr, nullptr, nullptr, nullptr, nullptr);
                 phase = 2;
             }
             break;
         case 2:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 switch (ui.GetChoiceResult())
                 {
@@ -2272,7 +2272,7 @@ void ShelfSceneCore::Run()
             }
             break;
         case 3:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 if (ui.GetChoiceResult() == 1)
                     DiscardItem(cursor.value->selection);
@@ -2281,7 +2281,7 @@ void ShelfSceneCore::Run()
             }
             break;
         case 4:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 UpdateDescription(cursor.value->selection);
                 phase = 0;

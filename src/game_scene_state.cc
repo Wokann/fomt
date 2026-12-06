@@ -32,14 +32,14 @@ EC void ClearSceneDialoguePortrait(GameSceneState * state)
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        HideUiWindowPortrait(reinterpret_cast<void * const *>(window));
+        HideUiWindowPortrait(window);
 }
 
 EC void ClearSceneDialogueNameplate(GameSceneState * state)
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        HideUiWindowNameplate(reinterpret_cast<void * const *>(window));
+        HideUiWindowNameplate(window);
 }
 
 void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,

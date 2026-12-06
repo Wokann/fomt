@@ -83,7 +83,7 @@ struct ChickenFestivalSlot {
     u32 cached_direction;         /* +0x0C */
     u32 action_choice;            /* +0x10 */
     u32 flags;                    /* +0x14 */
-    u32 unk_18;                   /* +0x18, signed ring-boundary result */
+    i32 ring_boundary_result;      /* +0x18 */
     u8 unk_1C;                    /* +0x1C */
     u8 unk_1D;                    /* +0x1D */
     u16 y_q8;                     /* +0x1E, Q8.8 position */
@@ -136,16 +136,20 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     void PrepareRoundDisplay();
     void SetSlotState2(u8 index);
     void SetSlotState4(u8 index);
-    void UpdateUnkPhase0();
-    void UpdateUnkPhase1();
-    void UpdateUnkPhase2();
+    void UpdateRoundPreview();
+    void UpdateRoundIntroduction();
+    void UpdateActiveRound();
     void UpdateRoundResult();
 
     FixedStr<99> winner_message;
     ChickenFestivalSlot slots[2];
     // Each participant's twelve name bytes are drawn in three four-byte parts.
     NewGameTextTileBuffer<4> name_tiles[2][3];
-    HardwareMusicPlayerSlot music_players[5];
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_2;
+    HardwareMusicPlayerSlot music_player_3;
+    HardwareMusicPlayerSlot music_player_4;
     GameSceneTalkWindowOwner ui_state;
     ObjPaletteCollectionEntry palette_71C;
     ObjPaletteCollectionEntry palette_724;
@@ -204,13 +208,13 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     ChickenFestivalSpriteParametersOwner parameters_AEC[10];
     i32 phase;
     i32 round_index;
-    ChickenFestivalEntrant unk_B1C;
+    ChickenFestivalEntrant player_entrant;
     bool won;
-    u8 unk_B31;
+    u8 paused;
     bool finished;
     u8 unk_B33[0xB35 - 0xB33];
     u8 name_part[5];
-    u8 unk_B3A;                /* +0xB3A */
+    u8 opponent_response_ticks;        /* +0xB3A */
     u8 unk_B3B[2];            /* +0xB3B */
     u8 opponent_indices[3];   /* +0xB3D */
     // The arena renderer resolves a new animation when a requested frame changes.
@@ -218,9 +222,9 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u32 cached_round_sprite_frames[2]; /* +0xB48 */
     u32 match_sprite_frame;            /* +0xB50 */
     u32 cached_match_sprite_frame;     /* +0xB54 */
-    u8 unk_B58;
+    u8 starting_round;
     u8 unk_B59;
-    u8 unk_B5A;                /* +0xB5A */
+    u8 opponent_response_interval;     /* +0xB5A */
     u8 ai_turn_interval;       /* +0xB5B */
     u8 cone_radii[2];            /* +0xB5C */
     u8 default_movement_step;    /* +0xB5E */

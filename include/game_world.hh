@@ -204,7 +204,7 @@ struct GameSceneWorld : GameObject {
     GameScene * scene;
     SmartPtr<GameSceneIndexedSprite> television_sprite;
     SmartPtr<GameSceneIndexedSprite> fireplace_sprite;
-    u8 unk_1060;
+    u8 fireplace_animation_pending;
     u8 unk_1061[3];
     SmartPtr<GameSceneIndexedSprite> beach_house_sprite;
     SmartPtr<GameSceneGroupSprite> vase_sprite;

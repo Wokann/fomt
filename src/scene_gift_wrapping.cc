@@ -150,9 +150,9 @@ void GiftWrappingSceneCore::UpdateDescription(i32 selection)
         break;
     }
     if (text != nullptr)
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, text, 0, nullptr);
     else
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_EmptyDescription, 0, nullptr);
 }
 
 void GiftWrappingSceneCore::BeginWrap(i32 selection)
@@ -163,7 +163,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else
         {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -176,7 +176,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else
         {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -194,7 +194,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         case HeldItem::KIND_FOOD:
             if (IsHeldItemWrapped(held_item))
             {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
@@ -209,14 +209,14 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         case HeldItem::KIND_ARTICLE:
             if (IsHeldItemWrapped(held_item))
             {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
             }
             else if (!held_item->GetArticle().CanBeDiscarded())
             {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
                 music.Start(0xC7);
@@ -229,13 +229,13 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             }
             break;
         case HeldItem::KIND_DOG:
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_DogWarning), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_DogWarning, 0, nullptr);
             ui.ShowPortrait(0x45);
             phase = 2;
             music.Start(0xC7);
             break;
         default:
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -249,7 +249,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(0xC7);
         else if (item.IsWrapped())
         {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -262,7 +262,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         }
         else if (!item.GetArticle().CanBeDiscarded())
         {
-            SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_CannotWrap), 0, 0);
+            SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
             music.Start(0xC7);
@@ -296,7 +296,7 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
 void GiftWrappingSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    func_080CE294(this);
+    InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
             GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
@@ -366,7 +366,7 @@ void GiftWrappingSceneCore::Run()
                     BeginWrap(cursor.value->selection);
                 else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
                 {
-                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Recommendation), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_Recommendation, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     leave = true;
                     phase = 2;
@@ -376,19 +376,19 @@ void GiftWrappingSceneCore::Run()
                 UpdateDescription(cursor.value->selection);
             break;
         case 1:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 switch (ui.GetChoiceResult())
                 {
                 case 1:
-                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_Complete), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_Complete, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     WrapItem(cursor.value->selection);
                     leave = true;
                     phase = 2;
                     break;
                 case 2:
-                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(gText_GiftWrap_SelectItem), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_SelectItem, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     phase = 2;
                     break;
@@ -396,9 +396,9 @@ void GiftWrappingSceneCore::Run()
             }
             break;
         case 2:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
-                HideUiWindowPortrait(reinterpret_cast<void * const *>(&ui));
+                HideUiWindowPortrait(&ui);
                 if (leave)
                 {
                     if (!blend.IsQueued())

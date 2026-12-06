@@ -62,8 +62,8 @@ struct GameSceneMenuCorePrefix : HardwareContext {
     GameMenuSpritePanelOwner right_panel;
     UiStateOwner ui;
     // Written by the native UI update, not initialized by this constructor.
-    u32 unk_84;
-    u32 unk_88;
+    u32 ui_state_before_update;
+    u32 ui_update_state;
 protected:
     GameSceneMenuCorePrefix(GameStateSaveImage *);
 public:

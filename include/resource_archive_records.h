@@ -17,8 +17,8 @@ struct IndexedResourceArchiveGroupDescriptor
     u16 tile_first_index;
     u16 palette_bank_count;
     u16 palette_first_index;
-    u16 sixth_count;
-    u16 sixth_first_index;
+    u16 auxiliary_count;
+    u16 auxiliary_first_index;
 };
 
 struct IndexedResourceEntry

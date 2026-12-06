@@ -57,7 +57,7 @@ inline void GameCubeLinkUiCore::EnterRetry()
 {
     unk_3E0 = 0;
     dialogue_phase = 0;
-    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_DataExchangeFailed);
+    SetUiWindowText(&ui, gText_LinkCommunication_DataExchangeFailed);
     ui.ShowPortrait(0x3A);
 #if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     // PollRetry runs before Run refreshes this cached window state.
@@ -71,7 +71,7 @@ inline void GameCubeLinkUiCore::ActPayload()
 
 inline void GameCubeLinkUiCore::EnterPayload()
 {
-    SetUiWindowText(reinterpret_cast<void * const *>(&ui), gText_LinkCommunication_NowSendingData);
+    SetUiWindowText(&ui, gText_LinkCommunication_NowSendingData);
     ui.ShowPortrait(0x38);
 }
 
@@ -83,8 +83,8 @@ inline u32 GameCubeLinkUiCore::PollDecision()
 
 inline void GameCubeLinkUiCore::EnterDecision()
 {
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-        reinterpret_cast<u32>(gText_LinkCommunication_WaitingForOtherPlayer), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&ui,
+        gText_LinkCommunication_WaitingForOtherPlayer, 0, nullptr);
     ui.ShowPortrait(0x38);
 }
 
@@ -120,22 +120,22 @@ inline void GameCubeLinkUiCore::EnterConfirmation()
 {
     unk_3E0 = 0;
     dialogue_phase = 0;
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-        reinterpret_cast<u32>(gText_LinkCommunication_CannotResendPreviousData), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&ui,
+        gText_LinkCommunication_CannotResendPreviousData, 0, nullptr);
     ui.ShowPortrait(0x3A);
 }
 
 inline void GameCubeLinkUiCore::EnterRecordCheck()
 {
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-        reinterpret_cast<u32>(gText_LinkCommunication_TestingConnection), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&ui,
+        gText_LinkCommunication_TestingConnection, 0, nullptr);
     ui.ShowPortrait(0x38);
 }
 
 inline void GameCubeLinkUiCore::EnterMetadata()
 {
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-        reinterpret_cast<u32>(gText_LinkCommunication_SendingGameData), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&ui,
+        gText_LinkCommunication_SendingGameData, 0, nullptr);
     ui.ShowPortrait(0x38);
 }
 
@@ -147,8 +147,8 @@ inline u32 GameCubeLinkUiCore::PollConnect()
 
 inline void GameCubeLinkUiCore::EnterConnect()
 {
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-        reinterpret_cast<u32>(gText_LinkCommunication_Waiting), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&ui,
+        gText_LinkCommunication_Waiting, 0, nullptr);
     ui.ShowPortrait(0x39);
 }
 

@@ -31,10 +31,10 @@ IndexedResourceArchive::IndexedResourceArchive(u8 const * data)
         palette_banks = (IndexedResourcePaletteBank *)data;
         data += palette_bank_count * 32;
 
-        sixth_descriptor_count = *(u16 const *)data;
+        auxiliary_count = *(u16 const *)data;
         data += 4;
-        sixth_descriptors = (IndexedResourceArchiveDescriptor8 *)data;
-        data += sixth_descriptor_count * 8;
+        auxiliary_records = (IndexedResourceAuxiliaryRecord *)data;
+        data += auxiliary_count * 8;
 
         entry_count = *(u16 const *)data;
         entries = (IndexedResourceEntry *)(data + 4);
@@ -51,8 +51,8 @@ IndexedResourceArchive::IndexedResourceArchive(u8 const * data)
         tile_units = 0;
         palette_bank_count = 0;
         palette_banks = 0;
-        sixth_descriptor_count = 0;
-        sixth_descriptors = 0;
+        auxiliary_count = 0;
+        auxiliary_records = 0;
         entry_count = 0;
         entries = 0;
     }
@@ -87,8 +87,8 @@ IndexedResourceGroupResult IndexedResourceArchive::GetGroupData(u32 index) const
         u32 palette_address = descriptor->palette_first_index << 5;
         palette_address += (u32)palette_banks;
         u16 palette_bank_count = descriptor->palette_bank_count;
-        u16 sixth_first_index = descriptor->sixth_first_index;
-        u16 sixth_count = descriptor->sixth_count;
+        u16 auxiliary_first_index = descriptor->auxiliary_first_index;
+        u16 auxiliary_count = descriptor->auxiliary_count;
         u32 sprite_address = sprite_first_index * sizeof(HardwareSpriteOamRecord);
         sprite_address += (u32)sprite_descriptors;
 
@@ -96,7 +96,7 @@ IndexedResourceGroupResult IndexedResourceArchive::GetGroupData(u32 index) const
             (HardwareSpriteOamRecord *)sprite_address, sprite_count,
             (IndexedResourceTileUnit *)tile_address, tile_unit_count << 5,
             (IndexedResourcePaletteBank *)palette_address, palette_bank_count << 5,
-            sixth_descriptors + sixth_first_index, sixth_count);
+            auxiliary_records + auxiliary_first_index, auxiliary_count);
     }
 
     return IndexedResourceGroupResult(0, 0, 0, 0, 0, 0, 0, 0);

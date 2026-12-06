@@ -1101,10 +1101,10 @@ void UpdateNewGameMenuStatusText(NewGameMenuCore * core)
         text = gText_NewGameHelp_NameDisplay;
         break;
     }
-    void * const * owner = reinterpret_cast<void * const *>(&core->ui_state);
+    UiStateOwner const * owner = &core->ui_state;
     SetUiWindowTextAtSpeedWithVariables(owner,
-        reinterpret_cast<u32>(text != nullptr ? text : gText_NewGameMenu_Blank),
-        0, 0);
+        text != nullptr ? text : gText_NewGameMenu_Blank,
+        0, nullptr);
 }
 
 bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
@@ -1118,8 +1118,8 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
             if (WriteGameStateSaveImage(core->current_save, &core->sram, offset) == 0) {
                 FormatNewGameSaveSlotSummary(core, core->save_slot_status[slot],
                     core->current_save);
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
-                    reinterpret_cast<u32>(core->save_slot_status[slot].Data()), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
+                    core->save_slot_status[slot].Data(), 0, nullptr);
                 core->phase = NEW_GAME_MENU_NOTICE;
                 core->music_player_2.Start(0xC5);
                 MarkSramSaveSlotPresent(&core->sram, slot);
@@ -1128,8 +1128,8 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
             }
         } while (--attempts != 0);
     }
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
-        reinterpret_cast<u32>(gText_NewGameSave_SaveFailed), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
+        gText_NewGameSave_SaveFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
     core->music_player_2.Start(0xC7);
     return false;
@@ -1172,8 +1172,8 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
         ::operator delete(loaded.release());
     } while (--attempts != 0);
 
-    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui_state),
-        reinterpret_cast<u32>(gText_NewGameSave_LoadFailed), 0, 0);
+    SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
+        gText_NewGameSave_LoadFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
     core->music_player_2.Start(0xC7);
     return false;

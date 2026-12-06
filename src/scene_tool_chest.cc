@@ -92,10 +92,10 @@ void ToolChestSceneCore::UpdateDescription(i32 selection)
         }
     }
     if (text)
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, text, 0, nullptr);
     else
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-            reinterpret_cast<u32>(gText_ToolChest_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui,
+            gText_ToolChest_EmptyDescription, 0, nullptr);
 }
 
 bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
@@ -117,8 +117,8 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
                 GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 ToolStack held = *held_tool;
                 if (IsCursedTool(held.GetTool())) {
-                    SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                        reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
+                    SetUiWindowTextAtSpeedWithVariables(&ui,
+                        gItemDiscardCursedTextRef, 0, nullptr);
                     phase = 1;
                     success = false;
                 } else if (!IsMenuItemIconEmpty(&icon)) {
@@ -167,8 +167,8 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
                         right_panel->ClearCellIcon(GetItemIndex(selection, 0));
                 }
             } else if (IsCursedTool(held_tool->GetTool())) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCursedTextRef, 0, nullptr);
                 phase = 1;
                 success = false;
             } else if (!target.IsEmpty()) {
@@ -237,8 +237,8 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
             if (held_tool->IsEmpty()) {
                 ExchangeHeldTool(destination, tilemap.value->page_index);
             } else if (IsCursedTool(held.GetTool())) {
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-                    reinterpret_cast<u32>(gItemDiscardCursedTextRef), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&ui,
+                    gItemDiscardCursedTextRef, 0, nullptr);
                 phase = 1;
                 success = false;
             } else if (!IsMenuItemIconEmpty(&icon)) {
@@ -492,8 +492,8 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
 
     bool empty = icon.tiles == nullptr || icon.palette == nullptr;
     if (!empty) {
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-            reinterpret_cast<u32>(gItemDiscardCannotDiscardTextRef), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui,
+            gItemDiscardCannotDiscardTextRef, 0, nullptr);
         phase = 1;
         music.Start(0xC7);
     }
@@ -502,7 +502,7 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
 void ToolChestSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    func_080CE294(this);
+    InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
@@ -647,7 +647,7 @@ void ToolChestSceneCore::Run()
                 UpdateDescription(cursor.value->selection);
             break;
         case 1:
-            if (unk_88 == 3)
+            if (ui_update_state == 3)
             {
                 UpdateDescription(previous);
                 phase = 0;

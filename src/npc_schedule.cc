@@ -235,12 +235,10 @@ void Npc::InitializeSchedule(ScheduleInfo const & info, GameStateSaveImage const
         ? ActorLocation(Location(path->location_start, path->x_start, path->y_start), path->facing_start)
         : ActorLocation(Location(MAP_NONE, 0, 0), FACING_DOWN);
     SetLocation(initial);
-    // The selected index is saved in five bits; the other route cursors
-    // are reset. Their individual roles remain unclassified.
-    unk_0C_0 = selected;
-    unk_0C_5 = 0;
-    unk_0D_2 = 0;
-    unk_0D_7 = 0;
+    schedule_index = selected;
+    schedule_entry_index = 0;
+    path_point_index = 0;
+    path_wait_frames = 0;
 }
 
 // Initialize the 31 regular NPC schedules, then the child when present.

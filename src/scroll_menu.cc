@@ -9,7 +9,7 @@
 extern u8 const gUiNavigationArrowArchive[];
 
 inline ScrollMenuSprite::ScrollMenuSprite(IndexedResourceProvider * provider, u32 index, i16 x, i16 y)
-    : x(x), y(y), handle(provider, index, 0x100), unk_34(0) {}
+    : x(x), y(y), handle(provider, index, 0x100), visible(0) {}
 
 ScrollMenu::ScrollMenu(u8 select_exit)
     : HardwareContext(), page(nullptr), archive(gUiNavigationArrowArchive),

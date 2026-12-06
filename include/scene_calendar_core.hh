@@ -17,6 +17,7 @@ struct GameStateSaveImage;
 // one-based day, and F2 the partner name used by the marriage notice.
 #pragma interface "scene_calendar.hh"
 struct CalendarTextVariables : ScriptTextVariableStore {
+    inline CalendarTextVariables();
     virtual ~CalendarTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);
 
@@ -29,6 +30,8 @@ struct CalendarTextVariables : ScriptTextVariableStore {
 #pragma interface "scene_calendar.hh"
 
 struct CalendarSprite {
+    explicit inline CalendarSprite(IndexedResourceProvider * archive);
+
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
 };
@@ -38,7 +41,7 @@ struct CalendarSprite {
 struct PACKED CalendarEventMarker {
     i8 event_id : 8;
     u8 day;
-    u8 kind : 4;
+    u8 icon_index : 4;
     u8 column : 4;
     u8 row : 4;
     u8 unk_3_high : 4;
@@ -56,9 +59,11 @@ struct CalendarSceneCore : HardwareContext {
     void DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette);
 
     GameStateSaveImage * image;
-    u32 unk_0C;
+    u32 dialogue_mode;
     GameSceneTalkWindowOwner ui;
-    HardwareMusicPlayerSlot music_players[3];
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_2;
     IndexedResourceArchive glyph_archive;
     IndexedResourceArchive marker_archive;
     IndexedResourceArchive cursor_archive;

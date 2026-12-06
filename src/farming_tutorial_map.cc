@@ -58,7 +58,7 @@ void FarmingTutorialMap::DrawPlot(i32 x, i32 y, FieldPlot const & plot,
     FieldPlotRenderData const * render_data)
 {
     u32 width = GetMapData(map_data_id)->width;
-    u16 const * ground = static_cast<u16 const *>(plot.GetGroundTiles());
+    u16 const * ground = plot.GetGroundTiles();
     if (ground != nullptr) {
         memcpy(tile_layers[0] + x + y * width, ground, 4);
         memcpy(tile_layers[0] + x + (y + 1) * width, ground + 2, 4);

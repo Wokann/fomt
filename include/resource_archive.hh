@@ -20,7 +20,7 @@ struct IndexedResourceResult
     u16 unknown_06;
 };
 
-struct IndexedResourceArchiveDescriptor8 { u8 unknown_00[8]; };
+struct IndexedResourceAuxiliaryRecord { u8 bytes[8]; };
 // A tile offset is measured in 32-byte hardware OBJ tile units. An 8bpp
 // tile spans two units; this is not a promise that every tile is 4bpp.
 struct IndexedResourceTileUnit { u8 bytes[32]; };
@@ -38,15 +38,15 @@ struct IndexedResourceSpriteRange
     u16 count;
 };
 
-struct IndexedResourceDescriptor8Range
+struct IndexedResourceAuxiliaryRange
 {
-    IndexedResourceArchiveDescriptor8 * Data() const { return data; }
+    IndexedResourceAuxiliaryRecord * Data() const { return data; }
     u32 Count() const { return data ? count : 0; }
 
-    IndexedResourceDescriptor8Range(IndexedResourceArchiveDescriptor8 * a_data, u16 a_count)
+    IndexedResourceAuxiliaryRange(IndexedResourceAuxiliaryRecord * a_data, u16 a_count)
         : data(a_data), count(a_count) {}
 
-    IndexedResourceArchiveDescriptor8 * data;
+    IndexedResourceAuxiliaryRecord * data;
     u16 count;
 };
 
@@ -74,24 +74,24 @@ struct IndexedResourcePaletteRange
     u16 byte_count;
 };
 
-// OAM and sixth-range lengths count eight-byte entries. Tile/palette range
+// OAM and auxiliary ranges count eight-byte entries. Tile/palette range
 // lengths are bytes, not unit/bank counts; the archive descriptor counts are
-// converted when resolving a group. The sixth format remains unresolved.
+// converted when resolving a group. Original archives have no auxiliary records.
 // Each range's trailing two bytes are ABI padding, not stored metadata.
 struct IndexedResourceGroupResult
 {
     IndexedResourceGroupResult(
-        HardwareSpriteOamRecord * sprite_data, u16 sprite_count,
-        IndexedResourceTileUnit * tile_data, u16 tile_byte_count,
-        IndexedResourcePaletteBank * palette_data, u16 palette_byte_count,
-        IndexedResourceArchiveDescriptor8 * sixth_data, u16 sixth_count)
+        HardwareSpriteOamRecord * sprite_data = nullptr, u16 sprite_count = 0,
+        IndexedResourceTileUnit * tile_data = nullptr, u16 tile_byte_count = 0,
+        IndexedResourcePaletteBank * palette_data = nullptr, u16 palette_byte_count = 0,
+        IndexedResourceAuxiliaryRecord * auxiliary_data = nullptr, u16 auxiliary_count = 0)
         : sprites(sprite_data, sprite_count), tiles(tile_data, tile_byte_count),
-          palettes(palette_data, palette_byte_count), sixth(sixth_data, sixth_count) {}
+          palettes(palette_data, palette_byte_count), auxiliary(auxiliary_data, auxiliary_count) {}
 
     IndexedResourceSpriteRange sprites;
     IndexedResourceTileRange tiles;
     IndexedResourcePaletteRange palettes;
-    IndexedResourceDescriptor8Range sixth;
+    IndexedResourceAuxiliaryRange auxiliary;
 };
 
 // Resolve an entry index to the group referenced by its first entry.
@@ -114,14 +114,14 @@ struct IndexedResourceArchive : IndexedResourceProvider
     HardwareSpriteOamRecord * sprite_descriptors;
     IndexedResourceTileUnit * tile_units;
     IndexedResourcePaletteBank * palette_banks;
-    IndexedResourceArchiveDescriptor8 * sixth_descriptors;
+    IndexedResourceAuxiliaryRecord * auxiliary_records;
     IndexedResourceEntry * entries;
     u16 entry_descriptor_count;
     u16 group_descriptor_count;
     u16 sprite_descriptor_count;
     u16 tile_unit_count;
     u16 palette_bank_count;
-    u16 sixth_descriptor_count;
+    u16 auxiliary_count;
     u16 entry_count;
 
     virtual IndexedResourceResult Resolve(u32 index) const;

@@ -185,7 +185,7 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
     u32 mode, ObjTileCollection const & shared, ObjPaletteCollection const & resources)
     : background(background), screen_block(screen), character_block(screen >> 3),
       first_tile((screen & 7) * 64 + 20), background_palette(palette_bank),
-      mode(mode), state(0), unk_0c(0), allow_resume(1),
+      mode(mode), state(0), window_animation_frame(0), allow_resume(1),
       palette(resources.Get()), background_state(shared.Get(2)),
       commands(), records(), records_command(records), output(&palette, shared),
       text(), output_command(&output),
@@ -1760,7 +1760,7 @@ void UiStatePayload::Open()
         if (mode != 1)
             commands.HardwareLinkedList::Append(&tile_copy);
         commands.HardwareLinkedList::Append(&window);
-        unk_0c = 0;
+        window_animation_frame = 0;
     }
     if (state < 0)
         return;
@@ -1773,7 +1773,7 @@ void UiStatePayload::OpenImmediately()
 {
     Open();
     state = 3;
-    unk_0c = 9;
+    window_animation_frame = 9;
 }
 
 extern "C" void BeginUiWindowClose(UiStatePayload * payload)
@@ -2253,20 +2253,19 @@ EC void OpenUiWindowImmediately(UiStateOwner const * object)
     object->value->OpenImmediately();
 }
 
-EC void CloseUiWindow(void * const * object)
+EC void CloseUiWindow(UiStateOwner const * object)
 {
-    BeginUiWindowClose(static_cast<UiStatePayload *>(*object));
+    BeginUiWindowClose(object->value);
 }
 
-EC void CloseUiWindowImmediately(void * const * object)
+EC void CloseUiWindowImmediately(UiStateOwner const * object)
 {
-    CloseUiWindowPayloadImmediately(static_cast<UiStatePayload *>(*object));
+    CloseUiWindowPayloadImmediately(object->value);
 }
 
-EC void SetUiWindowText(void * const * object, char const * text)
+EC void SetUiWindowText(UiStateOwner const * object, char const * text)
 {
-    static_cast<UiStatePayload *>(*object)->SetText(
-        text, 0x100, nullptr);
+    object->value->SetText(text, 0x100, nullptr);
 }
 
 EC void SetUiWindowTextWithVariables(UiStateOwner const * object, char const * text,
@@ -2280,12 +2279,10 @@ EC void SetUiWindowTextAtSpeed(UiStateOwner const * object, char const * text, u
     object->value->SetText(text, speed, nullptr);
 }
 
-EC void SetUiWindowTextAtSpeedWithVariables(void * const * object, u32 arg_r1, u16 arg_r2,
-    u32 arg_r3)
+EC void SetUiWindowTextAtSpeedWithVariables(UiStateOwner const * object, char const * text, u16 speed,
+    ScriptTextVariableStore * variables)
 {
-    static_cast<UiStatePayload *>(*object)->SetText(
-        reinterpret_cast<char const *>(arg_r1), arg_r2,
-        reinterpret_cast<ScriptTextVariableStore *>(arg_r3));
+    object->value->SetText(text, speed, variables);
 }
 
 u8 UiStateOwner::DisableResume() const
@@ -2328,19 +2325,19 @@ void UiStateOwner::ShowPortrait(u32 index) const
     value->ShowPortrait(index);
 }
 
-EC void HideUiWindowPortrait(void * const * object)
+EC void HideUiWindowPortrait(UiStateOwner const * object)
 {
-    HideUiPortrait(static_cast<UiStatePayload *>(*object));
+    HideUiPortrait(object->value);
 }
 
-EC void SetUiWindowNameplate(void * const * object, char const * text)
+EC void SetUiWindowNameplate(UiStateOwner const * object, char const * text)
 {
-    SetUiNameplateText(static_cast<UiStatePayload *>(*object), text);
+    SetUiNameplateText(object->value, text);
 }
 
-EC void HideUiWindowNameplate(void * const * object)
+EC void HideUiWindowNameplate(UiStateOwner const * object)
 {
-    HideUiNameplate(static_cast<UiStatePayload *>(*object));
+    HideUiNameplate(object->value);
 }
 
 void UiStateOwner::ShowHeartIndicator(u32 level) const

@@ -1,3 +1,30 @@
+## 共享类型和调用接口补全（2026-12-06）
+
+按四版的原版地址、现有汇编和既往试编核对 238 项。补齐 NPC 路径、地形与地图标记、通用对话窗口、场景构造、归档范围、出货篮复制与精灵对象的既有字段和接口。普通汇编定义保持原有实现，本批新增匹配 0 项。首次重建发现放置构造意外引入库字面量、日历辅助构造被发射进生命周期对象。改用现有的放置构造头，并把日历辅助构造留在其使用的编译单元。
+
+使用 WSL 执行 `make -j16 jp us eu de`。四版共 1,173 份关联对象，在核对预期重命名后，装载段、符号和重定位一致。默认 ROM 均与各自原版逐字节及 SHA-1 一致。
+
+| 版本 | 函数／独立例程 | C | C++ | 汇编 | 必要汇编排除 | 普通待高级化 | C/C++ 函数字节 | 完整高级化文件 | 含普通汇编文件 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| JP | 3,965 | 111 | 3,525 | 329 | 91 | 238 | 492,832 | 256 | 82 |
+| US | 3,974 | 111 | 3,534 | 329 | 91 | 238 | 494,060 | 257 | 82 |
+| EU | 3,974 | 111 | 3,534 | 329 | 91 | 238 | 494,138 | 257 | 82 |
+| DE | 3,974 | 111 | 3,534 | 329 | 91 | 238 | 494,170 | 257 | 82 |
+
+本批触及且仍含普通汇编的文件如下。每行的数字依次为原有、完成、剩余，四版相同。
+
+| 文件 | 原有 | 完成 | 剩余 |
+| --- | ---: | ---: | ---: |
+| `src/player_actor.cc` | 28 | 0 | 28 |
+| `src/scene_cooking.cc` | 14 | 0 | 14 |
+| `src/game_world.cc`、`src/scene_chicken_festival.cc` | 11 | 0 | 11 |
+| `src/scene_animal_care_minigame.cc` | 7 | 0 | 7 |
+| `src/farm_status_screen.cc`、`src/game_menu.cc`、`src/game_scene.cc`、`src/harvest_sprite_actor.cc`、`src/world_saved_map.cc` | 6 | 0 | 6 |
+| `src/scene_harvesting_minigame.cc`、`src/world_prop_entities.cc` | 4 | 0 | 4 |
+| `src/new_game_menu.cc`、`src/scene_calendar_core.cc`、`src/scroll_menu.cc`、`src/town_map.cc` | 3 | 0 | 3 |
+| `src/npc_entity.cc`、`src/ui_state.cc` | 2 | 0 | 2 |
+| `src/game_scene_state.cc`、`src/intro_story_scene.cc`、`src/new_game_identity.cc`、`src/npc_schedule.cc`、`src/scene_blacksmith_upgrade.cc`、`src/scene_refrigerator.cc`、`src/scene_rucksack.cc`、`src/scene_shelf.cc` | 1 | 0 | 1 |
+
 ## 角色精灵的图层优先级模式（2026-12-06）
 
 `entity_actor.cc` 的普通汇编仍为 0 项，`animal_actor.cc` 和 `player_actor.cc` 分别保持 1 项和 28 项，本批新增匹配 0 项。补齐马和玩家共用的精灵优先级选择函数、控制器成员及三种模式的名称。根据原版生产者与绘制分派区分角色统一优先级、牧场矩形内、牧场矩形外。狗球绘制的美版候选恢复了 400 字节跨度、符号边界和重定位，指令差异仍在，正式实现保留汇编。

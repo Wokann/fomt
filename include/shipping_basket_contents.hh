@@ -2,10 +2,22 @@
 #define SHIPPING_BASKET_CONTENTS_HH
 
 #include "actor.hh"
+#include <placement_new.h>
 
 struct ShippingBasketContents
 {
     ShippingBasketContents();
+    ShippingBasketContents(ShippingBasketContents const & other) : count(0)
+    {
+        u32 const active_count = other.count;
+        u8 const * first = other.product_ids;
+        u8 const * last = first + active_count;
+        u8 * destination = product_ids;
+        for (; first != last; ++first, ++destination)
+            new (destination) u8(*first);
+        count = active_count;
+        location = other.location;
+    }
     ~ShippingBasketContents()
     {
         u8 * last = product_ids + count;

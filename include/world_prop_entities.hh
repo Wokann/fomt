@@ -22,7 +22,7 @@ struct NewYearSunriseEffectState {
     GameSceneGroupSprite sprite;
     i32 y_q16;
     u8 active;
-    u8 unk_51;
+    u8 x_tile_offset;
 
     NewYearSunriseEffectState(GameObject * world);
 };

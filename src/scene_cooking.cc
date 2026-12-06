@@ -28,16 +28,16 @@ inline CookingTextVariables::CookingTextVariables()
 
 CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
     : GameSceneMenuCorePrefix(input), image(input),
-      music_player_0(0), music_player_2(2), archive_98(gUiNavigationArrowArchive),
+      music_player_0(0), music_player_2(2), navigation_arrow_archive(gUiNavigationArrowArchive),
       hand_cursor_archive(gUiHandCursorArchive),
-      archive_F8(gMenuSelectionHighlightArchive), archive_128(gCookingSeasoningMarkArchive),
-      previous_page(&archive_98, 3), next_page(&archive_98, 2),
-      scroll_up(&archive_98, 0), scroll_down(&archive_98, 1),
-      hand_cursor(&hand_cursor_archive, 0), selection_marks(&archive_F8, 1),
-      seasoning_marks(&archive_128, 0),
-      tiles_2E0(2), palette_2E8(false), tiles_2F0(2), palette_2F8(),
-      tiles_300(6), palette_308(false), tiles_310(4), tiles_318(4),
-      palette_320(false), tiles_328(7)
+      selection_highlight_archive(gMenuSelectionHighlightArchive), seasoning_mark_archive(gCookingSeasoningMarkArchive),
+      previous_page(&navigation_arrow_archive, 3), next_page(&navigation_arrow_archive, 2),
+      scroll_up(&navigation_arrow_archive, 0), scroll_down(&navigation_arrow_archive, 1),
+      hand_cursor(&hand_cursor_archive, 0), selection_marks(&selection_highlight_archive, 1),
+      seasoning_marks(&seasoning_mark_archive, 0),
+      page_arrow_tiles(2), page_arrow_palette(false), hand_cursor_tiles(2), hand_cursor_palette(),
+      label_tiles(6), label_palette(false), page_glyph_tiles(4), selection_highlight_tiles(4),
+      selection_highlight_palette(false), seasoning_mark_tiles(7)
 {
     show_recipes = show;
     recipe_count = image->cooking_recipes.record_count;
@@ -382,8 +382,8 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
     i32 result = 0;
     i8 phase = 0;
     EnableHardwareForcedBlank(core);
-    core->palette_2E8.Reset();
-    core->palette_308.Reset();
+    core->page_arrow_palette.Reset();
+    core->label_palette.Reset();
     InitializeCookingRecipeBookDisplay(core);
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
@@ -472,8 +472,8 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
         core->cursor_y = core->selected_recipe_row * 16 + 40;
         RenderCookingRecipeBook(core);
     } while (!finished);
-    core->palette_2E8.Clear();
-    core->palette_308.Clear();
+    core->page_arrow_palette.Clear();
+    core->label_palette.Clear();
     return result;
 }
 
@@ -6089,7 +6089,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
     i32 result = 0;
     i8 state = 0;
     EnableHardwareForcedBlank(core);
-    core->palette_320.Reset();
+    core->selection_highlight_palette.Reset();
     if (use_stored_recipe == 0)
         InitializeCookingRecipePanels(core, core->prepared_recipe);
     else
@@ -6135,7 +6135,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
             }
             break;
         case 2:
-            SetUiWindowText(reinterpret_cast<void * const *>(&core->ui), gText_Cooking_Recipe_PageBreak);
+            SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
             blend.object->blend.End(0x889, 1, 1);
             GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
             state = 3;
@@ -6152,13 +6152,13 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
         core->Update();
         UpdateCookingDialogue(core);
     } while (!finished);
-    core->palette_320.Clear();
+    core->selection_highlight_palette.Clear();
     return result;
 }
 
 extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
 {
-    switch (core->unk_88) {
+    switch (core->ui_update_state) {
     case 0:
     case 1:
     case 2:
@@ -6272,8 +6272,8 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 char const * text = gText_Cooking_Recipe_IngredientsRequired;
                 UiStateOwner & ui = core->ui;
                 ClearUiStateLowFlags(ui, 4);
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&core->ui),
-                    reinterpret_cast<u32>(text), 0, 0);
+                SetUiWindowTextAtSpeedWithVariables(&core->ui,
+                    text, 0, nullptr);
                 break;
             }
             }
@@ -7965,11 +7965,9 @@ asm_unified(
     "    bx r0\n"
 );
 
-extern "C" void func_080CD620(GameSceneMenuCorePrefix *);
-
 extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRecipeRecord const & recipe)
 {
-    func_080CD620(core);
+    InitializeGameMenuDisplay(core);
     core->left_panel = nullptr;
     core->left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
@@ -8015,9 +8013,9 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
         }
     }
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
-    group = ResolveIndexedResourceGroup(&core->archive_F8, 1);
+    group = ResolveIndexedResourceGroup(&core->selection_highlight_archive, 1);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_320.GetIndex() * 32),
+        reinterpret_cast<void *>(OBJ_PLTT + core->selection_highlight_palette.GetIndex() * 32),
         group.palettes.GetByteCount());
 }
 
@@ -8034,7 +8032,7 @@ asm_unified(
     "    push {r5, r6, r7}\n"
     "    sub sp, #0x104\n"
     "    adds r7, r0, #0\n"
-    "    bl func_080CD620\n"
+    "    bl InitializeGameMenuDisplay\n"
     "    adds r4, r7, #0\n"
     "    adds r4, #0x78\n"
     "    movs r5, #0\n"
@@ -8413,7 +8411,7 @@ asm_unified(
     "\tpush {r5, r6, r7}\n"
     "\tsub sp, #0xc4\n"
     "\tmov r8, r0\n"
-    "\tbl func_080CD620\n"
+    "\tbl InitializeGameMenuDisplay\n"
     "\tmov r4, r8\n"
     "\tadds r4, #0x78\n"
     "\tmovs r5, #0\n"
@@ -8801,7 +8799,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         attributes.size = ST_OAM_SIZE_0;
 #endif
-        attributes.palette_bank = core->palette_308.GetIndex();
+        attributes.palette_bank = core->label_palette.GetIndex();
         attributes.affine_coefficient = 0;
         attributes.priority = 1;
         typedef NewGameTextTileBuffer<10> SeasoningNameRow;
@@ -8810,7 +8808,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
             for (i32 column = 0; column < GlyphsPerRow; ++column) {
                 attributes.x = 152 + column * (UiSpriteGlyphBuffer::TileWidth * 8);
                 attributes.y = 16 + row * 16;
-                attributes.tile_index = core->tiles_300.GetTileIndex() +
+                attributes.tile_index = core->label_tiles.GetTileIndex() +
                     (row * SeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount);
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
                 u32 count = buffer->sprite_count;
@@ -9508,7 +9506,7 @@ asm_unified(
     "    push {r5, r6, r7}\n"
     "    sub sp, #0x108\n"
     "    adds r7, r0, #0\n"
-    "    bl func_080CD620\n"
+    "    bl InitializeGameMenuDisplay\n"
     "    adds r4, r7, #0\n"
     "    adds r4, #0x78\n"
     "    movs r5, #0\n"
@@ -11130,7 +11128,7 @@ asm_unified(
     "\tpush {r5, r6, r7}\n"
     "\tsub sp, #0xc8\n"
     "\tadds r7, r0, #0\n"
-    "\tbl func_080CD620\n"
+    "\tbl InitializeGameMenuDisplay\n"
     "\tadds r4, r7, #0\n"
     "\tadds r4, #0x78\n"
     "\tmovs r5, #0\n"
@@ -12847,8 +12845,8 @@ extern "C" void RenderCookingCursor(CookingSceneCore * core)
     parameters = cursor.parameters;
     parameters.x = core->cursor_x;
     parameters.y = core->cursor_y;
-    parameters.tile_offset = core->tiles_2F0.GetTileIndex();
-    parameters.palette_offset = core->palette_2F8.GetIndex();
+    parameters.tile_offset = core->hand_cursor_tiles.GetTileIndex();
+    parameters.palette_offset = core->hand_cursor_palette.GetIndex();
     parameters.priority = 1;
     parameters.mosaic = 1;
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),

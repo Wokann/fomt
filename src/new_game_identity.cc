@@ -1467,7 +1467,7 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
         case 5:
             break;
         default:
-            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
+            CloseUiWindow(core->ui_state.Get());
             break;
         case 1:
             SetUiWindowPromptChoices(core->ui_state.Get(),

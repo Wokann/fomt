@@ -10793,7 +10793,7 @@ asm_unified(
 
 void RefreshWorldFireplaceSprite(GameSceneWorld & world)
 {
-    world.unk_1060 = 0;
+    world.fireplace_animation_pending = 0;
     world.fireplace_sprite = nullptr;
     u32 animation = 0;
     switch (static_cast<i32>(world.vfunc_14())) {
@@ -10889,7 +10889,7 @@ void GameSceneWorld::LightFireplaceAtLocation(MaryMapId map)
         return;
     }
     if (vfunc_14() == map) {
-        unk_1060 = 1;
+        fireplace_animation_pending = 1;
         fireplace_sprite = new GameSceneIndexedSprite(GetFireplaceSpriteArchive(), 2, this,
             2, 0x1B, false);
     }

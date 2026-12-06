@@ -809,7 +809,7 @@ asm_unified(
 
 inline NewYearSunriseEffectState::NewYearSunriseEffectState(GameObject * world)
     : sprite(world->GetNewYearSunriseArchive(), 0, world, 6, 27),
-      y_q16(288 << 16), active(0), unk_51(0)
+      y_q16(288 << 16), active(0), x_tile_offset(0)
 {
 }
 

@@ -9,7 +9,8 @@ struct Npc;
 #pragma interface "npc_entity.hh"
 struct ANpcEntity : public AActorEntity
 {
-    ANpcEntity(GameObject * game_object, Npc * npc, u32 arg_3, void const * arg_4, u32 anim_id, u32 arg_6, u32 arg_7);
+    ANpcEntity(GameObject * game_object, Npc * npc, u32 context, ScheduleInfo const * schedule,
+        u32 idle_animation, u32 walking_animation, u32 default_script);
     ~ANpcEntity();
 
     virtual void vfunc_14();
@@ -20,18 +21,17 @@ struct ANpcEntity : public AActorEntity
     virtual void SetEventScript(MaryScriptId script_id);
     /* vt+3C */ virtual void UpdateSchedule(i32 refresh_kind);
 
-    // Passed to the schedule selector; different NPC types share this slot.
-    void const * GetScheduleContext() const;
+    GameStateSaveImage const * GetScheduleContext() const;
 
     /* +30 */ Npc * npc;
-    /* +34 */ void const * schedule_context;
+    /* +34 */ GameStateSaveImage const * schedule_context;
     /* +38 */ ScheduleInfo const * schedule_info;
-    /* +3C */ u8 unk_3C; /* current schedule */
-    /* +3D */ u8 unk_3D; /* current path */
-    /* +3E */ u8 unk_3E; /* current path point */
-    /* +3F */ u8 unk_3F; /* is frozen? */
-    /* +40 */ u16 unk_40;
-    /* +42 */ u16 unk_42;
+    /* +3C */ u8 schedule_index;
+    /* +3D */ u8 schedule_entry_index;
+    /* +3E */ u8 path_point_index;
+    /* +3F */ u8 movement_pause_frames;
+    /* +40 */ u16 path_wait_frames; // Time blocked on the path or waiting at a point.
+    /* +42 */ u16 default_script;
     /* +44 */ u16 unk_44; /* default/idle animation */
     /* +46 */ u16 unk_46; /* walking animation */
 };

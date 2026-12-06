@@ -679,7 +679,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     ResetState();
     LoadAnimalCareMinigameGraphics(this);
     InitializeAnimalCareMinigameDisplay(this);
-    music_players[0].Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
+    music_player_0.Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
     while (phase != 5) {
         UpdateHardwareFrame(this);
         switch (phase) {
@@ -710,7 +710,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     }
     while (blend.IsQueued()) {
         GameSceneTalkWindowOwner const & window_owner = ui_state;
-        HardwareMusicPlayerSlot & music = music_players[1];
+        HardwareMusicPlayerSlot & music = music_player_1;
         UpdateHardwareFrame(this);
         UiStateOwner * window = window_owner.Get();
         HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
@@ -731,7 +731,7 @@ extern "C" void func_080AE6C0(struct HardwareContext * context)
 
 EC void ResetAnimalCareMinigameTiles(HarvestSpriteAnimalCareCore * core)
 {
-    core->tiles.unk_00.Reset(3);
+    core->tiles.timer.Reset(3);
     core->tiles.unk_08.Reset(6);
     core->tiles.unk_18.Reset(5);
     core->tiles.unk_20.Reset(2);
@@ -3316,8 +3316,8 @@ asm_unified(
     ".align 2, 0\n"
     ".Lanimal_care_06_0f54: .word 0x52c\n"
     ".Lanimal_care_06_0f58: .word 0x8a8\n"
-    ".Lanimal_care_06_0f5c: .word gUnk_080AE894InitialValues\n"
-    ".Lanimal_care_06_0f60: .word gUnk_080AE894LayoutValues\n"
+    ".Lanimal_care_06_0f5c: .word gAnimalCareInitialSpriteXPositions\n"
+    ".Lanimal_care_06_0f60: .word gAnimalCareInitialFeedPositions\n"
     ".Lanimal_care_06_0f64: .word 0x42c\n"
     ".Lanimal_care_06_0f68: .word 0x564\n"
     ".Lanimal_care_06_0f6c: .word 0x8b8\n"
@@ -5316,12 +5316,15 @@ asm_unified(
     "\n"
 );
 
-u32 const gUnk_080AE894InitialValues[5] = {
-    0x48, 0x60, 0x78, 0x90, 0xA8,
+u32 const gAnimalCareInitialSpriteXPositions[5] = {
+    72, 96, 120, 144, 168,
 };
-u32 const gUnk_080AE894LayoutValues[10] = {
-    0x48, 0x5E, 0x60, 0x5E, 0x78,
-    0x5E, 0x90, 0x5E, 0xA8, 0x5E,
+AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5] = {
+    {  72, 94 },
+    {  96, 94 },
+    { 120, 94 },
+    { 144, 94 },
+    { 168, 94 },
 };
 
 
@@ -5332,7 +5335,7 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
     if (frame == 60) {
         --core->seconds_remaining;
         if (core->seconds_remaining == 9)
-            core->music_players[0].SetTempo(384);
+            core->music_player_0.SetTempo(384);
 #if defined(REGION_JP)
         char text[7]; // Three full-width digits and a terminator cover every u8 value.
         FormatFullWidthDecimal(core->seconds_remaining, text, 0);
@@ -5360,12 +5363,12 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
-            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.unk_00.GetTileIndex() * TILE_SIZE_4BPP),
+            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
             core->phase = 4;
-            core->music_players[0].SetTempo(256);
-            core->music_players[2].Start(AUDIO_SFX_MINIGAME_TIME_UP);
+            core->music_player_0.SetTempo(256);
+            core->music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
         }
     }
 }
@@ -7727,7 +7730,7 @@ void HarvestSpriteAnimalCareCore::WaitForStart()
     GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     DrawAnimalCareMinigameFrame(this);
-    music_players[2].Start(AUDIO_SFX_MINIGAME_TIME_UP);
+    music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
     while (phase == 2) {
         UpdateHardwareFrame(this);
         DrawAnimalCareMinigameFrame(this);
@@ -10905,7 +10908,7 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 ++core->feeding_mistakes;
                 core->chicken_graphics_dirty[index] = 1;
                 core->phase_flags[index] = 1;
-                core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
+                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
             }
             break;
         case ANIMAL_CARE_CHICKEN_REENTRY_DELAY:
@@ -10928,7 +10931,7 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 ++core->feeds_counted;
                 core->feed_count_pending[index] = 0;
                 if (core->feeds_counted > 5)
-                    core->music_players[4].Start(AUDIO_SFX_STAR_SPARKLE);
+                    core->music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
             }
             break;
         case ANIMAL_CARE_CHICKEN_HUNGRY:
@@ -10938,7 +10941,7 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_LEAVING;
                 core->feed_states[index] = ANIMAL_CARE_FEED_HIDDEN;
                 core->chicken_graphics_dirty[index] = 1;
-                core->music_players[2].Start(AUDIO_SEQUENCE_166);
+                core->music_player_2.Start(AUDIO_SEQUENCE_166);
             }
             break;
         }
@@ -11008,7 +11011,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
             ++core->feeding_mistakes;
             core->phase_flags[core->feed_slot_index] = 1;
             core->counters[core->feed_slot_index] = 0;
-            core->music_players[2].Start(AUDIO_SFX_INCORRECT_ANSWER);
+            core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
         }
     } else if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_REQUESTED) {
         u32 feed_slot = core->feed_slot_index;
@@ -11021,9 +11024,9 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
         core->chicken_graphics_dirty[animation_slot] = 1;
         core->feed_count_pending[core->feed_slot_index] = 1;
         core->phase_flags[core->feed_slot_index] = 1;
-        core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
+        core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
     } else {
-        core->music_players[2].Start(AUDIO_SFX_THROW_ITEM);
+        core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
         u32 feed_slot = core->feed_slot_index;
         core->feed_states[feed_slot] = ANIMAL_CARE_FEED_IDLE;
         core->feed_count_pending[feed_slot] = 1;
@@ -11040,7 +11043,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
 
 extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core)
 {
-    core->music_players[3].Start(AUDIO_SFX_ATTENTION_CHIME);
+    core->music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
     if (core->animations_paused == 0)
     {
         core->animations_paused = 1;
@@ -11096,7 +11099,7 @@ u32 const gUnk_080B0BB8SecondValues[5] = {
 
 // Horizontal positions of the five feeding slots.
 u8 const gAnimalCareFeedSlotXPositions[5] = {
-    0x48, 0x60, 0x78, 0x90, 0xA8,
+    72, 96, 120, 144, 168,
 };
 
 u16 const gAnimalCareSpriteSelectionResourceIndices[4] = {

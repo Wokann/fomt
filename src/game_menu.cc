@@ -30,8 +30,8 @@ GameSceneMenuCorePrefix::GameSceneMenuCorePrefix(GameStateSaveImage * image)
 
 asm_unified(
     ".text\n"
-    "thumb_func_start func_080CD620\n"
-    "func_080CD620:\n"
+    "thumb_func_start InitializeGameMenuDisplay\n"
+    "InitializeGameMenuDisplay:\n"
     ".align 2, 0\n"
     "push {r4, r5, r6, r7, lr}\n"
     "mov r7, sl\n"
@@ -355,14 +355,14 @@ void GameSceneMenuCorePrefix::Update()
 {
     // The existing C hardware interface views the first native owner pointer.
     void * const * hardware_owner = reinterpret_cast<void * const *>(this);
-    unk_84 = ui.GetState();
+    ui_state_before_update = ui.GetState();
     HardwareCoreState * hardware = static_cast<HardwareCoreState *>(GetHardwareCoreState(hardware_owner));
     HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(hardware_owner);
     HardwareDisplayState * display = GetHardwareDisplayState(hardware_owner);
     HardwareLinkedList * links = GetHardwareCommandList(hardware_owner);
     HardwareInterruptList * manager = GetHardwareInterruptList(hardware_owner);
     HardwareMusicPlayerSlot * music_player = &music;
-    unk_88 = ui.Update(&hardware->input, sprites, display, links, manager, music_player);
+    ui_update_state = ui.Update(&hardware->input, sprites, display, links, manager, music_player);
     if (left_panel.value != nullptr)
         left_panel.value->PruneCompletedCommands();
     GameMenuSpritePanel * renderer = right_panel.value;
@@ -1214,11 +1214,9 @@ bool GameSceneMenuSelectionCore::IsCursedTool(Tool tool) const
 }
 
 
-extern "C" void func_080CD620(GameSceneMenuCorePrefix * self);
-
-void func_080CE294(GameSceneMenuCorePrefix * self)
+void InitializeItemSelectionMenuDisplay(GameSceneMenuCorePrefix * self)
 {
-    func_080CD620(self);
+    InitializeGameMenuDisplay(self);
 
     UiStateOwner & ui = self->ui;
 
@@ -1554,7 +1552,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
     data->lower_arrow.visible = 1;
     IndexedResourceSpriteParameters parameters;
     if (data->upper_arrow.visible) {
-        if (data->core->unk_88 == 3)
+        if (data->core->ui_update_state == 3)
             UpdateIndexedResourceHandle(&data->upper_arrow.handle);
         IndexedResourceGroupResult group = data->upper_arrow.handle.GetGroupData();
         parameters = data->upper_arrow.parameters;
@@ -1570,7 +1568,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
             reinterpret_cast<void *>(OBJ_VRAM0 + data->upper_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
     if (data->lower_arrow.visible) {
-        if (data->core->unk_88 == 3)
+        if (data->core->ui_update_state == 3)
             UpdateIndexedResourceHandle(&data->lower_arrow.handle);
         IndexedResourceGroupResult group = data->lower_arrow.handle.GetGroupData();
         parameters = data->lower_arrow.parameters;

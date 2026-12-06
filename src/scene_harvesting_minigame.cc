@@ -1476,7 +1476,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
         case 3:
             switch (previous_state) {
             default:
-                CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.Get()));
+                CloseUiWindow(core->ui_state.Get());
                 break;
             case 1:
                 switch (page) {
@@ -1487,23 +1487,23 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                         gText_HarvestSpriteMiniGame_Harvest_No, nullptr, nullptr, nullptr);
                     break;
                 case 1:
-                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Introduction);
                     ++page;
                     break;
                 case 2:
-                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Instructions);
                     ++page;
                     break;
                 case 3:
-                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_FatigueWarning);
                     frame = 0;
                     ++page;
                     break;
                 case 4:
-                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_RestInstructions);
                     core->ui_state.Get()->DisableResume();
                     frame = 0;
@@ -1523,7 +1523,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     frame = 0;
                     break;
                 case 7:
-                    SetUiWindowText(reinterpret_cast<void * const *>(core->ui_state.Get()),
+                    SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Start);
                     ++page;
                     frame = 0;

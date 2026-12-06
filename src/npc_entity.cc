@@ -84,19 +84,20 @@ EC bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, Game
     return false;
 }
 
-ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, u32 arg_3, void const * arg_4, u32 anim_id, u32 arg_6, u32 arg_7)
-    : AActorEntity(game_object, npc->GetLocation(), 2, npc->anim_id == NO_ANIM ? anim_id : npc->anim_id),
+ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, u32 context, ScheduleInfo const * schedule,
+    u32 idle_animation, u32 walking_animation, u32 default_script)
+    : AActorEntity(game_object, npc->GetLocation(), 2, npc->anim_id == NO_ANIM ? idle_animation : npc->anim_id),
       npc(npc),
-      schedule_context(reinterpret_cast<void const *>(arg_3)),
-      schedule_info(static_cast<ScheduleInfo const *>(arg_4)),
-      unk_3C(npc->unk_0C_0),
-      unk_3D(npc->unk_0C_5),
-      unk_3E(npc->unk_0D_2),
-      unk_3F(0),
-      unk_40(npc->unk_0D_7),
-      unk_42(arg_7),
-      unk_44(anim_id),
-      unk_46(arg_6)
+      schedule_context(reinterpret_cast<GameStateSaveImage const *>(context)),
+      schedule_info(schedule),
+      schedule_index(npc->schedule_index),
+      schedule_entry_index(npc->schedule_entry_index),
+      path_point_index(npc->path_point_index),
+      movement_pause_frames(0),
+      path_wait_frames(npc->path_wait_frames),
+      default_script(default_script),
+      unk_44(idle_animation),
+      unk_46(walking_animation)
 {
     if (this->npc->anim_id == NO_ANIM)
     {
@@ -124,10 +125,10 @@ ANpcEntity::~ANpcEntity()
 
     if (schedule_info != nullptr)
     {
-        npc->unk_0C_0 = unk_3C;
-        npc->unk_0C_5 = unk_3D;
-        npc->unk_0D_2 = unk_3E;
-        npc->unk_0D_7 = unk_40;
+        npc->schedule_index = schedule_index;
+        npc->schedule_entry_index = schedule_entry_index;
+        npc->path_point_index = path_point_index;
+        npc->path_wait_frames = path_wait_frames;
     }
 }
 
@@ -159,7 +160,7 @@ void ANpcEntity::Update(EntityUpdateContext const & context)
 u32 ANpcEntity::vfunc_34()
 {
     if (npc->unk_10 == 0)
-        return unk_42;
+        return default_script;
 
     return npc->unk_10;
 }
@@ -1596,10 +1597,10 @@ EC bool IsNpcScheduleTransitionDue(ANpcEntity & self)
     if (!self.IsNormalUpdateSuspended()) {
         ScheduleInfo const * info = self.schedule_info;
         if (info != nullptr) {
-            Schedule const * schedule = info->schedules[self.unk_3C];
+            Schedule const * schedule = info->schedules[self.schedule_index];
             if (schedule != nullptr) {
-                if (self.unk_3D < schedule->num_time_entries) {
-                    ScheduleEntry const * entry = &schedule->time_entries[self.unk_3D];
+                if (self.schedule_entry_index < schedule->num_time_entries) {
+                    ScheduleEntry const * entry = &schedule->time_entries[self.schedule_entry_index];
                     PathInfo const * path = entry->path;
                     if (path != nullptr) {
                         GameTime const & time = GetGameWorld(self)->GetClock()->calendar.time;
@@ -1608,10 +1609,10 @@ EC bool IsNpcScheduleTransitionDue(ANpcEntity & self)
                             hour += 24;
                         u32 minute = hour * 60 + time.clock_minute;
                         if (path->points != nullptr && path->num_points != 0) {
-                            if (self.unk_3E < path->num_points) {
-                                if (!path->point_type_select) {
+                            if (self.path_point_index < path->num_points) {
+                                if (!path->uses_speed_points) {
                                     bool result = false;
-                                    i32 elapsed = self.unk_40;
+                                    i32 elapsed = self.path_wait_frames;
                                     i32 minimum_wait = 750;
                                     if (elapsed >= minimum_wait)
                                         result = true;
@@ -1622,7 +1623,7 @@ EC bool IsNpcScheduleTransitionDue(ANpcEntity & self)
                             }
                         }
                         bool result = false;
-                        if (self.unk_3D + 1 < schedule->num_time_entries
+                        if (self.schedule_entry_index + 1 < schedule->num_time_entries
                             && minute >= entry[1].time)
                             result = true;
                         return result;
@@ -1655,7 +1656,7 @@ EC void PauseNpcNearLocation(ANpcEntity & self, Location const & other)
         return;
     if (!IsNpcScheduleTransitionDue(self) && !self.IsNormalUpdateSuspended()) {
         StartActorSpriteEffect(self, ENTITY_EMOTE_EXCLAMATION, false);
-        self.unk_3F = 120;
+        self.movement_pause_frames = 120;
         self.UpdateSchedule(1);
     }
 }
@@ -1711,7 +1712,7 @@ EC void RefreshPopuriNpcAnimations(ANpcEntity & self)
 {
     u32 idle = ANIMATION_POPURI_IDLE;
     u32 walk = ANIMATION_POPURI_WALK;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
     if (npcs.GetSpouseCharacterId() == CHARACTER_POPURI && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.popuri_spouse_collapse_event_state == 1) {
@@ -1745,7 +1746,7 @@ EntityVisualController * PopuriNpcActor::CreateVisualController()
 
 BarleyNpcActor::BarleyNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gBarleyScheduleData,
+        &gBarleyScheduleData.descriptor,
         2543, 2547, EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses)
 {
 }
@@ -1761,7 +1762,7 @@ EntityVisualController * BarleyNpcActor::CreateVisualController()
 
 MayNpcActor::MayNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gMayScheduleData,
+        &gMayScheduleData.descriptor,
         2535, 2539, EventScript_1029_NPCEvent_May_DialogueAndGiftResponses)
 {
 }
@@ -1777,7 +1778,7 @@ EntityVisualController * MayNpcActor::CreateVisualController()
 
 SaibaraNpcActor::SaibaraNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gSaibaraScheduleData,
+        &gSaibaraScheduleData.descriptor,
         2465, 2469, EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses)
 {
 }
@@ -1793,7 +1794,7 @@ EntityVisualController * SaibaraNpcActor::CreateVisualController()
 
 GrayNpcActor::GrayNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gGrayScheduleData,
+        &gGrayScheduleData.descriptor,
         2441, 2445, EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses)
 {
 }
@@ -1809,7 +1810,7 @@ EntityVisualController * GrayNpcActor::CreateVisualController()
 
 DukeNpcActor::DukeNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gDukeScheduleData,
+        &gDukeScheduleData.descriptor,
         2240, 2244, EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses)
 {
 }
@@ -1825,7 +1826,7 @@ EntityVisualController * DukeNpcActor::CreateVisualController()
 
 MannaNpcActor::MannaNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gMannaScheduleData,
+        &gMannaScheduleData.descriptor,
         2256, 2260, EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses)
 {
 }
@@ -1841,7 +1842,7 @@ EntityVisualController * MannaNpcActor::CreateVisualController()
 
 BasilNpcActor::BasilNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gBasilScheduleData,
+        &gBasilScheduleData.descriptor,
         2059, 2063, EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses)
 {
 }
@@ -1857,7 +1858,7 @@ EntityVisualController * BasilNpcActor::CreateVisualController()
 
 AnnaNpcActor::AnnaNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gAnnaScheduleData,
+        &gAnnaScheduleData.descriptor,
         2123, 2127, EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses)
 {
 }
@@ -1873,7 +1874,7 @@ EntityVisualController * AnnaNpcActor::CreateVisualController()
 
 MaryNpcActor::MaryNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gMaryScheduleData,
+        &gMaryScheduleData.descriptor,
         2067, 2071, EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses)
 {
 }
@@ -1882,7 +1883,7 @@ EC void RefreshMaryNpcAnimations(ANpcEntity & self)
 {
     u32 idle = ANIMATION_MARY_IDLE;
     u32 walk = ANIMATION_MARY_WALK;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
     if (npcs.GetSpouseCharacterId() == CHARACTER_MARY && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.mary_spouse_collapse_event_state == 1) {
@@ -1916,7 +1917,7 @@ EntityVisualController * MaryNpcActor::CreateVisualController()
 
 ThomasNpcActor::ThomasNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gThomasScheduleData,
+        &gThomasScheduleData.descriptor,
         2143, 2147, EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses)
 {
 }
@@ -1932,7 +1933,7 @@ EntityVisualController * ThomasNpcActor::CreateVisualController()
 
 HarrisNpcActor::HarrisNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gHarrisScheduleData,
+        &gHarrisScheduleData.descriptor,
         2276, 2280, EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses)
 {
 }
@@ -1948,7 +1949,7 @@ EntityVisualController * HarrisNpcActor::CreateVisualController()
 
 EllenNpcActor::EllenNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gEllenScheduleData,
+        &gEllenScheduleData.descriptor,
         1669, 1669, EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses)
 {
 }
@@ -1964,7 +1965,7 @@ EntityVisualController * EllenNpcActor::CreateVisualController()
 
 StuNpcActor::StuNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gStuScheduleData,
+        &gStuScheduleData.descriptor,
         2232, 2236, EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses)
 {
 }
@@ -1980,7 +1981,7 @@ EntityVisualController * StuNpcActor::CreateVisualController()
 
 JeffNpcActor::JeffNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gJeffScheduleData,
+        &gJeffScheduleData.descriptor,
         1673, 1677, EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses)
 {
 }
@@ -1996,7 +1997,7 @@ EntityVisualController * JeffNpcActor::CreateVisualController()
 
 SashaNpcActor::SashaNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gSashaScheduleData,
+        &gSashaScheduleData.descriptor,
         1733, 1737, EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses)
 {
 }
@@ -2012,7 +2013,7 @@ EntityVisualController * SashaNpcActor::CreateVisualController()
 
 KarenNpcActor::KarenNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gKarenScheduleData,
+        &gKarenScheduleData.descriptor,
         1681, 1685, EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses)
 {
 }
@@ -2021,7 +2022,7 @@ EC void RefreshKarenNpcAnimations(ANpcEntity & self)
 {
     u32 idle = ANIMATION_KAREN_IDLE;
     u32 walk = ANIMATION_KAREN_WALK;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
     if (npcs.GetSpouseCharacterId() == CHARACTER_KAREN && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.karen_spouse_collapse_event_state == 1) {
@@ -2071,7 +2072,7 @@ EntityVisualController * DoctorNpcActor::CreateVisualController()
 
 ElliNpcActor::ElliNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gElliScheduleData,
+        &gElliScheduleData.descriptor,
         2180, 2184, EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses)
 {
 }
@@ -2080,7 +2081,7 @@ EC void RefreshElliNpcAnimations(ANpcEntity & self)
 {
     u32 idle = ANIMATION_ELLI_IDLE;
     u32 walk = ANIMATION_ELLI_WALK;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
     if (npcs.GetSpouseCharacterId() == CHARACTER_ELLI && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.elli_spouse_collapse_event_state == 1) {
@@ -2114,7 +2115,7 @@ EntityVisualController * ElliNpcActor::CreateVisualController()
 
 CarterNpcActor::CarterNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gCarterScheduleData,
+        &gCarterScheduleData.descriptor,
         2284, 2288, EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses)
 {
 }
@@ -2140,7 +2141,7 @@ EC void RefreshCliffNpcAnimations(ANpcEntity & self)
     u32 idle = ANIMATION_CLIFF_IDLE;
     u32 walk = ANIMATION_CLIFF_WALK;
     u32 priority = 2;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     if (game->event_state.cliff_collapse_followup_event_state == EVENT_LIFECYCLE_IN_PROGRESS) {
         idle = ANIMATION_CLIFF_HOSPITAL_BED_IDLE;
         priority = 1;
@@ -2165,7 +2166,7 @@ EntityVisualController * CliffNpcActor::CreateVisualController()
 
 DougNpcActor::DougNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gDougScheduleData,
+        &gDougScheduleData.descriptor,
         1970, 1974, EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses)
 {
 }
@@ -2181,7 +2182,7 @@ EntityVisualController * DougNpcActor::CreateVisualController()
 
 LouOrRubyNpcActor::LouOrRubyNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gLouScheduleData,
+        &gLouScheduleData.descriptor,
         2034, 2038, EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes)
 {
 }
@@ -2197,7 +2198,7 @@ EntityVisualController * LouOrRubyNpcActor::CreateVisualController()
 
 AnnNpcActor::AnnNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gAnnScheduleData,
+        &gAnnScheduleData.descriptor,
         1982, 1986, EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses)
 {
 }
@@ -2206,7 +2207,7 @@ EC void RefreshAnnNpcAnimations(ANpcEntity & self)
 {
     u32 idle = ANIMATION_ANN_IDLE;
     u32 walk = ANIMATION_ANN_WALK;
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(self.schedule_context);
+    GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
     if (npcs.GetSpouseCharacterId() == CHARACTER_ANN && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.ann_spouse_collapse_event_state == 1) {
@@ -2240,7 +2241,7 @@ EntityVisualController * AnnNpcActor::CreateVisualController()
 
 KaiNpcActor::KaiNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gKaiScheduleData,
+        &gKaiScheduleData.descriptor,
         2306, 2310, EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses)
 {
 }
@@ -2256,7 +2257,7 @@ EntityVisualController * KaiNpcActor::CreateVisualController()
 
 GotzNpcActor::GotzNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gGotzScheduleData,
+        &gGotzScheduleData.descriptor,
         2515, 2519, EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses)
 {
 }
@@ -2336,7 +2337,7 @@ void ZackNpcActor::UpdateSchedule(i32 refresh_kind)
 
 WonNpcActor::WonNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gWonScheduleData,
+        &gWonScheduleData.descriptor,
         2135, 2139, EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses)
 {
 }
@@ -2400,7 +2401,7 @@ EntityVisualController * KappaNpcActor::CreateVisualController()
 
 VanNpcActor::VanNpcActor(GameObject * world, Npc * npc, u32 context)
     : ANpcEntity(world, npc, context,
-        &gVanScheduleData,
+        &gVanScheduleData.descriptor,
         2264, 2268, EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock)
 {
 }
@@ -2445,7 +2446,7 @@ static inline void ApplyChildNpcAnimations(ChildNpcActor & actor, Child const * 
 
 extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor)
 {
-    GameStateSaveImage const & game = *static_cast<GameStateSaveImage const *>(actor.schedule_context);
+    GameStateSaveImage const & game = *actor.schedule_context;
     ApplyChildNpcAnimations(actor, game.npcs.GetChild());
 }
 
@@ -2458,7 +2459,7 @@ void ChildNpcActor::UpdateSchedule(i32 time)
 
 EntityVisualController * ChildNpcActor::CreateVisualController()
 {
-    GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(schedule_context);
+    GameStateSaveImage const * game = schedule_context;
     Child const * child = game->npcs.GetChild();
     if (child != nullptr) {
         RefreshChildNpcAnimations(*this);
@@ -2471,7 +2472,7 @@ EntityVisualController * ChildNpcActor::CreateVisualController()
 void ChildNpcActor::Update(EntityUpdateContext const & context)
 {
     if (unk_10.Get() != nullptr) {
-        GameStateSaveImage const * game = static_cast<GameStateSaveImage const *>(schedule_context);
+        GameStateSaveImage const * game = schedule_context;
         Child const * child = game->npcs.GetChild();
         if (child != nullptr && child->GetAgeDays() < 60 && IsNpcInUpperFarmhouseStrip(*this)) {
             if (idle_animation_countdown != 0) {
@@ -2500,7 +2501,7 @@ void ChildNpcActor::Update(EntityUpdateContext const & context)
 
 
 // This getter has its own native return boundary after the child actor update.
-void const * ANpcEntity::GetScheduleContext() const
+GameStateSaveImage const * ANpcEntity::GetScheduleContext() const
 {
     return schedule_context;
 }

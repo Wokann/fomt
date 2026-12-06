@@ -519,7 +519,7 @@ void GameScene::TalkClose()
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        CloseUiWindow(reinterpret_cast<void * const *>(current->talk_window.Get()));
+        CloseUiWindow(current->talk_window.Get());
         ClearSceneDialogueNameplate(current);
         ClearSceneDialoguePortrait(current);
         HideSceneDialogueHeartIndicator(current);
@@ -531,8 +531,8 @@ void GameScene::TalkMessage(char const * text, u32 rate)
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(current->talk_window.Get()),
-            reinterpret_cast<u32>(text), static_cast<u16>(rate), reinterpret_cast<u32>(current->text_variables.value));
+        SetUiWindowTextAtSpeedWithVariables(current->talk_window.Get(),
+            text, static_cast<u16>(rate), current->text_variables.value);
         current->script_state = 0x10;
     }
 }
@@ -541,8 +541,8 @@ void GameScene::TalkTelevisionMessage(char const * text)
 {
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr) {
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(current->talk_window.Get()),
-            reinterpret_cast<u32>(text), 0x40, reinterpret_cast<u32>(current->text_variables.value));
+        SetUiWindowTextAtSpeedWithVariables(current->talk_window.Get(),
+            text, 0x40, current->text_variables.value);
         // Television uses a separate completion state, not slow dialogue.
         current->script_state = 0x11;
     }
@@ -554,7 +554,7 @@ void GameScene::TalkSetNameplateCharacter(u32 id)
     UiStateOwner * window = current->talk_window.Get();
     if (window != nullptr && current->save->display_options.show_nameplate) {
         char const * name = current->save->npcs.GetCharacterName(id);
-        SetUiWindowNameplate(reinterpret_cast<void * const *>(window), name);
+        SetUiWindowNameplate(window, name);
     }
 }
 
@@ -563,14 +563,14 @@ void GameScene::TalkSetNameplateText(char const * text)
     GameSceneState * current = state;
     UiStateOwner * window = current->talk_window.Get();
     if (window != nullptr && current->save->display_options.show_nameplate)
-        SetUiWindowNameplate(reinterpret_cast<void * const *>(window), text);
+        SetUiWindowNameplate(window, text);
 }
 
 void GameScene::TalkClearNameplate()
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        HideUiWindowNameplate(reinterpret_cast<void * const *>(window));
+        HideUiWindowNameplate(window);
 }
 
 void GameScene::TalkSetPortrait(u32 id)
@@ -585,7 +585,7 @@ void GameScene::TalkClearPortrait()
 {
     UiStateOwner * window = state->talk_window.Get();
     if (window != nullptr)
-        HideUiWindowPortrait(reinterpret_cast<void * const *>(window));
+        HideUiWindowPortrait(window);
 }
 
 void GameScene::TalkShowHeartIndicator(u32 id)

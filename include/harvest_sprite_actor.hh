@@ -36,9 +36,9 @@ struct HarvestSpriteActor : AActorEntity {
     HarvestSprite * harvest_sprite;
     HarvestSpriteWorkTarget * entries;
     Farm * farm;
-    u8 unk_40;
-    u8 unk_41;
-    u8 unk_42;
+    u8 current_behavior;
+    u8 work_target_search_exhausted;
+    u8 refresh_behavior_animation;
 };
 
 
@@ -70,8 +70,8 @@ extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state);
 // Look up this sprite's animation for the selected behavior.
 extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * state, u32 behavior);
 
-// The flag at byte 0x41 still has no confirmed game-level meaning.
-extern "C" void ClearEntityUiUnknownFlag41(HarvestSpriteActor * state);
+// Allow the actor to search for another work target.
+extern "C" void ResetHarvestSpriteWorkTargetSearch(HarvestSpriteActor * state);
 
 // Ignore a missing visual; otherwise forward the table index and both values.
 extern "C" void SetEntityUiResource(HarvestSpriteActor * state,

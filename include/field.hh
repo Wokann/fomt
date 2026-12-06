@@ -48,7 +48,7 @@ struct FieldPlot
 
     void DayUpdate(int weather, GameDate const & date);
     void OnSeasonChange(Season season);
-    void const * GetGroundTiles() const;
+    u16 const * GetGroundTiles() const;
     FieldPlotRenderData const * GetOverlayTiles(FieldPlot const * below, FieldPlot const * above) const;
 
     /* bit 00 */ u32 soil_state : 2;

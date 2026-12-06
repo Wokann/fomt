@@ -138,10 +138,10 @@ void BlacksmithShopResultSceneCore::UpdateDescription(i32 selection)
         break;
     }
     if (text)
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui), reinterpret_cast<u32>(text), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui, text, 0, nullptr);
     else
-        SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(&ui),
-            reinterpret_cast<u32>(gText_BlacksmithUpgrade_EmptyDescription), 0, 0);
+        SetUiWindowTextAtSpeedWithVariables(&ui,
+            gText_BlacksmithUpgrade_EmptyDescription, 0, nullptr);
 }
 
 bool BlacksmithShopResultSceneCore::IsCursedTool(Tool tool) const
@@ -247,7 +247,7 @@ asm_unified(
     "adds r0, r7, #0\n"
     "bl EnableHardwareForcedBlank\n"
     "adds r0, r7, #0\n"
-    "bl func_080CE294\n"
+    "bl InitializeItemSelectionMenuDisplay\n"
     "movs r1, #0x82\n"
     "lsls r1, r1, #1\n"
     "adds r0, r7, r1\n"

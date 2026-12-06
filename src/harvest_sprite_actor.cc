@@ -1712,8 +1712,8 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
       entries(npcs->work_targets.values),
       farm(farm)
 {
-    unk_41 = 0;
-    unk_42 = 0;
+    work_target_search_exhausted = 0;
+    refresh_behavior_animation = 0;
     i32 behavior = 0;
     i32 speed = 0x8000;
     switch (harvest_sprite->work_state) {
@@ -1740,7 +1740,7 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
         behavior = 1;
         break;
     }
-    unk_40 = ~behavior;
+    current_behavior = ~behavior;
     SetHarvestSpriteBehavior(this, behavior, GetFacing(), speed);
 }
 
@@ -1753,7 +1753,7 @@ EntityVisualController * HarvestSpriteActor::CreateVisualController()
 {
     EntitySpriteController * controller = new HarvestSpriteController(this);
     i32 effect = -1;
-    switch (unk_40) {
+    switch (current_behavior) {
     case 2:
         effect = 8;
         break;
@@ -1771,8 +1771,8 @@ EntityVisualController * HarvestSpriteActor::CreateVisualController()
 void HarvestSpriteActor::ResumeNormalUpdates()
 {
     normal_update_suspended = false;
-    unk_42 = 1;
-    ClearEntityUiUnknownFlag41(this);
+    refresh_behavior_animation = 1;
+    ResetHarvestSpriteWorkTargetSearch(this);
 }
 
 u32 HarvestSpriteActor::vfunc_34()
@@ -1807,9 +1807,9 @@ extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state
     return value;
 }
 
-extern "C" void ClearEntityUiUnknownFlag41(HarvestSpriteActor * state)
+extern "C" void ResetHarvestSpriteWorkTargetSearch(HarvestSpriteActor * state)
 {
-    state->unk_41 = 0;
+    state->work_target_search_exhausted = 0;
 }
 
 extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
@@ -2594,7 +2594,7 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
         state->SetAnim(animation);
     if (state->facing != facing)
         state->SetAnimFacing(facing);
-    state->unk_42 = 0;
+    state->refresh_behavior_animation = 0;
     switch (behavior) {
     case 0:
     case 2:
@@ -2625,7 +2625,7 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
         }
         break;
     }
-    if (behavior != state->unk_40) {
+    if (behavior != state->current_behavior) {
         i32 effect = -1;
         switch (behavior) {
         case 2:
@@ -2640,7 +2640,7 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
         else
             StopActorSpriteEffect(*state);
     }
-    state->unk_40 = behavior;
+    state->current_behavior = behavior;
 }
 
 
@@ -2662,7 +2662,7 @@ extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * stat
 extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state)
 {
     bool assigned;
-    if (state->unk_41) {
+    if (state->work_target_search_exhausted) {
         assigned = false;
     } else {
         GameObject * world = GetGameWorld(*state);
@@ -2670,7 +2670,7 @@ extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state)
             state->farm, world, state->AEntity::GetLocation(),
             state->harvest_sprite->GetCurrentTask(), state->entries);
         if (target.kind == HARVEST_SPRITE_TARGET_NONE) {
-            state->unk_41 = 1;
+            state->work_target_search_exhausted = 1;
             assigned = false;
         } else {
             SetHarvestSpriteWorkTarget(state->entries, state->entry_index, target);

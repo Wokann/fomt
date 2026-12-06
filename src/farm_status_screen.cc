@@ -8657,29 +8657,18 @@ extern "C" u32 GetAnimalAffectionHearts(Animal const * animal)
 
 #include "livestock.hh"
 
-extern "C" u32 func_08063E8C(Livestock const * animal);
+extern "C" u32 GetFarmStatusLivestockConditionTile(Livestock const * animal);
 
-u32 func_08063E8C(Livestock const * animal)
+u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
 {
+    u32 const first_tile = 0x38;
+    u32 const label_tiles = NewGameTextTileBuffer<FarmStatusAnimalPage::CONDITION_LABEL_WIDTH>::TileCount;
+
     if (animal->IsSick())
-    {
-#if defined(REGION_JP)
-        return 0x50;
-#else
-        return 0x58;
-#endif
-    }
-
+        return first_tile + 2 * label_tiles;
     if (animal->IsUnhappy())
-    {
-#if defined(REGION_JP)
-        return 0x44;
-#else
-        return 0x48;
-#endif
-    }
-
-    return 0x38;
+        return first_tile + label_tiles;
+    return first_tile;
 }
 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -10829,29 +10818,18 @@ extern "C" u32 GetAnimalAffectionHearts(Animal const * animal)
 
 #include "livestock.hh"
 
-extern "C" u32 func_08063E8C(Livestock const * animal);
+extern "C" u32 GetFarmStatusLivestockConditionTile(Livestock const * animal);
 
-u32 func_08063E8C(Livestock const * animal)
+u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
 {
+    u32 const first_tile = 0x38;
+    u32 const label_tiles = NewGameTextTileBuffer<FarmStatusAnimalPage::CONDITION_LABEL_WIDTH>::TileCount;
+
     if (animal->IsSick())
-    {
-#if defined(REGION_JP)
-        return 0x50;
-#else
-        return 0x58;
-#endif
-    }
-
+        return first_tile + 2 * label_tiles;
     if (animal->IsUnhappy())
-    {
-#if defined(REGION_JP)
-        return 0x44;
-#else
-        return 0x48;
-#endif
-    }
-
-    return 0x38;
+        return first_tile + label_tiles;
+    return first_tile;
 }
 
 #endif
@@ -11295,7 +11273,7 @@ asm_unified(
     "\tadds r4, r4, r3\n"
     "\tadds r4, #0x20\n"
     "\tldr r0, [sp, #0x44]\n"
-    "\tbl func_08063E8C\n"
+    "\tbl GetFarmStatusLivestockConditionTile\n"
     "\tadds r1, r0, #0\n"
     "\tlsls r1, r1, #0x10\n"
     "\tlsrs r1, r1, #0x10\n"

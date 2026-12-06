@@ -211,7 +211,7 @@ struct PlayerActor : PlayerActorBase {
     FishingAttemptParameters fishing_attempt;
     FishingCatchResult caught_fish;
     u8 action_had_effect;
-    u8 unk_79;
+    u8 whistle_targets;
     bool holding_tool;
     u16 tool_icon_override;
     u8 unk_7E[2];

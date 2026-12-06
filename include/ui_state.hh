@@ -131,19 +131,19 @@ extern "C" void BeginUiWindowClose(UiStatePayload * payload);
 extern "C" void CloseUiWindowPayloadImmediately(UiStatePayload * payload);
 extern "C" void HideUiPortrait(UiStatePayload * payload);
 extern "C" void HideUiNameplate(UiStatePayload * payload);
-EC void CloseUiWindowImmediately(void * const * object);
-EC void SetUiWindowText(void * const * object, char const * text);
+EC void CloseUiWindowImmediately(UiStateOwner const * object);
+EC void SetUiWindowText(UiStateOwner const * object, char const * text);
 
 // Existing C adapter ABI. Message adapters pass encoded text, a u16 speed
 // and an optional variable store to the typed payload SetText method.
 void OpenUiWindow(UiStateOwner const * object);
 void OpenUiWindowImmediately(UiStateOwner const * object);
-void CloseUiWindow(void * const * object);
+void CloseUiWindow(UiStateOwner const * object);
 void SetUiWindowTextWithVariables(UiStateOwner const * object, char const * text,
     ScriptTextVariableStore * variables);
 void SetUiWindowTextAtSpeed(UiStateOwner const * object, char const * text, u16 speed);
-void SetUiWindowTextAtSpeedWithVariables(void * const * object, u32 arg_r1, u16 arg_r2,
-    u32 arg_r3);
+void SetUiWindowTextAtSpeedWithVariables(UiStateOwner const * object, char const * text, u16 speed,
+    ScriptTextVariableStore * variables);
 // Selection rows are encoded text pointers, not integer IDs. Both adapters
 // receive the same substitution context as the dialogue message renderer.
 void SetUiWindowChoices(UiStateOwner const * object, char const * first, char const * second,
@@ -152,9 +152,9 @@ void SetUiWindowChoices(UiStateOwner const * object, char const * first, char co
 void SetUiWindowPromptChoices(UiStateOwner const * object, char const * prompt, char const * first,
     char const * second, char const * third, char const * fourth,
     ScriptTextVariableStore * variables);
-void HideUiWindowPortrait(void * const * object);
-void SetUiWindowNameplate(void * const * object, char const * text);
-void HideUiWindowNameplate(void * const * object);
+void HideUiWindowPortrait(UiStateOwner const * object);
+void SetUiWindowNameplate(UiStateOwner const * object, char const * text);
+void HideUiWindowNameplate(UiStateOwner const * object);
 
 EXTERN_C_END
 
@@ -271,7 +271,7 @@ struct UiStatePayload
     unsigned unknown_00_23 : 9;
     u32 mode;
     i32 state;
-    u8 unk_0c;
+    u8 window_animation_frame;
     u8 allow_resume;
     ObjPaletteCollectionEntry palette;
     ObjTileCollectionEntry background_state;

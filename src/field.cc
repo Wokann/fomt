@@ -15,9 +15,9 @@ FieldPlot::FieldPlot(u32 soil, u32 type, u32 stage)
 
 // TODO: move those around
 
-extern u8 SHOULD_BE(const) gFieldPlotUntilledGroundTiles[];
-extern u8 SHOULD_BE(const) gFieldPlotTilledGroundTiles[];
-extern u8 SHOULD_BE(const) gFieldPlotWateredGroundTiles[];
+extern u16 const gFieldPlotUntilledGroundTiles[];
+extern u16 const gFieldPlotTilledGroundTiles[];
+extern u16 const gFieldPlotWateredGroundTiles[];
 
 extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotEmptyOverlayTiles;
 extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotSeededOverlayTiles;
@@ -1048,7 +1048,7 @@ void FieldPlot::OnSeasonChange(Season season)
     }
 }
 
-void const * FieldPlot::GetGroundTiles() const
+u16 const * FieldPlot::GetGroundTiles() const
 {
     switch (GetSoilStateBits())
     {

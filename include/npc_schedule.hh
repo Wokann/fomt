@@ -19,7 +19,7 @@ struct PathPointB
     // Native movement reads this map-space coordinate with LDRSH.
     i16 coord;
     u16 speed;
-    u16 unk_04; /* duration? */
+    u16 wait_frames;
     u16 facing : 2;
     bool is_y_coord : 1;
 };
@@ -32,7 +32,7 @@ struct PathInfo
     i16 y_start;
     u32 location_start : 10;
     u32 facing_start : 2;
-    bool point_type_select : 1;
+    bool uses_speed_points : 1;
 };
 
 struct ScheduleEntry

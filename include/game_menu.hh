@@ -80,7 +80,8 @@ extern "C" u8 const gUiHandCursorArchive[];
 
 extern "C" {
 // Actual existing native entries, not generated wrappers or aliases.
-void func_080CE294(GameSceneMenuCorePrefix *);
+void InitializeGameMenuDisplay(GameSceneMenuCorePrefix *);
+void InitializeItemSelectionMenuDisplay(GameSceneMenuCorePrefix *);
 char const * FormatMenuToolDescription(GameSceneMenuCorePrefix *, FixedStr<99> &,
     Tool const &, u8 held);
 char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> &,

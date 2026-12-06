@@ -7,6 +7,16 @@
 #include "compression.hh"
 #include "gbaio.h"
 
+inline CalendarTextVariables::CalendarTextVariables()
+    : day(0), season(0), partner_name(nullptr)
+{
+}
+
+inline CalendarSprite::CalendarSprite(IndexedResourceProvider * archive)
+    : resource(archive, 0, 0x100)
+{
+}
+
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
@@ -919,7 +929,7 @@ void CalendarSceneCore::UpdateDialogue()
     HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
     HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
     HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
-    HardwareMusicPlayerSlot * music = music_players;
+    HardwareMusicPlayerSlot * music = &music_player_1;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
     case 0:
@@ -937,7 +947,7 @@ void CalendarSceneCore::UpdateDialogue()
     case 3:
         if (dialogue_phase == 5)
         {
-            CloseUiWindowImmediately(reinterpret_cast<void * const *>(ui.Get()));
+            CloseUiWindowImmediately(ui.Get());
             dialogue_phase = 1;
         }
         else if (dialogue_phase == 3)
@@ -946,108 +956,108 @@ void CalendarSceneCore::UpdateDialogue()
             switch (selected_event)
             {
             case 0:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_NewYearFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_NewYearFestival, 0,
+                    &text_variables);
                 break;
             case 1:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_SpringThanksgiving), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_SpringThanksgiving, 0,
+                    &text_variables);
                 break;
             case 2:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_SpringHorseRace), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_SpringHorseRace, 0,
+                    &text_variables);
                 break;
             case 3:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_CookingFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_CookingFestival, 0,
+                    &text_variables);
                 break;
             case 4:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_BeachDay), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_BeachDay, 0,
+                    &text_variables);
                 break;
             case 5:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_ChickenFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_ChickenFestival, 0,
+                    &text_variables);
                 break;
             case 6:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_CowFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_CowFestival, 0,
+                    &text_variables);
                 break;
             case 7:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_FireworksFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_FireworksFestival, 0,
+                    &text_variables);
                 break;
             case 8:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_MusicFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_MusicFestival, 0,
+                    &text_variables);
                 break;
             case 9:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_HarvestFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_HarvestFestival, 0,
+                    &text_variables);
                 break;
             case 10:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_FullMoonFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_FullMoonFestival, 0,
+                    &text_variables);
                 break;
             case 11:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_FallHorseRace), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_FallHorseRace, 0,
+                    &text_variables);
                 break;
             case 12:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_SheepFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_SheepFestival, 0,
+                    &text_variables);
                 break;
             case 13:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_PumpkinFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_PumpkinFestival, 0,
+                    &text_variables);
                 break;
             case 14:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_WinterThanksgiving), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_WinterThanksgiving, 0,
+                    &text_variables);
                 break;
             case 15:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_StarryNightFestival), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_StarryNightFestival, 0,
+                    &text_variables);
                 break;
             case 16:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_YearEndGathering), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_YearEndGathering, 0,
+                    &text_variables);
                 break;
             case 17:
                 {
                     NpcCollection const & npcs = image->npcs;
                     text_variables.partner_name = npcs.GetCharacterName(npcs.GetPartnerCharacterId());
                 }
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_Marriage), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_Marriage, 0,
+                    &text_variables);
                 break;
             case 18:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_WeddingAnniversary), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_WeddingAnniversary, 0,
+                    &text_variables);
                 break;
             default:
-                SetUiWindowTextAtSpeedWithVariables(reinterpret_cast<void * const *>(ui.Get()),
-                    reinterpret_cast<u32>(gText_Calendar_Festival_NoPlans), 0,
-                    reinterpret_cast<u32>(&text_variables));
+                SetUiWindowTextAtSpeedWithVariables(ui.Get(),
+                    gText_Calendar_Festival_NoPlans, 0,
+                    &text_variables);
                 break;
             }
         }
@@ -1095,7 +1105,7 @@ void CalendarSceneCore::LoadGraphics()
     GetHardwareDisplayState(context)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
 
-    IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
+    IndexedResourceGroupResult group;
     group = cursor_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + cursor_palette.GetIndex() * 32), group.palettes.GetByteCount());
@@ -1464,7 +1474,7 @@ asm_unified(
 void CalendarSceneCore::Draw()
 {
     IndexedResourceSpriteParameters parameters;
-    IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
+    IndexedResourceGroupResult group;
     UpdateIndexedResourceHandle(&cursor_sprite.resource);
     group = cursor_sprite.resource.GetGroupData();
     parameters = cursor_sprite.parameters;
@@ -1479,13 +1489,13 @@ void CalendarSceneCore::Draw()
     for (i32 index = 0; index < 10; ++index) {
         CalendarEventMarker const & event = events[index];
         if (event.event_id != -1) {
-            ResolveIndexedResourceHandle(&marker_sprite.resource, event.kind);
+            ResolveIndexedResourceHandle(&marker_sprite.resource, event.icon_index);
             group = marker_sprite.resource.GetGroupData();
             parameters = marker_sprite.parameters;
             parameters.x = event.column * 34 + 10;
             parameters.y = event.row * 20 + 42;
             u32 first_tile = marker_tiles.GetTileIndex();
-            parameters.tile_offset = marker_tile_offsets[event.kind] + first_tile;
+            parameters.tile_offset = marker_tile_offsets[event.icon_index] + first_tile;
             parameters.palette_offset = marker_palette.GetIndex();
             parameters.priority = 1;
             parameters.mosaic = 1;
@@ -1564,7 +1574,7 @@ void CalendarSceneCore::DrawNumber(i32 x, i32 y, i32 value, i32 width, i32 palet
 void CalendarSceneCore::DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette)
 {
     IndexedResourceSpriteParameters parameters;
-    IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
+    IndexedResourceGroupResult group;
     IndexedResourceHandle & handle = glyph_sprite.resource;
     ResolveIndexedResourceHandle(&handle, glyph);
     group = handle.GetGroupData();

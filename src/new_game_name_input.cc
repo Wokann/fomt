@@ -832,7 +832,7 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
         case 3:
             switch (previous_state) {
             default:
-                CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state));
+                CloseUiWindow(core->ui_state);
                 break;
             case 1:
                 if (core->confirmation_active == 1) {

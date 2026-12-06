@@ -1007,7 +1007,7 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
     case 0:
         if (core->dialogue_state == 0)
         {
-            HideUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value));
+            HideUiWindowNameplate(core->ui_state.value);
             OpenUiWindow(core->ui_state.value);
             core->dialogue_state = 3;
         }
@@ -1022,56 +1022,56 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
     case 3:
         if (core->dialogue_state == 5)
         {
-            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(core->ui_state.value);
             core->dialogue_state = 1;
         }
         else if (core->dialogue_state == 6)
-            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(core->ui_state.value);
         else if (core->dialogue_state == 3)
         {
             core->dialogue_state = 5;
             switch (core->story_step)
             {
             case 0:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_MotherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_MotherTravelGreeting, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 1;
                 break;
             case 1:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_FatherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_FatherFishingInvitation, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 2;
                 break;
             case 2:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_MotherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_MotherCannotFindPlayer, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 3;
                 break;
             case 3:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_FatherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_PlayerResponseWhat, &core->variables);
                 break;
             case 4:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManFindsPlayer, &core->variables);
                 break;
             case 5:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_MotherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_MotherThanksOldMan, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 6;
                 break;
             case 6:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_FatherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_FatherExplainsVacation, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 7;
                 break;
             case 7:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManOffersStay, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 9;
@@ -1079,19 +1079,19 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
             case 8:
                 break;
             case 9:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_FatherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_FatherAsksAboutStay, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 10;
                 break;
             case 10:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManWelcomesFamily, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 11;
                 break;
             case 11:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_MotherName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_MotherTellsPlayerToPlay, &core->variables);
                 break;
             case 12:
@@ -1099,7 +1099,7 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
             case 13:
                 break;
             case 14:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_UnknownName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_UnknownName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_UnknownCallsPlayer, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 15;
@@ -1108,55 +1108,55 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_UnknownFindsPlayer, &core->variables);
                 break;
             case 16:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_GirlName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_GirlThinksPlayerDead, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 17;
                 break;
             case 17:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_GirlName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_GirlInvitesPlayerToPlay, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 18;
                 break;
             case 18:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_GirlName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_GirlAsksPlayerStory, &core->variables);
                 break;
             case 19:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManFarewell, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 20;
                 break;
             case 20:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManRequestsLetter, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 21;
                 break;
             case 21:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManGivesAddress, &core->variables);
                 break;
             case 22:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_GirlName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_GirlSaysGoodbye, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 23;
                 break;
             case 23:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_GirlName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_GirlAsksPlayerToReturn, &core->variables);
                 core->dialogue_state = 6;
                 core->story_step = 24;
                 break;
             case 24:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManNotesFriend, &core->variables);
                 break;
             case 25:
-                SetUiWindowNameplate(reinterpret_cast<void * const *>(core->ui_state.value), gText_IntroScene_OldManName);
+                SetUiWindowNameplate(core->ui_state.value, gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.value, gText_IntroScene_OldManWaitsForLetter, &core->variables);
                 break;
             }

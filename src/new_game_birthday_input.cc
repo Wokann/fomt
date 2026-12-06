@@ -205,7 +205,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
         break;
     case 3:
         if (core->dialogue_state == 5) {
-            CloseUiWindow(reinterpret_cast<void * const *>(core->ui_state.value));
+            CloseUiWindow(core->ui_state.value);
             core->dialogue_state = 1;
         } else if (core->dialogue_state == 4) {
             u32 selection = core->ui_state.value->GetChoiceResult();
