@@ -2497,7 +2497,7 @@ HorseSpriteController::HorseSpriteController(AActorEntity * owner, u32 growth_st
 
 void HorseSpriteController::Draw(EntityDrawContext const & context)
 {
-    unk_8B = func_08032900(entity->GetMap(), entity->GetQ16X() >> 16, entity->GetQ16Y() >> 16);
+    priority_mode = GetActorSpritePriorityMode(entity->GetMap(), entity->GetQ16X() >> 16, entity->GetQ16Y() >> 16);
     EntitySpriteController::Draw(context);
 }
 

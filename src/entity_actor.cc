@@ -271,25 +271,25 @@ u32 AActorEntity::vfunc_34()
 
 EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     u32 size_shift, u32 palette_kind, u32 profile, u32 effect_offset_kind,
-    u32 unknown_8B, bool sprite_unknown_3D)
+    u32 priority_mode, bool sprite_unknown_3D)
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kind, sprite_unknown_3D),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
       aux_render_profile(profile), unk_89(0), effect_mode(0),
-      effect_offset_kind(effect_offset_kind), unk_8B(unknown_8B)
+      effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
 }
 
 EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     u32 size_shift, i32 const * palette_kinds, u32 palette_count, u32 profile,
-    u32 effect_offset_kind, u32 unknown_8B, bool sprite_unknown_3D)
+    u32 effect_offset_kind, u32 priority_mode, bool sprite_unknown_3D)
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kinds, palette_count, sprite_unknown_3D),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
       aux_render_profile(profile), unk_89(0), effect_mode(0),
-      effect_offset_kind(effect_offset_kind), unk_8B(unknown_8B)
+      effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
 }
 
@@ -321,15 +321,15 @@ void EntitySpriteController::Draw(EntityDrawContext const & context)
     }
     }
     u32 priorities;
-    switch (static_cast<i32>(unk_8B)) {
-    case 0:
+    switch (static_cast<i32>(priority_mode)) {
+    case ACTOR_SPRITE_PRIORITY_UNIFORM:
     default: {
         u32 priority = actor->GetObjPriority() & 3;
         priorities = priority | (priority << 2) | (priority << 4) | (priority << 6);
         break;
     }
-    case 1: priorities = 0x19; break;
-    case 2: priorities = 0x1A; break;
+    case ACTOR_SPRITE_PRIORITY_FARM_INNER: priorities = 0x19; break;
+    case ACTOR_SPRITE_PRIORITY_FARM_OUTER: priorities = 0x1A; break;
     }
     sprite.Draw(sprites, x, y, priorities, sort_key);
 
@@ -345,12 +345,11 @@ void EntitySpriteController::Draw(EntityDrawContext const & context)
 }
 
 
-// Horse and player renderers pass map and pixel coordinates, then store
-// the result in EntitySpriteController::unk_8B. Map 2 uses the rectangle
-// x=0x110..0x3BF, y=0xB0..0x24F; the visual meaning remains unresolved.
-extern "C" u32 func_08032900(u32 kind, u32 x, i32 y)
+// Horse and player renderers use the farm's inner priority mode at
+// x=0x110..0x3BF and y=0xB0..0x24F in map pixels.
+extern "C" u32 GetActorSpritePriorityMode(u32 map, u32 x, i32 y)
 {
-    if (kind == 2)
+    if (map == MAP_FARM)
     {
         x += (u32)-0x110;
         i32 limit = 0x2AF;
@@ -362,15 +361,15 @@ extern "C" u32 func_08032900(u32 kind, u32 x, i32 y)
                 limit -= 0x60;
                 if (y <= limit)
                 {
-                    return 1;
+                    return ACTOR_SPRITE_PRIORITY_FARM_INNER;
                 }
             }
         }
 
-        return 2;
+        return ACTOR_SPRITE_PRIORITY_FARM_OUTER;
     }
 
-    return 0;
+    return ACTOR_SPRITE_PRIORITY_UNIFORM;
 }
 
 // All six native methods are shared by JP, US, EU and DE.

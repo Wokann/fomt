@@ -25,6 +25,12 @@ enum EntitySpriteEffectMode {
     ENTITY_SPRITE_EFFECT_PERSISTENT = 2,
 };
 
+enum ActorSpritePriorityMode {
+    ACTOR_SPRITE_PRIORITY_UNIFORM,
+    ACTOR_SPRITE_PRIORITY_FARM_INNER,
+    ACTOR_SPRITE_PRIORITY_FARM_OUTER,
+};
+
 struct AActorEntity;
 
 // Two independently allocated OBJ resources: the actor animation and
@@ -33,9 +39,9 @@ struct AActorEntity;
 #pragma interface "entity_actor_lifetimes.hh"
 struct EntitySpriteController : EntityVisualController {
     EntitySpriteController(AActorEntity * entity, u32 size_shift, u32 palette_kind,
-        u32 aux_render_profile, u32 effect_offset_kind, u32 unknown_8B, bool sprite_unknown_3D);
+        u32 aux_render_profile, u32 effect_offset_kind, u32 priority_mode, bool sprite_unknown_3D);
     EntitySpriteController(AActorEntity * entity, u32 size_shift, i32 const * palette_kinds,
-        u32 palette_count, u32 aux_render_profile, u32 effect_offset_kind, u32 unknown_8B,
+        u32 palette_count, u32 aux_render_profile, u32 effect_offset_kind, u32 priority_mode,
         bool sprite_unknown_3D);
 
     virtual void Update();
@@ -47,7 +53,7 @@ struct EntitySpriteController : EntityVisualController {
     i8 unk_89;
     u8 effect_mode : 2;
     u8 effect_offset_kind : 6;
-    u8 unk_8B;
+    u8 priority_mode;
 
     void SetAnimation(u32 index);
     void SetEffectOffsetKind(u32 value);
@@ -57,7 +63,7 @@ struct EntitySpriteController : EntityVisualController {
     // store the low byte without validation.
     void SetAuxRenderProfile(u32 profile);
     void SetUnknown89(u32 value);
-    void SetUnknown8B(u32 value);
+    void SetPriorityMode(u32 value);
     // Update sets this byte when the primary resource group changes.
     u8 GetFrameChangeFlag() const;
     bool IsAnimationPlaying() const;
@@ -143,7 +149,7 @@ EXTERN_C
 
 // Sum the resolved animation's unscaled entry metrics; a null range is empty.
 u32 GetActorAnimationDuration(IndexedResourceProvider * resource, u32 index);
-u32 func_08032900(u32 map, u32 x, i32 y);
+u32 GetActorSpritePriorityMode(u32 map, u32 x, i32 y);
 // Native movement commands replace the previous command on their axis.
 void StartActorXMotion(AActorEntity & self, u32 target, i32 speed_q16);
 void StartActorYMotion(AActorEntity & self, u32 target, i32 speed_q16);
@@ -245,9 +251,9 @@ inline void EntitySpriteController::SetUnknown89(u32 value)
     this->unk_89 = value;
 }
 
-inline void EntitySpriteController::SetUnknown8B(u32 value)
+inline void EntitySpriteController::SetPriorityMode(u32 value)
 {
-    this->unk_8B = value;
+    this->priority_mode = value;
 }
 
 inline u8 EntitySpriteController::GetFrameChangeFlag() const
