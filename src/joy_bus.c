@@ -1,6 +1,7 @@
 #include "joy_bus.hh"
 
 #include "gbaio.h"
+#include <string.h>
 
 JoyBusCommand * gCurrentJoyBusCommand;
 JoyBusContext * gJoyBusContext;
@@ -579,135 +580,92 @@ asm_unified(
     "    pop {r1}\n"
     "    bx r1\n"
     "    .align 2, 0\n"
-    "    thumb_func_start HandleJoyBusSend\n"
-    "HandleJoyBusSend:\n"
-    "    push {r4, r5, lr}\n"
-    "    sub sp, #4\n"
-    "    ldr r0, .Ljoy_send_001C\n"
-    "    ldr r2, [r0]\n"
-    "    ldr r1, [r2]\n"
-    "    adds r3, r0, #0\n"
-    "    cmp r1, #4\n"
-    "    bhi .Ljoy_send_00EA\n"
-    "    ldr r0, [r2]\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljoy_send_0020\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljoy_send_001C: .word gCurrentJoyBusCommand\n"
-    ".Ljoy_send_0020: .word .Ljoy_send_0024\n"
-    ".Ljoy_send_0024: @ jump table\n"
-    "    .word .Ljoy_send_00EE @ case 0\n"
-    "    .word .Ljoy_send_0038 @ case 1\n"
-    "    .word .Ljoy_send_0048 @ case 2\n"
-    "    .word .Ljoy_send_00D8 @ case 3\n"
-    "    .word .Ljoy_send_0048 @ case 4\n"
-    ".Ljoy_send_0038:\n"
-    "    ldr r1, [r3]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljoy_send_00EE\n"
-    "    ldr r0, [r1, #4]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1, #4]\n"
-    "    b .Ljoy_send_00EE\n"
-    ".Ljoy_send_0048:\n"
-    "    ldr r5, [r3]\n"
-    "    ldr r0, [r5, #4]\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljoy_send_00EE\n"
-    "    ldr r1, [r5, #8]\n"
-    "    ldr r0, [r5, #0x18]\n"
-    "    cmp r1, r0\n"
-    "    bhs .Ljoy_send_00B4\n"
-    "    ldr r1, [r5, #8]\n"
-    "    mov r2, sp\n"
-    "    movs r3, #0x44\n"
-    "    ldr r4, [r5, #8]\n"
-    "    lsls r1, r1, #1\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    adds r1, r1, r0\n"
-    "    strb r3, [r2]\n"
-    "    strb r4, [r2, #1]\n"
-    "    ldrb r0, [r1]\n"
-    "    strb r0, [r2, #2]\n"
-    "    ldrb r0, [r1, #1]\n"
-    "    strb r0, [r2, #3]\n"
-    "    ldr r0, [r5, #8]\n"
-    "    lsls r0, r0, #1\n"
-    "    ldr r1, [r5, #0x10]\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    ldrb r0, [r0, #1]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r1, r0\n"
-    "    ldrh r0, [r5, #0x1c]\n"
-    "    adds r1, r1, r0\n"
-    "    strh r1, [r5, #0x1c]\n"
-    "    ldr r1, .Ljoy_send_00AC\n"
-    "    ldr r0, [sp]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r5, #8]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r5, #8]\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r0, #4\n"
-    "    beq .Ljoy_send_00EE\n"
-    "    ldr r0, .Ljoy_send_00B0\n"
-    "    ldr r1, [r0]\n"
-    "    movs r0, #0xc2\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r1, r1, r0\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    "    b .Ljoy_send_00EE\n"
-    "    .align 2, 0\n"
-    ".Ljoy_send_00AC: .word REG_JOY_TRANS\n"
-    ".Ljoy_send_00B0: .word gJoyBusContext\n"
-    ".Ljoy_send_00B4:\n"
-    "    ldrh r2, [r5, #0x1c]\n"
-    "    mov r1, sp\n"
-    "    movs r0, #0x45\n"
-    "    strb r0, [r1]\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1, #1]\n"
-    "    strb r2, [r1, #2]\n"
-    "    lsrs r2, r2, #8\n"
-    "    strb r2, [r1, #3]\n"
-    "    ldr r1, .Ljoy_send_00D4\n"
-    "    ldr r0, [sp]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r5, #4]\n"
-    "    b .Ljoy_send_00EE\n"
-    "    .align 2, 0\n"
-    ".Ljoy_send_00D4: .word REG_JOY_TRANS\n"
-    ".Ljoy_send_00D8:\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    cmp r0, #1\n"
-    "    bls .Ljoy_send_00EE\n"
-    "    cmp r0, #2\n"
-    "    bne .Ljoy_send_00EE\n"
-    "    bl ResetJoyBusCommandResult\n"
-    "    b .Ljoy_send_00EE\n"
-    ".Ljoy_send_00EA:\n"
-    "    movs r0, #9\n"
-    "    b .Ljoy_send_00F0\n"
-    ".Ljoy_send_00EE:\n"
-    "    movs r0, #0\n"
-    ".Ljoy_send_00F0:\n"
-    "    add sp, #4\n"
-    "    pop {r4, r5}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-
 );
 
+enum { JOY_BUS_DATA_PACKET = 'D', JOY_BUS_CHECKSUM_PACKET = 'E' };
+
+// The interrupt handler takes separate snapshots of the active command words.
+#define READ_JOY_BUS_COMMAND_WORD(field) (*(u32 const volatile *)&(field))
+
+u32 HandleJoyBusSend(void)
+{
+    u8 packet[4] ALIGN(4);
+
+    switch (READ_JOY_BUS_COMMAND_WORD(gCurrentJoyBusCommand->kind)) {
+    case 0:
+        break;
+    case 1:
+        {
+            JoyBusCommand * command = gCurrentJoyBusCommand;
+            if (READ_JOY_BUS_COMMAND_WORD(command->phase) == 1)
+                command->phase = READ_JOY_BUS_COMMAND_WORD(command->phase) + 1;
+        }
+        break;
+    case 2:
+    case 4:
+        {
+            JoyBusCommand * command = gCurrentJoyBusCommand;
+            if (READ_JOY_BUS_COMMAND_WORD(command->phase) == 1) {
+                if (READ_JOY_BUS_COMMAND_WORD(command->halfword_index) < command->halfword_count) {
+                    u32 payload_index = READ_JOY_BUS_COMMAND_WORD(command->halfword_index);
+                    u8 * output = packet;
+                    u32 opcode = JOY_BUS_DATA_PACKET;
+                    u32 sequence = READ_JOY_BUS_COMMAND_WORD(command->halfword_index);
+                    u8 const * source = (u8 const *)(payload_index * 2 + (u32)command->buffer);
+                    output[0] = opcode;
+                    output[1] = sequence;
+                    output[2] = source[0];
+                    output[3] = source[1];
+
+                    {
+                        u32 checksum_index = READ_JOY_BUS_COMMAND_WORD(command->halfword_index);
+                        u8 const * checksum_source = (u8 const *)(checksum_index * 2 + (u32)command->buffer);
+                        command->checksum += checksum_source[0] | (checksum_source[1] << 8);
+                    }
+                    {
+                        u32 word;
+                        volatile u32 * transmit = &REG_JOY_TRANS;
+                        memcpy(&word, packet, sizeof(word));
+                        *transmit = word;
+                    }
+                    command->halfword_index = READ_JOY_BUS_COMMAND_WORD(command->halfword_index) + 1;
+                    if (READ_JOY_BUS_COMMAND_WORD(command->kind) != 4)
+                        ++gJoyBusContext->transferred_halfwords;
+                } else {
+                    u16 checksum = command->checksum;
+                    u8 * output = packet;
+                    output[0] = JOY_BUS_CHECKSUM_PACKET;
+                    output[1] = 0;
+                    output[2] = checksum;
+                    checksum >>= 8;
+                    output[3] = checksum;
+                    {
+                        u32 word;
+                        volatile u32 * transmit = &REG_JOY_TRANS;
+                        memcpy(&word, packet, sizeof(word));
+                        *transmit = word;
+                    }
+                    command->phase = READ_JOY_BUS_COMMAND_WORD(command->phase) + 1;
+                }
+            }
+        }
+        break;
+    case 3:
+        {
+            u32 phase = READ_JOY_BUS_COMMAND_WORD(gCurrentJoyBusCommand->phase);
+            if (phase > 1) {
+                if (phase == 2)
+                    ResetJoyBusCommandResult();
+            }
+        }
+        break;
+    default:
+        return 9;
+    }
+    return 0;
+}
+
+#undef READ_JOY_BUS_COMMAND_WORD
 
 void HandleJoyBusResetSignal(void)
 {
