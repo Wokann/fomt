@@ -1,5 +1,6 @@
 #include "prelude.h"
 #include "staff_credits.hh"
+#include "compression.hh"
 #include <new>
 #include "ui_text_commands.hh"
 #include "hardware_dma_queue.hh"
@@ -154,222 +155,115 @@ SceneTransitionOwner StaffCreditsCore::Run()
     return SceneTransitionOwner();
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    ".align 2, 0\n"
-    ".global LoadStaffCreditsBackground\n"
-    ".thumb_func\n"
-    "LoadStaffCreditsBackground:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tldr r4, .LStaffCreditsFrameAllocation\n"
-    "\tadd sp, r4\n"
-    "\tadds r5, r0, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tmovs r4, #0\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x14]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x16]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x18]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x1a]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x1c]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
-    "\tstrh r4, [r1]\n"
-    "\tstrh r4, [r0, #0x1e]\n"
-    "\tldr r1, .LStaffCreditsBlankTile\n"
-    "\tmovs r0, #0\n"
-    "\tmovs r2, #0x20\n"
-    "\tbl FillHardwareDma3\n"
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tldr r1, .LStaffCreditsExtraBlankTile\n"
-    "\tmovs r0, #0\n"
-    "\tmovs r2, #0x20\n"
-    "\tbl FillHardwareDma3\n"
-#endif
-    "\tmovs r6, #1\n"
-    "\trsbs r6, r6, #0\n"
-    "\tldr r0, .LStaffCreditsPictureScreenBlock\n"
-    "\tmov sb, r0\n"
-    "\tmovs r1, #0x80\n"
-    "\tlsls r1, r1, #4\n"
-    "\tmov r8, r1\n"
-    "\tadds r0, r6, #0\n"
-    "\tmov r1, sb\n"
-    "\tmov r2, r8\n"
-    "\tbl FillHardwareDma3\n"
-    "\tldr r1, .LStaffCreditsTextScreenBlock\n"
-    "\tadds r0, r6, #0\n"
-    "\tmov r2, r8\n"
-    "\tbl FillHardwareDma3\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r1, sp\n"
+extern "C" {
+extern u8 const gSharedSceneBackgroundTiles[];
+extern u8 const gSharedSceneBackgroundPalette[];
+extern u8 const gSharedSceneBackgroundLayer0Tilemap[];
+extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
+}
+
+enum
+{
+    CREDITS_TEXT_COLUMNS = 28,
+    CREDITS_TEXT_LINES = 16,
+    CREDITS_TEXT_TILE_BASE = (2 << 12) | 96,
+};
+
+extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
+{
+    void * const * const state_slot = reinterpret_cast<void * const *>(core);
+    // Keep the display halfword beside the screen map in the work buffer.
+    struct
+    {
+        u16 display_value;
+        u16 tilemap[32][32] ALIGN(4);
+    } work;
+    u16 *destination;
+    u16 *display_value;
+    u16 tile;
+    u16 black;
+
+#define RESET_CREDITS_SCROLL(layer, axis)                                                  \
+    do                                                                             \
+    {                                                                              \
+        u16 *offset =                                                              \
+            &GetHardwareDisplayState(state_slot)->background_scroll[layer][axis]; \
+        u16 *value = &work.display_value;                                          \
+        *value = 0;                                                                \
+        *offset = *value;                                                          \
+    } while (0)
+
+    RESET_CREDITS_SCROLL(1, 0);
+    RESET_CREDITS_SCROLL(1, 1);
+    RESET_CREDITS_SCROLL(2, 0);
+    RESET_CREDITS_SCROLL(2, 1);
+    RESET_CREDITS_SCROLL(3, 0);
+    RESET_CREDITS_SCROLL(3, 1);
+
+#undef RESET_CREDITS_SCROLL
+
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
 #if defined(REGION_JP)
-    "\tmovs r3, #0xc8\n"
-    "\tlsls r3, r3, #3\n"
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tmovs r3, #0x90\n"
-    "\tlsls r3, r3, #2\n"
+    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(25)), BG_SCREEN_SIZE);
 #endif
-    "\tadds r2, r3, #0\n"
-    "\tstrh r2, [r1]\n"
-    "\tmovs r7, #0\n"
-    "\tmov sl, r7\n"
-    "\tstrh r2, [r0]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r2, sp\n"
-    "\tldr r3, .LStaffCreditsPictureBgControl\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0, #0xc]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tmov r2, sp\n"
-    "\tldr r7, .LStaffCreditsTextBgControl\n"
-    "\tadds r1, r7, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0, #0xa]\n"
-    "\tldr r0, .LStaffCreditsPictureTiles\n"
+    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+
+    destination = &GetHardwareDisplayState(state_slot)->control.dispcnt;
+    {
+        u16 *value = &work.display_value;
 #if defined(REGION_JP)
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #0x13\n"
+        *value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "\tldr r1, .LStaffCreditsPictureCharBase\n"
+        *value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON;
 #endif
-    "\tbl Unpack\n"
-    "\tldr r0, .LStaffCreditsPicturePalette\n"
-    "\tmovs r4, #0xa0\n"
-    "\tlsls r4, r4, #0x13\n"
-    "\tadds r1, r4, #0\n"
-    "\tmovs r2, #0x20\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tldr r0, .LStaffCreditsPictureTilemap\n"
-    "\tmov r1, sb\n"
-    "\tbl Unpack\n"
-    "\tmov r0, sl\n"
-    "\tstrh r0, [r4]\n"
-    "\tldr r1, .LStaffCreditsTextPaletteStart\n"
-    "\tldr r2, .LStaffCreditsTextLightColor\n"
-    "\tadds r0, r2, #0\n"
-    "\tstrh r0, [r1]\n"
-    "\tadds r1, #2\n"
-    "\tldr r3, .LStaffCreditsTextDarkColor\n"
-    "\tadds r0, r3, #0\n"
-    "\tstrh r0, [r1]\n"
-    "\tadd r4, sp, #4\n"
-    "\tadds r0, r6, #0\n"
-    "\tadds r1, r4, #0\n"
-    "\tmov r2, r8\n"
-    "\tbl FillHardwareDma3\n"
-    "\tldr r6, .LStaffCreditsFirstTextTile\n"
-    "\tmovs r2, #0\n"
-    "\tmov sb, r4\n"
-    "\tmovs r7, #6\n"
-    "\tadd r7, sp\n"
-    "\tmov r8, r7\n"
-    ".LStaffCreditsTextTilemapRowPair:\n"
-    "\tmovs r5, #0\n"
-    "\tlsls r1, r2, #7\n"
-    "\tlsls r0, r2, #1\n"
-    "\tadds r4, r6, #0\n"
-    "\tadds r4, #0x38\n"
-    "\tadds r2, #1\n"
-    "\tmov sl, r2\n"
-    "\tadds r0, #1\n"
-    "\tlsls r0, r0, #6\n"
-    "\tadds r3, r6, #0\n"
-    "\tadds r3, #0x1c\n"
-    "\tmov r7, r8\n"
-    "\tadds r2, r0, r7\n"
-    "\tadd r1, r8\n"
-    ".LStaffCreditsTextTilemapColumn:\n"
-    "\tadds r0, r6, r5\n"
-    "\tstrh r0, [r1]\n"
-    "\tstrh r3, [r2]\n"
-    "\tadds r3, #1\n"
-    "\tadds r2, #2\n"
-    "\tadds r1, #2\n"
-    "\tadds r5, #1\n"
-    "\tcmp r5, #0x1b\n"
-    "\tble .LStaffCreditsTextTilemapColumn\n"
-    "\tlsls r0, r4, #0x10\n"
-    "\tlsrs r6, r0, #0x10\n"
-    "\tmov r2, sl\n"
-    "\tcmp r2, #0xf\n"
-    "\tble .LStaffCreditsTextTilemapRowPair\n"
-    "\tldr r1, .LStaffCreditsTextScreenBlock\n"
-    "\tmovs r2, #0x80\n"
-    "\tlsls r2, r2, #4\n"
-    "\tmov r0, sb\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tldr r3, .LStaffCreditsFrameRelease\n"
-    "\tadd sp, r3\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".LStaffCreditsFrameAllocation: .word 0xFFFFF7FC\n"
-    ".LStaffCreditsBlankTile: .word 0x06007FE0\n"
+        black = RGB(0, 0, 0);
+        *destination = *value;
+    }
+    destination = &GetHardwareDisplayState(state_slot)->background_control[2];
+    display_value = &work.display_value;
 #if defined(REGION_JP)
-    ".LStaffCreditsPictureScreenBlock: .word 0x0600E800\n"
+    *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".LStaffCreditsExtraBlankTile: .word 0x0600FFE0\n"
-    ".LStaffCreditsPictureScreenBlock: .word 0x0600C800\n"
+    *display_value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_SIZE(2);
 #endif
-    ".LStaffCreditsTextScreenBlock: .word 0x0600F000\n"
+    *destination = *display_value;
+
+    destination = &GetHardwareDisplayState(state_slot)->background_control[1];
+    display_value = &work.display_value;
+    *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
+    *destination = *display_value;
+
 #if defined(REGION_JP)
-    ".LStaffCreditsPictureBgControl: .word 0x00001D42\n"
+    Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".LStaffCreditsPictureBgControl: .word 0x0000994A\n"
+    Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(2)));
 #endif
-    ".LStaffCreditsTextBgControl: .word 0x00001E42\n"
-    ".LStaffCreditsPictureTiles: .word gSharedSceneBackgroundTiles\n"
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".LStaffCreditsPictureCharBase: .word 0x06008000\n"
-#endif
-    ".LStaffCreditsPicturePalette: .word gSharedSceneBackgroundPalette\n"
+    CopyHardwareDma3(gSharedSceneBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
 #if defined(REGION_JP)
-    ".LStaffCreditsPictureTilemap: .word gSharedSceneBackgroundLayer1Tilemap\n"
+    Unpack(gSharedSceneBackgroundLayer1Tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".LStaffCreditsPictureTilemap: .word gSharedSceneBackgroundLayer0Tilemap\n"
+    Unpack(gSharedSceneBackgroundLayer0Tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(25)));
 #endif
-    ".LStaffCreditsTextPaletteStart: .word BG_PLTT + 2 * PLTT_SIZE_4BPP + 2\n"
-    ".LStaffCreditsTextLightColor: .word 0x00007BDE\n"
-    ".LStaffCreditsTextDarkColor: .word 0x00003DEF\n"
-    ".LStaffCreditsFirstTextTile: .word 0x00002060\n"
-    ".LStaffCreditsFrameRelease: .word 0x00000804\n"
-);
+    *reinterpret_cast<volatile u16 *>(BG_PLTT) = black;
+    reinterpret_cast<volatile u16 *>(BG_PLTT)[2 * PLTT_SIZE_4BPP / sizeof(u16) + 1] = RGB(30, 30, 30);
+    reinterpret_cast<volatile u16 *>(BG_PLTT)[2 * PLTT_SIZE_4BPP / sizeof(u16) + 2] = RGB(15, 15, 15);
+
+    FillHardwareDma3(~0u, work.tilemap, sizeof(work.tilemap));
+    tile = CREDITS_TEXT_TILE_BASE;
+    for (i32 row = 0; row < CREDITS_TEXT_LINES; ++row)
+    {
+        for (i32 column = 0; column < CREDITS_TEXT_COLUMNS; ++column)
+        {
+            work.tilemap[2 * row][column + 1] = tile + column;
+            work.tilemap[2 * row + 1][column + 1] = tile + CREDITS_TEXT_COLUMNS + column;
+        }
+        tile += 2 * CREDITS_TEXT_COLUMNS;
+    }
+    CopyHardwareDma3(work.tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), sizeof(work.tilemap));
+}
 
 extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 {
