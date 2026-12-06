@@ -44,7 +44,6 @@ struct ShopScreenList {
 // Rows reference native 4bpp tiles and an independent palette.
 struct ShopScreenRow {
     i16 y;
-    u16 unk_02;
     i32 x;
     void const * tiles;
     u16 const * palette;
