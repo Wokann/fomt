@@ -1,5 +1,6 @@
 
 #include "harvest_sprite_actor.hh"
+#include "actor_movement.hh"
 #include "npc_collection.hh"
 #include "farm.hh"
 #include "entity_ui.hh"
@@ -1820,769 +1821,245 @@ extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
             table_index, first_value, second_value);
 }
 
-asm_unified(
-    ".text\n"
-    "@ Update work state, farm/building transitions and the actor animation.\n"
-    "    thumb_func_start Update__18HarvestSpriteActorRC19EntityUpdateContext\n"
-    "Update__18HarvestSpriteActorRC19EntityUpdateContext:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, r9\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #172\n"
-    "    adds r7, r0, #0\n"
-    "    adds r2, r1, #0\n"
-    "    ldr r0, [r7, #52]\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [r7, #0]\n"
-    "    mov sl, r1\n"
-    "    ldr r0, [r0, #28]\n"
-    "    cmp r0, #(.LharvestSpriteUpdateStatesEnd - .LharvestSpriteUpdateStates) / 4 - 1\n"
-    "    bhi .LharvestSpriteUpdate_044\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LharvestSpriteUpdate_028\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0, #0]\n"
-    "    mov pc, r0\n"
-    ".LharvestSpriteUpdate_028: .word .LharvestSpriteUpdateStates\n"
-    ".LharvestSpriteUpdateStates:\n"
-    "    .word .LharvestSpriteUpdate_044\n"
-    "    .word .LharvestSpriteUpdate_0D0\n"
-    "    .word .LharvestSpriteUpdate_100\n"
-    "    .word .LharvestSpriteUpdate_268\n"
-    "    .word .LharvestSpriteUpdate_4C0\n"
-    "    .word .LharvestSpriteUpdate_4E4\n"
-    ".LharvestSpriteUpdateStatesEnd:\n"
-    ".LharvestSpriteUpdate_044:\n"
-    "    ldrb r0, [r2, #4]\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_04C\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_04C:\n"
-    "    mov r0, r8\n"
-    "    bl GetCurrentTask__C13HarvestSprite\n"
-    "    cmp r0, #3\n"
-    "    bne .LharvestSpriteUpdate_058\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_058:\n"
-    "    mov r0, r8\n"
-    "    bl GetWorkDaysLeft__C13HarvestSprite\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_064\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_064:\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #0]\n"
-    "    movs r3, #162\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    ldr r1, [r0, #0]\n"
-    "    mov r0, sl\n"
-    "    bl _call_via_r1\n"
-    "    adds r2, r0, #0\n"
-    "    ldrb r1, [r2, #10]\n"
-    "    movs r0, #31\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #6\n"
-    "    beq .LharvestSpriteUpdate_084\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_084:\n"
-    "    ldrh r0, [r2, #10]\n"
-    "    lsls r0, r0, #21\n"
-    "    lsrs r0, r0, #26\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #48\n"
-    "    ldrb r1, [r1, #0]\n"
-    "    adds r1, #1\n"
-    "    cmp r0, r1\n"
-    "    beq .LharvestSpriteUpdate_098\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_098:\n"
-    "    ldr r0, [r2, #0]\n"
-    "    subs r0, #3\n"
-    "    cmp r0, #1\n"
-    "    bls .LharvestSpriteUpdate_0C8\n"
-    "    movs r2, #180\n"
-    "    lsls r2, r2, #1\n"
-    "    movs r3, #8\n"
-    "    negs r3, r3\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    add r1, sp, #72\n"
-    "    mov r0, r8\n"
-    "    bl method_0809E7D0__13HarvestSpritePCv\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    movs r2, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_0C8:\n"
-    "    mov r0, r8\n"
-    "    bl TaskDayUpdate__13HarvestSprite\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_0D0:\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    cmp r0, #2\n"
-    "    beq .LharvestSpriteUpdate_0F4\n"
-    "    movs r2, #180\n"
-    "    lsls r2, r2, #1\n"
-    "    movs r3, #8\n"
-    "    negs r3, r3\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    movs r2, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    ".LharvestSpriteUpdate_0F4:\n"
-    "    movs r4, #14\n"
-    "    ldrsh r0, [r7, r4]\n"
-    "    cmp r0, #119\n"
-    "    bgt .LharvestSpriteUpdate_0FE\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_0FE:\n"
-    "    b .LharvestSpriteUpdate_4D4\n"
-    ".LharvestSpriteUpdate_100:\n"
-    "    mov r5, r8\n"
-    "    adds r5, #32\n"
-    "    str r5, [sp, #148]\n"
-    "    mov r6, r8\n"
-    "    ldrh r0, [r6, #32]\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_110\n"
-    "    b .LharvestSpriteUpdate_260\n"
-    ".LharvestSpriteUpdate_110:\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryStartHarvestSpriteReturnHome\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_11E\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_11E:\n"
-    "    ldrb r0, [r5, #3]\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_12E\n"
-    "    subs r0, #1\n"
-    "    strb r0, [r5, #3]\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_13C\n"
-    ".LharvestSpriteUpdate_12E:\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryAssignHarvestSpriteWorkTarget\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_13C\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_13C:\n"
-    "    ldr r5, .LharvestSpriteUpdate_17C\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #5\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    lsls r4, r0, #2\n"
-    "    adds r4, r4, r5\n"
-    "    movs r6, #0\n"
-    "    ldr r1, [sp, #148]\n"
-    "    strb r0, [r1, #2]\n"
-    "    movs r5, #60\n"
-    "    ldrb r0, [r4, #2]\n"
-    "    muls r0, r5\n"
-    "    bl RandomBelow\n"
-    "    ldrb r1, [r4, #1]\n"
-    "    muls r1, r5\n"
-    "    adds r1, r1, r0\n"
-    "    ldr r2, [sp, #148]\n"
-    "    strh r1, [r2, #0]\n"
-    "    ldrh r4, [r7, #4]\n"
-    "    add r0, sp, #76\n"
-    "    strh r6, [r0, #0]\n"
-    "    strh r6, [r0, #2]\n"
-    "    mov r9, r0\n"
-    "    cmp r4, #17\n"
-    "    beq .LharvestSpriteUpdate_1BE\n"
-    "    cmp r4, #17\n"
-    "    bgt .LharvestSpriteUpdate_180\n"
-    "    cmp r4, #2\n"
-    "    beq .LharvestSpriteUpdate_186\n"
-    "    b .LharvestSpriteUpdate_1D6\n"
-    ".LharvestSpriteUpdate_17C: .word gHarvestSpriteWanderTimings\n"
-    ".LharvestSpriteUpdate_180:\n"
-    "    cmp r4, #37\n"
-    "    beq .LharvestSpriteUpdate_1A4\n"
-    "    b .LharvestSpriteUpdate_1D6\n"
-    ".LharvestSpriteUpdate_186:\n"
-    "    movs r0, #72\n"
-    "    bl RandomBelow\n"
-    "    adds r0, #128\n"
-    "    mov r3, r9\n"
-    "    strh r0, [r3, #0]\n"
-    "    movs r0, #72\n"
-    "    bl RandomBelow\n"
-    "    movs r5, #148\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r0, r0, r5\n"
-    "    mov r6, r9\n"
-    "    strh r0, [r6, #2]\n"
-    "    b .LharvestSpriteUpdate_1D6\n"
-    ".LharvestSpriteUpdate_1A4:\n"
-    "    movs r0, #104\n"
-    "    bl RandomBelow\n"
-    "    adds r0, #72\n"
-    "    mov r1, r9\n"
-    "    strh r0, [r1, #0]\n"
-    "    movs r0, #48\n"
-    "    bl RandomBelow\n"
-    "    adds r0, #96\n"
-    "    mov r2, r9\n"
-    "    strh r0, [r2, #2]\n"
-    "    b .LharvestSpriteUpdate_1D6\n"
-    ".LharvestSpriteUpdate_1BE:\n"
-    "    movs r0, #64\n"
-    "    bl RandomBelow\n"
-    "    adds r0, #144\n"
-    "    mov r3, r9\n"
-    "    strh r0, [r3, #0]\n"
-    "    movs r0, #48\n"
-    "    bl RandomBelow\n"
-    "    adds r0, #112\n"
-    "    mov r5, r9\n"
-    "    strh r0, [r5, #2]\n"
-    ".LharvestSpriteUpdate_1D6:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #32\n"
-    "    ldrb r0, [r0, #0]\n"
-    "    mov r8, r0\n"
-    "    mov r6, sl\n"
-    "    ldr r1, [r6, #0]\n"
-    "    add r0, sp, #8\n"
-    "    ldr r3, [r1, #52]\n"
-    "    mov r1, sl\n"
-    "    adds r2, r4, #0\n"
-    "    bl _call_via_r3\n"
-    "    ldr r1, [r7, #20]\n"
-    "    add r0, sp, #80\n"
-    "    ldr r2, [r1, #12]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #80]\n"
-    "    ldr r1, [sp, #84]\n"
-    "    str r0, [sp, #164]\n"
-    "    str r1, [sp, #168]\n"
-    "    add r4, sp, #20\n"
-    "    movs r1, #32\n"
-    "    mov sl, r1\n"
-    "    movs r5, #0\n"
-    "    movs r1, #33\n"
-    "    str r1, [sp, #20]\n"
-    "    movs r0, #33\n"
-    "    negs r0, r0\n"
-    "    str r0, [r4, #4]\n"
-    "    str r0, [r4, #8]\n"
-    "    str r1, [r4, #12]\n"
-    "    add r1, sp, #40\n"
-    "    add r0, sp, #8\n"
-    "    ldmia r0!, {r2, r3, r6}\n"
-    "    stmia r1!, {r2, r3, r6}\n"
-    "    ldr r0, [sp, #164]\n"
-    "    ldr r1, [sp, #168]\n"
-    "    str r0, [sp, #52]\n"
-    "    str r1, [sp, #56]\n"
-    "    mov r1, sl\n"
-    "    str r1, [r4, #40]\n"
-    "    str r5, [r4, #44]\n"
-    "    str r5, [r4, #48]\n"
-    "    movs r2, #10\n"
-    "    ldrsh r0, [r7, r2]\n"
-    "    movs r3, #14\n"
-    "    ldrsh r1, [r7, r3]\n"
-    "    mov r5, r9\n"
-    "    movs r6, #0\n"
-    "    ldrsh r2, [r5, r6]\n"
-    "    add r3, sp, #76\n"
-    "    movs r5, #2\n"
-    "    ldrsh r3, [r3, r5]\n"
-    "    str r4, [sp, #0]\n"
-    "    mov r6, r8\n"
-    "    str r6, [sp, #4]\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [sp, #148]\n"
-    "    ldrb r1, [r0, #2]\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r7, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_260:\n"
-    "    subs r0, #1\n"
-    "    mov r1, r8\n"
-    "    strh r0, [r1, #32]\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_268:\n"
-    "    mov r2, r8\n"
-    "    adds r2, #32\n"
-    "    str r2, [sp, #152]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #48\n"
-    "    ldrb r0, [r4, #0]\n"
-    "    ldr r1, [r7, #56]\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r1, r1, r0\n"
-    "    mov r9, r1\n"
-    "    ldr r1, [r7, #60]\n"
-    "    mov r0, r9\n"
-    "    mov r2, sl\n"
-    "    bl GetHarvestSpriteWorkTargetMap\n"
-    "    adds r6, r0, #0\n"
-    "    ldrh r5, [r7, #4]\n"
-    "    movs r0, #10\n"
-    "    ldrsh r3, [r7, r0]\n"
-    "    str r3, [sp, #156]\n"
-    "    movs r2, #14\n"
-    "    ldrsh r1, [r7, r2]\n"
-    "    str r1, [sp, #160]\n"
-    "    add r0, sp, #88\n"
-    "    strh r3, [r0, #0]\n"
-    "    strh r1, [r0, #2]\n"
-    "    cmp r6, r5\n"
-    "    bne .LharvestSpriteUpdate_2B2\n"
-    "    ldr r2, [r7, #60]\n"
-    "    add r0, sp, #92\n"
-    "    mov r1, r9\n"
-    "    mov r3, sl\n"
-    "    bl GetHarvestSpriteWorkTargetPosition\n"
-    "    ldr r0, [sp, #92]\n"
-    "    str r0, [sp, #88]\n"
-    "    b .LharvestSpriteUpdate_302\n"
-    ".LharvestSpriteUpdate_2B2:\n"
-    "    cmp r5, #17\n"
-    "    beq .LharvestSpriteUpdate_2F2\n"
-    "    cmp r5, #17\n"
-    "    bgt .LharvestSpriteUpdate_2C0\n"
-    "    cmp r5, #2\n"
-    "    beq .LharvestSpriteUpdate_2C6\n"
-    "    b .LharvestSpriteUpdate_2FE\n"
-    ".LharvestSpriteUpdate_2C0:\n"
-    "    cmp r5, #37\n"
-    "    beq .LharvestSpriteUpdate_2E6\n"
-    "    b .LharvestSpriteUpdate_2FE\n"
-    ".LharvestSpriteUpdate_2C6:\n"
-    "    cmp r6, #17\n"
-    "    beq .LharvestSpriteUpdate_2DA\n"
-    "    cmp r6, #37\n"
-    "    bne .LharvestSpriteUpdate_2FE\n"
-    "    add r0, sp, #96\n"
-    "    bl GetBarnExitPosition__4Farm\n"
-    "    ldr r0, [sp, #96]\n"
-    "    str r0, [sp, #88]\n"
-    "    b .LharvestSpriteUpdate_302\n"
-    ".LharvestSpriteUpdate_2DA:\n"
-    "    add r0, sp, #100\n"
-    "    bl GetCoopExitPosition__4Farm\n"
-    "    ldr r0, [sp, #100]\n"
-    "    str r0, [sp, #88]\n"
-    "    b .LharvestSpriteUpdate_302\n"
-    ".LharvestSpriteUpdate_2E6:\n"
-    "    add r0, sp, #104\n"
-    "    bl method_0800CE58__4Barn\n"
-    "    ldr r0, [sp, #104]\n"
-    "    str r0, [sp, #88]\n"
-    "    b .LharvestSpriteUpdate_302\n"
-    ".LharvestSpriteUpdate_2F2:\n"
-    "    add r0, sp, #108\n"
-    "    bl method_0800C554__4Coop\n"
-    "    ldr r0, [sp, #108]\n"
-    "    str r0, [sp, #88]\n"
-    "    b .LharvestSpriteUpdate_302\n"
-    ".LharvestSpriteUpdate_2FE:\n"
-    "    movs r6, #141\n"
-    "    lsls r6, r6, #2\n"
-    ".LharvestSpriteUpdate_302:\n"
-    "    movs r0, #141\n"
-    "    lsls r0, r0, #2\n"
-    "    cmp r6, r0\n"
-    "    beq .LharvestSpriteUpdate_3FA\n"
-    "    add r3, sp, #88\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r3, r2]\n"
-    "    ldr r1, [sp, #156]\n"
-    "    subs r0, r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .LharvestSpriteUpdate_31A\n"
-    "    negs r0, r0\n"
-    ".LharvestSpriteUpdate_31A:\n"
-    "    cmp r0, #7\n"
-    "    bgt .LharvestSpriteUpdate_3FA\n"
-    "    movs r3, #90\n"
-    "    add r3, sp\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r3, r2]\n"
-    "    ldr r1, [sp, #160]\n"
-    "    subs r0, r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .LharvestSpriteUpdate_330\n"
-    "    negs r0, r0\n"
-    ".LharvestSpriteUpdate_330:\n"
-    "    cmp r0, #7\n"
-    "    bgt .LharvestSpriteUpdate_3FA\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryStartHarvestSpriteReturnHome\n"
-    "    lsls r0, r0, #24\n"
-    "    lsrs r1, r0, #24\n"
-    "    cmp r1, #0\n"
-    "    beq .LharvestSpriteUpdate_344\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_344:\n"
-    "    cmp r6, r5\n"
-    "    bne .LharvestSpriteUpdate_37C\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryPerformHarvestSpriteWork\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_356\n"
-    "    b .LharvestSpriteUpdate_4D4\n"
-    ".LharvestSpriteUpdate_356:\n"
-    "    ldr r1, .LharvestSpriteUpdate_378\n"
-    "    ldr r0, [sp, #112]\n"
-    "    ands r0, r1\n"
-    "    movs r1, #60\n"
-    "    orrs r0, r1\n"
-    "    str r0, [sp, #112]\n"
-    "    add r1, sp, #112\n"
-    "    mov r0, r8\n"
-    "    bl method_0809E7F0__13HarvestSpriteRC26HarvestSpriteWorkStateData\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #32\n"
-    "    ldrb r2, [r0, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #4\n"
-    "    b .LharvestSpriteUpdate_53E\n"
-    "    .align 2, 0\n"
-    ".LharvestSpriteUpdate_378: .word 0xFFFF0000\n"
-    ".LharvestSpriteUpdate_37C:\n"
-    "    movs r4, #2\n"
-    "    add r0, sp, #116\n"
-    "    strh r1, [r0, #0]\n"
-    "    strh r1, [r0, #2]\n"
-    "    mov r8, r0\n"
-    "    cmp r5, #17\n"
-    "    beq .LharvestSpriteUpdate_3C4\n"
-    "    cmp r5, #17\n"
-    "    bgt .LharvestSpriteUpdate_394\n"
-    "    cmp r5, #2\n"
-    "    beq .LharvestSpriteUpdate_39A\n"
-    "    b .LharvestSpriteUpdate_3CE\n"
-    ".LharvestSpriteUpdate_394:\n"
-    "    cmp r5, #37\n"
-    "    beq .LharvestSpriteUpdate_3BA\n"
-    "    b .LharvestSpriteUpdate_3CE\n"
-    ".LharvestSpriteUpdate_39A:\n"
-    "    cmp r6, #17\n"
-    "    beq .LharvestSpriteUpdate_3AE\n"
-    "    cmp r6, #37\n"
-    "    bne .LharvestSpriteUpdate_3CE\n"
-    "    movs r4, #37\n"
-    "    add r0, sp, #120\n"
-    "    bl method_0800CE58__4Barn\n"
-    "    ldr r0, [sp, #120]\n"
-    "    b .LharvestSpriteUpdate_3CC\n"
-    ".LharvestSpriteUpdate_3AE:\n"
-    "    movs r4, #17\n"
-    "    add r0, sp, #124\n"
-    "    bl method_0800C554__4Coop\n"
-    "    ldr r0, [sp, #124]\n"
-    "    b .LharvestSpriteUpdate_3CC\n"
-    ".LharvestSpriteUpdate_3BA:\n"
-    "    add r0, sp, #128\n"
-    "    bl GetBarnExitPosition__4Farm\n"
-    "    ldr r0, [sp, #128]\n"
-    "    b .LharvestSpriteUpdate_3CC\n"
-    ".LharvestSpriteUpdate_3C4:\n"
-    "    add r0, sp, #132\n"
-    "    bl GetCoopExitPosition__4Farm\n"
-    "    ldr r0, [sp, #132]\n"
-    ".LharvestSpriteUpdate_3CC:\n"
-    "    str r0, [sp, #116]\n"
-    ".LharvestSpriteUpdate_3CE:\n"
-    "    mov r3, r8\n"
-    "    movs r5, #0\n"
-    "    ldrsh r2, [r3, r5]\n"
-    "    add r0, sp, #116\n"
-    "    movs r6, #2\n"
-    "    ldrsh r3, [r0, r6]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #32\n"
-    "    ldrb r2, [r0, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0\n"
-    "    movs r3, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    movs r0, #0\n"
-    "    ldr r1, [sp, #152]\n"
-    "    strh r0, [r1, #0]\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_3FA:\n"
-    "    ldr r2, [sp, #152]\n"
-    "    ldrh r0, [r2, #0]\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_4B8\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryStartHarvestSpriteReturnHome\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_410\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_410:\n"
-    "    ldrb r1, [r4, #0]\n"
-    "    ldr r0, [r7, #56]\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r7, #60]\n"
-    "    mov r2, sl\n"
-    "    bl IsHarvestSpriteWorkTargetAvailable\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_4D4\n"
-    "    mov r0, r8\n"
-    "    bl GetCurrentTask__C13HarvestSprite\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, r8\n"
-    "    bl GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task\n"
-    "    bl GetHarvestSpriteWorkMovementSpeed\n"
-    "    adds r6, r0, #0\n"
-    "    add r4, sp, #88\n"
-    "    movs r3, #0\n"
-    "    ldrsh r1, [r4, r3]\n"
-    "    adds r5, r4, #0\n"
-    "    movs r2, #2\n"
-    "    ldrsh r0, [r5, r2]\n"
-    "    ldr r3, [sp, #160]\n"
-    "    subs r0, r0, r3\n"
-    "    ldr r4, [sp, #156]\n"
-    "    subs r1, r1, r4\n"
-    "    cmp r1, #0\n"
-    "    bge .LharvestSpriteUpdate_454\n"
-    "    negs r1, r1\n"
-    ".LharvestSpriteUpdate_454:\n"
-    "    cmp r0, #0\n"
-    "    bge .LharvestSpriteUpdate_45A\n"
-    "    negs r0, r0\n"
-    ".LharvestSpriteUpdate_45A:\n"
-    "    adds r0, r1, r0\n"
-    "    lsrs r1, r0, #31\n"
-    "    adds r0, r0, r1\n"
-    "    asrs r0, r0, #1\n"
-    "    lsls r0, r0, #16\n"
-    "    adds r1, r6, #0\n"
-    "    bl __divsi3\n"
-    "    add r3, sp, #140\n"
-    "    str r0, [r3, #0]\n"
-    "    movs r2, #180\n"
-    "    add r0, sp, #136\n"
-    "    str r2, [r0, #0]\n"
-    "    ldr r1, [r3, #0]\n"
-    "    cmp r2, r1\n"
-    "    bls .LharvestSpriteUpdate_47C\n"
-    "    adds r0, r3, #0\n"
-    ".LharvestSpriteUpdate_47C:\n"
-    "    ldr r0, [r0, #0]\n"
-    "    bl RandomBelow\n"
-    "    ldr r1, [sp, #152]\n"
-    "    strh r0, [r1, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #32\n"
-    "    ldrb r4, [r0, #0]\n"
-    "    add r0, sp, #8\n"
-    "    bl Empty__19ActorMovementBounds\n"
-    "    add r0, sp, #88\n"
-    "    movs r3, #0\n"
-    "    ldrsh r2, [r0, r3]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r3, [r5, r1]\n"
-    "    add r5, sp, #8\n"
-    "    str r5, [sp, #0]\n"
-    "    str r4, [sp, #4]\n"
-    "    ldr r0, [sp, #156]\n"
-    "    ldr r1, [sp, #160]\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    adds r3, r6, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_4B8:\n"
-    "    subs r0, #1\n"
-    "    ldr r6, [sp, #152]\n"
-    "    strh r0, [r6, #0]\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_4C0:\n"
-    "    mov r1, r8\n"
-    "    ldrh r0, [r1, #32]\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_4DC\n"
-    "    adds r0, r7, #0\n"
-    "    bl TryStartHarvestSpriteReturnHome\n"
-    "    lsls r0, r0, #24\n"
-    "    cmp r0, #0\n"
-    "    bne .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_4D4:\n"
-    "    adds r0, r7, #0\n"
-    "    bl AttemptHarvestSpriteWork\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_4DC:\n"
-    "    subs r0, #1\n"
-    "    mov r2, r8\n"
-    "    strh r0, [r2, #32]\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_4E4:\n"
-    "    movs r3, #10\n"
-    "    ldrsh r1, [r7, r3]\n"
-    "    movs r0, #180\n"
-    "    lsls r0, r0, #1\n"
-    "    cmp r1, r0\n"
-    "    bne .LharvestSpriteUpdate_546\n"
-    "    ldr r0, [r7, #28]\n"
-    "    cmp r0, #0\n"
-    "    blt .LharvestSpriteUpdate_506\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    movs r2, #1\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_506:\n"
-    "    movs r4, #14\n"
-    "    ldrsh r1, [r7, r4]\n"
-    "    movs r0, #8\n"
-    "    negs r0, r0\n"
-    "    cmp r1, r0\n"
-    "    bgt .LharvestSpriteUpdate_57C\n"
-    "    mov r0, r8\n"
-    "    bl TaskDayUpdate__13HarvestSprite\n"
-    "    add r1, sp, #144\n"
-    "    mov r0, r8\n"
-    "    bl method_0809E7C8__13HarvestSpritePCv\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #48\n"
-    "    ldrb r1, [r0, #0]\n"
-    "    add r0, sp, #8\n"
-    "    bl InitializeHarvestSpriteHutLocation__FP13ActorLocationUi\n"
-    "    adds r0, r7, #0\n"
-    "    add r1, sp, #8\n"
-    "    bl SetLocation__12AActorEntityRC13ActorLocation\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #32\n"
-    "    ldrb r2, [r0, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0\n"
-    ".LharvestSpriteUpdate_53E:\n"
-    "    movs r3, #0\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_546:\n"
-    "    ldr r2, [r7, #24]\n"
-    "    movs r3, #0\n"
-    "    ldr r0, .LharvestSpriteUpdate_560\n"
-    "    cmp r1, r0\n"
-    "    bgt .LharvestSpriteUpdate_552\n"
-    "    movs r3, #1\n"
-    ".LharvestSpriteUpdate_552:\n"
-    "    adds r0, r3, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_564\n"
-    "    cmp r2, #0\n"
-    "    ble .LharvestSpriteUpdate_568\n"
-    "    b .LharvestSpriteUpdate_57C\n"
-    "    .align 2, 0\n"
-    ".LharvestSpriteUpdate_560: .word 0x00000167\n"
-    ".LharvestSpriteUpdate_564:\n"
-    "    cmp r2, #0\n"
-    "    blt .LharvestSpriteUpdate_57C\n"
-    ".LharvestSpriteUpdate_568:\n"
-    "    movs r2, #2\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_570\n"
-    "    movs r2, #3\n"
-    ".LharvestSpriteUpdate_570:\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    bl SetHarvestSpriteBehavior\n"
-    ".LharvestSpriteUpdate_57C:\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #66\n"
-    "    ldrb r0, [r4, #0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_5A4\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #64\n"
-    "    ldrb r1, [r0, #0]\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHarvestSpriteBehaviorAnimation\n"
-    "    adds r1, r0, #0\n"
-    "    ldrh r0, [r7, #34]\n"
-    "    cmp r0, r1\n"
-    "    beq .LharvestSpriteUpdate_5A0\n"
-    "    adds r0, r7, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".LharvestSpriteUpdate_5A0:\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r4, #0]\n"
-    ".LharvestSpriteUpdate_5A4:\n"
-    "    ldr r1, [r7, #28]\n"
-    "    cmp r1, #0\n"
-    "    beq .LharvestSpriteUpdate_5B0\n"
-    "    ldr r0, [r7, #12]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r7, #12]\n"
-    ".LharvestSpriteUpdate_5B0:\n"
-    "    ldr r1, [r7, #24]\n"
-    "    cmp r1, #0\n"
-    "    beq .LharvestSpriteUpdate_5BC\n"
-    "    ldr r0, [r7, #8]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r7, #8]\n"
-    ".LharvestSpriteUpdate_5BC:\n"
-    "    ldrh r0, [r7, #36]\n"
-    "    cmp r0, #0\n"
-    "    beq .LharvestSpriteUpdate_5C6\n"
-    "    subs r0, #1\n"
-    "    b .LharvestSpriteUpdate_5C8\n"
-    ".LharvestSpriteUpdate_5C6:\n"
-    "    ldrh r0, [r7, #38]\n"
-    ".LharvestSpriteUpdate_5C8:\n"
-    "    strh r0, [r7, #36]\n"
-    "    ldr r4, [r7, #16]\n"
-    "    cmp r4, #0\n"
-    "    beq .LharvestSpriteUpdate_5DA\n"
-    "    ldr r0, [r4, #4]\n"
-    "    ldr r1, [r0, #12]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    ".LharvestSpriteUpdate_5DA:\n"
-    "    add sp, #172\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov r9, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-);
+extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state);
+extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const * target,
+    Farm const * farm, GameObject const * world);
+
+static inline u32 SelectHarvestSpriteBehaviorDuration(ActorBehaviorTiming const & timing, u32 frames_per_unit)
+{
+    return timing.base_duration * frames_per_unit + RandomBelow(timing.random_duration * frames_per_unit);
+}
+
+void HarvestSpriteActor::Update(EntityUpdateContext const & context)
+{
+    HarvestSprite * sprite = harvest_sprite;
+    GameObject * world = GetGameWorld(*this);
+    switch (sprite->work_state) {
+    default:
+    case 0:
+        if (!context.minute_advanced)
+            break;
+        if (sprite->GetCurrentTask() == HarvestSprite::TASK_NONE)
+            break;
+        if (sprite->GetWorkDaysLeft() == 0)
+            break;
+        {
+            GameStateClock const * clock = world->GetClock();
+            if (clock->calendar.time.clock_hour == 6
+                && clock->calendar.time.clock_minute == entry_index + 1) {
+                if (clock->weather_today != WEATHER_TYPHOON && clock->weather_today != WEATHER_SNOWSTORM) {
+                    AEntity::SetLocation(MAP_FARM, 360, -8);
+                    HarvestSpriteWorkStateData work;
+                    sprite->method_0809E7D0(&work);
+                    SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
+                } else {
+                    sprite->TaskDayUpdate();
+                }
+            }
+        }
+        break;
+    case 1:
+        if (location_map != MAP_FARM) {
+            AEntity::SetLocation(MAP_FARM, 360, -8);
+            SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
+        }
+        if ((y_q16 >> 16) > 119)
+            AttemptHarvestSpriteWork(this);
+        break;
+    case 2: {
+        HarvestSpriteWorkStateData & work = sprite->work_state_data;
+        if (work.frames_remaining == 0) {
+            if (TryStartHarvestSpriteReturnHome(this))
+                break;
+            if (work.wander_cycles_until_target == 0 || --work.wander_cycles_until_target == 0) {
+                if (TryAssignHarvestSpriteWorkTarget(this))
+                    break;
+            }
+            ActorBehaviorTiming const * timings = gHarvestSpriteWanderTimings;
+            u32 index = SelectActorBehaviorTimingIndex(timings, 5);
+            ActorBehaviorTiming const & timing = timings[index];
+            work.wander_behavior = index;
+            work.frames_remaining = SelectHarvestSpriteBehaviorDuration(timing, 60);
+            i32 map = location_map;
+            Vec2 target(0, 0);
+            switch (map) {
+            case MAP_FARM:
+                target.x = RandomBelow(72) + 128;
+                target.y = RandomBelow(72) + 296;
+                break;
+            case MAP_BARN:
+                target.x = RandomBelow(104) + 72;
+                target.y = RandomBelow(48) + 96;
+                break;
+            case MAP_CHICKEN_COOP:
+                target.x = RandomBelow(64) + 144;
+                target.y = RandomBelow(48) + 112;
+                break;
+            }
+            u32 current_facing = facing;
+            MapTerrainView terrain = world->GetMapTerrain(map);
+            UnkMapBox box(GetBox());
+            ActorMovementBounds limits(terrain, box, 32);
+            i32 next_facing = SelectApproachFacing(x_q16 >> 16, y_q16 >> 16,
+                target.x, target.y, limits, current_facing);
+            SetHarvestSpriteBehavior(this, work.wander_behavior, next_facing, 0x8000);
+        } else {
+            --work.frames_remaining;
+        }
+        break;
+    }
+    case 3: {
+        HarvestSpriteWorkStateData & work = sprite->work_state_data;
+        u32 slot = entry_index;
+        HarvestSpriteWorkTarget const * reservations = entries;
+        HarvestSpriteWorkTarget const & target = reservations[slot];
+        u32 target_map = GetHarvestSpriteWorkTargetMap(&target, farm, world);
+        i32 map = location_map;
+        i32 x = x_q16 >> 16;
+        i32 y = y_q16 >> 16;
+        Vec2 destination(x, y);
+        if (target_map == map) {
+            destination = GetHarvestSpriteWorkTargetPosition(&target, farm, world);
+        } else {
+            switch (map) {
+            case MAP_FARM:
+                switch (static_cast<i32>(target_map)) {
+                case MAP_BARN:
+                    destination = Farm::GetBarnExitPosition();
+                    break;
+                case MAP_CHICKEN_COOP:
+                    destination = Farm::GetCoopExitPosition();
+                    break;
+                default:
+                    target_map = MAP_NONE;
+                    break;
+                }
+                break;
+            case MAP_BARN:
+                destination = Barn::method_0800CE58();
+                break;
+            case MAP_CHICKEN_COOP:
+                destination = Coop::method_0800C554();
+                break;
+            default:
+                target_map = MAP_NONE;
+                break;
+            }
+        }
+        if (target_map != MAP_NONE && abs_inl(destination.x - x) <= 7
+            && abs_inl(destination.y - y) <= 7) {
+            if (TryStartHarvestSpriteReturnHome(this))
+                break;
+            if (target_map == map) {
+                if (TryPerformHarvestSpriteWork(this)) {
+                    HarvestSpriteWorkStateData next;
+                    next.frames_remaining = 60;
+                    sprite->method_0809E7F0(next);
+                    SetHarvestSpriteBehavior(this, 4, facing, 0);
+                } else {
+                    AttemptHarvestSpriteWork(this);
+                }
+            } else {
+                i32 next_map = MAP_FARM;
+                Vec2 entrance(0, 0);
+                switch (map) {
+                case MAP_FARM:
+                    switch (static_cast<i32>(target_map)) {
+                    case MAP_BARN:
+                        next_map = MAP_BARN;
+                        entrance = Barn::method_0800CE58();
+                        break;
+                    case MAP_CHICKEN_COOP:
+                        next_map = MAP_CHICKEN_COOP;
+                        entrance = Coop::method_0800C554();
+                        break;
+                    }
+                    break;
+                case MAP_BARN:
+                    entrance = Farm::GetBarnExitPosition();
+                    break;
+                case MAP_CHICKEN_COOP:
+                    entrance = Farm::GetCoopExitPosition();
+                    break;
+                }
+                AEntity::SetLocation(next_map, entrance.x, entrance.y);
+                SetHarvestSpriteBehavior(this, 0, facing, 0);
+                work.frames_remaining = 0;
+            }
+        } else if (work.frames_remaining == 0) {
+            if (TryStartHarvestSpriteReturnHome(this))
+                break;
+            u32 slot = entry_index;
+            HarvestSpriteWorkTarget const * reservations = entries;
+            if (!IsHarvestSpriteWorkTargetAvailable(&reservations[slot], farm, world)) {
+                AttemptHarvestSpriteWork(this);
+                break;
+            }
+            i32 speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
+            i32 dx = destination.x - x;
+            i32 dy = destination.y - y;
+            i32 distance = (abs_inl(dx) + abs_inl(dy)) / 2;
+            u32 frames = (distance << 16) / speed;
+            work.frames_remaining = RandomBelow(min_inl<u32 const &>(180u, frames));
+            u32 current_facing = facing;
+            ActorMovementBounds limits = ActorMovementBounds::Empty();
+            i32 next_facing = SelectApproachFacing(x, y, destination.x,
+                destination.y, limits, current_facing);
+            SetHarvestSpriteBehavior(this, 1, next_facing, speed);
+        } else {
+            --work.frames_remaining;
+        }
+        break;
+    }
+    case 4:
+        if (sprite->work_state_data.frames_remaining == 0) {
+            if (!TryStartHarvestSpriteReturnHome(this))
+                AttemptHarvestSpriteWork(this);
+        } else {
+            --sprite->work_state_data.frames_remaining;
+        }
+        break;
+    case 5: {
+        i32 x = x_q16 >> 16;
+        if (x == 360) {
+            if (static_cast<i32>(y_speed_q16) >= 0) {
+                SetHarvestSpriteBehavior(this, 1, FACING_UP, 0x8000);
+            } else if ((y_q16 >> 16) <= -8) {
+                sprite->TaskDayUpdate();
+                HarvestSpriteWorkStateData work;
+                sprite->method_0809E7C8(&work);
+                ActorLocation location;
+                InitializeHarvestSpriteHutLocation(&location, entry_index);
+                SetLocation(location);
+                SetHarvestSpriteBehavior(this, 0, facing, 0);
+            }
+        } else {
+            i32 speed = x_speed_q16;
+            bool on_left = x < 360;
+            if ((on_left && speed <= 0) || (!on_left && speed >= 0))
+                SetHarvestSpriteBehavior(this, 1, on_left ? FACING_RIGHT : FACING_LEFT, 0x8000);
+        }
+        break;
+    }
+    }
+    if (refresh_behavior_animation != 0) {
+        u32 animation = GetHarvestSpriteBehaviorAnimation(this, current_behavior);
+        if (anim_id != animation)
+            SetAnim(animation);
+        refresh_behavior_animation = 0;
+    }
+    if (y_speed_q16 != 0)
+        y_q16 += y_speed_q16;
+    if (x_speed_q16 != 0)
+        x_q16 += x_speed_q16;
+    if (animation_countdown != 0)
+        --animation_countdown;
+    else
+        animation_countdown = animation_reload;
+    EntityVisualController * visual = unk_10.Get();
+    if (visual != nullptr)
+        visual->Update();
+}
 
 
 
