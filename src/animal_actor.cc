@@ -10,7 +10,11 @@
 #include "game_scene.hh"
 #include "game_scene_actions.hh"
 #include "random.hh"
-#include "animal_response.hh"
+
+extern "C" u32 CalculateAnimalResponseRadius(u32 value)
+{
+    return 48 + value * value * 432 / 62500;
+}
 
 static inline i32 AnimalActorDistance(i32 a, i32 b)
 {

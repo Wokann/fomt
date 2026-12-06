@@ -94,7 +94,6 @@ SECTIONS
         src/game_world.o(.text);
         src/game_world_interface.o(.text);
         src/entity.o(.text);
-        src/animal_response.o(.text);
         src/animal_actor.o(.text);
         src/player_actor.o(.text);
         src/entity_actor.o(.text);
