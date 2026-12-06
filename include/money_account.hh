@@ -17,6 +17,14 @@ inline void MoneyAccountHistory<Capacity>::Erase(MoneyAccountRecord * first, Mon
     count -= last - first;
 }
 
+static inline MoneyAccountRecord * FillActiveMoneyAccountRecords(
+    MoneyAccountRecord * destination, u32 remaining, MoneyAccountRecord const & value)
+{
+    for (; remaining != 0; --remaining, ++destination)
+        *destination = value;
+    return destination;
+}
+
 template <unsigned Capacity>
 inline void MoneyAccountHistory<Capacity>::Assign(u32 size, MoneyAccountRecord const & value)
 {
@@ -25,10 +33,22 @@ inline void MoneyAccountHistory<Capacity>::Assign(u32 size, MoneyAccountRecord c
         std::uninitialized_fill_n(End(), size - Size(), value);
         count = size;
     } else {
-        MoneyAccountRecord * last = Begin();
-        for (u32 remaining = size; remaining != 0; --remaining, ++last)
-            *last = value;
-        Erase(last, End());
+        MoneyAccountRecord * last = FillActiveMoneyAccountRecords(Begin(), size, value);
+        MoneyAccountRecord * old_end = &(*this)[static_cast<u32 const volatile &>(count)];
+        MoneyAccountRecord * limit = old_end;
+        MoneyAccountRecord * current = last;
+        u32 previous_count = count;
+    check_tail:
+        // Preserve the entry comparison until agbcp finishes its first CSE pass.
+        bool const range_empty = current == limit;
+        (void)range_empty;
+        if (current == limit)
+            goto finished;
+        current->~MoneyAccountRecord();
+        if (++current != limit)
+            goto check_tail;
+    finished:
+        count = previous_count - (old_end - last);
     }
 }
 
