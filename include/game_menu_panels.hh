@@ -44,6 +44,7 @@ enum GameMenuItemIconId {
 // displayed as a decimal number when it exceeds one.
 struct GameMenuItemIcon {
     GameMenuItemIcon() asm("InitializeMenuItemIcon");
+    GameMenuItemIcon(u8 const *, u16, u32) asm("InitializeMenuItemIconFromArchive");
     inline IndexedResourceTileUnit const * GetTiles() const;
     inline IndexedResourcePaletteBank const * GetPalette() const;
     u32 quantity;
@@ -180,8 +181,6 @@ void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel *, IndexedResourceTileUn
     IndexedResourcePaletteBank const *, u32 quantity);
 void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel *, u8 const * archive,
     u16 icon, u32 quantity);
-GameMenuItemIcon * InitializeMenuItemIconFromArchive(GameMenuItemIcon *,
-    u8 const * archive, u16 index, u32 quantity);
 GameMenuItemIcon * InitializeMenuItemIconFromData(GameMenuItemIcon *,
     IndexedResourceTileUnit const *, IndexedResourcePaletteBank const *, u32 quantity);
 void SetMenuItemIconQuantity(GameMenuItemIcon *, u32 quantity);
