@@ -24,14 +24,15 @@ u16 const gFishingBiteDelaySeconds[][4] = {
     { 0x000A, 0x000A, 0x000A, 0x000A },
 };
 
-i8 const gFishingCatchCategoryWeights[][5] = {
-    { 0x08, 0x00, 0x05, 0x54, 0x03 },
-    { 0x0A, 0x00, 0x0A, 0x50, 0x00 },
-    { 0x0A, 0x00, 0x0A, 0x50, 0x00 },
-    { 0x08, 0x00, 0x0F, 0x4A, 0x03 },
-    { 0x07, 0x0A, 0x14, 0x3C, 0x03 },
-    { 0x08, 0x00, 0x05, 0x54, 0x03 },
-    { 0x61, 0x00, 0x00, 0x00, 0x03 },
+i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY_COUNT] = {
+    // No catch, special item, junk, fish, king fish.
+    {  8,  0,  5, 84,  3 }, // Mountain lake
+    { 10,  0, 10, 80,  0 }, // Upstream
+    { 10,  0, 10, 80,  0 }, // Goddess pond
+    {  8,  0, 15, 74,  3 }, // Downstream
+    {  7, 10, 20, 60,  3 }, // Sea
+    {  8,  0,  5, 84,  3 }, // Lake mine entrance
+    { 97,  0,  0,  0,  3 }, // Hot spring
 };
 
 FishingCatchConfiguration const gFishingCatchConfigurations[] = {

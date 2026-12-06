@@ -3910,7 +3910,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x08104999`–`0x0810499B` | `src/fishing.o(.rodata)` | [对象内自然对齐] | `src/fishing.cc` | 已按完整对象载荷与baserom核对，不是单独LDS填充。 |
 | `0x0810499C`–`0x081049BB` | `src/fishing.o(.rodata)` | [gFishingCatchArticleIds] | `src/fishing.cc`<br>`include/fishing.hh` | 8项u32文章ID。 |
 | `0x081049BC`–`0x081049F3` | `src/fishing.o(.rodata)` | [gFishingBiteDelaySeconds] | `src/fishing.cc`<br>`include/fishing.hh` | 七区域×四时段u16咬钩延迟秒数。 |
-| `0x081049F4`–`0x08104A16` | `src/fishing.o(.rodata)` | [gFishingCatchCategoryWeights] | `src/fishing.cc`<br>`include/fishing.hh` | 七区域×五类别u8权重。 |
+| `0x081049F4`–`0x08104A16` | `src/fishing.o(.rodata)` | [gFishingCatchCategoryWeights] | `src/fishing.cc`<br>`include/fishing.hh` | 七个水域各有五个 i8 权重，依次为无钓获、特殊道具、杂物、普通鱼和鱼王。 |
 | `0x08104A17`–`0x08104A17` | `src/fishing.o(.rodata)` | [对象内自然对齐] | `src/fishing.cc` | 已按完整对象载荷与baserom核对，不是单独LDS填充。 |
 | `0x08104A18`–`0x08105177` | `src/fishing.o(.rodata)` | [gFishingCatchConfigurations] | `src/fishing.cc`<br>`include/fishing.hh` | 每项32字节，含尺寸上下限与四季／七区域的钓竿等级；尾部两字节为ABI结构对齐。 |
 | `0x08105178`–`0x08105181` | `src/fishing.o(.rodata)` | [既有正常库输出及对齐] | 源码表后保留的实际保存镜像API依赖 | 整个当前对象直接与baserom一致；不代表对象前后的缺失库输出已恢复。 |

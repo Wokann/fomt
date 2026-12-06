@@ -10,6 +10,15 @@ struct Location;
 struct GameTime;
 struct GameStateSaveImage;
 
+enum FishingCatchCategory {
+    FISHING_CATCH_NONE,
+    FISHING_CATCH_SPECIAL_ITEM,
+    FISHING_CATCH_JUNK,
+    FISHING_CATCH_FISH,
+    FISHING_CATCH_KING_FISH,
+    FISHING_CATCH_CATEGORY_COUNT,
+};
+
 struct FishingAttemptParameters {
     // Native assignments update the two halves of one word.
     u32 bite_delay_frames : 16;
@@ -54,7 +63,7 @@ EXTERN_C_END
 
 extern u32 const gFishingCatchArticleIds[];
 extern u16 const gFishingBiteDelaySeconds[][4];
-extern i8 const gFishingCatchCategoryWeights[][5];
+extern i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY_COUNT];
 extern FishingCatchConfiguration const gFishingCatchConfigurations[];
 
 
