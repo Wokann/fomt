@@ -113,6 +113,11 @@ inline u32 HardwareLinkBase::IsLinked() const
     return ((0 - value) | value) >> 31;
 }
 
+static inline u32 HardwareLinkedListIsEmpty(HardwareLinkedList const & list)
+{
+    return list.first == static_cast<HardwareLinkBase const *>(&list.sentinel);
+}
+
 inline HardwareLinkedList::HardwareLinkedList()
     : HardwareLinkBase(), first(&sentinel), sentinel()
 {
