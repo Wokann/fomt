@@ -290,1595 +290,415 @@ void DogActor::UpdateWhileSuspended(EntityUpdateContext const & context)
     AActorEntity::UpdateWhileSuspended(context);
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdateBehavior__8DogActor\n"
-    "UpdateBehavior__8DogActor:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0xfc\n"
-    "    adds r6, r0, #0\n"
-    "    ldr r0, [r6]\n"
-    "    str r0, [sp, #0xd8]\n"
-    "    ldr r1, [r6, #0x34]\n"
-    "    mov sl, r1\n"
-    "    mov r0, sl\n"
-    "    bl GetGrowthStage__C3Dog\n"
-    "    adds r5, r0, #0\n"
-    "    ldrh r2, [r6, #4]\n"
-    "    str r2, [sp, #0xdc]\n"
-    "    ldr r3, [sp, #0xd8]\n"
-    "    ldr r1, [r3]\n"
-    "    add r0, sp, #8\n"
-    "    ldr r3, [r1, #0x34]\n"
-    "    ldr r1, [sp, #0xd8]\n"
-    "    bl _call_via_r3\n"
-    "    ldr r1, [r6, #0x14]\n"
-    "    add r4, sp, #0x7c\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs r1, #0\n"
-    "    movs r0, #0\n"
-    "    mov r8, r4\n"
-    "    ldr r4, [sp, #0xdc]\n"
-    "    cmp r4, #8\n"
-    "    bgt .Ljp_080202AC\n"
-    "    movs r0, #1\n"
-    ".Ljp_080202AC:\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080202B6\n"
-    "    cmp r5, #1\n"
-    "    bne .Ljp_080202B6\n"
-    "    movs r1, #1\n"
-    ".Ljp_080202B6:\n"
-    "    adds r2, r1, #0\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_080202D0\n"
-    "    mov r7, r8\n"
-    "    movs r1, #4\n"
-    "    ldrsh r0, [r7, r1]\n"
-    "    add r1, sp, #0x7c\n"
-    "    movs r3, #0\n"
-    "    ldrsh r1, [r1, r3]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [sp, #0xe0]\n"
-    "    b .Ljp_080202D4\n"
-    ".Ljp_080202D0:\n"
-    "    movs r4, #0\n"
-    "    str r4, [sp, #0xe0]\n"
-    ".Ljp_080202D4:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_080202EA\n"
-    "    mov r7, r8\n"
-    "    movs r1, #6\n"
-    "    ldrsh r0, [r7, r1]\n"
-    "    movs r2, #2\n"
-    "    ldrsh r1, [r7, r2]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [sp, #0xe4]\n"
-    "    b .Ljp_080202EE\n"
-    ".Ljp_080202EA:\n"
-    "    movs r3, #0\n"
-    "    str r3, [sp, #0xe4]\n"
-    ".Ljp_080202EE:\n"
-    "    add r4, sp, #0x14\n"
-    "    movs r7, #0x21\n"
-    "    str r7, [sp, #0x14]\n"
-    "    movs r0, #0x21\n"
-    "    rsbs r0, r0, #0\n"
-    "    str r0, [r4, #4]\n"
-    "    str r0, [r4, #8]\n"
-    "    str r7, [r4, #0xc]\n"
-    "    add r1, sp, #0x28\n"
-    "    add r0, sp, #8\n"
-    "    ldm r0!, {r2, r3, r7}\n"
-    "    stm r1!, {r2, r3, r7}\n"
-    "    ldr r0, [sp, #0x7c]\n"
-    "    ldr r1, [sp, #0x80]\n"
-    "    str r0, [sp, #0x34]\n"
-    "    str r1, [sp, #0x38]\n"
-    "    movs r0, #0x20\n"
-    "    str r0, [r4, #0x28]\n"
-    "    ldr r1, [sp, #0xe0]\n"
-    "    str r1, [sp, #0x40]\n"
-    "    ldr r2, [sp, #0xe4]\n"
-    "    str r2, [sp, #0x44]\n"
-    "    ldr r3, [sp, #0xd8]\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r3, #0\n"
-    "    movs r1, #0\n"
-    "    bl _call_via_r2\n"
-    "    mov sb, r0\n"
-    "    ldr r7, [sp, #0xd8]\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0x4a\n"
-    "    bl _call_via_r2\n"
-    "    adds r7, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x40\n"
-    "    ldrb r1, [r0]\n"
-    "    str r0, [sp, #0xf8]\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_0802034C\n"
-    "    b .Ljp_08020482\n"
-    ".Ljp_0802034C:\n"
-    "    movs r1, #0\n"
-    "    ldrh r0, [r6, #0x24]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08020356\n"
-    "    movs r1, #1\n"
-    ".Ljp_08020356:\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_0802035C\n"
-    "    b .Ljp_08020482\n"
-    ".Ljp_0802035C:\n"
-    "    add r1, sp, #0xe8\n"
-    "    ldrb r2, [r1]\n"
-    "    ldr r1, [sp, #0xf8]\n"
-    "    strb r2, [r1]\n"
-    "    movs r2, #0x3c\n"
-    "    ldrsh r0, [r6, r2]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    str r0, [r6, #8]\n"
-    "    movs r3, #0x3e\n"
-    "    ldrsh r0, [r6, r3]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    str r0, [r6, #0xc]\n"
-    "    ldr r1, [r6, #0x14]\n"
-    "    add r4, sp, #0x84\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r4, #4]\n"
-    "    str r0, [sp, #0x7c]\n"
-    "    str r1, [sp, #0x80]\n"
-    "    mov r4, r8\n"
-    "    movs r0, #4\n"
-    "    ldrsh r5, [r4, r0]\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r4, r1]\n"
-    "    subs r5, r5, r0\n"
-    "    adds r5, #0x10\n"
-    "    mov ip, r5\n"
-    "    movs r2, #6\n"
-    "    ldrsh r4, [r4, r2]\n"
-    "    mov r3, r8\n"
-    "    movs r5, #2\n"
-    "    ldrsh r0, [r3, r5]\n"
-    "    subs r4, r4, r0\n"
-    "    adds r4, #0x10\n"
-    "    mov r8, r4\n"
-    "    add r1, sp, #0x48\n"
-    "    movs r0, #0x21\n"
-    "    str r0, [sp, #0x48]\n"
-    "    movs r2, #0x21\n"
-    "    rsbs r2, r2, #0\n"
-    "    str r2, [r1, #4]\n"
-    "    str r2, [r1, #8]\n"
-    "    str r0, [r1, #0xc]\n"
-    "    add r2, sp, #0x5c\n"
-    "    add r0, sp, #8\n"
-    "    ldm r0!, {r3, r4, r5}\n"
-    "    stm r2!, {r3, r4, r5}\n"
-    "    ldr r2, [sp, #0x7c]\n"
-    "    ldr r3, [sp, #0x80]\n"
-    "    str r2, [sp, #0x68]\n"
-    "    str r3, [sp, #0x6c]\n"
-    "    movs r0, #0x20\n"
-    "    str r0, [r1, #0x28]\n"
-    "    mov r2, ip\n"
-    "    str r2, [sp, #0x74]\n"
-    "    mov r3, r8\n"
-    "    str r3, [sp, #0x78]\n"
-    "    add r0, sp, #0x14\n"
-    "    movs r2, #0x34\n"
-    "    bl memcpy\n"
-    "    mov r4, sb\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08020404\n"
-    "    ldrh r0, [r4, #4]\n"
-    "    ldr r5, [sp, #0xdc]\n"
-    "    cmp r0, r5\n"
-    "    bne .Ljp_08020404\n"
-    "    ldr r1, [r4, #0x14]\n"
-    "    add r4, sp, #0x8c\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #0x14\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #1\n"
-    "    bl ClipAgainstBox__19ActorMovementBoundsRC3BoxUi\n"
-    ".Ljp_08020404:\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_08020428\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    ldr r1, [sp, #0xdc]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_08020428\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r4, sp, #0x94\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #0x14\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0\n"
-    "    bl ClipAgainstBox__19ActorMovementBoundsRC3BoxUi\n"
-    ".Ljp_08020428:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetBehavior__C8DogActor\n"
-    "    adds r1, r0, #0\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r2, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #0x20]\n"
-    "    cmp r0, #5\n"
-    "    beq .Ljp_08020448\n"
-    "    bl .Ljp_08020E34\n"
-    ".Ljp_08020448:\n"
-    "    ldr r3, [sp, #0xe8]\n"
-    "    cmp r3, #0\n"
-    "    bne .Ljp_08020466\n"
-    "    ldr r5, [sp, #0xd8]\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08020466\n"
-    "    bl .Ljp_08020E34\n"
-    ".Ljp_08020466:\n"
-    "    ldr r7, [sp, #0xe8]\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    ldr r1, [sp, #0xdc]\n"
-    "    cmp r0, r1\n"
-    "    beq .Ljp_08020474\n"
-    "    bl .Ljp_08020E34\n"
-    ".Ljp_08020474:\n"
-    "    ldrh r1, [r6, #0x22]\n"
-    "    ldrb r2, [r4]\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateCarriedAnimation__13DogBallEntityUiUi\n"
-    "    bl .Ljp_08020E34\n"
-    ".Ljp_08020482:\n"
-    "    mov r2, sb\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_080204A8\n"
-    "    ldrh r0, [r2, #4]\n"
-    "    ldr r3, [sp, #0xdc]\n"
-    "    cmp r0, r3\n"
-    "    bne .Ljp_080204A8\n"
-    "    ldr r1, [r2, #0x14]\n"
-    "    add r4, sp, #0x9c\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #0x14\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #1\n"
-    "    bl ClipAgainstBox__19ActorMovementBoundsRC3BoxUi\n"
-    ".Ljp_080204A8:\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_080204CC\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    ldr r4, [sp, #0xdc]\n"
-    "    cmp r0, r4\n"
-    "    bne .Ljp_080204CC\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r4, sp, #0xa4\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #0x14\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0\n"
-    "    bl ClipAgainstBox__19ActorMovementBoundsRC3BoxUi\n"
-    ".Ljp_080204CC:\n"
-    "    ldr r7, [sp, #0xf8]\n"
-    "    ldrb r0, [r7]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080204D6\n"
-    "    b .Ljp_0802062E\n"
-    ".Ljp_080204D6:\n"
-    "    cmp r5, #1\n"
-    "    beq .Ljp_080204DC\n"
-    "    b .Ljp_0802062E\n"
-    ".Ljp_080204DC:\n"
-    "    movs r1, #0xa\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    str r0, [sp, #0xec]\n"
-    "    movs r3, #0xe\n"
-    "    ldrsh r2, [r6, r3]\n"
-    "    str r2, [sp, #0xf0]\n"
-    "    ldr r4, [r6, #0x18]\n"
-    "    mov r8, r4\n"
-    "    ldr r7, [r6, #0x1c]\n"
-    "    adds r4, r0, #0\n"
-    "    adds r5, r2, #0\n"
-    "    cmp r7, #0\n"
-    "    ble .Ljp_08020528\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_08020508\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshDown__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x14]\n"
-    "    b .Ljp_0802050A\n"
-    ".Ljp_08020508:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_0802050A:\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08020528\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_0802051C\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshDown__19ActorMovementBounds\n"
-    ".Ljp_0802051C:\n"
-    "    add r1, sp, #0x24\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020528\n"
-    "    ldr r2, [sp, #0xe4]\n"
-    "    adds r5, r5, r2\n"
-    ".Ljp_08020528:\n"
-    "    cmp r7, #0\n"
-    "    bge .Ljp_08020560\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmn r1, r0\n"
-    "    bge .Ljp_0802053E\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshUp__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x18]\n"
-    "    b .Ljp_08020540\n"
-    ".Ljp_0802053E:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_08020540:\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08020560\n"
-    "    ldr r1, [sp, #0x3c]\n"
-    "    ldr r0, [sp, #0x18]\n"
-    "    cmn r0, r1\n"
-    "    bge .Ljp_08020552\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshUp__19ActorMovementBounds\n"
-    ".Ljp_08020552:\n"
-    "    movs r3, #0x25\n"
-    "    add r3, sp\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020560\n"
-    "    ldr r7, [sp, #0xe4]\n"
-    "    subs r5, r5, r7\n"
-    ".Ljp_08020560:\n"
-    "    mov r0, r8\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_0802059A\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmn r1, r0\n"
-    "    bge .Ljp_08020578\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshLeft__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x1c]\n"
-    "    b .Ljp_0802057A\n"
-    ".Ljp_08020578:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_0802057A:\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802059A\n"
-    "    ldr r1, [sp, #0x3c]\n"
-    "    ldr r0, [sp, #0x1c]\n"
-    "    cmn r0, r1\n"
-    "    bge .Ljp_0802058C\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshLeft__19ActorMovementBounds\n"
-    ".Ljp_0802058C:\n"
-    "    movs r1, #0x26\n"
-    "    add r1, sp\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802059A\n"
-    "    ldr r2, [sp, #0xe0]\n"
-    "    subs r4, r4, r2\n"
-    ".Ljp_0802059A:\n"
-    "    mov r3, r8\n"
-    "    cmp r3, #0\n"
-    "    ble .Ljp_080205D4\n"
-    "    ldr r1, [sp, #0x20]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_080205B2\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshRight__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x20]\n"
-    "    b .Ljp_080205B4\n"
-    ".Ljp_080205B2:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_080205B4:\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_080205D4\n"
-    "    ldr r1, [sp, #0x20]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_080205C6\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshRight__19ActorMovementBounds\n"
-    ".Ljp_080205C6:\n"
-    "    movs r7, #0x27\n"
-    "    add r7, sp\n"
-    "    ldrb r0, [r7]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080205D4\n"
-    "    ldr r0, [sp, #0xe0]\n"
-    "    adds r4, r4, r0\n"
-    ".Ljp_080205D4:\n"
-    "    ldr r1, [sp, #0xec]\n"
-    "    cmp r4, r1\n"
-    "    bne .Ljp_080205E0\n"
-    "    ldr r2, [sp, #0xf0]\n"
-    "    cmp r5, r2\n"
-    "    beq .Ljp_0802062E\n"
-    ".Ljp_080205E0:\n"
-    "    strh r4, [r6, #0x3c]\n"
-    "    strh r5, [r6, #0x3e]\n"
-    "    movs r0, #1\n"
-    "    ldr r3, [sp, #0xf8]\n"
-    "    strb r0, [r3]\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r2, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xc\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    mov r5, sl\n"
-    "    ldr r0, [r5, #0x20]\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_0802062E\n"
-    "    ldr r7, [sp, #0xe8]\n"
-    "    cmp r7, #0\n"
-    "    bne .Ljp_0802061A\n"
-    "    ldr r1, [sp, #0xd8]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802062E\n"
-    ".Ljp_0802061A:\n"
-    "    ldr r2, [sp, #0xe8]\n"
-    "    ldrh r0, [r2, #4]\n"
-    "    ldr r3, [sp, #0xdc]\n"
-    "    cmp r0, r3\n"
-    "    bne .Ljp_0802062E\n"
-    "    ldrh r1, [r6, #0x22]\n"
-    "    ldrb r2, [r4]\n"
-    "    ldr r0, [sp, #0xe8]\n"
-    "    bl UpdateCarriedAnimation__13DogBallEntityUiUi\n"
-    ".Ljp_0802062E:\n"
-    "    mov r4, sl\n"
-    "    ldr r0, [r4, #0x20]\n"
-    "    cmp r0, #6\n"
-    "    bls .Ljp_0802063A\n"
-    "    bl .Ljp_08020E34\n"
-    ".Ljp_0802063A:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljp_08020644 @ =.Ljp_08020648\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020644: .word .Ljp_08020648\n"
-    ".Ljp_08020648: @ jump table\n"
-    "    .word .Ljp_08020664 @ case 0\n"
-    "    .word .Ljp_080207E8 @ case 1\n"
-    "    .word .Ljp_080208CC @ case 2\n"
-    "    .word .Ljp_080209A8 @ case 3\n"
-    "    .word .Ljp_08020ACC @ case 4\n"
-    "    .word .Ljp_08020B78 @ case 5\n"
-    "    .word .Ljp_08020CA0 @ case 6\n"
-    ".Ljp_08020664:\n"
-    "    movs r5, #0x24\n"
-    "    add r5, sl\n"
-    "    mov sb, r5\n"
-    "    mov r7, sl\n"
-    "    ldrh r4, [r7, #0x24]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_080206FC\n"
-    "    ldr r5, [r6, #0x18]\n"
-    "    ldr r7, [r6, #0x1c]\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    cmp r5, #0\n"
-    "    bge .Ljp_08020696\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmn r1, r0\n"
-    "    bge .Ljp_0802068E\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshLeft__19ActorMovementBounds\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    ".Ljp_0802068E:\n"
-    "    movs r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    cmp r1, r0\n"
-    "    bgt .Ljp_080206EA\n"
-    ".Ljp_08020696:\n"
-    "    cmp r5, #0\n"
-    "    ble .Ljp_080206B2\n"
-    "    ldr r1, [sp, #0x20]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_080206AC\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshRight__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x20]\n"
-    "    b .Ljp_080206AE\n"
-    ".Ljp_080206AC:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_080206AE:\n"
-    "    cmp r0, #0xf\n"
-    "    ble .Ljp_080206EA\n"
-    ".Ljp_080206B2:\n"
-    "    cmp r7, #0\n"
-    "    bge .Ljp_080206CE\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmn r1, r0\n"
-    "    bge .Ljp_080206C6\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshUp__19ActorMovementBounds\n"
-    "    ldr r1, [sp, #0x18]\n"
-    ".Ljp_080206C6:\n"
-    "    movs r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    cmp r1, r0\n"
-    "    bgt .Ljp_080206EA\n"
-    ".Ljp_080206CE:\n"
-    "    cmp r7, #0\n"
-    "    ble .Ljp_080206EE\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_080206E4\n"
-    "    add r0, sp, #0x14\n"
-    "    bl RefreshDown__19ActorMovementBounds\n"
-    "    ldr r0, [sp, #0x14]\n"
-    "    b .Ljp_080206E6\n"
-    ".Ljp_080206E4:\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_080206E6:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_080206EE\n"
-    ".Ljp_080206EA:\n"
-    "    movs r1, #1\n"
-    "    mov r8, r1\n"
-    ".Ljp_080206EE:\n"
-    "    mov r2, r8\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_080206F8\n"
-    "    movs r4, #0\n"
-    "    b .Ljp_080207DC\n"
-    ".Ljp_080206F8:\n"
-    "    subs r4, #1\n"
-    "    b .Ljp_080207DC\n"
-    ".Ljp_080206FC:\n"
-    "    ldr r3, [sp, #0xf8]\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_080207DC\n"
-    "    adds r0, r6, #0\n"
-    "    bl IsAnimationComplete__C12AActorEntity\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080207DC\n"
-    "    mov r0, sl\n"
-    "    bl GetGrowthStage__C3Dog\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljp_0802075C\n"
-    "    ldr r4, [sp, #0xd8]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x2d\n"
-    "    bl _call_via_r2\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802075C\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    ldr r5, [sp, #0xdc]\n"
-    "    cmp r0, r5\n"
-    "    bne .Ljp_0802075C\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xa9\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    "    ldr r2, .Ljp_08020754 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xac\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    ldr r2, .Ljp_08020758 @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    mov r0, sl\n"
-    "    bl SetAttackState__3DogPC14DogAttackState\n"
-    "    b .Ljp_08020D6A\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020754: .word 0xFFFF0000\n"
-    ".Ljp_08020758: .word 0xFF00FFFF\n"
-    ".Ljp_0802075C:\n"
-    "    ldr r7, [sp, #0xd8]\n"
-    "    ldr r0, [r7]\n"
-    "    movs r1, #0xa2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    ldrb r0, [r0, #0xa]\n"
-    "    lsls r0, r0, #0x1b\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    movs r4, #0\n"
-    "    subs r0, #6\n"
-    "    cmp r0, #0xe\n"
-    "    bls .Ljp_0802077E\n"
-    "    movs r4, #1\n"
-    ".Ljp_0802077E:\n"
-    "    mov r0, sl\n"
-    "    bl GetGrowthStage__C3Dog\n"
-    "    movs r1, #0x68\n"
-    "    muls r4, r1, r4\n"
-    "    movs r1, #0x34\n"
-    "    muls r0, r1, r0\n"
-    "    ldr r1, .Ljp_080207E4 @ =gDogBehaviorTimings\n"
-    "    adds r0, r0, r1\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0xd\n"
-    "    bl SelectActorBehaviorTimingIndex\n"
-    "    adds r7, r0, #0\n"
-    "    lsls r0, r7, #2\n"
-    "    adds r4, r4, r0\n"
-    "    movs r5, #0x3c\n"
-    "    ldrb r0, [r4, #2]\n"
-    "    muls r0, r5, r0\n"
-    "    bl RandomBelow\n"
-    "    ldrb r1, [r4, #1]\n"
-    "    muls r1, r5, r1\n"
-    "    adds r4, r1, r0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r5, [r0]\n"
-    "    movs r0, #4\n"
-    "    bl RandomBelow\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_080207CE\n"
-    "    cmp r1, #3\n"
-    "    beq .Ljp_080207CE\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetRelativeFacing\n"
-    "    adds r5, r0, #0\n"
-    ".Ljp_080207CE:\n"
-    "    mov r2, sb\n"
-    "    strb r7, [r2, #2]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r7, #0\n"
-    "    adds r2, r5, #0\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    ".Ljp_080207DC:\n"
-    "    mov r3, sb\n"
-    "    strh r4, [r3]\n"
-    "    b .Ljp_08020E34\n"
-    "    .align 2, 0\n"
-    ".Ljp_080207E4: .word gDogBehaviorTimings\n"
-    ".Ljp_080207E8:\n"
-    "    mov r4, sl\n"
-    "    adds r4, #0x24\n"
-    "    mov r7, sl\n"
-    "    ldrh r5, [r7, #0x24]\n"
-    "    cmp r5, #0\n"
-    "    beq .Ljp_080207F6\n"
-    "    subs r5, #1\n"
-    ".Ljp_080207F6:\n"
-    "    ldrh r2, [r4, #2]\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_080207FE\n"
-    "    subs r2, #1\n"
-    ".Ljp_080207FE:\n"
-    "    ldr r1, [sp, #0xf8]\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802080E\n"
-    "    mov r3, sl\n"
-    "    strh r5, [r3, #0x24]\n"
-    "    strh r2, [r4, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_0802080E:\n"
-    "    cmp r5, #0\n"
-    "    beq .Ljp_080208AE\n"
-    "    mov r7, sb\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_080208AE\n"
-    "    ldrh r0, [r7, #4]\n"
-    "    ldr r1, [sp, #0xdc]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_080208AE\n"
-    "    movs r7, #0xa\n"
-    "    ldrsh r3, [r6, r7]\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r1, [r6, r0]\n"
-    "    mov r7, sb\n"
-    "    movs r0, #0xa\n"
-    "    ldrsh r7, [r7, r0]\n"
-    "    mov r8, r7\n"
-    "    mov r7, sb\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r7, [r7, r0]\n"
-    "    mov sb, r7\n"
-    "    mov r7, r8\n"
-    "    subs r0, r7, r3\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020842\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020842:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020854\n"
-    "    mov r7, sb\n"
-    "    subs r0, r7, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020850\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020850:\n"
-    "    cmp r0, #0xf\n"
-    "    ble .Ljp_080208AE\n"
-    ".Ljp_08020854:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020878\n"
-    "    movs r7, #4\n"
-    "    ldrsh r0, [r4, r7]\n"
-    "    subs r0, r0, r3\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020864\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020864:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_080208A8\n"
-    "    movs r7, #6\n"
-    "    ldrsh r0, [r4, r7]\n"
-    "    subs r0, r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020874\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020874:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_080208A8\n"
-    ".Ljp_08020878:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    add r2, sp, #0x14\n"
-    "    str r2, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    adds r0, r3, #0\n"
-    "    mov r2, r8\n"
-    "    mov r3, sb\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r2, r0, #1\n"
-    "    mov r3, r8\n"
-    "    strh r3, [r4, #4]\n"
-    "    mov r7, sb\n"
-    "    strh r7, [r4, #6]\n"
-    ".Ljp_080208A8:\n"
-    "    strh r5, [r4]\n"
-    "    strh r2, [r4, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_080208AE:\n"
-    "    ldr r2, .Ljp_080208C4 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xb0\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_080208C8 @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_08020D64\n"
-    "    .align 2, 0\n"
-    ".Ljp_080208C4: .word 0xFFFF0000\n"
-    ".Ljp_080208C8: .word 0xFF00FFFF\n"
-    ".Ljp_080208CC:\n"
-    "    mov r7, sl\n"
-    "    adds r7, #0x24\n"
-    "    mov r0, sl\n"
-    "    ldrh r0, [r0, #0x24]\n"
-    "    mov r8, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080208E0\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    add r8, r1\n"
-    ".Ljp_080208E0:\n"
-    "    mov r2, sl\n"
-    "    ldr r1, [r2, #0x24]\n"
-    "    lsls r0, r1, #9\n"
-    "    lsrs r5, r0, #0x19\n"
-    "    cmp r5, #0\n"
-    "    beq .Ljp_080208EE\n"
-    "    subs r5, #1\n"
-    ".Ljp_080208EE:\n"
-    "    ldrb r4, [r7, #3]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_080208F6\n"
-    "    subs r4, #1\n"
-    ".Ljp_080208F6:\n"
-    "    ldr r3, [sp, #0xf8]\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020906\n"
-    "    mov r1, r8\n"
-    "    mov r0, sl\n"
-    "    strh r1, [r0, #0x24]\n"
-    "    b .Ljp_08020970\n"
-    ".Ljp_08020906:\n"
-    "    mov r2, r8\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020984\n"
-    "    lsls r0, r1, #8\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020924\n"
-    "    ldr r3, [sp, #0xd8]\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r3, #0\n"
-    "    movs r1, #0x2d\n"
-    "    bl _call_via_r2\n"
-    "    adds r3, r0, #0\n"
-    "    b .Ljp_08020926\n"
-    ".Ljp_08020924:\n"
-    "    mov r3, sb\n"
-    ".Ljp_08020926:\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08020984\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    ldr r1, [sp, #0xdc]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_08020984\n"
-    "    cmp r4, #0\n"
-    "    bne .Ljp_0802096C\n"
-    "    movs r2, #0xa\n"
-    "    ldrsh r0, [r6, r2]\n"
-    "    movs r4, #0xe\n"
-    "    ldrsh r1, [r6, r4]\n"
-    "    movs r4, #0xa\n"
-    "    ldrsh r2, [r3, r4]\n"
-    "    movs r4, #0xe\n"
-    "    ldrsh r3, [r3, r4]\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r4, [r4]\n"
-    "    mov sb, r4\n"
-    "    add r4, sp, #0x14\n"
-    "    str r4, [sp]\n"
-    "    mov r4, sb\n"
-    "    str r4, [sp, #4]\n"
-    "    bl SelectRetreatFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r4, r0, #1\n"
-    ".Ljp_0802096C:\n"
-    "    mov r0, r8\n"
-    "    strh r0, [r7]\n"
-    ".Ljp_08020970:\n"
-    "    movs r0, #0x7f\n"
-    "    ands r5, r0\n"
-    "    ldrb r1, [r7, #2]\n"
-    "    movs r0, #0x80\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r5\n"
-    "    strb r0, [r7, #2]\n"
-    "    strb r4, [r7, #3]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020984:\n"
-    "    adds r0, r6, #0\n"
-    "    bl StopActorSpriteEffect\n"
-    "    ldr r2, .Ljp_080209A0 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xb4\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_080209A4 @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_08020D64\n"
-    "    .align 2, 0\n"
-    ".Ljp_080209A0: .word 0xFFFF0000\n"
-    ".Ljp_080209A4: .word 0xFF00FFFF\n"
-    ".Ljp_080209A8:\n"
-    "    mov r5, sl\n"
-    "    adds r5, #0x24\n"
-    "    mov r1, sl\n"
-    "    ldrh r7, [r1, #0x24]\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_080209B6\n"
-    "    subs r7, #1\n"
-    ".Ljp_080209B6:\n"
-    "    ldrh r4, [r5, #2]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_080209BE\n"
-    "    subs r4, #1\n"
-    ".Ljp_080209BE:\n"
-    "    ldr r2, [sp, #0xf8]\n"
-    "    ldrb r0, [r2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080209CE\n"
-    "    mov r3, sl\n"
-    "    strh r7, [r3, #0x24]\n"
-    "    strh r4, [r5, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_080209CE:\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_08020AAE\n"
-    "    ldr r1, [sp, #0xd8]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020A9C\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    ldr r2, [sp, #0xdc]\n"
-    "    cmp r0, r2\n"
-    "    bne .Ljp_08020A9C\n"
-    "    movs r3, #0xa\n"
-    "    ldrsh r2, [r6, r3]\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r1, [r6, r0]\n"
-    "    ldr r3, [sp, #0xe8]\n"
-    "    movs r0, #0xa\n"
-    "    ldrsh r3, [r3, r0]\n"
-    "    mov sb, r3\n"
-    "    ldr r3, [sp, #0xe8]\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r3, [r3, r0]\n"
-    "    mov r8, r3\n"
-    "    mov r3, sb\n"
-    "    subs r0, r3, r2\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020A10\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020A10:\n"
-    "    cmp r0, #7\n"
-    "    bgt .Ljp_08020A22\n"
-    "    mov r3, r8\n"
-    "    subs r0, r3, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020A1E\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020A1E:\n"
-    "    cmp r0, #7\n"
-    "    ble .Ljp_08020A78\n"
-    ".Ljp_08020A22:\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08020A46\n"
-    "    movs r3, #4\n"
-    "    ldrsh r0, [r5, r3]\n"
-    "    subs r0, r0, r2\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020A32\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020A32:\n"
-    "    cmp r0, #7\n"
-    "    bgt .Ljp_08020AA0\n"
-    "    movs r3, #6\n"
-    "    ldrsh r0, [r5, r3]\n"
-    "    subs r0, r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020A42\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020A42:\n"
-    "    cmp r0, #7\n"
-    "    bgt .Ljp_08020AA0\n"
-    ".Ljp_08020A46:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    add r4, sp, #0x14\n"
-    "    str r4, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    adds r0, r2, #0\n"
-    "    mov r2, sb\n"
-    "    mov r3, r8\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r4, r0, #1\n"
-    "    mov r0, sb\n"
-    "    strh r0, [r5, #4]\n"
-    "    mov r1, r8\n"
-    "    strh r1, [r5, #6]\n"
-    "    b .Ljp_08020AA0\n"
-    ".Ljp_08020A78:\n"
-    "    movs r0, #0x78\n"
-    "    bl RandomBelow\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    ldr r3, .Ljp_08020A98 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xb8\n"
-    "    ldr r2, [r1]\n"
-    "    ands r2, r3\n"
-    "    orrs r2, r0\n"
-    "    str r2, [r1]\n"
-    "    mov r0, sl\n"
-    "    bl SetBallPickupState__3DogPC18DogBallPickupState\n"
-    "    b .Ljp_08020D6A\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020A98: .word 0xFFFF0000\n"
-    ".Ljp_08020A9C:\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08020AA6\n"
-    ".Ljp_08020AA0:\n"
-    "    strh r7, [r5]\n"
-    "    strh r4, [r5, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020AA6:\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xaa\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    ".Ljp_08020AAE:\n"
-    "    ldr r2, .Ljp_08020AC4 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xbc\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_08020AC8 @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_08020D64\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020AC4: .word 0xFFFF0000\n"
-    ".Ljp_08020AC8: .word 0xFF00FFFF\n"
-    ".Ljp_08020ACC:\n"
-    "    ldr r2, [sp, #0xd8]\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    ldr r0, [sp, #0xd8]\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    mov r3, sl\n"
-    "    ldrh r1, [r3, #0x24]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08020AE6\n"
-    "    subs r1, #1\n"
-    ".Ljp_08020AE6:\n"
-    "    ldr r4, [sp, #0xe8]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08020B54\n"
-    "    ldrh r0, [r4, #4]\n"
-    "    ldr r5, [sp, #0xdc]\n"
-    "    cmp r0, r5\n"
-    "    bne .Ljp_08020B54\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_08020B4E\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xa9\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    "    mov r0, sl\n"
-    "    bl GetAffection__C6Animal\n"
-    "    adds r1, r0, #0\n"
-    "    lsls r0, r1, #4\n"
-    "    subs r0, r0, r1\n"
-    "    lsls r0, r0, #6\n"
-    "    movs r1, #0xfb\n"
-    "    bl __udivsi3\n"
-    "    movs r7, #0xf0\n"
-    "    lsls r7, r7, #1\n"
-    "    adds r0, r0, r7\n"
-    "    lsls r0, r0, #0x10\n"
-    "    add r1, sp, #0xc0\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r6, #0x34]\n"
-    "    bl SetBallReturnState__3DogPC21AnimalApproachPayload\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetBehavior__C8DogActor\n"
-    "    adds r1, r0, #0\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r2, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    ldr r1, [r6, #8]\n"
-    "    ldr r2, [r6, #0xc]\n"
-    "    ldrh r3, [r6, #0x22]\n"
-    "    ldrb r0, [r4]\n"
-    "    str r0, [sp]\n"
-    "    ldr r0, [sp, #0xe8]\n"
-    "    bl SetCarriedPosition__13DogBallEntityiiUiUi\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020B4E:\n"
-    "    mov r0, sl\n"
-    "    strh r1, [r0, #0x24]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020B54:\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xaa\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    "    ldr r2, .Ljp_08020B70 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xc8\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_08020B74 @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_08020D64\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020B70: .word 0xFFFF0000\n"
-    ".Ljp_08020B74: .word 0xFF00FFFF\n"
-    ".Ljp_08020B78:\n"
-    "    mov r5, sl\n"
-    "    adds r5, #0x24\n"
-    "    ldr r1, [sp, #0xd8]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    str r0, [sp, #0xe8]\n"
-    "    mov r2, sl\n"
-    "    ldrh r7, [r2, #0x24]\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_08020B96\n"
-    "    subs r7, #1\n"
-    ".Ljp_08020B96:\n"
-    "    ldrh r2, [r5, #2]\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020B9E\n"
-    "    subs r2, #1\n"
-    ".Ljp_08020B9E:\n"
-    "    ldr r3, [sp, #0xf8]\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020BAE\n"
-    "    mov r4, sl\n"
-    "    strh r7, [r4, #0x24]\n"
-    "    strh r2, [r5, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020BAE:\n"
-    "    ldr r0, [sp, #0xe8]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020C6C\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    ldr r1, [sp, #0xdc]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_08020C6C\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_08020C7E\n"
-    "    mov r3, sb\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08020C7E\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_08020C7E\n"
-    "    movs r4, #0xa\n"
-    "    ldrsh r3, [r6, r4]\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r1, [r6, r0]\n"
-    "    mov r4, sb\n"
-    "    movs r0, #0xa\n"
-    "    ldrsh r4, [r4, r0]\n"
-    "    str r4, [sp, #0xf4]\n"
-    "    mov r4, sb\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r4, [r4, r0]\n"
-    "    mov r8, r4\n"
-    "    ldr r4, [sp, #0xf4]\n"
-    "    subs r0, r4, r3\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020BEE\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020BEE:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020C00\n"
-    "    mov r4, r8\n"
-    "    subs r0, r4, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020BFC\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020BFC:\n"
-    "    cmp r0, #0xf\n"
-    "    ble .Ljp_08020C62\n"
-    ".Ljp_08020C00:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020C24\n"
-    "    movs r4, #4\n"
-    "    ldrsh r0, [r5, r4]\n"
-    "    subs r0, r0, r3\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020C10\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020C10:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020C70\n"
-    "    movs r4, #6\n"
-    "    ldrsh r0, [r5, r4]\n"
-    "    subs r0, r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020C20\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020C20:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020C70\n"
-    ".Ljp_08020C24:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r0, [r4]\n"
-    "    add r2, sp, #0x14\n"
-    "    str r2, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    adds r0, r3, #0\n"
-    "    ldr r2, [sp, #0xf4]\n"
-    "    mov r3, r8\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    ldrh r1, [r6, #0x22]\n"
-    "    ldrb r2, [r4]\n"
-    "    ldr r0, [sp, #0xe8]\n"
-    "    bl UpdateCarriedAnimation__13DogBallEntityUiUi\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r2, r0, #1\n"
-    "    add r3, sp, #0xf4\n"
-    "    ldrh r3, [r3]\n"
-    "    strh r3, [r5, #4]\n"
-    "    mov r4, r8\n"
-    "    strh r4, [r5, #6]\n"
-    "    b .Ljp_08020C70\n"
-    ".Ljp_08020C62:\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xa9\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    "    b .Ljp_08020C7E\n"
-    ".Ljp_08020C6C:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020C76\n"
-    ".Ljp_08020C70:\n"
-    "    strh r7, [r5]\n"
-    "    strh r2, [r5, #2]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020C76:\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xaa\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    ".Ljp_08020C7E:\n"
-    "    adds r0, r6, #0\n"
-    "    bl DropBall__8DogActor\n"
-    "    ldr r2, .Ljp_08020C98 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xcc\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_08020C9C @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_08020D64\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020C98: .word 0xFFFF0000\n"
-    ".Ljp_08020C9C: .word 0xFF00FFFF\n"
-    ".Ljp_08020CA0:\n"
-    "    movs r5, #0x24\n"
-    "    add r5, sl\n"
-    "    mov r8, r5\n"
-    "    mov sb, r8\n"
-    "    mov r7, sl\n"
-    "    ldrh r4, [r7, #0x24]\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08020CB2\n"
-    "    subs r4, #1\n"
-    ".Ljp_08020CB2:\n"
-    "    ldr r1, [sp, #0xf8]\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020CC0\n"
-    "    mov r2, sl\n"
-    "    strh r4, [r2, #0x24]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020CC0:\n"
-    "    ldr r3, [sp, #0xd8]\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r3, #0\n"
-    "    movs r1, #0x2d\n"
-    "    bl _call_via_r2\n"
-    "    adds r5, r0, #0\n"
-    "    cmp r5, #0\n"
-    "    bne .Ljp_08020CD6\n"
-    "    b .Ljp_08020E08\n"
-    ".Ljp_08020CD6:\n"
-    "    ldrh r0, [r5, #4]\n"
-    "    ldr r7, [sp, #0xdc]\n"
-    "    cmp r0, r7\n"
-    "    beq .Ljp_08020CE0\n"
-    "    b .Ljp_08020E08\n"
-    ".Ljp_08020CE0:\n"
-    "    movs r1, #0xa\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    mov ip, r0\n"
-    "    movs r2, #0xe\n"
-    "    ldrsh r1, [r6, r2]\n"
-    "    movs r3, #0xa\n"
-    "    ldrsh r2, [r5, r3]\n"
-    "    movs r7, #0xe\n"
-    "    ldrsh r3, [r5, r7]\n"
-    "    mov r7, r8\n"
-    "    ldrb r0, [r7, #2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020D9C\n"
-    "    cmp r4, #0\n"
-    "    bne .Ljp_08020D96\n"
-    "    mov r4, ip\n"
-    "    subs r0, r2, r4\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020D08\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020D08:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020D34\n"
-    "    subs r1, r3, r1\n"
-    "    cmp r1, #0\n"
-    "    bge .Ljp_08020D14\n"
-    "    rsbs r1, r1, #0\n"
-    ".Ljp_08020D14:\n"
-    "    cmp r1, #0xf\n"
-    "    bgt .Ljp_08020D34\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    ldr r1, [r0, #0x44]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020D34\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    ".Ljp_08020D34:\n"
-    "    movs r0, #0xfb\n"
-    "    bl RandomBelow\n"
-    "    adds r4, r0, #0\n"
-    "    mov r0, sl\n"
-    "    bl GetAdequacy__C3Pet\n"
-    "    movs r1, #0xfb\n"
-    "    subs r1, r1, r0\n"
-    "    cmp r4, r1\n"
-    "    bhs .Ljp_08020D88\n"
-    "    movs r0, #0xb4\n"
-    "    bl RandomBelow\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    ldr r3, .Ljp_08020D80 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xd0\n"
-    "    ldr r2, [r1]\n"
-    "    ands r2, r3\n"
-    "    orrs r2, r0\n"
-    "    ldr r0, .Ljp_08020D84 @ =0xFF00FFFF\n"
-    "    ands r2, r0\n"
-    "    str r2, [r1]\n"
-    ".Ljp_08020D64:\n"
-    "    mov r0, sl\n"
-    "    bl SetMovementState__3DogPC16DogMovementState\n"
-    ".Ljp_08020D6A:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetBehavior__C8DogActor\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    b .Ljp_08020E34\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020D80: .word 0xFFFF0000\n"
-    ".Ljp_08020D84: .word 0xFF00FFFF\n"
-    ".Ljp_08020D88:\n"
-    "    movs r0, #0\n"
-    "    mov r5, sb\n"
-    "    strb r0, [r5, #2]\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r4, r0, #1\n"
-    ".Ljp_08020D96:\n"
-    "    mov r7, sb\n"
-    "    strh r4, [r7]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020D9C:\n"
-    "    mov r5, ip\n"
-    "    subs r0, r2, r5\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020DA6\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020DA6:\n"
-    "    cmp r0, #0xf\n"
-    "    bgt .Ljp_08020DB6\n"
-    "    subs r0, r3, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_08020DB2\n"
-    "    rsbs r0, r0, #0\n"
-    ".Ljp_08020DB2:\n"
-    "    cmp r0, #0xf\n"
-    "    ble .Ljp_08020DE4\n"
-    ".Ljp_08020DB6:\n"
-    "    cmp r4, #0\n"
-    "    bne .Ljp_08020DDE\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    add r7, sp, #0x14\n"
-    "    str r7, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    mov r0, ip\n"
-    "    bl SelectApproachFacing\n"
-    "    adds r2, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    movs r0, #0x1e\n"
-    "    bl RandomBelow\n"
-    "    adds r4, r0, #1\n"
-    ".Ljp_08020DDE:\n"
-    "    mov r0, sb\n"
-    "    strh r4, [r0]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020DE4:\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xd2\n"
-    "    bl RequestSound__11AnimalActorUi\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0xb\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    "    movs r0, #1\n"
-    "    mov r1, sb\n"
-    "    strb r0, [r1, #2]\n"
-    "    movs r0, #0x24\n"
-    "    mov r2, sl\n"
-    "    strh r0, [r2, #0x24]\n"
-    "    b .Ljp_08020E34\n"
-    ".Ljp_08020E08:\n"
-    "    ldr r2, .Ljp_08020E98 @ =0xFFFF0000\n"
-    "    add r1, sp, #0xd4\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0xb4\n"
-    "    orrs r0, r2\n"
-    "    ldr r2, .Ljp_08020E9C @ =0xFF00FFFF\n"
-    "    ands r0, r2\n"
-    "    str r0, [r1]\n"
-    "    mov r0, sl\n"
-    "    bl SetMovementState__3DogPC16DogMovementState\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetBehavior__C8DogActor\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetBehavior__8DogActorUiUi\n"
-    ".Ljp_08020E34:\n"
-    "    ldr r0, [r6, #0x18]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08020E40\n"
-    "    ldr r0, [r6, #0x1c]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020E6A\n"
-    ".Ljp_08020E40:\n"
-    "    ldr r3, [sp, #0xdc]\n"
-    "    cmp r3, #2\n"
-    "    beq .Ljp_08020E58\n"
-    "    ldr r4, [sp, #0xd8]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    adds r0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    ldr r5, [sp, #0xdc]\n"
-    "    cmp r5, r0\n"
-    "    bne .Ljp_08020E6A\n"
-    ".Ljp_08020E58:\n"
-    "    ldr r7, [sp, #0xf8]\n"
-    "    ldrb r0, [r7]\n"
-    "    add r1, sp, #0x14\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08020E64\n"
-    "    movs r1, #0\n"
-    ".Ljp_08020E64:\n"
-    "    adds r0, r6, #0\n"
-    "    bl ApplyMovement__12AActorEntityP19ActorMovementBounds\n"
-    ".Ljp_08020E6A:\n"
-    "    mov r1, sl\n"
-    "    ldr r0, [r1, #0x20]\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_08020E88\n"
-    "    ldr r2, [sp, #0xe8]\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08020E88\n"
-    "    ldrh r0, [r2, #4]\n"
-    "    ldr r3, [sp, #0xdc]\n"
-    "    cmp r0, r3\n"
-    "    bne .Ljp_08020E88\n"
-    "    ldr r0, [r6, #8]\n"
-    "    str r0, [r2, #8]\n"
-    "    ldr r0, [r6, #0xc]\n"
-    "    str r0, [r2, #0xc]\n"
-    ".Ljp_08020E88:\n"
-    "    add sp, #0xfc\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08020E98: .word 0xFFFF0000\n"
-    ".Ljp_08020E9C: .word 0xFF00FFFF\n"
-    "\n"
-);
+static inline bool IsOutdoorAnimalMap(i32 map)
+{
+    return map < MAP_HORSE_STABLE;
+}
+
+void DogActor::UpdateBehavior()
+{
+    GameObject & world = *GetGameWorld(*this);
+    Dog * saved = dog;
+    Dog::GrowthStage growth = saved->GetGrowthStage();
+    u32 map = GetMap();
+    MapTerrainView terrain = world.GetMapTerrain(map);
+    Box box = GetBox();
+    bool can_jump = IsOutdoorAnimalMap(map) && growth == Dog::STAGE_1;
+    i32 x_probe = can_jump ? box.x2 - box.x1 + 16 : 0;
+    i32 y_probe = can_jump ? box.y2 - box.y1 + 16 : 0;
+    ActorMovementBounds bounds(terrain, box, 32, x_probe, y_probe);
+    AEntity * player = world.GetEntity(ENTITY_PLAYER);
+    AEntity * basket = world.GetEntity(ENTITY_BASKET);
+    DogBallEntity * ball = nullptr;
+    if (jump_in_progress && IsAnimationCountdownZero()) {
+        jump_in_progress = false;
+        x_q16 = jump_target_x * 65536;
+        y_q16 = jump_target_y * 65536;
+        box = GetBox();
+        i32 landing_x_probe = box.x2 - box.x1 + 16;
+        i32 landing_y_probe = box.y2 - box.y1 + 16;
+        bounds = ActorMovementBounds(terrain, box, 32, landing_x_probe, landing_y_probe);
+        if (player != nullptr && player->GetMap() == map)
+            bounds.ClipAgainstBox(player->GetBox(), 1);
+        if (basket != nullptr && basket->GetMap() == map)
+            bounds.ClipAgainstBox(basket->GetBox(), 0);
+        SetBehavior(GetBehavior(), facing);
+        if (saved->state == Dog::STATE_RETURN_BALL) {
+            if (ball != nullptr || (ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL))) != nullptr) {
+                if (ball->GetMap() == map)
+                    ball->UpdateCarriedAnimation(anim_id, facing);
+            }
+        }
+    } else {
+        if (player != nullptr && player->GetMap() == map)
+            bounds.ClipAgainstBox(player->GetBox(), 1);
+        if (basket != nullptr && basket->GetMap() == map)
+            bounds.ClipAgainstBox(basket->GetBox(), 0);
+        if (!jump_in_progress && growth == Dog::STAGE_1) {
+            i32 x = GetQ16X() >> 16;
+            i32 y = GetQ16Y() >> 16;
+            i32 dx = x_speed_q16;
+            i32 dy = y_speed_q16;
+            i32 next_x = x;
+            i32 next_y = y;
+            if (dy > 0 && bounds.GetDown() == 0 && bounds.GetDownProbeFlag())
+                next_y += y_probe;
+            if (dy < 0 && bounds.GetUp() == 0 && bounds.GetUpProbeFlag())
+                next_y -= y_probe;
+            if (dx < 0 && bounds.GetLeft() == 0 && bounds.GetLeftProbeFlag())
+                next_x -= x_probe;
+            if (dx > 0 && bounds.GetRight() == 0 && bounds.GetRightProbeFlag())
+                next_x += x_probe;
+            if (next_x != x || next_y != y) {
+                jump_target_x = next_x;
+                jump_target_y = next_y;
+                jump_in_progress = true;
+                SetBehavior(12, facing);
+                if (saved->state == Dog::STATE_RETURN_BALL) {
+                    if (ball != nullptr || (ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL))) != nullptr) {
+                        if (ball->GetMap() == map)
+                            ball->UpdateCarriedAnimation(anim_id, facing);
+                    }
+                }
+            }
+        }
+        switch (saved->state) {
+        case Dog::STATE_MOVEMENT: {
+            DogMovementState & movement = saved->state_data.movement;
+            u32 remaining = movement.frames_remaining;
+            if (remaining != 0) {
+                i32 dx = x_speed_q16;
+                i32 dy = y_speed_q16;
+                bool blocked = (dx < 0 && bounds.GetLeft() > -16)
+                    || (dx > 0 && bounds.GetRight() < 16)
+                    || (dy < 0 && bounds.GetUp() > -16)
+                    || (dy > 0 && bounds.GetDown() < 16);
+                if (blocked)
+                    remaining = 0;
+                else
+                    --remaining;
+            } else if (!jump_in_progress && IsAnimationComplete()) {
+                AnimalActor * visitor;
+                if (saved->GetGrowthStage() == Dog::STAGE_1
+                    && (visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_FRISBEE))) != nullptr
+                    && visitor->GetMap() == map) {
+                    RequestSound(AUDIO_SFX_DOG_BARK);
+                    DogAttackState command;
+                    command.retarget_frames = 0;
+                    command.attack_animation_active = 0;
+                    saved->SetAttackState(&command);
+                    SetBehavior(GetBehavior(), facing);
+                    break;
+                }
+                u32 hour = world.GetClock()->calendar.time.clock_hour;
+                u32 night = hour - 6 > 14;
+                u32 stage = saved->GetGrowthStage();
+                ActorBehaviorTiming const * table = gDogBehaviorTimings[night][stage];
+                u32 behavior = SelectActorBehaviorTimingIndex(table, 13);
+                ActorBehaviorTiming const & timing = table[behavior];
+                remaining = SelectAnimalBehaviorDuration(timing, 60);
+                u32 direction = facing;
+                u32 relative = RandomBelow(4);
+                if (relative != 0 && relative != 3)
+                    direction = GetRelativeFacing(direction, relative);
+                movement.behavior = behavior;
+                SetBehavior(behavior, direction);
+            }
+            movement.frames_remaining = remaining;
+            break;
+        }
+        case Dog::STATE_APPROACH: {
+            AnimalApproachPayload & approach = saved->state_data.approach;
+            u32 remaining = approach.frames_remaining;
+            if (remaining != 0)
+                --remaining;
+            u32 retarget = approach.retarget_frames;
+            if (retarget != 0)
+                --retarget;
+            if (jump_in_progress) {
+                approach.frames_remaining = remaining;
+                approach.retarget_frames = retarget;
+                break;
+            }
+            if (remaining != 0 && player != nullptr && player->GetMap() == map) {
+                i32 x = GetQ16X() >> 16;
+                i32 y = GetQ16Y() >> 16;
+                i32 target_x = player->GetQ16X() >> 16;
+                i32 target_y = player->GetQ16Y() >> 16;
+                if (abs(target_x - x) >= 16 || abs(target_y - y) >= 16) {
+                    if (retarget == 0 || (abs(approach.last_target_x - x) < 16
+                        && abs(approach.last_target_y - y) < 16)) {
+                        u32 direction = GetFacing();
+                        direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
+                        SetBehavior(2, direction);
+                        retarget = RandomBelow(30) + 1;
+                        approach.last_target_x = target_x;
+                        approach.last_target_y = target_y;
+                    }
+                    approach.frames_remaining = remaining;
+                    approach.retarget_frames = retarget;
+                    break;
+                }
+            }
+            DogMovementState command;
+            command.frames_remaining = 180;
+            command.behavior = 0;
+            saved->SetMovementState(&command);
+            SetBehavior(GetBehavior(), facing);
+            break;
+        }
+        case Dog::STATE_REACTION: {
+            AnimalReactionPayload & reaction = saved->state_data.reaction;
+            u32 remaining = reaction.bits.frames_remaining;
+            if (remaining != 0)
+                --remaining;
+            AnimalReactionPayload::WordBits const flags = saved->state_data.reaction.word_bits;
+            u32 retreat = flags.retreat_frames;
+            if (retreat != 0)
+                --retreat;
+            u32 retarget = reaction.bits.retarget_frames;
+            if (retarget != 0)
+                --retarget;
+            // While airborne, advance the reaction timers without retargeting.
+            if (jump_in_progress) {
+                reaction.bits.frames_remaining = remaining;
+                reaction.bits.retreat_frames = retreat;
+                reaction.bits.retarget_frames = retarget;
+                break;
+            }
+            AEntity * target = nullptr;
+            if (remaining != 0
+                && (target = flags.target_is_dog ? world.GetEntity(ENTITY_FRISBEE) : player) != nullptr
+                && target->GetMap() == map) {
+                if (retarget == 0) {
+                    i32 x = GetQ16X() >> 16;
+                    i32 y = GetQ16Y() >> 16;
+                    i32 target_x = target->GetQ16X() >> 16;
+                    i32 target_y = target->GetQ16Y() >> 16;
+                    u32 direction = GetFacing();
+                    direction = SelectRetreatFacing(x, y, target_x, target_y, bounds, direction);
+                    SetBehavior(2, direction);
+                    retarget = RandomBelow(30) + 1;
+                }
+                reaction.bits.frames_remaining = remaining;
+                reaction.bits.retreat_frames = retreat;
+                reaction.bits.retarget_frames = retarget;
+            } else {
+                StopActorSpriteEffect(*this);
+                DogMovementState command;
+                command.frames_remaining = 180;
+                command.behavior = 0;
+                saved->SetMovementState(&command);
+                SetBehavior(GetBehavior(), facing);
+            }
+            break;
+        }
+        case Dog::STATE_CHASE_BALL: {
+            AnimalApproachPayload & approach = saved->state_data.approach;
+            u32 remaining = approach.frames_remaining;
+            if (remaining != 0)
+                --remaining;
+            u32 retarget = approach.retarget_frames;
+            if (retarget != 0)
+                --retarget;
+            if (jump_in_progress) {
+                approach.frames_remaining = remaining;
+                approach.retarget_frames = retarget;
+                break;
+            }
+            if (remaining != 0) {
+                ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL));
+                if (ball != nullptr && ball->GetMap() == map) {
+                    i32 x = GetQ16X() >> 16;
+                    i32 y = GetQ16Y() >> 16;
+                    i32 target_x = ball->GetQ16X() >> 16;
+                    i32 target_y = ball->GetQ16Y() >> 16;
+                    if (abs(target_x - x) >= 8 || abs(target_y - y) >= 8) {
+                        if (retarget == 0 || (abs(approach.last_target_x - x) < 8
+                            && abs(approach.last_target_y - y) < 8)) {
+                            u32 direction = GetFacing();
+                            direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
+                            SetBehavior(2, direction);
+                            retarget = RandomBelow(30) + 1;
+                            approach.last_target_x = target_x;
+                            approach.last_target_y = target_y;
+                        }
+                    } else {
+                        DogBallPickupState command;
+                        command.frames_remaining = static_cast<u16>(RandomBelow(120));
+                        saved->SetBallPickupState(&command);
+                        SetBehavior(GetBehavior(), facing);
+                        break;
+                    }
+                    approach.frames_remaining = remaining;
+                    approach.retarget_frames = retarget;
+                    break;
+                }
+                if (retarget != 0) {
+                    approach.frames_remaining = remaining;
+                    approach.retarget_frames = retarget;
+                    break;
+                }
+                RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+            }
+            DogMovementState command;
+            command.frames_remaining = 180;
+            command.behavior = 0;
+            saved->SetMovementState(&command);
+            SetBehavior(GetBehavior(), facing);
+            break;
+        }
+        case Dog::STATE_PICK_UP_BALL: {
+            DogBallPickupState & pickup = saved->state_data.ball_pickup;
+            ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL));
+            u32 remaining = pickup.frames_remaining;
+            if (remaining != 0)
+                --remaining;
+            if (ball != nullptr && ball->GetMap() == map) {
+                if (remaining == 0) {
+                    RequestSound(AUDIO_SFX_DOG_BARK);
+                    AnimalApproachPayload command;
+                    command.frames_remaining = static_cast<u16>(480 + saved->GetAffection() * 960 / 251);
+                    command.retarget_frames = 0;
+                    dog->SetBallReturnState(&command);
+                    SetBehavior(GetBehavior(), facing);
+                    ball->SetCarriedPosition(x_q16, y_q16, anim_id, facing);
+                } else {
+                    pickup.frames_remaining = remaining;
+                }
+                break;
+            }
+            RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+            DogMovementState command;
+            command.frames_remaining = 180;
+            command.behavior = 0;
+            saved->SetMovementState(&command);
+            SetBehavior(GetBehavior(), facing);
+            break;
+        }
+        case Dog::STATE_RETURN_BALL: {
+            AnimalApproachPayload & approach = saved->state_data.approach;
+            ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL));
+            u32 remaining = approach.frames_remaining;
+            if (remaining != 0)
+                --remaining;
+            u32 retarget = approach.retarget_frames;
+            if (retarget != 0)
+                --retarget;
+            if (jump_in_progress) {
+                approach.frames_remaining = remaining;
+                approach.retarget_frames = retarget;
+                break;
+            }
+            if (ball != nullptr && ball->GetMap() == map) {
+                if (remaining != 0 && player != nullptr && player->GetMap() == map) {
+                    i32 x = GetQ16X() >> 16;
+                    i32 y = GetQ16Y() >> 16;
+                    i32 target_x = player->GetQ16X() >> 16;
+                    i32 target_y = player->GetQ16Y() >> 16;
+                    if (abs(target_x - x) >= 16 || abs(target_y - y) >= 16) {
+                        if (retarget == 0 || (abs(approach.last_target_x - x) < 16
+                            && abs(approach.last_target_y - y) < 16)) {
+                            u32 direction = GetFacing();
+                            direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
+                            SetBehavior(2, direction);
+                            ball->UpdateCarriedAnimation(anim_id, facing);
+                            retarget = RandomBelow(30) + 1;
+                            approach.last_target_x = target_x;
+                            approach.last_target_y = target_y;
+                        }
+                        approach.frames_remaining = remaining;
+                        approach.retarget_frames = retarget;
+                        break;
+                    }
+                    RequestSound(AUDIO_SFX_DOG_BARK);
+                }
+            } else {
+                if (retarget != 0) {
+                    approach.frames_remaining = remaining;
+                    approach.retarget_frames = retarget;
+                    break;
+                }
+                RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+            }
+            DropBall();
+            DogMovementState command;
+            command.frames_remaining = 180;
+            command.behavior = 0;
+            saved->SetMovementState(&command);
+            SetBehavior(GetBehavior(), facing);
+            break;
+        }
+        case Dog::STATE_ATTACK: {
+            DogAttackState & attack = saved->state_data.attack;
+            u32 remaining = attack.retarget_frames;
+            if (remaining != 0)
+                --remaining;
+            if (jump_in_progress) {
+                attack.retarget_frames = remaining;
+                break;
+            }
+            AnimalActor * visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_FRISBEE));
+            if (visitor != nullptr && visitor->GetMap() == map) {
+                i32 x = GetQ16X() >> 16;
+                i32 y = GetQ16Y() >> 16;
+                i32 target_x = visitor->GetQ16X() >> 16;
+                i32 target_y = visitor->GetQ16Y() >> 16;
+                if (attack.attack_animation_active) {
+                    if (remaining == 0) {
+                        if (abs(target_x - x) < 16 && abs(target_y - y) < 16
+                            && visitor->CanBeHit())
+                            visitor->ReactToDogAttack();
+                        u32 draw = RandomBelow(251);
+                        if (draw < 251 - saved->GetAdequacy()) {
+                            DogMovementState command;
+                            command.frames_remaining = static_cast<u16>(RandomBelow(180));
+                            command.behavior = 0;
+                            saved->SetMovementState(&command);
+                            SetBehavior(GetBehavior(), facing);
+                            break;
+                        }
+                        attack.attack_animation_active = 0;
+                        remaining = RandomBelow(30) + 1;
+                    }
+                    attack.retarget_frames = remaining;
+                } else if (abs(target_x - x) >= 16 || abs(target_y - y) >= 16) {
+                    if (remaining == 0) {
+                        u32 direction = GetFacing();
+                        direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
+                        SetBehavior(2, direction);
+                        remaining = RandomBelow(30) + 1;
+                    }
+                    attack.retarget_frames = remaining;
+                } else {
+                    RequestSound(AUDIO_SEQUENCE_210);
+                    SetBehavior(11, facing);
+                    attack.attack_animation_active = 1;
+                    attack.retarget_frames = 36;
+                }
+                break;
+            }
+            DogMovementState command;
+            command.frames_remaining = 180;
+            command.behavior = 0;
+            saved->SetMovementState(&command);
+            SetBehavior(GetBehavior(), facing);
+            break;
+        }
+        }
+    }
+    if ((x_speed_q16 != 0 || y_speed_q16 != 0) && (map == MAP_FARM || map == world.vfunc_14())) {
+        bool jumping = jump_in_progress;
+        ActorMovementBounds * movement_bounds = &bounds;
+        if (jumping)
+            movement_bounds = nullptr;
+        ApplyMovement(movement_bounds);
+    }
+    if (saved->state == Dog::STATE_RETURN_BALL && ball != nullptr && ball->GetMap() == map) {
+        ball->SetQ16X(x_q16);
+        ball->SetQ16Y(y_q16);
+    }
+}
 
 u32 DogActor::GetBehaviorAnimation(u32 behavior) const
 {
@@ -2138,11 +958,6 @@ void HorseActor::PauseMovement(u32 frames)
     command.behavior = 0;
     horse->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
-}
-
-static inline bool IsOutdoorAnimalMap(i32 map)
-{
-    return map < MAP_HORSE_STABLE;
 }
 
 void HorseActor::Update(EntityUpdateContext const & context)
