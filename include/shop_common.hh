@@ -33,6 +33,18 @@ struct ShopScreenList {
             ++count;
         }
     }
+    void Erase(T * position)
+    {
+        if (count != 0) {
+            T * last = End();
+            if (position + 1 != last) {
+                typedef typename __type_traits<T>::has_trivial_assignment_operator Trait;
+                copy_ptrs_inl(position + 1, last, position, Trait());
+            }
+            (last - 1)->~T();
+            --count;
+        }
+    }
     T & operator[](u32 index)
     {
         return *reinterpret_cast<T *>(reinterpret_cast<u8 *>(this)
