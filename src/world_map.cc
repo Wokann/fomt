@@ -622,104 +622,71 @@ EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
     map->view_changed = true;
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "thumb_func_start RefreshBarnFeedTrough\n"
-    "RefreshBarnFeedTrough:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r2, r1, #0\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r0, #0x27\n"
-    "beq .Lgame_map_barn_feed_0050\n"
-    "cmp r0, #0x27\n"
-    "bgt .Lgame_map_barn_feed_0016\n"
-    "cmp r0, #0x26\n"
-    "beq .Lgame_map_barn_feed_001c\n"
-    "b .Lgame_map_barn_feed_00a4\n"
-    ".Lgame_map_barn_feed_0016:\n"
-    "cmp r0, #0x41\n"
-    "beq .Lgame_map_barn_feed_0094\n"
-    "b .Lgame_map_barn_feed_00a4\n"
-    ".Lgame_map_barn_feed_001c:\n"
-    "cmp r2, #0xf\n"
-    "bls .Lgame_map_barn_feed_0040\n"
-    "ldr r1, .Lgame_map_barn_feed_0038\n"
-    "ldr r3, .Lgame_map_barn_feed_003c\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #0x10\n"
-    "lsls r0, r0, #1\n"
-    "adds r2, r0, r3\n"
-    "ldrb r2, [r2]\n"
-    "adds r3, #1\n"
-    "adds r0, r0, r3\n"
-    "ldrb r3, [r0]\n"
-    "b .Lgame_map_barn_feed_0084\n"
-    ".align 2, 0\n"
-    ".Lgame_map_barn_feed_0038: .word " FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_BARN_FEED_TROUGH) "\n"
-    ".Lgame_map_barn_feed_003c: .word gFieldRenderPatchArgumentData + 0x0C\n"
-    ".Lgame_map_barn_feed_0040:\n"
-    "ldr r1, .Lgame_map_barn_feed_0048\n"
-    "ldr r0, .Lgame_map_barn_feed_004c\n"
-    "b .Lgame_map_barn_feed_0078\n"
-    ".align 2, 0\n"
-    ".Lgame_map_barn_feed_0048: .word " FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_BARN_FEED_TROUGH) "\n"
-    ".Lgame_map_barn_feed_004c: .word gFieldRenderPatchArgumentData + 0x2C\n"
-    ".Lgame_map_barn_feed_0050:\n"
-    "cmp r2, #0xf\n"
-    "bls .Lgame_map_barn_feed_0074\n"
-    "ldr r1, .Lgame_map_barn_feed_006c\n"
-    "ldr r3, .Lgame_map_barn_feed_0070\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #0x10\n"
-    "lsls r0, r0, #1\n"
-    "adds r2, r0, r3\n"
-    "ldrb r2, [r2]\n"
-    "adds r3, #1\n"
-    "adds r0, r0, r3\n"
-    "ldrb r3, [r0]\n"
-    "b .Lgame_map_barn_feed_0084\n"
-    ".align 2, 0\n"
-    ".Lgame_map_barn_feed_006c: .word " FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_BARN_FEED_TROUGH) "\n"
-    ".Lgame_map_barn_feed_0070: .word gFieldRenderPatchArgumentData + 0x0C\n"
-    ".Lgame_map_barn_feed_0074:\n"
-    "ldr r1, .Lgame_map_barn_feed_008c\n"
-    "ldr r0, .Lgame_map_barn_feed_0090\n"
-    ".Lgame_map_barn_feed_0078:\n"
-    "lsls r3, r2, #1\n"
-    "adds r2, r3, r0\n"
-    "ldrb r2, [r2]\n"
-    "adds r0, #1\n"
-    "adds r3, r3, r0\n"
-    "ldrb r3, [r3]\n"
-    ".Lgame_map_barn_feed_0084:\n"
-    "adds r0, r4, #0\n"
-    "bl ApplyMapTilePatch\n"
-    "b .Lgame_map_barn_feed_00a4\n"
-    ".align 2, 0\n"
-    ".Lgame_map_barn_feed_008c: .word " FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_BARN_FEED_TROUGH) "\n"
-    ".Lgame_map_barn_feed_0090: .word gFieldRenderPatchArgumentData + 0x3C\n"
-    ".Lgame_map_barn_feed_0094:\n"
-    "ldr r1, .Lgame_map_barn_feed_00b4\n"
-    "ldr r0, .Lgame_map_barn_feed_00b8\n"
-    "adds r0, r2, r0\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "movs r3, #5\n"
-    "bl ApplyMapTilePatch\n"
-    ".Lgame_map_barn_feed_00a4:\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x29\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lgame_map_barn_feed_00b4: .word " FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_BARN_FEED_TROUGH) "\n"
-    ".Lgame_map_barn_feed_00b8: .word gFieldRenderPatchArgumentData + 0x5C\n"
-);
+EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
+{
+    switch (static_cast<i32>(map->map_data_id)) {
+    case MAP_DATA_BARN:
+        if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
+            FieldRenderRectDescriptor const & patch =
+                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            u8 const * coordinates =
+                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
+            u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
+            u32 x = coordinates[byte_offset];
+            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
+            u32 y = y_coordinates[byte_offset];
+            ApplyMapTilePatch(map, patch, x, y);
+            break;
+        }
+        {
+            FieldRenderRectDescriptor const & patch =
+                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            u8 const * coordinates =
+                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed);
+            u32 byte_offset = trough * sizeof(FeedTroughTilePosition);
+            u32 x = coordinates[byte_offset];
+            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
+            u32 y = y_coordinates[byte_offset];
+            ApplyMapTilePatch(map, patch, x, y);
+        }
+        break;
+    case MAP_DATA_BARN_UPGRADE_1:
+        if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
+            FieldRenderRectDescriptor const & patch =
+                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            u8 const * coordinates =
+                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
+            u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
+            u32 x = coordinates[byte_offset];
+            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
+            u32 y = y_coordinates[byte_offset];
+            ApplyMapTilePatch(map, patch, x, y);
+            break;
+        }
+        {
+            FieldRenderRectDescriptor const & patch =
+                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            u8 const * coordinates =
+                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed)
+                + BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 * sizeof(FeedTroughTilePosition);
+            u32 byte_offset = trough * sizeof(FeedTroughTilePosition);
+            u32 x = coordinates[byte_offset];
+            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
+            u32 y = y_coordinates[byte_offset];
+            ApplyMapTilePatch(map, patch, x, y);
+        }
+        break;
+    case MAP_DATA_TUTORIAL_BARN:
+        {
+            FieldRenderRectDescriptor const & patch =
+                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            u8 const * tutorial_coordinates = gFieldRenderPatchArgumentData.tutorial_barn_feed_x;
+            ApplyMapTilePatch(map, patch, tutorial_coordinates[trough], 5);
+        }
+        break;
+    }
+    map->view_changed = true;
+}
 
 EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
 {
