@@ -1,3 +1,4 @@
+#pragma implementation "obj_tile_pool_storage.hh"
 #include "obj_tile_pool.hh"
 #include <algorithm>
 
@@ -7,195 +8,12 @@ EXTERN_C
 void __builtin_delete(void *);
 EXTERN_C_END
 
-asm_unified(
-    ".text\n"
-    ".thumb\n"
-    ".include \"asm/macro.inc\"\n"
-    "thumb_func_start InitializeObjTilePoolOwner\n"
-    "InitializeObjTilePoolOwner: @ 0x08007874\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x30\n"
-    "    str r0, [sp, #8]\n"
-    "    ldr r0, .L080079B4 @ =gObjTilePool\n"
-    "    ldr r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .L0800788C\n"
-    "    b .L08007992\n"
-    ".L0800788C:\n"
-    "    ldr r0, .L080079B8 @ =OBJ_TILE_POOL_BYTES\n"
-    "    bl __builtin_new\n"
-    "    mov r8, r0\n"
-    "    str r4, [sp]\n"
-    "    mov r1, r8\n"
-    "    adds r1, #" STRINGIFY(OBJ_TILE_POOL_FREE_LIST_OFFSET) "\n"
-    "    mov r2, sp\n"
-    "    adds r2, #4\n"
-    "    str r2, [sp, #0x2c]\n"
-    "    cmp r8, r1\n"
-    "    beq .L080078AC\n"
-    "    movs r2, #0\n"
-    ".L080078A6:\n"
-    "    stm r0!, {r2}\n"
-    "    cmp r0, r1\n"
-    "    bne .L080078A6\n"
-    ".L080078AC:\n"
-    "    mov r0, r8\n"
-    "    adds r0, #" STRINGIFY(OBJ_TILE_POOL_ENTRIES_OFFSET) "\n"
-    "    movs r1, #(" STRINGIFY(OBJ_TILE_HANDLE_COUNT) " >> 1)\n"
-    "    lsls r1, r1, #1\n"
-    "    movs r2, #0\n"
-    "    bl InitializeObjTileFreeList\n"
-    "    mov r1, r8\n"
-    "    str r0, [r1, #" STRINGIFY(OBJ_TILE_POOL_FREE_LIST_OFFSET) "]\n"
-    "    ldr r1, .L080079BC @ =OBJ_TILE_POOL_TREE_OFFSET\n"
-    "    add r1, r8\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1, #1]\n"
-    "    ldr r2, .L080079C0 @ =(OBJ_TILE_POOL_TREE_OFFSET + OBJ_TILE_TREE_CHILDREN_OFFSET)\n"
-    "    add r2, r8\n"
-    "    movs r4, #1\n"
-    "    mov r0, r8\n"
-    "    adds r0, #" STRINGIFY(OBJ_TILE_POOL_FREE_LIST_OFFSET) "\n"
-    "    str r0, [sp, #0x20]\n"
-    "    str r1, [sp, #0xc]\n"
-#if ((OBJ_TILE_POOL_COUNT_OFFSET & 15) == 0 && (OBJ_TILE_POOL_COUNT_OFFSET >> 4) <= 255)
-    "    movs r1, #(" STRINGIFY(OBJ_TILE_POOL_COUNT_OFFSET) " >> 4)\n"
-    "    lsls r1, r1, #4\n"
-#else
-    "    ldr r1, .LObjTilePoolCountOffsetInit\n"
-#endif
-    "    add r1, r8\n"
-    "    str r1, [sp, #0x10]\n"
-    "    ldr r0, .L080079C4 @ =OBJ_TILE_POOL_REFCOUNT_OFFSET\n"
-    "    add r0, r8\n"
-    "    str r0, [sp, #0x14]\n"
-    "    ldr r1, .L080079C8 @ =OBJ_TILE_POOL_RESERVED_FIRST_OFFSET\n"
-    "    add r1, r8\n"
-    "    str r1, [sp, #0x18]\n"
-    "    ldr r0, .L080079CC @ =OBJ_TILE_POOL_RESERVED_COUNT_OFFSET\n"
-    "    add r0, r8\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    movs r7, #0\n"
-    "    mov ip, r4\n"
-    "    movs r6, #1\n"
-    "    rsbs r6, r6, #0\n"
-    ".L080078FA:\n"
-    "    strb r7, [r2]\n"
-    "    mov r1, ip\n"
-    "    strb r1, [r2, #1]\n"
-    "    adds r0, r2, #" STRINGIFY(OBJ_TILE_TREE_CHILDREN_OFFSET) "\n"
-    "    movs r3, #1\n"
-    "    adds r2, #" STRINGIFY(OBJ_TILE_TREE512_BYTES) "\n"
-    "    str r2, [sp, #0x28]\n"
-    "    subs r4, #1\n"
-    "    str r4, [sp, #0x24]\n"
-    ".L0800790C:\n"
-    "    strb r7, [r0]\n"
-    "    mov r2, ip\n"
-    "    strb r2, [r0, #1]\n"
-    "    adds r2, r0, #" STRINGIFY(OBJ_TILE_TREE_CHILDREN_OFFSET) "\n"
-    "    movs r1, #1\n"
-    "    adds r0, #" STRINGIFY(OBJ_TILE_TREE256_BYTES) "\n"
-    "    mov sb, r0\n"
-    "    subs r3, #1\n"
-    "    mov sl, r3\n"
-    ".L0800791E:\n"
-    "    strb r7, [r2]\n"
-    "    mov r0, ip\n"
-    "    strb r0, [r2, #1]\n"
-    "    adds r0, r2, #" STRINGIFY(OBJ_TILE_TREE_CHILDREN_OFFSET) "\n"
-    "    movs r3, #1\n"
-    "    adds r4, r2, #0\n"
-    "    adds r4, #" STRINGIFY(OBJ_TILE_TREE128_BYTES) "\n"
-    "    subs r5, r1, #1\n"
-    ".L0800792E:\n"
-    "    strb r7, [r0]\n"
-    "    mov r1, ip\n"
-    "    strb r1, [r0, #1]\n"
-    "    adds r1, r0, #" STRINGIFY(OBJ_TILE_TREE_CHILDREN_OFFSET) "\n"
-    "    movs r2, #1\n"
-    "    adds r0, #" STRINGIFY(OBJ_TILE_TREE64_BYTES) "\n"
-    "    subs r3, #1\n"
-    ".L0800793C:\n"
-    "    stm r1!, {r7}\n"
-    "    subs r2, #1\n"
-    "    cmp r2, r6\n"
-    "    bne .L0800793C\n"
-    "    cmp r3, r6\n"
-    "    bne .L0800792E\n"
-    "    adds r2, r4, #0\n"
-    "    adds r1, r5, #0\n"
-    "    cmp r1, r6\n"
-    "    bne .L0800791E\n"
-    "    mov r0, sb\n"
-    "    mov r3, sl\n"
-    "    cmp r3, r6\n"
-    "    bne .L0800790C\n"
-    "    ldr r2, [sp, #0x28]\n"
-    "    ldr r4, [sp, #0x24]\n"
-    "    cmp r4, r6\n"
-    "    bne .L080078FA\n"
-    "    movs r0, #0\n"
-    "    ldr r2, [sp, #0x10]\n"
-    "    strh r0, [r2]\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, [sp, #0x18]\n"
-    "    strh r0, [r2]\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    strh r0, [r1]\n"
-    "    str r0, [sp, #4]\n"
-    "    mov r0, r8\n"
-    "    ldr r2, [sp, #0x20]\n"
-    "    cmp r8, r2\n"
-    "    beq .L08007986\n"
-    "    ldr r1, [sp, #0x2c]\n"
-    "    ldr r3, [r1]\n"
-    ".L08007980:\n"
-    "    stm r0!, {r3}\n"
-    "    cmp r0, r2\n"
-    "    bne .L08007980\n"
-    ".L08007986:\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    bl Clear__15ObjTileTree1024\n"
-    "    mov r2, r8\n"
-    "    ldr r0, .L080079B4 @ =gObjTilePool\n"
-    "    str r2, [r0]\n"
-    ".L08007992:\n"
-    "    ldr r0, .L080079B4 @ =gObjTilePool\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, .L080079C4 @ =OBJ_TILE_POOL_REFCOUNT_OFFSET\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [sp, #8]\n"
-    "    add sp, #0x30\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    ".L080079B4: .word gObjTilePool\n"
-    ".L080079B8: .word " STRINGIFY(OBJ_TILE_POOL_BYTES) "\n"
-    ".L080079BC: .word " STRINGIFY(OBJ_TILE_POOL_TREE_OFFSET) "\n"
-    ".L080079C0: .word (" STRINGIFY(OBJ_TILE_POOL_TREE_OFFSET) " + " STRINGIFY(OBJ_TILE_TREE_CHILDREN_OFFSET) ")\n"
-    ".L080079C4: .word " STRINGIFY(OBJ_TILE_POOL_REFCOUNT_OFFSET) "\n"
-    ".L080079C8: .word " STRINGIFY(OBJ_TILE_POOL_RESERVED_FIRST_OFFSET) "\n"
-    ".L080079CC: .word " STRINGIFY(OBJ_TILE_POOL_RESERVED_COUNT_OFFSET) "\n"
-#if !((OBJ_TILE_POOL_COUNT_OFFSET & 15) == 0 && (OBJ_TILE_POOL_COUNT_OFFSET >> 4) <= 255)
-    ".LObjTilePoolCountOffsetInit: .word " STRINGIFY(OBJ_TILE_POOL_COUNT_OFFSET) "\n"
-#endif
-);
+ObjTilePoolOwner::ObjTilePoolOwner()
+{
+    if (gObjTilePool == nullptr)
+        gObjTilePool = new ObjTilePoolState;
+    ++gObjTilePool->reference_count;
+}
 
 ObjTilePoolOwner::ObjTilePoolOwner(ObjTilePoolOwner const &)
 {
@@ -219,6 +37,7 @@ ObjTilePoolOwner::~ObjTilePoolOwner()
 asm_unified(
     ".text\n"
     ".thumb\n"
+    ".include \"asm/macro.inc\"\n"
     "thumb_func_start SetObjTileReservation\n"
     "SetObjTileReservation: @ 0x08007A28\n"
     "    push {r4, r5, r6, r7, lr}\n"
@@ -393,7 +212,7 @@ u32 AllocateObjTileHandle(void *, u32 size_shift)
         if (entry != 0) {
             u32 index = entry - pool.entries;
             if (index < ARRAY_COUNT(pool.entries))
-                state->occupied[index / OBJ_TILE_SLOT_WORD_BITS] |= 1u << (index % OBJ_TILE_SLOT_WORD_BITS);
+                state->occupied.Word(index / OBJ_TILE_SLOT_WORD_BITS) |= 1u << (index % OBJ_TILE_SLOT_WORD_BITS);
             ++state->allocation_count;
             entry->data.params.tile_index = first;
             entry->data.params.size_shift = size_shift;
@@ -435,7 +254,7 @@ void ReleaseObjTileHandle(void *, u32 value)
                     entry.data.next_free = state->pool.first_free;
                     state->pool.first_free = &entry;
                     if (index < ARRAY_COUNT(state->pool.entries))
-                        state->occupied[index / OBJ_TILE_SLOT_WORD_BITS] &= ~(1u << (index % OBJ_TILE_SLOT_WORD_BITS));
+                        state->occupied.Word(index / OBJ_TILE_SLOT_WORD_BITS) &= ~(1u << (index % OBJ_TILE_SLOT_WORD_BITS));
                     --state->allocation_count;
                 }
             }
@@ -659,8 +478,4 @@ bool ObjTileTree1024::IsEmpty() const
 bool ObjTileTree1024::IsFull() const
 {
     return full;
-}
-
-ObjTileTree1024::ObjTileTree1024() : full(false), empty(true)
-{
 }

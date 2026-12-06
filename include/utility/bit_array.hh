@@ -21,11 +21,19 @@ struct BitArray
         m_data[((BitCount + 31) / 32) - 1] &= ~((1 << (BitCount % 32)) - 1); // redundant
     }
 
+    u32 & Word(size_t index) { return m_data[index]; }
+    u32 const & Word(size_t index) const { return m_data[index]; }
+
     u32 * begin() { return m_data; }
     u32 * end() { return m_data + ((BitCount + 31) / 32); }
 
     u32 const * begin() const { return m_data; }
     u32 const * end() const { return m_data + ((BitCount + 31) / 32); }
+
+    void ClearAll()
+    {
+        fill_inl(begin(), end(), 0);
+    }
 
     bool Test(u32 const & bit) const { return (bit < BitCount) && (m_data[bit / 32] & (1 << (bit % 32))) != 0; }
 

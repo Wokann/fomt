@@ -18,6 +18,9 @@
 #include "prelude.h"
 #include "gbaio.h"
 #include "obj_tile_bitmap.hh"
+#ifdef __cplusplus
+#include "utility/bit_array.hh"
+#endif
 
 // This lifetime owner only retains/reserves the shared state. Its original
 // constructor does not write the owner's four-byte storage.
@@ -47,26 +50,12 @@ typedef union ObjTileHandle {
 #endif
 } ObjTileHandle;
 
-typedef struct ObjTileTree1024 {
-    ObjTileTreeFlag full;
-    ObjTileTreeFlag empty;
-    ObjTileTree512 children[2];
-#ifdef __cplusplus
-    ObjTileTree1024();
-    void Fill();
-    void Clear();
-    void Reserve(u32 offset, u32 length);
-    void Unreserve(u32 offset, u32 length);
-    // Allocate 2^size_shift tiles, or return 1024 when no range is available.
-    u32 Allocate(u32 size_shift);
-    void Free(u32 offset, u32 size_shift);
-    bool IsEmpty() const;
-    bool IsFull() const;
-#endif
-} ObjTileTree1024;
-
 typedef struct ObjTilePoolState {
+#ifdef __cplusplus
+    BitArray<OBJ_TILE_HANDLE_COUNT> occupied;
+#else
     u32 occupied[OBJ_TILE_HANDLE_COUNT / OBJ_TILE_SLOT_WORD_BITS];
+#endif
     ObjTileHandlePool pool;
     ObjTileTree1024 tile_tree;
     u16 allocation_count;
@@ -75,9 +64,16 @@ typedef struct ObjTilePoolState {
     u16 reserved_first;
     u16 reserved_count;
 #ifdef __cplusplus
+    ObjTilePoolState()
+        : tile_tree(false), allocation_count(0), reference_count(0), reserved_first(0), reserved_count(0)
+    {
+        occupied.ClearAll();
+        tile_tree.Clear();
+    }
+
     bool IsAllocated(u32 index) const
     {
-        return index < ARRAY_COUNT(pool.entries) && (occupied[index / OBJ_TILE_SLOT_WORD_BITS] & (1u << (index % OBJ_TILE_SLOT_WORD_BITS))) != 0;
+        return index < ARRAY_COUNT(pool.entries) && (occupied.Word(index / OBJ_TILE_SLOT_WORD_BITS) & (1u << (index % OBJ_TILE_SLOT_WORD_BITS))) != 0;
     }
 #endif
 } ObjTilePoolState;
@@ -91,7 +87,7 @@ u32 GetObjTileHandleCapacity(void);
 
 extern ObjTilePoolState * gObjTilePool;
 
-// The default constructor remains in assembly. Raw-storage initialization
+// Raw-storage initialization
 // sites use the same entry without invoking an enclosing C++ constructor.
 void * InitializeObjTilePoolOwner(void * owner);
 

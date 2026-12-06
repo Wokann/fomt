@@ -41,10 +41,19 @@ struct ObjTilePoolEntry {
     u16 unk_06;
 };
 
+// Each eight-byte entry links to the following entry. Count must be positive.
+EC ObjTilePoolEntry * InitializeObjTileFreeList(
+    ObjTilePoolEntry * entries, i32 count, ObjTilePoolEntry * tail);
+
 typedef struct ObjTileHandlePool {
     ObjTilePoolEntry * first_free;
     ObjTilePoolEntry entries[OBJ_TILE_HANDLE_COUNT];
 #ifdef __cplusplus
+    ObjTileHandlePool()
+    {
+        first_free = InitializeObjTileFreeList(entries, ARRAY_COUNT(entries), 0);
+    }
+
     ObjTilePoolEntry & GetEntry(u32 index) { return entries[index]; }
 
     // The caller passes the current head; return the pool's previous head.
@@ -134,11 +143,34 @@ void ClearObjTileTree128(ObjTileTree128 * tree);
 void ClearObjTileTree256(ObjTileTree256 * tree);
 void ClearObjTileTree512(ObjTileTree512 * tree);
 
-// count must be positive; each eight-byte entry links to the following entry.
-ObjTilePoolEntry * InitializeObjTileFreeList(
-    ObjTilePoolEntry * entries, i32 count, ObjTilePoolEntry * tail);
-
 EXTERN_C_END
+
+#pragma interface "obj_tile_pool_storage.hh"
+typedef struct ObjTileTree1024 {
+    ObjTileTreeFlag full;
+    ObjTileTreeFlag empty;
+    ObjTileTree512 children[2];
+#ifdef __cplusplus
+    ObjTileTree1024() : full(false), empty(true) {}
+private:
+    friend struct ObjTilePoolState;
+
+    // The pool initializes its root inline while retaining the standalone constructor.
+    template <typename Flag>
+    explicit ObjTileTree1024(Flag initial_full) : full(initial_full), empty(!initial_full) {}
+
+public:
+    void Fill();
+    void Clear();
+    void Reserve(u32 offset, u32 length);
+    void Unreserve(u32 offset, u32 length);
+    // Allocate 2^size_shift tiles, or return 1024 when no range is available.
+    u32 Allocate(u32 size_shift);
+    void Free(u32 offset, u32 size_shift);
+    bool IsEmpty() const;
+    bool IsFull() const;
+#endif
+} ObjTileTree1024;
 
 #endif // !__ASSEMBLER__
 
