@@ -3473,81 +3473,22 @@ extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state)
     return returning;
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "thumb_func_start __23HarvestSpriteControllerP12AActorEntity\n"
-    "__23HarvestSpriteControllerP12AActorEntity:\n"
-    "    push\t{r4, r5, r6, lr}\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6}\n"
-    "    sub\tsp, #16\n"
-    "    mov\tr8, r0\n"
-    "    adds\tr4, r1, #0\n"
-    "    ldr r0, .LHarvestSpriteControllerPaletteKinds\n"
-    "    mov\tr9, r0\n"
-    "    adds\tr5, r4, #0\n"
-    "    adds\tr5, #48\t@ 0x30\n"
-    "    ldrb\tr0, [r5, #0]\n"
-    "    lsls\tr0, r0, #2\n"
-    "    add\tr0, r9\n"
-    "    ldr\tr3, [r0, #0]\n"
-    "    movs\tr6, #0\n"
-    "    str\tr6, [sp, #0]\n"
-    "    movs\tr0, #4\n"
-    "    str\tr0, [sp, #4]\n"
-    "    str\tr6, [sp, #8]\n"
-    "    add\tr0, sp, #12\n"
-    "    strb\tr6, [r0, #0]\n"
-    "    mov\tr0, r8\n"
-    "    movs\tr2, #3\n"
-    "    bl __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib\n"
-    "    ldr r0, .LHarvestSpriteControllerVTable\n"
-    "    mov\tr1, r8\n"
-    "    str\tr0, [r1, #4]\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    ldr\tr1, [r1, #104]\t@ 0x68\n"
-    "    bl _call_via_r1\n"
-    "    adds\tr1, r0, #0\n"
-    "    ldr r2, .LHarvestSpriteControllerResourceIds\n"
-    "    ldrb\tr5, [r5, #0]\n"
-    "    lsls\tr0, r5, #1\n"
-    "    adds\tr0, r0, r2\n"
-    "    ldrh\tr2, [r0, #0]\n"
-    "    ldr\tr3, [r4, #0]\n"
-    "    lsls\tr5, r5, #2\n"
-    "    add\tr5, r9\n"
-    "    mov\tr0, r8\n"
-    "    adds\tr0, #140\t@ 0x8c\n"
-    "    movs\tr4, #2\n"
-    "    str\tr4, [sp, #0]\n"
-    "    ldr\tr4, [r5, #0]\n"
-    "    str\tr4, [sp, #4]\n"
-    "    add\tr4, sp, #8\n"
-    "    strb\tr6, [r4, #0]\n"
-    "    bl __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib\n"
-    "    mov\tr0, r8\n"
-    "    adds\tr0, #208\t@ 0xd0\n"
-    "    strh\tr6, [r0, #0]\n"
-    "    mov\tr0, r8\n"
-    "    add\tsp, #16\n"
-    "    pop\t{r3, r4}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    pop\t{r4, r5, r6}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    ".LHarvestSpriteControllerPaletteKinds:\n"
-    "    .word gHarvestSpritePaletteKinds\n"
-    ".LHarvestSpriteControllerVTable:\n"
-    "    .word __vt_23HarvestSpriteController\n"
-    ".LHarvestSpriteControllerResourceIds:\n"
-    "    .word gHarvestSpriteEffectAnimations\n"
-);
+static inline u32 GetHarvestSpriteEffectIndex(AActorEntity const * entity)
+{
+    return static_cast<HarvestSpriteActor const *>(entity)->entry_index;
+}
 
-
+HarvestSpriteController::HarvestSpriteController(AActorEntity * entity)
+    : EntitySpriteController(entity, 3,
+          gHarvestSpritePaletteKinds[GetHarvestSpriteEffectIndex(entity)],
+          ENTITY_AUX_RENDER_SMALL_ANIMAL, 4, 0, false),
+      resource_sprite(entity->GetGameObject()->GetActorAnimationArchive(),
+          gHarvestSpriteEffectAnimations[GetHarvestSpriteEffectIndex(entity)],
+          entity->GetGameObject(), 2,
+          gHarvestSpritePaletteKinds[GetHarvestSpriteEffectIndex(entity)], false),
+      duration(0)
+{
+}
 
 void HarvestSpriteController::Update()
 {
