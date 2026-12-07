@@ -11,7 +11,7 @@ extern "C" u32 SelectThomasSchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
     weekday = date.weekday;
-    if (season == 3 && day == 2
+    if (season == SEASON_WINTER && day == DAY_02
         && save.event_state.thomas_random_item_request_event_state == 2
         && (u32)save.event_state.thomas_random_item_request_choice == 0)
     {
@@ -21,16 +21,16 @@ extern "C" u32 SelectThomasSchedule(GameStateSaveImage const * context)
     }
     if ((u8)IsNpcScheduleDateListed(season, day))
         return 6;
-    if (weekday == 6)
+    if (weekday == DAY_OF_WEEK_SATURDAY)
     {
-        if (save.clock.weather_today == 0)
+        if (save.clock.weather_today == WEATHER_SUNNY)
             return 2;
         else
             return 3;
     }
-    if (weekday == 0)
+    if (weekday == DAY_OF_WEEK_SUNDAY)
     {
-        if (save.clock.weather_today == 0)
+        if (save.clock.weather_today == WEATHER_SUNNY)
             return 4;
         else
             return 5;
