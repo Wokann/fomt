@@ -38,9 +38,9 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
 
 - `src/` and `include/` contain game modules and their declarations. Shared
   code uses regional conditionals for version differences.
-- `asm/` contains standalone startup, platform and sound-driver assembly.
-  Modules awaiting high-level recovery keep their assembly in the owning
-  C/C++ files.
+- `asm/` holds assembler macros and constants. Standalone startup, platform,
+  and sound-driver assembly lives in `src/`. Modules awaiting high-level
+  recovery keep their assembly in the owning C/C++ files.
 - `text/<region>/` contains regional game text. Reference Guide pages live in
   `reference_guide/` and Mary script text tables live in `script/`.
   Each numbered script in `data/scripts/` includes its text header when
@@ -54,9 +54,9 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   holds its `layout.inc` and any static `terrain.inc` it owns. Seasonal layouts
   can reference the same terrain.
 - `tools/` contains the host tools. The bundled C++17 Mary compiler and other
-  project tools are built automatically by Make.
+  project tools are built automatically by the [host tool rules](make_tools.mk).
 - `build/<region>/` holds compiled objects and generated code. Each region's
-  LDS file controls linking; the ROM, ELF, and map are written to the project
+  LDS file controls linking; the ROM, ELF, map, and debugger `.sym` file are written to the project
   root.
 
 Normal builds use the project's source code and resources. Base ROMs serve as

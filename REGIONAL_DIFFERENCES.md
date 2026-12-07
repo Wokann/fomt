@@ -100,7 +100,7 @@
 | EU | 同上 | 7 | `0x081171F0` |
 | DE | 高仓介绍：`Arbeitet mit <cp> auf der`（与联机玩家在……工作） | 13 | `0x0810FB3C` |
 
-实际影响是名称没有展开，原标记字节进入绘制器。四版单字节字模表中的 `<`、`>`、`p`、`f` 都是有效字模，普通绘制器也不再展开指南变量，因此不能把社区的“漏字”描述直接写成这里必然隐藏整段文字。JP 现有名称标记没有命中该步长问题；DE 托马斯贺信的 `<f>` 在偏移 4，能正常展开。`<f>` 的实际来源是**牧场名**，不是社区猜测的配偶名。[展开与显示](src/scene_reference_page.cc) · [字模索引](src/font_data.s) · [绘制器](src/font_draw.cc) · [US 养鸡场贺卡](text/us/reference_guide/new_year_card_poultry_farm_player_and_popuri.cc) · [US 托马斯贺信](text/us/reference_guide/newborn_congratulations_thomas_and_harris.cc) · [DE 高仓介绍](text/de/reference_guide/ngc_awl_profiles_takakura.cc)
+实际影响是名称没有展开，原标记字节进入绘制器。四版单字节字模表中的 `<`、`>`、`p`、`f` 都是有效字模，普通绘制器也不再展开指南变量，因此不能把社区的“漏字”描述直接写成这里必然隐藏整段文字。JP 现有名称标记没有命中该步长问题；DE 托马斯贺信的 `<f>` 在偏移 4，能正常展开。`<f>` 的实际来源是**牧场名**，不是社区猜测的配偶名。[展开与显示](src/scene_reference_page.cc) · [字模索引](graphics/others/font/font_data.c) · [绘制器](src/font_draw.cc) · [US 养鸡场贺卡](text/us/reference_guide/new_year_card_poultry_farm_player_and_popuri.cc) · [US 托马斯贺信](text/us/reference_guide/newborn_congratulations_thomas_and_harris.cc) · [DE 高仓介绍](text/de/reference_guide/ngc_awl_profiles_takakura.cc)
 
 另有独立的边界风险：该函数限制的是最多 14 轮，而不是写入字节数；名称一次可以写入多个字节。标题和正文调用者均使用 `char text[32]`。JP 的联机玩家介绍标题在名称后还有 24 字节文字／全角空格，名称达到 8 字节时，加终止零就要 33 字节，超过局部数组。DE 高仓介绍另一行 `er ein Freund von <cp>s`（他是联机玩家父亲的朋友）也可超过此数组；普通路径还会复制落在一对字节中第二位的终止零后继续读下一对，不能只按可见字符串长度计算写入上界。按接收端允许的最长名称和原 ROM 后继字节静态推演，这两处分别写入 39 字节和 39 字节（含最终终止零）。这是缓冲区越界证据，**尚未运行确认具体破坏或崩溃症状**；GC 对端实际可输入长度仍须与具体 AWL 版本另核，不把接收协议上限当作对端界面上限。[JP 标题](text/jp/reference_guide/ngc_awl_profiles_player.cc) · [DE 正文](text/de/reference_guide/ngc_awl_profiles_takakura.cc) · [接收端解码](src/gamecube_link_save.cc) · [名称字段](include/game_state_types.hh)
 

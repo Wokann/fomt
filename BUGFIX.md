@@ -545,7 +545,7 @@ JP 对应行读取 `sprite_animal_care_record`；小游戏结束时四版也都�
 
 **修复方式：**
 
-开启 `BUGFIX` 时，仅将海外动物照料栏的调用由 `GetUnknown13()` 改为 `GetUnknown18()`，读取独立保存的 `sprite_animal_care_record`。收获栏、浇水栏、记录写入和 JP 原有调用均不变。关闭开关时保留海外错误读取。
+开启 `BUGFIX` 时，仅将海外动物照料栏的调用由 `GetHarvestingMinigameRecord()` 改为 `GetAnimalCareMinigameRecord()`，读取独立保存的 `sprite_animal_care_record`。收获栏、浇水栏、记录写入和 JP 原有调用均不变。关闭开关时保留海外错误读取。
 
 **相关文件：** [记录页](src/records_screen.cc) · [字段](include/game_state_types.hh) · [读写器](src/game_state.cc) · [成绩提交](src/scene_minigames.cc)
 
@@ -2853,7 +2853,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 按已核实的充分蓄力条件改为铜锤大石3次、银锤大石2次／岩石6次、秘银1／2次。海外补银阶；不修改此前否决的银锤物品描述。
 
-**相关文件：** [蓄力等级](src/player_actor.cc:29567) · [效果表](src/animal_data.cc:93) · [石块耐久处理](src/field.cc:209) · [日文指南](text/jp/reference_guide/using_tools_1.cc) · [US对应文件](text/us/reference_guide/using_tools_1.cc) · [EU对应文件](text/eu/reference_guide/using_tools_1.cc) · [DE对应文件](text/de/reference_guide/using_tools_1.cc)
+**相关文件：** [蓄力等级](src/player_actor.cc#L12232) · [效果表](src/animal_data.cc#L95) · [石块耐久处理](src/field.cc#L209) · [日文指南](text/jp/reference_guide/using_tools_1.cc) · [US对应文件](text/us/reference_guide/using_tools_1.cc) · [EU对应文件](text/eu/reference_guide/using_tools_1.cc) · [DE对应文件](text/de/reference_guide/using_tools_1.cc)
 
 <a id="audit-b14"></a>
 ### 房屋“两阶段扩建”误译成“建造二楼”

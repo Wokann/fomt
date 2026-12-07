@@ -32,7 +32,7 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 ## 源码组织
 
 - `src/` 和 `include/` 存放游戏模块及其声明，共享代码通过区域条件区分版本差异。
-- `asm/` 存放独立的启动、平台和声音驱动汇编。
+- `asm/` 存放汇编宏和常量，独立的启动、平台和声音驱动汇编放在 `src/`。
   待高级化的汇编保留在所属模块的 C/C++ 文件中。
 - `text/<region>/` 存放各版游戏文本，`reference_guide/` 存放图书指南页面，
   `script/` 存放 Mary 脚本文本表。`data/scripts/` 中带文本表的编号脚本
@@ -43,9 +43,9 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
   地区变体用文件名后缀区分。
   [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。
   `data/maps/` 下的场景目录存放布局 `layout.inc` 和该场景拥有的静态地形 `terrain.inc`，季节变体可引用同一套地形。
-- `tools/` 存放本机工具。内置的 C++17 Mary 编译器及其他工程工具由 Make 自动编译。
+- `tools/` 存放本机工具。内置的 C++17 Mary 编译器及其他工程工具由[工具构建规则](make_tools.mk)自动编译。
 - `build/<region>/` 存放目标文件和生成代码，由各区域的 LDS 文件控制链接；
-  ROM、ELF 和 map 输出到工程根目录。
+  ROM、ELF、map 和调试符号文件 `.sym` 输出到工程根目录。
 
 正常构建使用工程内的源码和资源，原版 ROM 仅作为独立比较基准。
 

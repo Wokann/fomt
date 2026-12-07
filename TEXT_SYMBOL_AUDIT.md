@@ -175,7 +175,7 @@
 
 **依据：** 订单实际给予 `ITEM_TOOL_HAMMER_MYTHIC`；DE 道具文本已有正确的 `Mythischer Hammer`，可以直接沿用，不需要另造译名。
 
-[锻冶屋领取分支](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.c) · [已有德文道具名称](data/text/de/item_1.cc)
+[锻冶屋领取分支](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.c) · [已有德文道具名称](text/de/item_1.cc)
 
 <a id="a07"></a>
 ### A07．海外三版：艾利生日，生育后的选项仍使用生育前内容
@@ -271,7 +271,7 @@
 
 **依据：** `gProductInfo` 的实际价格。应修指南文字，不改价格表迎合错误说明。
 
-[JP 指南](data/text/jp/reference_guide/sell_price.cc) · [US 指南](data/text/us/reference_guide/sell_price.cc) · [实际数据](src/item.cc)
+[JP 指南](text/jp/reference_guide/sell_price.cc) · [US 指南](text/us/reference_guide/sell_price.cc) · [实际数据](src/item.cc)
 
 **用户决定（审核修订）：** 四版均采用对应道具的普通、好、高品质鸡蛋名称，分别对应50／60／80G。S／M／L只是在讨论时说明等级，不是显示名称；海外指南以这三种蛋替换原普通蛋、温泉蛋和金蛋三行。胡萝卜修为120G。英文采用 `Regular Quality Egg`、`Good Quality Egg`、`High Quality Egg`，德文采用道具名称 `Gewöhnliches Ei`、`Hochwertiges Ei`、`Sehr hochw. Ei`；日文保留三个实际道具名称。
 
@@ -286,7 +286,7 @@
 
 **依据：** 通知在玛丽与格雷结婚后送出，婚后营业告示明确是星期四休馆。
 
-[通知原文](data/text/us/reference_guide/notice_marys_library_day_off_change.cc) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.mary.c)
+[通知原文](text/us/reference_guide/notice_marys_library_day_off_change.cc) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.mary.c)
 
 <a id="b03"></a>
 ### B03．海外三版：牛羊牧场指南说可以卖鸡
@@ -299,7 +299,7 @@
 
 **依据：** 此处是牛羊商店，实际菜单出售牛、羊，不出售鸡。
 
-[指南](data/text/us/reference_guide/yodel_farm.cc) · [商店处理](src/scene_yodel_ranch_shop.cc)
+[指南](text/us/reference_guide/yodel_farm.cc) · [商店处理](src/scene_yodel_ranch_shop.cc)
 
 <a id="b04"></a>
 ### B04．海外三版：诊所营业时间表述错误，德版采用24小时制
@@ -312,7 +312,7 @@
 
 **依据：** 营业告示是09:00至16:00，英文末尾应为下午。DE 表达不够明确，但没有英文这种显式的 AM 错误。用户随后确认德版也按24小时制修为9–16 Uhr。
 
-[指南](data/text/us/reference_guide/clinic.cc) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.mary.c)
+[指南](text/us/reference_guide/clinic.cc) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.mary.c)
 
 <a id="b05"></a>
 ### B05．海外三版：料理指南多写一个重复选项
@@ -325,7 +325,7 @@
 
 **依据：** 食材齐全时的实际调用只有三个选项：`FollowRecipe`、`ImproviseRecipe`、`MakeAnotherRecipe`。指南重复列出返回项，不应新增第四个程序选项。
 
-[指南](data/text/us/reference_guide/how_to_cook.cc) · [实际菜单调用](src/scene_cooking.cc)
+[指南](text/us/reference_guide/how_to_cook.cc) · [实际菜单调用](src/scene_cooking.cc)
 
 <a id="b06"></a>
 ### B06．DE：秘银锄头误写成秘银镰刀
@@ -338,7 +338,7 @@
 
 **依据：** 所在段落描述一次耕前方六格土地，是锄头，不是镰刀。
 
-[工具指南](data/text/de/reference_guide/using_tools_1.cc)
+[工具指南](text/de/reference_guide/using_tools_1.cc)
 
 <a id="b07"></a>
 ### B07．DE：计步器“装备”误译成“升级”
@@ -351,7 +351,7 @@
 
 **依据：** `aufgerüstet` 指升级；这里的操作是装备计步器，程序没有该段所说的计步器升级。
 
-[计步器段落](data/text/de/reference_guide/using_tools_1.cc)
+[计步器段落](text/de/reference_guide/using_tools_1.cc)
 
 <a id="b08"></a>
 ### B08．海外三版：四种作物最终收获阶段写成开花
@@ -364,7 +364,7 @@
 
 **依据：** 这些行描述上述作物结成果实的收获阶段。修复只涉及四种作物，不能把花卉行中的 Flowers／Blüte 一并替换。
 
-[四版对应的作物指南](data/text/us/reference_guide/seasonal_crops.cc)
+[四版对应的作物指南](text/us/reference_guide/seasonal_crops.cc)
 
 <a id="b09"></a>
 ### B09．海外三版：疲劳段落错写成体力效果
@@ -377,7 +377,7 @@
 
 **依据：** 当前小节讲疲劳，海外复制了体力小节的含义。不是需要修改食物实际恢复字段。
 
-[体力／疲劳指南](data/text/us/reference_guide/stamina_and_fatigue.cc)
+[体力／疲劳指南](text/us/reference_guide/stamina_and_fatigue.cc)
 
 <a id="b10"></a>
 ### B10．DE：冰箱让一次“购买更多”写成“烹饪更多”
@@ -390,7 +390,7 @@
 
 **依据：** 杂货店购买说明中，德文 `kochen` 是烹饪，原意是购买。
 
-[杂货店指南](data/text/de/reference_guide/supermarket.cc)
+[杂货店指南](text/de/reference_guide/supermarket.cc)
 
 <a id="b11"></a>
 ### B11．海外三版：霍安出售的种子是否随季节变化，含义写反
@@ -403,7 +403,7 @@
 
 **依据：** 商店实现连续加入七种种子，没有对这些种子进行季节筛选。US／EU 附近还有一条孤立的 `different seasons.` 残句，可一并核对排版。
 
-[指南](data/text/us/reference_guide/wons_shop.cc) · [商品加入逻辑](src/scene_won_shop.cc)
+[指南](text/us/reference_guide/wons_shop.cc) · [商品加入逻辑](src/scene_won_shop.cc)
 
 <a id="b12"></a>
 ### B12．DE：茶叶与成品茶同名，配方原料也未区分
@@ -416,7 +416,7 @@
 
 **依据：** 原版茶叶与成品茶均称Entspannungstee。统一将茶叶道具名、说明首行和指南原料写为 `Entspann.-Teeblätter`（20字符）；这是为适配GBA料理列表20格宽度采用的界面缩写，非官方简称。完整名称 `Entspannungsteeblätter`（22字符）来自重制版德文道具文本。成品茶名称保持原样。
 
-[配方](data/text/de/reference_guide/cookbook_4.cc) · [德文茶与茶叶](data/text/de/item_2.cc)
+[配方](text/de/reference_guide/cookbook_4.cc) · [德文茶与茶叶](text/de/item_2.cc)
 
 
 **显示约束：** 料理列表的道具名区域宽20格，单字节字符按8像素推进；22字符全名会被截掉末尾 `er`。说明及指南统一采用同一缩写，避免三个入口出现不同名称。仅修正DE；JP、US、EU没有原料与成品同名问题。
@@ -444,7 +444,7 @@
 
 **拟纳入：**海外恢复铜、银锤的正确区分；日版也修正农场大石的次数。此项是指南正文，与之前你否决修改的银锤物品说明分开。
 
-来源：[蓄力等级](src/player_actor.cc:29567)、[效果表](src/animal_data.cc:93)、[石块耐久处理](src/field.cc:209)、[日文指南](data/text/jp/reference_guide/using_tools_1.cc)。
+来源：[蓄力等级](src/player_actor.cc#L12232)、[效果表](src/animal_data.cc#L95)、[石块耐久处理](src/field.cc#L209)、[日文指南](text/jp/reference_guide/using_tools_1.cc)。
 
 <a id="b14"></a>
 ### B14．房屋“两阶段扩建”误译成“建造二楼”
@@ -461,7 +461,7 @@
 
 **拟纳入：**修正 US／EU／DE 的这句说明，不改扩建机制。
 
-来源：[木工指南](data/text/us/reference_guide/woodcutters_house.cc)、[房屋扩建等级](src/farm_house.cc:171)。
+来源：[木工指南](text/us/reference_guide/woodcutters_house.cc)、[房屋扩建等级](src/farm_house.cc:171)。
 
 <a id="b15"></a>
 ### B15．孵化箱随鸡舍扩建增加，误译成可以购买
@@ -478,7 +478,7 @@
 
 **拟纳入：**海外三版改为扩建后拥有两个孵化箱。
 
-来源：[指南原文](data/text/de/reference_guide/woodcutters_house.cc)、[孵化箱数量](src/coop.cc:83)。
+来源：[指南原文](text/de/reference_guide/woodcutters_house.cc)、[孵化箱数量](src/coop.cc:83)。
 
 **补文来源及适配：** 参考重制版US `msg_Book.txt:1575` 的 `You will have two Breeding Bins.`（你将拥有两个繁殖箱），以及DE `msg_Book.txt:1618` 的 `Die Anzahl deiner Zuchtkisten wird sich erhöhen.`（你的繁殖箱数量将增加）。保留GBA术语 `Incubator`／`Brutkasten`，德文复数为 `Brutkästen`，数字均用阿拉伯数字 `2`。德文补足的数量以JP原文和 `GetIncubatorCapacity()` 为据。海外修复句分别为 `You will have 2 Incubators.` 和 `Die Anzahl deiner Brutkästen wird sich auf 2 erhöhen.`；不添加“原先1个”的比较句。
 
@@ -499,7 +499,7 @@
 
 **拟纳入：**仅 DE，把材料明确写成玉米；不改其他句意。
 
-来源：[德文指南](data/text/de/reference_guide/poultry_farm.cc)、[水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.mary.c:27)。
+来源：[德文指南](text/de/reference_guide/poultry_farm.cc)、[水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.mary.c:27)。
 
 
 ## C．人物、动作与剧情含义
@@ -545,7 +545,7 @@
 
 **依据：** 调用发生在确认参赛、接走动物时，不是比赛后归还。海外三种动物共用一句不是问题，问题是方向写反。
 
-[参赛确认原文](data/text/jp/animal_festival_selection.cc) · [调用位置](src/animal_festival_selection.cc)
+[参赛确认原文](text/jp/animal_festival_selection.cc) · [调用位置](src/animal_festival_selection.cc)
 
 <a id="c04"></a>
 ### C04．海外三版：巴基尔与安娜贺卡标题把 Anna 写成 Ann
@@ -558,7 +558,7 @@
 
 **依据：** 同一封信正文署名、发送者身份均为 Anna。文件身份不应跟着错标题改成 Ann。
 
-[贺卡标题与署名](data/text/us/reference_guide/new_year_card_basil_and_anna.cc)
+[贺卡标题与署名](text/us/reference_guide/new_year_card_basil_and_anna.cc)
 
 <a id="c05"></a>
 ### C05．DE：Lumina 的祖母误写成 Manna
@@ -571,7 +571,7 @@
 
 **依据：** 人物关系明确，DE 姓名错误。
 
-[Lumina 介绍](data/text/de/reference_guide/ngc_awl_profiles_lumina.cc)
+[Lumina 介绍](text/de/reference_guide/ngc_awl_profiles_lumina.cc)
 
 <a id="c06"></a>
 ### C06．US／EU：Sebastian 介绍中的 Romana 误写成 Manna
@@ -584,7 +584,7 @@
 
 **依据：** JP／DE 及本段前后的人物关系一致，英文中途换成了另一人。
 
-[Sebastian 介绍](data/text/us/reference_guide/ngc_awl_profiles_sebastian.cc)
+[Sebastian 介绍](text/us/reference_guide/ngc_awl_profiles_sebastian.cc)
 
 <a id="c07"></a>
 ### C07．海外三版：Gustafa 的祖先经历写成本人经历
@@ -597,7 +597,7 @@
 
 **依据：** “后裔”被改成“本人曾供职”，身世主体不同，并非单纯译名差异。
 
-[Gustafa 介绍](data/text/jp/reference_guide/ngc_awl_profiles_gustafa.cc)
+[Gustafa 介绍](text/jp/reference_guide/ngc_awl_profiles_gustafa.cc)
 
 <a id="c08"></a>
 ### C08．海外三版：Griffin 被家人厌弃，翻成因爱家而定居
@@ -610,7 +610,7 @@
 
 **依据：** 家庭关系和定居原因被翻成相反含义。此项与后面的解锁标记遗漏是两个独立问题。
 
-[Griffin 介绍](data/text/jp/reference_guide/ngc_awl_profiles_griffin.cc)
+[Griffin 介绍](text/jp/reference_guide/ngc_awl_profiles_griffin.cc)
 
 <a id="c09"></a>
 ### C09．海外三版：Hardy 入住腾出的房屋，写成跟随 Galen 来村
@@ -623,7 +623,7 @@
 
 **依据：** 搬迁关系不同：接替原住处被误译为跟随某人迁来。
 
-[Hardy 介绍](data/text/jp/reference_guide/ngc_awl_profiles_hardy.cc)
+[Hardy 介绍](text/jp/reference_guide/ngc_awl_profiles_hardy.cc)
 
 <a id="c10"></a>
 ### C10．DE：儿子介绍使用了错误的姓名标记
@@ -636,7 +636,7 @@
 
 **依据：** `<cp>` 是联机主角，`<cs>` 是其儿子。DE 当前变成“儿子自己的儿子”，应修正文标记，标题中的 `<cs>` 则正确。
 
-[儿子介绍](data/text/de/reference_guide/ngc_awl_profiles_child.cc)
+[儿子介绍](text/de/reference_guide/ngc_awl_profiles_child.cc)
 
 <a id="c11"></a>
 ### C11．海外三版：一家三口写成三个儿子
@@ -649,7 +649,7 @@
 
 **依据：** “本人＋妻子＋儿子，共三人”误译成“三个儿子”。
 
-[联机主角介绍](data/text/us/reference_guide/ngc_awl_profiles_player.cc)
+[联机主角介绍](text/us/reference_guide/ngc_awl_profiles_player.cc)
 
 
 <a id="c12"></a>
@@ -667,7 +667,7 @@
 
 **拟纳入：**海外三版修正职业描述。
 
-来源：[日文介绍](data/text/jp/reference_guide/ngc_awl_profiles_wally.cc)、[英文介绍](data/text/us/reference_guide/ngc_awl_profiles_wally.cc)、[德文介绍](data/text/de/reference_guide/ngc_awl_profiles_wally.cc)。
+来源：[日文介绍](text/jp/reference_guide/ngc_awl_profiles_wally.cc)、[英文介绍](text/us/reference_guide/ngc_awl_profiles_wally.cc)、[德文介绍](text/de/reference_guide/ngc_awl_profiles_wally.cc)。
 
 <a id="c13"></a>
 ### C13．Galen：“平时安静”变成“通常很快乐”
@@ -682,7 +682,7 @@
 
 `おとなしい` 在这里描述安静、温和的性格，不是快乐或乐天。应修正这个词义，不把妻子去世后的悲伤状态提前套到整个介绍。
 
-来源：[日文介绍](data/text/jp/reference_guide/ngc_awl_profiles_galen.cc)、[英文介绍](data/text/us/reference_guide/ngc_awl_profiles_galen.cc)、[德文介绍](data/text/de/reference_guide/ngc_awl_profiles_galen.cc)。
+来源：[日文介绍](text/jp/reference_guide/ngc_awl_profiles_galen.cc)、[英文介绍](text/us/reference_guide/ngc_awl_profiles_galen.cc)、[德文介绍](text/de/reference_guide/ngc_awl_profiles_galen.cc)。
 
 **四、确认缺失的完整人物介绍正文**
 
@@ -701,7 +701,7 @@
 
 **依据：** 后续正文仍存在，但 US／EU 少了控制其显示条件的边界，导致提前可见。
 
-[Nina 原文](data/text/us/reference_guide/ngc_awl_profiles_nina.cc)
+[Nina 原文](text/us/reference_guide/ngc_awl_profiles_nina.cc)
 
 <a id="d02"></a>
 ### D02．海外三版：Griffin 缺少第二段解锁边界
@@ -714,7 +714,7 @@
 
 **依据：** 后一段身世仍存在，却失去独立解锁限制。
 
-[Griffin 原文](data/text/us/reference_guide/ngc_awl_profiles_griffin.cc)
+[Griffin 原文](text/us/reference_guide/ngc_awl_profiles_griffin.cc)
 
 <a id="d03"></a>
 ### D03．海外三版：Nak 缺少第二段解锁边界
@@ -727,7 +727,7 @@
 
 **依据：** 同样是正文保留、控制显示的边界丢失。上述三项的 `<NNN>` 会被读取器用于等级判断，不是普通装饰文本。
 
-[Nak 原文](data/text/us/reference_guide/ngc_awl_profiles_nak.cc) · [边界读取逻辑](src/scene_reference_page.cc)
+[Nak 原文](text/us/reference_guide/ngc_awl_profiles_nak.cc) · [边界读取逻辑](src/scene_reference_page.cc)
 
 <a id="d04"></a>
 ### D04．DE：四本指南／贺卡的标题缺失，正文第一句占据固定标题位置
@@ -743,7 +743,7 @@
 
 **依据：** 第一行会固定显示，后面的正文才滚动。DE 前三本甚至把一句话拆在标题与正文之间。恢复标题时，原首句要回到正文，不能删掉。
 
-[例：Samantha](data/text/de/reference_guide/ngc_awl_profiles_samantha.cc) · [例：Gray 贺卡](data/text/de/reference_guide/new_year_card_gray.cc)
+[例：Samantha](text/de/reference_guide/ngc_awl_profiles_samantha.cc) · [例：Gray 贺卡](text/de/reference_guide/new_year_card_gray.cc)
 
 <a id="d05"></a>
 ### D05．DE：食谱中的黄油小标题缺失
@@ -756,7 +756,7 @@
 
 **依据：** 配方正文完整，但标题丢失；后面的 `☆Butterbrot` 是下一道菜，不能当作本段标题。
 
-[食谱对应段落](data/text/de/reference_guide/cookbook_2.cc)
+[食谱对应段落](text/de/reference_guide/cookbook_2.cc)
 
 
 <a id="d06"></a>
@@ -805,7 +805,7 @@ DE 仅有：
 
 即只介绍他是Wally的独子、叛逆但喜欢跟父亲跑步。
 
-来源：[JP](data/text/jp/reference_guide/ngc_awl_profiles_hugh.cc)、[US／EU对应原文](data/text/us/reference_guide/ngc_awl_profiles_hugh.cc)、[DE](data/text/de/reference_guide/ngc_awl_profiles_hugh.cc)。
+来源：[JP](text/jp/reference_guide/ngc_awl_profiles_hugh.cc)、[US／EU对应原文](text/us/reference_guide/ngc_awl_profiles_hugh.cc)、[DE](text/de/reference_guide/ngc_awl_profiles_hugh.cc)。
 
 <a id="d08"></a>
 ### D08．Samantha：海外缺两段
@@ -830,7 +830,7 @@ DE 对应内容：
 
 即只有称呼、家庭关系和简短性格介绍。DE 把部分正文放进标题的问题属于前一份清单，和本次缺段不重复计算。
 
-来源：[JP](data/text/jp/reference_guide/ngc_awl_profiles_samantha.cc)、[US／EU对应原文](data/text/us/reference_guide/ngc_awl_profiles_samantha.cc)、[DE](data/text/de/reference_guide/ngc_awl_profiles_samantha.cc)。
+来源：[JP](text/jp/reference_guide/ngc_awl_profiles_samantha.cc)、[US／EU对应原文](text/us/reference_guide/ngc_awl_profiles_samantha.cc)、[DE](text/de/reference_guide/ngc_awl_profiles_samantha.cc)。
 
 <a id="d09"></a>
 ### D09．Galen：海外缺最后一段
@@ -876,7 +876,7 @@ DE 仅有：
 
 即只有“为了研究搬来山谷的科学家”。
 
-来源：[JP](data/text/jp/reference_guide/ngc_awl_profiles_daryl.cc)、[US／EU对应原文](data/text/us/reference_guide/ngc_awl_profiles_daryl.cc)、[DE](data/text/de/reference_guide/ngc_awl_profiles_daryl.cc)。
+来源：[JP](text/jp/reference_guide/ngc_awl_profiles_daryl.cc)、[US／EU对应原文](text/us/reference_guide/ngc_awl_profiles_daryl.cc)、[DE](text/de/reference_guide/ngc_awl_profiles_daryl.cc)。
 
 以上五本合计缺 **9段正文／每个海外版本**。程序仍保留对应人物的分级显示判断，正文缺失会使提高解锁等级后无法显示日版对应的新增介绍。[人物介绍显示条件](src/scene_reference_page.cc:678)
 
@@ -948,7 +948,7 @@ DE 仅有：
 
 **依据：** 这里是游戏道具卡片，S／G 为牛奶等级。应沿用现有道具译名，不新增羊奶或山羊奶的物品身份。
 
-[节目原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [已有牛奶名称](data/text/us/item_2.cc)
+[节目原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [已有牛奶名称](text/us/item_2.cc)
 
 <a id="e06"></a>
 ### E06．海外三版：同节目第1集，把将来发售写成已经发售
@@ -1067,7 +1067,7 @@ DE 仅有：
 
 **依据：** 对应鱼种身份已经在鱼类审计中确定；节目漏掉了与鱼记录一致的修正。
 
-[第6集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [德文鱼记录](data/text/de/fishing_results_data.cc)
+[第6集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [德文鱼记录](text/de/fishing_results_data.cc)
 
 <a id="e15"></a>
 ### E15．DE：钓鱼节目第10集，把下游鱼全部说成海鱼
@@ -1093,7 +1093,7 @@ DE 仅有：
 
 **依据：** DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是 MountainTrout。此处依据游戏现有名称映射修正，不依据现代生物分类擅自重译。
 
-[第13集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [既有名称映射](data/text/de/fishing_results_data.cc)
+[第13集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [既有名称映射](text/de/fishing_results_data.cc)
 
 <a id="e17"></a>
 ### E17．US／EU：矿场研究第9集，把“255层没有下行楼梯”写成“没有通向255层的楼梯”
@@ -1171,7 +1171,7 @@ DE 仅有：
 
 **依据：** 指锅，应为 `なべ`；同类日文食谱使用正确写法。只是浊点错误。
 
-[味噌汤食谱](data/text/jp/reference_guide/cookbook_1.cc)
+[味噌汤食谱](text/jp/reference_guide/cookbook_1.cc)
 
 <a id="f03"></a>
 ### F03．海外三版：食谱牛奶单词残缺
@@ -1184,7 +1184,7 @@ DE 仅有：
 
 **依据：** 此处都是牛奶，英文 `Milk`、德文 `Milch` 被截成 `Mil`；可沿用同语现有名称。
 
-[食谱原文](data/text/de/reference_guide/cookbook_4.cc)
+[食谱原文](text/de/reference_guide/cookbook_4.cc)
 
 <a id="f04"></a>
 ### F04．DE：酱油名称出现错误字符
@@ -1197,4 +1197,4 @@ DE 仅有：
 
 **依据：** 同语言另一食谱已有 `Soyasoße`。此处 `ﾟ` 不是正常德文拼写，应按已有正确文本修正。
 
-[错误文本](data/text/de/reference_guide/cookbook_4.cc) · [已有正确拼写](data/text/de/reference_guide/cookbook_2.cc)
+[错误文本](text/de/reference_guide/cookbook_4.cc) · [已有正确拼写](text/de/reference_guide/cookbook_2.cc)
