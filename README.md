@@ -56,8 +56,10 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
 - `tools/` contains the host tools. The bundled C++17 Mary compiler and other
   project tools are built automatically by the [host tool rules](make_tools.mk).
 - `build/<region>/` holds compiled objects and generated code. Each region's
-  LDS file controls linking; the ROM, ELF, map, and debugger `.sym` file are written to the project
-  root.
+  LDS file lists the object sections to link. When adding a source file with
+  game code or data, add the corresponding object sections to each affected
+  region's LDS file. The ROM, ELF, map, and debugger `.sym` file are written
+  to the project root.
 
 Normal builds use the project's source code and resources. Base ROMs serve as
 independent comparison material.
