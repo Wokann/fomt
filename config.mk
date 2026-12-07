@@ -32,7 +32,6 @@ ifeq ($(GAME_REGION),US)
   GAME_CODE := A4NE
   MAKER_CODE := E9
   LDS := fomt_us.lds
-  LDS_LINK_PATH := ../../fomt_us.lds
 else ifeq ($(GAME_REGION),JP)
   BUILD_NAME := fomt_jp
   REGION_DIR := jp
@@ -41,7 +40,6 @@ else ifeq ($(GAME_REGION),JP)
   GAME_CODE := A4NJ
   MAKER_CODE := 99
   LDS := fomt_jp.lds
-  LDS_LINK_PATH := ../../fomt_jp.lds
 else ifeq ($(GAME_REGION),EU)
   BUILD_NAME := fomt_eu
   REGION_DIR := eu
@@ -50,7 +48,6 @@ else ifeq ($(GAME_REGION),EU)
   GAME_CODE := A4NP
   MAKER_CODE := E9
   LDS := fomt_eu.lds
-  LDS_LINK_PATH := ../../fomt_eu.lds
 else ifeq ($(GAME_REGION),DE)
   BUILD_NAME := fomt_de
   REGION_DIR := de
@@ -59,7 +56,8 @@ else ifeq ($(GAME_REGION),DE)
   GAME_CODE := A4ND
   MAKER_CODE := E9
   LDS := fomt_de.lds
-  LDS_LINK_PATH := ../../fomt_de.lds
 else
   $(error Unsupported GAME_REGION '$(GAME_REGION)'; expected US, JP, EU, or DE)
 endif
+
+LDS_LINK_PATH := ../../$(LDS)

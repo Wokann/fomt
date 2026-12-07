@@ -154,18 +154,8 @@ compare: all
 # Select one encoding table for C/C++, guides, and Mary scripts.
 TEXT_CHARMAP ?= charmap.txt
 
-ifeq ($(GAME_REGION),JP)
-TEXT_REGION := jp
-else ifeq ($(GAME_REGION),EU)
-TEXT_REGION := eu
-else ifeq ($(GAME_REGION),DE)
-TEXT_REGION := de
-else
-TEXT_REGION := us
-endif
-
 TEXT_DIR := text
-REGION_TEXT_DIR := $(TEXT_DIR)/$(TEXT_REGION)
+REGION_TEXT_DIR := $(TEXT_DIR)/$(REGION_DIR)
 
 # Exclude fragments compiled inside src owners from the standalone text objects.
 REGION_TEXT_SOURCES := $(wildcard $(REGION_TEXT_DIR)/*.cc)
