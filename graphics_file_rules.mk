@@ -4,6 +4,8 @@
 # graphics artifacts. Outputs live beside their authoring sources under
 # graphics/; build/ is reserved for compiler and linker intermediates.
 
+GRAPHICS_RULES := graphics_file_rules.mk
+
 FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/others/farm_status_secondary_tilemaps
 INTRO_TILEMAPS_SOURCE_DIR := graphics/others/intro_story
 INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
@@ -38,10 +40,10 @@ GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
 $(GRAPHICS_C_OBJECTS): FOMT_C_INCBIN := 1
 
 # Scan after CPP so the dependency file follows the same region as the C source.
-$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) graphics_file_rules.mk
+$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
 	$(FOMT_SCAN_C)
 	@$(CPP) $(CPPFLAGS) -P $< -o $(@:.d=.incbin.c)
-	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(echo "$$assets" | tr '\n' ' ')" >> $@
+	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ')" >> $@
 
 # The menu's three poses share the complete tile stream from group zero.
 UI_HAND_CURSOR_DOMAIN := $(if $(filter JP,$(GAME_REGION)),jp,us)
@@ -92,7 +94,7 @@ $(OAM_PACK): $(OAM_PACK_DIR)/oam_pack.c $(OAM_PACK_DIR)/Makefile
 FONT_DIR := graphics/others/font
 FONT_FILES := $(patsubst %.bmp,%.1bpp,$(wildcard $(FONT_DIR)/*.bmp))
 $(FONT_FILES): FONT_TRIM := trim-grid-12-from-16
-$(FONT_DIR)/%.padded.1bpp: $(FONT_DIR)/%.bmp $(GFX_TOOL)
+$(FONT_DIR)/%.padded.1bpp: $(FONT_DIR)/%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
 
 $(FONT_DIR)/single_width_font.1bpp: FONT_GRID := 16 487
@@ -102,11 +104,11 @@ $(FONT_DIR)/special_single_width.1bpp: FONT_GRID := 14 14
 $(FONT_DIR)/special_double_width_81cd.jp.1bpp: FONT_TRIM := trim-grid-16x12-from-16x16
 $(addprefix $(FONT_DIR)/,special_single_width_c3.1bpp special_double_width_81cd.jp.1bpp): FONT_GRID := 1 1
 
-$(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD)
+$(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPHICS_RULES)
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
 
 # The actor sheets follow OAM poses and layers. Their maps restore archive tile order.
-graphics/archives/actors/actor_animation_tiles_%.4bpp: graphics/archives/actors/actor_animation_tiles_%.bmp graphics/archives/actors/actor_animation_tiles_%.map $(GFX_TOOL)
+graphics/archives/actors/actor_animation_tiles_%.4bpp: graphics/archives/actors/actor_animation_tiles_%.bmp graphics/archives/actors/actor_animation_tiles_%.map $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
 
 # The last row of these BMP sheets contains image-only padding.
@@ -509,7 +511,7 @@ $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_2.map.lz:
 $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --filter=3
 
-%.lz: % $(FOMT_LZ_TOOL)
+%.lz: % $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	@$(if $(FOMT_LZ_ENCODE),$(FOMT_LZ_TOOL) $(firstword $(FOMT_LZ_ENCODE)) $< $@ $(wordlist 2,99,$(FOMT_LZ_ENCODE)),$(error Missing FoMT codec parameters for $@))
 
 $(INTRO_CREDITS_BG_CHARACTER_TILES).lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,12 --greedy --tie=exchange --tail=$(INTRO_CREDITS_BG_CHARACTER_TRAILER)
@@ -522,7 +524,7 @@ graphics/archives/intro_title_screen/title_frame_tiles.us.4bpp: GFX_TILE_COUNT :
 graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp: GFX_TILE_COUNT := 97
 graphics/archives/intro_title_screen/title_frame_palettes.jp.gbapal: GFX_PALETTE_COLORS := 32
 graphics/archives/intro_title_screen/title_frame_palettes.us.gbapal: GFX_PALETTE_COLORS := 48
-$(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) graphics_file_rules.mk
+$(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
 	@printf '#define INTRO_SCENE_RESOURCE_BYTES %s\n' "$$(wc -c < $<)" > $@
 ifeq ($(GAME_REGION),JP)
@@ -533,7 +535,7 @@ endif
 
 # Reuse the existing generated-size-header mechanism. The allocator reserves
 # a power-of-two count of 32-byte OBJ tile units, rounded up for the payload.
-$(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) graphics_file_rules.mk
+$(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
 	@shared_tiles=$$(wc -c < graphics/others/text_window/border.4bpp); shared_palettes=$$(wc -c < graphics/others/text_window/border.gbapal); \
 	bytes=$$(wc -c < $(UI_HAND_CURSOR_TILES)); units=$$((($$bytes + 31) / 32)); shift=0; capacity=1; \
@@ -543,23 +545,23 @@ $(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/oth
 # Standard source-adjacent conversions mirror pret's graphics_file_rules.mk.
 # Assets that need exact record packing or a retail-compatible compressor keep
 # dedicated rules above; indexed tiles use these shared rules.
-%.1bpp: %.bmp $(GFX_TOOL)
+%.1bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
 
-%.1bpp: %.png $(GFX_TOOL)
+%.1bpp: %.png $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
 
-%.4bpp: %.bmp $(GFX_TOOL)
+%.4bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
-%.4bpp: %.png $(GFX_TOOL)
+%.4bpp: %.png $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
-%.8bpp: %.bmp $(GFX_TOOL)
+%.8bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
-%.8bpp: %.png $(GFX_TOOL)
+%.8bpp: %.png $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
-%.gbapal: %.pal $(GFX_TOOL)
+%.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_PALETTE_COLORS),-num_colors $(GFX_PALETTE_COLORS))

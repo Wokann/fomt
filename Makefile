@@ -9,6 +9,8 @@
 
 include config.mk
 
+BUILD_RULES := Makefile config.mk
+
 INCLUDE_DIRS := \
   tools/agbcc/include \
   tools/libagbc++
@@ -192,8 +194,8 @@ REGION_TEXT_DIR := $(TEXT_DIR)/$(TEXT_REGION)
 # Exclude fragments compiled inside src owners from the standalone text objects.
 REGION_TEXT_SOURCES := $(wildcard $(REGION_TEXT_DIR)/*.cc)
 REGION_TEXT_FRAGMENTS := $(addprefix $(REGION_TEXT_DIR)/, \
-    $(shell grep -RhoE '^#include FOMT_TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
-    $(SRC_DIR) include | sed -e 's/^.*INCLUDE.//' -e 's/.$$//' | sort -u))
+    $(sort $(shell grep -RhoE '^#include FOMT_TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
+    $(SRC_DIR) include | sed -e 's/^.*INCLUDE.//' -e 's/.$$//')))
 STAFF_CREDITS_SOURCE := $(REGION_TEXT_DIR)/staff_credits.cc
 REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/%.o,\
     $(filter-out $(REGION_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(REGION_TEXT_SOURCES)))
@@ -296,18 +298,18 @@ endef
 # Every article remains a deliberately non-C++ text source.  One collection
 # invocation emits one physical C++ object: master directory, group text, and
 # the matching line-pointer tables in exact ROM order.
-$(GUIDE_GENERATED_SOURCE): $(GUIDE_COLLECTION_MANIFEST) $(GUIDE_PAGE_SOURCES) $(TEXT_TOOL) $(TEXT_CHARMAP) include/config.h
+$(GUIDE_GENERATED_SOURCE): $(GUIDE_COLLECTION_MANIFEST) $(GUIDE_PAGE_SOURCES) $(TEXT_TOOL) $(TEXT_CHARMAP) include/config.h $(BUILD_RULES)
 	@mkdir -p $(dir $@)
 	$(TEXT_TOOL) guide-collection $(TEXT_CHARMAP) $(GAME_REGION) $(GUIDE_COLLECTION_MANIFEST) $@ $(CONFIG_DEFINES)
 
-$(GUIDE_GENERATED_DEP): $(GUIDE_GENERATED_SOURCE)
+$(GUIDE_GENERATED_DEP): $(GUIDE_GENERATED_SOURCE) $(BUILD_RULES)
 	$(FOMT_SCAN_C)
 
 $(GUIDE_GENERATED_OBJ): $(GUIDE_GENERATED_SOURCE) $(GUIDE_GENERATED_DEP) $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
 	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
 
 # Regional sources link at region-neutral paths.
-$(REGION_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(REGION_TEXT_DIR)/%.cc
+$(REGION_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(REGION_TEXT_DIR)/%.cc $(BUILD_RULES)
 	$(FOMT_SCAN_C)
 
 $(REGION_TEXT_OBJS): $(BUILD_DIR)/$(TEXT_DIR)/%.o: $(REGION_TEXT_DIR)/%.cc $(BUILD_DIR)/$(TEXT_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
@@ -330,10 +332,10 @@ $(ELF): $(ALL_OBJS) $(LDS)
 	@cd $(BUILD_DIR) && $(LD) -T $(LDS_LINK_PATH) -Map "$(abspath $(MAP))" -L../../tools/agbcc/lib -lgcc -lc $(ALL_OBJS:$(BUILD_DIR)/%=%) -o "$(abspath $@)"
 	@$(STRIP) -N .gcc2_compiled. $(ELF)
 
-$(BUILD_DIR)/%.d: %.c
+$(BUILD_DIR)/%.d: %.c $(BUILD_RULES)
 	$(FOMT_SCAN_C)
 
-$(BUILD_DIR)/%.d: %.cc
+$(BUILD_DIR)/%.d: %.cc $(BUILD_RULES)
 	$(FOMT_SCAN_C)
 
 $(BUILD_DIR)/%.o: %.c $(BUILD_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1)
@@ -343,8 +345,10 @@ $(BUILD_DIR)/%.o: %.cc $(BUILD_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
 	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
 
 # GAS includes inside inline assembly are invisible to the C dependency pass.
-GBA_ASM_USERS := $(shell grep -lF 'asm/gba.inc' $(C_SRCS) $(CXX_SRCS))
-$(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(basename $(GBA_ASM_USERS)))): asm/gba.inc
+define INLINE_ASM_DEPENDENCY
+$(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(basename $(shell grep -lF '$(1)' $(C_SRCS) $(CXX_SRCS))))): $(1)
+endef
+$(foreach inc,asm/gba.inc asm/macro.inc,$(eval $(call INLINE_ASM_DEPENDENCY,$(inc))))
 
 # This remains the ordinary C++ rule above.  Its explicit authoring marker
 # needs only the selected visible-credit input; field layout is source-derived.
@@ -353,7 +357,7 @@ $(BUILD_DIR)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 
 # Scan before assembly so a missing generated resource can be built from its
 # authored source. Nested include edits also update the dependency graph.
-$(BUILD_DIR)/%.d: %.s $(SCANINC) Makefile config.mk
+$(BUILD_DIR)/%.d: %.s $(SCANINC) $(BUILD_RULES)
 	@mkdir -p $(dir $@)
 	@$(SCANINC) -M $@ $(SCANINC_DEFINES) $(INCFLAGS) -I . -I include -I sound $<
 
