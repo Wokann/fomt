@@ -1,3 +1,4 @@
+#include "hardware_blend.hh"
 #include "scroll_menu.hh"
 // Native menu/page drawing contains the same real descriptor queue expansion.
 #include "hardware_dma_queue.hh"
@@ -115,230 +116,82 @@ void UpdateScrollMenu(ScrollMenu * menu)
     menu->page.Get()->Draw();
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    "    .global RunScrollMenu\n"
-    "    .thumb_func\n"
-    "RunScrollMenu: @ 0x08076600\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    sub sp, #0x18\n"
-    "    adds r6, r0, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0x3f\n"
-    "    strh r2, [r1]\n"
-    "    adds r0, #0x50\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    adds r1, r0, #0\n"
-    "    add r4, sp, #4\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #4]\n"
-    "    str r0, [r4, #4]\n"
-    "    ldr r0, .Ljp_080766C0\n"
-    "    str r0, [sp, #0xc]\n"
-    "    add r0, sp, #0x10\n"
-    "    bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "    ldr r1, .Ljp_080766C4\n"
-    "    add r0, sp, #0x10\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl BeginHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r1, [r0, #8]\n"
-    "    ldr r2, [r1, #0x10]\n"
-    "    adds r1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetScrollMenuPosition\n"
-    "    lsls r5, r0, #4\n"
-    "    mov sb, r4\n"
-    ".Ljp_0807665E:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareFrame\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareInput\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareHeldKeys\n"
-    "    str r0, [sp, #0x14]\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwarePressedKeys\n"
-    "    adds r4, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareRepeatedKeys\n"
-    "    adds r7, r0, #0\n"
-    "    ldr r1, [sp, #4]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    blt .Ljp_080766FC\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08076694\n"
-    "    b .Ljp_080767AE\n"
-    ".Ljp_08076694:\n"
-    "    movs r0, #2\n"
-    "    ands r0, r4\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080766C8\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    "    add r0, sp, #0x10\n"
-    "    ldr r1, .Ljp_080766C4\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl EndHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r1, [r0, #8]\n"
-    "    ldr r2, [r1, #0x10]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    b .Ljp_080766FC\n"
-    "    .align 2, 0\n"
-    ".Ljp_080766C0: .word __vt_19HardwareBlendObject\n"
-    ".Ljp_080766C4: .word 0x00000889\n"
-    ".Ljp_080766C8:\n"
-    "    movs r1, #0x8e\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080766FC\n"
-    "    movs r0, #4\n"
-    "    ands r0, r4\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080766FC\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    "    add r0, sp, #0x10\n"
-    "    ldr r1, .Ljp_0807671C\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl EndHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r1, [r0, #8]\n"
-    "    ldr r2, [r1, #0x10]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    ".Ljp_080766FC:\n"
-    "    add r3, sp, #0x14\n"
-    "    ldrb r1, [r3]\n"
-    "    movs r0, #0x40\n"
-    "    ands r0, r1\n"
-    "    adds r2, r3, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076736\n"
-    "    cmp r5, #0\n"
-    "    ble .Ljp_0807672E\n"
-    "    ldrb r1, [r2, #1]\n"
-    "    movs r0, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076720\n"
-    "    subs r5, #0x80\n"
-    "    b .Ljp_0807672E\n"
-    "    .align 2, 0\n"
-    ".Ljp_0807671C: .word 0x00000889\n"
-    ".Ljp_08076720:\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0807672C\n"
-    "    subs r5, #8\n"
-    "    b .Ljp_0807672E\n"
-    ".Ljp_0807672C:\n"
-    "    subs r5, #0x40\n"
-    ".Ljp_0807672E:\n"
-    "    cmp r5, #0\n"
-    "    bge .Ljp_08076776\n"
-    "    movs r5, #0\n"
-    "    b .Ljp_08076776\n"
-    ".Ljp_08076736:\n"
-    "    movs r0, #0x80\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076780\n"
-    "    ldr r0, [r6, #8]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    movs r1, #0xe\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    subs r0, #0xa0\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r2, r0, #0x10\n"
-    "    asrs r0, r5, #4\n"
-    "    cmp r0, r2\n"
-    "    bge .Ljp_0807676E\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    movs r0, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076760\n"
-    "    adds r5, #0x80\n"
-    "    b .Ljp_0807676E\n"
-    ".Ljp_08076760:\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0807676C\n"
-    "    adds r5, #8\n"
-    "    b .Ljp_0807676E\n"
-    ".Ljp_0807676C:\n"
-    "    adds r5, #0x40\n"
-    ".Ljp_0807676E:\n"
-    "    asrs r0, r5, #4\n"
-    "    cmp r0, r2\n"
-    "    ble .Ljp_08076776\n"
-    "    lsls r5, r2, #4\n"
-    ".Ljp_08076776:\n"
-    "    asrs r1, r5, #4\n"
-    "    adds r0, r6, #0\n"
-    "    bl SetScrollMenuPosition\n"
-    "    b .Ljp_080767A6\n"
-    ".Ljp_08076780:\n"
-    "    lsls r1, r7, #0x1b\n"
-    "    lsls r0, r7, #0x1a\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljp_080767A6\n"
-    "    ldr r2, [r6, #4]\n"
-    "    lsls r0, r7, #0x18\n"
-    "    lsrs r0, r0, #0x1c\n"
-    "    movs r1, #1\n"
-    "    bics r1, r0\n"
-    "    ldr r2, [r2, #0xc]\n"
-    "    adds r0, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetScrollMenuPosition\n"
-    "    lsls r5, r0, #4\n"
-    ".Ljp_080767A6:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateScrollMenu\n"
-    "    b .Ljp_0807665E\n"
-    ".Ljp_080767AE:\n"
-    "    mov r0, sb\n"
-    "    movs r1, #2\n"
-    "    bl _._19HardwareBlendObject\n"
-    "    add sp, #0x18\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-);
+static inline u32 GetRepeatedPageDirection(u32 keys)
+{
+    u8 const rightward = static_cast<u8>(keys) >> 4;
+    u32 direction = 1;
+    direction &= ~rightward;
+    return direction;
+}
+
+void RunScrollMenu(ScrollMenu * menu)
+{
+    GetHardwareDisplayState(reinterpret_cast<void * const *>(&menu->state))->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(&menu->state)));
+    blend.blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+    u32 exiting = 0;
+    i32 position = GetScrollMenuPosition(menu) << 4;
+    for (;;) {
+        UpdateHardwareFrame(menu);
+        UpdateHardwareInput(reinterpret_cast<void * const *>(&menu->state));
+        HardwareKeySnapshot held;
+        held.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(&menu->state));
+        u32 pressed = GetHardwarePressedKeys(reinterpret_cast<void * const *>(&menu->state));
+        HardwareKeySnapshot repeated;
+        repeated.value = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(&menu->state));
+        if (!blend.IsLinked()) {
+            if (exiting)
+                return;
+            if (pressed & B_BUTTON) {
+                exiting = 1;
+                blend.blend.End(0x889, 1, 1);
+                GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+            } else if (menu->allow_select_exit && (pressed & SELECT_BUTTON)) {
+                exiting = 1;
+                blend.blend.End(0x889, 1, 1);
+                GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+            }
+        }
+        u32 const up = reinterpret_cast<u8 const *>(&held.value)[0] & DPAD_UP;
+        u8 const * const held_bytes = reinterpret_cast<u8 const *>(&held.value);
+        u8 const * const up_keys = held_bytes;
+        if (up) {
+            if (position > 0) {
+                if (up_keys[1] & (R_BUTTON >> 8))
+                    position -= 0x80;
+                else if (up_keys[1] & (L_BUTTON >> 8))
+                    position -= 8;
+                else
+                    position -= 0x40;
+            }
+            if (position < 0)
+                position = 0;
+            SetScrollMenuPosition(menu, position >> 4);
+        } else if (held_bytes[0] & DPAD_DOWN) {
+            i32 bottom = GetScrollMenuBottomOffset(*menu->page->scroll.value);
+            if ((position >> 4) < bottom) {
+                if (held_bytes[1] & (R_BUTTON >> 8))
+                    position += 0x80;
+                else if (held_bytes[1] & (L_BUTTON >> 8))
+                    position += 8;
+                else
+                    position += 0x40;
+            }
+            if ((position >> 4) > bottom)
+                position = bottom << 4;
+            SetScrollMenuPosition(menu, position >> 4);
+        } else {
+            u32 right = repeated.value << 27;
+            u32 left = repeated.value << 26;
+            if ((right >> 31) != (left >> 31)) {
+                menu->ChangePage(GetRepeatedPageDirection(repeated.value));
+                position = GetScrollMenuPosition(menu) << 4;
+            }
+        }
+        UpdateScrollMenu(menu);
+    }
+}
 
 void ClearScrollMenuPage(ScrollMenu * menu)
 {
@@ -388,6 +241,8 @@ ScrollMenuPage::~ScrollMenuPage()
 }
 
 asm_unified(
+    ".include \"asm/macro.inc\"\n"
+    ".include \"asm/gba.inc\"\n"
     ".text\n"
     "    .global Draw__14ScrollMenuPage\n"
     "    .thumb_func\n"
