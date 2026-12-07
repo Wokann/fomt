@@ -1,3 +1,6 @@
+	.ifndef MUSIC_VOICE_MACROS
+	.equ MUSIC_VOICE_MACROS, 1
+
 	.macro voice_directsound base_midi_key:req, pan:req, sample_data_pointer:req, attack:req, decay:req, sustain:req, release:req
 	.byte 0
 	_voice_directsound \base_midi_key, \pan, \sample_data_pointer, \attack, \decay, \sustain, \release
@@ -119,3 +122,5 @@
 	.word \voice_group_pointer
 	.word 0
 	.endm
+
+	.endif

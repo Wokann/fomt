@@ -1,3 +1,6 @@
+.ifndef ASM_MACROS
+.equ ASM_MACROS, 1
+
 .MACRO ARM_FUNC_START name
 	.ALIGN 2, 0
 	.GLOBAL \name
@@ -45,3 +48,5 @@
 	.thumb_func
 	.type \name, function
 	.endm
+
+.endif

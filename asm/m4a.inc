@@ -43,6 +43,8 @@
     .equiv MPT_FLG_START,  0x40
     .equiv MPT_FLG_EXIST,  0x80
 
+    .pushsection .text
+
     .macro struct_begin
     .struct 0
     .endm
@@ -258,6 +260,8 @@
 
     .purgem struct_field
     .purgem struct_begin
+
+    .popsection
 
     .macro song label:req, music_player:req, unknown:req
     .4byte \label
