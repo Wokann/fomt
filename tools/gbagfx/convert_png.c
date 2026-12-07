@@ -6,6 +6,7 @@
 #include "global.h"
 #include "convert_png.h"
 #include "gfx.h"
+#include "util.h"
 
 static FILE *PngReadOpen(char *path, png_structp *pngStruct, png_infop *pngInfo)
 {
@@ -247,7 +248,7 @@ void WritePng(char *path, struct Image *image)
 
     png_write_end(png_ptr, NULL);
 
-    fclose(fp);
+    CloseOutputFile(fp, path);
 
     png_destroy_write_struct(&png_ptr, &info_ptr);
     free(row_pointers);

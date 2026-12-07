@@ -131,5 +131,12 @@ void WriteWholeFile(char *path, void *buffer, int bufferSize)
 	if (fwrite(buffer, bufferSize, 1, fp) != 1)
 		FATAL_ERROR("Failed to write to \"%s\".\n", path);
 
-	fclose(fp);
+	CloseOutputFile(fp, path);
+}
+
+void CloseOutputFile(FILE *fp, const char *path)
+{
+	int writeError = ferror(fp);
+	if (fclose(fp) != 0 || writeError)
+		FATAL_ERROR("Failed to write to \"%s\".\n", path);
 }

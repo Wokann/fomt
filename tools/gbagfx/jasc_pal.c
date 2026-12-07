@@ -157,6 +157,8 @@ void ReadJascPalette(char *path, struct Palette *palette)
 void WriteJascPalette(char *path, struct Palette *palette)
 {
     FILE *fp = fopen(path, "wb");
+    if (fp == NULL)
+        FATAL_ERROR("Failed to open \"%s\" for writing.\n", path);
 
     fputs("JASC-PAL\r\n", fp);
     fputs("0100\r\n", fp);
@@ -168,5 +170,5 @@ void WriteJascPalette(char *path, struct Palette *palette)
         fprintf(fp, "%d %d %d\r\n", color->red, color->green, color->blue);
     }
 
-    fclose(fp);
+    CloseOutputFile(fp, path);
 }

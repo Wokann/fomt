@@ -567,5 +567,5 @@ void WriteGbaPalette(char *path, struct Palette *palette)
 		fputc(paletteEntry >> 8, fp);
 	}
 
-	fclose(fp);
+	CloseOutputFile(fp, path);
 }
