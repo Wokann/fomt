@@ -57,6 +57,10 @@ static int s_minNote;
 static int s_maxNote;
 static int s_runningStatus;
 static const char s_waitMarker[] = "M4A:wait";
+constexpr int M4A_CLOCKS_PER_QUARTER_NOTE = 24;
+constexpr int M4A_CLOCKS_PER_WHOLE_NOTE = 4 * M4A_CLOCKS_PER_QUARTER_NOTE;
+constexpr int M4A_MAX_EVENT_CLOCKS = 96;
+
 static const char s_initialVolumeMarker[] = "M4A:initial-vol";
 
 void Seek(long offset)
@@ -388,7 +392,7 @@ bool ReadSeqEvent(Event& event)
 
             Skip(2); // ignore other values
 
-            int clockTicks = 96 * numerator * g_clocksPerBeat;
+            int clockTicks = M4A_CLOCKS_PER_WHOLE_NOTE * numerator * g_clocksPerBeat;
             int denominator = 1 << denominatorExponent;
             int timeSig = clockTicks / denominator;
 
@@ -712,7 +716,7 @@ void ConvertTimes(std::vector<Event>& events, bool m4aTimeline)
 {
     for (Event& event : events)
     {
-        event.time = (24 * g_clocksPerBeat * event.time) / g_midiTimeDiv;
+        event.time = (M4A_CLOCKS_PER_QUARTER_NOTE * g_clocksPerBeat * event.time) / g_midiTimeDiv;
 
         if (event.type == EventType::Note)
         {
@@ -720,14 +724,14 @@ void ConvertTimes(std::vector<Event>& events, bool m4aTimeline)
 
             if (event.param2 < 0)
                 continue;
-            std::uint32_t duration = (24 * g_clocksPerBeat * event.param2) / g_midiTimeDiv;
+            std::uint32_t duration = (M4A_CLOCKS_PER_QUARTER_NOTE * g_clocksPerBeat * event.param2) / g_midiTimeDiv;
 
             if (duration == 0)
                 duration = 1;
-            if (m4aTimeline && duration > 96)
-                RaiseError("M4A track %d: notes longer than 96 ticks require an explicit tie", g_agbTrack);
+            if (m4aTimeline && duration > M4A_MAX_EVENT_CLOCKS)
+                RaiseError("M4A track %d: notes longer than %d ticks require an explicit tie", g_agbTrack, M4A_MAX_EVENT_CLOCKS);
 
-            if (!g_exactGateTime && duration < 96)
+            if (!g_exactGateTime && duration < M4A_MAX_EVENT_CLOCKS)
                 duration = g_noteDurationLUT[duration];
 
             event.param2 = duration;
@@ -750,7 +754,7 @@ void SelectM4aTies(std::vector<Event>& events)
         }
         if (note == events.end() || note->time != it->time)
             RaiseError("M4A:tie at tick %d has no matching note in track %d", it->time, g_agbTrack);
-        note->param2 = -1;
+        note->param2 = TIED_NOTE_DURATION;
     }
 }
 
@@ -863,7 +867,7 @@ std::unique_ptr<std::vector<Event>> InsertTimingEvents(std::vector<Event>& inEve
     Event timingEvent = {};
     timingEvent.time = 0;
     timingEvent.type = EventType::TimeSignature;
-    timingEvent.param2 = 96 * g_clocksPerBeat;
+    timingEvent.param2 = M4A_CLOCKS_PER_WHOLE_NOTE * g_clocksPerBeat;
 
     for (const Event& event : inEvents)
     {
@@ -901,14 +905,14 @@ std::unique_ptr<std::vector<Event>> SplitTime(std::vector<Event>& inEvents)
     {
         std::int32_t diff = event.time - time;
 
-        if (diff > 96)
+        if (diff > M4A_MAX_EVENT_CLOCKS)
         {
-            int wholeNoteCount = (diff - 1) / 96;
-            diff -= 96 * wholeNoteCount;
+            int wholeNoteCount = (diff - 1) / M4A_MAX_EVENT_CLOCKS;
+            diff -= M4A_MAX_EVENT_CLOCKS * wholeNoteCount;
 
             for (int i = 0; i < wholeNoteCount; i++)
             {
-                time += 96;
+                time += M4A_MAX_EVENT_CLOCKS;
                 Event timeSplitEvent = {};
                 timeSplitEvent.time = time;
                 timeSplitEvent.type = EventType::TimeSplit;
@@ -940,10 +944,10 @@ std::unique_ptr<std::vector<Event>> CreateTies(std::vector<Event>& inEvents)
 
     for (const Event& event : inEvents)
     {
-        if (event.type == EventType::Note && event.param2 > 96)
+        if (event.type == EventType::Note && event.param2 > M4A_MAX_EVENT_CLOCKS)
         {
             Event tieEvent = event;
-            tieEvent.param2 = -1;
+            tieEvent.param2 = TIED_NOTE_DURATION;
             outEvents->push_back(tieEvent);
 
             Event eotEvent = {};
@@ -1009,8 +1013,7 @@ int CalculateCompressionScore(std::vector<Event>& events, int index)
             }
 
             std::int32_t duration = events[i].param2;
-            // CreateTies uses -1 for an open-ended note, as does PrintNote.
-            std::int32_t durationCode = duration == -1 ? -1 : g_noteDurationLUT[duration];
+            std::int32_t durationCode = duration == TIED_NOTE_DURATION ? TIED_NOTE_DURATION : g_noteDurationLUT[duration];
 
             if (durationCode != lastDuration)
             {
@@ -1032,7 +1035,7 @@ int CalculateCompressionScore(std::vector<Event>& events, int index)
 
             if (events[i].type == lastType)
             {
-                if ((lastType != EventType::Controller && (int)lastType != 0x25 && lastType != EventType::EndOfTie) || events[i].param1 == lastParam1)
+                if ((lastType != EventType::Controller && lastType != EventType::EndOfTie) || events[i].param1 == lastParam1)
                 {
                     score++;
                 }

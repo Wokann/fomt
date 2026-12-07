@@ -29,6 +29,8 @@ enum class MidiFormat
     MultiTrack
 };
 
+constexpr int TIED_NOTE_DURATION = -1;
+
 enum class EventType
 {
     EndOfTie = 0x01,

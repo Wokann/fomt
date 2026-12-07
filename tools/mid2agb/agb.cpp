@@ -150,14 +150,14 @@ void PrintNote(const Event& event)
 {
     int note = event.note;
     int velocity = g_noteVelocityLUT[event.param1];
-    int duration = -1;
+    int duration = TIED_NOTE_DURATION;
 
-    if (event.param2 != -1)
+    if (event.param2 != TIED_NOTE_DURATION)
         duration = g_noteDurationLUT[event.param2];
 
     int gateTimeParam = 0;
 
-    if (g_exactGateTime && duration != -1)
+    if (g_exactGateTime && duration != TIED_NOTE_DURATION)
         gateTimeParam = event.param2 - duration;
 
     char gtpBuf[16];
@@ -169,7 +169,7 @@ void PrintNote(const Event& event)
 
     char opName[16];
 
-    if (duration == -1)
+    if (duration == TIED_NOTE_DURATION)
         std::strcpy(opName, "TIE   ");
     else
         std::snprintf(opName, sizeof(opName), "N%02u   ", duration);
