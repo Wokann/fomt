@@ -575,107 +575,71 @@ i32 GameSceneMenuCursorData::MoveLeft()
     return next;
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start MoveRight__23GameSceneMenuCursorData\n"
-    "MoveRight__23GameSceneMenuCursorData:\n"
-    ".align 2, 0\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r5, r0, #0\n"
-    "ldr r1, [r5]\n"
-    "ldr r7, [r1, #0x78]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r7, r2\n"
-    "ldr r6, [r0]\n"
-    "str r6, [r5, #0xc]\n"
-    "ldr r1, [r1, #0x7c]\n"
-    "mov ip, r1\n"
-    "adds r0, r2, #0\n"
-    "add r0, ip\n"
-    "ldr r0, [r0]\n"
-    "adds r4, r0, #0\n"
-    "adds r4, #9\n"
-    "str r4, [r5, #0x10]\n"
-    "ldr r1, .Lmenu_5_0_0048\n"
-    "ldr r3, [r5, #4]\n"
-    "lsls r0, r3, #4\n"
-    "adds r1, #0xc\n"
-    "adds r0, r0, r1\n"
-    "ldr r2, [r0]\n"
-    "cmp r2, #8\n"
-    "bgt .Lmenu_5_0_0064\n"
-    "cmp r2, #0\n"
-    "bne .Lmenu_5_0_004c\n"
-    "movs r1, #0x9f\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lmenu_5_0_008e\n"
-    "movs r2, #9\n"
-    "b .Lmenu_5_0_008e\n"
-    ".align 2, 0\n"
-    ".Lmenu_5_0_0048: .word gMenuGridNavigation\n"
-    ".Lmenu_5_0_004c:\n"
-    "cmp r2, r6\n"
-    "ble .Lmenu_5_0_008e\n"
-    "cmp r3, #0x11\n"
-    "bne .Lmenu_5_0_005e\n"
-    "movs r2, #1\n"
-    "b .Lmenu_5_0_008e\n"
-    ".Lmenu_5_0_0058:\n"
-    "lsls r0, r2, #4\n"
-    "adds r0, r0, r1\n"
-    "ldr r2, [r0]\n"
-    ".Lmenu_5_0_005e:\n"
-    "cmp r2, #8\n"
-    "ble .Lmenu_5_0_0058\n"
-    "b .Lmenu_5_0_008e\n"
-    ".Lmenu_5_0_0064:\n"
-    "cmp r2, #9\n"
-    "bne .Lmenu_5_0_0078\n"
-    "movs r0, #0x9f\n"
-    "lsls r0, r0, #2\n"
-    "add r0, ip\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lmenu_5_0_008e\n"
-    "movs r2, #0\n"
-    "b .Lmenu_5_0_008e\n"
-    ".Lmenu_5_0_0078:\n"
-    "cmp r2, r4\n"
-    "ble .Lmenu_5_0_008e\n"
-    "cmp r4, #0xd\n"
-    "bgt .Lmenu_5_0_008a\n"
-    "movs r2, #1\n"
-    "b .Lmenu_5_0_008e\n"
-    ".Lmenu_5_0_0084:\n"
-    "lsls r0, r2, #4\n"
-    "adds r0, r0, r1\n"
-    "ldr r2, [r0]\n"
-    ".Lmenu_5_0_008a:\n"
-    "cmp r2, #8\n"
-    "bgt .Lmenu_5_0_0084\n"
-    ".Lmenu_5_0_008e:\n"
-    "cmp r2, #0xa\n"
-    "bne .Lmenu_5_0_009a\n"
-    "ldr r0, [r5, #8]\n"
-    "cmp r0, #0xe\n"
-    "bne .Lmenu_5_0_009a\n"
-    "movs r2, #0xe\n"
-    ".Lmenu_5_0_009a:\n"
-    "cmp r2, r3\n"
-    "beq .Lmenu_5_0_00a2\n"
-    "str r3, [r5, #8]\n"
-    "str r2, [r5, #4]\n"
-    ".Lmenu_5_0_00a2:\n"
-    "adds r0, r2, #0\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-);
+i32 GameSceneMenuCursorData::MoveRight()
+{
+    RefreshBounds();
+    char const * right_entries = reinterpret_cast<char const *>(&gMenuGridNavigation);
+    i32 const entry_offset = selection * static_cast<i32>(sizeof(MenuGridNavigation));
+    right_entries += offsetof(MenuGridNavigation, right);
+    char const * const right_rows = right_entries;
+    i32 next = *reinterpret_cast<i32 const *>(right_entries + entry_offset);
+    if (next <= 8)
+    {
+        if (next == 0)
+        {
+            if (core->left_panel.value->show_header == 0)
+                next = 9;
+        }
+        else if (next > left_limit)
+        {
+            if (selection == 17)
+                next = 1;
+            else
+            {
+                goto check_left;
+                for (;;)
+                {
+                    next = *reinterpret_cast<i32 const *>(right_rows + next * sizeof(MenuGridNavigation));
+                check_left:
+                    if (next > 8)
+                        break;
+                }
+            }
+        }
+    }
+    else
+    {
+        if (next == 9)
+        {
+            if (core->right_panel.value->show_header == 0)
+                next = 0;
+        }
+        else if (next > right_limit)
+        {
+            if (right_limit <= 13)
+                next = 1;
+            else
+            {
+                goto check_right;
+                for (;;)
+                {
+                    next = *reinterpret_cast<i32 const *>(right_rows + next * sizeof(MenuGridNavigation));
+                check_right:
+                    if (next <= 8)
+                        break;
+                }
+            }
+        }
+    }
+    if (next == 10 && previous == 14)
+        next = 14;
+    if (next != selection)
+    {
+        previous = selection;
+        selection = next;
+    }
+    return next;
+}
 
 i32 GameSceneMenuCursorData::SwitchPanel()
 {
