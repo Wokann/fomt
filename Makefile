@@ -357,7 +357,7 @@ $(addprefix $(BUILD_DIR)/src/, \
     hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
     world_map_tables.o saved_map_tree.o resource_sprite_renderer_tables.o \
     shop_common_tables.o script_engine_base_tables.o scene_gamecube_link.o \
-    hardware_sound.o ui_vcount.o hardware_dma_copy.o map_clock_status_lifetimes.o \
+    hardware_sound.o ui_vcount.o map_clock_status_lifetimes.o \
     entity_visual_controller.o world_sprite_effects.o): CXXFLAGS += -fno-weak -fno-implement-inlines
 
 # Keep the out-of-line search owner's top-tested loop.
