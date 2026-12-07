@@ -1,4 +1,30 @@
 #!/bin/bash
 
-# from https://superuser.com/questions/125376/how-do-i-compare-binary-files-in-linux because I'm newb
-cmp -l baserom_us.gba fomt_us.gba | gawk '{printf "%08X %02X %02X\n", $1, strtonum(0$2), strtonum(0$3)}'
+usage() {
+    printf 'Usage: %s [jp|us|eu|de]\n' "$0"
+    printf 'Default region: us. Positions are hexadecimal and start at 1, as in cmp -l.\n'
+}
+
+if [[ $# -eq 1 && $1 == --help ]]; then
+    usage
+    exit 0
+fi
+region=$1
+if [[ $# -eq 0 ]]; then
+    region=us
+fi
+if [[ $# -gt 1 || ! $region =~ ^(jp|us|eu|de)$ ]]; then
+    usage >&2
+    exit 2
+fi
+
+set -o pipefail
+cmp -l "baserom_$region.gba" "fomt_$region.gba" | awk '
+    function from_octal(value, result, i) {
+        for (i = 1; i <= length(value); ++i)
+            result = result * 8 + substr(value, i, 1)
+        return result
+    }
+
+    { printf "%08X %02X %02X\n", $1, from_octal($2), from_octal($3) }
+'
