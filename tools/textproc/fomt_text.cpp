@@ -3571,6 +3571,9 @@ const char *Usage()
 
 int Run(int argc, char **argv)
 {
+    if (argc < 2)
+        throw std::runtime_error(Usage());
+
     if (argc == 2 && std::string(argv[1]) == "self-test") {
         SelfTest();
         std::cout << "fomt-text: self-test passed\n";
