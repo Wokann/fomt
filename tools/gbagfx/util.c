@@ -45,7 +45,11 @@ char *GetFileExtension(char *path)
 		extension++;
 
 	while (extension > path && *extension != '.')
+	{
+		if (*extension == '/' || *extension == '\\')
+			return path;
 		extension--;
+	}
 
 	return extension;
 }
