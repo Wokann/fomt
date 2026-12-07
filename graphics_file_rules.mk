@@ -81,15 +81,6 @@ graphics/maps/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.g
 graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
 graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
 
-$(GFX_TOOL): $(GFX_TOOL_SOURCES)
-	@$(MAKE) -C $(GFX_TOOL_DIR)
-
-$(FONT_PAD): $(FONT_PAD_DIR)/fontpad.c $(FONT_PAD_DIR)/Makefile
-	@$(MAKE) -C $(FONT_PAD_DIR)
-
-$(OAM_PACK): $(OAM_PACK_DIR)/oam_pack.c $(OAM_PACK_DIR)/Makefile
-	@$(MAKE) -C $(OAM_PACK_DIR)
-
 # Export each font sheet, then trim its glyph cells to the native twelve rows.
 FONT_DIR := graphics/others/font
 FONT_FILES := $(patsubst %.bmp,%.1bpp,$(wildcard $(FONT_DIR)/*.bmp))

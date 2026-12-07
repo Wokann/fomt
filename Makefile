@@ -65,27 +65,8 @@ HOSTCC ?= cc
 
 OLD_CC1  := tools/agbcc/bin/old_agbcc$(EXE)
 
-# ROM header values live in config.mk, as in pret/pokeruby.  The small host
-# tool writes them only after objcopy has produced the flat GBA image.
-GBAFIX_DIR := tools/gbafix
-GBAFIX := $(GBAFIX_DIR)/gbafix$(EXE)
+include make_tools.mk
 
-# Host-side graphics tools.  gbagfx is vendored from pokeemerald under its
-# original licence; fontpad only bridges FoMT's 8x12 1bpp glyph records to
-# gbagfx's 8x8-tile input without changing the authored PNG workflow.
-GFX_TOOL_DIR := tools/gbagfx
-GFX_TOOL := $(GFX_TOOL_DIR)/gbagfx$(EXE)
-FOMT_LZ_TOOL_DIR := tools/fomt-lz
-FOMT_LZ_TOOL := $(FOMT_LZ_TOOL_DIR)/fomt-lz$(EXE)
-GFX_TOOL_SOURCES := $(wildcard $(GFX_TOOL_DIR)/*.c $(GFX_TOOL_DIR)/*.h) $(GFX_TOOL_DIR)/Makefile
-SCANINC_DIR := tools/scaninc
-SCANINC := $(SCANINC_DIR)/scaninc$(EXE)
-SCANINC_SOURCES := $(wildcard $(SCANINC_DIR)/*.cpp $(SCANINC_DIR)/*.h) $(SCANINC_DIR)/Makefile
-FONT_PAD_DIR := tools/fontpad
-FONT_PAD := $(FONT_PAD_DIR)/fontpad$(EXE)
-OAM_PACK_DIR := tools/oam_pack
-OAM_PACK := $(OAM_PACK_DIR)/oam_pack$(EXE)
-GFX_RANGE_VERIFY := tools/verify-gfx-range$(EXE)
 # ================
 # = BUILD CONFIG =
 # ================
@@ -135,9 +116,6 @@ $(shell mkdir -p $(SUBDIRS))
 
 all: $(ROM) $(SYM)
 
-tools:
-	@$(MAKE) -C tools HOSTCC="$(HOSTCC)"
-
 REGION_TARGETS := jp us eu de
 REGION_COMPARE_TARGETS := $(addprefix compare_,$(REGION_TARGETS))
 REGION_CLEAN_TARGETS := $(addprefix clean_,$(REGION_TARGETS))
@@ -171,10 +149,6 @@ compare: all
 .PHONY: all tools compare clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
         $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS)
 
-TEXT_TOOL_DIR := tools/textproc
-TEXT_TOOL := $(TEXT_TOOL_DIR)/fomt-text$(EXE)
-TEXT_PREPROC := $(TEXT_TOOL_DIR)/fomt-preproc$(EXE)
-TEXT_TOOLS := $(TEXT_TOOL) $(TEXT_PREPROC)
 # Select one encoding table for C/C++, guides, and Mary scripts.
 TEXT_CHARMAP ?= charmap.txt
 
@@ -209,9 +183,6 @@ GUIDE_GENERATED_SOURCE := $(BUILD_DIR)/src/reference_guide.cc
 GUIDE_GENERATED_OBJ := $(BUILD_DIR)/src/reference_guide.o
 GUIDE_GENERATED_DEP := $(BUILD_DIR)/src/reference_guide.d
 
-MARY_TOOL_DIR := tools/mary
-MARY_TOOL := $(MARY_TOOL_DIR)/mary$(EXE)
-MARY_TOOL_SOURCES := $(wildcard $(MARY_TOOL_DIR)/src/*.cc $(MARY_TOOL_DIR)/src/*.hh) $(MARY_TOOL_DIR)/Makefile
 MARY_SOURCE_DIR := data/scripts
 MARY_SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
 MARY_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
@@ -236,24 +207,6 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(GUIDE_GENERATED_DEP) $(MARY_BUNDLE_DEP)
 # Bootstrap generated type metadata before scanning headers. Only actual
 # include users acquire a normal dependency on it in their compiler .d file.
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
-
-$(TEXT_TOOLS): $(TEXT_TOOL_DIR)/fomt_text.cpp $(TEXT_TOOL_DIR)/fomt_preproc.cpp $(TEXT_TOOL_DIR)/Makefile
-	@$(MAKE) -C $(TEXT_TOOL_DIR) $(notdir $@)
-
-$(GBAFIX): $(GBAFIX_DIR)/gbafix.c $(GBAFIX_DIR)/Makefile
-	@$(MAKE) -C $(GBAFIX_DIR) $(notdir $@)
-
-$(SCANINC): $(SCANINC_SOURCES)
-	@$(MAKE) -C $(SCANINC_DIR) $(notdir $@)
-
-$(MARY_TOOL): $(MARY_TOOL_SOURCES)
-	@$(MAKE) -C $(MARY_TOOL_DIR) $(notdir $@)
-
-$(FOMT_LZ_TOOL): $(FOMT_LZ_TOOL_DIR)/fomt_lz.c $(FOMT_LZ_TOOL_DIR)/Makefile
-	@$(MAKE) -C $(FOMT_LZ_TOOL_DIR) HOSTCC="$(HOSTCC)" $(notdir $@)
-
-$(GFX_RANGE_VERIFY): tools/verify_gfx_range.c tools/Makefile
-	@$(MAKE) -C tools HOSTCC="$(HOSTCC)" $(notdir $@)
 
 # Mary owns the complete packed RIFF script stream.  Its three headers remain
 # explicit inputs: callables and slot names live with the selected scripts,

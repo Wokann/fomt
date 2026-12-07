@@ -1,16 +1,8 @@
-MID2AGB := tools/mid2agb/mid2agb$(EXE)
-WAV2AGB := tools/wav2agb/wav2agb$(EXE)
 MID_ASM_DIR := $(MID_SUBDIR)
 MID_CONFIG := $(MID_SUBDIR)/midi.cfg
 MID_ASM := $(patsubst %.mid,%.s,$(MID_SRCS))
 DIRECT_SOUND_DIR := sound/direct_sound_samples
 DIRECT_SOUND_BINS := $(patsubst %.wav,%.bin,$(wildcard $(DIRECT_SOUND_DIR)/*.wav))
-
-$(MID2AGB): $(wildcard tools/mid2agb/*.cpp tools/mid2agb/*.h) tools/mid2agb/Makefile
-	@$(MAKE) -C tools/mid2agb $(notdir $@)
-
-$(WAV2AGB): $(wildcard tools/wav2agb/*.cpp tools/wav2agb/*.h) tools/wav2agb/Makefile
-	@$(MAKE) -C tools/wav2agb $(notdir $@)
 
 $(MID_BUILDDIR)/%.o: $(MID_ASM_DIR)/%.s $(MID_BUILDDIR)/%.d
 	@echo "AS $<"
