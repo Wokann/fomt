@@ -93,6 +93,7 @@ voicegroup_sfx:
     voice_directsound 60, 0, DirectSoundWaveData_066, 255, 0, 255, 0 @ 089
     voice_directsound 60, 0, DirectSoundWaveData_067, 255, 0, 255, 0 @ 090
     voice_directsound 60, 0, DirectSoundWaveData_068, 255, 0, 255, 0 @ 091
+@ The BGM drum set starts at entry 92 of the SFX voicegroup.
 voicegroup_bgm_drumset:
     voice_directsound 60, 0, DirectSoundWaveData_069, 255, 0, 255, 0 @ 092
     voice_directsound 60, 0, DirectSoundWaveData_070, 255, 0, 255, 0 @ 093

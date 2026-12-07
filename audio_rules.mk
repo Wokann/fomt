@@ -12,6 +12,7 @@ sound/%.bin: sound/%.wav $(WAV2AGB)
 	@$(WAV2AGB) -b $< $@
 
 # MIDI config lines hold the source filename and its normal mid2agb options.
+# Omitting -R keeps the current reverb in game. Use -R0 to reset it to zero.
 define MIDI_RULE
 $(MID_ASM_DIR)/$(basename $(patsubst %:,%,$(word 1,$1))).s: $(MID_SUBDIR)/$(patsubst %:,%,$(word 1,$1)) $(MID_CONFIG) $(MID2AGB)
 	@$$(MID2AGB) $$< $$@ $(wordlist 2,999,$1)
