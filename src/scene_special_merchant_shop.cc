@@ -399,15 +399,15 @@ void SpecialMerchantShopSceneCore::Run()
     catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 4);
     DrawCatalog();
     UpdateDescription(catalog[selected_row]);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(&state))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(&state))));
+    GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
     blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(&state))->Append(blend.object);
+    GetHardwareCommandList(&state)->Append(blend.object);
     u32 exiting = 0;
     SpecialMerchantShopCatalogEntry entry;
     for (;;) {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(&state));
+        UpdateHardwareInput(&state);
         if (!blend.IsQueued()) {
             if (exiting)
                 return;
@@ -506,7 +506,7 @@ void SpecialMerchantShopSceneCore::Run()
                         }
                         }
                     }
-                } else if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(&state))) & B_BUTTON) {
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     // Both original farewell paths use the same text.
                     if (has_purchased)
                         SetShopMessageText(this, gText_SpecialMerchantShop_PurchaseComplete);
@@ -558,7 +558,7 @@ void SpecialMerchantShopSceneCore::Run()
                 }
                 break;
             case SPECIAL_MERCHANT_CHOOSE_QUANTITY:
-                if (GetHardwarePressedKeys(reinterpret_cast<void * const *>(&state)) & A_BUTTON) {
+                if (GetHardwarePressedKeys(&state) & A_BUTTON) {
                     u32 quantity = quantity_selector.GetQuantity();
                     quantity_selector.Hide();
                     entry = gSpecialMerchantShopCatalog[catalog[selected_row]];
@@ -578,7 +578,7 @@ void SpecialMerchantShopSceneCore::Run()
                     dialog.ShowPortrait(TALK_PORTRAIT_VAN_HAPPY);
                     phase = SPECIAL_MERCHANT_WAIT_FOR_RECEIPT;
                     has_purchased = true;
-                } else if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(&state))) & B_BUTTON) {
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     quantity_selector.Hide();
                     phase = SPECIAL_MERCHANT_BROWSE;
                     previous_selected_row = -1;
@@ -589,7 +589,7 @@ void SpecialMerchantShopSceneCore::Run()
                 if (dialog_state == 3 && !blend.IsQueued()) {
                     exiting = 1;
                     blend.End(0x889, 1, 1);
-                    GetHardwareCommandList(reinterpret_cast<void * const *>(&state))->Append(blend.object);
+                    GetHardwareCommandList(&state)->Append(blend.object);
                 }
                 break;
             }

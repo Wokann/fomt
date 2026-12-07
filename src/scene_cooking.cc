@@ -386,15 +386,15 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
     core->label_palette.Reset();
     InitializeCookingRecipeBookDisplay(core);
     HardwareDisplayRegisterValue display_value;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
     blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+    GetHardwareCommandList(&core->state)->Append(blend.object);
     DrawCookingRecipeListPage(core);
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         switch (phase) {
         case 0:
             if (!blend.IsQueued())
@@ -403,23 +403,23 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
         case 1: {
             u8 old_page = core->recipe_page;
             u8 old_row = core->selected_recipe_row;
-            bool right = static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)) & DPAD_RIGHT)
-                || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)), R_BUTTON);
+            bool right = static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_RIGHT)
+                || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), R_BUTTON);
             if (right) {
                 core->recipe_page = core->recipe_page < core->last_recipe_page
                     ? ++core->recipe_page : 0;
                 phase = 2;
             } else {
-                bool left = static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)) & DPAD_LEFT)
-                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)), L_BUTTON);
+                bool left = static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_LEFT)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), L_BUTTON);
                 if (left) {
                     core->recipe_page = core->recipe_page != 0
                         ? --core->recipe_page : core->last_recipe_page;
                     phase = 2;
-                } else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)) & DPAD_DOWN)) {
+                } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_DOWN)) {
                     core->selected_recipe_row = core->selected_recipe_row < core->last_recipe_row
                         ? ++core->selected_recipe_row : 0;
-                } else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core)) & DPAD_UP)) {
+                } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_UP)) {
                     core->selected_recipe_row = core->selected_recipe_row != 0
                         ? --core->selected_recipe_row : core->last_recipe_row;
                 }
@@ -428,8 +428,8 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
                 core->music_player_2.Start(0xCA);
             else if (old_row != core->selected_recipe_row)
                 core->music_player_2.Start(0xCB);
-            bool accept = static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & A_BUTTON)
-                || static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & START_BUTTON);
+            bool accept = static_cast<u8>(GetHardwarePressedKeys(&core->state) & A_BUTTON)
+                || static_cast<u8>(GetHardwarePressedKeys(&core->state) & START_BUTTON);
             if (accept) {
                 CookingRecipeRecord recipe;
                 CookingRecipeInventory const & recipes = core->image->cooking_recipes;
@@ -444,7 +444,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
                 } else {
                     core->music_player_2.Start(0xC7);
                 }
-            } else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & B_BUTTON)) {
+            } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
                 core->music_player_2.Start(0xC6);
                 result = -1;
                 phase = 3;
@@ -459,7 +459,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
             HardwareBlendObject * command = blend.object;
             i16 fade_step = 0x889;
             EndHardwareBlend(&command->blend, fade_step, 1, 1);
-            GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+            GetHardwareCommandList(&core->state)->Append(blend.object);
             phase = 4;
             break;
         }
@@ -6095,15 +6095,15 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
     else
         InitializeCookingRecipePanels(core, core->stored_recipe);
     HardwareDisplayRegisterValue display_value;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
     blend.object->blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+    GetHardwareCommandList(&core->state)->Append(blend.object);
     core->dialogue_phase = 2;
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         switch (state) {
         case 0:
             if (!blend.IsQueued()) {
@@ -6137,7 +6137,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
         case 2:
             SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
             blend.object->blend.End(0x889, 1, 1);
-            GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+            GetHardwareCommandList(&core->state)->Append(blend.object);
             state = 3;
             break;
         case 3:
@@ -7970,8 +7970,8 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     InitializeGameMenuDisplay(core);
     core->left_panel = nullptr;
     core->left_panel = new GameMenuTilemapPanel(
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core)),
+        GetHardwareDmaQueue(&core->state),
+        GetHardwareCommandList(&core->state),
         8, gText_Cooking_Recipe_Utensils, false);
     core->left_panel.value->DrawFrame();
     for (i32 i = 0; i < 8; ++i) {
@@ -7983,8 +7983,8 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     }
     core->right_panel = nullptr;
     core->right_panel = new GameMenuSpritePanel(
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core)),
+        GetHardwareDmaQueue(&core->state),
+        GetHardwareCommandList(&core->state),
         8, gText_Cooking_Recipe_Ingredients, false);
     core->right_panel.value->DrawFrame();
     RucksackItem item;
@@ -8810,7 +8810,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
                 attributes.y = 16 + row * 16;
                 attributes.tile_index = core->label_tiles.GetTileIndex() +
                     (row * SeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount);
-                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     // Copy OAM attributes while retaining the shared matrix word.
@@ -12849,7 +12849,7 @@ extern "C" void RenderCookingCursor(CookingSceneCore * core)
     parameters.palette_offset = core->hand_cursor_palette.GetIndex();
     parameters.priority = 1;
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
 }
 

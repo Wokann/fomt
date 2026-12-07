@@ -996,11 +996,11 @@ asm_unified(
 void UpdateIntroStoryUi(IntroStorySceneCore * core)
 {
     UiStateOwner * ui = core->ui_state.value;
-    HardwareCoreState * state = static_cast<HardwareCoreState *>(GetHardwareCoreState(reinterpret_cast<void * const *>(core)));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * manager = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * state = static_cast<HardwareCoreState *>(GetHardwareCoreState(&core->state));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (ui->Update(&state->input, sprites, display, links, manager, music))
     {
@@ -1181,18 +1181,18 @@ void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
     Unpack(gIntroStoryBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
     CopyHardwareDma3(gIntroStoryBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), 2 * PLTT_SIZE_4BPP);
     *reinterpret_cast<volatile u16 *>(BG_PLTT) = RGB(31, 31, 31);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
     for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(gIntroStoryTilemapSources)); ++i)
         Unpack(gIntroStoryTilemapSources[i], core->background_tilemaps[i]);
 }

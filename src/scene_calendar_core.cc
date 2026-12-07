@@ -924,11 +924,11 @@ asm_unified(
 void CalendarSceneCore::UpdateDialogue()
 {
     UiStateOwner * window = ui.Get();
-    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(this));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+    HardwareCoreState * hardware = GetHardwareCoreState(&this->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
     HardwareMusicPlayerSlot * music = &music_player_1;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
@@ -1077,7 +1077,7 @@ extern u8 const gCalendarBackgroundPalette[];
 
 void CalendarSceneCore::LoadGraphics()
 {
-    void * const * context = reinterpret_cast<void * const *>(this);
+    HardwareCoreState * const * context = &this->state;
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[1][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[1][1], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[2][0], 0);
@@ -1484,7 +1484,7 @@ void CalendarSceneCore::Draw()
     parameters.palette_offset = cursor_palette.GetIndex();
     parameters.priority = 1;
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     for (i32 index = 0; index < 10; ++index) {
         CalendarEventMarker const & event = events[index];
@@ -1499,7 +1499,7 @@ void CalendarSceneCore::Draw()
             parameters.palette_offset = marker_palette.GetIndex();
             parameters.priority = 1;
             parameters.mosaic = 1;
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
     }
@@ -1596,7 +1596,7 @@ void CalendarSceneCore::DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette)
     }
     parameters.priority = 1;
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
 }
 

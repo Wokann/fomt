@@ -23,7 +23,7 @@ typedef char NewGameNameEntryPlaceholderSizeCheck[
 static inline void QueueNameInputBlend(HardwareContext * core, HardwareBlendObject & blend)
 {
     HardwareLinkedList * list =
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        GetHardwareCommandList(&core->state);
     list->Append(&blend);
 }
 
@@ -74,10 +74,10 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
     RenderNameInputName(core);
 
     HardwareDisplayState * display =
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+        GetHardwareDisplayState(&core->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(core)));
+    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
     {
         i16 step = 0x889;
         blend.blend.Begin(step, 1, 1);
@@ -88,7 +88,7 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
 
     while (core->finished == 0)
     {
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         ProcessNameInputKeys(core);
         UpdateNameInputCursorSprites(core);
         RenderNameInputName(core);
@@ -213,10 +213,10 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
 #endif
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM + frame * TILE_SIZE_4BPP), gUiSharedTileByteCount);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1, BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(24));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2, BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(31));
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1, BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(24));
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2, BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(31));
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(31)), 0, 0, 30, 20, frame, 0);
     u32 x, y;
     // Screen block 24 has a 64-byte row pitch and two-byte entries.
@@ -260,7 +260,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0xFFC000), TILE_SIZE_4BPP);
     core->keyboard_buffers[0].Clear();
     core->keyboard_buffers[0].DrawString(name_label_x, 0, gText_NewGameNameEntry_NameLabel);
-    QueueNameInputTiles(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+    QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
         core->keyboard_buffers[0].TileData(), reinterpret_cast<void *>(BG_VRAM), core->keyboard_buffers[0].TileBytes());
     core->keyboard_page = 0;
     core->keyboard_redraw_pending = true;
@@ -269,15 +269,15 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     core->prompt_buffer.Clear();
     if (core->prompt)
         core->prompt_buffer.DrawString(0, 0, core->prompt);
-    QueueNameInputTiles(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+    QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
         core->prompt_buffer.TileData(), reinterpret_cast<void *>(BG_VRAM + (count + 1) * stride),
         core->prompt_buffer.TileBytes());
     UiStateOwner * ui = core->ui_state;
-    HardwareCoreState * hw = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * disp = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * irq = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * hw = GetHardwareCoreState(&core->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * disp = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * irq = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot *player = &core->music_player_1;
     ui->Update(&hw->input, sprites, disp, links, irq, player);
 }
@@ -345,7 +345,7 @@ void RenderNameInputName(NewGameNameInputCore * core)
     NewGameNameInputKeyboardBuffer & buffer = core->name_buffer;
     buffer.ClearRect(0, 0, 96, 16, 0);
     buffer.DrawString(144, 0, core->name);
-    HardwareDmaQueue * queue = GetHardwareDmaQueue(reinterpret_cast<void * const *>(core));
+    HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
     DmaTransferDescriptor transfer(buffer.tiles,
         reinterpret_cast<void *>(VRAM + bytes * ARRAY_COUNT(core->keyboard_buffers)), bytes);
     AppendTextDmaTransfer(queue, transfer);
@@ -373,7 +373,7 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
         core->keyboard_buffers[i].Clear();
         core->keyboard_buffers[i].DrawString(0, 0, gNewGameNameEntryCharacterRows.page_bytes[core->keyboard_page]
             + (i * NEW_GAME_NAME_ENTRY_ROW_WIDTH - NEW_GAME_NAME_ENTRY_ROW_WIDTH));
-        QueueNameInputRow(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueNameInputRow(GetHardwareDmaQueue(&core->state),
             core->keyboard_buffers[i].TileData(), i * bytes, bytes);
     }
     enum { Buttons = NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1 };
@@ -406,10 +406,10 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
         break;
     }
 #if defined(REGION_DE)
-    QueueNameInputTiles(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+    QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
         core->keyboard_buffers[Buttons].TileData(), reinterpret_cast<void *>(BG_VRAM + Buttons * bytes), bytes);
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    QueueNameInputButtons(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+    QueueNameInputButtons(GetHardwareDmaQueue(&core->state),
         core->keyboard_buffers[Buttons], NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT * bytes, bytes);
 #endif
     core->keyboard_redraw_pending = 0;
@@ -422,7 +422,7 @@ void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
     // coefficient is owned by the sprite buffer and must remain untouched.
     if (core->confirmation_active == 0) {
         HardwareSpriteBufferState * buffer =
-            GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+            GetHardwareSpriteBuffer(&core->state);
         u32 const & position_and_mode =
             reinterpret_cast<u32 const &>(core->sprites[0].attributes);
         u32 count = buffer->sprite_count;
@@ -436,7 +436,7 @@ void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
     }
     {
         HardwareSpriteBufferState * buffer =
-            GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+            GetHardwareSpriteBuffer(&core->state);
         u32 const & position_and_mode =
             reinterpret_cast<u32 const &>(core->sprites[1].attributes);
         u32 count = buffer->sprite_count;
@@ -492,7 +492,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     int const last_column = 12;
 #endif
-    u32 input = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
+    u32 input = GetHardwareRepeatedKeys(&core->state);
     u32 up = input & DPAD_UP;
     if (static_cast<u8>(up)) {
         core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
@@ -711,7 +711,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
     if (core->confirmation_active != 0)
         return;
     MoveNameInputKeyboardCursor(core);
-    u32 input = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
+    u32 input = GetHardwareRepeatedKeys(&core->state);
     if (reinterpret_cast<u8 const *>(&input)[0] & A_BUTTON) {
         if (static_cast<i8>(core->sprites[0].row) < NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE) {
             core->music_player_2.Start(AUDIO_SFX_PICK_UP_ITEM);
@@ -808,13 +808,13 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
         i32 previous_state = core->ui_state->GetState();
         UiStateOwner * ui = core->ui_state;
         HardwareCoreState * state = static_cast<HardwareCoreState *>(
-            GetHardwareCoreState(reinterpret_cast<void * const *>(core)));
+            GetHardwareCoreState(&core->state));
         HardwareSpriteBufferState * sprites =
-            GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+            GetHardwareSpriteBuffer(&core->state);
         HardwareDisplayState * display =
-            GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-        HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-        HardwareInterruptList * manager = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+            GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
         case 0:

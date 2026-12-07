@@ -299,29 +299,29 @@ void GiftWrappingSceneCore::Run()
     InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
-            GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
-            GetHardwareCommandList(reinterpret_cast<void * const *>(this)), count, gText_GiftWrap_Tools, true);
+            GetHardwareDmaQueue(&this->state),
+            GetHardwareCommandList(&this->state), count, gText_GiftWrap_Tools, true);
     left_panel.value->DrawFrame();
     DrawTools(count);
     right_panel = new GameMenuSpritePanel(
-            GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
-            GetHardwareCommandList(reinterpret_cast<void * const *>(this)), count, gText_GiftWrap_Items, true);
+            GetHardwareDmaQueue(&this->state),
+            GetHardwareCommandList(&this->state), count, gText_GiftWrap_Items, true);
     right_panel.value->DrawFrame();
     DrawItems(count);
     cursor = new GameSceneMenuCursorData(this, 1);
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor.value->selection);
     HardwareDisplayRegisterValue display_value;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    GetHardwareDisplayState(&this->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     blend.object->blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     bool leave = false;
     for (;;)
     {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         Update();
         if (blend.IsQueued())
             continue;
@@ -331,22 +331,22 @@ void GiftWrappingSceneCore::Run()
         switch (phase)
         {
         case 0:
-            if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 cursor.value->MoveUp();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 cursor.value->MoveDown();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor.value->MoveRight();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor.value->MoveLeft();
                 music.Start(0xCB);
@@ -354,17 +354,17 @@ void GiftWrappingSceneCore::Run()
             else
             {
                 bool switch_panel = false;
-                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON)
-                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&this->state), R_BUTTON)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&this->state), L_BUTTON))
                     switch_panel = true;
                 if (switch_panel)
                 {
                     cursor.value->SwitchPanel();
                     music.Start(0xCB);
                 }
-                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                     BeginWrap(cursor.value->selection);
-                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
                 {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_Recommendation, 0, nullptr);
                     ui.ShowPortrait(0x43);
@@ -405,7 +405,7 @@ void GiftWrappingSceneCore::Run()
                     {
                         finished = true;
                         blend.object->blend.End(0x889, 1, 1);
-                        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                        GetHardwareCommandList(&this->state)->Append(blend.object);
                     }
                     phase = 0;
                 }

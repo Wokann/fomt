@@ -4612,7 +4612,7 @@ extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
     // Retail copies all BG banks, including 352 bytes beyond this palette.
     CopyHardwareDma3(gFrisbeeBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
     Unpack(gFrisbeeBackgroundAnimationTiles, core->background_animation_tiles);
-    void * const * context = reinterpret_cast<void * const *>(core);
+    HardwareCoreState * const * context = &core->state;
     GetHardwareDisplayState(context)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(context)->SetBackgroundFlags(3,
@@ -4650,7 +4650,7 @@ void FrisbeeCore::UpdatePowerGauge(i32 power)
         background_tilemap[row][2] = 0x3044;
         background_tilemap[row][3] = 0x3045;
     }
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)), background_tilemap,
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state), background_tilemap,
         reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), sizeof(background_tilemap));
 }
 
@@ -10063,6 +10063,6 @@ EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index)
         + core->interface_sprite_tile_offsets[index];
     parameters.priority = 1;
     parameters.mosaic = 1;
-    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
     DrawIndexedResourceSprites(buffer, group.sprites.Data(), group.sprites.Count(), &parameters);
 }

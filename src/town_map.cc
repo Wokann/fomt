@@ -42,10 +42,10 @@ inline void TownMapMarkers::PushBack(TownMapMarker const & value)
 
 void FadeInTownMap(TownMapUiCore * core)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(core)));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
     blend.blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(&blend);
+    GetHardwareCommandList(&core->state)->Append(&blend);
     while (blend.IsLinked()) {
         DrawTownMap(core);
         UpdateHardwareFrame(core);
@@ -54,10 +54,10 @@ void FadeInTownMap(TownMapUiCore * core)
 
 void FadeOutTownMap(TownMapUiCore * core)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(core)));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
     blend.blend.End(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(&blend);
+    GetHardwareCommandList(&core->state)->Append(&blend);
     while (blend.IsLinked()) {
         DrawTownMap(core);
         UpdateHardwareFrame(core);
@@ -74,7 +74,7 @@ extern "C" void UpdateTownMapUi(TownMapUiCore * core)
 {
     HardwareMusicPlayerSlot * music = nullptr;
     HardwareInputState input(0);
-    void * const * hardware = reinterpret_cast<void * const *>(core);
+    HardwareCoreState * const * hardware = &core->state;
     core->ui.Update(&input, GetHardwareSpriteBuffer(hardware),
         GetHardwareDisplayState(hardware), GetHardwareCommandList(hardware),
         GetHardwareInterruptList(hardware), music);
@@ -189,11 +189,11 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
     if (delta_x == 0 && delta_y == 0) {
         IndexedResourceHandle & cursor = core->cursor;
         UpdateIndexedResourceHandle(&cursor);
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         DrawResourceSprite(&core->renderer, buffer, cursor.GetGroupData(), pixel_x, pixel_y);
     } else {
         DrawResourceSprite(&core->renderer,
-            GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            GetHardwareSpriteBuffer(&core->state),
             core->cursor_group, pixel_x, pixel_y);
     }
     i32 hotspot = core->current_hotspot;
@@ -667,12 +667,12 @@ void DrawTownMap(TownMapUiCore * core)
     TownMapMarker * marker = entries.first;
     TownMapMarker * end = entries.last;
     for (; marker != end; ++marker) {
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         DrawResourceSprite(&core->renderer, buffer, marker->resource.GetGroupData(), marker->x, marker->y);
     }
     if (core->save->display_options.show_clock) {
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-        HardwareLinkedList * queue = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
+        HardwareLinkedList * queue = GetHardwareCommandList(&core->state);
         DrawMapClockStatusHud(&core->clock, 152, 80, buffer, queue);
     }
 }

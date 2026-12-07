@@ -353,10 +353,9 @@ asm_unified(
 
 void GameSceneMenuCorePrefix::Update()
 {
-    // The existing C hardware interface views the first native owner pointer.
-    void * const * hardware_owner = reinterpret_cast<void * const *>(this);
+    HardwareCoreState * const * hardware_owner = &this->state;
     ui_state_before_update = ui.GetState();
-    HardwareCoreState * hardware = static_cast<HardwareCoreState *>(GetHardwareCoreState(hardware_owner));
+    HardwareCoreState * hardware = GetHardwareCoreState(hardware_owner);
     HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(hardware_owner);
     HardwareDisplayState * display = GetHardwareDisplayState(hardware_owner);
     HardwareLinkedList * links = GetHardwareCommandList(hardware_owner);
@@ -689,11 +688,11 @@ extern "C" void UpdateMenuCursorRendering(GameSceneMenuCursorData * data)
         parameters.palette_offset = data->resource.GetIndex();
         parameters.tile_offset = data->state.GetTileIndex();
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&data->core->state),
             group.tiles.GetData(), data->state.GetTileIndex(), 0, group.tiles.GetByteCount());
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state),
             group.palettes.GetData(),
             reinterpret_cast<void *>(OBJ_PLTT + data->resource.GetIndex() * PLTT_SIZE_4BPP),
             group.palettes.GetByteCount());
@@ -804,7 +803,7 @@ extern "C" void QueueMenuTilemapRect(GameSceneMenuTilemapData * data, u16 * dest
     FontTilemapRectCommand * command = new FontTilemapRectCommand(destination,
         first_tile, width, height, palette, row_stride);
     data->commands.Insert(data->commands.End(), command);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(data->core))->Append(command);
+    GetHardwareCommandList(&data->core->state)->Append(command);
 }
 
 extern "C" void QueueMenuTilemapDecimal(GameSceneMenuTilemapData * data, u32 value,
@@ -813,7 +812,7 @@ extern "C" void QueueMenuTilemapDecimal(GameSceneMenuTilemapData * data, u32 val
     FontTilemapSingleTileDecimalCommand * command = new FontTilemapSingleTileDecimalCommand(
         value, right_tile, base_tile, palette, row_stride);
     data->commands.Insert(data->commands.End(), command);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(data->core))->Append(command);
+    GetHardwareCommandList(&data->core->state)->Append(command);
 }
 
 static u32 const STORAGE_MENU_PAGE_NUMBER_TILE = BG_SCREEN_ADDR(30) + (3 * 32 + 27) * sizeof(u16);
@@ -821,7 +820,7 @@ static u32 const STORAGE_MENU_PAGE_NUMBER_TILE = BG_SCREEN_ADDR(30) + (3 * 32 + 
 extern "C" void InitializeStorageMenuPageDisplay(GameSceneMenuTilemapData * data)
 {
     IndexedResourceGroupResult group = data->upper_arrow.handle.GetGroupData();
-    HardwareDmaQueue * queue = GetHardwareDmaQueue(reinterpret_cast<void * const *>(&data->core->state));
+    HardwareDmaQueue * queue = GetHardwareDmaQueue(&data->core->state);
     IndexedResourcePaletteRange const & palettes = group.palettes;
     IndexedResourcePaletteBank const * source = palettes.GetData();
     ObjPaletteCollectionEntry & palette_slot = data->arrow_palette;
@@ -860,9 +859,9 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
         parameters.palette_offset = data->arrow_palette.GetIndex();
         parameters.tile_offset = data->upper_arrow_tiles.GetTileIndex();
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)), group.tiles.GetData(),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state), group.tiles.GetData(),
             reinterpret_cast<void *>(OBJ_VRAM0 + data->upper_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
     if (data->lower_arrow.visible) {
@@ -876,9 +875,9 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
         parameters.palette_offset = data->arrow_palette.GetIndex();
         parameters.tile_offset = data->lower_arrow_tiles.GetTileIndex();
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)), group.tiles.GetData(),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state), group.tiles.GetData(),
             reinterpret_cast<void *>(OBJ_VRAM0 + data->lower_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
 }
@@ -977,11 +976,11 @@ extern "C" void UpdateMenuSpriteRendering(GameSceneMenuSpriteData * data)
     parameters.palette_offset = data->resource.GetIndex();
     parameters.tile_offset = data->state.GetTileIndex();
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(data->core)), group.sprites.Data(),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state), group.sprites.Data(),
         group.sprites.Count(), &parameters);
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&data->core->state),
         group.tiles.GetData(), data->state.GetTileIndex(), 0, group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(data->core)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state),
         group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + data->resource.GetIndex() * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount());

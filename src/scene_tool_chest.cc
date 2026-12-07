@@ -505,14 +505,14 @@ void ToolChestSceneCore::Run()
     InitializeItemSelectionMenuDisplay(this);
     u32 count = rucksack->GetSize();
     left_panel = new GameMenuTilemapPanel(
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
-        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        GetHardwareDmaQueue(&this->state),
+        GetHardwareCommandList(&this->state),
         count, gText_ToolChest_HeaderTools, true);
     left_panel.value->DrawFrame();
     DrawRucksackTools(count);
     right_panel = new GameMenuSpritePanel(
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
-        GetHardwareCommandList(reinterpret_cast<void * const *>(this)),
+        GetHardwareDmaQueue(&this->state),
+        GetHardwareCommandList(&this->state),
         8, gText_ToolChest_Title, false);
     right_panel.value->DrawFrame();
     tilemap = new GameSceneMenuTilemapData(this);
@@ -522,15 +522,15 @@ void ToolChestSceneCore::Run()
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor.value->selection);
     HardwareDisplayRegisterValue display_value;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    GetHardwareDisplayState(&this->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     blend.object->blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     for (;;)
     {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         Update();
         if (blend.IsQueued())
             continue;
@@ -540,7 +540,7 @@ void ToolChestSceneCore::Run()
         switch (phase)
         {
         case 0:
-            if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 if (cursor.value->selection > 9)
                 {
@@ -550,19 +550,19 @@ void ToolChestSceneCore::Run()
                 cursor.value->MoveUp();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 if (cursor.value->selection > 13)
                     ShowNextPage();
                 cursor.value->MoveDown();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor.value->MoveRight();
                 music.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+            else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor.value->MoveLeft();
                 music.Start(0xCB);
@@ -570,15 +570,15 @@ void ToolChestSceneCore::Run()
             else
             {
                 bool switch_panel = false;
-                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON)
-                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&this->state), R_BUTTON)
+                    || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&this->state), L_BUTTON))
                     switch_panel = true;
                 if (switch_panel)
                 {
                     cursor.value->SwitchPanel();
                     music.Start(0xCB);
                 }
-                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                 {
                     if (!sprite.value->highlight_visible)
                     {
@@ -628,7 +628,7 @@ void ToolChestSceneCore::Run()
                             music.Start(0xC7);
                     }
                 }
-                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
                 {
                     if (sprite.value->highlight_visible)
                         sprite.value->Hide();
@@ -636,10 +636,10 @@ void ToolChestSceneCore::Run()
                     {
                         finished = true;
                         blend.object->blend.End(0x889, 1, 1);
-                        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                        GetHardwareCommandList(&this->state)->Append(blend.object);
                     }
                 }
-                else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON))
+                else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON))
                     ShowCannotDiscard(cursor.value->selection);
             }
         update_selection:

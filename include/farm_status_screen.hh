@@ -181,7 +181,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
             do {
                 if (marker->y <= position + 160) {
                     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
-                        reinterpret_cast<void * const *>(menu));
+                        &menu->state);
                     i32 y = marker->y - position;
                     HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                         marker->x, y, 5, 1, 1, ST_OAM_SIZE_0, ST_OAM_SQUARE);
@@ -241,7 +241,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                 do {
                     if (row->y <= scroll + 160) {
                         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
-                            reinterpret_cast<void * const *>(menu));
+                            &menu->state);
                         i32 y = row->y - scroll;
                         HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                             row->x, y, 16, 2, 1,
@@ -283,7 +283,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                 do {
                     if (row->y <= scroll + 160) {
                         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
-                            reinterpret_cast<void * const *>(menu));
+                            &menu->state);
                         i32 y = row->y - scroll;
                         HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                             row->x, y, 5, 1, 1,

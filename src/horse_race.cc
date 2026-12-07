@@ -96,7 +96,7 @@ char const * const gHorseRaceTicketControls[] = {
 
 static inline void QueueHorseRaceBlend(HorseRaceCore * core, HardwareBlendOwner const & blend)
 {
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+    GetHardwareCommandList(&core->state)->Append(blend.object);
 }
 
 static inline IndexedResourceGroupResult HorseRaceSpriteGroup(IndexedResourceHandle const & handle)
@@ -255,10 +255,10 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
 SceneTransitionOwner HorseRaceCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    WriteHardwareDisplayRegister(*GetHardwareDisplayState(reinterpret_cast<void * const *>(this)),
+    WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
         &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+        GetHardwareDisplayState(&this->state)));
     ui_state.value->ShowPortrait(117);
     for (i32 index = 0; index < 4; ++index)
     {
@@ -288,7 +288,7 @@ SceneTransitionOwner HorseRaceCore::Run()
     while (phase != 13)
     {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         switch (phase)
         {
         case 0:
@@ -301,11 +301,11 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 1:
             if (!showing_controls)
             {
-                if (static_cast<u8>(GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & SELECT_BUTTON))
+                if (static_cast<u8>(GetHardwareHeldKeys(&this->state) & SELECT_BUTTON))
                 {
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->control.dispcnt,
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->control.dispcnt,
                         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_control[2],
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_control[2],
                         BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
                     showing_controls = true;
                     break;
@@ -313,22 +313,22 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             else
             {
-                if (!(static_cast<u8>(GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & SELECT_BUTTON)))
+                if (!(static_cast<u8>(GetHardwareHeldKeys(&this->state) & SELECT_BUTTON)))
                 {
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->control.dispcnt,
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->control.dispcnt,
                         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_control[2],
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_control[2],
                         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
                     showing_controls = false;
                 }
                 break;
             }
-            if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+            if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_UP))
             {
                 selected_ticket = selected_ticket > 0 ? selected_ticket - 1 : 4;
                 music_2.Start(0xCB);
             }
-            else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+            else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_DOWN))
             {
                 selected_ticket = selected_ticket <= 3 ? selected_ticket + 1 : 0;
                 music_2.Start(0xCB);
@@ -336,15 +336,15 @@ SceneTransitionOwner HorseRaceCore::Run()
             if (selected_ticket != 4)
             {
                 i32 delta = 0;
-                if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_RIGHT))
+                if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
                     delta = 1;
-                else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_LEFT))
+                else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
                     delta = -1;
                 else if (HardwareKeySnapshot::ShoulderBits(
-                    GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), R_BUTTON))
+                    GetHardwareRepeatedKeys(&this->state), R_BUTTON))
                     delta = 10;
                 else if (HardwareKeySnapshot::ShoulderBits(
-                    GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)), L_BUTTON))
+                    GetHardwareRepeatedKeys(&this->state), L_BUTTON))
                     delta = -10;
                 if (delta)
                 {
@@ -353,7 +353,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                     break;
                 }
             }
-            if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+            if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
             {
                 music_2.Start(0xC6);
                 dialogue_state = 0;
@@ -361,8 +361,8 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             else
             {
-                bool confirm = static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON)
-                    || (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON)
+                bool confirm = static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON)
+                    || (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON)
                         && selected_ticket == 4);
                 if (confirm)
                 {
@@ -465,9 +465,9 @@ SceneTransitionOwner HorseRaceCore::Run()
     while (phase != 29)
     {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         bool toggle_pause = false;
-        if ((static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON)) && (pause_flags & 2))
+        if ((static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON)) && (pause_flags & 2))
             toggle_pause = true;
         if (toggle_pause)
         {
@@ -611,7 +611,7 @@ SceneTransitionOwner HorseRaceCore::Run()
     while (phase != 36)
     {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         switch (phase)
         {
         case 29:
@@ -634,7 +634,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             break;
         case 31:
-            if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+            if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
             {
                 payout_delay = 0;
                 if (timer == 0)
@@ -678,7 +678,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             break;
         case 33:
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2 && (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON)))
+            if (dialogue_state == 2 && (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON)))
                 ++phase;
             break;
         case 34:
@@ -737,11 +737,11 @@ extern "C" i32 AdjustHorseRaceTicketQuantity(HorseRaceCore * core, i32 delta)
 extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
 {
     UiStateOwner * ui = core->ui_state.value;
-    HardwareCoreState * state = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * state = GetHardwareCoreState(&core->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_1;
     switch (ui->Update(&state->input, sprites, display, commands, interrupts, music))
     {
@@ -908,23 +908,23 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28) | BGCNT_PRIORITY(3));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_PRIORITY(1));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30) | BGCNT_PRIORITY(2));
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29)), 0, 0, 32, 3, 0, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(1, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(1, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
     reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
     reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
@@ -1133,7 +1133,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         parameters.palette_offset = HorseRacePaletteBank(core->palette_648);
         parameters.priority = 2;
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     for (i32 index = 0; index < 4; ++index)
@@ -1146,7 +1146,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         parameters.tile_offset = core->tiles_600.GetTileIndex() + index * 4;
         parameters.priority = 2;
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     HardwareSpriteOamRecord attributes;
@@ -1185,7 +1185,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
             attributes.size = ST_OAM_SIZE_1;
 #endif
         }
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites))
         {
@@ -1210,13 +1210,13 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
     Unpack(gUiThreeLayerBackgroundTilemap3, core->background_tilemap.race + 0x180);
     Unpack(gUiThreeLayerBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
     CopyHardwareDma3(gUiThreeLayerBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_PRIORITY(3));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(27) | BGCNT_PRIORITY(2));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_PRIORITY(1));
     for (i32 column = 0; column < 32; ++column)
         for (i32 row = 0; row < 30; row += 6)
@@ -1241,9 +1241,9 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
     core->background_column[0] = 0;
     core->background_column[1] = 0;
     core->background_column[2] = 0;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(1, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
 }
 
 static inline void QueueHorseRaceTilePair(HardwareDmaQueue * queue, u16 const * source, void * destination)
@@ -1256,9 +1256,9 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
     i32 row;
     i32 tile_x;
 
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(1, core->background_x[0]);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(2, core->background_x[1]);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(3, core->background_x[2]);
+    GetHardwareDisplayState(&core->state)->SetBackgroundX(1, core->background_x[0]);
+    GetHardwareDisplayState(&core->state)->SetBackgroundX(2, core->background_x[1]);
+    GetHardwareDisplayState(&core->state)->SetBackgroundX(3, core->background_x[2]);
     if (core->previous_background_x[2] != (core->background_x[2] & 0xFFF0))
     {
         core->previous_background_x[2] = core->background_x[2] & 0xFFF0;
@@ -1267,7 +1267,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         tile_x = ((core->previous_background_x[2] - 16) & 0x1F0) >> 3;
         for (row = 0; row < 20; ++row)
         {
-            QueueHorseRaceTilePair(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+            QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + (row * 3 + core->background_column[2]) * 2,
                 reinterpret_cast<u8 *>(BG_SCREEN_ADDR(25)) +
                     (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
@@ -1283,7 +1283,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         {
             for (row = 3; row < 18; ++row)
             {
-                QueueHorseRaceTilePair(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+                QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x180 + (row * 3 + core->background_column[1]) * 2,
                     reinterpret_cast<u8 *>(BG_SCREEN_ADDR(27)) +
                         (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
@@ -1293,7 +1293,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         {
             for (row = 3; row < 18; ++row)
             {
-                QueueHorseRaceTilePair(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+                QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x80 + (row * 3 + core->background_column[1]) * 2,
                     reinterpret_cast<u8 *>(BG_SCREEN_ADDR(27)) +
                         (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
@@ -1308,7 +1308,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         tile_x = ((core->previous_background_x[0] - 16) & 0x1F0) >> 3;
         for (row = 17; row < 20; ++row)
         {
-            QueueHorseRaceTilePair(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+            QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + 0x100 + (row * 3 + core->background_column[0]) * 2,
                 reinterpret_cast<u8 *>(BG_SCREEN_ADDR(29)) +
                     (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
@@ -1458,7 +1458,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         parameters.tile_offset = core->tiles_5F0.GetTileIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (core->background_x[1] > 1472)
@@ -1473,7 +1473,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             parameters.tile_offset = core->tiles_5C0.GetTileIndex() + index * 4;
             parameters.priority = 2;
             parameters.mosaic = 1;
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
     }
@@ -1537,7 +1537,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             parameters.tile_offset = core->tiles_628.GetTileIndex() +
                 core->runner_effect_tile_offsets[sprite->resource.resolved_resource[sprite->resource.current_entry_index].group_index];
             parameters.mosaic = 1;
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
             if (core->runners[index].boost_phase > 1)
             {
@@ -1550,7 +1550,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
                 parameters.tile_offset = core->tiles_630.GetTileIndex() +
                     core->runner_overlay_tile_offsets[overlay->resource.resolved_resource[overlay->resource.current_entry_index].group_index];
                 parameters.mosaic = 1;
-                DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+                DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                     group.sprites.Data(), group.sprites.Count(), &parameters);
             }
         }
@@ -1576,7 +1576,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         parameters.mosaic = 1;
         if (sprite->update_result.flags.group_changed)
         {
-            QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+            QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->contestant_tiles[index].tiles.GetTileIndex(), 0,
                 group.tiles.GetByteCount());
         }
@@ -1594,7 +1594,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             parameters.mosaic = 1;
             parameters.tile_offset = core->tiles_5E0.GetTileIndex() +
                 player_animation.resolved_resource[player_animation.current_entry_index].group_index * 4;
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
         group = core->shared_runner_sprite.FrameGroup();
@@ -1605,7 +1605,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         parameters.palette_offset = HorseRacePaletteBank(core->palette_5D8);
         parameters.tile_offset = core->tiles_650.GetTileIndex();
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     for (index = 0; index < 32; ++index)
@@ -1619,7 +1619,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             parameters.tile_offset = core->tiles_5D0.GetTileIndex() + (index & 1) * 8;
             parameters.priority = 2;
             parameters.mosaic = 1;
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
     }
@@ -1678,7 +1678,7 @@ extern "C" void DrawHorseRaceContestantSprites(HorseRaceCore * core,
         attributes.object_mode = parameters->object_mode;
         attributes.affine_mode = parameters->affine_mode;
         attributes.mosaic = parameters->mosaic;
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites))
         {
@@ -1914,7 +1914,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
             }
             else if (core->player_competes_this_round == 1 && index == 2)
             {
-                if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core))) & A_BUTTON)
+                if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & A_BUTTON)
                 {
                     core->music_2.Start(0xA8);
                     if (current->stamina > 40)

@@ -47,7 +47,7 @@ NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
 static inline void QueueIdentityBlend(HardwareContext * core, HardwareBlendOwner const & owner)
 {
     HardwareLinkedList * list =
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        GetHardwareCommandList(&core->state);
     list->Append(owner.object);
 }
 
@@ -62,12 +62,12 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
     InitializeNewGameIdentityScreen(core);
 
     HardwareDisplayState * display =
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+        GetHardwareDisplayState(&core->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
 
     HardwareBlendOwner owner(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+        GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 1);
     QueueIdentityBlend(core, owner);
 
@@ -76,8 +76,8 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
     do
     {
         UpdateHardwareFrame(core);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
-        GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
+        GetHardwareRepeatedKeys(&core->state);
         switch (phase)
         {
         case 0:
@@ -1443,13 +1443,13 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
     int state = core->ui_state.Get()->GetState();
     UiStateOwner * owner = core->ui_state.Get();
     HardwareCoreState * hardware = static_cast<HardwareCoreState *>(
-        GetHardwareCoreState(reinterpret_cast<void * const *>(core)));
+        GetHardwareCoreState(&core->state));
     HardwareSpriteBufferState * sprites =
-        GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        GetHardwareSpriteBuffer(&core->state);
     HardwareDisplayState * display =
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * manager = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+        GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music;
     int action = owner->Update(&hardware->input, sprites, display, links, manager, music);
 

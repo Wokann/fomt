@@ -19,43 +19,43 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
 {
     HardwareDisplayRegisterValue display_value;
     EnableHardwareForcedBlank(this);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    GetHardwareDisplayState(&this->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     InitializeDisplay();
     {
         HardwareBlendObject & fade = *blend.object;
         i16 step = 0x889;
         fade.blend.Begin(step, 1, 1);
     }
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     phase = 0;
     bool finished = false;
     do {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         switch (phase) {
         case 0:
             if (!blend.IsQueued())
                 phase = 1;
             break;
         case 1: {
-            u8 down = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN;
+            u8 down = GetHardwareHeldKeys(&this->state) & DPAD_DOWN;
             if (down) {
                 scroll_y += 4;
                 if (scroll_y > 32)
                     scroll_y = 32;
-            } else if (static_cast<u8>(GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP)) {
+            } else if (static_cast<u8>(GetHardwareHeldKeys(&this->state) & DPAD_UP)) {
                 scroll_y -= 4;
                 if (scroll_y < 0)
                     scroll_y = 0;
             }
-            bool exit_requested = static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON)
-                || static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON);
+            bool exit_requested = static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON)
+                || static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON);
             if (exit_requested) {
                 music_player.Start(0xC6);
                 phase = 2;
             }
-            HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+            HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
             display->background_scroll[1][1] = display_value.value = scroll_y;
             break;
         }
@@ -65,7 +65,7 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
                 i16 step = 0x889;
                 fade.blend.End(step, 1, 1);
             }
-            GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+            GetHardwareCommandList(&this->state)->Append(blend.object);
             phase = 3;
             break;
         case 3:
@@ -1556,9 +1556,9 @@ void FrisbeeScoreboardCore::UpdateArrows()
         parameters.palette_offset = obj_palette_collection.GetIndex();
         parameters.priority = 1;
         parameters.mosaic = 1;
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&this->state),
             group.tiles.GetData(), sprite_tiles.GetTileIndex(), 0, group.tiles.GetByteCount());
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (scroll_y < 32) {
@@ -1571,9 +1571,9 @@ void FrisbeeScoreboardCore::UpdateArrows()
         parameters.palette_offset = obj_palette_collection.GetIndex();
         parameters.priority = 1;
         parameters.mosaic = 1;
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&this->state),
             group.tiles.GetData(), sprite_tiles.GetTileIndex(), 4, group.tiles.GetByteCount());
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 }

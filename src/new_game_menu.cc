@@ -50,7 +50,7 @@ inline NewGameLoadedSaveTransition::NewGameLoadedSaveTransition(GameStateSaveIma
 static inline void QueueMenuBlend(HardwareContext * core, HardwareBlendObject & blend)
 {
     HardwareLinkedList * list =
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        GetHardwareCommandList(&core->state);
     list->Append(&blend);
 }
 
@@ -110,8 +110,8 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
 
 void RunNewGameMenuOpeningBlend(HardwareContext * core)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(core)));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
     i16 step = 0x889;
     BeginHardwareBlend(&blend.blend, step, 1, 1);
     QueueMenuBlend(core, blend);
@@ -121,8 +121,8 @@ void RunNewGameMenuOpeningBlend(HardwareContext * core)
 
 void RunNewGameMenuClosingBlend(HardwareContext * core)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(core)));
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
     i16 step = 0x889;
     EndHardwareBlend(&blend.blend, step, 1, 1);
     QueueMenuBlend(core, blend);
@@ -132,8 +132,8 @@ void RunNewGameMenuClosingBlend(HardwareContext * core)
 
 void UpdateNewGameMenuUi(NewGameMenuCore * core)
 {
-    void * const * hardware = reinterpret_cast<void * const *>(core);
-    HardwareCoreState * state = static_cast<HardwareCoreState *>(GetHardwareCoreState(hardware));
+    HardwareCoreState * const * hardware = &core->state;
+    HardwareCoreState * state = GetHardwareCoreState(hardware);
     HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(hardware);
     HardwareDisplayState * display = GetHardwareDisplayState(hardware);
     HardwareLinkedList * links = GetHardwareCommandList(hardware);
@@ -184,7 +184,7 @@ void SubmitNewGameMenuChoiceSprite(NewGameMenuCore * core, u32 row,
         attributes.affine_mode = 2;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
-        reinterpret_cast<void * const *>(core));
+        &core->state);
     StoreMenuSpriteAttributes(buffer, row, attributes);
 }
 
@@ -198,7 +198,7 @@ void SubmitNewGameMenuCursorSprite(NewGameMenuCore * core, u32 row,
     attributes.x += 16;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
-        reinterpret_cast<void * const *>(core));
+        &core->state);
     StoreMenuSpriteAttributes(buffer, 6, attributes);
 }
 

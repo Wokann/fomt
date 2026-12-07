@@ -612,11 +612,11 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * core);
 SceneTransitionOwner HarvestSpriteWateringCore::Run()
 {
     PrepareDisplay();
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
     blend.object->Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
     LoadWateringMinigameGraphics(this);
@@ -654,18 +654,18 @@ SceneTransitionOwner HarvestSpriteWateringCore::Run()
             i16 step = 0x889;
             fade.blend.End(step, 1, 1);
         }
-        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+        GetHardwareCommandList(&this->state)->Append(blend.object);
     }
     while (blend.IsQueued()) {
         GameSceneTalkWindowOwner const & window_owner = ui_state;
         HardwareMusicPlayerSlot & music = music_player_1;
         UpdateHardwareFrame(this);
         UiStateOwner * window = window_owner.Get();
-        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
         window->Update(input, sprites, display, commands, interrupts, &music);
         DrawWateringMinigameFrame(this);
     }
@@ -703,11 +703,11 @@ extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core)
     Unpack(gWateringMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
     Unpack(gWateringMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
     CopyHardwareDma3(gWateringMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), BG_PLTT_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
 }
 
@@ -6176,7 +6176,7 @@ extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 fr
         } else {
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
             core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
@@ -9763,7 +9763,7 @@ void HarvestSpriteWateringCore::FinishRound()
     cell_offset_y = 0;
     cell_offset_x = 0;
     blend.object->Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     DrawWateringMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
     while (phase == 3) {
@@ -14255,7 +14255,7 @@ asm_unified(
 void HarvestSpriteWateringCore::UpdateMotion()
 {
     HardwareKeySnapshot keys;
-    keys.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
+    keys.value = GetHardwareHeldKeys(&this->state);
     switch (motion_state) {
     case MOTION_LEFT:
         if (sprite_x > 88) {
@@ -14423,7 +14423,7 @@ WateringMinigameCellPosition HarvestSpriteWateringCore::GetCellPosition(u8 index
 
 void HarvestSpriteWateringCore::HandleWateringInput()
 {
-    if ((GetHardwareHeldKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON) == 0)
+    if ((GetHardwareHeldKeys(&this->state) & A_BUTTON) == 0)
         return;
     if (motion_state > 3)
         return;
@@ -14477,7 +14477,7 @@ void HarvestSpriteWateringCore::HandleWateringInput()
 
 void HarvestSpriteWateringCore::TogglePause()
 {
-    if (GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON) {
+    if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
         music_player_3.Start(184);
         switch (animations_paused) {
         case 0:
@@ -14498,7 +14498,7 @@ void HarvestSpriteWateringCore::TogglePause()
 
 void HarvestSpriteWateringCore::UpdateDirection()
 {
-    u32 keys = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
+    u32 keys = GetHardwareHeldKeys(&this->state);
     if (motion_state <= MOTION_DOWN) {
         if ((keys & DPAD_LEFT) && motion_state != MOTION_UP && motion_state != MOTION_DOWN && motion_state != MOTION_LEFT)
             motion_state = MOTION_LEFT;

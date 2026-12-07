@@ -978,7 +978,7 @@ bool ChickenFestivalMinigameCore::HasWon() const
 SceneTransitionOwner ChickenFestivalMinigameCore::Run()
 {
     PrepareDisplay();
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(0x3F);
     display->SetBlendControl(control);
     ResetRun();
@@ -1012,11 +1012,11 @@ void ChickenFestivalMinigameCore::ResetRun()
     opponent_indices[1] = 22;
     opponent_indices[2] = 22;
     UiStateOwner * window = ui_state.Get();
-    HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+    HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
     HardwareMusicPlayerSlot * music = &music_player_1;
     window->Update(input, sprites, display, commands, interrupts, music);
 }
@@ -2726,26 +2726,26 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
     Unpack(gUiLayeredSceneAuxMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
     Unpack(gUiLayeredSceneAuxTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(1)));
     CopyHardwareDma3(gChickenFestivalArenaPaletteBank7, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31) | BGCNT_CHARBASE(1));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_CHARBASE(1));
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) + 511 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(1, 184);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(1, 224);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 184);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 224);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 184);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 224);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 184);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 224);
     ResetChickenFestivalParticipants(core);
     UiStateOwner * ui = core->ui_state.value;
-    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     ui->Update(&hardware->input, sprites, display, commands, interrupts, music);
 }
@@ -8609,14 +8609,14 @@ asm_unified(
 
 extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * core)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON
         | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
     for (u8 index = 0; index < 2; ++index) {
         core->slots[index].unk_2C[0] = 0;
@@ -8685,22 +8685,22 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
 
 void ChickenFestivalMinigameCore::PrepareRoundDisplay()
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
+    GetHardwareDisplayState(&this->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON
         | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     UiStateOwner * window = ui_state.Get();
-    HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+    HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
     window->Update(input, sprites, display, commands, interrupts, nullptr);
     slots[1].unk_31 = 1;
     slots[0].unk_31 = 1;
@@ -8749,14 +8749,14 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     while (phase == 3) {
         GameSceneTalkWindowOwner & dialogue = ui_state;
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         i32 previous_state = dialogue.Get()->GetState();
         UiStateOwner const * window = dialogue.Get();
-        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
         HardwareMusicPlayerSlot * music = &music_player_1;
         i32 state = window->Update(input, sprites, display, commands, interrupts, music);
 
@@ -8769,7 +8769,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                 if (message_step >= 2) {
                     fading_out = true;
                     blend.End(0x889, 1, 1);
-                    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                    GetHardwareCommandList(&this->state)->Append(blend.object);
                     if (slots[1].ring_boundary_result < 0) {
                         if (round_index < 2) {
                             ++round_index;
@@ -8825,7 +8825,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
         DrawChickenFestivalArenaSprites(this, arena_tile_index);
         for (i32 i = 0; i < 10; ++i) {
             if (i < 8) {
-                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
                 DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(),
                     group_ACC.sprites.Count(), parameters_AEC[i].Get());
             } else {
@@ -8833,7 +8833,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                 parameters_AEC[i].Get()->x = slot.y_q8 >> 8;
                 parameters_AEC[i].Get()->y = slot.x_q8 >> 8;
                 parameters_AEC[i].Get()->priority = slot.unk_29;
-                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
                 DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(),
                     group_AA8.sprites.Count(), parameters_AEC[i].Get());
             }
@@ -10367,11 +10367,11 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 {
     i32 previous_state = core->ui_state.Get()->GetState();
     UiStateOwner * window = core->ui_state.Get();
-    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
@@ -10521,7 +10521,7 @@ void ShowChickenFestivalInstruction(ChickenFestivalMinigameCore * core, u32 inst
 extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * self)
 {
     if ((GetHardwarePressedKeys(
-            reinterpret_cast<void * const *>(self)) & 8) == 0)
+            &self->state) & 8) == 0)
     {
         return;
     }
@@ -10559,7 +10559,7 @@ extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * 
 
 extern "C" void UpdateChickenFestivalRoundInput(ChickenFestivalMinigameCore * self)
 {
-    u32 const keys = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(self));
+    u32 const keys = GetHardwareRepeatedKeys(&self->state);
 
     if (self->slots[0].unk_30 == 1 && (keys & 1) != 0)
     {

@@ -39,10 +39,10 @@ extern "C" void DrawStaffCreditsText(StaffCreditsCore *);
 SceneTransitionOwner StaffCreditsCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    WriteHardwareDisplayRegister(*GetHardwareDisplayState(reinterpret_cast<void * const *>(this)),
+    WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
         &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+        GetHardwareDisplayState(&this->state)));
     LoadStaffCreditsBackground(this);
     ClearStaffCreditsText(this);
     music_player_0.Start(AUDIO_BGM_CREDITS);
@@ -51,11 +51,11 @@ SceneTransitionOwner StaffCreditsCore::Run()
         i16 step = 0x889;
         fade.blend.Begin(step, 1, 0);
     }
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     i32 finished = 0;
     do {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         switch (phase) {
         case 0:
             text_scroll_y = 0;
@@ -86,7 +86,7 @@ SceneTransitionOwner StaffCreditsCore::Run()
                     i16 step = 0x889;
                     fade.blend.End(step, 1, 0);
                 }
-                GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                GetHardwareCommandList(&this->state)->Append(blend.object);
                 phase = 7;
             }
             break;
@@ -95,14 +95,14 @@ SceneTransitionOwner StaffCreditsCore::Run()
                 phase = 8;
                 DrawStaffCreditsText(this);
                 WriteHardwareDisplayRegister(
-                    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->control.dispcnt,
+                    GetHardwareDisplayState(&this->state)->control.dispcnt,
                     DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_1D_MAP);
                 {
                     HardwareBlendObject & fade = *blend.object;
                     i16 step = 0x889;
                     fade.blend.Begin(step, 1, 0);
                 }
-                GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                GetHardwareCommandList(&this->state)->Append(blend.object);
             }
             break;
         case 8:
@@ -137,7 +137,7 @@ SceneTransitionOwner StaffCreditsCore::Run()
                 i16 step = 0x889;
                 fade.blend.End(step, 1, 0);
             }
-            GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+            GetHardwareCommandList(&this->state)->Append(blend.object);
             phase = 6;
             break;
         case 6:
@@ -146,10 +146,10 @@ SceneTransitionOwner StaffCreditsCore::Run()
             break;
         }
         WriteHardwareDisplayRegister(
-            GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_scroll[1][1],
+            GetHardwareDisplayState(&this->state)->background_scroll[1][1],
             text_scroll_y);
         WriteHardwareDisplayRegister(
-            GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_scroll[2][1],
+            GetHardwareDisplayState(&this->state)->background_scroll[2][1],
             picture_scroll_y);
     } while (finished != 1);
     return SceneTransitionOwner();
@@ -171,7 +171,7 @@ enum
 
 extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 {
-    void * const * const state_slot = reinterpret_cast<void * const *>(core);
+    HardwareCoreState * const * const state_slot = &core->state;
     // Keep the display halfword beside the screen map in the work buffer.
     struct
     {
@@ -303,7 +303,7 @@ extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
         }
     }
     ++core->text_row_index;
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
         core->text_buffer.TileData(),
         reinterpret_cast<void *>(VRAM + 0xC00 + tile_row * sizeof(core->text_buffer.tiles)),
         sizeof(core->text_buffer.tiles));

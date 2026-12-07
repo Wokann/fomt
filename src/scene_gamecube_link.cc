@@ -26,13 +26,13 @@ GameCubeLinkUiCore::~GameCubeLinkUiCore()
 void GameCubeLinkUiCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_control[0], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_control[1], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_control[2], BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[0], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[1], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[2], BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
     FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) - 32), 0x8000);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
+    GetHardwareDisplayState(&this->state)->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), 32);
@@ -43,22 +43,22 @@ void GameCubeLinkUiCore::Run()
     ExchangeInterruptHandler(7, HandleJoyBusInterrupt);
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);
-    WriteHardwareDisplayRegister(*GetHardwareDisplayState(reinterpret_cast<void * const *>(this)),
+    WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
         &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
-    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+    HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     blend.object->blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     do {
         UpdateHardwareFrame(this);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+        UpdateHardwareInput(&this->state);
         Update();
         previous_ui_state = ui.GetState();
-        HardwareCoreState * input = GetHardwareCoreState(reinterpret_cast<void * const *>(this));
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-        HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareCoreState * input = GetHardwareCoreState(&this->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+        HardwareLinkedList * links = GetHardwareCommandList(&this->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
         HardwareMusicPlayerSlot * player = &music;
         ui_state = ui.Update(&input->input, sprites, display, links, interrupts, player);
         if (phase_changed) {
@@ -193,7 +193,7 @@ void GameCubeLinkUiCore::Run()
                     i16 step = 0x889;
                     fade.blend.End(step, 1, 1);
                 }
-                GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+                GetHardwareCommandList(&this->state)->Append(blend.object);
                 SetPhase(8);
             }
             break;
@@ -273,7 +273,7 @@ extern "C" void EnterPayload__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 
 extern "C" u32 PollDecision__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
-    u8 pressed = ::GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & B_BUTTON;
+    u8 pressed = ::GetHardwarePressedKeys(&core->state) & B_BUTTON;
     if (pressed != 0)
         return 1;
     return 0;
@@ -330,7 +330,7 @@ extern "C" void EnterMetadata__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 
 extern "C" u32 PollConnect__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
-    u8 pressed = ::GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & B_BUTTON;
+    u8 pressed = ::GetHardwarePressedKeys(&core->state) & B_BUTTON;
     if (pressed != 0)
         return 1;
     return 0;

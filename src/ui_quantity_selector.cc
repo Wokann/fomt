@@ -13,7 +13,7 @@
 UiPurchaseQuantitySelector::UiPurchaseQuantitySelector(ShopScreenCore * owner)
     : unit_price(0), maximum(99), active(false), row(0), column(0), quantity(1), scene(owner)
 {
-    HardwareDmaQueue * queue = GetHardwareDmaQueue(reinterpret_cast<void * const *>(owner));
+    HardwareDmaQueue * queue = GetHardwareDmaQueue(&owner->state);
     QueueHardwareDmaTransfer(queue, gUiNumberGlyphTiles,
         reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x24 * TILE_SIZE_4BPP), 14 * TILE_SIZE_4BPP);
 }
@@ -46,19 +46,19 @@ void UiPurchaseQuantitySelector::Update()
     // Direction buttons occupy the low byte of the repeated-key ABI word.
     bool changed = false;
     u32 previous = quantity;
-    if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(scene))) & DPAD_UP) {
+    if (static_cast<u8>(GetHardwareRepeatedKeys(&scene->state)) & DPAD_UP) {
         ++quantity;
         if (quantity > maximum) quantity = 1;
-    } else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(scene))) & DPAD_DOWN) {
+    } else if (static_cast<u8>(GetHardwareRepeatedKeys(&scene->state)) & DPAD_DOWN) {
         --quantity;
         if (quantity == 0) quantity = maximum;
-    } else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(scene))) & DPAD_RIGHT) {
+    } else if (static_cast<u8>(GetHardwareRepeatedKeys(&scene->state)) & DPAD_RIGHT) {
         if (quantity == maximum) quantity = 1;
         else {
             quantity += 10;
             if (quantity >= maximum) quantity = maximum;
         }
-    } else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(scene))) & DPAD_LEFT) {
+    } else if (static_cast<u8>(GetHardwareRepeatedKeys(&scene->state)) & DPAD_LEFT) {
         if (quantity == 1) quantity = maximum;
         else if (quantity <= 11) quantity = 1;
         else quantity -= 10;

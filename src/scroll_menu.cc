@@ -19,22 +19,22 @@ ScrollMenu::ScrollMenu(u8 select_exit)
       allow_select_exit(select_exit)
 {
     EnableHardwareForcedBlank(this);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(1, 0x1E41);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(2, 0x1D40);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(3, 0x3F42);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundFlags(0, 0x1C48);
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(1, 0x1E41);
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(2, 0x1D40);
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(3, 0x3F42);
+    GetHardwareDisplayState(&this->state)->SetBackgroundFlags(0, 0x1C48);
     FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), 4 * BG_SCREEN_SIZE);
     FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 1023 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(0x1F40);
+    GetHardwareDisplayState(&this->state)->SetDisplayFlags(0x1F40);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[3][1], 0);
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29)), 0, 29, 30, 3, 0, 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_scroll[2][1], 488);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[2][1], 488);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2)), TILE_SIZE_4BPP);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
     Fill2DGfxTilemapRect(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(28)) + 4, 1, 22, 2, 0, 32);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->background_scroll[0][1], 0xFFFC);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[0][1], 0xFFFC);
     u8 const * palette = gUiSharedPalette;
     CopyHardwareDma3(palette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
     CopyHardwareDma3(palette, reinterpret_cast<void *>(OBJ_PLTT), PLTT_SIZE_4BPP);
@@ -45,7 +45,7 @@ ScrollMenu::ScrollMenu(u8 select_exit)
         CopyHardwareDma3(glyph.TileData(), reinterpret_cast<void *>(VRAM + 0x2400 + index * sizeof(glyph.tiles)), sizeof(glyph.tiles));
     }
     IndexedResourceGroupResult group = previous_page.handle.GetGroupData();
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(this)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state),
         group.palettes.GetData(), reinterpret_cast<void *>(OBJ_PLTT), group.palettes.GetByteCount());
 }
 
@@ -69,9 +69,9 @@ void UpdateScrollMenu(ScrollMenu * menu)
     parameters.y = menu->previous_page.y;
     parameters.palette_offset = 0;
     parameters.tile_offset = 0;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(menu)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
         previous.sprites.Data(), previous.sprites.Count(), &parameters);
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(menu)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
         previous.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0), previous.tiles.GetByteCount());
 
     UpdateIndexedResourceHandle(&menu->next_page.handle);
@@ -81,9 +81,9 @@ void UpdateScrollMenu(ScrollMenu * menu)
     parameters.y = menu->next_page.y;
     parameters.palette_offset = 0;
     parameters.tile_offset = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(menu)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
         next.sprites.Data(), next.sprites.Count(), &parameters);
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(menu)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
         next.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + TILE_SIZE_4BPP), next.tiles.GetByteCount());
 
     UpdateIndexedResourceHandle(&menu->scroll_up.handle);
@@ -94,9 +94,9 @@ void UpdateScrollMenu(ScrollMenu * menu)
         parameters.y = menu->scroll_up.y;
         parameters.palette_offset = 0;
         parameters.tile_offset = 2;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(menu)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(menu)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
             group.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + 2 * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
     UpdateIndexedResourceHandle(&menu->scroll_down.handle);
@@ -108,9 +108,9 @@ void UpdateScrollMenu(ScrollMenu * menu)
         parameters.palette_offset = 0;
         // This zero term preserves agbcp's allocation order for the arrow addresses.
         parameters.tile_offset = 3 + (((static_cast<u32>(parameters.x) & static_cast<u32>(parameters.y)) % 8u) / 8u);
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(menu)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(menu)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
             group.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + 3 * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     }
     menu->page.Get()->Draw();
@@ -126,31 +126,31 @@ static inline u32 GetRepeatedPageDirection(u32 keys)
 
 void RunScrollMenu(ScrollMenu * menu)
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(&menu->state))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(&menu->state)));
+    GetHardwareDisplayState(&menu->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&menu->state));
     blend.blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+    GetHardwareCommandList(&menu->state)->Append(&blend);
     u32 exiting = 0;
     i32 position = GetScrollMenuPosition(menu) << 4;
     for (;;) {
         UpdateHardwareFrame(menu);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(&menu->state));
+        UpdateHardwareInput(&menu->state);
         HardwareKeySnapshot held;
-        held.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(&menu->state));
-        u32 pressed = GetHardwarePressedKeys(reinterpret_cast<void * const *>(&menu->state));
+        held.value = GetHardwareHeldKeys(&menu->state);
+        u32 pressed = GetHardwarePressedKeys(&menu->state);
         HardwareKeySnapshot repeated;
-        repeated.value = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(&menu->state));
+        repeated.value = GetHardwareRepeatedKeys(&menu->state);
         if (!blend.IsLinked()) {
             if (exiting)
                 return;
             if (pressed & B_BUTTON) {
                 exiting = 1;
                 blend.blend.End(0x889, 1, 1);
-                GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+                GetHardwareCommandList(&menu->state)->Append(&blend);
             } else if (menu->allow_select_exit && (pressed & SELECT_BUTTON)) {
                 exiting = 1;
                 blend.blend.End(0x889, 1, 1);
-                GetHardwareCommandList(reinterpret_cast<void * const *>(&menu->state))->Append(&blend);
+                GetHardwareCommandList(&menu->state)->Append(&blend);
             }
         }
         u32 const up = reinterpret_cast<u8 const *>(&held.value)[0] & DPAD_UP;
@@ -217,8 +217,8 @@ i32 GetScrollMenuPosition(ScrollMenu const * context)
 ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, u32 page_context, u32 rows,
     char const * text)
     : menu(owner),
-      scroll(new ScrollState(rows, GetHardwareCommandList(reinterpret_cast<void * const *>(owner)),
-          GetHardwareDisplayState(reinterpret_cast<void * const *>(owner)),
+      scroll(new ScrollState(rows, GetHardwareCommandList(&owner->state),
+          GetHardwareDisplayState(&owner->state),
           reinterpret_cast<u8 *>(BG_SCREEN_ADDR(30)))),
       context(page_context), scroll_position(0)
 {
@@ -232,7 +232,7 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, u32 page_context, u32 rows,
     else
         title.DrawString((21 - length) * 4, 0, text);
 #endif
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(owner)),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&owner->state),
         title.TileData(), reinterpret_cast<void *>(BG_CHAR_ADDR(2) + TILE_SIZE_4BPP), title.TileBytes());
 }
 

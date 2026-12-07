@@ -28,7 +28,7 @@
 static inline void QueueMenuBlend(HardwareContext * core, HardwareBlendOwner const & blend)
 {
     HardwareLinkedList * list =
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        GetHardwareCommandList(&core->state);
     list->Append(blend.object);
 }
 
@@ -51,7 +51,7 @@ static inline void SubmitBirthdaySprite(NewGameBirthdayInputCore * core,
     HardwareSpriteOamRecord const & attributes)
 {
     HardwareSpriteBufferState * buffer =
-        GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        GetHardwareSpriteBuffer(&core->state);
     u32 const & position_and_mode = reinterpret_cast<u32 const &>(attributes);
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
@@ -98,11 +98,11 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
 {
     EnableHardwareForcedBlank(core);
     HardwareDisplayState * display =
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
+        GetHardwareDisplayState(&core->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
     HardwareBlendOwner blend(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+        GetHardwareDisplayState(&core->state)));
     InitializeBirthdayInputGraphics(core);
     InitializeBirthdayInputCursor(core);
     BuildBirthdayInputGlyphs(core);
@@ -117,7 +117,7 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
     do
     {
         UpdateHardwareFrame(core);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         switch (core->step)
         {
         case BIRTHDAY_INPUT_WAIT_OPENING:
@@ -188,11 +188,11 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
 void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
 {
     UiStateOwner const * ui = core->ui_state.value;
-    HardwareCoreState * state = static_cast<HardwareCoreState *>(GetHardwareCoreState(reinterpret_cast<void * const *>(core)));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * links = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * manager = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * state = static_cast<HardwareCoreState *>(GetHardwareCoreState(&core->state));
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
     case 0:
@@ -231,7 +231,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
 void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
     // Direction buttons occupy the low byte of the repeated-key ABI word.
-    u32 input = GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
+    u32 input = GetHardwareRepeatedKeys(&core->state);
     if (reinterpret_cast<u8 const *>(&input)[0] & 0x40) {
         if (core->cursor_row != 0) {
             core->music_player_2.Start(0xCB);
@@ -409,8 +409,8 @@ bool ConfirmBirthdayInputSelection(NewGameBirthdayInputCore * core)
 {
     bool complete = false;
     bool pressed = false;
-    if ((static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core))) & 1) ||
-        (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core))) & 8))
+    if ((static_cast<u8>(GetHardwareRepeatedKeys(&core->state)) & 1) ||
+        (static_cast<u8>(GetHardwareRepeatedKeys(&core->state)) & 8))
         pressed = true;
     if (pressed) {
         core->music_player_2.Start(0x6A);
@@ -430,7 +430,7 @@ bool ConfirmBirthdayInputSelection(NewGameBirthdayInputCore * core)
 bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
 {
     bool cancelled = false;
-    if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core))) & 2) {
+    if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state)) & 2) {
         core->music_player_2.Start(0x6C);
         if (core->cursor_row > 0) {
             core->cursor_column = core->saved_season_column;
@@ -449,26 +449,26 @@ bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
 
 void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
 {
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_SCREEN_ADDR(15) + BG_SCREEN_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_SCREENBASE(28) | BGCNT_PRIORITY(3));
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29)), 0, 0, 32, 3, 0, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(2, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(1, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(1, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
     u16 volatile * palette = reinterpret_cast<u16 volatile *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
     *palette++ = RGB(0, 31, 0);
@@ -652,7 +652,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
     if (core->cursor_visible) {
         {
             HardwareSpriteBufferState * buffer =
-                GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+                GetHardwareSpriteBuffer(&core->state);
             u32 const & position_and_mode =
                 reinterpret_cast<u32 const &>(core->cursor_attributes);
             u32 count = buffer->sprite_count;
@@ -668,7 +668,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
             core->cursor_attributes.x = core->cursor_column * 16 + 16;
             {
                 HardwareSpriteBufferState * buffer =
-                    GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+                    GetHardwareSpriteBuffer(&core->state);
                 u32 const & position_and_mode =
                     reinterpret_cast<u32 const &>(core->cursor_attributes);
                 u32 count = buffer->sprite_count;
@@ -682,7 +682,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
             core->cursor_attributes.x = core->cursor_column * 16 + 32;
             {
                 HardwareSpriteBufferState * buffer =
-                    GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+                    GetHardwareSpriteBuffer(&core->state);
                 u32 const & position_and_mode =
                     reinterpret_cast<u32 const &>(core->cursor_attributes);
                 u32 count = buffer->sprite_count;

@@ -33,7 +33,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       emotion_bubble_archive(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),
       clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
       miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
-      blend(new HardwareBlendObject(GetHardwareDisplayState(reinterpret_cast<void * const *>(this)))),
+      blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
       start_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       score_summary_decoration_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
@@ -61,11 +61,11 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
 {
     PrepareDisplay();
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
     blend.object->Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
     LoadHarvestingMinigameGraphics(this);
@@ -97,18 +97,18 @@ SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
             i16 step = 0x889;
             fade.blend.End(step, 1, 1);
         }
-        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+        GetHardwareCommandList(&this->state)->Append(blend.object);
     }
     while (blend.IsQueued()) {
         GameSceneTalkWindowOwner const & window_owner = ui_state;
         HardwareMusicPlayerSlot & music = music_player_1;
         UpdateHardwareFrame(this);
         UiStateOwner * window = window_owner.Get();
-        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
         window->Update(input, sprites, display, commands, interrupts, &music);
         DrawHarvestingMinigameFrame(this);
     }
@@ -142,11 +142,11 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
     Unpack(gHarvestingMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
     Unpack(gHarvestingMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
     CopyHardwareDma3(gHarvestingMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
 }
 
@@ -181,7 +181,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
 
     core->timer_tiles.Clear();
     core->timer_tiles.DrawStringExt(0, 0, countdown_text, 0, 1);
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->timer_tiles.TileData(),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->timer_tiles.TileData(),
         core->tiles.timer.GetTileIndex(), 0, core->timer_tiles.TileBytes());
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8,
         core->tiles.timer.GetTileIndex(), 2, 0, ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
@@ -195,9 +195,9 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     start_banner_parameters->tile_offset = core->tiles.start_banner.GetTileIndex();
     core->start_banner_parameters.value->palette_offset = 3;
     core->start_banner_group = core->start_banner_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->start_banner_group.tiles.GetData(),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.tiles.GetData(),
         core->tiles.start_banner.GetTileIndex(), 0, core->start_banner_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->start_banner_group.palettes.GetData(),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + 3 * PLTT_SIZE_4BPP), core->start_banner_group.palettes.GetByteCount());
 
     core->golden_swirl_handle.Reset(new IndexedResourceHandle(core->golden_swirl_archive.value, 0, 256));
@@ -211,9 +211,9 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->golden_swirl_parameters.value->priority = 1;
     core->golden_swirl_parameters.value->mosaic = 1;
     core->golden_swirl_group = core->golden_swirl_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->golden_swirl_group.tiles.GetData(),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.tiles.GetData(),
         core->tiles.golden_swirl.GetTileIndex(), 0, core->golden_swirl_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->golden_swirl_group.palettes.GetData(),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + 5 * PLTT_SIZE_4BPP), core->golden_swirl_group.palettes.GetByteCount());
 
     core->emotion_bubble_handle.Reset(new IndexedResourceHandle(core->emotion_bubble_archive.value, 0, 256));
@@ -225,9 +225,9 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     emotion_parameters->tile_offset = core->tiles.emotion_bubble.GetTileIndex();
     core->emotion_bubble_parameters.value->palette_offset = 6;
     core->emotion_bubble_group = core->emotion_bubble_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->emotion_bubble_group.tiles.GetData(),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->emotion_bubble_group.tiles.GetData(),
         core->tiles.emotion_bubble.GetTileIndex(), 0, core->emotion_bubble_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->emotion_bubble_group.palettes.GetData(),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->emotion_bubble_group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + 6 * PLTT_SIZE_4BPP), core->emotion_bubble_group.palettes.GetByteCount());
 
     core->harvesting_sprite_handle.Reset(new IndexedResourceHandle(core->actor_archive.value, 0, 256));
@@ -249,9 +249,9 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->actor_shadow_parameters.value->priority = 1;
     core->actor_shadow_parameters.value->mosaic = 1;
     core->actor_shadow_group = core->actor_shadow_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->actor_shadow_group.tiles.GetData(),
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->actor_shadow_group.tiles.GetData(),
         core->tiles.actor_shadow.GetTileIndex(), 0, core->actor_shadow_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), core->actor_shadow_group.palettes.GetData(),
+    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->actor_shadow_group.palettes.GetData(),
         reinterpret_cast<void *>(OBJ_PLTT + 8 * PLTT_SIZE_4BPP), core->actor_shadow_group.palettes.GetByteCount());
 }
 
@@ -1353,7 +1353,7 @@ extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i3
         } else {
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
             core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
@@ -1424,15 +1424,15 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
     i32 rested = 0;
     u16 result_x_q8 = 133 << 8;
 
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
 
     UiStateOwner * window = core->ui_state.Get();
-    HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-    HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+    HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     window->Update(&hardware->input, sprites, display, commands, interrupts, music);
 
@@ -1441,15 +1441,15 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 
     while (core->phase == 0) {
         UpdateHardwareFrame(core);
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
 
         i32 previous_state = core->ui_state.Get()->GetState();
         UiStateOwner * window = core->ui_state.Get();
-        HardwareCoreState * hardware = GetHardwareCoreState(reinterpret_cast<void * const *>(core));
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(core));
-        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(core));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(core));
+        HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
         case 0:
@@ -1460,7 +1460,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 if (page == 5) {
                     if (!core->blend.IsQueued()) {
                         core->blend.End(0x889, 1, 1);
-                        GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(core->blend.object);
+                        GetHardwareCommandList(&core->state)->Append(core->blend.object);
                     }
                     while (core->blend.IsQueued()) {
                         UpdateHardwareFrame(core);
@@ -1469,7 +1469,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     HardwareBlendObject * fade = core->blend.object;
                     i16 step = 0x889;
                     fade->Begin(step, 1, 1);
-                    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(core->blend.object);
+                    GetHardwareCommandList(&core->state)->Append(core->blend.object);
                 }
             }
             break;
@@ -2018,7 +2018,7 @@ asm_unified(
 void HarvestSpriteHarvestingCore::WaitForStart()
 {
     i32 frames = 0;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
+    GetHardwareDisplayState(&this->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     DrawHarvestingMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
@@ -5040,7 +5040,7 @@ extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * co
 
 extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore * core)
 {
-    u32 keys = GetHardwarePressedKeys(reinterpret_cast<void * const *>(core));
+    u32 keys = GetHardwarePressedKeys(&core->state);
     core->TogglePause();
     if ((keys & START_BUTTON) == 0)
         core->UpdateHarvestInput();
@@ -5048,7 +5048,7 @@ extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore * core)
 
 void HarvestSpriteHarvestingCore::UpdateHarvestInput()
 {
-    u32 keys = GetHardwarePressedKeys(reinterpret_cast<void * const *>(this));
+    u32 keys = GetHardwarePressedKeys(&this->state);
     if ((keys & A_BUTTON) == 0) {
         if (action_active != 0) {
             ++idle_input_frames;
@@ -5097,7 +5097,7 @@ void HarvestSpriteHarvestingCore::UpdateHarvestInput()
 
 void HarvestSpriteHarvestingCore::TogglePause()
 {
-    if (GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & START_BUTTON) {
+    if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
         music_player_3.Start(184);
         switch (activity_state) {
         case 0:

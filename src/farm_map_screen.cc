@@ -21,10 +21,10 @@ static inline volatile u16 * GetFarmMapTilemapEntry(u32 screen_block, u32 x, u32
 
 void FarmMapScreenCore::FadeIn()
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(this)));
+    GetHardwareDisplayState(&this->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&this->state));
     blend.blend.Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(&blend);
+    GetHardwareCommandList(&this->state)->Append(&blend);
     while (blend.IsLinked()) {
         RenderMarkers();
         UpdateHardwareFrame(this);
@@ -33,10 +33,10 @@ void FarmMapScreenCore::FadeIn()
 
 void FarmMapScreenCore::FadeOut()
 {
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(reinterpret_cast<void * const *>(this)));
+    GetHardwareDisplayState(&this->state)->SetBlendControl(BLDCNT_TGT1_ALL);
+    HardwareBlendObject blend(GetHardwareDisplayState(&this->state));
     blend.blend.End(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(&blend);
+    GetHardwareCommandList(&this->state)->Append(&blend);
     while (blend.IsLinked()) {
         RenderMarkers();
         UpdateHardwareFrame(this);
@@ -529,7 +529,7 @@ void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
     else if (x > 272 * 256)
         x = 272 * 256;
 
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     u16 vertical_offset = y / 256;
     u16 horizontal_offset = x / 256;
     display->SetVerticalOffset(3, vertical_offset);
@@ -542,7 +542,7 @@ void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
     UpdateIndexedResourceHandle(&down_arrow);
     UpdateIndexedResourceHandle(&right_arrow);
     UpdateIndexedResourceHandle(&left_arrow);
-    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
     if (y > 0)
         DrawResourceSprite(&renderer, buffer, up_arrow.GetGroupData(), 116, 0);
     if (y < 192 * 256)
@@ -2658,7 +2658,7 @@ void FarmMapScreenCore::RenderMarkers()
     FarmMapScreenMarker * marker = entries.first;
     FarmMapScreenMarker * end = entries.last;
     for (; marker != end; ++marker) {
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
         DrawResourceSprite(&renderer, buffer, marker->resource.GetGroupData(),
             marker->x - scroll_x / 256, marker->y - scroll_y / 256);
     }

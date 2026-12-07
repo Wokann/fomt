@@ -670,11 +670,11 @@ extern "C" void func_080AE6C0(HardwareContext * context);
 SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
 {
     func_080AE6C0(this);
-    HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
+    HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
     blend.object->Begin(0x889, 1, 1);
-    GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
     LoadAnimalCareMinigameGraphics(this);
@@ -706,18 +706,18 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
             i16 step = 0x889;
             fade.blend.End(step, 1, 1);
         }
-        GetHardwareCommandList(reinterpret_cast<void * const *>(this))->Append(blend.object);
+        GetHardwareCommandList(&this->state)->Append(blend.object);
     }
     while (blend.IsQueued()) {
         GameSceneTalkWindowOwner const & window_owner = ui_state;
         HardwareMusicPlayerSlot & music = music_player_1;
         UpdateHardwareFrame(this);
         UiStateOwner * window = window_owner.Get();
-        HardwareInputState * input = &GetHardwareCoreState(reinterpret_cast<void * const *>(this))->input;
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(this));
-        HardwareDisplayState * display = GetHardwareDisplayState(reinterpret_cast<void * const *>(this));
-        HardwareLinkedList * commands = GetHardwareCommandList(reinterpret_cast<void * const *>(this));
-        HardwareInterruptList * interrupts = GetHardwareInterruptList(reinterpret_cast<void * const *>(this));
+        HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
         window->Update(input, sprites, display, commands, interrupts, &music);
         DrawAnimalCareMinigameFrame(this);
     }
@@ -753,11 +753,11 @@ extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * cor
     Unpack(gUiResourcePageMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
     Unpack(gUiResourcePageTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
     CopyHardwareDma3(gUiResourcePagePalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(1,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(2,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
 }
 
@@ -5362,7 +5362,7 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
         } else {
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
             core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
@@ -7727,7 +7727,7 @@ asm_unified(
 void HarvestSpriteAnimalCareCore::WaitForStart()
 {
     i32 frames = 0;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetDisplayFlags(
+    GetHardwareDisplayState(&this->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     DrawAnimalCareMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
@@ -10815,9 +10815,9 @@ extern "C" void UpdateAnimalCareFeedSlotIndex(HarvestSpriteAnimalCareCore * self
 
 extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
 {
-    GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(core));
-    u32 held = GetHardwareHeldKeys(reinterpret_cast<void * const *>(core));
-    u32 pressed = GetHardwarePressedKeys(reinterpret_cast<void * const *>(core));
+    GetHardwareRepeatedKeys(&core->state);
+    u32 held = GetHardwareHeldKeys(&core->state);
+    u32 pressed = GetHardwarePressedKeys(&core->state);
     switch (core->selection_index) {
     case 1:
     case 2:

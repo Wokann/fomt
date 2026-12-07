@@ -38,7 +38,7 @@ extern template u32 * std::__lower_bound(
 static inline void QueueReferencePageBlend(ReferencePageSceneCore * core,
     HardwareBlendOwner const & blend)
 {
-    GetHardwareCommandList(reinterpret_cast<void * const *>(core))->Append(blend.object);
+    GetHardwareCommandList(&core->state)->Append(blend.object);
 }
 
 static inline IndexedResourceGroupResult ReferenceSpriteGroup(IndexedResourceHandle const & handle)
@@ -102,9 +102,9 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     HardwareDisplayRegisterValue display_value;
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
+    GetHardwareDisplayState(&this->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(this))));
+        GetHardwareDisplayState(&this->state)));
     LoadReferencePageGraphics(this);
     InitializeReferencePageSprites(this);
     bool finished = false;
@@ -127,7 +127,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             do
             {
                 UpdateHardwareFrame(this);
-                UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+                UpdateHardwareInput(&this->state);
                 switch (phase)
                 {
                 default:
@@ -140,7 +140,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                         phase = 2;
                     break;
                 case 2:
-                    if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_UP))
+                    if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
                     {
                         music.Start(0xCB);
                         selected_entry = selected_entry > 0 ? (--selected_entry, selected_entry) : 0;
@@ -151,7 +151,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                             phase = 3;
                         }
                     }
-                    else if (static_cast<u8>(GetHardwareRepeatedKeys(reinterpret_cast<void * const *>(this)) & DPAD_DOWN))
+                    else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
                     {
                         music.Start(0xCB);
                         selected_entry = selected_entry < entry_count - 1
@@ -163,7 +163,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                             phase = 4;
                         }
                     }
-                    else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & A_BUTTON))
+                    else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                     {
                         music.Start(0xC5);
                         saved_menu_scroll_y = scroll_y;
@@ -171,7 +171,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                         lines = gReferenceGuideTables[page_id];
                         phase = 5;
                     }
-                    else if (static_cast<u8>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & B_BUTTON))
+                    else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
                     {
                         music.Start(0xC6);
                         page_id = -1;
@@ -220,7 +220,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                     }
                     break;
                 }
-                GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundY(1, display_value = scroll_y);
+                GetHardwareDisplayState(&this->state)->SetBackgroundY(1, display_value = scroll_y);
                 cursor_x = 12;
                 cursor_y = selected_entry * 16 - static_cast<i16>(first_visible_row * 16 - 40);
                 RenderReferencePageSprites(this);
@@ -240,7 +240,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
         do
         {
             UpdateHardwareFrame(this);
-            UpdateHardwareInput(reinterpret_cast<void * const *>(this));
+            UpdateHardwareInput(&this->state);
             switch (phase)
             {
             default:
@@ -258,8 +258,8 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             case 9:
             {
                 HardwareKeySnapshot held;
-                held.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
-                u32 pressed = GetHardwarePressedKeys(reinterpret_cast<void * const *>(this));
+                held.value = GetHardwareHeldKeys(&this->state);
+                u32 pressed = GetHardwarePressedKeys(&this->state);
                 if (pressed & (A_BUTTON | B_BUTTON))
                 {
                     music.Start(0xC6);
@@ -315,7 +315,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             case 12:
             {
                 HardwareKeySnapshot held;
-                held.value = GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
+                held.value = GetHardwareHeldKeys(&this->state);
                 u8 const * buttons = held.bytes;
                 if (!(buttons[0] & (DPAD_UP | DPAD_DOWN)) || !(buttons[1] & (L_BUTTON >> 8)))
                     phase = 9;
@@ -341,7 +341,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 }
                 break;
             }
-            GetHardwareDisplayState(reinterpret_cast<void * const *>(this))->SetBackgroundY(1, display_value = scroll_y);
+            GetHardwareDisplayState(&this->state)->SetBackgroundY(1, display_value = scroll_y);
             RenderReferencePageSprites(this);
         } while (leave_article != true);
     }
@@ -350,21 +350,21 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
 
 void LoadReferencePageGraphics(ReferencePageSceneCore * core)
 {
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[1][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[1][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x7FE0), TILE_SIZE_4BPP);
     FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xE000), BG_SCREEN_SIZE);
     FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xE800), BG_SCREEN_SIZE);
     FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xF000), BG_SCREEN_SIZE);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_control[3],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[3],
         BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_control[2],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[2],
         BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->background_control[1],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[1],
         BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_VRAM + 0xE000), BG_SCREEN_SIZE);
@@ -500,7 +500,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
         else
             break;
     }
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
 
@@ -537,7 +537,7 @@ void UpdateReferenceBookListRow(ReferencePageSceneCore * core)
         }
     }
     QueueReferencePageRow(core->title,
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), slot);
+        GetHardwareDmaQueue(&core->state), slot);
 }
 
 inline u32 * ReferencePageStarredLines::Allocator::AllocateBytes(u32 bytes) const
@@ -671,7 +671,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
                 break;
         }
     }
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
 
@@ -747,7 +747,7 @@ void UpdateReferenceArticleRow(ReferencePageSceneCore * core)
         core->title.DrawStringExt(0, 0, text, 0, 1);
     }
     QueueReferencePageRow(core->title,
-        GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)), slot);
+        GetHardwareDmaQueue(&core->state), slot);
 }
 
 void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, char * output)
@@ -867,7 +867,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         attributes.x = 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8);
         attributes.tile_index = core->title_sprite_tiles.GetTileIndex() +
             index * UiSpriteGlyphBuffer::TileCount;
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites))
         {
@@ -888,9 +888,9 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         parameters.palette_offset = core->arrow_palette.GetIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), core->arrow_tiles.GetTileIndex(), 0, group.tiles.GetByteCount());
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (core->scroll_y_fixed < core->maximum_scroll_fixed)
@@ -904,9 +904,9 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         parameters.palette_offset = core->arrow_palette.GetIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), core->arrow_tiles.GetTileIndex(), 4, group.tiles.GetByteCount());
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (core->cursor.unk_30)
@@ -920,7 +920,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         parameters.palette_offset = core->cursor_palette.GetIndex();
         parameters.priority = 1;
         parameters.mosaic = 1;
-        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core));
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 }

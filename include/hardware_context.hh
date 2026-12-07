@@ -279,31 +279,31 @@ EXTERN_C
 
 // Several native scene prefixes store the core-state pointer in their first
 // word. The ABI accepts that slot, including prefixes not declared as subclasses.
-void UpdateHardwareInput(void * const * state_slot);
-u32 GetHardwareHeldKeys(void * const * state_slot);
+void UpdateHardwareInput(struct HardwareCoreState * const * state_slot);
+u32 GetHardwareHeldKeys(struct HardwareCoreState * const * state_slot);
 // The halfword input field is returned zero-extended in the ARM ABI word.
-u32 GetHardwarePressedKeys(void * const * state_slot);
+u32 GetHardwarePressedKeys(struct HardwareCoreState * const * state_slot);
 // The native repeated-key mask also returns a zero-extended ABI word.
-u32 GetHardwareRepeatedKeys(void * const * state_slot);
-struct HardwareCoreState * GetHardwareCoreState(void * const * state_slot);
+u32 GetHardwareRepeatedKeys(struct HardwareCoreState * const * state_slot);
+struct HardwareCoreState * GetHardwareCoreState(struct HardwareCoreState * const * state_slot);
 
-void SetHardwareRepeatDelay(void * const * state_slot, u16 value);
-void SetHardwareRepeatInterval(void * const * state_slot, u16 value);
-u16 GetHardwareRepeatDelay(void * const * state_slot);
-u16 GetHardwareRepeatInterval(void * const * state_slot);
-struct HardwareDmaQueue * GetHardwareDmaQueue(void * const * state_slot);
-struct HardwareDisplayState * GetHardwareDisplayState(void * const * state_slot);
-struct HardwareSpriteBufferState * GetHardwareSpriteBuffer(void * const * state_slot);
+void SetHardwareRepeatDelay(struct HardwareCoreState * const * state_slot, u16 value);
+void SetHardwareRepeatInterval(struct HardwareCoreState * const * state_slot, u16 value);
+u16 GetHardwareRepeatDelay(struct HardwareCoreState * const * state_slot);
+u16 GetHardwareRepeatInterval(struct HardwareCoreState * const * state_slot);
+struct HardwareDmaQueue * GetHardwareDmaQueue(struct HardwareCoreState * const * state_slot);
+struct HardwareDisplayState * GetHardwareDisplayState(struct HardwareCoreState * const * state_slot);
+struct HardwareSpriteBufferState * GetHardwareSpriteBuffer(struct HardwareCoreState * const * state_slot);
 // Independent native entries return the same members as the three getters
 // above. No caller establishes a distinct contract such as a const overload.
-struct HardwareDmaQueue * func_08008928(void * const * state_slot);
-struct HardwareDisplayState * func_08008930(void * const * state_slot);
-struct HardwareSpriteBufferState * func_08008938(void * const * state_slot);
-struct HardwareLinkedList * GetHardwareCommandList(void * const * state_slot);
-struct HardwareInterruptList * GetHardwareInterruptList(void * const * state_slot);
+struct HardwareDmaQueue * func_08008928(struct HardwareCoreState * const * state_slot);
+struct HardwareDisplayState * func_08008930(struct HardwareCoreState * const * state_slot);
+struct HardwareSpriteBufferState * func_08008938(struct HardwareCoreState * const * state_slot);
+struct HardwareLinkedList * GetHardwareCommandList(struct HardwareCoreState * const * state_slot);
+struct HardwareInterruptList * GetHardwareInterruptList(struct HardwareCoreState * const * state_slot);
 // The retail binary likewise retains a second entry for each list.
-struct HardwareLinkedList * func_08008960(void * const * state_slot);
-struct HardwareInterruptList * func_0800896C(void * const * state_slot);
+struct HardwareLinkedList * func_08008960(struct HardwareCoreState * const * state_slot);
+struct HardwareInterruptList * func_0800896C(struct HardwareCoreState * const * state_slot);
 
 EXTERN_C_END
 

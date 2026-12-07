@@ -170,7 +170,7 @@ choose_continuation:
 static inline void QueueIntroSceneBlend(IntroSceneCore * core, HardwareBlendOwner const & owner)
 {
     HardwareLinkedList * list =
-        GetHardwareCommandList(reinterpret_cast<void * const *>(core));
+        GetHardwareCommandList(&core->state);
     list->Append(owner.object);
 }
 
@@ -178,10 +178,10 @@ void StartIntroSceneCore(IntroSceneCore * core)
 {
     EnableHardwareForcedBlank(reinterpret_cast<HardwareContext *>(core));
     InitializeIntroSceneBackground(core);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     HardwareBlendOwner owner(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+        GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
     QueueIntroSceneBlend(core, owner);
     core->startup_phase = 0;
@@ -191,7 +191,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
     do
     {
         UpdateHardwareFrame(reinterpret_cast<HardwareContext *>(core));
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         switch (core->startup_phase)
         {
         case 0:
@@ -204,7 +204,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
         case 1:
             --core->startup_hold_frames;
             // START skips the hold, but both fades still run to completion.
-            if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & START_BUTTON))
+            if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & START_BUTTON))
                 core->startup_hold_frames = 0;
             if (core->startup_hold_frames <= 0)
             {
@@ -235,21 +235,21 @@ void InitializeIntroSceneBackground(IntroSceneCore * core)
     CopyHardwareDma3(gSharedSceneBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
     Unpack(gSharedSceneBackgroundLayer1Tilemap, reinterpret_cast<void *>(VRAM + 31 * BG_SCREEN_SIZE));
 
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetDisplayFlags(
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundFlags(3,
+    GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetHorizontalOffset(3, 0);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetVerticalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
+    GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
 }
 
 int RunIntroSceneSequence(IntroSceneCore * core)
 {
     EnableHardwareForcedBlank(reinterpret_cast<HardwareContext *>(core));
     InitializeIntroSceneSequenceResources(core);
-    GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBlendControl(BLDCNT_TGT1_ALL);
+    GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendOwner owner(new HardwareBlendObject(
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))));
+        GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
     QueueIntroSceneBlend(core, owner);
     core->music_players[0].Start(AUDIO_BGM_TITLE_SCREEN);
@@ -271,13 +271,13 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     {
         rand();
         UpdateHardwareFrame(reinterpret_cast<HardwareContext *>(core));
-        UpdateHardwareInput(reinterpret_cast<void * const *>(core));
+        UpdateHardwareInput(&core->state);
         if (!skipped)
         {
             bool pressed = false;
-            if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & A_BUTTON)
-                || static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & B_BUTTON)
-                || static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & START_BUTTON))
+            if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & A_BUTTON)
+                || static_cast<u16>(GetHardwarePressedKeys(&core->state) & B_BUTTON)
+                || static_cast<u16>(GetHardwarePressedKeys(&core->state) & START_BUTTON))
                 pressed = true;
             if (pressed)
                 core->startup_phase = 11;
@@ -416,8 +416,8 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             if (core->unk_6C6D == 2)
             {
                 bool moved = false;
-                if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & DPAD_LEFT)
-                    || static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & DPAD_RIGHT))
+                if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & DPAD_LEFT)
+                    || static_cast<u16>(GetHardwarePressedKeys(&core->state) & DPAD_RIGHT))
                     moved = true;
                 if (moved)
                 {
@@ -450,8 +450,8 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             }
 
             bool pressed = false;
-            if (static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & A_BUTTON)
-                || static_cast<u16>(GetHardwarePressedKeys(reinterpret_cast<void * const *>(core)) & START_BUTTON))
+            if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & A_BUTTON)
+                || static_cast<u16>(GetHardwarePressedKeys(&core->state) & START_BUTTON))
                 pressed = true;
             if (pressed)
             {
@@ -603,10 +603,10 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             break;
         }
 
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(0, core->unk_6D30);
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(1, core->unk_6D30);
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(2, core->unk_6D30);
-        GetHardwareDisplayState(reinterpret_cast<void * const *>(core))->SetBackgroundX(3, core->unk_6D30);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(0, core->unk_6D30);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(1, core->unk_6D30);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(2, core->unk_6D30);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(3, core->unk_6D30);
         RenderIntroSceneFrame(core);
     } while (!finished);
     return confirmed;
@@ -1956,7 +1956,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6D08);
         parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D10);
         parameters.mosaic = 1;
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
         core->resources[10].flags.raw = UpdateIndexedResourceHandle(&core->resources[10].handle).value;
@@ -1965,7 +1965,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         parameters.y = GetIntroScenePixelY(core->resources[10]);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF0);
         parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D00);
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
         if (core->unk_6C6D == 2)
@@ -1976,7 +1976,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
             parameters.y = GetIntroScenePixelY(core->resources[11]);
             parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF8);
             parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D00);
-            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+            DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
 
@@ -1986,7 +1986,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         parameters.y = GetIntroScenePixelY(core->resources[13]);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6D18);
         parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D20);
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 
@@ -1997,12 +1997,12 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.tile_offset = 0;
     parameters.palette_offset = 0;
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
 
     if (core->startup_phase > 9)
     {
-        SetIntroSceneSpriteMatrix(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        SetIntroSceneSpriteMatrix(GetHardwareSpriteBuffer(&core->state),
             core->sprite_matrix);
         group = LoadIntroSceneResourceGroup(core->resources[9].handle);
         parameters.x = GetIntroScenePixelX(core->resources[9]);
@@ -2017,7 +2017,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
             parameters.affine_mode = 1;
         parameters.mosaic = 1;
 #if defined(REGION_JP)
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 #endif
     }
@@ -2032,11 +2032,11 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.mosaic = 1;
     if (core->resources[0].flags.bits.group_changed < 0)
     {
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C78), 0,
             group.tiles.GetByteCount());
     }
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 1);
 
@@ -2049,11 +2049,11 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.mosaic = 1;
     if (core->resources[1].flags.bits.group_changed < 0)
     {
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CB0), 0,
             group.tiles.GetByteCount());
     }
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 0);
 
@@ -2069,18 +2069,18 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         parameters.mosaic = 1;
         if (core->resources[5].flags.bits.group_changed < 0)
         {
-            QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+            QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CC0), 0,
                 group.tiles.GetByteCount());
         }
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         if (parameters.y == 148)
             SubmitIntroSceneSprite(core, parameters.x, 148, 0);
 
         parameters.x = GetIntroScenePixelX(core->resources[6]);
         parameters.y = GetIntroScenePixelY(core->resources[6]);
-        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+        DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         if (parameters.y == 148)
             SubmitIntroSceneSprite(core, parameters.x, 148, 0);
@@ -2095,11 +2095,11 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.mosaic = 1;
     if (core->resources[2].flags.bits.group_changed < 0)
     {
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C88), 0,
             group.tiles.GetByteCount());
     }
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
 
@@ -2112,11 +2112,11 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.mosaic = 1;
     if (core->resources[3].flags.bits.group_changed < 0)
     {
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C98), 0,
             group.tiles.GetByteCount());
     }
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
 
@@ -2129,11 +2129,11 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.mosaic = 1;
     if (core->resources[4].flags.bits.group_changed < 0)
     {
-        QueueObjTileTransfer(GetHardwareDmaQueue(reinterpret_cast<void * const *>(core)),
+        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CA8), 0,
             group.tiles.GetByteCount());
     }
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
 }
@@ -2165,7 +2165,7 @@ void SubmitIntroSceneSprite(IntroSceneCore * core, int x, int y, int type)
     parameters.priority = 0;
     parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CE8);
     parameters.mosaic = 1;
-    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(reinterpret_cast<void * const *>(core)),
+    DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
 }
 

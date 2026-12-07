@@ -77,7 +77,7 @@ inline void GameCubeLinkUiCore::EnterPayload()
 
 inline u32 GameCubeLinkUiCore::PollDecision()
 {
-    u8 const pressed = ::GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & 2;
+    u8 const pressed = ::GetHardwarePressedKeys(&this->state) & 2;
     return pressed != 0;
 }
 
@@ -141,7 +141,7 @@ inline void GameCubeLinkUiCore::EnterMetadata()
 
 inline u32 GameCubeLinkUiCore::PollConnect()
 {
-    u8 const pressed = ::GetHardwarePressedKeys(reinterpret_cast<void * const *>(this)) & 2;
+    u8 const pressed = ::GetHardwarePressedKeys(&this->state) & 2;
     return pressed != 0;
 }
 
@@ -154,12 +154,12 @@ inline void GameCubeLinkUiCore::EnterConnect()
 
 inline u32 GameCubeLinkUiCore::GetPressedKeys()
 {
-    return ::GetHardwarePressedKeys(reinterpret_cast<void * const *>(this));
+    return ::GetHardwarePressedKeys(&this->state);
 }
 
 inline u32 GameCubeLinkUiCore::GetHeldKeys()
 {
-    return ::GetHardwareHeldKeys(reinterpret_cast<void * const *>(this));
+    return ::GetHardwareHeldKeys(&this->state);
 }
 
 
