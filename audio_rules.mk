@@ -1,6 +1,6 @@
 MID_ASM_DIR := $(MID_SUBDIR)
 MID_CONFIG := $(MID_SUBDIR)/midi.cfg
-MID_ASM := $(patsubst %.mid,%.s,$(MID_SRCS))
+ALL_MID_ASM := $(patsubst %.mid,%.s,$(wildcard $(MID_SUBDIR)/*.mid))
 DIRECT_SOUND_DIR := sound/direct_sound_samples
 DIRECT_SOUND_BINS := $(patsubst %.wav,%.bin,$(wildcard $(DIRECT_SOUND_DIR)/*.wav))
 

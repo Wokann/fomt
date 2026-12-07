@@ -137,7 +137,8 @@ Add `-j` to parallelize any build needed for the check, for example
 
 `make clean` removes the selected version's ROM and build outputs.
 Use `make clean_jp`, `make clean_us`, `make clean_eu`, or `make clean_de`
-to select a version, or `make clean_all` to remove all four versions' outputs.
+to select a version. Use `make clean_all` to also remove shared generated
+graphics and audio alongside all four versions' outputs.
 To clean and rebuild in order, run `make clean_us && make -j8 us`.
 
 ## Optional bug fixes and regional unification

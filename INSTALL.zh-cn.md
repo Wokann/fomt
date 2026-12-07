@@ -130,7 +130,7 @@ make
 
 `make clean` 清理当前版本的 ROM 和构建产物。用 `make clean_jp`、
 `make clean_us`、`make clean_eu` 或 `make clean_de` 清理指定版本，
-用 `make clean_all` 清理四版产物。要先清理再编译，可用
+用 `make clean_all` 清理四版产物和共享的生成图形、音频。要先清理再编译，可用
 `make clean_us && make -j8 us`。
 
 ## 可选修复与地区统一

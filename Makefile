@@ -139,7 +139,9 @@ $(REGION_CLEAN_TARGETS): clean_%:
 $(LEGACY_REGION_TARGETS): fomt_%: compare_%
 
 clean_all: $(REGION_CLEAN_TARGETS)
-	@rm -f $(MID_ASM) $(DIRECT_SOUND_BINS)
+	@find graphics -type f \( -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' \
+	    -o -name '*.gbapal' -o -name '*.lz' \) -exec rm -f {} +
+	@rm -f $(INTRO_INDEXED_ARCHIVE_BINS) $(ALL_MID_ASM) $(DIRECT_SOUND_BINS)
 
 # Check the selected build against its original ROM checksum.
 
