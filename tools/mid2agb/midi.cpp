@@ -62,13 +62,13 @@ static const char s_initialVolumeMarker[] = "M4A:initial-vol";
 void Seek(long offset)
 {
     if (std::fseek(g_inputFile, offset, SEEK_SET) != 0)
-        RaiseError("failed to seek to %l", offset);
+        RaiseError("failed to seek to %ld", offset);
 }
 
 void Skip(long offset)
 {
     if (std::fseek(g_inputFile, offset, SEEK_CUR) != 0)
-        RaiseError("failed to skip %l bytes", offset);
+        RaiseError("failed to skip %ld bytes", offset);
 }
 
 std::string ReadSignature()
@@ -154,7 +154,7 @@ void ReadMidiFileHeader()
     g_midiTrackCount = ReadInt16();
     g_midiTimeDiv = ReadInt16();
 
-    if (g_midiTimeDiv < 0)
+    if (g_midiTimeDiv <= 0)
         RaiseError("unsupported MIDI time division (%d)", g_midiTimeDiv);
 }
 
@@ -1009,11 +1009,13 @@ int CalculateCompressionScore(std::vector<Event>& events, int index)
             }
 
             std::int32_t duration = events[i].param2;
+            // CreateTies uses -1 for an open-ended note, as does PrintNote.
+            std::int32_t durationCode = duration == -1 ? -1 : g_noteDurationLUT[duration];
 
-            if (g_noteDurationLUT[duration] != lastDuration)
+            if (durationCode != lastDuration)
             {
                 val++;
-                lastDuration = g_noteDurationLUT[duration];
+                lastDuration = durationCode;
             }
 
             if (duration != lastDuration)
