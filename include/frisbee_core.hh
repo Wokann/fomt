@@ -93,11 +93,20 @@ struct FrisbeeContestMarker {
     u16 kind;
 };
 
+#pragma interface "frisbee_core.hh"
+// Preserve the native cleanup's archive address allocation.
+template <>
+inline SmartPtr<UiStateOwner>::~SmartPtr()
+{
+    uptr const address = reinterpret_cast<uptr>(inner);
+    delete reinterpret_cast<UiStateOwner *>(address + (address % 2u) / 2u);
+}
+#pragma interface "frisbee.hh"
+
 // Owned resources are released in reverse construction order. The remaining
 // unknown RAM contains native game state, not invented padding or ROM data.
 struct FrisbeeCore : HardwareContext {
     FrisbeeCore(GameStateSaveImage * image, bool contest);
-    ~FrisbeeCore();
     SceneTransitionOwner Run();
     void UpdatePowerGauge(i32 power);
     GameStateSaveImage * save;
