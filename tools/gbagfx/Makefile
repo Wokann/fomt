@@ -7,6 +7,7 @@ LIBS = -lpng -lz
 LDFLAGS += $(shell pkg-config --libs-only-L libpng)
 
 SRCS = main.c convert_png.c convert_bmp.c gfx.c jasc_pal.c lz.c rl.c util.c font.c huff.c
+HEADERS := $(wildcard *.h)
 
 ifeq ($(OS),Windows_NT)
 EXE := .exe
@@ -19,10 +20,10 @@ endif
 all: gbagfx$(EXE)
 	@:
 
-gbagfx-debug$(EXE): $(SRCS) convert_png.h convert_bmp.h gfx.h global.h jasc_pal.h lz.h rl.h util.h font.h
+gbagfx-debug$(EXE): $(SRCS) $(HEADERS) Makefile
 	$(CC) $(CFLAGS) -DDEBUG $(SRCS) -o $@ $(LDFLAGS) $(LIBS)
 
-gbagfx$(EXE): $(SRCS) convert_png.h convert_bmp.h gfx.h global.h jasc_pal.h lz.h rl.h util.h font.h
+gbagfx$(EXE): $(SRCS) $(HEADERS) Makefile
 	$(CC) $(CFLAGS) $(SRCS) -o $@ $(LDFLAGS) $(LIBS)
 
 clean:

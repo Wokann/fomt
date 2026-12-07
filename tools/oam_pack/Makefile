@@ -15,7 +15,7 @@ endif
 
 all: oam_pack$(EXE)
 
-oam_pack$(EXE): oam_pack.c
+oam_pack$(EXE): oam_pack.c Makefile
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
 
 clean:

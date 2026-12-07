@@ -9,7 +9,7 @@ endif
 
 all: progress$(EXE)
 
-progress$(EXE): progress.c
+progress$(EXE): progress.c Makefile
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) -o $@
 
 clean:

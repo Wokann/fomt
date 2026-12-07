@@ -11,7 +11,7 @@ endif
 
 all: fontpad$(EXE)
 
-fontpad$(EXE): fontpad.c
+fontpad$(EXE): fontpad.c Makefile
 	$(CC) $(CFLAGS) $< -o $@
 
 clean:

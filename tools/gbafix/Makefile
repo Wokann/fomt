@@ -11,7 +11,7 @@ endif
 
 all: gbafix$(EXE)
 
-gbafix$(EXE): gbafix.c
+gbafix$(EXE): gbafix.c Makefile
 	$(CC) $(CFLAGS) $< -o $@
 
 clean:
