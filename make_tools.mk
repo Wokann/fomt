@@ -7,7 +7,7 @@ GBAFIX := $(GBAFIX_DIR)/gbafix$(EXE)
 
 # Host-side graphics tools.  gbagfx is vendored from pokeemerald under its
 # original licence; fontpad only bridges FoMT's 8x12 1bpp glyph records to
-# gbagfx's 8x8-tile input without changing the authored PNG workflow.
+# gbagfx's 8x8-tile input for the authored BMP sheets.
 GFX_TOOL_DIR := tools/gbagfx
 GFX_TOOL := $(GFX_TOOL_DIR)/gbagfx$(EXE)
 FOMT_LZ_TOOL_DIR := tools/fomt-lz

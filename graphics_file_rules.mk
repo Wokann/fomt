@@ -63,6 +63,7 @@ HARVESTING_BG_TILES_SOURCE := $(HARVESTING_BG_SOURCE_DIR)/minigame_harvesting_ba
 CHICKEN_OVERLAY_SOURCE_DIR := graphics/others/festival_chicken_overlay
 FRISBEE_BG_TILES_SOURCE_DIR := graphics/others/minigame_frisbee_background
 
+# Export the authored BMP sheets using the tile and palette counts of each native asset.
 HORSE_RACE_BG_DIR := graphics/others/festival_horse_race_background
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT := 358
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
@@ -75,6 +76,7 @@ $(ROSE_SQUARE_FESTIVAL_DIR)/chicken_festival_tiles.4bpp: GFX_TILE_COUNT := 159
 $(ROSE_SQUARE_FESTIVAL_DIR)/horse_race_tiles.4bpp: GFX_TILE_COUNT := 351
 $(ROSE_SQUARE_FESTIVAL_DIR)/harvest_festival_tiles.4bpp: GFX_TILE_COUNT := 223
 
+# Compression options are selected per asset to reproduce the original streams.
 MAP_DATA_SOURCE_DIR := graphics/maps
 graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
 graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
@@ -111,6 +113,7 @@ graphics/archives/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 88
 graphics/archives/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 178
 graphics/archives/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 91
 graphics/archives/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 64
+# Sheet 04 uses all 72 tiles in its BMP.
 graphics/archives/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 76
 graphics/archives/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 88
 graphics/archives/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 92

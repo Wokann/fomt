@@ -3949,6 +3949,7 @@ u16 const gFarmMapScreenTileLookup[] = {
 };
 
 FarmMapScreenBuildingPreview const gFarmMapScreenFarmHousePreviews[] = {
+    // The original ROM stores separate primary and alternate tiles even when their contents match.
     { { gFarmMapHouseLevel0PrimaryTilemap, gFarmMapHouseLevel0AlternateTilemap }, 0x000D, 0x0001, 0x04, 0x06, 0x0000 },
     { { gFarmMapHouseLevel1PrimaryTilemap, gFarmMapHouseLevel1AlternateTilemap }, 0x0009, 0x0001, 0x08, 0x06, 0x0000 },
     { { gFarmMapHouseLevel2PrimaryTilemap, gFarmMapHouseLevel2AlternateTilemap }, 0x0005, 0x0001, 0x0C, 0x07, 0x0000 },
