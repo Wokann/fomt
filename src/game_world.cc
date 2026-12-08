@@ -664,8 +664,9 @@ GameSceneWorld::~GameSceneWorld()
             if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
             } else {
-                GameSceneWorld::QueueScript(GameSceneScriptRequest(
-                    EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+                GameSceneScriptRequest request;
+                GameSceneWorld::QueueScript(
+                    request.Assign(EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
             }
         }
     }
@@ -716,8 +717,9 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
                 Vec2 position(location.x, location.y);
                 data.item_landing_graphic.Reset(GetObjectIconArchive(), 0x1A9, this, position);
             } else {
-                QueueScript(GameSceneScriptRequest(
-                    EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+                GameSceneScriptRequest request;
+                QueueScript(
+                    request.Assign(EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
             }
         }
     }
@@ -734,8 +736,9 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             u32 minute = current.time.clock_minute;
             if (hour == 6 && minute == 0) {
                 if (!player->ChangeStaminaAndFatigue(0, 10)) {
-                    QueueScript(GameSceneScriptRequest(
-                        EventScript_0981_SystemEvent_ReturnHomeAndAdvanceToNextDay, 0), 2);
+                    GameSceneScriptRequest request;
+                    QueueScript(
+                        request.Assign(EventScript_0981_SystemEvent_ReturnHomeAndAdvanceToNextDay, 0), 2);
                 }
             } else {
                 UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
@@ -8134,8 +8137,11 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
             }
         }
     }
-    if (hit)
-        QueueScript(GameSceneScriptRequest(0x3DD, 0), 0);
+    if (hit) {
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(0x3DD, 0), 0);
+    }
     return hit;
 }
 
@@ -8257,8 +8263,11 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
             }
         }
     }
-    if (hit)
-        QueueScript(GameSceneScriptRequest(0x3CF, 0), 0);
+    if (hit) {
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(0x3CF, 0), 0);
+    }
     return hit;
 }
 
@@ -8721,8 +8730,9 @@ void GameSceneWorld::vfunc_114()
     GameSceneWorld & world = *this;
     i32 value = world.save->farm.shipping_bin.GetValueShipped();
     world.save->CollectShippingRevenue();
-    world.QueueScript(GameSceneScriptRequest(
-        EventScript_0987_FarmEvent_Zack_DailyShippingPickup, value), 1);
+    GameSceneScriptRequest request;
+    world.QueueScript(
+        request.Assign(EventScript_0987_FarmEvent_Zack_DailyShippingPickup, value), 1);
 }
 
 void GameSceneWorld::PrepareClockMenuTransition()
@@ -10967,36 +10977,49 @@ void GameSceneWorld::ShipProduct(Product const & product)
     u32 count = shipping.GetAmountShipped(product_id);
     if (previous < count) {
         switch (count) {
-        case 10000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0828_AchievementEvent_Shipping_10000Items, product_id), 1);
+        case 10000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0828_AchievementEvent_Shipping_10000Items, product_id), 1);
             break;
-        case 100000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0829_AchievementEvent_Shipping_100000Items, product_id), 1);
+        }
+        case 100000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0829_AchievementEvent_Shipping_100000Items, product_id), 1);
             break;
-        case 1000000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0830_AchievementEvent_Shipping_1000000Items, product_id), 1);
+        }
+        case 1000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0830_AchievementEvent_Shipping_1000000Items, product_id), 1);
             break;
-        case 10000000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0831_AchievementEvent_Shipping_10000000Items, product_id), 1);
+        }
+        case 10000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0831_AchievementEvent_Shipping_10000000Items, product_id), 1);
             break;
-        case 100000000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0832_AchievementEvent_Shipping_100000000Items, product_id), 1);
+        }
+        case 100000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0832_AchievementEvent_Shipping_100000000Items, product_id), 1);
             break;
-        case 1000000000:
-            QueueScript(GameSceneScriptRequest(
-                EventScript_0833_AchievementEvent_Shipping_1000000000Items, product_id), 1);
+        }
+        case 1000000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0833_AchievementEvent_Shipping_1000000000Items, product_id), 1);
             break;
+        }
         }
     }
     if (save->event_state.achievement_shipped_every_item_kind_state == 0
         && shipping.HasShippedOneOfEachProduct()) {
-        QueueScript(GameSceneScriptRequest(
-            EventScript_0834_AchievementEvent_Shipping_EveryItemKind, 0), 1);
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(EventScript_0834_AchievementEvent_Shipping_EveryItemKind, 0), 1);
     }
 }
 

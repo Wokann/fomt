@@ -7,10 +7,6 @@
 
 // Each pending request is passed unchanged to LoadById(id, context).
 struct GameSceneScriptRequest {
-    GameSceneScriptRequest() {}
-    GameSceneScriptRequest(i32 script, i32 context)
-        : script_id(script), context_value(context) {}
-
     GameSceneScriptRequest const & Assign(i32 script, i32 context)
     {
         script_id = script;
@@ -32,25 +28,23 @@ struct GameSceneScriptQueue {
     }
 
     u32 count;
-    // Only [Data(), End()) contains constructed requests. Native construction
-    // leaves the remaining capacity untouched; insertion uses placement new.
-    u32 storage[Capacity * 2];
+    // Native construction resets the count and leaves unused requests untouched.
+    GameSceneScriptRequest storage[Capacity];
 
     GameSceneScriptRequest * Data()
     {
-        return reinterpret_cast<GameSceneScriptRequest *>(storage);
+        return storage;
     }
     GameSceneScriptRequest * End()
     {
-        return &reinterpret_cast<GameSceneScriptRequest *>(storage)[count];
+        return storage + count;
     }
 
     // Native insertion drops a full queue; it does not grow or overwrite it.
     inline void Push(GameSceneScriptRequest const & request);
 };
 
-// Member destruction releases the three constructed ranges in reverse
-// queue order; unused capacity never contains constructed requests.
+// Member destruction visits the active ranges in reverse queue order.
 struct GameSceneScriptQueues {
     ~GameSceneScriptQueues();
 

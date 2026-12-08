@@ -10820,30 +10820,42 @@ void UpdatePlayerPedometer(PlayerActor const & player)
     player.farmer->RecordPedometerStep();
     if (previous != player.farmer->GetStepCount()) {
         switch (player.farmer->GetStepCount()) {
-        case 10000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0822_AchievementEvent_Pedometer_10000Steps, 0), 1);
+        case 10000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0822_AchievementEvent_Pedometer_10000Steps, 0), 1);
             break;
-        case 100000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0823_AchievementEvent_Pedometer_100000Steps, 0), 1);
+        }
+        case 100000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0823_AchievementEvent_Pedometer_100000Steps, 0), 1);
             break;
-        case 1000000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0824_AchievementEvent_Pedometer_1000000Steps, 0), 1);
+        }
+        case 1000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0824_AchievementEvent_Pedometer_1000000Steps, 0), 1);
             break;
-        case 10000000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0825_AchievementEvent_Pedometer_10000000Steps, 0), 1);
+        }
+        case 10000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0825_AchievementEvent_Pedometer_10000000Steps, 0), 1);
             break;
-        case 100000000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0826_AchievementEvent_Pedometer_100000000Steps, 0), 1);
+        }
+        case 100000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0826_AchievementEvent_Pedometer_100000000Steps, 0), 1);
             break;
-        case 1000000000:
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0827_AchievementEvent_Pedometer_1000000000Steps, 0), 1);
+        }
+        case 1000000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0827_AchievementEvent_Pedometer_1000000000Steps, 0), 1);
             break;
+        }
         }
     }
 }
@@ -10896,15 +10908,17 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
         && player.save_image->event_state.harvest_goddess_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
-        GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-            EventScript_0816_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
+        GameSceneScriptRequest request;
+        GetGameWorld(player)->QueueScript(
+            request.Assign(EventScript_0816_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
     }
     if (player.save_image->mine_floor.CountKappaJewels() == 9
         && player.save_image->event_state.kappa_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
-        GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-            EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange, 0), 0);
+        GameSceneScriptRequest request;
+        GetGameWorld(player)->QueueScript(
+            request.Assign(EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange, 0), 0);
     }
     if (player.save_image->event_state.achievement_collected_every_spring_mine_item_state == ACHIEVEMENT_EVENT_NOT_REACHED) {
         bool all_shipped = true;
@@ -10919,8 +10933,9 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->mine_floor.HasFoundLithograph()
             && player.save_image->mine_floor.CountHarvestGoddessJewels()
             && player.save_image->mine_floor.HasFoundTeleportStone()) {
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0845_AchievementEvent_SpringMine_CollectedEveryItem, 0), 0);
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0845_AchievementEvent_SpringMine_CollectedEveryItem, 0), 0);
         }
     }
     if (player.save_image->event_state.achievement_collected_every_lake_mine_item_state == ACHIEVEMENT_EVENT_NOT_REACHED) {
@@ -10935,8 +10950,9 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->cursed_tools.HaveFoundAllTools()
             && player.save_image->mine_floor.HasFoundLakeMinePowerBerry()
             && player.save_image->mine_floor.CountKappaJewels()) {
-            GetGameWorld(player)->QueueScript(GameSceneScriptRequest(
-                EventScript_0846_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0846_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
         }
     }
 }
