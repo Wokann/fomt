@@ -62,7 +62,7 @@ DmaTransferDescriptor::DmaTransferDescriptor(void const * source, void * target,
         byte_count = 0;
     }
     mode = DMA_DESCRIPTOR_COPY;
-    source_or_value.source = source;
+    source_or_value = reinterpret_cast<uptr>(source);
     destination = target;
     control = byte_count;
 }
@@ -84,17 +84,17 @@ DmaTransferDescriptor::DmaTransferDescriptor(u32 value, void * target, u32 byte_
         result = 0;
     }
     mode = DMA_DESCRIPTOR_FILL;
-    source_or_value.fill_value = value;
+    source_or_value = value;
     destination = target;
     control = result;
 }
 
 void ExecuteDmaTransfer(struct DmaTransferDescriptor const * descriptor)
 {
-    void const * source = descriptor->source_or_value.source;
+    void const * source = reinterpret_cast<void const *>(descriptor->source_or_value);
     u32 fill_value;
     if (descriptor->mode == DMA_DESCRIPTOR_FILL) {
-        fill_value = descriptor->source_or_value.fill_value;
+        fill_value = descriptor->source_or_value;
         source = &fill_value;
     }
     WriteHardwareDmaRegisters(source, descriptor->destination, descriptor->control, (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD);
@@ -106,10 +106,10 @@ void ExecuteDmaTransfers(struct DmaTransferDescriptor const * first, struct DmaT
     volatile struct HardwareDmaRegisters * registers = (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD;
     struct DmaTransferDescriptor const * current = first;
     while (current != stop) {
-        void const * source = current->source_or_value.source;
+        void const * source = reinterpret_cast<void const *>(current->source_or_value);
         u32 fill_value;
         if (current->mode == DMA_DESCRIPTOR_FILL) {
-            fill_value = current->source_or_value.fill_value;
+            fill_value = current->source_or_value;
             source = &fill_value;
         }
         WriteHardwareDmaRegisters(source, current->destination, current->control, registers);
@@ -126,9 +126,9 @@ void ExecuteBiosTransfer(struct DmaTransferDescriptor const * descriptor)
     u32 remainder;
     u32 aligned_count;
 
-    source = (u8 const *)descriptor->source_or_value.source;
+    source = reinterpret_cast<u8 const *>(descriptor->source_or_value);
     if (descriptor->mode == DMA_DESCRIPTOR_FILL) {
-        fill_value = descriptor->source_or_value.fill_value;
+        fill_value = descriptor->source_or_value;
         source = (u8 const *)&fill_value;
     }
     control = descriptor->control;
@@ -162,9 +162,9 @@ void ExecuteBiosTransfers(struct DmaTransferDescriptor const * first, struct Dma
         u32 remainder;
         u32 aligned_count;
 
-        source = (u8 const *)current->source_or_value.source;
+        source = reinterpret_cast<u8 const *>(current->source_or_value);
         if (current->mode == DMA_DESCRIPTOR_FILL) {
-            fill_value = current->source_or_value.fill_value;
+            fill_value = current->source_or_value;
             source = (u8 const *)&fill_value;
         }
         control = current->control;

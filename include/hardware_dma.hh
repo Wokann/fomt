@@ -39,10 +39,8 @@ struct DmaTransferDescriptor {
     DmaTransferDescriptor(u32 value, void * destination, u32 byte_count);
 #endif
     u32 mode;
-    union {
-        void const * source;
-        u32 fill_value;
-    } source_or_value;
+    // The second word holds a source address or a fill value, according to mode.
+    uptr source_or_value;
     void * destination;
     // DMA3 and CpuSet use the same bits for word transfers (26) and fixed
     // sources (24). The constructors store the transfer count in bits 0-15.
