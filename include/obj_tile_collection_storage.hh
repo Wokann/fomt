@@ -4,7 +4,6 @@
 // Native software size classes (size_shift 0..7), not a hardware maximum.
 #define OBJ_TILE_COLLECTION_GROUP_COUNT 8
 
-#define OBJ_TILE_COLLECTION_ENTRY_SHIFT 3
 
 #ifndef __ASSEMBLER__
 

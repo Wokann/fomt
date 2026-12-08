@@ -15,8 +15,7 @@ void * operator new(unsigned long);
 static inline volatile u16 * GetFarmMapTilemapEntry(u32 screen_block, u32 x, u32 y)
 {
     u32 block = (y >> 5) * 2 + (x >> 5) + screen_block;
-    return reinterpret_cast<volatile u16 *>(BG_SCREEN_ADDR(block)
-        + (y & 31) * 32 * sizeof(u16) + (x & 31) * sizeof(u16));
+    return BG_SCREEN_BLOCKS[block] + (y & 31) * 32 + (x & 31);
 }
 
 void FarmMapScreenCore::FadeIn()

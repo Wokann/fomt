@@ -39,8 +39,7 @@ static inline void DestroyEntries(ObjTileCollectionEntry * first, ObjTileCollect
 inline void ObjTileCollectionGroup::Grow(ObjTileCollectionEntry * old_end,
     u32 count, ObjTileCollectionEntry const & value)
 {
-    u32 old_bytes = reinterpret_cast<u32>(old_end) - reinterpret_cast<u32>(start);
-    u32 old_size = static_cast<i32>(old_bytes) >> OBJ_TILE_COLLECTION_ENTRY_SHIFT;
+    u32 old_size = old_end - start;
     u32 growth = GreaterCount(old_size, count);
     u32 const & growth_count = growth;
     u32 new_size = old_size + growth_count;
