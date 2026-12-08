@@ -8362,15 +8362,12 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
                 u32 x = 0;
                 if (x < width) {
                     u32 const row_index = y * width;
-                    u32 column_byte_offset = 0;
                     do {
                         u32 index = position.x + x + (position.y + y) * map_width;
                         u16 & destination = map->tile_layers[1][index];
-                        destination = reinterpret_cast<u16 const *>(
-                            reinterpret_cast<uptr>(tiles) + column_byte_offset)[row_index];
+                        destination = (tiles + x)[row_index];
                         map->tile_attributes[index].fields.blocks_movement = true;
                         map->tile_attributes[index].fields.interaction_script_id = interaction;
-                        column_byte_offset += sizeof(*tiles);
                     } while (++x < width);
                 }
             }
