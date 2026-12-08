@@ -694,7 +694,7 @@ extern "C" void UpdateMenuCursorRendering(GameSceneMenuCursorData * data)
             group.tiles.GetData(), data->state.GetTileIndex(), 0, group.tiles.GetByteCount());
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state),
             group.palettes.GetData(),
-            reinterpret_cast<void *>(OBJ_PLTT + data->resource.GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[data->resource.GetIndex()],
             group.palettes.GetByteCount());
     }
 }
@@ -829,7 +829,7 @@ extern "C" void InitializeStorageMenuPageDisplay(GameSceneMenuTilemapData * data
     HardwareDmaQueue & commands = *queue;
     // The zero term preserves agbcp's spill order for the arrow and page addresses.
     QueueHardwareDmaTransfer(&commands, source,
-        reinterpret_cast<void *>(OBJ_PLTT + bank * PLTT_SIZE_4BPP), bytes + (bytes % 2u) / 2u);
+        OBJ_PLTT_BANKS[bank], bytes + (bytes % 2u) / 2u);
 
     data->upper_arrow.x = 232;
     data->upper_arrow.y = 40;
@@ -982,7 +982,7 @@ extern "C" void UpdateMenuSpriteRendering(GameSceneMenuSpriteData * data)
         group.tiles.GetData(), data->state.GetTileIndex(), 0, group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state),
         group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + data->resource.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[data->resource.GetIndex()],
         group.palettes.GetByteCount());
 }
 

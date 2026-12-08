@@ -134,7 +134,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     if (state->palette_dirty && !state->palette_upload.IsQueued()) {
         QueueHudCopy(state->palette_upload,
             state->weather_and_button_archive.GetGroupData(WEATHER_SUNNY).palettes.data,
-            reinterpret_cast<void *>(OBJ_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
+            OBJ_PLTT_BANKS[palette], PLTT_SIZE_4BPP, queue);
         state->palette_dirty = 0;
     }
     i32 draw_x = x + 4;
@@ -175,7 +175,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
             }
             if (!state->tool_palette_upload.IsQueued()) {
                 QueueHudCopy(state->tool_palette_upload, group.palettes.data,
-                    reinterpret_cast<void *>(OBJ_PLTT + tool_palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP, queue);
+                    OBJ_PLTT_BANKS[tool_palette], PLTT_SIZE_4BPP, queue);
             }
             state->tool_icon_dirty = 0;
         }

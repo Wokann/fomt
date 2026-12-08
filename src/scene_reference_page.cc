@@ -821,11 +821,11 @@ void InitializeReferencePageSprites(ReferencePageSceneCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     group = ReferenceSpriteGroup(core->up_arrow.handle);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->arrow_palette.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->arrow_palette.GetIndex()],
         group.palettes.GetByteCount());
     group = core->cursor_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->cursor_palette.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + core->cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());

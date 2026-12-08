@@ -152,7 +152,7 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
 
 extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore * core)
 {
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(OBJ_PLTT + 9 * PLTT_SIZE_4BPP),
+    CopyHardwareDma3(gUiSharedPalette, OBJ_PLTT_BANKS[9],
         PLTT_SIZE_4BPP);
     ResetHarvestingMinigameTiles(core);
 
@@ -198,7 +198,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.tiles.GetData(),
         core->tiles.start_banner.GetTileIndex(), 0, core->start_banner_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + 3 * PLTT_SIZE_4BPP), core->start_banner_group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[3], core->start_banner_group.palettes.GetByteCount());
 
     core->golden_swirl_handle.Reset(new IndexedResourceHandle(core->golden_swirl_archive.value, 0, 256));
     core->golden_swirl_parameters.Reset(new IndexedResourceSpriteParameters);
@@ -214,7 +214,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.tiles.GetData(),
         core->tiles.golden_swirl.GetTileIndex(), 0, core->golden_swirl_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + 5 * PLTT_SIZE_4BPP), core->golden_swirl_group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[5], core->golden_swirl_group.palettes.GetByteCount());
 
     core->emotion_bubble_handle.Reset(new IndexedResourceHandle(core->emotion_bubble_archive.value, 0, 256));
     core->emotion_bubble_parameters.Reset(new IndexedResourceSpriteParameters);
@@ -228,7 +228,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->emotion_bubble_group.tiles.GetData(),
         core->tiles.emotion_bubble.GetTileIndex(), 0, core->emotion_bubble_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->emotion_bubble_group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + 6 * PLTT_SIZE_4BPP), core->emotion_bubble_group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[6], core->emotion_bubble_group.palettes.GetByteCount());
 
     core->harvesting_sprite_handle.Reset(new IndexedResourceHandle(core->actor_archive.value, 0, 256));
     IndexedResourceSpriteParameters * actor = new IndexedResourceSpriteParameters;
@@ -252,7 +252,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->actor_shadow_group.tiles.GetData(),
         core->tiles.actor_shadow.GetTileIndex(), 0, core->actor_shadow_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->actor_shadow_group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + 8 * PLTT_SIZE_4BPP), core->actor_shadow_group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[8], core->actor_shadow_group.palettes.GetByteCount());
 }
 
 asm_unified(

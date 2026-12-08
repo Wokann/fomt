@@ -8015,7 +8015,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     group = ResolveIndexedResourceGroup(&core->selection_highlight_archive, 1);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->selection_highlight_palette.GetIndex() * 32),
+        OBJ_PLTT_BANKS[core->selection_highlight_palette.GetIndex()],
         group.palettes.GetByteCount());
 }
 

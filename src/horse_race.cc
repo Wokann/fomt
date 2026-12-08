@@ -881,7 +881,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     group = HorseRaceSpriteGroup(core->ticket_entry_marker.resource);
     group = HorseRaceSpriteGroup(core->ticket_entry_marker.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_608.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_608.GetIndex()],
         group.palettes.GetByteCount());
     u32 tile_offset = 0;
     for (i32 index = 0; index < 4; ++index)
@@ -920,9 +920,9 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     text_palette[0] = RGB(0, 31, 0);
     text_palette[1] = RGB(0, 0, 0);
     text_palette[2] = RGB(24, 16, 16);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
+    OBJ_PLTT_BANKS[core->palette_618.GetIndex()][0] = RGB(0, 31, 0);
+    OBJ_PLTT_BANKS[core->palette_618.GetIndex()][1] = RGB(0, 0, 0);
+    OBJ_PLTT_BANKS[core->palette_618.GetIndex()][2] = RGB(24, 16, 16);
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRaceTicketCharacterCodes)); ++index)
     {
@@ -947,7 +947,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     {
         IndexedResourceGroupResult group = core->cursor_archive.GetGroupData(0);
         CopyHardwareDma3(group.palettes.GetData(),
-            reinterpret_cast<void *>(OBJ_PLTT + core->palette_648.GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[core->palette_648.GetIndex()],
             group.palettes.GetByteCount());
         CopyHardwareDma3(group.tiles.GetData(),
             reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles_640.GetTileIndex() * TILE_SIZE_4BPP),
@@ -957,7 +957,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
                 ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount * TILE_SIZE_4BPP +
                 core->tiles_610.GetTileIndex() * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gFarmStatusCreatureIcon11Palette,
-            reinterpret_cast<void *>(OBJ_PLTT + core->palette_620.GetIndex() * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }
     else
     {
@@ -966,7 +966,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
                 ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount * TILE_SIZE_4BPP +
                 core->tiles_610.GetTileIndex() * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gAnimalFestivalIcon01Palette,
-            reinterpret_cast<void *>(OBJ_PLTT + core->palette_620.GetIndex() * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }
     NewGameTextTileBuffer<12> name;
     HorseRaceRunner const * runner = core->runners;
@@ -1311,7 +1311,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     group = HorseRaceSpriteGroup(core->lane_marker.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_5C8.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_5C8.GetIndex()],
         group.palettes.GetByteCount());
     u32 tile_offset = 0;
     for (i32 index = 0; index < 4; ++index)
@@ -1325,48 +1325,48 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     }
     group = HorseRaceSpriteGroup(core->runner_sprite_1.resource);
     CopyHardwareDma3(group.palettes.data,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[0].palettes[0].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[0].palettes[0].GetIndex()],
         group.palettes.GetByteCount() / 2);
     CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[0].palettes[1].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[0].palettes[1].GetIndex()],
         group.palettes.GetByteCount() / 2);
     group = HorseRaceSpriteGroup(core->runner_sprite_2.resource);
     CopyHardwareDma3(group.palettes.data,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[1].palettes[0].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[1].palettes[0].GetIndex()],
         group.palettes.GetByteCount() / 2);
     CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[1].palettes[1].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[1].palettes[1].GetIndex()],
         group.palettes.GetByteCount() / 2);
     if (!core->player_competes_this_round)
     {
         group = HorseRaceSpriteGroup(core->runner_sprite_3.resource);
         CopyHardwareDma3(group.palettes.data,
-            reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[2].palettes[0].GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[core->contestant_tiles[2].palettes[0].GetIndex()],
             group.palettes.GetByteCount() / 2);
         CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
-            reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[2].palettes[1].GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[core->contestant_tiles[2].palettes[1].GetIndex()],
             group.palettes.GetByteCount() / 2);
     }
     else
     {
         group = HorseRaceSpriteGroup(core->player_runner_sprite.resource);
         CopyHardwareDma3(group.palettes.data,
-            reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[2].palettes[0].GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[core->contestant_tiles[2].palettes[0].GetIndex()],
             group.palettes.GetByteCount() / 2);
         CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
-            reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[2].palettes[1].GetIndex() * PLTT_SIZE_4BPP),
+            OBJ_PLTT_BANKS[core->contestant_tiles[2].palettes[1].GetIndex()],
             group.palettes.GetByteCount() / 2);
     }
     group = HorseRaceSpriteGroup(core->runner_sprite_4.resource);
     CopyHardwareDma3(group.palettes.data,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[3].palettes[0].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[3].palettes[0].GetIndex()],
         group.palettes.GetByteCount() / 2);
     CopyHardwareDma3(reinterpret_cast<u8 const *>(group.palettes.data) + group.palettes.GetByteCount() / 2,
-        reinterpret_cast<void *>(OBJ_PLTT + core->contestant_tiles[3].palettes[1].GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->contestant_tiles[3].palettes[1].GetIndex()],
         group.palettes.GetByteCount() / 2);
     group = core->track_dust_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_5D8.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_5D8.GetIndex()],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles_5D0.GetTileIndex() * TILE_SIZE_4BPP),
@@ -1382,7 +1382,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     }
     group = HorseRaceSpriteGroup(core->stamina_indicator.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_5E8.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_5E8.GetIndex()],
         group.palettes.GetByteCount());
     tile_offset = 0;
     for (i32 index = 0; index < 3; ++index)
@@ -1398,7 +1398,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     }
     group = core->pause_banner_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_5F8.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_5F8.GetIndex()],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles_5F0.GetTileIndex() * TILE_SIZE_4BPP),
@@ -1415,7 +1415,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     }
     group = HorseRaceSpriteGroup(core->boost_overlay_1.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->palette_638.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->palette_638.GetIndex()],
         group.palettes.GetByteCount());
     tile_offset = 0;
     for (i32 index = 0; index < 4; ++index)

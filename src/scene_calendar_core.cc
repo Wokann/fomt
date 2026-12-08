@@ -1108,22 +1108,22 @@ void CalendarSceneCore::LoadGraphics()
     IndexedResourceGroupResult group;
     group = cursor_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + cursor_palette.GetIndex() * 32), group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[cursor_palette.GetIndex()], group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
 
     ResolveIndexedResourceHandle(&glyph_sprite.resource, 0);
     group = glyph_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + weekday_palette.GetIndex() * 32), group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[weekday_palette.GetIndex()], group.palettes.GetByteCount());
     ResolveIndexedResourceHandle(&glyph_sprite.resource, 15);
     group = glyph_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + sunday_palette.GetIndex() * 32), group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[sunday_palette.GetIndex()], group.palettes.GetByteCount());
     ResolveIndexedResourceHandle(&glyph_sprite.resource, 21);
     group = glyph_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + saturday_palette.GetIndex() * 32), group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[saturday_palette.GetIndex()], group.palettes.GetByteCount());
 
     i32 tile_offset = 0;
     for (i32 index = 0; index < 22; ++index) {
@@ -1138,7 +1138,7 @@ void CalendarSceneCore::LoadGraphics()
     ResolveIndexedResourceHandle(&marker_sprite.resource, 0);
     group = marker_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + marker_palette.GetIndex() * 32), group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[marker_palette.GetIndex()], group.palettes.GetByteCount());
     tile_offset = 0;
     for (i32 index = 0; index < 4; ++index) {
         ResolveIndexedResourceHandle(&marker_sprite.resource, index);

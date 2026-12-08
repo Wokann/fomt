@@ -449,9 +449,9 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
     *palette++ = RGB(0, 31, 0);
     *palette++ = RGB(0, 0, 0);
     *palette++ = RGB(24, 16, 16);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][0] = RGB(0, 31, 0);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][1] = RGB(0, 0, 0);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][2] = RGB(24, 16, 16);
 
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gNewGameBirthdayInputGlyphs)); ++index)
@@ -469,8 +469,8 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
 void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
     CopyHardwareDma3(gUiSharedPalette,
-        reinterpret_cast<void *>(OBJ_PLTT + core->cursor_palette.GetIndex() * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->cursor_palette.GetIndex() * PLTT_SIZE_4BPP)[7] = RGB(31, 19, 0);
+        OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()], PLTT_SIZE_4BPP);
+    OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()][7] = RGB(31, 19, 0);
     FillHardwareDma3(0, &core->cursor_attributes, sizeof(core->cursor_attributes));
 #if defined(REGION_JP)
     core->cursor_attributes.size = 2;

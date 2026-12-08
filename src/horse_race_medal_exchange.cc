@@ -368,9 +368,9 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     *palette++ = RGB(0, 31, 0);
     *palette++ = RGB(0, 0, 0);
     *palette++ = RGB(24, 16, 16);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][0] = RGB(0, 31, 0);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][1] = RGB(0, 0, 0);
+    OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][2] = RGB(24, 16, 16);
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)); ++index)
     {
@@ -386,11 +386,11 @@ void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     group = PrizeSpriteGroup(core->up_arrow.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->arrow_palette.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->arrow_palette.GetIndex()],
         group.palettes.GetByteCount());
     group = core->cursor_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + core->cursor_palette.GetIndex() * PLTT_SIZE_4BPP),
+        OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         reinterpret_cast<void *>(OBJ_VRAM0 + core->cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());

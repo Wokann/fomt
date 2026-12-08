@@ -23,6 +23,10 @@ EXTERN_C
 #define PLTT_SIZE_4BPP (16 * sizeof(u16))
 #define RGB(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
 
+#ifdef __cplusplus
+static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT);
+#endif
+
 #define VRAM 0x06000000
 #define OBJ_VRAM0 (VRAM + 0x10000)
 #define BG_VRAM VRAM
