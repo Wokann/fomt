@@ -58,7 +58,7 @@ struct AScriptEngine
     AScriptEngine();
     virtual ~AScriptEngine();
 
-    bool Load(void const * script_data);
+    bool Load(u8 const * script_data);
     virtual int method_0803EFD8();
     int method_0803F02C() const;
     int Opcode(int offset) const;

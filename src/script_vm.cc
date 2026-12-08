@@ -15,14 +15,14 @@ AScriptEngine::AScriptEngine()
 
 AScriptEngine::~AScriptEngine() {}
 
-bool AScriptEngine::Load(void const * script_data)
+bool AScriptEngine::Load(u8 const * script_data)
 {
     // TODO: constants
 
     if (script_data == nullptr)
         return false;
 
-    unsigned char const * script = reinterpret_cast<unsigned char const *>(script_data);
+    u8 const * const script = script_data;
 
     ScriptRiffHeader head;
     memcpy(&head, script, sizeof(ScriptRiffHeader));
