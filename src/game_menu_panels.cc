@@ -471,6 +471,8 @@ GameMenuItemIcon * GetMenuPanelHeaderIcon(GameMenuTilemapPanel * panel)
     return &panel->header_icon;
 }
 
+static u16 (* const sMenuGridTilemap)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30));
+
 extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32 index,
     u8 const * archive, u16 icon, u32 quantity)
 {
@@ -490,14 +492,14 @@ extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32
 
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x34 + index * 4, 2, 2, index + 3, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -521,14 +523,14 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
 
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x34 + index * 4, 2, 2, index + 3, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -539,11 +541,11 @@ extern "C" void SetMenuGridCellQuantity(GameMenuTilemapPanel * panel, u32 index,
     SetMenuItemIconQuantity(&panel->icons[index], quantity);
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -552,11 +554,11 @@ extern "C" void SetMenuGridHeaderQuantity(GameMenuTilemapPanel * panel, u32 quan
     SetMenuItemIconQuantity(&panel->header_icon, quantity);
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -565,10 +567,10 @@ extern "C" void ClearMenuGridCellIcon(GameMenuTilemapPanel * panel, u32 index)
     ClearMenuItemIcon(&panel->icons[index]);
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x54, 2, 2, 0, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
 }
 
@@ -591,14 +593,14 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
 
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x30, 2, 2, 2, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (GetMenuItemIconQuantity(&panel->header_icon) > 1)
         QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->header_icon),
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -623,14 +625,14 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
 
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x30, 2, 2, 2, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (GetMenuItemIconQuantity(&panel->header_icon) > 1)
         QueueMenuPanelDecimal(panel, GetMenuItemIconQuantity(&panel->header_icon),
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -640,10 +642,10 @@ extern "C" void ClearMenuGridHeaderIcon(GameMenuTilemapPanel * panel)
     ClearMenuItemIcon(&panel->header_icon);
     MenuGridPosition position = gMenuGridTilePositions[0];
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY()] + position.GetX(),
+        sMenuGridTilemap[position.GetY()] + position.GetX(),
         0x54, 2, 2, 0, 32);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
 }
 
@@ -1237,11 +1239,11 @@ extern "C" void SetSpriteMenuCellIconFromArchive(GameMenuSpritePanel * panel, u3
             reinterpret_cast<void *>(OBJ_PLTT + palette_bank * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1266,11 +1268,11 @@ extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 i
             reinterpret_cast<void *>(OBJ_PLTT + palette_bank * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
     }
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1282,11 +1284,11 @@ extern "C" void SetSpriteMenuCellQuantity(GameMenuSpritePanel * panel, u32 index
     SetMenuItemIconQuantity(&panel->icons[index], quantity);
     MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1295,7 +1297,7 @@ extern "C" void ClearSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
     ClearMenuItemIcon(&panel->icons[index]);
     MenuGridPosition position = GetSpriteMenuTilePosition((&gMenuGridTilePositions[1])[index]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
 }
 
@@ -1323,12 +1325,12 @@ extern "C" void SetSpriteMenuHeaderIconFromArchive(GameMenuSpritePanel * panel,
     }
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2]
+        sMenuGridTilemap[position.GetY() + 2]
             + position.GetX() + (quantity % 8u) / 8u,
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1353,11 +1355,11 @@ extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
     }
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1367,11 +1369,11 @@ extern "C" void SetSpriteMenuHeaderQuantity(GameMenuSpritePanel * panel, u32 qua
     SetMenuItemIconQuantity(&panel->header_icon, quantity);
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
     if (quantity > 1)
         QueueMenuPanelDecimal(panel, quantity,
-            &reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2][position.GetX() + 1],
+            &sMenuGridTilemap[position.GetY() + 2][position.GetX() + 1],
             0x20, 0, 32);
 }
 
@@ -1380,7 +1382,7 @@ extern "C" void ClearSpriteMenuHeaderIcon(GameMenuSpritePanel * panel)
     ClearMenuItemIcon(&panel->header_icon);
     MenuGridPosition position = GetSpriteMenuTilePosition(gMenuGridTilePositions[0]);
     QueueMenuPanelTilemapRect(panel,
-        reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(30))[position.GetY() + 2] + position.GetX(),
+        sMenuGridTilemap[position.GetY() + 2] + position.GetX(),
         0x54, 2, 1, 0, 32);
 }
 
