@@ -24,9 +24,9 @@ ScrollMenu::ScrollMenu(u8 select_exit)
     GetHardwareDisplayState(&this->state)->SetBackgroundFlags(3, 0x3F42);
     GetHardwareDisplayState(&this->state)->SetBackgroundFlags(0, 0x1C48);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], 4 * BG_SCREEN_SIZE);
-    FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 1023 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, BG_VRAM_TILES[1023], TILE_SIZE_4BPP);
     GetHardwareDisplayState(&this->state)->SetDisplayFlags(0x1F40);
-    CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(VRAM), gUiSharedTileByteCount);
+    CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[3][1], 0);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 29, 30, 3, 0, 0);
@@ -37,16 +37,18 @@ ScrollMenu::ScrollMenu(u8 select_exit)
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[0][1], 0xFFFC);
     u8 const * palette = gUiSharedPalette;
     CopyHardwareDma3(palette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
-    CopyHardwareDma3(palette, reinterpret_cast<void *>(OBJ_PLTT), PLTT_SIZE_4BPP);
+    CopyHardwareDma3(palette, OBJ_PLTT_BANKS[0], PLTT_SIZE_4BPP);
 
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < 10; ++index) {
         glyph.DrawCharacter(0, 0, gScrollMenuDigitGlyphs[index]);
-        CopyHardwareDma3(glyph.TileData(), reinterpret_cast<void *>(VRAM + 0x2400 + index * sizeof(glyph.tiles)), sizeof(glyph.tiles));
+        CopyHardwareDma3(glyph.TileData(),
+            BG_VRAM_TILES[0x2400 / TILE_SIZE_4BPP + index * UiSpriteGlyphBuffer::TileCount],
+            sizeof(glyph.tiles));
     }
     IndexedResourceGroupResult group = previous_page.handle.GetGroupData();
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state),
-        group.palettes.GetData(), reinterpret_cast<void *>(OBJ_PLTT), group.palettes.GetByteCount());
+        group.palettes.GetData(), OBJ_PLTT_BANKS[0], group.palettes.GetByteCount());
 }
 
 static inline i16 GetScrollMenuBottomOffset(ScrollState const & scroll)

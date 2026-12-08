@@ -450,8 +450,9 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
             }
         }
         u32 slot = ((core->scroll_y >> 4) + row) & 15;
-        CopyHardwareDma3(core->title.tiles, reinterpret_cast<void *>(BG_VRAM + 0xC00 +
-            slot * sizeof(core->title.tiles)), sizeof(core->title.tiles));
+        CopyHardwareDma3(core->title.tiles,
+            BG_VRAM_TILES[0xC00 / TILE_SIZE_4BPP + slot * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
+            sizeof(core->title.tiles));
     }
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     UiSpriteGlyphBuffer glyph;
@@ -495,7 +496,7 @@ static inline void QueueReferencePageRow(ReferencePageTitleBuffer const & buffer
     HardwareDmaQueue * queue, u32 slot)
 {
     queue->PushBack(DmaTransferDescriptor(buffer.tiles,
-        reinterpret_cast<void *>(BG_VRAM + 0xC00 + slot * sizeof(buffer.tiles)), sizeof(buffer.tiles)));
+        BG_VRAM_TILES[0xC00 / TILE_SIZE_4BPP + slot * (sizeof(buffer.tiles) / TILE_SIZE_4BPP)], sizeof(buffer.tiles)));
 }
 
 void UpdateReferenceBookListRow(ReferencePageSceneCore * core)
@@ -619,8 +620,9 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
             ExpandReferencePageText(core, core->lines[row + 1], text);
             core->title.DrawStringExt(0, 0, text, 0, 1);
         }
-        CopyHardwareDma3(core->title.tiles, reinterpret_cast<void *>(BG_VRAM + 0x1A00 +
-            row * sizeof(core->title.tiles)), sizeof(core->title.tiles));
+        CopyHardwareDma3(core->title.tiles,
+            BG_VRAM_TILES[0x1A00 / TILE_SIZE_4BPP + row * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
+            sizeof(core->title.tiles));
     }
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     if (core->lines[0])

@@ -222,11 +222,11 @@ extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
 
 void InitializeIntroSceneBackground(IntroSceneCore * core)
 {
-    FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 1023 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(VRAM + 31 * BG_SCREEN_SIZE), BG_SCREEN_SIZE);
-    Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(VRAM));
+    FillHardwareDma3(0, BG_VRAM_TILES[1023], TILE_SIZE_4BPP);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
+    Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gSharedSceneBackgroundPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
-    Unpack(gSharedSceneBackgroundLayer1Tilemap, reinterpret_cast<void *>(VRAM + 31 * BG_SCREEN_SIZE));
+    Unpack(gSharedSceneBackgroundLayer1Tilemap, BG_SCREEN_BLOCKS[31]);
 
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON);

@@ -401,7 +401,7 @@ void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
         name.DrawStringExt(0, 0,
             gHorseRacePrizeCatalog[core->menu_prize_ids[index]].name, 0, 1);
         CopyHardwareDma3(name.tiles,
-            reinterpret_cast<void *>(BG_VRAM + 0x2800 + index * sizeof(name.tiles)), sizeof(name.tiles));
+            BG_VRAM_TILES[0x2800 / TILE_SIZE_4BPP + index * name.TileCount], sizeof(name.tiles));
     }
     FillHardwareDma3(0xFFFFFFFF, core->name_tilemap, sizeof(core->name_tilemap));
     u16 first_tile = 0x2140;

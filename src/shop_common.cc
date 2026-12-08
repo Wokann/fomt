@@ -487,18 +487,18 @@ ShopScreenCore::~ShopScreenCore()
 void DrawShopMoney(ShopScreenCore * shop)
 {
     FillHardwareDma3(0x3FF03FF,
-        reinterpret_cast<void *>(VRAM + 0xFF8A), 0x28);
+        &BG_SCREEN_BLOCKS[31][30 * 32 + 5], 0x28);
     FillHardwareDma3(0x3FF03FF,
-        reinterpret_cast<void *>(VRAM + 0xFFCA), 0x28);
+        &BG_SCREEN_BLOCKS[31][31 * 32 + 5], 0x28);
 
     u32 const balance = shop->save->money_account.balance;
 
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(balance,
-        reinterpret_cast<u16 *>(VRAM + 0xFFB2), 0xA0, 0, 0x20);
+        &BG_SCREEN_BLOCKS[31][30 * 32 + 25], 0xA0, 0, 0x20);
 #else
     DrawDecimalTo1x2Tilemap(balance,
-        reinterpret_cast<u16 *>(VRAM + 0xFFB2), 0xA0, 0, 0x20);
+        &BG_SCREEN_BLOCKS[31][30 * 32 + 25], 0xA0, 0, 0x20);
 #endif
 }
 

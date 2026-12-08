@@ -1019,7 +1019,7 @@ extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
         Clear2DGfxBuffer(line.PackedDimensions(), line.tiles, 0);
         line.DrawStringExt(0, 0, gHorseRaceTicketControls[index], 0, 1);
         CopyHardwareDma3(line.tiles,
-            reinterpret_cast<void *>(BG_VRAM + 0x8000 + index * sizeof(line.tiles)), sizeof(line.tiles));
+            BG_VRAM_TILES[0x8000 / TILE_SIZE_4BPP + index * line.TileCount], sizeof(line.tiles));
     }
 }
 

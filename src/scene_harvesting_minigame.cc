@@ -156,9 +156,10 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
         PLTT_SIZE_4BPP);
     ResetHarvestingMinigameTiles(core);
 
-    volatile u16 * timer_palette = reinterpret_cast<volatile u16 *>(OBJ_PLTT + 2 * PLTT_SIZE_4BPP + 5 * sizeof(u16));
-    *timer_palette++ = *reinterpret_cast<volatile u16 *>(OBJ_PLTT + 9 * PLTT_SIZE_4BPP + sizeof(u16));
-    *timer_palette++ = *reinterpret_cast<volatile u16 *>(OBJ_PLTT + 9 * PLTT_SIZE_4BPP + 2 * sizeof(u16));
+    volatile u16 * timer_palette = &OBJ_PLTT_BANKS[2][5];
+    volatile u16 const * const ui_palette = OBJ_PLTT_BANKS[9];
+    *timer_palette++ = ui_palette[1];
+    *timer_palette++ = ui_palette[2];
     *timer_palette++ = RGB(31, 0, 0);
     *timer_palette = RGB(30, 26, 25);
     FillHardwareDma3(0, &core->timer_sprite, sizeof(core->timer_sprite));
@@ -172,7 +173,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     FormatSignedDecimal(core->seconds_remaining, countdown_text, 0);
     const u32 timer_x = 208;
 #endif
-    timer_palette = reinterpret_cast<volatile u16 *>(OBJ_PLTT + 2 * PLTT_SIZE_4BPP);
+    timer_palette = OBJ_PLTT_BANKS[2];
     *timer_palette++ = RGB(0, 31, 0);
     *timer_palette++ = RGB(3, 24, 0);
     *timer_palette++ = RGB(21, 24, 19);
