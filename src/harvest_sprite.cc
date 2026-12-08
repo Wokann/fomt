@@ -12,12 +12,12 @@ extern template HarvestSpriteWorkTarget const * std::find(
 // Each record's trailing byte is supplied by its four-byte type alignment.
 extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[7] = {
     { 200, 104, FACING_LEFT },
-    { 80, 96, FACING_DOWN },
-    { 160, 96, FACING_DOWN },
-    { 40, 112, FACING_RIGHT },
+    { 80 , 96 , FACING_DOWN },
+    { 160, 96 , FACING_DOWN },
+    { 40 , 112, FACING_RIGHT },
     { 196, 168, FACING_LEFT },
     { 200, 152, FACING_LEFT },
-    { 40, 152, FACING_RIGHT },
+    { 40 , 152, FACING_RIGHT },
 };
 
 HarvestSprite::HarvestSprite(ActorLocation const & location)

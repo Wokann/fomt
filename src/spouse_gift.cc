@@ -8,10 +8,10 @@ EXTERN_C
 // the selected article_id. The second byte in every native record is zero.
 SpouseGiftArticleWeightEntry const gSpouseGiftArticleSelectionEntries[5] = {
     { 125, 0, ITEM_ARTICLE_AMETHYST },
-    { 43, 0, ITEM_ARTICLE_TOPAZ },
-    { 43, 0, ITEM_ARTICLE_RUBY },
-    { 43, 0, ITEM_ARTICLE_DIAMOND },
-    { 1, 0, ITEM_ARTICLE_PINK_DIAMOND },
+    { 43 , 0, ITEM_ARTICLE_TOPAZ },
+    { 43 , 0, ITEM_ARTICLE_RUBY },
+    { 43 , 0, ITEM_ARTICLE_DIAMOND },
+    { 1  , 0, ITEM_ARTICLE_PINK_DIAMOND },
 };
 
 EXTERN_C_END

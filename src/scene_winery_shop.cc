@@ -1068,7 +1068,7 @@ SceneTransitionOwner WineryShopScene::Run()
 }
 
 WineryShopCatalogEntry const gWineryShopCatalog[] = {
-    { ITEM_FOOD_WINE, 300 },
+    { ITEM_FOOD_WINE       , 300 },
     { ITEM_FOOD_GRAPE_JUICE, 200 },
 };
 
