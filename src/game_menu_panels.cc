@@ -139,7 +139,7 @@ inline GameMenuIconList::GameMenuIconList(u32 const & size, GameMenuItemIcon con
     GameMenuItemIcon const * prototype = &value;
     count = 0;
     if (requested_count <= ARRAY_COUNT(storage)) {
-        uninitialized_fill_n_ptrs(Begin(), requested_count, *prototype);
+        uninitialized_fill_n_ptrs(storage, requested_count, *prototype);
         count = requested_count;
     }
 }

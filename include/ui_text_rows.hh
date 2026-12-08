@@ -92,28 +92,12 @@ struct UiDmaTransferQueue
     DmaTransferDescriptor storage[8];
 
     UiDmaTransferQueue() : count(0) {}
-    DmaTransferDescriptor * Begin()
-    {
-        return storage;
-    }
-    DmaTransferDescriptor * End()
-    {
-        return storage + count;
-    }
     bool Empty() const { return count == 0; }
-    void Clear()
-    {
-        typedef __type_traits<DmaTransferDescriptor>::has_trivial_destructor Trait;
-        DmaTransferDescriptor * first = Begin();
-        DmaTransferDescriptor * last = End();
-        destroy_range_inl(first, last, Trait());
-        count -= last - first;
-    }
     ~UiDmaTransferQueue()
     {
         typedef __type_traits<DmaTransferDescriptor>::has_trivial_destructor Trait;
-        DmaTransferDescriptor * last = End();
-        destroy_range_inl(Begin(), last, Trait());
+        DmaTransferDescriptor * last = storage + count;
+        destroy_range_inl(storage, last, Trait());
     }
 };
 

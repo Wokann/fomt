@@ -2221,7 +2221,6 @@ i32 GameScene::IsPresentedItemGiftWrapped()
 struct OccupiedMineTiles {
     OccupiedMineTiles() : count(0) {}
 
-    MineFloorPosition * Data() { return slots; }
     MineFloorPosition * End()
     {
         return slots + count;
@@ -2239,7 +2238,7 @@ struct OccupiedMineTiles {
 
     ~OccupiedMineTiles()
     {
-        std::destroy(Data(), End());
+        std::destroy(slots, End());
     }
 
     u32 count;
@@ -2295,7 +2294,7 @@ extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine, i32 depth)
         positions.Append(box.x2 / 8, box.y2 / 8);
     }
 
-    MineFloorPosition const * input = positions.count == 0 ? nullptr : positions.Data();
+    MineFloorPosition const * input = positions.count == 0 ? nullptr : positions.slots;
     state->save->mine_floor.GenerateLayout(mine_kind, floor, input, positions.count);
 }
 

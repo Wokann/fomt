@@ -43,10 +43,6 @@ struct RecordsScreenPageList {
 
     u32 count;
     RecordsScreenPageEntry storage[CAPACITY];
-    RecordsScreenPageEntry * Data()
-    {
-        return storage;
-    }
     RecordsScreenPageEntry & operator[](u32 index)
     {
         return storage[index];
@@ -58,7 +54,7 @@ struct RecordsScreenPageList {
     void Push(RecordsScreenPageEntry const & entry);
     ~RecordsScreenPageList()
     {
-        destroy_ptrs(Data(), End());
+        destroy_ptrs(storage, End());
     }
 };
 

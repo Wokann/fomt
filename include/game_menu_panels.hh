@@ -65,7 +65,6 @@ static inline bool IsMenuItemIconEmpty(GameMenuItemIcon const * icon)
 #pragma interface "game_menu.hh"
 struct GameMenuIconList {
     inline GameMenuIconList(u32 const & size, GameMenuItemIcon const & value);
-    GameMenuItemIcon * Begin() { return storage; }
     GameMenuItemIcon & operator[](u32 index) { return storage[index]; }
 
     u32 count;
@@ -73,7 +72,7 @@ struct GameMenuIconList {
     ~GameMenuIconList()
     {
         GameMenuItemIcon * last = storage + count;
-        GameMenuItemIcon * item = Begin();
+        GameMenuItemIcon * item = storage;
         while (item != last) {
             item->~GameMenuItemIcon();
             ++item;

@@ -5,9 +5,9 @@ bool UiDmaTransferCommand::Run()
 {
     UiDmaTransferQueue * const transfers = queue;
     if (!transfers->Empty()) {
-        DmaTransferDescriptor * const first = transfers->Begin();
+        DmaTransferDescriptor * const first = transfers->storage;
         ExecuteBiosTransfers(first, first + transfers->count);
-        DmaTransferDescriptor * const last = transfers->End();
+        DmaTransferDescriptor * const last = transfers->storage + transfers->count;
         DmaTransferDescriptor * const range_end = last;
         DmaTransferDescriptor * current = first;
         u32 const saved_count = static_cast<u32 const volatile &>(transfers->count);
