@@ -899,13 +899,8 @@ u8 MineFloorState::CountKappaJewels() const
 
 u16 const * MineFloorState::GetCellTilemap(u32 column, u32 row) const
 {
-    u32 offset = row * sizeof(cells[0]) + offsetof(MineFloorState, cells);
-    u8 const * bytes = reinterpret_cast<u8 const *>(this);
-    bytes += offset;
-    bytes += column * 2;
-    u16 const value = *reinterpret_cast<u16 const *>(bytes);
-
-    switch ((static_cast<u32>(value) << 28) >> 28)
+    MineFloorCell const & cell = cells[row][column];
+    switch (cell.type)
     {
     case MINE_CELL_SOIL:
         return gMineFloorSoilTilemap;
