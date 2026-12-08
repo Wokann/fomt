@@ -42,15 +42,10 @@ inline ScrollBufferRowStorage::ScrollBufferRowStorage(u32 count,
     allocation.end = first + count;
 }
 
-inline void ScrollBufferRows::InitializeRows(u32 count, ScrollBufferRow const & value)
-{
-    last = uninitialized_fill_n_ptrs(first, count, value);
-}
-
 inline ScrollBufferRows::ScrollBufferRows(u32 count)
     : ScrollBufferRowStorage(count, ScrollBufferRowAllocator())
 {
-    InitializeRows(count);
+    last = uninitialized_fill_n_ptrs(first, count, ScrollBufferRow());
 }
 
 ScrollState::ScrollState(u32 count, HardwareLinkedList * commands,

@@ -45,7 +45,6 @@ struct ScrollBufferRows : ScrollBufferRowStorage {
     ScrollBufferRow & operator[](u32 index) { return *(Begin() + index); }
     ~ScrollBufferRows() { destroy_ptrs(first, last); }
 private:
-    inline void InitializeRows(u32 count, ScrollBufferRow const & value = ScrollBufferRow());
     ScrollBufferRows();
 };
 
