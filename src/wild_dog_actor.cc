@@ -63,12 +63,6 @@ u32 WildDogState0::GetMotion(WildDogActor const * actor) const
     return 0;
 }
 
-static inline Vec2 GetWildDogBoundaryPosition(u32 south)
-{
-    Vec2 position = south != 0 ? Vec2(264, 720) : Vec2(340, -16);
-    return position;
-}
-
 void WildDogState1::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     WildDogRuntimeData * saved = actor->saved_model;
@@ -305,7 +299,7 @@ void WildDogActor::Update(EntityUpdateContext const & context)
         GameStateClock const * clock = world->GetClock();
         if (clock->calendar.time.clock_hour == 20 && clock->calendar.time.clock_minute == 0
             && clock->weather_today == WEATHER_SUNNY) {
-            Vec2 position = GetWildDogBoundaryPosition(RandomBelow(2));
+            Vec2 position = RandomBelow(2) != 0 ? Vec2(264, 720) : Vec2(340, -16);
             u32 target = FindNearestWildDogTarget(world, MAP_FARM, position.x, position.y);
             if (target != 100 && RandomBelow(100) < 15) {
                 Location const location(MAP_FARM, position.x, position.y);

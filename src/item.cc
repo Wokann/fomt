@@ -54,18 +54,12 @@ u16 Tool::GetIconId() const
     return 457; // Turnip
 }
 
-static inline char const * GetToolDescById(u32 id)
-{
-    if (gToolInfo[id].desc != nullptr)
-        return gToolInfo[id].desc;
-
-    return gNoExplanation;
-}
-
 char const * Tool::GetDesc() const
 {
-    if (IsValidToolId(id))
-        return GetToolDescById(id);
+    if (IsValidToolId(id)) {
+        char const * description = gToolInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
 
     return gNoExplanation;
 }
@@ -199,18 +193,12 @@ u32 Food::IsDrink() const
     return false;
 }
 
-static inline char const * GetFoodDescById(u32 id)
-{
-    if (gFoodInfo[id].desc != nullptr)
-        return gFoodInfo[id].desc;
-
-    return gNoExplanation;
-}
-
 char const * Food::GetDesc() const
 {
-    if (IsValidFoodId(id))
-        return GetFoodDescById(id);
+    if (IsValidFoodId(id)) {
+        char const * description = gFoodInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
 
     return gNoExplanation;
 }
@@ -347,18 +335,12 @@ bool Article::CanBeDiscarded() const
     }
 }
 
-static inline char const * GetArticleDescById(u32 id)
-{
-    if (gArticleInfo[id].desc != nullptr)
-        return gArticleInfo[id].desc;
-
-    return gNoExplanation;
-}
-
 char const * Article::GetDesc() const
 {
-    if (IsValidArticleId(id))
-        return GetArticleDescById(id);
+    if (IsValidArticleId(id)) {
+        char const * description = gArticleInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
 
     return gNoExplanation;
 }
