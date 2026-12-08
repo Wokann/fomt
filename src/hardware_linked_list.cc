@@ -95,5 +95,5 @@ void HardwareLinkedList::Swap(HardwareLinkedList * other)
 
 u32 IsHardwareLinkedListEmpty(struct HardwareLinkedList * list)
 {
-    return HardwareLinkedListIsEmpty(*list);
+    return list->first == &list->sentinel;
 }
