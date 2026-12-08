@@ -243,7 +243,7 @@ static inline void UploadUiTextOutput(UiTextRowOutput * object)
 struct UiTextOutputUploadCommand : HardwareLinkBase
 {
     inline UiTextOutputUploadCommand(UiTextRowOutput * const & value);
-    virtual inline bool Run();
+    virtual bool Run();
     UiTextRowOutput * output;
 };
 
@@ -263,21 +263,6 @@ struct UiTextWindowSetupCommand : HardwareLinkBase
 };
 
 
-
-
-
-// Execute the active descriptors, then release their counted storage.
-
-
-#pragma interface "ui_text_commands.hh"
-
-// Command runs are retained before the class-generated cleanup entries.
-inline bool UiTextOutputUploadCommand::Run()
-{
-    UiTextOutputUploadCommand * command = this;
-    UploadUiTextOutput(command->output);
-    return false;
-}
 
 
 

@@ -23,3 +23,10 @@ bool UiDmaTransferCommand::Run()
     }
     return false;
 }
+
+bool UiTextOutputUploadCommand::Run()
+{
+    UiTextOutputUploadCommand * command = this;
+    UploadUiTextOutput(command->output);
+    return false;
+}
