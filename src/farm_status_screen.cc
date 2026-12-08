@@ -28,12 +28,6 @@ extern "C" u8 const gPregnantSheepIconPalette[];
 extern "C" u8 const gLambIconTiles[];
 extern "C" u8 const gLambIconPalette[];
 
-inline GameStateSaveImage const * FarmStatusAnimalPage::GetSave() const
-{
-    return save_image;
-}
-
-
 asm_unified(
     ".text\n"
     ".include \"asm/macro.inc\"\n"
@@ -11474,9 +11468,9 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.coop.GetCapacity();
+    u32 capacity = save_image->farm.coop.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Chicken const * chicken = GetSave()->farm.coop.GetChicken(slot);
+        Chicken const * chicken = save_image->farm.coop.GetChicken(slot);
         if (chicken) {
             u8 const * tiles;
             u8 const * palette;
@@ -11503,9 +11497,9 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.barn.GetCapacity();
+    u32 capacity = save_image->farm.barn.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Cow const * cow = GetSave()->farm.barn.GetCow(slot);
+        Cow const * cow = save_image->farm.barn.GetCow(slot);
         if (cow) {
             u8 const * tiles;
             u8 const * palette;
@@ -11543,9 +11537,9 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.barn.GetCapacity();
+    u32 capacity = save_image->farm.barn.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Sheep const * sheep = GetSave()->farm.barn.GetSheep(slot);
+        Sheep const * sheep = save_image->farm.barn.GetSheep(slot);
         if (sheep) {
             u8 const * tiles;
             u8 const * palette;
@@ -23423,9 +23417,9 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.coop.GetCapacity();
+    u32 capacity = save_image->farm.coop.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Chicken const * chicken = GetSave()->farm.coop.GetChicken(slot);
+        Chicken const * chicken = save_image->farm.coop.GetChicken(slot);
         if (chicken) {
             u8 const * tiles;
             u8 const * palette;
@@ -23452,9 +23446,9 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.barn.GetCapacity();
+    u32 capacity = save_image->farm.barn.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Cow const * cow = GetSave()->farm.barn.GetCow(slot);
+        Cow const * cow = save_image->farm.barn.GetCow(slot);
         if (cow) {
             u8 const * tiles;
             u8 const * palette;
@@ -23492,9 +23486,9 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
 {
     u32 count = 0;
     u32 slot = 0;
-    u32 capacity = GetSave()->farm.barn.GetCapacity();
+    u32 capacity = save_image->farm.barn.GetCapacity();
     for (; slot < capacity; ++slot) {
-        Sheep const * sheep = GetSave()->farm.barn.GetSheep(slot);
+        Sheep const * sheep = save_image->farm.barn.GetSheep(slot);
         if (sheep) {
             u8 const * tiles;
             u8 const * palette;

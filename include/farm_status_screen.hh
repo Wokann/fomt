@@ -119,7 +119,6 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
         u32 rows, char const * title);
     virtual u32 Draw();
     u32 const * DrawAnimalName(u32 index, char const * text);
-    GameStateSaveImage const * GetSave() const;
     void AddAnimalRow(u32 row, Livestock const & animal,
         u8 const * tiles, u8 const * palette);
 #if defined(REGION_JP)
