@@ -109,7 +109,9 @@ struct NewGameMenuSpriteAttributes {
     u32 horizontal_flip : 1;
     u32 vertical_flip : 1;
     u32 size : 2;
-    u16 tile_attributes;
+    u16 tile_index : 10;
+    u16 priority : 2;
+    u16 palette_bank : 4;
     u16 affine_coefficient;
 };
 

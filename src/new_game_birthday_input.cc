@@ -502,10 +502,9 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
     core->cursor_attributes.shape = 0;
 #endif
     core->cursor_attributes.object_mode = 1;
-    // Use the native OAM halfword view for the tile and palette fields.
-    reinterpret_cast<HardwareSpriteOamRecord &>(core->cursor_attributes).tile_index = SpriteTileIndex(core->cursor_tiles);
-    reinterpret_cast<HardwareSpriteOamRecord &>(core->cursor_attributes).palette_bank = SpritePaletteBank(core->cursor_palette);
-    reinterpret_cast<HardwareSpriteOamRecord &>(core->cursor_attributes).priority = 3;
+    core->cursor_attributes.tile_index = SpriteTileIndex(core->cursor_tiles);
+    core->cursor_attributes.palette_bank = SpritePaletteBank(core->cursor_palette);
+    core->cursor_attributes.priority = 3;
     for (int tile = 0; tile < 8; ++tile) {
         for (int row = 0; row < 8; ++row) {
             *reinterpret_cast<u32 *>(OBJ_VRAM0
@@ -655,7 +654,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                 HardwareSpriteOamRecord & destination = buffer->sprites[count];
                 memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                 memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                    &core->cursor_attributes.tile_attributes, sizeof(u16));
+                    reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
                 buffer->sprite_count = count + 1;
             }
         }
@@ -670,7 +669,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                     HardwareSpriteOamRecord & destination = buffer->sprites[count];
                     memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                     memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                        &core->cursor_attributes.tile_attributes, sizeof(u16));
+                        reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
                     buffer->sprite_count = count + 1;
                 }
             }
@@ -683,7 +682,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                     HardwareSpriteOamRecord & destination = buffer->sprites[count];
                     memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                     memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                        &core->cursor_attributes.tile_attributes, sizeof(u16));
+                        reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
                     buffer->sprite_count = count + 1;
                 }
             }
