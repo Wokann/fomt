@@ -4,24 +4,6 @@
 
 HardwareManagerVBlankBinding * gCurrentHardwareVBlankBinding;
 
-void ClearVBlankGuardedCommandList(struct HardwareLinkedList * list)
-{
-    InterruptGuard guard(INTR_FLAG_VBLANK);
-    ClearHardwareLinkedList(list);
-}
-
-// This retained cleanup installs the HardwareInterruptList table before
-// base cleanup. Its original emitting unit is still unknown; keep the native
-// ABI body until its relationship to the earlier destructor is recovered.
-void DestroyVBlankGuardedCommandList(HardwareInterruptList * list, u32 flags)
-{
-    *reinterpret_cast<HardwareInterruptListVTableEntry **>(reinterpret_cast<u8 *>(list) + 8) =
-        __vt_21HardwareInterruptList;
-    // This retained cleanup calls the original clear entry, not its copy.
-    ClearHardwareInterruptList(list);
-    DestroyHardwareLinkedList(list, flags);
-}
-
 void RunHardwareManagerVBlankCommands(void)
 {
     HardwareLinkedList * commands = gCurrentHardwareVBlankBinding->commands;

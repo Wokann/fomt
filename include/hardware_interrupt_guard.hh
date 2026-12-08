@@ -20,7 +20,6 @@ private:
     u16 enabled;
 };
 
-// The retained ABI cleanup below also refers to this compiler-owned table.
 #pragma interface "hardware_interrupt_guard.hh"
 struct HardwareInterruptList : HardwareLinkedList {
     virtual ~HardwareInterruptList() asm("DestroyHardwareInterruptList");
@@ -30,9 +29,6 @@ struct HardwareInterruptList : HardwareLinkedList {
     virtual void Splice(HardwareLinkedList * source) asm("SpliceHardwareInterruptLists");
     virtual void Swap(HardwareLinkedList * other) asm("SwapHardwareInterruptLists");
 };
-// Native ABI cleanup also needs the compiler's actual table symbol.
-typedef int (*HardwareInterruptListVTableEntry)(...);
-extern HardwareInterruptListVTableEntry __vt_21HardwareInterruptList[9];
 #else
 struct HardwareInterruptList {
     struct HardwareLinkedList list;
