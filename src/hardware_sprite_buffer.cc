@@ -41,38 +41,36 @@ void WriteHardwareSpriteBufferWithBios(HardwareSpriteBufferState * object)
 
 void WritePrioritizedHardwareSpriteBuffer(HardwareSpriteBufferState * state)
 {
-    u8 * buffer = reinterpret_cast<u8 *>(state);
-    u8 * parameter_cursor = buffer + 4;
-    u8 * oam = (u8 *)OAM;
-    u8 * end = buffer + 4 + state->sprite_count *
-        sizeof(HardwareSpriteOamSlot);
+    HardwareSpriteOamSlot * parameter_cursor = state->sprites;
+    HardwareSpriteOamWords * oam = (HardwareSpriteOamWords *)OAM;
+    HardwareSpriteOamSlot * end = &state->sprites[state->sprite_count];
     u32 priority = 0;
     do {
-        u8 * entry = buffer + 4;
+        HardwareSpriteOamSlot * entry = state->sprites;
         if (entry != end) {
             do {
-                u16 attributes = *(u16 *)(entry + 4);
+                u16 attributes = entry->words.tile_palette;
                 if ((attributes & 0x0C00) == priority) {
-                    *(u32 *)oam = *(u32 *)entry;
-                    *(u16 *)(oam + 4) = attributes;
-                    *(u16 *)(oam + 6) = *(u16 *)(parameter_cursor + 6);
-                    parameter_cursor += 8;
-                    oam += 8;
+                    oam->position_and_mode = entry->words.position_and_mode;
+                    oam->tile_palette = attributes;
+                    oam->affine_coefficient = parameter_cursor->words.affine_coefficient;
+                    ++parameter_cursor;
+                    ++oam;
                 }
-                entry += 8;
+                ++entry;
             } while (entry != end);
         }
         priority += 0x400;
     } while (priority <= 0xFFF);
 
-    if (oam != (u8 *)(OAM + OAM_SIZE)) {
+    if (oam != (HardwareSpriteOamWords *)(OAM + OAM_SIZE)) {
         u32 hidden = 0x200;
-        u8 * last = (u8 *)(OAM + OAM_SIZE);
+        HardwareSpriteOamWords * last = (HardwareSpriteOamWords *)(OAM + OAM_SIZE);
         do {
-            *(u32 *)oam = hidden;
-            *(u16 *)(oam + 6) = *(u16 *)(parameter_cursor + 6);
-            parameter_cursor += 8;
-            oam += 8;
+            oam->position_and_mode = hidden;
+            oam->affine_coefficient = parameter_cursor->words.affine_coefficient;
+            ++parameter_cursor;
+            ++oam;
         } while (oam != last);
     }
 }
