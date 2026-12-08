@@ -862,7 +862,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state), group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + data->upper_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            OBJ_VRAM_TILES[data->upper_arrow_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     if (data->lower_arrow.visible) {
         if (data->core->ui_update_state == 3)
@@ -878,7 +878,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&data->core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&data->core->state), group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + data->lower_arrow_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            OBJ_VRAM_TILES[data->lower_arrow_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
 }
 

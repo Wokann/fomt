@@ -83,7 +83,7 @@ void GameSceneWeatherEffect::PrepareResources(HardwareDmaQueue & queue)
         if (byte_count != 0) {
             u32 tile_index = entry->tiles.GetTileIndex();
             DmaTransferDescriptor transfer(source,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), byte_count);
+                OBJ_VRAM_TILES[tile_index], byte_count);
             queue.PushBack(transfer);
         }
     }

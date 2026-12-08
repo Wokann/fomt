@@ -1110,7 +1110,7 @@ void CalendarSceneCore::LoadGraphics()
     CopyHardwareDma3(group.palettes.GetData(),
         OBJ_PLTT_BANKS[cursor_palette.GetIndex()], group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        reinterpret_cast<void *>(OBJ_VRAM0 + cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+        OBJ_VRAM_TILES[cursor_tiles.GetTileIndex()], group.tiles.GetByteCount());
 
     ResolveIndexedResourceHandle(&glyph_sprite.resource, 0);
     group = glyph_sprite.resource.GetGroupData();
@@ -1131,7 +1131,7 @@ void CalendarSceneCore::LoadGraphics()
         group = glyph_sprite.resource.GetGroupData();
         glyph_tile_offsets[index] = tile_offset;
         CopyHardwareDma3(group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + (glyph_tiles.GetTileIndex() + tile_offset) * TILE_SIZE_4BPP),
+            OBJ_VRAM_TILES[glyph_tiles.GetTileIndex() + tile_offset],
             group.tiles.GetByteCount());
         tile_offset += group.tiles.GetByteCount() >> 5;
     }
@@ -1145,7 +1145,7 @@ void CalendarSceneCore::LoadGraphics()
         group = marker_sprite.resource.GetGroupData();
         marker_tile_offsets[index] = tile_offset;
         CopyHardwareDma3(group.tiles.GetData(),
-            reinterpret_cast<void *>(OBJ_VRAM0 + (marker_tiles.GetTileIndex() + tile_offset) * TILE_SIZE_4BPP),
+            OBJ_VRAM_TILES[marker_tiles.GetTileIndex() + tile_offset],
             group.tiles.GetByteCount());
         tile_offset += group.tiles.GetByteCount() >> 5;
     }

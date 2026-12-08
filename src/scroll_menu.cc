@@ -72,7 +72,7 @@ void UpdateScrollMenu(ScrollMenu * menu)
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
         previous.sprites.Data(), previous.sprites.Count(), &parameters);
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
-        previous.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0), previous.tiles.GetByteCount());
+        previous.tiles.GetData(), OBJ_VRAM_TILES[0], previous.tiles.GetByteCount());
 
     UpdateIndexedResourceHandle(&menu->next_page.handle);
     IndexedResourceGroupResult next = menu->next_page.handle.GetGroupData();
@@ -84,7 +84,7 @@ void UpdateScrollMenu(ScrollMenu * menu)
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
         next.sprites.Data(), next.sprites.Count(), &parameters);
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
-        next.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + TILE_SIZE_4BPP), next.tiles.GetByteCount());
+        next.tiles.GetData(), OBJ_VRAM_TILES[1], next.tiles.GetByteCount());
 
     UpdateIndexedResourceHandle(&menu->scroll_up.handle);
     if (menu->scroll_up.visible) {
@@ -97,7 +97,7 @@ void UpdateScrollMenu(ScrollMenu * menu)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
-            group.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + 2 * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            group.tiles.GetData(), OBJ_VRAM_TILES[2], group.tiles.GetByteCount());
     }
     UpdateIndexedResourceHandle(&menu->scroll_down.handle);
     if (menu->scroll_down.visible) {
@@ -111,7 +111,7 @@ void UpdateScrollMenu(ScrollMenu * menu)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&menu->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state),
-            group.tiles.GetData(), reinterpret_cast<void *>(OBJ_VRAM0 + 3 * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+            group.tiles.GetData(), OBJ_VRAM_TILES[3], group.tiles.GetByteCount());
     }
     menu->page.Get()->Draw();
 }

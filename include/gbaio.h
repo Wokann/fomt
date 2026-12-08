@@ -37,6 +37,11 @@ static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT
 #define TILE_SIZE_4BPP 32
 #define TOTAL_OBJ_TILE_COUNT 1024
 
+#ifdef __cplusplus
+static u8 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP] =
+    reinterpret_cast<u8 (*)[TILE_SIZE_4BPP]>(OBJ_VRAM0);
+#endif
+
 #define OAM 0x07000000
 #define OAM_SIZE 0x400
 

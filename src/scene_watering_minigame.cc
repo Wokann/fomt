@@ -6177,7 +6177,7 @@ extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 fr
             core->timer_tiles.DrawStringExt(0, 0, text, 0, 3);
         }
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            core->timer_tiles.tiles, reinterpret_cast<void *>(OBJ_VRAM0 + core->tiles.timer.GetTileIndex() * TILE_SIZE_4BPP),
+            core->timer_tiles.tiles, OBJ_VRAM_TILES[core->tiles.timer.GetTileIndex()],
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
             core->watered_count = 0;

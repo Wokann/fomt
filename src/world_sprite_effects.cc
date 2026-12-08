@@ -436,7 +436,7 @@ inline void WorldSpriteEffectFrames::PrepareResources(HardwareDmaQueue & queue)
         u32 tile_index = tiles[index].GetTileIndex();
         u32 byte_count = groups[index].tiles.GetByteCount();
         DmaTransferDescriptor transfer(source,
-            reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), byte_count);
+            OBJ_VRAM_TILES[tile_index], byte_count);
         queue.PushBack(transfer);
     }
     tiles_upload_pending = false;

@@ -110,7 +110,7 @@ static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
         u32 tile = tiles.tile_allocation.GetTileIndex();
         if (tiles.dirty && !tiles.upload.IsQueued()) {
             QueueHudCopy(tiles.upload, tiles.tiles,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 256, queue);
+                OBJ_VRAM_TILES[tile], 256, queue);
             tiles.dirty = 0;
         }
         HardwareSpriteOamRecord sprite = {};
@@ -149,7 +149,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, state->weather);
             QueueHudCopy(state->weather_tile_upload, group.tiles.data,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP),
+                OBJ_VRAM_TILES[tile],
                 MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->weather_tiles_dirty = 0;
         }
@@ -171,7 +171,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->tool_icon_archive, state->tool_icon_id);
             if (!state->tool_tile_upload.IsQueued()) {
                 QueueHudCopy(state->tool_tile_upload, group.tiles.data,
-                    reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 128, queue);
+                    OBJ_VRAM_TILES[tile], 128, queue);
             }
             if (!state->tool_palette_upload.IsQueued()) {
                 QueueHudCopy(state->tool_palette_upload, group.palettes.data,
@@ -189,7 +189,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(
                 &state->weather_and_button_archive, MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP);
             QueueHudCopy(state->tool_button_upload, group.tiles.data,
-                reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP),
+                OBJ_VRAM_TILES[tile],
                 MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->tool_button_tiles_dirty = 0;
         }

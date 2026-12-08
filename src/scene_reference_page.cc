@@ -458,8 +458,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
         CopyHardwareDma3(core->title.tiles, reinterpret_cast<void *>(BG_VRAM + 0xC00 +
             slot * sizeof(core->title.tiles)), sizeof(core->title.tiles));
     }
-    FillHardwareDma3(0, reinterpret_cast<void *>(OBJ_VRAM0 +
-        core->title_sprite_tiles.GetTileIndex() * TILE_SIZE_4BPP), sizeof(core->title.tiles));
+    FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(sizeof(gText_ReferencePage_Menu[0])); ++index)
     {
@@ -488,9 +487,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             glyph.DrawCharacterExt(0, 0, character, 0, 1);
 #endif
-            CopyHardwareDma3(glyph.tiles, reinterpret_cast<void *>(OBJ_VRAM0 +
-                (core->title_sprite_tiles.GetTileIndex() +
-                index * UiSpriteGlyphBuffer::TileCount) * TILE_SIZE_4BPP), sizeof(glyph.tiles));
+            CopyHardwareDma3(glyph.tiles, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount], sizeof(glyph.tiles));
         }
         else
             break;
@@ -630,8 +627,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
         CopyHardwareDma3(core->title.tiles, reinterpret_cast<void *>(BG_VRAM + 0x1A00 +
             row * sizeof(core->title.tiles)), sizeof(core->title.tiles));
     }
-    FillHardwareDma3(0, reinterpret_cast<void *>(OBJ_VRAM0 +
-        core->title_sprite_tiles.GetTileIndex() * TILE_SIZE_4BPP), sizeof(core->title.tiles));
+    FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     if (core->lines[0])
     {
         char text[32];
@@ -658,9 +654,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 glyph.DrawCharacterExt(0, 0, character, 0, 1);
 #endif
-                CopyHardwareDma3(glyph.tiles, reinterpret_cast<void *>(OBJ_VRAM0 +
-                    (core->title_sprite_tiles.GetTileIndex() +
-                    index * UiSpriteGlyphBuffer::TileCount) * TILE_SIZE_4BPP), sizeof(glyph.tiles));
+                CopyHardwareDma3(glyph.tiles, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount], sizeof(glyph.tiles));
             }
             else
                 break;
@@ -828,7 +822,7 @@ void InitializeReferencePageSprites(ReferencePageSceneCore * core)
         OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        reinterpret_cast<void *>(OBJ_VRAM0 + core->cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+        OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex()], group.tiles.GetByteCount());
 }
 
 void RenderReferencePageSprites(ReferencePageSceneCore * core)

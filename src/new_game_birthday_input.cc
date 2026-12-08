@@ -460,8 +460,7 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
         u32 tile = core->glyph_tiles.GetTileIndex() +
             index * UiSpriteGlyphBuffer::TileCount;
-        CopyHardwareDma3(glyph.TileData(), reinterpret_cast<void *>(OBJ_VRAM0 +
-            tile * TILE_SIZE_4BPP), sizeof(glyph.tiles));
+        CopyHardwareDma3(glyph.TileData(), OBJ_VRAM_TILES[tile], sizeof(glyph.tiles));
     }
 }
 

@@ -87,7 +87,7 @@ inline void QueueObjTileTransfer(HardwareDmaQueue * queue, void const * source,
     u32 first_tile, u32 tile_offset, u32 byte_count)
 {
     queue->PushBack(DmaTransferDescriptor(source,
-        reinterpret_cast<void *>(OBJ_VRAM0 + (first_tile + tile_offset) * TILE_SIZE_4BPP), byte_count));
+        OBJ_VRAM_TILES[first_tile + tile_offset], byte_count));
 }
 
 #endif // HARDWARE_DMA_QUEUE_HH

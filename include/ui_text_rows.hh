@@ -227,7 +227,7 @@ static inline void UploadUiTextOutput(UiTextRowOutput * object)
                 {
                     u32 const * pixels = entry.pixels.value->tiles;
                     u32 const index = UiSelectionTileIndex(entry.state);
-                    CpuFastSet(pixels, reinterpret_cast<void *>(OBJ_VRAM0 + index * TILE_SIZE_4BPP), 64);
+                    CpuFastSet(pixels, OBJ_VRAM_TILES[index], 64);
                 }
                 entry.changed = false;
             }

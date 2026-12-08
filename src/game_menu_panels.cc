@@ -1230,7 +1230,7 @@ extern "C" void SetSpriteMenuCellIconFromArchive(GameMenuSpritePanel * panel, u3
         IndexedResourceTileUnit const * source = source_icon.GetTiles();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            OBJ_VRAM_TILES[tile_index], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = source_icon.GetPalette();
@@ -1259,7 +1259,7 @@ extern "C" void SetSpriteMenuCellIconFromData(GameMenuSpritePanel * panel, u32 i
         IndexedResourceTileUnit const * source = tiles;
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            OBJ_VRAM_TILES[tile_index], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = palette;
@@ -1345,7 +1345,7 @@ extern "C" void SetSpriteMenuHeaderIconFromData(GameMenuSpritePanel * panel,
         IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(OBJ_VRAM0 + tile_index * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            OBJ_VRAM_TILES[tile_index], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
