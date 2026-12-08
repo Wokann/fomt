@@ -96,7 +96,7 @@ struct MoneyAccountHistory {
     MoneyAccountRecord const * GetRecord(u32 index) const
     {
         if (index >= count)
-            return reinterpret_cast<MoneyAccountRecord const *>(storage);
+            return Begin();
         return reinterpret_cast<MoneyAccountRecord const *>(storage) + (count - (index + 1));
     }
 
