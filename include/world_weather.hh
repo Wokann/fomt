@@ -23,7 +23,7 @@ struct WorldWeatherRecords {
     WorldWeatherRecords() : count(0) {}
     T * Begin() { return reinterpret_cast<T *>(storage); }
     T * End() { return &reinterpret_cast<T *>(storage)[count]; }
-    T & operator[](u32 index) { return reinterpret_cast<T *>(storage)[index]; }
+    T & operator[](u32 index) { return Begin()[index]; }
     T const & operator[](u32 index) const { return reinterpret_cast<T const *>(storage)[index]; }
 
     u32 count;

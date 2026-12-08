@@ -41,12 +41,9 @@ public:
     }
 
     u32 count;
-    union {
-        u8 resource_indices[16];
-        u32 storage[4];
-    };
+    u8 resource_indices[16];
 
-    u8 * End() { return &reinterpret_cast<u8 *>(storage)[count]; }
+    u8 * End() { return resource_indices + count; }
 
     u8 & operator[](u32 index) { return resource_indices[index]; }
 };
