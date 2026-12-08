@@ -176,7 +176,7 @@ static inline void QueueIntroSceneBlend(IntroSceneCore * core, HardwareBlendOwne
 
 void StartIntroSceneCore(IntroSceneCore * core)
 {
-    EnableHardwareForcedBlank(reinterpret_cast<HardwareContext *>(core));
+    EnableHardwareForcedBlank(core);
     InitializeIntroSceneBackground(core);
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
@@ -190,7 +190,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
     bool finished = false;
     do
     {
-        UpdateHardwareFrame(reinterpret_cast<HardwareContext *>(core));
+        UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (core->startup_phase)
         {
@@ -245,7 +245,7 @@ void InitializeIntroSceneBackground(IntroSceneCore * core)
 
 int RunIntroSceneSequence(IntroSceneCore * core)
 {
-    EnableHardwareForcedBlank(reinterpret_cast<HardwareContext *>(core));
+    EnableHardwareForcedBlank(core);
     InitializeIntroSceneSequenceResources(core);
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendOwner owner(new HardwareBlendObject(
@@ -270,7 +270,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     do
     {
         rand();
-        UpdateHardwareFrame(reinterpret_cast<HardwareContext *>(core));
+        UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         if (!skipped)
         {

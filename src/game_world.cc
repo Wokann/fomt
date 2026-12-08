@@ -8705,7 +8705,7 @@ void GameSceneWorld::SetTelevisionProgram(MaryTelevisionProgramId index)
         sprite->SetAnimation(index);
     } else {
         world.television_sprite = new GameSceneIndexedSprite(
-            reinterpret_cast<IndexedResourceProvider *>(world.GetTelevisionProgramArchive()),
+            world.GetTelevisionProgramArchive(),
             index, &world, 3, 0x1B, true);
     }
 }
