@@ -140,9 +140,9 @@ struct HardwareDisplayState {
 #ifdef __cplusplus
 // Physical display-register tables select the corresponding CPU shadow field.
 inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
-    volatile u16 const * address, u16 input)
+    u32 address, u16 input)
 {
-    u32 offset = reinterpret_cast<u32>(address) - REG_BASE;
+    u32 offset = address - REG_BASE;
     u8 * register_bytes = reinterpret_cast<u8 *>(&display.registers);
     u16 & destination = *reinterpret_cast<u16 *>(register_bytes + offset);
     u16 const & value = input;

@@ -198,9 +198,9 @@ inline void MapTilePatchAnimationState::ResetFrame()
 // One independently addressed table for each viewport configuration field.
 extern u32 const gWorldMapViewportScreenBlocks[3];
 extern u32 const gWorldMapViewportPriorities[3];
-extern volatile u16 * const gWorldMapViewportControlRegisters[3];
-extern volatile u16 * const gWorldMapViewportHorizontalScrollRegisters[3];
-extern volatile u16 * const gWorldMapViewportVerticalScrollRegisters[3];
+extern u32 const gWorldMapViewportControlRegisters[3];
+extern u32 const gWorldMapViewportHorizontalScrollRegisters[3];
+extern u32 const gWorldMapViewportVerticalScrollRegisters[3];
 
 
 

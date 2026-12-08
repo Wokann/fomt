@@ -109,7 +109,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
         for (u32 layer = 0; layer < ARRAY_COUNT(tile_layers); ++layer) {
             u16 const * tiles = tile_layers[layer];
             if (tiles != nullptr) {
-                volatile u16 const * control_register = gWorldMapViewportControlRegisters[layer];
+                u32 control_register = gWorldMapViewportControlRegisters[layer];
                 u32 priority = gWorldMapViewportPriorities[layer];
                 u32 screen_block = gWorldMapViewportScreenBlocks[layer];
                 WriteHardwareDisplayRegister(display, control_register,
@@ -862,16 +862,16 @@ EC i32 GetWorldMapViewX(GameSceneWorldMap const * map)
 u32 const gWorldMapViewportScreenBlocks[3] = { 28, 29, 30 };
 u32 const gWorldMapViewportPriorities[3] = { 3, 2, 1 };
 
-volatile u16 * const gWorldMapViewportControlRegisters[3] = {
-    &REG_BG3CNT, &REG_BG2CNT, &REG_BG1CNT,
+u32 const gWorldMapViewportControlRegisters[3] = {
+    REG_BASE + REG_OFFSET_BG3CNT, REG_BASE + REG_OFFSET_BG2CNT, REG_BASE + REG_OFFSET_BG1CNT,
 };
 
-volatile u16 * const gWorldMapViewportHorizontalScrollRegisters[3] = {
-    &REG_BG3HOFS, &REG_BG2HOFS, &REG_BG1HOFS,
+u32 const gWorldMapViewportHorizontalScrollRegisters[3] = {
+    REG_BASE + REG_OFFSET_BG3HOFS, REG_BASE + REG_OFFSET_BG2HOFS, REG_BASE + REG_OFFSET_BG1HOFS,
 };
 
-volatile u16 * const gWorldMapViewportVerticalScrollRegisters[3] = {
-    &REG_BG3VOFS, &REG_BG2VOFS, &REG_BG1VOFS,
+u32 const gWorldMapViewportVerticalScrollRegisters[3] = {
+    REG_BASE + REG_OFFSET_BG3VOFS, REG_BASE + REG_OFFSET_BG2VOFS, REG_BASE + REG_OFFSET_BG1VOFS,
 };
 
 FieldRenderPatchArgumentData const gFieldRenderPatchArgumentData = {
