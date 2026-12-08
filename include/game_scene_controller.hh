@@ -25,13 +25,9 @@ union GameScenePreservedClock {
         fields.clock_hour = 6;
         fields.clock_minute = 0;
     }
-    static unsigned int DecodeHour(u16 const & value)
-    {
-        return (static_cast<u32>(value) << (32 - 5)) >> (32 - 5);
-    }
     unsigned int GetHour() const
     {
-        return DecodeHour(encoded);
+        return (static_cast<u32>(encoded) << (32 - 5)) >> (32 - 5);
     }
 };
 
@@ -41,8 +37,6 @@ struct GameScenePreservedPlayerLocation {
     u8 unk_01[3];
     MaryMapId map;
     GameScenePreservedClock time;
-
-    MaryMapId GetMapId() const { return map; }
 
     GameScenePreservedPlayerLocation()
         : active(0), map(MAP_FARMHOUSE) {}

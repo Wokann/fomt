@@ -3845,8 +3845,9 @@ void GameScene::ClearPreservedPlayerLocation()
 MaryMapId GameScene::GetPreservedPlayerMapId()
 {
     // This native query returns the stored map even when active is zero.
-    return gCurrentGameSceneScriptController
-        ->preserved_player_location.GetMapId();
+    GameScenePreservedPlayerLocation const & saved =
+        gCurrentGameSceneScriptController->preserved_player_location;
+    return saved.map;
 }
 
 static inline Food ChooseRandomMeal(GameSceneState const & current)
