@@ -4,6 +4,8 @@
 #include "prelude.h"
 #include "hardware_linked_list.hh"
 
+#include <string.h>
+
 struct HardwareCoreState;
 struct HardwareInputRepeatParameters;
 struct HardwareSpriteBufferParameters;
@@ -61,7 +63,7 @@ struct HardwareContext {
 static inline void InstallHardwareContextNativeVTable(HardwareContext * owner,
     void const * table)
 {
-    *reinterpret_cast<void const **>(reinterpret_cast<u8 *>(owner) + sizeof(owner->state)) = table;
+    memcpy(reinterpret_cast<u8 *>(owner) + sizeof(owner->state), &table, sizeof(table));
 }
 #endif
 
