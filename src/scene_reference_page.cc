@@ -614,7 +614,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
         if ((static_cast<u8>(text[0]) << 8 | static_cast<u8>(text[1])) == 0x819A)
             AppendReferenceStarredLine(core->starred_lines, row);
     }
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0xC00), sizeof(core->title.tiles) * 2);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][0xC00], sizeof(core->title.tiles) * 2);
     for (i32 row = 0; row <= 8; ++row)
     {
         core->title.Clear();

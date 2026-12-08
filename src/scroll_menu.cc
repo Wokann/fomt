@@ -233,7 +233,7 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * sa
         title.DrawString((21 - length) * 4, 0, text);
 #endif
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&owner->state),
-        title.TileData(), reinterpret_cast<void *>(BG_CHAR_ADDR(2) + TILE_SIZE_4BPP), title.TileBytes());
+        title.TileData(), &BG_CHAR_BLOCKS[2][TILE_SIZE_4BPP], title.TileBytes());
 }
 
 ScrollMenuPage::~ScrollMenuPage()

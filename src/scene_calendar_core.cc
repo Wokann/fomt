@@ -1084,7 +1084,7 @@ void CalendarSceneCore::LoadGraphics()
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[2][1], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][1], 0);
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     u16 * const layer_0_tilemap = BG_SCREEN_BLOCKS[28];
     FillHardwareDma3(~0u, layer_0_tilemap, BG_SCREEN_SIZE);
     u16 * const layer_1_tilemap = BG_SCREEN_BLOCKS[29];
@@ -1094,7 +1094,7 @@ void CalendarSceneCore::LoadGraphics()
     Unpack(gUiSceneBackgroundLayer0Tilemap, layer_0_tilemap);
     Unpack(gUiSceneBackgroundLayer1Tilemap, layer_1_tilemap);
     Unpack(gUiSceneBackgroundLayer2Tilemap, layer_2_tilemap);
-    Unpack(gUiSceneBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
+    Unpack(gUiSceneBackgroundTiles, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gCalendarBackgroundPalette, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(context)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);

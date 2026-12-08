@@ -4599,7 +4599,7 @@ asm_unified(
 
 extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
 {
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
@@ -4608,7 +4608,7 @@ extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
     CopyHardwareDma3(core->background_tilemap, BG_SCREEN_BLOCKS[29], 0xC0);
     Unpack(gFrisbeeOverlayTilemap, core->background_tilemap);
     Unpack(gFrisbeeOverlayTopTilemap, core->background_tilemap);
-    Unpack(gBeachBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
+    Unpack(gBeachBackgroundTiles, BG_CHAR_BLOCKS[0]);
     // Retail copies all BG banks, including 352 bytes beyond this palette.
     CopyHardwareDma3(gFrisbeeBackgroundPalettes, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     Unpack(gFrisbeeBackgroundAnimationTiles, core->background_animation_tiles);

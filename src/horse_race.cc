@@ -893,7 +893,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
             group.tiles.GetByteCount());
         tile_offset += group.tiles.GetByteCount() / TILE_SIZE_4BPP;
     }
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x7FE0), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
@@ -905,7 +905,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
         BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_PRIORITY(1));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_SIZE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30) | BGCNT_PRIORITY(2));
-    CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
+    CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
@@ -1008,7 +1008,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
 
 extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
 {
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x8000), 0x2C00);
+    FillHardwareDma3(0, BG_CHAR_BLOCKS[2], 0x2C00);
     FillHardwareDma3(0, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     u16 (*tilemap)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(31));
     for (u32 row = 0; row < 22; ++row)
@@ -1188,7 +1188,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
 
 extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
 {
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x7FE0), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[25], 2 * BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[27], 2 * BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], 2 * BG_SCREEN_SIZE);
@@ -1196,7 +1196,7 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
     Unpack(gUiThreeLayerBackgroundTilemap1, core->background_tilemap.race + 0x80);
     Unpack(gUiThreeLayerBackgroundTilemap2, core->background_tilemap.race + 0x100);
     Unpack(gUiThreeLayerBackgroundTilemap3, core->background_tilemap.race + 0x180);
-    Unpack(gUiThreeLayerBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
+    Unpack(gUiThreeLayerBackgroundTiles, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gUiThreeLayerBackgroundPalette, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);

@@ -257,7 +257,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     core->keyboard_buffers[0].Clear();
     core->keyboard_buffers[0].DrawString(name_label_x, 0, gText_NewGameNameEntry_NameLabel);
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
-        core->keyboard_buffers[0].TileData(), reinterpret_cast<void *>(BG_VRAM), core->keyboard_buffers[0].TileBytes());
+        core->keyboard_buffers[0].TileData(), BG_CHAR_BLOCKS[0], core->keyboard_buffers[0].TileBytes());
     core->keyboard_page = 0;
     core->keyboard_redraw_pending = true;
     RenderNameInputKeyboard(core);
@@ -312,7 +312,7 @@ void InitializeNameInputCursorSprites(NewGameNameInputCore * core, u32 tile_inde
         *reinterpret_cast<u32 *>(OBJ_VRAM0 + 6 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
         *reinterpret_cast<u32 *>(OBJ_VRAM0 + 7 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
     }
-    reinterpret_cast<u16 *>(OBJ_PLTT)[4 * 16 + 8] = RGB(31, 19, 0);
+    OBJ_PLTT_BANKS[4][8] = RGB(31, 19, 0);
     core->sprites[1].attributes.x = 144;
     core->sprites[1].attributes.y = 8;
     core->sprites[0].attributes.x = 0;

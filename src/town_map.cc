@@ -148,7 +148,7 @@ extern "C" void LoadTownMapBackground(TownMapUiCore * core)
     u32 season = GetCalendarEffectiveSeason(core->save->clock.calendar);
     bool winter = season == SEASON_WINTER;
     Unpack(winter ? gTownMapWinterTiles : gTownMapNonWinterTiles,
-        reinterpret_cast<void *>(BG_VRAM));
+        BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(winter ? gTownMapWinterPalette : gTownMapNonWinterPalette,
         BG_PLTT_BANKS[1], 6 * PLTT_SIZE_4BPP);
     CopyBgMap30x13(core, 30, winter ? gTownMapWinterBaseTilemap : gTownMapNonWinterBaseTilemap);

@@ -538,7 +538,7 @@ void GameSceneWorldMap::LoadTiles(HardwareDmaQueue &)
 {
     GameSceneWorldMap & map = *this;
     MapData const * data = GetMapData(map.map_data_id);
-    Unpack(data->tiles, reinterpret_cast<void *>(BG_VRAM));
+    Unpack(data->tiles, BG_CHAR_BLOCKS[0]);
 }
 
 EC bool CanLeaveBeachFootprints(GameSceneWorldMap * map, Location const & location)

@@ -202,11 +202,11 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
 #undef RESET_CREDITS_SCROLL
 
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
 #if defined(REGION_JP)
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[3][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[25], BG_SCREEN_SIZE);
 #endif
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
@@ -270,7 +270,7 @@ extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 {
     typedef NewGameTextTileBuffer<28> TextBuffer;
     typedef u32 TextTileRow[TextBuffer::TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 96 * TILE_SIZE_4BPP),
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][96 * TILE_SIZE_4BPP],
         2 * sizeof(TextTileRow));
     TextTileRow * rows = reinterpret_cast<TextTileRow *>(
         BG_CHAR_ADDR(0) + 208 * TILE_SIZE_4BPP);

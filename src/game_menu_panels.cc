@@ -481,7 +481,7 @@ extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32
         IndexedResourceTileUnit const * source = panel->icons[index].GetTiles();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)), 4 * TILE_SIZE_4BPP);
+            &BG_CHAR_BLOCKS[0][0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = panel->icons[index].GetPalette();
@@ -512,7 +512,7 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
         IndexedResourceTileUnit const * source = tiles;
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)), 4 * TILE_SIZE_4BPP);
+            &BG_CHAR_BLOCKS[0][0x34 * TILE_SIZE_4BPP + index * (4 * TILE_SIZE_4BPP)], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = palette;
@@ -582,7 +582,7 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
         IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x30 * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            &BG_CHAR_BLOCKS[0][0x30 * TILE_SIZE_4BPP], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
@@ -614,7 +614,7 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
         IndexedResourceTileUnit const * source = panel->header_icon.GetTiles();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x30 * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            &BG_CHAR_BLOCKS[0][0x30 * TILE_SIZE_4BPP], 4 * TILE_SIZE_4BPP);
     }
     {
         IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();

@@ -15,7 +15,7 @@ UiPurchaseQuantitySelector::UiPurchaseQuantitySelector(ShopScreenCore * owner)
 {
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&owner->state);
     QueueHardwareDmaTransfer(queue, gUiNumberGlyphTiles,
-        reinterpret_cast<void *>(BG_CHAR_ADDR(0) + 0x24 * TILE_SIZE_4BPP), 14 * TILE_SIZE_4BPP);
+        &BG_CHAR_BLOCKS[0][0x24 * TILE_SIZE_4BPP], 14 * TILE_SIZE_4BPP);
 }
 
 

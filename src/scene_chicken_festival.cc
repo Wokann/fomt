@@ -2734,7 +2734,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29) | BGCNT_CHARBASE(1));
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) + 511 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[2][511 * TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 184);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 224);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 184);
@@ -8694,7 +8694,7 @@ void ChickenFestivalMinigameCore::PrepareRoundDisplay()
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
     GetHardwareDisplayState(&this->state)->SetBackgroundFlags(3,
         BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[2][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     UiStateOwner * window = ui_state.Get();
     HardwareInputState * input = &GetHardwareCoreState(&this->state)->input;
     HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&this->state);
