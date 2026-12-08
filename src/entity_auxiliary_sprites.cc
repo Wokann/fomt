@@ -191,8 +191,7 @@ void EntityAuxiliarySprites::PrepareResources(HardwareDmaQueue & queue)
         queue.PushBack(transfer);
     }
     // All three groups use the first group's palette and retained index.
-    world->SetSpritePaletteColors(
-        reinterpret_cast<u8 const *>(entries[0].group.palettes.data), indices[0], 1);
+    world->SetSpritePaletteColors(entries[0].group.palettes.data->colors, indices[0], 1);
 }
 
 void EntityAuxiliarySprites::Draw(WorldSpriteDrawBuffer * buffer, i32 x, i32 y, u32 kind) const

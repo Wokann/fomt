@@ -1369,7 +1369,7 @@ i32 FarmingTutorialWorld::GetMapPixelWidth(u32 map_id)
     return GetMapData(SelectMapDataId(map_id, 1, 0, 0, 0))->width * 8;
 }
 
-void FarmingTutorialWorld::SetSpritePaletteColors(u8 const * colors, u32 index, u8 apply_environment_tint)
+void FarmingTutorialWorld::SetSpritePaletteColors(u16 const * colors, u32 index, u8 apply_environment_tint)
 {
     GameScenePaletteResource * resource = data.palette_cache.resources;
     resource += index;

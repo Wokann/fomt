@@ -82,8 +82,7 @@ void GameSceneWeatherEffect::PrepareResources(HardwareDmaQueue & queue)
             queue.PushBack(transfer);
         }
     }
-    world->SetSpritePaletteColors(
-        reinterpret_cast<u8 const *>(resources[0].group.palettes.data), palette_indices[0], 1);
+    world->SetSpritePaletteColors(resources[0].group.palettes.data->colors, palette_indices[0], 1);
 }
 
 void GameSceneWeatherEffect::UpdateParticles()

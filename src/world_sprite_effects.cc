@@ -457,7 +457,7 @@ inline void WorldSpriteEffectsState::Draw(WorldSpriteDrawBuffer * buffer, Hardwa
     }
     if (data->palette_upload_pending) {
         world->SetSpritePaletteColors(
-            reinterpret_cast<u8 const *>(data->frames[data->palette_source_kind].groups[0].palettes.GetData()),
+            data->frames[data->palette_source_kind].groups[0].palettes.GetData()->colors,
             data->palettes[0], 1);
         data->palette_upload_pending = false;
     }

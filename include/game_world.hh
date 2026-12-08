@@ -117,7 +117,7 @@ struct GameSceneWorld : GameObject {
     virtual void ClearSpritePaletteResourceFlag(u32 index) asm("ClearWorldSpritePaletteResourceFlag");
     virtual i32 GetSpritePaletteBank(u32 index) asm("GetWorldSpritePaletteBank");
     // The final byte is retained by the resource; its role remains unknown.
-    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) asm("SetWorldSpritePaletteColors");
+    virtual void SetSpritePaletteColors(u16 const * colors, u32 palette_resource, u8 apply_environment_tint) asm("SetWorldSpritePaletteColors");
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() asm("GetWorldEntityAuxiliarySprites");
     virtual IndexedResourceArchive * GetTelevisionProgramArchive() asm("GetWorldTelevisionProgramArchive");
     virtual IndexedResourceArchive * GetFireplaceSpriteArchive() asm("GetWorldFireplaceSpriteArchive");

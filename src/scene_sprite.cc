@@ -51,9 +51,9 @@ void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & ran
     if (byte_count != 0) {
         GameObjectBase * object = world;
         u32 count = byte_count / PLTT_SIZE_4BPP;
-        u8 const * current = reinterpret_cast<u8 const *>(range.data);
-        for (u32 index = 0; index < count; ++index, current += PLTT_SIZE_4BPP) {
-            object->SetSpritePaletteColors(current, palettes[index], apply_environment_tint);
+        IndexedResourcePaletteBank const * current = range.data;
+        for (u32 index = 0; index < count; ++index, ++current) {
+            object->SetSpritePaletteColors(current->colors, palettes[index], apply_environment_tint);
         }
     }
 }

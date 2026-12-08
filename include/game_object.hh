@@ -63,7 +63,7 @@ struct GameObjectBase
     virtual u32 ClaimSpritePaletteResource(i32 kind) = 0;
     virtual void ClearSpritePaletteResourceFlag(u32 index) = 0;
     virtual i32 GetSpritePaletteBank(u32 index) = 0;
-    virtual void SetSpritePaletteColors(u8 const * data, u32 palette_resource, u8 apply_environment_tint) = 0;
+    virtual void SetSpritePaletteColors(u16 const * colors, u32 palette_resource, u8 apply_environment_tint) = 0;
     virtual EntityAuxiliarySprites * GetEntityAuxiliarySprites() = 0;
     virtual IndexedResourceArchive * GetTelevisionProgramArchive() = 0;
     virtual IndexedResourceArchive * GetFireplaceSpriteArchive() = 0;
