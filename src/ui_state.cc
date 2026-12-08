@@ -38,13 +38,12 @@ static inline void SetUiChoiceOutputPosition(UiTextRowOutput * object, u32 colum
 
 
 static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
-    HardwareSpriteOamRecord attributes, i32 const & x, u32 const & y, u32 palette)
+    HardwareSpriteOamSlot attributes, i32 const & x, u32 const & y, u32 palette)
 {
-    attributes.y = y;
-    // attr1 is a real 16-bit register view; a whole-word bitfield assignment
-    // would also rewrite attr0 with this old compiler.
-    reinterpret_cast<HardwareSpriteOamAttributes *>(&attributes)->horizontal.x = x;
-    attributes.palette_bank = palette;
+    attributes.bits.y = y;
+    HardwareSpriteHorizontalAttribute & horizontal = attributes.halfwords.horizontal;
+    horizontal.x = x;
+    attributes.bits.palette_bank = palette;
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamSlot & destination = buffer->sprites[count];
@@ -123,14 +122,14 @@ inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState *
             UiTextRow * line = object->rows[index].Get();
             for (int column = 0, x = 8; column <= 6; ++column, x += 32) {
                 UiTextRowEntry & entry = line->Entry(column);
-                HardwareSpriteOamRecord attributes = {};
-                attributes.mosaic = 1;
-                attributes.shape = 1;
-                attributes.size = 2;
+                HardwareSpriteOamSlot attributes = { { 0 } };
+                attributes.bits.mosaic = 1;
+                attributes.bits.shape = 1;
+                attributes.bits.size = 2;
                 if (HasUiSelectionState(entry.state))
-                    attributes.tile_index = GetObjTileIndex(&entry.state, entry.state.handle);
+                    attributes.bits.tile_index = GetObjTileIndex(&entry.state, entry.state.handle);
                 else
-                    attributes.affine_mode = 2;
+                    attributes.bits.affine_mode = 2;
                 AppendUiTextRowSprite(sprites, attributes, x, y, palette);
             }
         }
