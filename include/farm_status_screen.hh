@@ -166,13 +166,10 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
         while (task_markers[index].y + 48 < scroll_position)
             ++index;
 
-        uptr const count_offset = reinterpret_cast<uptr>(&task_markers.count) - reinterpret_cast<uptr>(this);
-        u32 const initial_count = *reinterpret_cast<u32 const *>(reinterpret_cast<u8 const *>(this) + count_offset);
+        u32 const initial_count = task_markers.count;
         if (index < initial_count) {
             // Keep the loop count address separate from the initial check in agbcp.
-            uptr const loop_count_offset = count_offset + (index % 2u) / 2u;
-            u32 const & count = *reinterpret_cast<u32 const *>(
-                reinterpret_cast<u8 const *>(this) + loop_count_offset);
+            u32 const & count = (&task_markers.count)[(index % 2u) / 2u];
             i16 const & position = scroll_position;
             uptr const first_row = reinterpret_cast<uptr>(task_markers.Begin()) - reinterpret_cast<uptr>(this);
             uptr const row_offset = index * sizeof(ScrollMenuSpriteRow) + first_row;
@@ -222,16 +219,11 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
             u32 index = 0;
             while (income_markers[index].y + 48 < scroll_position)
                 ++index;
-            uptr const count_offset = reinterpret_cast<uptr>(&income_markers.count)
-                - reinterpret_cast<uptr>(this);
-            u32 const initial_count = *reinterpret_cast<u32 const *>(
-                reinterpret_cast<u8 const *>(this) + count_offset);
+            u32 const initial_count = income_markers.count;
             first_expense_marker = expense_markers.Begin();
             if (index < initial_count) {
                 // Keep the loop count address separate from the initial check in agbcp.
-                uptr const loop_count_offset = count_offset + (index % 2u) / 2u;
-                u32 const & count = *reinterpret_cast<u32 const *>(
-                    reinterpret_cast<u8 const *>(this) + loop_count_offset);
+                u32 const & count = (&income_markers.count)[(index % 2u) / 2u];
                 i16 const & scroll = scroll_position;
                 uptr const first_row = reinterpret_cast<uptr>(income_markers.Begin())
                     - reinterpret_cast<uptr>(this);
@@ -266,14 +258,9 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                     ++index;
                 } while (expense_markers[index].y + 48 < scroll_position);
             }
-            uptr const count_offset = reinterpret_cast<uptr>(&expense_markers.count)
-                - reinterpret_cast<uptr>(this);
-            u32 const initial_count = *reinterpret_cast<u32 const *>(
-                reinterpret_cast<u8 const *>(this) + count_offset);
+            u32 const initial_count = expense_markers.count;
             if (index < initial_count) {
-                uptr const loop_count_offset = count_offset + (index % 2u) / 2u;
-                u32 const & count = *reinterpret_cast<u32 const *>(
-                    reinterpret_cast<u8 const *>(this) + loop_count_offset);
+                u32 const & count = (&expense_markers.count)[(index % 2u) / 2u];
                 i16 const & scroll = scroll_position;
                 uptr const first_row = reinterpret_cast<uptr>(expense_markers.storage)
                     - reinterpret_cast<uptr>(this);
