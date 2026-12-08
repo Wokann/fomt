@@ -477,10 +477,8 @@ inline void WorldSpriteEffectsState::Draw(WorldSpriteDrawBuffer * buffer, Hardwa
             i32 x = instance.x - camera_x;
             i32 y = world_y - camera_y;
             IndexedResourceGroupResult & group = frame.groups[frame_index];
-            // Preserve agbcp's add order using the array's real byte extent.
-            ObjTileCollectionEntry const * tile = reinterpret_cast<ObjTileCollectionEntry const *>(
-                reinterpret_cast<uptr>(frame.tiles) + frame_index * sizeof(ObjTileCollectionEntry));
-            u32 tile_index = tile->GetTileIndex();
+            ObjTileCollectionEntry const & tile = frame.tiles[frame_index];
+            u32 tile_index = tile.GetTileIndex();
             SubmitWorldSpriteRecords(buffer, x, y, 0xAA, sort_key,
                 group.sprites, world, tile_index, palette_indices);
         }
