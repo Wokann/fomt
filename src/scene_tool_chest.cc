@@ -482,13 +482,13 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
 
 void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
 {
-    GameMenuItemIcon icon;
+    InitializedGameMenuItemIcon icon;
     if (selection == 0)
-        icon = *GetMenuPanelHeaderIcon(left_panel.value);
+        icon.GameMenuItemIcon::operator=(*GetMenuPanelHeaderIcon(left_panel.value));
     else if (selection <= 8)
-        icon = *GetMenuPanelItemIcon(left_panel.value, GetItemIndex(selection, 0));
+        icon.GameMenuItemIcon::operator=(*GetMenuPanelItemIcon(left_panel.value, GetItemIndex(selection, 0)));
     else
-        icon = *GetSpriteMenuCellIcon(right_panel.value, GetItemIndex(selection, 0));
+        icon.GameMenuItemIcon::operator=(*GetSpriteMenuCellIcon(right_panel.value, GetItemIndex(selection, 0)));
 
     bool empty = icon.tiles == nullptr || icon.palette == nullptr;
     if (!empty) {

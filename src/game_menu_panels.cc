@@ -22,12 +22,14 @@ static inline MenuGridPosition GetSpriteMenuTilePosition(MenuGridPosition const 
 }
 
 
-GameMenuItemIcon::GameMenuItemIcon()
-    : quantity(0), tiles(nullptr), palette(nullptr)
+InitializedGameMenuItemIcon::InitializedGameMenuItemIcon()
 {
+    quantity = 0;
+    tiles = nullptr;
+    palette = nullptr;
 }
 
-GameMenuItemIcon::GameMenuItemIcon(u8 const * data, u16 index, u32 count)
+InitializedGameMenuItemIcon::InitializedGameMenuItemIcon(u8 const * data, u16 index, u32 count)
 {
     IndexedResourceArchive archive(data);
     GameSceneMenuResourceState sprite(&archive, index, 256);
@@ -144,7 +146,7 @@ inline GameMenuIconList::GameMenuIconList(u32 const & size, GameMenuItemIcon con
 
 GameMenuTilemapPanel::GameMenuTilemapPanel(HardwareDmaQueue * queue,
     HardwareLinkedList * list, u32 count, char const * title, bool show)
-    : GameMenuPanel(list), icons(count, GameMenuItemIcon()), dma_queue(queue),
+    : GameMenuPanel(list), icons(count, InitializedGameMenuItemIcon()), dma_queue(queue),
       show_header(show), header_icon(), heading(title), item_count(count)
 {
 }
@@ -670,7 +672,7 @@ inline GameMenuSpritePaletteSlot::GameMenuSpritePaletteSlot()
 
 GameMenuSpritePanel::GameMenuSpritePanel(HardwareDmaQueue * queue,
     HardwareLinkedList * list, u32 count, char const * title, bool show)
-    : GameMenuPanel(list), icons(count, GameMenuItemIcon()), dma_queue(queue),
+    : GameMenuPanel(list), icons(count, InitializedGameMenuItemIcon()), dma_queue(queue),
       show_header(show), header_icon(), heading(title), item_count(count)
 {
     for (u32 i = 0; i < ARRAY_COUNT(item_tiles); ++i) {
@@ -1217,7 +1219,7 @@ extern "C" GameMenuItemIcon * GetSpriteMenuHeaderIcon(GameMenuSpritePanel * pane
 extern "C" void SetSpriteMenuCellIconFromArchive(GameMenuSpritePanel * panel, u32 index,
     u8 const * archive, u16 icon, u32 quantity)
 {
-    GameMenuItemIcon source_icon(archive, icon, quantity);
+    InitializedGameMenuItemIcon source_icon(archive, icon, quantity);
     LoadMenuItemIconFromArchive(&panel->icons[index], archive, icon, quantity);
     u32 tile_index = panel->item_tiles[index].GetTileIndex();
     // The zero term preserves agbcp's original spill order for the palette and grid position.

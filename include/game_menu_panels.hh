@@ -43,8 +43,6 @@ enum GameMenuItemIconId {
 // A menu icon borrows its archive data. The first word is the quantity
 // displayed as a decimal number when it exceeds one.
 struct GameMenuItemIcon {
-    GameMenuItemIcon() asm("InitializeMenuItemIcon");
-    GameMenuItemIcon(u8 const *, u16, u32) asm("InitializeMenuItemIconFromArchive");
     inline IndexedResourceTileUnit const * GetTiles() const;
     inline IndexedResourcePaletteBank const * GetPalette() const;
     u32 quantity;
@@ -52,25 +50,29 @@ struct GameMenuItemIcon {
     IndexedResourcePaletteBank const * palette;
 };
 
+// Header icons and temporary icons are initialized on construction.
+struct InitializedGameMenuItemIcon : GameMenuItemIcon {
+    InitializedGameMenuItemIcon() asm("InitializeMenuItemIcon");
+    InitializedGameMenuItemIcon(u8 const *, u16, u32) asm("InitializeMenuItemIconFromArchive");
+};
+
 static inline bool IsMenuItemIconEmpty(GameMenuItemIcon const * icon)
 {
     return icon->tiles == nullptr || icon->palette == nullptr;
 }
 
-// The native constructors initialize only count active entries (at most eight).
-// Retain their counted lifetime instead of interpreting unused slots as items.
+// Initialize only the active entries.
 #pragma interface "game_menu.hh"
 struct GameMenuIconList {
     inline GameMenuIconList(u32 const & size, GameMenuItemIcon const & value);
-    GameMenuItemIcon * Begin() { return reinterpret_cast<GameMenuItemIcon *>(storage); }
-    GameMenuItemIcon & operator[](u32 index) { return *reinterpret_cast<GameMenuItemIcon *>(&storage[index]); }
+    GameMenuItemIcon * Begin() { return storage; }
+    GameMenuItemIcon & operator[](u32 index) { return storage[index]; }
 
     u32 count;
-    struct Slot { u32 words[sizeof(GameMenuItemIcon) / sizeof(u32)]; };
-    Slot storage[8];
+    GameMenuItemIcon storage[8];
     ~GameMenuIconList()
     {
-        GameMenuItemIcon * last = reinterpret_cast<GameMenuItemIcon *>(storage + count);
+        GameMenuItemIcon * last = storage + count;
         GameMenuItemIcon * item = Begin();
         while (item != last) {
             item->~GameMenuItemIcon();
@@ -84,7 +86,7 @@ struct GameMenuPanelState {
     GameMenuIconList icons;
     HardwareDmaQueue * dma_queue;
     u8 show_header;
-    GameMenuItemIcon header_icon;
+    InitializedGameMenuItemIcon header_icon;
     FixedStr<8> heading;
     u32 item_count;
 };
@@ -111,7 +113,7 @@ struct GameMenuTilemapPanel : GameMenuPanel {
     GameMenuIconList icons;
     HardwareDmaQueue * dma_queue;
     u8 show_header;
-    GameMenuItemIcon header_icon;
+    InitializedGameMenuItemIcon header_icon;
     FixedStr<8> heading;
     u32 item_count;
 };
@@ -139,7 +141,7 @@ struct GameMenuSpritePanel : GameMenuPanel {
     GameMenuIconList icons;
     HardwareDmaQueue * dma_queue;
     u8 show_header;
-    GameMenuItemIcon header_icon;
+    InitializedGameMenuItemIcon header_icon;
     FixedStr<8> heading;
     u32 item_count;
     ObjTileCollectionEntry header_tiles;
