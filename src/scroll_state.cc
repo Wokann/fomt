@@ -39,8 +39,7 @@ inline ScrollBufferRowStorage::ScrollBufferRowStorage(u32 count,
 {
     first = allocation.Allocate(count);
     last = first;
-    allocation.end = reinterpret_cast<ScrollBufferRow *>(
-        reinterpret_cast<uptr>(first) + count * sizeof(ScrollBufferRow));
+    allocation.end = first + count;
 }
 
 inline void ScrollBufferRows::InitializeRows(u32 count, ScrollBufferRow const & value)
@@ -154,10 +153,9 @@ extern "C" void ResetScrollPosition(ScrollState * state, i32 value)
 
 extern "C" void ClearScrollBuffer(ScrollState * state)
 {
-    u8 * first = reinterpret_cast<u8 *>(state->rows.first);
-    u8 * last = reinterpret_cast<u8 *>(state->rows.last);
-    u32 size = ((last - first) >> 6) << 6;
-    memset(first, 0xFF, size);
+    ScrollBufferRow * first = state->rows.first;
+    ScrollBufferRow * last = state->rows.last;
+    memset(first, 0xFF, (last - first) * sizeof(ScrollBufferRow));
 }
 
 ScrollBufferUploadCommand::~ScrollBufferUploadCommand() {}
