@@ -35,12 +35,6 @@ u32 const gReferencePageInitialEntryIds[] = {
 extern template u32 * std::__lower_bound(
     u32 *, u32 *, u32 const &, std::less<u32>, ptrdiff_t *);
 
-static inline void QueueReferencePageBlend(ReferencePageSceneCore * core,
-    HardwareBlendOwner const & blend)
-{
-    GetHardwareCommandList(&core->state)->Append(blend.object);
-}
-
 static inline IndexedResourceGroupResult ReferenceSpriteGroup(IndexedResourceHandle const & handle)
 {
     return handle.resource->GetGroupData(handle.resolved_resource[handle.current_entry_index].group_index);
@@ -122,7 +116,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 i16 step = 0x889;
                 fade.blend.Begin(step, 1, 1);
             }
-            QueueReferencePageBlend(this, blend);
+            GetHardwareCommandList(&this->state)->Append(blend.object);
             bool leave_page = false;
             do
             {
@@ -206,7 +200,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                         i16 step = 0x889;
                         fade.blend.End(step, 1, 1);
                     }
-                    QueueReferencePageBlend(this, blend);
+                    GetHardwareCommandList(&this->state)->Append(blend.object);
                     phase = 6;
                     break;
                 case 6:
@@ -235,7 +229,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             i16 step = 0x889;
             fade.blend.Begin(step, 1, 1);
         }
-        QueueReferencePageBlend(this, blend);
+        GetHardwareCommandList(&this->state)->Append(blend.object);
         bool leave_article = false;
         do
         {
@@ -327,7 +321,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                     i16 step = 0x889;
                     fade.blend.End(step, 1, 1);
                 }
-                QueueReferencePageBlend(this, blend);
+                GetHardwareCommandList(&this->state)->Append(blend.object);
                 phase = 14;
                 break;
             case 14:
