@@ -52,6 +52,7 @@ FarmStatusScreenCore::FarmStatusScreenCore(GameStateSaveImage * image, u8 argume
     : ScrollMenu(argument), save(image), pages()
 {
     FarmStatusPageEntry entry;
+    entry.Clear();
     entry.page = PAGE_OVERVIEW;
     pages.PushBack(entry);
     if (GetSave()->farm.coop.HasChickens()) {

@@ -26,30 +26,34 @@ struct RecordsScreenTextRow {
 typedef NewGameTextTileBuffer<20> RecordsScreenTextTileBuffer;
 
 struct RecordsScreenPageEntry {
-    RecordsScreenPageEntry() : page(0), scroll_position(0) {}
+    void Clear()
+    {
+        page = 0;
+        scroll_position = 0;
+    }
+
     u32 page;
     i16 scroll_position;
 };
 
-// The native constructor adds only the active pages. Unused capacity is not
-// part of their lifetime; the original destructor visits count entries.
+// The native constructor initializes only the active pages.
 struct RecordsScreenPageList {
     enum { CAPACITY = 10 };
     RecordsScreenPageList() : count(0) {}
 
     u32 count;
-    u8 storage[CAPACITY * sizeof(RecordsScreenPageEntry)];
+    RecordsScreenPageEntry storage[CAPACITY];
     RecordsScreenPageEntry * Data()
     {
-        return reinterpret_cast<RecordsScreenPageEntry *>(storage);
+        return storage;
     }
     RecordsScreenPageEntry & operator[](u32 index)
     {
-        return *reinterpret_cast<RecordsScreenPageEntry *>(storage + index * sizeof(RecordsScreenPageEntry));
+        return storage[index];
     }
     RecordsScreenPageEntry * End()
     {
-        return reinterpret_cast<RecordsScreenPageEntry *>(storage + count * sizeof(RecordsScreenPageEntry));
+        return storage + count;
     }
     void Push(RecordsScreenPageEntry const & entry);
     ~RecordsScreenPageList()

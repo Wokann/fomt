@@ -15,19 +15,18 @@ struct Livestock;
 #include "new_game_ui.hh"
 
 
-// Native insertion constructs only count entries. Capacity is storage, not
-// a set of default-constructed records; destruction visits that active range.
+// Insertion initializes entries as they are added to the active range.
 template <typename T, u32 Capacity>
 struct FarmStatusEntries {
     FarmStatusEntries() : count(0) {}
-    T * Begin() { return reinterpret_cast<T *>(storage); }
+    T * Begin() { return storage; }
     T * End()
     {
-        return reinterpret_cast<T *>(storage + count * (sizeof(T) / sizeof(u32)));
+        return storage + count;
     }
     T & operator[](u32 index)
     {
-        return *reinterpret_cast<T *>(storage + index * (sizeof(T) / sizeof(u32)));
+        return storage[index];
     }
     ~FarmStatusEntries()
     {
@@ -38,11 +37,15 @@ struct FarmStatusEntries {
     }
     inline void PushBack(T const & value);
     u32 count;
-    u32 storage[Capacity * sizeof(T) / sizeof(u32)];
+    T storage[Capacity];
 };
 
 struct FarmStatusPageEntry {
-    FarmStatusPageEntry() : page(0), scroll_position(0) {}
+    void Clear()
+    {
+        page = 0;
+        scroll_position = 0;
+    }
     u32 page;
     i16 scroll_position;
 };

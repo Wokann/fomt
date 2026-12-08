@@ -25,6 +25,7 @@ RecordsScreenCore::RecordsScreenCore(GameStateSaveImage * image)
     : ScrollMenu(0), save(image), pages()
 {
     RecordsScreenPageEntry entry;
+    entry.Clear();
     entry.page = PAGE_SHIPPING;
     pages.Push(entry);
     entry.page = PAGE_FISHING;
