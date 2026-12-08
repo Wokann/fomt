@@ -99,7 +99,7 @@ struct NewGameNameInputCore : HardwareContext {
     NewGameNameInputSpriteState sprites[2];
     char name[13];
     // Confirmation uses this separate, terminated copy; editing keeps name intact.
-    u8 normalized_name[13];
+    char normalized_name[13];
     u8 finished;
     u8 keyboard_redraw_pending;
     // The choice is applied after the dialogue has closed.

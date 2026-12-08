@@ -644,14 +644,14 @@ bool NormalizeNameInput(NewGameNameInputCore * core)
 {
     int length = 0;
     int blank_count = 0;
-    strcpy(reinterpret_cast<char *>(core->normalized_name), core->name);
+    strcpy(core->normalized_name, core->name);
 
     // Scan all fixed slots, not strlen(name). Spaces count as blank characters
     // but remain significant at the end of a nonblank name; placeholders do not.
     for (int index = 0, next = 0; index < 12; index = next) {
 #if defined(REGION_JP)
-        u32 high = core->normalized_name[index] << 8;
-        u32 character = core->normalized_name[index + 1] | high;
+        u32 high = static_cast<u8>(core->normalized_name[index]) << 8;
+        u32 character = static_cast<u8>(core->normalized_name[index + 1]) | high;
         if (character == 0x8151) {
             blank_count++;
             next = index + 2;
@@ -662,7 +662,7 @@ bool NormalizeNameInput(NewGameNameInputCore * core)
             next = length;
         }
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        u32 character = core->normalized_name[index];
+        u32 character = static_cast<u8>(core->normalized_name[index]);
         if (character == '_') {
             blank_count++;
             next = index + 1;
@@ -683,10 +683,10 @@ bool NormalizeNameInput(NewGameNameInputCore * core)
     else {
 #if defined(REGION_JP)
         for (int index = 0; index < length; index += 2) {
-            u32 high = core->normalized_name[index] << 8;
-            u32 character = core->normalized_name[index + 1] | high;
+            u32 high = static_cast<u8>(core->normalized_name[index]) << 8;
+            u32 character = static_cast<u8>(core->normalized_name[index + 1]) | high;
             if (character == 0x8151) {
-                core->normalized_name[index] = 0x81;
+                core->normalized_name[index] = static_cast<char>(0x81);
                 core->normalized_name[index + 1] = 0x40;
             }
         }
@@ -819,7 +819,7 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
             if (core->accept_name_pending) {
                 core->accept_name_pending = 0;
                 core->finished = 1;
-                strcpy(core->name, reinterpret_cast<char const *>(core->normalized_name));
+                strcpy(core->name, core->normalized_name);
             }
             OpenUiWindow(core->ui_state);
             break;
