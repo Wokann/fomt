@@ -85,14 +85,12 @@ struct ResourceSpritePaletteCache {
 
 struct ResourceSpriteTileIterator {
     inline ResourceSpriteTileIterator & operator++();
-    ResourceSpriteTileIterator() {}
     explicit ResourceSpriteTileIterator(RedBlackTreeNode * value) : node(value) {}
     ResourceSpriteTileIterator(ResourceSpriteTileIterator const & other) : node(other.node) {}
     RedBlackTreeNode * node;
 };
 struct ResourceSpritePaletteIterator {
     inline ResourceSpritePaletteIterator & operator++();
-    ResourceSpritePaletteIterator() {}
     explicit ResourceSpritePaletteIterator(RedBlackTreeNode * value) : node(value) {}
     ResourceSpritePaletteIterator(ResourceSpritePaletteIterator const & other) : node(other.node) {}
     RedBlackTreeNode * node;
@@ -131,11 +129,6 @@ struct ResourceSpriteTileConstIterator {
     explicit ResourceSpriteTileConstIterator(RedBlackTreeNode const * value) : node(value) {}
     RedBlackTreeNode const * node;
 };
-inline bool operator==(ResourceSpriteTileConstIterator const & first,
-    ResourceSpriteTileConstIterator const & second)
-{
-    return first.node == second.node;
-}
 inline bool operator!=(ResourceSpriteTileConstIterator const & first,
     ResourceSpriteTileConstIterator const & second)
 {
@@ -145,11 +138,6 @@ struct ResourceSpritePaletteConstIterator {
     explicit ResourceSpritePaletteConstIterator(RedBlackTreeNode const * value) : node(value) {}
     RedBlackTreeNode const * node;
 };
-inline bool operator==(ResourceSpritePaletteConstIterator const & first,
-    ResourceSpritePaletteConstIterator const & second)
-{
-    return first.node == second.node;
-}
 inline bool operator!=(ResourceSpritePaletteConstIterator const & first,
     ResourceSpritePaletteConstIterator const & second)
 {
