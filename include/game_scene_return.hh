@@ -9,8 +9,6 @@ struct GameStateSaveImage;
 
 struct ReturnToGameScene : SceneTransition {
     ReturnToGameScene(GameStateSaveImage * image, GameSceneResumeRequest value);
-    void SetGameCubeLinkResult(MaryGameCubeLinkResult value);
-    void SetHarvestSpriteMinigameResult(bool value);
     virtual SceneOwner CreateScene();
 
     GameStateSaveImage * save;
@@ -22,16 +20,5 @@ struct ReturnToGameScene : SceneTransition {
 
 inline ReturnToGameScene::ReturnToGameScene(GameStateSaveImage * image, GameSceneResumeRequest value)
     : save(image), request(value) {}
-
-inline void ReturnToGameScene::SetGameCubeLinkResult(MaryGameCubeLinkResult value)
-{
-    request.gamecube_link_result = value;
-}
-
-inline void ReturnToGameScene::SetHarvestSpriteMinigameResult(bool value)
-{
-    request.harvest_sprite_minigame_succeeded = value;
-}
-
 
 #endif // GAME_SCENE_RETURN_HH

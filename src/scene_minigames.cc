@@ -202,7 +202,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareScene::Run()
     ui.Run();
     bool succeeded = ui.Succeeded();
     sprite->SetPlayedMinigame(HarvestSprite::TASK_ANIMALS, succeeded);
-    static_cast<ReturnToGameScene *>(continuation.get())->SetHarvestSpriteMinigameResult(succeeded);
+    static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateAnimalCareMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());
 }
@@ -226,7 +226,7 @@ SceneTransitionOwner HarvestSpriteHarvestingScene::Run()
     ui.Run();
     bool succeeded = ui.Succeeded();
     sprite->SetPlayedMinigame(HarvestSprite::TASK_HARVEST, succeeded);
-    static_cast<ReturnToGameScene *>(continuation.get())->SetHarvestSpriteMinigameResult(succeeded);
+    static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateHarvestingMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());
 }
@@ -250,7 +250,7 @@ SceneTransitionOwner HarvestSpriteWateringScene::Run()
     ui.Run();
     bool succeeded = ui.Succeeded();
     sprite->SetPlayedMinigame(HarvestSprite::TASK_WATER, succeeded);
-    static_cast<ReturnToGameScene *>(continuation.get())->SetHarvestSpriteMinigameResult(succeeded);
+    static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateWateringMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());
 }
