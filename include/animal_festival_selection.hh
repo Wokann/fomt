@@ -66,14 +66,14 @@ struct GameStateSaveImage;
 template <typename T, u32 Capacity>
 struct FestivalSelectionRecords {
     FestivalSelectionRecords() : count(0) {}
-    T * Begin() { return reinterpret_cast<T *>(storage); }
-    T * End() { return reinterpret_cast<T *>(&storage[count * sizeof(T) / sizeof(u32)]); }
+    T * Begin() { return storage; }
+    T * End() { return storage + count; }
     ~FestivalSelectionRecords()
     {
         destroy_ptrs(Begin(), End());
     }
     u32 count;
-    u32 storage[Capacity * sizeof(T) / sizeof(u32)];
+    T storage[Capacity];
 };
 
 // Portrait rows are positioned in scroll-space pixels and submitted as OBJ.
