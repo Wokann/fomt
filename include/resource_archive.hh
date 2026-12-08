@@ -40,9 +40,6 @@ struct IndexedResourceSpriteRange
 
 struct IndexedResourceAuxiliaryRange
 {
-    IndexedResourceAuxiliaryRecord * Data() const { return data; }
-    u32 Count() const { return data ? count : 0; }
-
     IndexedResourceAuxiliaryRange(IndexedResourceAuxiliaryRecord * a_data, u16 a_count)
         : data(a_data), count(a_count) {}
 
