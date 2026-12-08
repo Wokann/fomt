@@ -76,8 +76,7 @@ struct FarmMapTilemapStorage {
     {
         first = allocation.Allocate(count);
         last = first;
-        allocation.end = reinterpret_cast<u16 *>(
-            reinterpret_cast<uptr>(first) + count * sizeof(u16));
+        allocation.end = count != 0 ? first + count : first;
     }
     ~FarmMapTilemapStorage()
     {
