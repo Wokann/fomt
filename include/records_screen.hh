@@ -210,23 +210,23 @@ struct OtherRecordsPage : RecordsScreenPage {
 struct RecordsScreenTaskResourcePair
 {
     u8 const *tiles;
-    u8 const *palette;
+    u16 const *palette;
 };
 
 extern u8 const gRecordsMinigameTask00Tiles[];
-extern u8 const gRecordsMinigameTask00Palette[];
+extern u16 const gRecordsMinigameTask00Palette[];
 extern u8 const gRecordsMinigameTask01Tiles[];
-extern u8 const gRecordsMinigameTask01Palette[];
+extern u16 const gRecordsMinigameTask01Palette[];
 extern u8 const gRecordsMinigameTask02Tiles[];
-extern u8 const gRecordsMinigameTask02Palette[];
+extern u16 const gRecordsMinigameTask02Palette[];
 extern u8 const gRecordsMinigameTask03Tiles[];
-extern u8 const gRecordsMinigameTask03Palette[];
+extern u16 const gRecordsMinigameTask03Palette[];
 extern u8 const gRecordsMinigameTask04Tiles[];
-extern u8 const gRecordsMinigameTask04Palette[];
+extern u16 const gRecordsMinigameTask04Palette[];
 extern u8 const gRecordsMinigameTask05Tiles[];
-extern u8 const gRecordsMinigameTask05Palette[];
+extern u16 const gRecordsMinigameTask05Palette[];
 extern u8 const gRecordsMinigameTask06Tiles[];
-extern u8 const gRecordsMinigameTask06Palette[];
+extern u16 const gRecordsMinigameTask06Palette[];
 
 extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[];
 

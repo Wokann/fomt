@@ -18202,16 +18202,17 @@ SceneTransitionOwner RecordsScreenScene::Run()
 
 extern "C" void AppendRecordsScreenGroupSpriteRow(RecordsScreenPage * page, i32 x, i32 y, IndexedResourceGroupResult const * group)
 {
+    IndexedResourceTileUnit const * tiles = group->tiles.GetData();
+    IndexedResourcePaletteBank const * palette = group->palettes.GetData();
     AppendRecordsScreenSpriteRow(page, x, y,
-        reinterpret_cast<u8 const *>(group->tiles.GetData()),
-        reinterpret_cast<u16 const *>(group->palettes.GetData()));
+        tiles ? tiles->bytes : nullptr, palette ? palette->colors : nullptr);
 }
 
 extern "C" void AppendRecordsScreenMinigameSpriteRow(RecordsScreenPage * page, i32 x, i32 y, u32 index, u32 extra)
 {
     RecordsScreenTaskResourcePair const * pair =
         &gRecordsScreenMinigameTaskResources[index];
-    AppendRecordsScreenSpriteRow(page, x, y, pair->tiles, reinterpret_cast<u16 const *>(pair->palette));
+    AppendRecordsScreenSpriteRow(page, x, y, pair->tiles, pair->palette);
 }
 
 

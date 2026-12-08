@@ -347,15 +347,15 @@ struct HorseRaceCore : HardwareContext {
 
 extern "C" {
 extern u8 const gFarmStatusCreatureIcon11Tiles[];
-extern u8 const gFarmStatusCreatureIcon11Palette[];
+extern u16 const gFarmStatusCreatureIcon11Palette[];
 extern u8 const gAnimalFestivalIcon01Tiles[];
-extern u8 const gAnimalFestivalIcon01Palette[];
+extern u16 const gAnimalFestivalIcon01Palette[];
 extern u8 const gUiThreeLayerBackgroundTilemap0[];
 extern u8 const gUiThreeLayerBackgroundTilemap1[];
 extern u8 const gUiThreeLayerBackgroundTilemap2[];
 extern u8 const gUiThreeLayerBackgroundTilemap3[];
 extern u8 const gUiThreeLayerBackgroundTiles[];
-extern u8 const gUiThreeLayerBackgroundPalette[];
+extern u16 const gUiThreeLayerBackgroundPalette[];
 }
 
 extern "C" {

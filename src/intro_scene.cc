@@ -216,7 +216,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
 
 extern "C" {
 extern u8 const gSharedSceneBackgroundTiles[];
-extern u8 const gSharedSceneBackgroundPalette[];
+extern u16 const gSharedSceneBackgroundPalette[];
 extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
 }
 

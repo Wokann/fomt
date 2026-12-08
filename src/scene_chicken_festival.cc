@@ -35,7 +35,7 @@ extern u8 const gUiLayeredSceneAuxMap1[];
 extern u8 const gUiLayeredSceneAuxTiles[];
 extern u8 const gFarmOutdoorBaseTilemapLz[];
 extern u8 const gFarmOutdoorPaletteLz[];
-extern u8 const gChickenFestivalArenaPaletteBank7[];
+extern u16 const gChickenFestivalArenaPaletteBank7[];
 }
 
 asm_unified(

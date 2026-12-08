@@ -203,6 +203,6 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
 extern u8 const gHarvestingMinigameBg2TilemapLz[];
 extern u8 const gHarvestingMinigameBg1TilemapLz[];
 extern u8 const gHarvestingMinigameBgTilesLz[];
-extern u8 const gHarvestingMinigameBgPalettes[];
+extern u16 const gHarvestingMinigameBgPalettes[];
 
 #endif // SCENE_HARVESTING_MINIGAME_HH

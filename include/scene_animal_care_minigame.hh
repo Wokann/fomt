@@ -234,6 +234,6 @@ extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * cor
 extern u8 const gUiResourcePageMap0[];
 extern u8 const gUiResourcePageMap1[];
 extern u8 const gUiResourcePageTiles[];
-extern u8 const gUiResourcePagePalette[];
+extern u16 const gUiResourcePagePalette[];
 
 #endif // SCENE_ANIMAL_CARE_MINIGAME_HH

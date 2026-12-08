@@ -1073,7 +1073,7 @@ extern u8 const gUiSceneBackgroundLayer0Tilemap[];
 extern u8 const gUiSceneBackgroundLayer1Tilemap[];
 extern u8 const gUiSceneBackgroundLayer2Tilemap[];
 extern u8 const gUiSceneBackgroundTiles[];
-extern u8 const gCalendarBackgroundPalette[];
+extern u16 const gCalendarBackgroundPalette[];
 
 void CalendarSceneCore::LoadGraphics()
 {

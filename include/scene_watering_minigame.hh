@@ -267,6 +267,6 @@ extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core);
 extern u8 const gWateringMinigameBg2TilemapLz[];
 extern u8 const gWateringMinigameBg1TilemapLz[];
 extern u8 const gWateringMinigameBgTilesLz[];
-extern u8 const gWateringMinigameBgPalettes[];
+extern u16 const gWateringMinigameBgPalettes[];
 
 #endif // SCENE_WATERING_MINIGAME_HH

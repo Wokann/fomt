@@ -1170,7 +1170,7 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
 }
 
 extern u8 const gIntroStoryBackgroundTiles[];
-extern u8 const gIntroStoryBackgroundPalettes[];
+extern u16 const gIntroStoryBackgroundPalettes[];
 
 void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
 {

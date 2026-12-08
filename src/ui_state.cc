@@ -2338,5 +2338,5 @@ UiTextLayoutPositionTable const gUiTextLayoutPositionTable = {
 
 u32 const * const gUiSharedTiles = gUiSharedTileData;
 u32 const gUiSharedTileByteCount = UI_SHARED_TILE_BYTES;
-u8 const * const gUiSharedPalette = gUiSharedPaletteData;
+u16 const * const gUiSharedPalette = gUiSharedPaletteData;
 u32 const gUiSharedPaletteByteCount = UI_SHARED_PALETTE_BYTES;

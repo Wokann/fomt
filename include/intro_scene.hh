@@ -233,7 +233,7 @@ extern u8 const gIntroSceneStartupBg1Tilemap[];
 extern u8 const gIntroSceneStartupBg2Tilemap[];
 extern u8 const gIntroSceneStartupBg3Tilemap[];
 extern u8 const gIntroSceneStartupTiles[];
-extern u8 const gIntroSceneStartupPaletteBanks[];
+extern u16 const gIntroSceneStartupPaletteBanks[];
 
 extern u8 const * const gIntroSceneStartupBgTilemaps[4];
 extern char const gCppRuntimeError_IntroSceneStartup[];
