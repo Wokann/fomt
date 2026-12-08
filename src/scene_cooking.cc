@@ -8814,7 +8814,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     // Copy OAM attributes while retaining the shared matrix word.
-                    HardwareSpriteOamRecord * output = &buffer->sprites[count];
+                    HardwareSpriteOamSlot * output = &buffer->sprites[count];
                     memcpy(output, &attributes,
                         offsetof(HardwareSpriteOamRecord, affine_coefficient));
                     buffer->sprite_count = count + 1;

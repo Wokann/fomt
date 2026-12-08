@@ -1916,11 +1916,11 @@ static inline int GetIntroScenePixelY(IntroSceneResourceState const & resource)
 static inline void SetIntroSceneSpriteMatrix(HardwareSpriteBufferState * buffer,
     IndexedResourceSpriteMatrix const & matrix)
 {
-    HardwareSpriteOamRecord * sprites = buffer->sprites;
-    sprites[0].affine_coefficient = matrix.pa;
-    sprites[1].affine_coefficient = matrix.pb;
-    sprites[2].affine_coefficient = matrix.pc;
-    sprites[3].affine_coefficient = matrix.pd;
+    HardwareSpriteOamSlot * sprites = buffer->sprites;
+    sprites[0].words.affine_coefficient = matrix.pa;
+    sprites[1].words.affine_coefficient = matrix.pb;
+    sprites[2].words.affine_coefficient = matrix.pc;
+    sprites[3].words.affine_coefficient = matrix.pd;
 }
 
 void RenderIntroSceneFrame(IntroSceneCore * core)

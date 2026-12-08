@@ -45,7 +45,7 @@ void WritePrioritizedHardwareSpriteBuffer(HardwareSpriteBufferState * state)
     u8 * parameter_cursor = buffer + 4;
     u8 * oam = (u8 *)OAM;
     u8 * end = buffer + 4 + state->sprite_count *
-        sizeof(struct HardwareSpriteOamRecord);
+        sizeof(HardwareSpriteOamSlot);
     u32 priority = 0;
     do {
         u8 * entry = buffer + 4;

@@ -857,7 +857,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites))
         {
-            HardwareSpriteOamRecord & destination = buffer->sprites[count];
+            HardwareSpriteOamSlot & destination = buffer->sprites[count];
             memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
             buffer->sprite_count = count + 1;
         }

@@ -183,7 +183,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
                         marker->x, y, 5, 1, 1, ST_OAM_SIZE_0, ST_OAM_SQUARE);
                     u32 sprite_index = buffer->sprite_count;
                     if (sprite_index < 128) {
-                        HardwareSpriteOamRecord & destination = buffer->sprites[sprite_index];
+                        HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
                         memcpy(&destination, &sprite,
                             offsetof(HardwareSpriteOamEntry, affine_coefficient));
                         buffer->sprite_count = sprite_index + 1;
@@ -239,7 +239,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                             ST_OAM_SIZE_1, ST_OAM_SQUARE);
                         u32 sprite_index = buffer->sprite_count;
                         if (sprite_index < 128) {
-                            HardwareSpriteOamRecord & destination = buffer->sprites[sprite_index];
+                            HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
                             memcpy(&destination, &sprite,
                                 offsetof(HardwareSpriteOamEntry, affine_coefficient));
                             buffer->sprite_count = sprite_index + 1;
@@ -276,7 +276,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                             ST_OAM_SIZE_0, ST_OAM_SQUARE);
                         u32 sprite_index = buffer->sprite_count;
                         if (sprite_index < 128) {
-                            HardwareSpriteOamRecord & destination = buffer->sprites[sprite_index];
+                            HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
                             memcpy(&destination, &sprite,
                                 offsetof(HardwareSpriteOamEntry, affine_coefficient));
                             buffer->sprite_count = sprite_index + 1;

@@ -146,7 +146,7 @@ void UpdateNewGameMenuUi(NewGameMenuCore * core)
 static inline void StoreMenuSpriteAttributes(HardwareSpriteBufferState * buffer,
     u32 index, NewGameMenuSpriteAttributes const & attributes)
 {
-    HardwareSpriteOamRecord * destination = &buffer->sprites[index & 0x7F];
+    HardwareSpriteOamSlot * destination = &buffer->sprites[index & 0x7F];
     memcpy(destination, &attributes,
         offsetof(HardwareSpriteOamRecord, affine_coefficient));
 }

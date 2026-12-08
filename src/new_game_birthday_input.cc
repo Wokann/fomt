@@ -32,7 +32,7 @@ static inline void SubmitBirthdaySprite(NewGameBirthdayInputCore * core,
         GetHardwareSpriteBuffer(&core->state);
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
-        HardwareSpriteOamRecord & destination = buffer->sprites[count];
+        HardwareSpriteOamSlot & destination = buffer->sprites[count];
         memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
         buffer->sprite_count = count + 1;
     }
@@ -627,7 +627,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                 GetHardwareSpriteBuffer(&core->state);
             u32 count = buffer->sprite_count;
             if (count < ARRAY_COUNT(buffer->sprites)) {
-                HardwareSpriteOamRecord & destination = buffer->sprites[count];
+                HardwareSpriteOamSlot & destination = buffer->sprites[count];
                 memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                 memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
                     reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
@@ -642,7 +642,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                     GetHardwareSpriteBuffer(&core->state);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
-                    HardwareSpriteOamRecord & destination = buffer->sprites[count];
+                    HardwareSpriteOamSlot & destination = buffer->sprites[count];
                     memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                     memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
                         reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
@@ -655,7 +655,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                     GetHardwareSpriteBuffer(&core->state);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
-                    HardwareSpriteOamRecord & destination = buffer->sprites[count];
+                    HardwareSpriteOamSlot & destination = buffer->sprites[count];
                     memcpy(&destination, &core->cursor_attributes, sizeof(u32));
                     memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
                         reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));

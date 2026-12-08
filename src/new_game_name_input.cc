@@ -285,19 +285,19 @@ void InitializeNameInputCursorSprites(NewGameNameInputCore * core, u32 tile_inde
     FillHardwareDma3(0, &core->sprites[1].attributes,
         sizeof(core->sprites[1].attributes));
 #if defined(REGION_JP)
-    core->sprites[0].attributes.size = ST_OAM_SIZE_1;
-    core->sprites[1].attributes.size = ST_OAM_SIZE_1;
+    core->sprites[0].attributes.bits.size = ST_OAM_SIZE_1;
+    core->sprites[1].attributes.bits.size = ST_OAM_SIZE_1;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->sprites[0].attributes.size = ST_OAM_SIZE_0;
-    core->sprites[1].attributes.size = ST_OAM_SIZE_0;
-    core->sprites[1].attributes.shape = ST_OAM_V_RECTANGLE;
+    core->sprites[0].attributes.bits.size = ST_OAM_SIZE_0;
+    core->sprites[1].attributes.bits.size = ST_OAM_SIZE_0;
+    core->sprites[1].attributes.bits.shape = ST_OAM_V_RECTANGLE;
 #endif
-    core->sprites[0].attributes.object_mode = ST_OAM_OBJ_BLEND;
-    core->sprites[1].attributes.object_mode = ST_OAM_OBJ_BLEND;
-    core->sprites[1].attributes.tile_index =
-        core->sprites[0].attributes.tile_index = tile_index;
-    core->sprites[0].attributes.palette_bank = 4;
-    core->sprites[1].attributes.palette_bank = 4;
+    core->sprites[0].attributes.bits.object_mode = ST_OAM_OBJ_BLEND;
+    core->sprites[1].attributes.bits.object_mode = ST_OAM_OBJ_BLEND;
+    core->sprites[1].attributes.bits.tile_index =
+        core->sprites[0].attributes.bits.tile_index = tile_index;
+    core->sprites[0].attributes.bits.palette_bank = 4;
+    core->sprites[1].attributes.bits.palette_bank = 4;
 
     u8 row = 0;
     for (; row <= 7; ++row) {
@@ -311,12 +311,12 @@ void InitializeNameInputCursorSprites(NewGameNameInputCore * core, u32 tile_inde
         OBJ_VRAM_TILES[tile_index + 7][row] = 0x88888888;
     }
     OBJ_PLTT_BANKS[4][8] = RGB(31, 19, 0);
-    core->sprites[1].attributes.x = 144;
-    core->sprites[1].attributes.y = 8;
-    core->sprites[0].attributes.x = 0;
-    core->sprites[0].attributes.y = 32;
-    core->sprites[1].attributes.priority = 2;
-    core->sprites[0].attributes.priority = 2;
+    core->sprites[1].attributes.bits.x = 144;
+    core->sprites[1].attributes.bits.y = 8;
+    core->sprites[0].attributes.bits.x = 0;
+    core->sprites[0].attributes.bits.y = 32;
+    core->sprites[1].attributes.bits.priority = 2;
+    core->sprites[0].attributes.bits.priority = 2;
 }
 
 void ResetNameInputCore(NewGameNameInputCore * core)
@@ -418,13 +418,13 @@ void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
         HardwareSpriteBufferState * buffer =
             GetHardwareSpriteBuffer(&core->state);
         u32 const & position_and_mode =
-            reinterpret_cast<u32 const &>(core->sprites[0].attributes);
+            core->sprites[0].attributes.words.position_and_mode;
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-            reinterpret_cast<u16 *>(&destination)[2] =
-                reinterpret_cast<u16 const *>(&core->sprites[0].attributes)[2];
+            HardwareSpriteOamSlot & destination = buffer->sprites[count];
+            destination.words.position_and_mode = position_and_mode;
+            destination.words.tile_palette =
+                core->sprites[0].attributes.words.tile_palette;
             buffer->sprite_count = count + 1;
         }
     }
@@ -432,13 +432,13 @@ void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
         HardwareSpriteBufferState * buffer =
             GetHardwareSpriteBuffer(&core->state);
         u32 const & position_and_mode =
-            reinterpret_cast<u32 const &>(core->sprites[1].attributes);
+            core->sprites[1].attributes.words.position_and_mode;
         u32 count = buffer->sprite_count;
         if (count < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-            reinterpret_cast<u16 *>(&destination)[2] =
-                reinterpret_cast<u16 const *>(&core->sprites[1].attributes)[2];
+            HardwareSpriteOamSlot & destination = buffer->sprites[count];
+            destination.words.position_and_mode = position_and_mode;
+            destination.words.tile_palette =
+                core->sprites[1].attributes.words.tile_palette;
             buffer->sprite_count = count + 1;
         }
     }
@@ -447,21 +447,21 @@ void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
 void UpdateNameInputCursorSprites(NewGameNameInputCore * core)
 {
 #if defined(REGION_JP)
-    core->sprites[1].attributes.x = core->sprites[1].column * 16 + 0x90;
+    core->sprites[1].attributes.bits.x = core->sprites[1].column * 16 + 0x90;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->sprites[1].attributes.x = core->sprites[1].column * 8 + 0x90;
+    core->sprites[1].attributes.bits.x = core->sprites[1].column * 8 + 0x90;
 #endif
-    core->sprites[1].attributes.y = 8;
+    core->sprites[1].attributes.bits.y = 8;
 
     if (static_cast<i8>(core->sprites[0].row) < NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE) {
-        core->sprites[0].attributes.x = static_cast<i8>(core->sprites[0].column) * 16;
-        core->sprites[0].attributes.y = static_cast<i8>(core->sprites[0].row) * 16 + 0x20;
+        core->sprites[0].attributes.bits.x = static_cast<i8>(core->sprites[0].column) * 16;
+        core->sprites[0].attributes.bits.y = static_cast<i8>(core->sprites[0].row) * 16 + 0x20;
 #if defined(REGION_JP)
-        core->sprites[0].attributes.size = ST_OAM_SIZE_1;
-        core->sprites[0].attributes.shape = ST_OAM_SQUARE;
+        core->sprites[0].attributes.bits.size = ST_OAM_SIZE_1;
+        core->sprites[0].attributes.bits.shape = ST_OAM_SQUARE;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        core->sprites[0].attributes.size = ST_OAM_SIZE_0;
-        core->sprites[0].attributes.shape = ST_OAM_V_RECTANGLE;
+        core->sprites[0].attributes.bits.size = ST_OAM_SIZE_0;
+        core->sprites[0].attributes.bits.shape = ST_OAM_V_RECTANGLE;
 #endif
     } else {
         u8 group = 0;
@@ -470,10 +470,10 @@ void UpdateNameInputCursorSprites(NewGameNameInputCore * core)
             column -= 5;
             group++;
         }
-        core->sprites[0].attributes.x = group * 80 + 0x18;
-        core->sprites[0].attributes.y = NEW_GAME_NAME_INPUT_BUTTON_ROW * 8;
-        core->sprites[0].attributes.size = ST_OAM_SIZE_2;
-        core->sprites[0].attributes.shape = ST_OAM_H_RECTANGLE;
+        core->sprites[0].attributes.bits.x = group * 80 + 0x18;
+        core->sprites[0].attributes.bits.y = NEW_GAME_NAME_INPUT_BUTTON_ROW * 8;
+        core->sprites[0].attributes.bits.size = ST_OAM_SIZE_2;
+        core->sprites[0].attributes.bits.shape = ST_OAM_H_RECTANGLE;
     }
 }
 

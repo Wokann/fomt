@@ -20,7 +20,7 @@ void WorldSpriteDrawBuffer::WriteSprites(HardwareSpriteBufferState & destination
                 sprite_index * sizeof(sprites[0]) + collected_oam);
             u32 index = destination.sprite_count;
             if (index < ARRAY_COUNT(destination.sprites)) {
-                HardwareSpriteOamRecord * output = &destination.sprites[index];
+                HardwareSpriteOamSlot * output = &destination.sprites[index];
                 memcpy(output, sprite,
                        offsetof(HardwareSpriteOamRecord, affine_coefficient));
                 destination.sprite_count = index + 1;

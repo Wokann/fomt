@@ -37,6 +37,16 @@ struct HardwareSpriteOamRecord {
     u16 affine_coefficient;
 };
 
+// Buffered hardware slots can also be written a word or halfword at a time.
+union HardwareSpriteOamSlot {
+    struct HardwareSpriteOamRecord bits;
+    struct {
+        u32 position_and_mode;
+        u16 tile_palette;
+        u16 affine_coefficient;
+    } words;
+};
+
 // The UI emitter updates attr1 as a halfword, not as the complete attr0/1
 // word. Bits 9..13 select an affine matrix; their upper two bits are the
 // non-affine horizontal/vertical flip flags. This view preserves both forms.
@@ -59,7 +69,7 @@ struct HardwareSpriteBufferState {
     u8 reset_sprite_count;
     u8 matrix_count;
     u8 reset_matrix_count;
-    struct HardwareSpriteOamRecord sprites[128];
+    union HardwareSpriteOamSlot sprites[128];
 #ifdef __cplusplus
     HardwareSpriteBufferState(u8 byte1, u8 byte3);
 #endif

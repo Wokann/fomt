@@ -151,13 +151,13 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
 }
 
 static inline IndexedResourceSpriteMatrix ReadIndexedSpriteMatrix(
-    HardwareSpriteOamRecord const * records)
+    HardwareSpriteOamSlot const * records)
 {
     IndexedResourceSpriteMatrix result;
-    result.pa = records[0].affine_coefficient;
-    result.pb = records[1].affine_coefficient;
-    result.pc = records[2].affine_coefficient;
-    result.pd = records[3].affine_coefficient;
+    result.pa = records[0].words.affine_coefficient;
+    result.pb = records[1].words.affine_coefficient;
+    result.pc = records[2].words.affine_coefficient;
+    result.pd = records[3].words.affine_coefficient;
     return result;
 }
 
@@ -214,7 +214,7 @@ extern "C" void DrawIndexedResourceSprites(
             sprite.affine_index_low = index & 7;
             sprite.horizontal_flip = (index & 8) >> 3;
             sprite.vertical_flip = (index & 16) >> 4;
-            HardwareSpriteOamRecord const * matrix_records =
+            HardwareSpriteOamSlot const * matrix_records =
                 &state->sprites[(index & 31) * 4];
             IndexedResourceSpriteMatrix matrix = ReadIndexedSpriteMatrix(matrix_records);
             TransformIndexedResourceSpritePosition(&x, &y, width, height, &matrix);
@@ -240,7 +240,7 @@ extern "C" void DrawIndexedResourceSprites(
         u32 sprite_index = state->sprite_count;
         if (sprite_index < 128)
         {
-            HardwareSpriteOamRecord * destination = &state->sprites[sprite_index];
+            HardwareSpriteOamSlot * destination = &state->sprites[sprite_index];
             memcpy(destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
             state->sprite_count = sprite_index + 1;
         }

@@ -58,7 +58,7 @@ struct NewGameNameInputSpriteState {
     u8 column;
     u8 row;
     u8 unk_02[2];
-    HardwareSpriteOamRecord attributes;
+    HardwareSpriteOamSlot attributes;
 };
 
 
