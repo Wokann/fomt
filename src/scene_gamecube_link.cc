@@ -149,7 +149,8 @@ void GameCubeLinkUiCore::Run()
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_SUCCESS;
                     save->link_record.SetPartnerSaveId(GetGameCubeLinkReceivedSaveId(data.value));
-                    save->link_record.SetReceivedMilestones(GetGameCubeLinkReceivedMilestones(data.value));
+                    copy_n_ptrs(GetGameCubeLinkReceivedMilestones(data.value),
+                        ARRAY_COUNT(save->link_record.received_milestones), save->link_record.received_milestones);
                     char farm_name[16];
                     DecodeGameCubeLinkReceivedFarmName(data.value, farm_name);
                     save->link_record.partner_farm_name = farm_name;

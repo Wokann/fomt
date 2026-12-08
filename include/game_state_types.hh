@@ -62,10 +62,6 @@ struct GameStateLinkRecord {
     }
 
     void SetPartnerSaveId(u32 id) { last_partner_save_id = id; }
-    void SetReceivedMilestones(u8 const * source)
-    {
-        copy_n_ptrs(source, ARRAY_COUNT(received_milestones), received_milestones);
-    }
 
     u32 local_save_id;
     u32 last_partner_save_id;
