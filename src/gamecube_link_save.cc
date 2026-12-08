@@ -6,9 +6,9 @@
 GameCubeLinkSaveData::GameCubeLinkSaveData(GameStateSaveImage * image)
     : save(image)
 {
-    u8 * outgoing_storage = new u8[GetGameCubeLinkOutgoingSize(this)];
+    void * outgoing_storage = ::operator new[](GetGameCubeLinkOutgoingSize(this));
     outgoing = new (outgoing_storage) GameCubeLinkOutgoingPacket;
-    u8 * incoming_storage = new u8[GetGameCubeLinkIncomingSize(this)];
+    void * incoming_storage = ::operator new[](GetGameCubeLinkIncomingSize(this));
     incoming = new (incoming_storage) GameCubeLinkIncomingPacket;
     for (int i = 0; i < static_cast<int>(ARRAY_COUNT(received_milestones)); ++i) {
         GameStateLinkRecord const & record = save->link_record;
@@ -22,8 +22,10 @@ GameCubeLinkSaveData::GameCubeLinkSaveData(GameStateSaveImage * image)
 
 GameCubeLinkSaveData::~GameCubeLinkSaveData()
 {
-    delete[] reinterpret_cast<u8 *>(outgoing);
-    delete[] reinterpret_cast<u8 *>(incoming);
+    if (outgoing != nullptr)
+        ::operator delete[](outgoing);
+    if (incoming != nullptr)
+        ::operator delete[](incoming);
 }
 
 void PrepareGameCubeLinkOutgoingData(GameCubeLinkSaveData * data)
