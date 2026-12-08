@@ -6,9 +6,10 @@
 #include "ui_text_commands.hh"
 #include "gbaio.h"
 
+#include <string.h>
+
 // The font routines take width and height as the low and high halfwords.
-union TextTileDimensions {
-    u32 packed;
+struct TextTileDimensions {
     u16 axes[2];
 
 private:
@@ -22,6 +23,13 @@ public:
     TextTileDimensions(u16 width, u16 height)
     {
         Set(axes, width, height);
+    }
+
+    u32 Pack() const
+    {
+        u32 packed;
+        memcpy(&packed, axes, sizeof(packed));
+        return packed;
     }
 };
 
@@ -40,7 +48,7 @@ struct NewGameTextTileBuffer {
 
     u32 PackedDimensions() const
     {
-        return TextTileDimensions(Width, Height).packed;
+        return TextTileDimensions(Width, Height).Pack();
     }
 
     void Clear()
@@ -52,7 +60,7 @@ struct NewGameTextTileBuffer {
     void ClearRect(u32 x, u32 y, u32 width, u32 height, u32 color)
     {
         UiTextTileDimensions size(Width, Height);
-        Clear2DGfxBufferRect(reinterpret_cast<u32 const &>(size), tiles,
+        Clear2DGfxBufferRect(size.Pack(), tiles,
             x, y, width, height, color);
     }
 
@@ -73,7 +81,7 @@ struct NewGameTextTileBuffer {
     void DrawCharacter(i32 x, i32 y, i32 character)
     {
         UiTextTileDimensions size(Width, Height);
-        DrawCharacterGlyphTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
+        DrawCharacterGlyphTo2DGfxBuffer(size.Pack(), tiles,
             x, y, character);
     }
 
