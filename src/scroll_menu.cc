@@ -214,13 +214,13 @@ i32 GetScrollMenuPosition(ScrollMenu const * context)
     return context->page->scroll_position;
 }
 
-ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, u32 page_context, u32 rows,
+ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * save, u32 rows,
     char const * text)
     : menu(owner),
       scroll(new ScrollState(rows, GetHardwareCommandList(&owner->state),
           GetHardwareDisplayState(&owner->state),
           reinterpret_cast<u8 *>(BG_SCREEN_ADDR(30)))),
-      context(page_context), scroll_position(0)
+      save_image(save), scroll_position(0)
 {
     title.Clear();
     u32 length = strlen(text);

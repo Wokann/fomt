@@ -30,7 +30,7 @@ extern "C" u8 const gLambIconPalette[];
 
 inline GameStateSaveImage const * FarmStatusAnimalPage::GetSave() const
 {
-    return reinterpret_cast<GameStateSaveImage const *>(context);
+    return save_image;
 }
 
 
@@ -154,7 +154,7 @@ asm_unified(
     "\tldr r1, [sp, #0x1c8]\n"
     "\tmov r2, sl\n"
     "\tmovs r3, #0x40\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r5, [sp, #0x1c4]\n"
     "\tldr r7, .L080600AC @ =0x000005B4\n"
     "\tadds r1, r5, r7\n"
@@ -6537,7 +6537,7 @@ asm_unified(
     "\tldr r0, [sp, #0x114]\n"
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xa8]\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xa8]\n"
     "\tldr r2, .Ljp_08062CE8\n"
     "\tadds r1, r0, r2\n"
@@ -8684,7 +8684,7 @@ u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
     "\tldr r0, [sp, #0x114]\n"
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xa8]\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xa8]\n"
     "\tldr r2, .L08062FA4 @ =0x000005B4\n"
     "\tadds r1, r0, r2\n"
@@ -11590,7 +11590,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xf0]\n"
     "\tmovs r3, #0x35\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xf0]\n"
     "\tldr r2, .Ljp_080646C0 @ =0x000005B4\n"
     "\tadds r1, r0, r2\n"
@@ -15780,7 +15780,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xf4]\n"
     "\tmovs r3, #0x96\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xf4]\n"
     "\tldr r2, .Ljp_phys_080662B8\n"
     "\tadds r1, r0, r2\n"
@@ -20092,7 +20092,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xbc]\n"
     "\tmovs r3, #0x20\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xbc]\n"
     "\tldr r2, .Ljp_phys_08068290\n"
     "\tadds r1, r0, r2\n"
@@ -23538,7 +23538,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xf0]\n"
     "\tmovs r3, #0x35\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xf0]\n"
     "\tldr r2, .L080646C0 @ =0x000005B4\n"
     "\tadds r1, r0, r2\n"
@@ -27749,7 +27749,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xe8]\n"
     "\tmovs r3, #0x96\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xe8]\n"
     "\tldr r2, .L0806657C @ =0x000005B4\n"
     "\tadds r1, r0, r2\n"
@@ -31901,7 +31901,7 @@ asm_unified(
     "\tstr r0, [sp]\n"
     "\tldr r0, [sp, #0xbc]\n"
     "\tmovs r3, #0x20\n"
-    "\tbl __14ScrollMenuPageP10ScrollMenuUiUiPCc\n"
+    "\tbl __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc\n"
     "\tldr r0, [sp, #0xbc]\n"
     "\tldr r2, .L08068400 @ =0x000005B4\n"
     "\tadds r1, r0, r2\n"

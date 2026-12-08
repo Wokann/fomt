@@ -9,6 +9,7 @@
 #include "new_game_ui.hh"
 
 struct ScrollMenu;
+struct GameStateSaveImage;
 
 // Both row formats are selected by their vertical position while scrolling.
 struct ScrollMenuSpriteRow
@@ -92,7 +93,7 @@ struct ScrollMenuTransferRows
 #pragma interface "scroll_menu.hh"
 struct ScrollMenuPage
 {
-    ScrollMenuPage(ScrollMenu * menu, u32 context, u32 rows, char const * title);
+    ScrollMenuPage(ScrollMenu * menu, GameStateSaveImage const * save, u32 rows, char const * title);
     virtual ~ScrollMenuPage();
     virtual u32 Draw();
 
@@ -104,7 +105,7 @@ struct ScrollMenuPage
     ScrollMenu * menu;
     ScrollStateOwner scroll;
     NewGameTextTileBuffer<22> title;
-    u32 context; // Borrowed caller context; the base page only stores the word.
+    GameStateSaveImage const * save_image;
     i16 scroll_position;
     ScrollMenuSpriteRows sprites;
     ScrollMenuTransferRows transfers;

@@ -38,7 +38,7 @@ RecordsScreenCore::RecordsScreenCore(GameStateSaveImage * image)
 
 RecordsScreenPage::RecordsScreenPage(ScrollMenu * menu, GameStateSaveImage * image,
     u32 rows, char const * title)
-    : ScrollMenuPage(menu, reinterpret_cast<u32>(image), rows, title)
+    : ScrollMenuPage(menu, image, rows, title)
 {
 }
 
@@ -18127,8 +18127,7 @@ u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSprite::Task task) const
     u32 experience = 0;
     u32 best = 0;
     for (i32 i = 0; i < 7; ++i) {
-        GameStateSaveImage const * save = reinterpret_cast<GameStateSaveImage const *>(context);
-        HarvestSprite const * sprite = save->npcs.GetHarvestSpriteByIndex(i);
+        HarvestSprite const * sprite = save_image->npcs.GetHarvestSpriteByIndex(i);
         if (sprite != nullptr) {
             u32 current = sprite->GetMinigameExp(task);
             if (experience < current) {
