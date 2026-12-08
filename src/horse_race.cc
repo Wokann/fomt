@@ -1258,8 +1258,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         {
             QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + (row * 3 + core->background_column[2]) * 2,
-                reinterpret_cast<u8 *>(BG_SCREEN_ADDR(25)) +
-                    (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
+                BG_SCREEN_BLOCKS[25 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
         }
     }
     if (core->previous_background_x[1] != (core->background_x[1] & 0xFFF0))
@@ -1274,8 +1273,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
             {
                 QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x180 + (row * 3 + core->background_column[1]) * 2,
-                    reinterpret_cast<u8 *>(BG_SCREEN_ADDR(27)) +
-                        (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
+                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
             }
         }
         else
@@ -1284,8 +1282,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
             {
                 QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x80 + (row * 3 + core->background_column[1]) * 2,
-                    reinterpret_cast<u8 *>(BG_SCREEN_ADDR(27)) +
-                        (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
+                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
             }
         }
     }
@@ -1299,8 +1296,7 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         {
             QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + 0x100 + (row * 3 + core->background_column[0]) * 2,
-                reinterpret_cast<u8 *>(BG_SCREEN_ADDR(29)) +
-                    (row * 64 + (tile_x >> 5) * BG_SCREEN_SIZE + (tile_x & 31) * sizeof(u16)));
+                BG_SCREEN_BLOCKS[29 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
         }
     }
 }
@@ -1372,7 +1368,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
         group.tiles.GetByteCount());
     group = core->track_dust_archive.GetGroupData(1);
     CopyHardwareDma3(group.tiles.GetData(),
-        reinterpret_cast<void *>(OBJ_VRAM0 + 8 * TILE_SIZE_4BPP + core->tiles_5D0.GetTileIndex() * TILE_SIZE_4BPP),
+        OBJ_VRAM_TILES[8 + core->tiles_5D0.GetTileIndex()],
         group.tiles.GetByteCount());
     for (i32 index = 0; index < 32; ++index)
     {
