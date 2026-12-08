@@ -4600,12 +4600,12 @@ asm_unified(
 extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
 {
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     Unpack(gFrisbeeBackgroundTilemap, core->background_tilemap);
-    CopyHardwareDma3(core->background_tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), sizeof(core->background_tilemap));
-    CopyHardwareDma3(core->background_tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), 0xC0);
+    CopyHardwareDma3(core->background_tilemap, BG_SCREEN_BLOCKS[28], sizeof(core->background_tilemap));
+    CopyHardwareDma3(core->background_tilemap, BG_SCREEN_BLOCKS[29], 0xC0);
     Unpack(gFrisbeeOverlayTilemap, core->background_tilemap);
     Unpack(gFrisbeeOverlayTopTilemap, core->background_tilemap);
     Unpack(gBeachBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
@@ -4651,7 +4651,7 @@ void FrisbeeCore::UpdatePowerGauge(i32 power)
         background_tilemap[row][3] = 0x3045;
     }
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state), background_tilemap,
-        reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), sizeof(background_tilemap));
+        BG_SCREEN_BLOCKS[30], sizeof(background_tilemap));
 }
 
 asm_unified(

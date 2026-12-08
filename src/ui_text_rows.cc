@@ -127,11 +127,11 @@ bool UiTextWindowSetupCommand::Run()
     UiTextWindowSetupCommand * command = this;
     u16 tile = ((command->first_tile + 3) & 0x3FF) | (command->background_palette << 12);
     u32 fill = tile | (static_cast<u32>(tile) << 16);
-    FillUiFastWords(fill, reinterpret_cast<void *>(BG_SCREEN_ADDR(command->screen_block)),
+    FillUiFastWords(fill, BG_SCREEN_BLOCKS[command->screen_block],
         160);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(command->screen_block)),
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[command->screen_block],
         16, 0, 14, 3, command->first_tile, command->background_palette);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(command->screen_block)),
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[command->screen_block],
         0, 3, 30, 7, command->first_tile, command->background_palette);
     u32 palette = command->background_palette;
     CpuFastSet(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP / sizeof(u32));

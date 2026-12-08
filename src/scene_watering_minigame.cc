@@ -697,11 +697,11 @@ EC void ResetWateringMinigameTiles(HarvestSpriteWateringCore * core)
 extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core)
 {
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
-    Unpack(gWateringMinigameBg2TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
-    Unpack(gWateringMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
-    Unpack(gWateringMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
+    Unpack(gWateringMinigameBg2TilemapLz, BG_SCREEN_BLOCKS[31]);
+    Unpack(gWateringMinigameBg1TilemapLz, BG_SCREEN_BLOCKS[30]);
+    Unpack(gWateringMinigameBgTilesLz, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gWateringMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);

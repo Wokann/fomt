@@ -204,12 +204,12 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
 #if defined(REGION_JP)
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(3) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(25)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[25], BG_SCREEN_SIZE);
 #endif
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
 
     destination = &GetHardwareDisplayState(state_slot)->control.dispcnt;
     {
@@ -237,15 +237,15 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
     *destination = *display_value;
 
 #if defined(REGION_JP)
-    Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[0]);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(2)));
+    Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[2]);
 #endif
     CopyHardwareDma3(gSharedSceneBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
 #if defined(REGION_JP)
-    Unpack(gSharedSceneBackgroundLayer1Tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
+    Unpack(gSharedSceneBackgroundLayer1Tilemap, BG_SCREEN_BLOCKS[29]);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    Unpack(gSharedSceneBackgroundLayer0Tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(25)));
+    Unpack(gSharedSceneBackgroundLayer0Tilemap, BG_SCREEN_BLOCKS[25]);
 #endif
     volatile u16 * const bg_palette = reinterpret_cast<volatile u16 *>(BG_PLTT);
     bg_palette[0] = black;
@@ -263,7 +263,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
         }
         tile += 2 * CREDITS_TEXT_COLUMNS;
     }
-    CopyHardwareDma3(work.tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), sizeof(work.tilemap));
+    CopyHardwareDma3(work.tilemap, BG_SCREEN_BLOCKS[30], sizeof(work.tilemap));
 }
 
 extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)

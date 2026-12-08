@@ -343,9 +343,9 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x8000 - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
@@ -355,10 +355,10 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
         BGCNT_SCREENBASE(30) | BGCNT_PRIORITY(2) | BGCNT_SIZE(1) | BGCNT_MOSAIC);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
-    FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29)), 0, 0, 32, 3, 0, 0);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 0, 32, 3, 0, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
@@ -414,7 +414,7 @@ void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
         }
         first_tile += 28;
     }
-    CopyHardwareDma3(core->name_tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), sizeof(core->name_tilemap));
+    CopyHardwareDma3(core->name_tilemap, BG_SCREEN_BLOCKS[30], sizeof(core->name_tilemap));
 }
 
 void BuildHorseRacePrizeGlyphs(HorseRaceMedalExchangeCore * core)

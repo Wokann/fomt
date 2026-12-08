@@ -38,6 +38,10 @@ static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT
 #define TOTAL_OBJ_TILE_COUNT 1024
 
 #ifdef __cplusplus
+static u8 (* const BG_CHAR_BLOCKS)[BG_CHAR_SIZE] =
+    reinterpret_cast<u8 (*)[BG_CHAR_SIZE]>(BG_VRAM);
+static u16 (* const BG_SCREEN_BLOCKS)[BG_SCREEN_SIZE / sizeof(u16)] =
+    reinterpret_cast<u16 (*)[BG_SCREEN_SIZE / sizeof(u16)]>(BG_VRAM);
 static u8 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP] =
     reinterpret_cast<u8 (*)[TILE_SIZE_4BPP]>(OBJ_VRAM0);
 #endif

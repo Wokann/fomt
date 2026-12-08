@@ -136,11 +136,11 @@ EC void ResetHarvestingMinigameTiles(HarvestSpriteHarvestingCore * core)
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core)
 {
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
-    Unpack(gHarvestingMinigameBg2TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
-    Unpack(gHarvestingMinigameBg1TilemapLz, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)));
-    Unpack(gHarvestingMinigameBgTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
+    Unpack(gHarvestingMinigameBg2TilemapLz, BG_SCREEN_BLOCKS[31]);
+    Unpack(gHarvestingMinigameBg1TilemapLz, BG_SCREEN_BLOCKS[30]);
+    Unpack(gHarvestingMinigameBgTilesLz, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gHarvestingMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);

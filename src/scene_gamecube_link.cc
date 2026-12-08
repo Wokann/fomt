@@ -29,14 +29,14 @@ void GameCubeLinkUiCore::Run()
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[0], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[1], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[2], BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
-    FillHardwareDma3(~0u, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(2) - 32), 0x8000);
     GetHardwareDisplayState(&this->state)->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
-    FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), 32);
-    FillHardwareDma3(0x03FF03FF, reinterpret_cast<void *>(BG_SCREEN_ADDR(30)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     OpenUiWindow(&ui);
     ui.ShowPortrait(0x38);
     SetUiWindowNameplate(&ui, save->npcs.GetCharacterName(CHARACTER_HARVEST_GODDESS));

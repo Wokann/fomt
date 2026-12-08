@@ -171,7 +171,7 @@ void RenderNewGameMenuLabelTiles(NewGameMenuCore *)
         buffer.DrawString(128, row * 16, labels.left_choice);
         buffer.DrawString(192, row * 16, labels.right_choice);
     }
-    CopyHardwareDma3(buffer.tiles, reinterpret_cast<void *>(BG_CHAR_ADDR(0)),
+    CopyHardwareDma3(buffer.tiles, BG_CHAR_BLOCKS[0],
         sizeof(buffer.tiles));
 }
 

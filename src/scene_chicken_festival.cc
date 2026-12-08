@@ -2715,16 +2715,16 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         SCREEN_ROW_TILES = 32,
         SCREEN_ROWS = 32,
     };
-    u16 * screen = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30));
+    u16 * screen = BG_SCREEN_BLOCKS[30];
     for (i32 row = 0; row < SCREEN_ROWS; ++row) {
         u16 const * source = tilemap + (CROP_ROW + row) * MAP_ROW_TILES + CROP_COLUMN;
         CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
     }
-    Unpack(gFarmOutdoorTilesLz, reinterpret_cast<void *>(BG_CHAR_ADDR(0)));
+    Unpack(gFarmOutdoorTilesLz, BG_CHAR_BLOCKS[0]);
     Unpack(gFarmOutdoorPaletteLz, reinterpret_cast<void *>(BG_PLTT));
-    Unpack(gUiLayeredSceneAuxMap0, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)));
-    Unpack(gUiLayeredSceneAuxMap1, reinterpret_cast<void *>(BG_SCREEN_ADDR(31)));
-    Unpack(gUiLayeredSceneAuxTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(1)));
+    Unpack(gUiLayeredSceneAuxMap0, BG_SCREEN_BLOCKS[29]);
+    Unpack(gUiLayeredSceneAuxMap1, BG_SCREEN_BLOCKS[31]);
+    Unpack(gUiLayeredSceneAuxTiles, BG_CHAR_BLOCKS[1]);
     CopyHardwareDma3(gChickenFestivalArenaPaletteBank7, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);

@@ -214,7 +214,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1, BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(24));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2, BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(31));
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(31)), 0, 0, 30, 20, frame, 0);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 30, 20, frame, 0);
     u32 x, y;
     FillHardwareDma3(~u32(0), sNameInputTilemap, BG_SCREEN_SIZE);
     for (y = 0; y < 20; ++y)

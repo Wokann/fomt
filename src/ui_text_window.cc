@@ -19,9 +19,9 @@ bool UiTextWindowBorderCommand::Run()
 {
     u16 entry = ((first_tile + 3) & 0x3FF) | (palette << 12);
     u32 value = entry | (static_cast<u32>(entry) << 16);
-    FillUiTextWindowTilemap(reinterpret_cast<void *>(BG_SCREEN_ADDR(screen_block)),
+    FillUiTextWindowTilemap(BG_SCREEN_BLOCKS[screen_block],
         value);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(screen_block)),
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[screen_block],
         x, 0, width, height, first_tile, palette);
     UploadUiTextWindowPalette(palette);
     return false;

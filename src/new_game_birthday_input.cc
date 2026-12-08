@@ -429,17 +429,17 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_SCREEN_ADDR(15) + BG_SCREEN_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
-    FillHardwareDma3(0xFFFFFFFF, reinterpret_cast<void *>(BG_SCREEN_ADDR(29)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
+    FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
         BGCNT_SCREENBASE(28) | BGCNT_PRIORITY(3));
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
-    FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_SCREEN_ADDR(28)), BG_SCREEN_SIZE);
+    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29)), 0, 0, 32, 3, 0, 0);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 0, 32, 3, 0, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);

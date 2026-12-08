@@ -1085,11 +1085,11 @@ void CalendarSceneCore::LoadGraphics()
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][1], 0);
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_CHAR_ADDR(1) + BG_CHAR_SIZE - TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-    u16 * const layer_0_tilemap = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(28));
+    u16 * const layer_0_tilemap = BG_SCREEN_BLOCKS[28];
     FillHardwareDma3(~0u, layer_0_tilemap, BG_SCREEN_SIZE);
-    u16 * const layer_1_tilemap = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(29));
+    u16 * const layer_1_tilemap = BG_SCREEN_BLOCKS[29];
     FillHardwareDma3(~0u, layer_1_tilemap, BG_SCREEN_SIZE);
-    u16 * const layer_2_tilemap = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30));
+    u16 * const layer_2_tilemap = BG_SCREEN_BLOCKS[30];
     FillHardwareDma3(~0u, layer_2_tilemap, BG_SCREEN_SIZE);
     Unpack(gUiSceneBackgroundLayer0Tilemap, layer_0_tilemap);
     Unpack(gUiSceneBackgroundLayer1Tilemap, layer_1_tilemap);

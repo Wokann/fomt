@@ -118,7 +118,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
                 WriteHardwareDisplayRegister(display, gWorldMapViewportHorizontalScrollRegisters[layer], camera_x % 8);
                 WriteHardwareDisplayRegister(display, gWorldMapViewportVerticalScrollRegisters[layer], camera_y % 8);
                 viewport_command.layers[layer].source = tiles + source_index;
-                viewport_command.layers[layer].destination = reinterpret_cast<u16 *>(BG_SCREEN_ADDR(screen_block));
+                viewport_command.layers[layer].destination = BG_SCREEN_BLOCKS[screen_block];
             } else {
                 viewport_command.layers[layer].source = nullptr;
             }
