@@ -168,8 +168,8 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
             // Keep the loop count address separate from the initial check in agbcp.
             u32 const & count = (&task_markers.count)[(index % 2u) / 2u];
             i16 const & position = scroll_position;
-            uptr const first_row = reinterpret_cast<uptr>(task_markers.Begin()) - reinterpret_cast<uptr>(this);
-            uptr const row_offset = index * sizeof(ScrollMenuSpriteRow) + first_row;
+            size_t const row_offset = index * sizeof(ScrollMenuSpriteRow)
+                + offsetof(FarmStatusHarvestSpritesPage, task_markers.storage);
             ScrollMenuSpriteRow const * marker = reinterpret_cast<ScrollMenuSpriteRow const *>(
                 row_offset + reinterpret_cast<uptr>(this));
             do {
@@ -222,9 +222,8 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                 // Keep the loop count address separate from the initial check in agbcp.
                 u32 const & count = (&income_markers.count)[(index % 2u) / 2u];
                 i16 const & scroll = scroll_position;
-                uptr const first_row = reinterpret_cast<uptr>(income_markers.Begin())
-                    - reinterpret_cast<uptr>(this);
-                uptr const row_offset = index * sizeof(FarmStatusEarningsMarkerRow) + first_row;
+                size_t const row_offset = index * sizeof(FarmStatusEarningsMarkerRow)
+                    + offsetof(FarmStatusEarningsPage, income_markers.storage);
                 FarmStatusEarningsMarkerRow const * row = reinterpret_cast<FarmStatusEarningsMarkerRow const *>(
                     row_offset + reinterpret_cast<uptr>(this));
                 do {
@@ -259,9 +258,8 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
             if (index < initial_count) {
                 u32 const & count = (&expense_markers.count)[(index % 2u) / 2u];
                 i16 const & scroll = scroll_position;
-                uptr const first_row = reinterpret_cast<uptr>(expense_markers.storage)
-                    - reinterpret_cast<uptr>(this);
-                uptr const row_offset = index * sizeof(FarmStatusEarningsMarkerRow) + first_row;
+                size_t const row_offset = index * sizeof(FarmStatusEarningsMarkerRow)
+                    + offsetof(FarmStatusEarningsPage, expense_markers.storage);
                 FarmStatusEarningsMarkerRow const * row = reinterpret_cast<FarmStatusEarningsMarkerRow const *>(
                     row_offset + reinterpret_cast<uptr>(this));
                 do {
