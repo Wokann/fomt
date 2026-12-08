@@ -571,7 +571,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         if (count < ARRAY_COUNT(buffer->sprites))
         {
             HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            CopyHardwareSpriteOamAttributes(destination, attributes);
+            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
             buffer->sprite_count = count + 1;
         }
     }

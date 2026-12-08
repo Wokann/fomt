@@ -31,12 +31,12 @@ HardwareSpriteBufferState::HardwareSpriteBufferState(u8 byte1, u8 byte3)
 
 void WriteHardwareSpriteBuffer(HardwareSpriteBufferState * object)
 {
-    CopyHardwareDma3((u8 *)object + 4, (void *)OAM, OAM_SIZE);
+    CopyHardwareDma3(object->sprites, (void *)OAM, OAM_SIZE);
 }
 
 void WriteHardwareSpriteBufferWithBios(HardwareSpriteBufferState * object)
 {
-    CpuFastSet((u8 *)object + 4, (void *)OAM, OAM_SIZE / sizeof(u32));
+    CpuFastSet(object->sprites, (void *)OAM, OAM_SIZE / sizeof(u32));
 }
 
 void WritePrioritizedHardwareSpriteBuffer(HardwareSpriteBufferState * state)
@@ -44,7 +44,7 @@ void WritePrioritizedHardwareSpriteBuffer(HardwareSpriteBufferState * state)
     u8 * buffer = reinterpret_cast<u8 *>(state);
     u8 * parameter_cursor = buffer + 4;
     u8 * oam = (u8 *)OAM;
-    u8 * end = buffer + 4 + ((struct HardwareSpriteBufferState *)buffer)->sprite_count *
+    u8 * end = buffer + 4 + state->sprite_count *
         sizeof(struct HardwareSpriteOamRecord);
     u32 priority = 0;
     do {
@@ -102,7 +102,7 @@ void WriteAndResetHardwareSpriteBuffer(HardwareSpriteBufferState * object)
 
 void WriteAndResetHardwareSpriteBufferWithBios(HardwareSpriteBufferState * object)
 {
-    CpuFastSet((u8 *)object + 4, (void *)OAM, OAM_SIZE / sizeof(u32));
+    CpuFastSet(object->sprites, (void *)OAM, OAM_SIZE / sizeof(u32));
     ResetHardwareSpriteBuffer(object);
 }
 

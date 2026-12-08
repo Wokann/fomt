@@ -16,6 +16,7 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 #include <stdlib.h>
+#include <string.h>
 #include "obj_palette_collection.hh"
 #include "new_game_name_input.hh"
 
@@ -1179,7 +1180,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         if (count < ARRAY_COUNT(buffer->sprites))
         {
             HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            CopyHardwareSpriteOamAttributes(destination, attributes);
+            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
             buffer->sprite_count = count + 1;
         }
         --core->glyph_count;
@@ -1671,7 +1672,7 @@ extern "C" void DrawHorseRaceContestantSprites(HorseRaceCore * core,
         if (count < ARRAY_COUNT(buffer->sprites))
         {
             HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            CopyHardwareSpriteOamAttributes(destination, attributes);
+            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
             buffer->sprite_count = count + 1;
         }
     }

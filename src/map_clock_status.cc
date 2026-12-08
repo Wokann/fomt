@@ -93,7 +93,7 @@ static inline void SubmitHudSprite(HardwareSpriteBufferState * buffer,
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamRecord & destination = buffer->sprites[count];
-        CopyHardwareSpriteOamAttributes(destination, sprite);
+        memcpy(&destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
         buffer->sprite_count = count + 1;
     }
 }
