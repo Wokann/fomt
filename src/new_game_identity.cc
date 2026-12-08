@@ -44,13 +44,6 @@ NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
     fields[NEW_GAME_IDENTITY_DOG_NAME] = dog_name;
 }
 
-static inline void QueueIdentityBlend(HardwareContext * core, HardwareBlendOwner const & owner)
-{
-    HardwareLinkedList * list =
-        GetHardwareCommandList(&core->state);
-    list->Append(owner.object);
-}
-
 NewGameIdentityCore::~NewGameIdentityCore()
 {
 }
@@ -69,7 +62,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 1);
-    QueueIdentityBlend(core, owner);
+    GetHardwareCommandList(&core->state)->Append(owner.object);
 
     i16 phase = 0;
     bool finished = false;
@@ -91,7 +84,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
             break;
         case 2:
             EndHardwareBlend(&owner.object->blend, 0x889, 1, 1);
-            QueueIdentityBlend(core, owner);
+            GetHardwareCommandList(&core->state)->Append(owner.object);
             phase = 3;
             break;
         case 3:
