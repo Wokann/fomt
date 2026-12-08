@@ -218,27 +218,11 @@ inline void EntitySpriteController::SetAnimation(u32 index)
     this->sprite.SetAnimation(index);
 }
 
-inline void EntitySpriteController::SetEffectOffsetKind(u32 value)
-{
-    this->effect_offset_kind = value;
-}
-
-inline void EntitySpriteController::StartEffect(u32 index, bool persistent)
-{
-    this->effect.SetAnimation(index);
-    this->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
-}
-
 static inline void StartEntitySpriteEffect(EntitySpriteController * controller,
     u32 index, EntitySpriteEffectMode mode)
 {
     controller->effect.SetAnimation(index);
     controller->effect_mode = mode;
-}
-
-inline void EntitySpriteController::StopEffect()
-{
-    this->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
 }
 
 #include "entity_actor_lifetimes.hh"

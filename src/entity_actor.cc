@@ -192,7 +192,8 @@ EC void StartActorSpriteEffect(AActorEntity & self, u32 effect, bool persistent)
     if (self.unk_10.Get() != nullptr)
     {
         EntitySpriteController * sprite = static_cast<EntitySpriteController *>(self.unk_10.Get());
-        sprite->StartEffect(effect, persistent);
+        sprite->effect.SetAnimation(effect);
+        sprite->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
     }
 }
 
@@ -200,7 +201,7 @@ EC void StopActorSpriteEffect(AActorEntity & self)
 {
     if (self.unk_10.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->StopEffect();
+        static_cast<EntitySpriteController *>(self.unk_10.Get())->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
     }
 }
 
@@ -216,7 +217,7 @@ EC void func_080323F0(AActorEntity & self, u32 value)
 {
     if (self.unk_10.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->SetEffectOffsetKind(value);
+        static_cast<EntitySpriteController *>(self.unk_10.Get())->effect_offset_kind = value;
     }
 }
 
@@ -299,7 +300,7 @@ void EntitySpriteController::Update()
     u32 mode = effect_mode;
     if (mode != ENTITY_SPRITE_EFFECT_NONE) {
         if (effect.UpdateAnimation().flags.wrapped && mode != ENTITY_SPRITE_EFFECT_PERSISTENT)
-            StopEffect();
+            effect_mode = ENTITY_SPRITE_EFFECT_NONE;
     }
 }
 
@@ -453,4 +454,20 @@ void EntitySpriteController::SetUnknown89(u32 value)
 void EntitySpriteController::SetAuxRenderProfile(u32 profile)
 {
     this->aux_render_profile = profile;
+}
+
+void EntitySpriteController::StopEffect()
+{
+    this->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
+}
+
+void EntitySpriteController::StartEffect(u32 index, bool persistent)
+{
+    this->effect.SetAnimation(index);
+    this->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
+}
+
+void EntitySpriteController::SetEffectOffsetKind(u32 value)
+{
+    this->effect_offset_kind = value;
 }
