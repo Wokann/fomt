@@ -5,7 +5,7 @@ static inline IndexedResourceGroupResult LoadUiPortraitGroup(u32 index)
 {
     IndexedResourceArchive archive(gPortraitIndexedResourceArchive);
     IndexedResourceProvider const * provider = &archive;
-    return provider->GetGroupData(provider->Resolve(index)[0].group_index);
+    return ResolveIndexedResourceGroup(provider, index);
 }
 
 UiPortraitGroupOwner::UiPortraitGroupOwner()

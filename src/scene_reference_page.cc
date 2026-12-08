@@ -35,11 +35,6 @@ u32 const gReferencePageInitialEntryIds[] = {
 extern template u32 * std::__lower_bound(
     u32 *, u32 *, u32 const &, std::less<u32>, ptrdiff_t *);
 
-static inline IndexedResourceGroupResult ReferenceSpriteGroup(IndexedResourceHandle const & handle)
-{
-    return handle.resource->GetGroupData(handle.resolved_resource[handle.current_entry_index].group_index);
-}
-
 ReferencePageSceneCore::ReferencePageSceneCore(GameStateSaveImage * image, i32 page)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), music(1),
       title(), arrow_archive(gUiNavigationArrowArchive), cursor_archive(gUiHandCursorArchive),
@@ -813,7 +808,7 @@ void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, c
 void InitializeReferencePageSprites(ReferencePageSceneCore * core)
 {
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
-    group = ReferenceSpriteGroup(core->up_arrow.handle);
+    group = core->up_arrow.handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
         OBJ_PLTT_BANKS[core->arrow_palette.GetIndex()],
         group.palettes.GetByteCount());
@@ -868,7 +863,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
     if (core->scroll_y_fixed > 0)
     {
         UpdateIndexedResourceHandle(&core->up_arrow.handle);
-        group = ReferenceSpriteGroup(core->up_arrow.handle);
+        group = core->up_arrow.handle.GetGroupData();
         parameters = core->up_arrow.parameters;
         parameters.x = 232;
         parameters.y = 26;
@@ -884,7 +879,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
     if (core->scroll_y_fixed < core->maximum_scroll_fixed)
     {
         UpdateIndexedResourceHandle(&core->down_arrow.handle);
-        group = ReferenceSpriteGroup(core->down_arrow.handle);
+        group = core->down_arrow.handle.GetGroupData();
         parameters = core->down_arrow.parameters;
         parameters.x = 232;
         parameters.y = 152;
@@ -900,7 +895,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
     if (core->cursor.unk_30)
     {
         UpdateIndexedResourceHandle(&core->cursor.handle);
-        group = ReferenceSpriteGroup(core->cursor.handle);
+        group = core->cursor.handle.GetGroupData();
         parameters = core->cursor.parameters;
         parameters.x = core->cursor_x;
         parameters.y = core->cursor_y;

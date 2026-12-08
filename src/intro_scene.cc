@@ -1903,12 +1903,6 @@ static inline u32 GetIntroScenePaletteIndex(IntroSceneHardwarePoolHandle & state
     return GetObjPaletteBank(&state, state.handle);
 }
 
-static inline IndexedResourceGroupResult LoadIntroSceneResourceGroup(IndexedResourceHandle const & handle)
-{
-    return handle.resource->GetGroupData(
-        handle.resolved_resource[handle.current_entry_index].group_index);
-}
-
 static inline int GetIntroScenePixelX(IntroSceneResourceState const & resource)
 {
     return resource.x >> 16;
@@ -1942,7 +1936,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
 
     if (core->unk_6C6D != 0)
     {
-        group = LoadIntroSceneResourceGroup(core->resources[12].handle);
+        group = core->resources[12].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[12]);
         parameters.y = GetIntroScenePixelY(core->resources[12]);
         parameters.priority = 0;
@@ -1953,7 +1947,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
         core->resources[10].flags.raw = UpdateIndexedResourceHandle(&core->resources[10].handle).value;
-        group = LoadIntroSceneResourceGroup(core->resources[10].handle);
+        group = core->resources[10].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[10]);
         parameters.y = GetIntroScenePixelY(core->resources[10]);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF0);
@@ -1964,7 +1958,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         if (core->unk_6C6D == 2)
         {
             core->resources[11].flags.raw = UpdateIndexedResourceHandle(&core->resources[11].handle).value;
-            group = LoadIntroSceneResourceGroup(core->resources[11].handle);
+            group = core->resources[11].handle.GetGroupData();
             parameters.x = GetIntroScenePixelX(core->resources[11]);
             parameters.y = GetIntroScenePixelY(core->resources[11]);
             parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF8);
@@ -1974,7 +1968,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         }
 
         UpdateIndexedResourceHandle(&core->resources[13].handle);
-        group = LoadIntroSceneResourceGroup(core->resources[13].handle);
+        group = core->resources[13].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[13]);
         parameters.y = GetIntroScenePixelY(core->resources[13]);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6D18);
@@ -1983,7 +1977,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 
-    group = LoadIntroSceneResourceGroup(core->resources[8].handle);
+    group = core->resources[8].handle.GetGroupData();
     parameters.x = GetIntroScenePixelX(core->resources[8]);
     parameters.y = GetIntroScenePixelY(core->resources[8]);
     parameters.priority = 0;
@@ -1997,7 +1991,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     {
         SetIntroSceneSpriteMatrix(GetHardwareSpriteBuffer(&core->state),
             core->sprite_matrix);
-        group = LoadIntroSceneResourceGroup(core->resources[9].handle);
+        group = core->resources[9].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[9]);
         parameters.y = GetIntroScenePixelY(core->resources[9]);
         parameters.priority = 0;
@@ -2015,7 +2009,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
 #endif
     }
 
-    group = LoadIntroSceneResourceGroup(core->resources[0].handle);
+    group = core->resources[0].handle.GetGroupData();
     parameters.x = (GetIntroScenePixelX(core->resources[0]));
     parameters.y = GetIntroScenePixelY(core->resources[0]);
     parameters.priority = 0;
@@ -2033,7 +2027,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 1);
 
-    group = LoadIntroSceneResourceGroup(core->resources[1].handle);
+    group = core->resources[1].handle.GetGroupData();
     parameters.x = (GetIntroScenePixelX(core->resources[1]));
     parameters.y = GetIntroScenePixelY(core->resources[1]);
     parameters.priority = 0;
@@ -2053,7 +2047,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     if (core->unk_6C6C != 0)
     {
 
-        group = LoadIntroSceneResourceGroup(core->resources[5].handle);
+        group = core->resources[5].handle.GetGroupData();
         parameters.x = (GetIntroScenePixelX(core->resources[5]));
         parameters.y = GetIntroScenePixelY(core->resources[5]);
         parameters.priority = 0;
@@ -2079,7 +2073,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
             SubmitIntroSceneSprite(core, parameters.x, 148, 0);
     }
 
-    group = LoadIntroSceneResourceGroup(core->resources[2].handle);
+    group = core->resources[2].handle.GetGroupData();
     parameters.x = (GetIntroScenePixelX(core->resources[2])) - core->unk_6D30;
     parameters.y = GetIntroScenePixelY(core->resources[2]);
     parameters.priority = 0;
@@ -2096,7 +2090,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
 
-    group = LoadIntroSceneResourceGroup(core->resources[3].handle);
+    group = core->resources[3].handle.GetGroupData();
     parameters.x = (GetIntroScenePixelX(core->resources[3]));
     parameters.y = GetIntroScenePixelY(core->resources[3]);
     parameters.priority = 0;
@@ -2113,7 +2107,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
 
-    group = LoadIntroSceneResourceGroup(core->resources[4].handle);
+    group = core->resources[4].handle.GetGroupData();
     parameters.x = (GetIntroScenePixelX(core->resources[4]));
     parameters.y = GetIntroScenePixelY(core->resources[4]);
     parameters.priority = 0;
@@ -2152,7 +2146,7 @@ void SubmitIntroSceneSprite(IntroSceneCore * core, int x, int y, int type)
 
     IndexedResourceGroupResult & group = parameters.group;
     IndexedResourceHandle const & handle = core->resources[7].handle;
-    group = LoadIntroSceneResourceGroup(handle);
+    group = handle.GetGroupData();
     parameters.x = x;
     parameters.y = y;
     parameters.priority = 0;
