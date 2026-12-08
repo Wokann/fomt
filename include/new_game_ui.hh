@@ -68,14 +68,14 @@ struct NewGameTextTileBuffer {
     {
         UiTextTileDimensions size(Width, Height);
         DrawStringTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
-            x, y, reinterpret_cast<u8 const *>(text));
+            x, y, text);
     }
 
     void DrawStringExt(i32 x, i32 y, char const * text, i32 background, i32 foreground)
     {
         UiTextTileDimensions size(Width, Height);
         DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
-            x, y, reinterpret_cast<u8 const *>(text), background, foreground);
+            x, y, text, background, foreground);
     }
 
     void DrawCharacter(i32 x, i32 y, i32 character)

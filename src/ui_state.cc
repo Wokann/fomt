@@ -64,7 +64,7 @@ static inline void DrawUiNameplateBuffer(UiTextTileBuffer4x2 * buffer, char cons
 {
     UiTextTileDimensions size(4, 2);
     DrawStringTo2DGfxBuffer(size.Pack(), buffer->tiles,
-        0, 0, reinterpret_cast<u8 const *>(text));
+        0, 0, text);
 }
 
 // These inline bodies must be visible to UiStatePayload. The original

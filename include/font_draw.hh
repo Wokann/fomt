@@ -56,9 +56,9 @@ void Copy2DGfxBuffer(u32 size, void *destination, void const *source);
 void Fill2DGfxTilemapRect(u16 *destination, u32 first_tile, u32 width,
     u32 height, u32 palette, u32 row_stride);
 void DrawStringTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
-    u8 const *string);
+    char const *string);
 void DrawStringTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
-    u8 const *string, i32 background, i32 foreground);
+    char const *string, i32 background, i32 foreground);
 
 EXTERN_C_END
 

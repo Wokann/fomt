@@ -30,7 +30,7 @@ struct YodelRanchNameTiles {
     {
         UiTextTileDimensions size(12, 2);
         DrawStringTo2DGfxBufferExt(size.Pack(), tiles,
-            0, 0, reinterpret_cast<u8 const *>(text), 0, 1);
+            0, 0, text, 0, 1);
     }
     u32 unk_00;
     u32 tiles[12 * 2 * 8];

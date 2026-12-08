@@ -200,12 +200,12 @@ void Clear2DGfxBufferRect(u32 size, void *buffer, u32 x, u32 y, u32 rect_width,
 // Draws a terminated Shift-JIS byte stream. A double-width character is
 // accumulated from two input bytes when the first byte produces no glyph.
 void DrawStringTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
-    u8 const *string)
+    char const *string)
 {
-    u8 const *current = string;
+    char const *current = string;
     i32 maximum_x = (size << 16) >> 13;
     i32 character = 0;
-    u8 byte = *current;
+    u8 byte = static_cast<u8>(*current);
 
     while (byte != 0 && (u32)x < (u32)maximum_x) {
         u32 glyph_width;
@@ -229,7 +229,7 @@ void DrawStringTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
         }
 
         current++;
-        byte = *current;
+        byte = static_cast<u8>(*current);
         character <<= 8;
     }
 }
@@ -237,12 +237,12 @@ void DrawStringTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
 // Equivalent string walker for the extended glyph compositor. The two extra
 // values are forwarded unchanged to every resolved character.
 void DrawStringTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
-    u8 const *string, i32 background, i32 foreground)
+    char const *string, i32 background, i32 foreground)
 {
-    u8 const *current = string;
+    char const *current = string;
     i32 maximum_x = (size << 16) >> 13;
     i32 character = 0;
-    u8 byte = *current;
+    u8 byte = static_cast<u8>(*current);
 
     while (byte != 0 && (u32)x < (u32)maximum_x) {
         u32 glyph_width;
@@ -266,7 +266,7 @@ void DrawStringTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
         }
 
         current++;
-        byte = *current;
+        byte = static_cast<u8>(*current);
         character <<= 8;
     }
 }
