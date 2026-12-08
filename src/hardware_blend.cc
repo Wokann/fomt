@@ -79,13 +79,11 @@ bool HardwareBlendController::Update()
                 effect = BLDCNT_EFFECT_LIGHTEN;
 
             HardwareDisplayState * display = state->display;
-            // The optional shadow has the same register offsets as MMIO.
             volatile u16 * control;
             if (display != 0)
             {
-                control = reinterpret_cast<volatile u16 *>(display);
-                control = reinterpret_cast<volatile u16 *>(reinterpret_cast<volatile u8 *>(control)
-                    + offsetof(HardwareDisplayState, blend_control));
+                u16 & shadow_control = display->blend_control;
+                control = &shadow_control;
             }
             else
                 control = &REG_BLDCNT;
@@ -94,9 +92,8 @@ bool HardwareBlendController::Update()
             volatile u16 * brightness;
             if (display != 0)
             {
-                brightness = reinterpret_cast<volatile u16 *>(display);
-                brightness = reinterpret_cast<volatile u16 *>(reinterpret_cast<volatile u8 *>(brightness)
-                    + offsetof(HardwareDisplayState, blend_brightness));
+                u16 & shadow_brightness = display->blend_brightness;
+                brightness = &shadow_brightness;
             }
             else
                 brightness = &REG_BLDY;
@@ -111,9 +108,8 @@ bool HardwareBlendController::Update()
             volatile u16 * mosaic;
             if (state->display != 0)
             {
-                mosaic = reinterpret_cast<volatile u16 *>(state->display);
-                mosaic = reinterpret_cast<volatile u16 *>(reinterpret_cast<volatile u8 *>(mosaic)
-                    + offsetof(HardwareDisplayState, mosaic));
+                u16 & shadow_mosaic = state->display->mosaic;
+                mosaic = &shadow_mosaic;
             }
             else
                 mosaic = &REG_MOSAIC;
