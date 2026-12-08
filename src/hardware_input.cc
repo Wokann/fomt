@@ -84,13 +84,14 @@ u32 UpdateHardwareKeyRepeat(struct HardwareInputState * input)
     u16 delay = input->repeat_delay;
     u32 repeated = 0;
     u32 mask = L_BUTTON;
-    uptr frame_address = reinterpret_cast<uptr>(&input->held_frames[ARRAY_COUNT(input->held_frames) - 1]);
+    i16 * const frames = input->held_frames;
+    i32 frame_index = ARRAY_COUNT(input->held_frames) - 1;
 
     do {
         if (held & mask) {
             i32 frame_count;
             if (!(pressed & mask)) {
-                frame_count = *reinterpret_cast<i16 *>(frame_address);
+                frame_count = frames[frame_index];
                 if (frame_count != delay) {
                     frame_count++;
                 } else {
@@ -101,9 +102,9 @@ u32 UpdateHardwareKeyRepeat(struct HardwareInputState * input)
                 repeated |= mask;
                 frame_count = 0;
             }
-            *reinterpret_cast<i16 *>(frame_address) = frame_count;
+            frames[frame_index] = frame_count;
         }
-        frame_address -= sizeof(i16);
+        --frame_index;
         mask >>= 1;
     } while (mask != 0);
 
