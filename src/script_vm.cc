@@ -7,6 +7,13 @@ extern template JumpTableEnt const * std::__lower_bound(
     JumpTableEnt const *, JumpTableEnt const *, int const &,
     ScriptJumpTableSearchCompare, ptrdiff_t *);
 
+// An offset in the JUMP directory leads to this header and its case entries.
+struct ScriptJumpTableBlock {
+    u32 count;
+    u32 default_target;
+    JumpTableEnt entries[0];
+};
+
 AScriptEngine::AScriptEngine()
     : unk_00(0)
 {
@@ -559,11 +566,10 @@ int AScriptEngine::NextInstruction()
 
         case 0x24:
         {
-            // TODO: clean this up
-
-            u32 const * jt = reinterpret_cast<u32 const *>(jump_table + reinterpret_cast<u32 const *>(jump_table)[Operand32(pc)]);
-            JumpTableEnt const * beg = reinterpret_cast<JumpTableEnt const *>(jt + 2);
-            JumpTableEnt const * end = reinterpret_cast<JumpTableEnt const *>(jt + 2) + jt[0];
+            ScriptJumpTableBlock const * table = reinterpret_cast<ScriptJumpTableBlock const *>(
+                jump_table + reinterpret_cast<u32 const *>(jump_table)[Operand32(pc)]);
+            JumpTableEnt const * beg = table->entries;
+            JumpTableEnt const * end = table->entries + table->count;
 
             int value = stack.Top();
             stack.Pop();
@@ -577,9 +583,9 @@ int AScriptEngine::NextInstruction()
             }
 
             // note: this means there can't be a case at offset 0
-            if ((i32)(jt[1]) > 0)
+            if (static_cast<i32>(table->default_target) > 0)
             {
-                pc = jt[1];
+                pc = table->default_target;
                 return 0;
             }
 
