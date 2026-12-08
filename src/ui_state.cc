@@ -188,7 +188,7 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
       palette(resources.Get()), background_state(shared.Get(2)),
       commands(), records(), records_command(records), output(&palette, shared),
       text(), output_command(&output),
-      tile_copy(reinterpret_cast<u32 const *>(gUiSharedTiles),
+      tile_copy(gUiSharedTiles,
           &reinterpret_cast<u32 (*)[BG_CHAR_SIZE / TILE_SIZE_4BPP][TILE_SIZE_4BPP / sizeof(u32)]>(BG_VRAM)[character_block][first_tile][0],
           gUiSharedTileByteCount / TILE_SIZE_4BPP, mode == 1),
       window(screen_block, first_tile, background_palette,
@@ -2337,7 +2337,7 @@ UiTextLayoutPositionTable const gUiTextLayoutPositionTable = {
     },
 };
 
-u8 const * const gUiSharedTiles = gUiSharedTileData;
+u32 const * const gUiSharedTiles = gUiSharedTileData;
 u32 const gUiSharedTileByteCount = UI_SHARED_TILE_BYTES;
 u8 const * const gUiSharedPalette = gUiSharedPaletteData;
 u32 const gUiSharedPaletteByteCount = UI_SHARED_PALETTE_BYTES;

@@ -219,9 +219,9 @@ extern UiTextLayoutPositionTable const gUiTextLayoutPositionTable;
 
 // These adjacent objects are loaded independently by the native UI callers.
 // Keep their physical order in ui_state.cc; each has its own real relocation.
-extern u8 const gUiSharedTileData[];
+extern u32 const gUiSharedTileData[];
 extern u8 const gUiSharedPaletteData[];
-extern u8 const * const gUiSharedTiles;
+extern u32 const * const gUiSharedTiles;
 extern u32 const gUiSharedTileByteCount;
 extern u8 const * const gUiSharedPalette;
 extern u32 const gUiSharedPaletteByteCount;
