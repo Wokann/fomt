@@ -66,7 +66,7 @@ static inline void InstallHardwareContextNativeVTable(HardwareContext * owner,
 #endif
 
 #ifdef __cplusplus
-#pragma interface "hardware_context_commands.hh"
+#pragma interface "hardware_context_commands.cc"
 #endif
 
 struct HardwareDisplayCommand
@@ -81,7 +81,7 @@ struct HardwareDisplayCommand
 #endif
     struct HardwareDisplayState * display;
 #ifdef __cplusplus
-    virtual inline bool Run() asm("RunHardwareDisplayCommand");
+    virtual bool Run() asm("RunHardwareDisplayCommand");
     // Command construction is inline in the owning frame operation.
     HardwareDisplayCommand(HardwareDisplayState * state);
 #endif
@@ -99,7 +99,7 @@ struct HardwareSpriteBufferCommand
 #endif
     struct HardwareSpriteBufferState * buffer;
 #ifdef __cplusplus
-    virtual inline bool Run() asm("RunHardwareSpriteBufferCommand");
+    virtual bool Run() asm("RunHardwareSpriteBufferCommand");
     HardwareSpriteBufferCommand(HardwareSpriteBufferState * state);
 #endif
 };
@@ -116,7 +116,7 @@ struct HardwareDmaQueueCommand
 #endif
     struct HardwareDmaQueue * queue;
 #ifdef __cplusplus
-    virtual inline bool Run() asm("RunHardwareDmaQueueCommand");
+    virtual bool Run() asm("RunHardwareDmaQueueCommand");
     HardwareDmaQueueCommand(HardwareDmaQueue * state);
 #endif
 };
@@ -306,9 +306,5 @@ struct HardwareLinkedList * func_08008960(struct HardwareCoreState * const * sta
 struct HardwareInterruptList * func_0800896C(struct HardwareCoreState * const * state_slot);
 
 EXTERN_C_END
-
-#ifdef __cplusplus
-#include "hardware_context_commands.hh"
-#endif
 
 #endif // HARDWARE_CONTEXT_HH
