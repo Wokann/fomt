@@ -315,7 +315,6 @@ struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
     GameCubeLinkUiCore(GameStateSaveImage * image);
     virtual ~GameCubeLinkUiCore();
     void Run();
-    inline void MarkPhaseChanged();
     inline void SetPhase(u32 next);
     virtual inline void ActRetry();
     virtual inline u32 PollRetry();

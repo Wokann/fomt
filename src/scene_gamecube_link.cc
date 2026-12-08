@@ -237,7 +237,7 @@ SceneTransitionOwner GameCubeLinkUiScene::Run()
 
 extern "C" void MarkPhaseChanged__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
-    core->MarkPhaseChanged();
+    core->phase_changed = true;
 }
 
 extern "C" void SetPhase__18GameCubeLinkUiCoreUi(GameCubeLinkUiCore * core, u32 next)

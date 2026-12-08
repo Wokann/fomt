@@ -15,11 +15,6 @@ inline JoyBusLinkProtocol::JoyBusLinkProtocol()
 
 
 
-inline void GameCubeLinkUiCore::MarkPhaseChanged()
-{
-    phase_changed = true;
-}
-
 inline void GameCubeLinkUiCore::SetPhase(u32 next)
 {
     phase = next;
