@@ -185,14 +185,11 @@ static inline void AppendTextDmaTransfer(HardwareDmaQueue * queue,
     }
 }
 
+static u16 (* const sNameInputTilemap)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(24));
+
 static inline void SetNameInputMapTile(u32 x, u32 y, u16 tile)
 {
-    reinterpret_cast<u16 *>(BG_SCREEN_ADDR(24))[y * 32 + x] = tile;
-}
-
-static inline void SetNameInputMapIndex(u32 x, u32 y, u32 index)
-{
-    reinterpret_cast<u16 *>(BG_SCREEN_ADDR(24))[y * 32 + x] = index;
+    sNameInputTilemap[y][x] = tile;
 }
 
 static inline void QueueNameInputTiles(HardwareDmaQueue * queue, void const * source,
@@ -219,18 +216,17 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2, BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(31));
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(31)), 0, 0, 30, 20, frame, 0);
     u32 x, y;
-    // Screen block 24 has a 64-byte row pitch and two-byte entries.
-    FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_SCREEN_ADDR(24)), BG_SCREEN_SIZE);
+    FillHardwareDma3(~u32(0), sNameInputTilemap, BG_SCREEN_SIZE);
     for (y = 0; y < 20; ++y)
         for (x = 0; x < width; ++x)
 #if defined(REGION_DE)
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(24) + y * (32 * sizeof(u16)) + x * sizeof(u16)) = 28;
+            sNameInputTilemap[y][x] = 28;
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(24) + y * (32 * sizeof(u16)) + x * sizeof(u16)) = (count - 2) * row_tiles + width + 28;
+            sNameInputTilemap[y][x] = (count - 2) * row_tiles + width + 28;
 #endif
     for (x = 10; x < 16; ++x) {
-        SetNameInputMapIndex(x, 1, x);
-        SetNameInputMapIndex(x, 2, x + width);
+        sNameInputTilemap[1][x] = x;
+        sNameInputTilemap[2][x] = x + width;
     }
     // The German keyboard has one more character row and places the buttons
     // one tile row lower than the other versions.
@@ -241,7 +237,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     }
     for (y = 4; y < 4 + NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE * 2; ++y)
         for (x = 0; x < width; ++x)
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(24) + y * (32 * sizeof(u16)) + x * sizeof(u16)) = (y - 2) * width + x;
+            sNameInputTilemap[y][x] = (y - 2) * width + x;
     for (x = 18; x < width; ++x) {
         SetNameInputMapTile(x, 1, count * row_tiles + x);
         SetNameInputMapTile(x, 2, count * row_tiles + x + width);
