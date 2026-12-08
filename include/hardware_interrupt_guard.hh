@@ -31,7 +31,8 @@ struct HardwareInterruptList : HardwareLinkedList {
     virtual void Swap(HardwareLinkedList * other) asm("SwapHardwareInterruptLists");
 };
 // Native ABI cleanup also needs the compiler's actual table symbol.
-extern int (*__vt_21HardwareInterruptList[9])(...);
+typedef int (*HardwareInterruptListVTableEntry)(...);
+extern HardwareInterruptListVTableEntry __vt_21HardwareInterruptList[9];
 #else
 struct HardwareInterruptList {
     struct HardwareLinkedList list;

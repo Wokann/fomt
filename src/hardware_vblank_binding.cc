@@ -15,8 +15,8 @@ void ClearVBlankGuardedCommandList(struct HardwareLinkedList * list)
 // ABI body until its relationship to the earlier destructor is recovered.
 void DestroyVBlankGuardedCommandList(HardwareInterruptList * list, u32 flags)
 {
-    *reinterpret_cast<void ***>(reinterpret_cast<u8 *>(list) + 8) =
-        reinterpret_cast<void **>(__vt_21HardwareInterruptList);
+    *reinterpret_cast<HardwareInterruptListVTableEntry **>(reinterpret_cast<u8 *>(list) + 8) =
+        __vt_21HardwareInterruptList;
     // This retained cleanup calls the original clear entry, not its copy.
     ClearHardwareInterruptList(list);
     DestroyHardwareLinkedList(list, flags);
