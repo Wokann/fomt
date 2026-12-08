@@ -1835,24 +1835,24 @@ void UiStatePayload::SetChoices(char const * first, char const * second,
     default: layout = 0;
     case 4:
         if (sixth == nullptr || strlen(sixth) > limit)
-            sixth = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            sixth = &gUiTextLayoutPositionTable.empty_string;
         // Fall through to validate every earlier optional slot.
     case 3:
         if (fifth == nullptr || strlen(fifth) > limit)
-            fifth = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            fifth = &gUiTextLayoutPositionTable.empty_string;
     case 2:
         if (fourth == nullptr || strlen(fourth) > limit)
-            fourth = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            fourth = &gUiTextLayoutPositionTable.empty_string;
     case 1:
         if (third == nullptr || strlen(third) > limit)
-            third = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            third = &gUiTextLayoutPositionTable.empty_string;
     case 0:
         break;
     }
     if (second == nullptr || strlen(second) > limit)
-        second = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+        second = &gUiTextLayoutPositionTable.empty_string;
     if (first == nullptr || strlen(first) > limit)
-        first = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+        first = &gUiTextLayoutPositionTable.empty_string;
     switch (layout) {
     case 4:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 6), sixth, variables);
@@ -1881,7 +1881,7 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     ScriptTextVariableStore * variables)
 {
     if (prompt == nullptr || strlen(prompt) > 28)
-        prompt = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+        prompt = &gUiTextLayoutPositionTable.empty_string;
     // Layouts 5..7 reserve the first row for the prompt and hold 2..4 choices.
     int layout = 7;
     u32 limit = 12;
@@ -1896,17 +1896,17 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     default: layout = 5;
     case 7:
         if (fourth == nullptr || strlen(fourth) > limit)
-            fourth = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            fourth = &gUiTextLayoutPositionTable.empty_string;
     case 6:
         if (third == nullptr || strlen(third) > limit)
-            third = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+            third = &gUiTextLayoutPositionTable.empty_string;
     case 5:
         break;
     }
     if (second == nullptr || strlen(second) > limit)
-        second = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+        second = &gUiTextLayoutPositionTable.empty_string;
     if (first == nullptr || strlen(first) > limit)
-        first = reinterpret_cast<char const *>(&gUiTextLayoutPositionTable);
+        first = &gUiTextLayoutPositionTable.empty_string;
     output.NextPage();
     UiTextLayoutPosition prompt_position = {0, 0, 0};
     RenderUiChoiceLabel(this, prompt_position, prompt, variables);
@@ -1935,10 +1935,7 @@ UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection)
         layout = 0;
     if (selection - 1 >= UI_TEXT_LAYOUT_SLOT_COUNT)
         selection = 1;
-    // The leading table byte is also the parser's empty-string fallback.
-    // A one-based choice index addresses the actual packed position bytes.
-    return reinterpret_cast<UiTextLayoutPosition const *>(&gUiTextLayoutPositionTable)
-        [layout * UI_TEXT_LAYOUT_SLOT_COUNT + selection];
+    return gUiTextLayoutPositionTable.positions[layout][selection - 1];
 }
 
 void RenderUiChoiceLabel(UiStatePayload * payload, UiTextLayoutPosition const & position,
@@ -2327,16 +2324,16 @@ EC u32 SetUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
 // so the old compiler retains accesses through the named pointer/count objects.
 
 UiTextLayoutPositionTable const gUiTextLayoutPositionTable = {
-    0x00,
+    '\0',
     {
-        { 0x08, 0x09, 0x00, 0x00, 0x00, 0x00 },
-        { 0x08, 0x09, 0x0A, 0x00, 0x00, 0x00 },
-        { 0x08, 0x09, 0x40, 0x41, 0x00, 0x00 },
-        { 0x08, 0x09, 0x0A, 0x40, 0x41, 0x00 },
-        { 0x08, 0x09, 0x0A, 0x40, 0x41, 0x42 },
-        { 0x09, 0x0A, 0x00, 0x00, 0x00, 0x00 },
-        { 0x09, 0x0A, 0x41, 0x00, 0x00, 0x00 },
-        { 0x09, 0x0A, 0x41, 0x42, 0x00, 0x00 },
+        { {0,  2, 0}, {1,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {0,  2, 0}, {1,  2, 0}, {0, 16, 0}, {1, 16, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0, 16, 0}, {1, 16, 0}, {0,  0, 0} },
+        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0, 16, 0}, {1, 16, 0}, {2, 16, 0} },
+        { {1,  2, 0}, {2,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {1,  2, 0}, {2,  2, 0}, {1, 16, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {1,  2, 0}, {2,  2, 0}, {1, 16, 0}, {2, 16, 0}, {0,  0, 0}, {0,  0, 0} },
     },
 };
 
