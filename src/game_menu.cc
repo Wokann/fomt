@@ -815,7 +815,7 @@ extern "C" void QueueMenuTilemapDecimal(GameSceneMenuTilemapData * data, u32 val
     GetHardwareCommandList(&data->core->state)->Append(command);
 }
 
-static u32 const STORAGE_MENU_PAGE_NUMBER_TILE = BG_SCREEN_ADDR(30) + (3 * 32 + 27) * sizeof(u16);
+static u16 * const STORAGE_MENU_PAGE_NUMBER_TILE = &BG_SCREEN_BLOCKS[30][3 * 32 + 27];
 
 extern "C" void InitializeStorageMenuPageDisplay(GameSceneMenuTilemapData * data)
 {
@@ -836,11 +836,11 @@ extern "C" void InitializeStorageMenuPageDisplay(GameSceneMenuTilemapData * data
     data->lower_arrow.x = 232;
     data->lower_arrow.y = 80;
     QueueMenuTilemapDecimal(data, data->page_index + 1,
-        reinterpret_cast<u16 *>(STORAGE_MENU_PAGE_NUMBER_TILE), 32, 0, 32);
-    QueueMenuTilemapRect(data, reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30) + (3 * 32 + 28) * sizeof(u16)),
+        STORAGE_MENU_PAGE_NUMBER_TILE, 32, 0, 32);
+    QueueMenuTilemapRect(data, &BG_SCREEN_BLOCKS[30][3 * 32 + 28],
         45, 1, 1, 0, 32);
     QueueMenuTilemapDecimal(data, 8,
-        reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30) + (3 * 32 + 29) * sizeof(u16)), 32, 0, 32);
+        &BG_SCREEN_BLOCKS[30][3 * 32 + 29], 32, 0, 32);
 }
 
 extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
@@ -887,7 +887,7 @@ extern "C" void SetStorageMenuPage(GameSceneMenuTilemapData * data, u32 page_ind
 {
     data->page_index = page_index;
 
-    QueueMenuTilemapDecimal(data, page_index + 1, reinterpret_cast<u16 *>(STORAGE_MENU_PAGE_NUMBER_TILE), 32, 0, 32);
+    QueueMenuTilemapDecimal(data, page_index + 1, STORAGE_MENU_PAGE_NUMBER_TILE, 32, 0, 32);
 }
 
 extern "C" u32 AdvanceStorageMenuPage(GameSceneMenuTilemapData * data)
@@ -897,7 +897,7 @@ extern "C" u32 AdvanceStorageMenuPage(GameSceneMenuTilemapData * data)
     else
         data->page_index = 0;
 
-    QueueMenuTilemapDecimal(data, data->page_index + 1, reinterpret_cast<u16 *>(STORAGE_MENU_PAGE_NUMBER_TILE), 32, 0, 32);
+    QueueMenuTilemapDecimal(data, data->page_index + 1, STORAGE_MENU_PAGE_NUMBER_TILE, 32, 0, 32);
 
     return data->page_index;
 }
@@ -909,7 +909,7 @@ extern "C" u32 RetreatStorageMenuPage(GameSceneMenuTilemapData * data)
     else
         data->page_index = 7;
 
-    QueueMenuTilemapDecimal(data, data->page_index + 1, reinterpret_cast<u16 *>(STORAGE_MENU_PAGE_NUMBER_TILE), 32, 0, 32);
+    QueueMenuTilemapDecimal(data, data->page_index + 1, STORAGE_MENU_PAGE_NUMBER_TILE, 32, 0, 32);
 
     return data->page_index;
 }

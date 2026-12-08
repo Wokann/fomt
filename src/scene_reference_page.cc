@@ -350,19 +350,19 @@ void LoadReferencePageGraphics(ReferencePageSceneCore * core)
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
-    FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0x7FE0), TILE_SIZE_4BPP);
-    FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xE000), BG_SCREEN_SIZE);
-    FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xE800), BG_SCREEN_SIZE);
-    FillHardwareDma3(~u32(0), reinterpret_cast<void *>(BG_VRAM + 0xF000), BG_SCREEN_SIZE);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
+    FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
+    FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
+    FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[3],
         BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[2],
         BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[1],
         BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
-    CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
-    FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_VRAM + 0xE000), BG_SCREEN_SIZE);
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_VRAM + 0xE800), 0, 0, 32, 3, 0, 0);
+    CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
+    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 0, 32, 3, 0, 0);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
     volatile u16 * const text_palette = reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
     text_palette[0] = 0x03E0;
@@ -383,7 +383,7 @@ void LoadReferencePageGraphics(ReferencePageSceneCore * core)
         }
         first += 56;
     }
-    CopyHardwareDma3(tilemap, reinterpret_cast<void *>(BG_VRAM + 0xF000), sizeof(tilemap));
+    CopyHardwareDma3(tilemap, BG_SCREEN_BLOCKS[30], sizeof(tilemap));
 }
 
 void InitializeReferenceBookList(ReferencePageSceneCore * core)
