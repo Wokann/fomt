@@ -95,7 +95,6 @@ struct WorldItemLandingGraphic {
         GameObject * world, Vec2 const & position);
     inline u32 Reset(IndexedResourceProvider * resource, u32 index,
         GameObjectBase * world, Vec2 const & position, bool timed);
-    bool HasSprite() const { return sprite.Get() != nullptr; }
 
     SmartPtr<GameSceneIndexedSprite> sprite;
     Vec2 position;

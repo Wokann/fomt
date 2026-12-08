@@ -31,7 +31,7 @@ void FarmingTutorialWorld::Update(GameObjectUpdateContext const & input)
     data.map->Update();
     if (data.sprite_effects.Get() != nullptr)
         data.sprite_effects->Update();
-    bool has_sprite = data.item_landing_graphic.HasSprite();
+    bool has_sprite = data.item_landing_graphic.sprite.Get() != nullptr;
     if (has_sprite) {
         WorldItemLandingGraphic & landing = data.item_landing_graphic;
         if (landing.timed) {
