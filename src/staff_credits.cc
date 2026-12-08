@@ -40,7 +40,7 @@ SceneTransitionOwner StaffCreditsCore::Run()
 {
     EnableHardwareForcedBlank(this);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
-        &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
+        &HardwareDisplayRegisters::blend_control, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
         GetHardwareDisplayState(&this->state)));
     LoadStaffCreditsBackground(this);
@@ -95,7 +95,7 @@ SceneTransitionOwner StaffCreditsCore::Run()
                 phase = 8;
                 DrawStaffCreditsText(this);
                 WriteHardwareDisplayRegister(
-                    GetHardwareDisplayState(&this->state)->control.dispcnt,
+                    GetHardwareDisplayState(&this->state)->registers.control.dispcnt,
                     DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_1D_MAP);
                 {
                     HardwareBlendObject & fade = *blend.object;
@@ -146,10 +146,10 @@ SceneTransitionOwner StaffCreditsCore::Run()
             break;
         }
         WriteHardwareDisplayRegister(
-            GetHardwareDisplayState(&this->state)->background_scroll[1][1],
+            GetHardwareDisplayState(&this->state)->registers.background_scroll[1][1],
             text_scroll_y);
         WriteHardwareDisplayRegister(
-            GetHardwareDisplayState(&this->state)->background_scroll[2][1],
+            GetHardwareDisplayState(&this->state)->registers.background_scroll[2][1],
             picture_scroll_y);
     } while (finished != 1);
     return SceneTransitionOwner();
@@ -188,7 +188,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
     do                                                                             \
     {                                                                              \
         u16 *offset =                                                              \
-            &GetHardwareDisplayState(state_slot)->background_scroll[layer][axis]; \
+            &GetHardwareDisplayState(state_slot)->registers.background_scroll[layer][axis]; \
         u16 *value = &work.display_value;                                          \
         *value = 0;                                                                \
         *offset = *value;                                                          \
@@ -212,7 +212,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 #endif
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
 
-    destination = &GetHardwareDisplayState(state_slot)->control.dispcnt;
+    destination = &GetHardwareDisplayState(state_slot)->registers.control.dispcnt;
     {
         u16 *value = &work.display_value;
 #if defined(REGION_JP)
@@ -223,7 +223,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
         black = RGB(0, 0, 0);
         *destination = *value;
     }
-    destination = &GetHardwareDisplayState(state_slot)->background_control[2];
+    destination = &GetHardwareDisplayState(state_slot)->registers.background_control[2];
     display_value = &work.display_value;
 #if defined(REGION_JP)
     *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
@@ -232,7 +232,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 #endif
     *destination = *display_value;
 
-    destination = &GetHardwareDisplayState(state_slot)->background_control[1];
+    destination = &GetHardwareDisplayState(state_slot)->registers.background_control[1];
     display_value = &work.display_value;
     *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
     *destination = *display_value;

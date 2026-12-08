@@ -9,9 +9,9 @@
 HardwareContext::HardwareContext()
 {
     struct HardwareCoreState * state = new HardwareCoreState(30, 4, 0, 0x20);
-    u16 status = state->display.status;
+    u16 status = state->display.registers.status;
     status |= DISPSTAT_VBLANK_INTR;
-    state->display.status = status;
+    state->display.registers.status = status;
     REG_DISPSTAT = status;
     this->state = state;
 }
@@ -19,9 +19,9 @@ HardwareContext::HardwareContext()
 HardwareContext::HardwareContext(HardwareInputRepeatParameters const & input)
 {
     struct HardwareCoreState * state = new HardwareCoreState(input.delay, input.interval, 0, 0x20);
-    u16 status = state->display.status;
+    u16 status = state->display.registers.status;
     status |= DISPSTAT_VBLANK_INTR;
-    state->display.status = status;
+    state->display.registers.status = status;
     REG_DISPSTAT = status;
     this->state = state;
 }
@@ -29,9 +29,9 @@ HardwareContext::HardwareContext(HardwareInputRepeatParameters const & input)
 HardwareContext::HardwareContext(HardwareSpriteBufferParameters const & buffer)
 {
     struct HardwareCoreState * state = new HardwareCoreState(30, 4, buffer);
-    u16 status = state->display.status;
+    u16 status = state->display.registers.status;
     status |= DISPSTAT_VBLANK_INTR;
-    state->display.status = status;
+    state->display.registers.status = status;
     REG_DISPSTAT = status;
     this->state = state;
 }
@@ -40,9 +40,9 @@ HardwareContext::HardwareContext(HardwareInputRepeatParameters const & input,
     HardwareSpriteBufferParameters const & buffer)
 {
     struct HardwareCoreState * state = new HardwareCoreState(input.delay, input.interval, buffer);
-    u16 status = state->display.status;
+    u16 status = state->display.registers.status;
     status |= DISPSTAT_VBLANK_INTR;
-    state->display.status = status;
+    state->display.registers.status = status;
     REG_DISPSTAT = status;
     this->state = state;
 }
@@ -65,10 +65,10 @@ void EnableHardwareForcedBlank(HardwareContext * owner)
     HardwareCoreState * state = owner->state;
     HardwareDisplayState * display = &state->display;
     u16 clear_bits = 0;
-    u16 previous = display->control.dispcnt;
+    u16 previous = display->registers.control.dispcnt;
     u16 set_bits = DISPCNT_FORCED_BLANK;
     u16 flags = (previous & static_cast<u16>(~clear_bits)) | set_bits;
-    WriteHardwareDisplayHalfword(display->control.dispcnt, flags);
+    WriteHardwareDisplayHalfword(display->registers.control.dispcnt, flags);
     ApplyDisplayOnNextFrame(state, display);
 }
 
@@ -78,9 +78,9 @@ void DisableHardwareForcedBlank(HardwareContext * owner)
     HardwareDisplayState * display = &state->display;
     u16 set_bits = 0;
     // Preserve the separate DISPCNT shadow halfword read.
-    u16 control = static_cast<u16 const volatile &>(display->control.dispcnt);
+    u16 control = static_cast<u16 const volatile &>(display->registers.control.dispcnt);
     u16 preserve = static_cast<u16>(~DISPCNT_FORCED_BLANK);
-    WriteHardwareDisplayHalfword(display->control.dispcnt, (preserve & control) | set_bits);
+    WriteHardwareDisplayHalfword(display->registers.control.dispcnt, (preserve & control) | set_bits);
     ApplyDisplayOnNextFrame(state, display);
 }
 

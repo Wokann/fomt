@@ -56,7 +56,7 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
                 phase = 2;
             }
             HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
-            display->background_scroll[1][1] = display_value.value = scroll_y;
+            display->registers.background_scroll[1][1] = display_value.value = scroll_y;
             break;
         }
         case 2:

@@ -1078,12 +1078,12 @@ extern u16 const gCalendarBackgroundPalette[];
 void CalendarSceneCore::LoadGraphics()
 {
     HardwareCoreState * const * context = &this->state;
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[1][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[1][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[1][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[1][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(context)->registers.background_scroll[3][1], 0);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     u16 * const layer_0_tilemap = BG_SCREEN_BLOCKS[28];
     FillHardwareDma3(~0u, layer_0_tilemap, BG_SCREEN_SIZE);

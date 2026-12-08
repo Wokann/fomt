@@ -153,9 +153,9 @@ void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferSt
 GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & request)
 {
     GameSceneState * core = new GameSceneState(this, image, request);
-    u16 status = core->display.status;
+    u16 status = core->display.registers.status;
     status |= 8;
-    core->display.status = status;
+    core->display.registers.status = status;
     REG_DISPSTAT = status;
     state = core;
     GameSceneScriptController * controller =
@@ -168,9 +168,9 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
 GameScene::GameScene(GameStateSaveImage * image)
 {
     GameSceneState * core = new GameSceneState(this, image, GameSceneResumeRequest(2));
-    u16 status = core->display.status;
+    u16 status = core->display.registers.status;
     status |= 8;
-    core->display.status = status;
+    core->display.registers.status = status;
     REG_DISPSTAT = status;
     state = core;
     GameSceneScriptController * controller =
@@ -515,7 +515,7 @@ void GameScene::TalkResetUi()
     current->time_window = nullptr;
     current->pause_menu_selector = nullptr;
     current->talk_window = nullptr;
-    current->display.control.dispcnt &= ~DISPCNT_BG0_ON;
+    current->display.registers.control.dispcnt &= ~DISPCNT_BG0_ON;
 }
 
 void GameScene::TalkClose()
@@ -715,15 +715,15 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
         current->fade_uses_black = mode == 2;
         // Keep native halfword writes: these are the DISPCNT and BLDCNT
         // shadows, not an unrelated scene flag word or a 32-bit update.
-        WriteHardwareDisplayHalfword(current->display.control.dispcnt,
-            ReadHardwareDisplayHalfword(current->display.control.dispcnt)
+        WriteHardwareDisplayHalfword(current->display.registers.control.dispcnt,
+            ReadHardwareDisplayHalfword(current->display.registers.control.dispcnt)
                 | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
         if (mode == 1)
-            WriteHardwareDisplayHalfword(current->display.blend_control,
-                ReadHardwareDisplayHalfword(current->display.blend_control) | BLDCNT_EFFECT_LIGHTEN);
+            WriteHardwareDisplayHalfword(current->display.registers.blend_control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend_control) | BLDCNT_EFFECT_LIGHTEN);
         else
-            WriteHardwareDisplayHalfword(current->display.blend_control,
-                ReadHardwareDisplayHalfword(current->display.blend_control) | BLDCNT_EFFECT_DARKEN);
+            WriteHardwareDisplayHalfword(current->display.registers.blend_control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend_control) | BLDCNT_EFFECT_DARKEN);
     }
 }
 

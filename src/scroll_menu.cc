@@ -28,13 +28,13 @@ ScrollMenu::ScrollMenu(u8 select_exit)
     GetHardwareDisplayState(&this->state)->SetDisplayFlags(0x1F40);
     CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.background_scroll[3][1], 0);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 29, 30, 3, 0, 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[2][1], 488);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.background_scroll[2][1], 488);
     FillHardwareDma3(0, BG_CHAR_BLOCKS[2], TILE_SIZE_4BPP);
     FillHardwareDma3(0, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     Fill2DGfxTilemapRect(BG_SCREEN_BLOCKS[28] + 4, 1, 22, 2, 0, 32);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[0][1], 0xFFFC);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.background_scroll[0][1], 0xFFFC);
     u16 const * palette = gUiSharedPalette;
     CopyHardwareDma3(palette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     CopyHardwareDma3(palette, OBJ_PLTT_BANKS[0], PLTT_SIZE_4BPP);

@@ -339,21 +339,21 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
 
 void LoadReferencePageGraphics(ReferencePageSceneCore * core)
 {
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[1][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[1][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1], 0);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
     FillHardwareDma3(~u32(0), BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[3],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.background_control[3],
         BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[2],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.background_control[2],
         BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->background_control[1],
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.background_control[1],
         BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
     CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);

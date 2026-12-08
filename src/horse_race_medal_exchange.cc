@@ -336,12 +336,12 @@ u16 const gHorseRacePrizeItemIds[HORSE_RACE_PRIZE_COUNT] = {
 
 void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
 {
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[1][1], core->scroll_y);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[1][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[1][1], core->scroll_y);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1], 0);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);

@@ -424,10 +424,10 @@ bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
 
 void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
 {
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[2][1], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][0], 0);
-    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->background_scroll[3][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0], 0);
+    WriteHardwareDisplayRegister(GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1], 0);
     FillHardwareDma3(0, &BG_SCREEN_BLOCKS[15][(BG_SCREEN_SIZE - TILE_SIZE_4BPP) / sizeof(u16)], TILE_SIZE_4BPP);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);

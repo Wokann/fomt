@@ -247,7 +247,7 @@ SceneTransitionOwner HorseRaceCore::Run()
 {
     EnableHardwareForcedBlank(this);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
-        &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
+        &HardwareDisplayRegisters::blend_control, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
         GetHardwareDisplayState(&this->state)));
     ui_state.value->ShowPortrait(117);
@@ -294,9 +294,9 @@ SceneTransitionOwner HorseRaceCore::Run()
             {
                 if (static_cast<u8>(GetHardwareHeldKeys(&this->state) & SELECT_BUTTON))
                 {
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->control.dispcnt,
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.control.dispcnt,
                         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_control[2],
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.background_control[2],
                         BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
                     showing_controls = true;
                     break;
@@ -306,9 +306,9 @@ SceneTransitionOwner HorseRaceCore::Run()
             {
                 if (!(static_cast<u8>(GetHardwareHeldKeys(&this->state) & SELECT_BUTTON)))
                 {
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->control.dispcnt,
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.control.dispcnt,
                         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
-                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_control[2],
+                    WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->registers.background_control[2],
                         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
                     showing_controls = false;
                 }

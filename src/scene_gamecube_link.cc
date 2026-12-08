@@ -26,9 +26,9 @@ GameCubeLinkUiCore::~GameCubeLinkUiCore()
 void GameCubeLinkUiCore::Run()
 {
     EnableHardwareForcedBlank(this);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[0], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[1], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
-    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->background_control[2], BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->registers.background_control[0], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->registers.background_control[1], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&this->state)->registers.background_control[2], BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], 0x8000);
@@ -44,7 +44,7 @@ void GameCubeLinkUiCore::Run()
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
-        &HardwareDisplayState::blend_control, BLDCNT_TGT1_ALL);
+        &HardwareDisplayRegisters::blend_control, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     blend.object->blend.Begin(0x889, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);

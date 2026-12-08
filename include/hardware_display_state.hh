@@ -65,7 +65,7 @@ struct HardwareDisplayRegisterValue {
 };
 #endif
 
-struct HardwareDisplayState {
+struct HardwareDisplayRegisters {
     // Full-word initialization and halfword DISPCNT updates are both native.
     union {
         u32 word;
@@ -89,45 +89,50 @@ struct HardwareDisplayState {
     u16 blend_alpha;
     u16 blend_brightness;
     u16 unk_56;
+};
+
+struct HardwareDisplayState {
+    // The shadow uses the same byte offsets as the hardware register block.
+    struct HardwareDisplayRegisters registers;
 #ifdef __cplusplus
     HardwareDisplayState();
 
     void SetDisplayFlags(u16 flags)
     {
-        control.dispcnt = ReadHardwareDisplayHalfword(flags);
+        registers.control.dispcnt = ReadHardwareDisplayHalfword(flags);
     }
 
     void SetBackgroundFlags(u32 layer, u16 flags)
     {
-        background_control[layer] = ReadHardwareDisplayHalfword(flags);
+        registers.background_control[layer] = ReadHardwareDisplayHalfword(flags);
     }
 
     void SetHorizontalOffset(u32 layer, u16 offset)
     {
         u16 const & value = offset;
-        background_scroll[layer][0] = value;
+        registers.background_scroll[layer][0] = value;
     }
 
     void SetVerticalOffset(u32 layer, u16 offset)
     {
         u16 const & value = offset;
-        background_scroll[layer][1] = value;
+        registers.background_scroll[layer][1] = value;
     }
 
     void SetBlendControl(HardwareDisplayRegisterValue const & control)
     {
-        WriteHardwareDisplayHalfword(blend_control, control.value);
+        WriteHardwareDisplayHalfword(registers.blend_control, control.value);
     }
 
     void SetBackgroundX(unsigned int index, HardwareDisplayRegisterValue const & input)
     {
-        WriteHardwareDisplayHalfword(background_scroll[index][0],
+        WriteHardwareDisplayHalfword(registers.background_scroll[index][0],
             ReadHardwareDisplayHalfword(input.value));
     }
 
     void SetBackgroundY(unsigned int index, HardwareDisplayRegisterValue const & input)
     {
-        WriteHardwareDisplayHalfword(background_scroll[index][1],
+        WriteHardwareDisplayHalfword(registers.background_scroll[index][1],
             ReadHardwareDisplayHalfword(input.value));
     }
 #endif
@@ -138,16 +143,17 @@ inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
     volatile u16 const * address, u16 input)
 {
     u32 offset = reinterpret_cast<u32>(address) - REG_BASE;
-    u16 & destination = *reinterpret_cast<u16 *>(reinterpret_cast<u8 *>(&display) + offset);
+    u8 * register_bytes = reinterpret_cast<u8 *>(&display.registers);
+    u16 & destination = *reinterpret_cast<u16 *>(register_bytes + offset);
     u16 const & value = input;
     destination = value;
 }
 
 inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
-    u16 HardwareDisplayState::* field, u16 input)
+    u16 HardwareDisplayRegisters::* field, u16 input)
 {
     u16 const & value = input;
-    display.*field = value;
+    display.registers.*field = value;
 }
 #endif
 

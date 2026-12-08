@@ -82,7 +82,7 @@ bool HardwareBlendController::Update()
             volatile u16 * control;
             if (display != 0)
             {
-                u16 & shadow_control = display->blend_control;
+                u16 & shadow_control = display->registers.blend_control;
                 control = &shadow_control;
             }
             else
@@ -92,7 +92,7 @@ bool HardwareBlendController::Update()
             volatile u16 * brightness;
             if (display != 0)
             {
-                u16 & shadow_brightness = display->blend_brightness;
+                u16 & shadow_brightness = display->registers.blend_brightness;
                 brightness = &shadow_brightness;
             }
             else
@@ -108,7 +108,7 @@ bool HardwareBlendController::Update()
             volatile u16 * mosaic;
             if (state->display != 0)
             {
-                u16 & shadow_mosaic = state->display->mosaic;
+                u16 & shadow_mosaic = state->display->registers.mosaic;
                 mosaic = &shadow_mosaic;
             }
             else
