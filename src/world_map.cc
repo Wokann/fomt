@@ -359,7 +359,7 @@ EC void QueueMapTilePatch(GameSceneWorldMap *,
     u32 destination_tile = patch.destination_tile;
     u32 byte_count = tile_count * TILE_SIZE_4BPP;
     DmaTransferDescriptor transfer(data,
-        reinterpret_cast<void *>(BG_VRAM + destination_tile * TILE_SIZE_4BPP), byte_count);
+        BG_VRAM_TILES[destination_tile], byte_count);
     queue.PushBack(transfer);
 }
 

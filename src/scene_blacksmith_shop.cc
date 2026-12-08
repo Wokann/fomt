@@ -71,7 +71,7 @@ void BlacksmithShopSceneCore::DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y)
     group = handle.GetGroupData();
     u32 first_tile = 0x30C + tile_x * 2;
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state),
-        group.tiles.GetData(), reinterpret_cast<void *>(BG_VRAM + first_tile * TILE_SIZE_4BPP),
+        group.tiles.GetData(), BG_VRAM_TILES[first_tile],
         4 * TILE_SIZE_4BPP);
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state),
         group.palettes.GetData(), BG_PLTT_BANKS[1 + (tile_x >> 1)], PLTT_SIZE_4BPP);

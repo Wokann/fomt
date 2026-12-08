@@ -368,9 +368,9 @@ void LoadReferencePageGraphics(ReferencePageSceneCore * core)
     text_palette[0] = 0x03E0;
     text_palette[1] = 0;
     text_palette[2] = 0x4218;
-    reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[0] = 0x03E0;
-    reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[1] = 0;
-    reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[2] = 0x4218;
+    static_cast<volatile u16 *>(OBJ_PLTT_BANKS[core->title_sprite_palette.GetIndex()])[0] = 0x03E0;
+    static_cast<volatile u16 *>(OBJ_PLTT_BANKS[core->title_sprite_palette.GetIndex()])[1] = 0;
+    static_cast<volatile u16 *>(OBJ_PLTT_BANKS[core->title_sprite_palette.GetIndex()])[2] = 0x4218;
     u16 tilemap[32][32];
     FillHardwareDma3(~u32(0), tilemap, sizeof(tilemap));
     u16 first = 0x2060;

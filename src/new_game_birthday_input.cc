@@ -484,8 +484,7 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
     core->cursor_attributes.priority = 3;
     for (int tile = 0; tile < 8; ++tile) {
         for (int row = 0; row < 8; ++row) {
-            *reinterpret_cast<u32 *>(OBJ_VRAM0
-                + (core->cursor_tiles.GetTileIndex() + tile) * TILE_SIZE_4BPP + row * 4) = 0x77777777;
+            OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex() + tile][row] = 0x77777777;
         }
     }
 #if defined(REGION_JP)

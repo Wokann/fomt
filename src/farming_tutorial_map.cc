@@ -47,9 +47,9 @@ void FarmingTutorialMap::LoadTiles(HardwareDmaQueue & queue)
     GameSceneWorldMap::LoadTiles(queue);
     if (map_data_id == MAP_DATA_TUTORIAL_CROP_FIELD) {
         QueueHardwareDmaTransfer(&queue, gFarmNonWinterFieldBaseTiles,
-            reinterpret_cast<void *>(BG_VRAM + 766 * TILE_SIZE_4BPP), 0xE60);
+            BG_VRAM_TILES[766], 0xE60);
         QueueHardwareDmaTransfer(&queue, gFarmSpringFieldDetailTiles,
-            reinterpret_cast<void *>(BG_VRAM + 881 * TILE_SIZE_4BPP), 0x11E0);
+            BG_VRAM_TILES[881], 0x11E0);
     }
 }
 

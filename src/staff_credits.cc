@@ -166,7 +166,8 @@ enum
 {
     CREDITS_TEXT_COLUMNS = 28,
     CREDITS_TEXT_LINES = 16,
-    CREDITS_TEXT_TILE_BASE = (2 << 12) | 96,
+    CREDITS_TEXT_FIRST_TILE = 96,
+    CREDITS_TEXT_TILE_BASE = (2 << 12) | CREDITS_TEXT_FIRST_TILE,
 };
 
 extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
@@ -272,11 +273,10 @@ extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
     typedef u32 TextTileRow[TextBuffer::TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][96 * TILE_SIZE_4BPP],
         2 * sizeof(TextTileRow));
-    TextTileRow * rows = reinterpret_cast<TextTileRow *>(
-        BG_CHAR_ADDR(0) + 208 * TILE_SIZE_4BPP);
     for (i32 row = 0; row < 9; ++row) {
         core->text_buffer.Clear();
-        CopyHardwareDma3(core->text_buffer.TileData(), rows[row], sizeof(rows[row]));
+        CopyHardwareDma3(core->text_buffer.TileData(),
+            BG_VRAM_TILES[208 + row * TextBuffer::TileCount], sizeof(TextTileRow));
     }
 }
 
@@ -306,7 +306,8 @@ extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
     ++core->text_row_index;
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
         core->text_buffer.TileData(),
-        reinterpret_cast<void *>(VRAM + 0xC00 + tile_row * sizeof(core->text_buffer.tiles)),
+        BG_VRAM_TILES[CREDITS_TEXT_FIRST_TILE
+            + tile_row * (sizeof(core->text_buffer.tiles) / TILE_SIZE_4BPP)],
         sizeof(core->text_buffer.tiles));
 }
 

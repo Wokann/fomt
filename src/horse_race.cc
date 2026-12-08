@@ -936,7 +936,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
 
 static inline void * TicketBackgroundTileAddress(u32 tile_index)
 {
-    return reinterpret_cast<void *>(BG_VRAM + tile_index * TILE_SIZE_4BPP);
+    return BG_VRAM_TILES[tile_index];
 }
 
 extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 payout)
@@ -952,18 +952,16 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
             OBJ_VRAM_TILES[core->tiles_640.GetTileIndex()],
             group.tiles.GetByteCount());
         CopyHardwareDma3(gFarmStatusCreatureIcon11Tiles,
-            reinterpret_cast<void *>(OBJ_VRAM0 +
-                ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount * TILE_SIZE_4BPP +
-                core->tiles_610.GetTileIndex() * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            OBJ_VRAM_TILES[ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount
+                + core->tiles_610.GetTileIndex()], 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gFarmStatusCreatureIcon11Palette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }
     else
     {
         CopyHardwareDma3(gAnimalFestivalIcon01Tiles,
-            reinterpret_cast<void *>(OBJ_VRAM0 +
-                ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount * TILE_SIZE_4BPP +
-                core->tiles_610.GetTileIndex() * TILE_SIZE_4BPP), 4 * TILE_SIZE_4BPP);
+            OBJ_VRAM_TILES[ARRAY_COUNT(gHorseRaceTicketCharacterCodes) * UiSpriteGlyphBuffer::TileCount
+                + core->tiles_610.GetTileIndex()], 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gAnimalFestivalIcon01Palette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }

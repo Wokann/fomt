@@ -208,7 +208,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     unsigned const frame = 600;
 #endif
-    CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM + frame * TILE_SIZE_4BPP), gUiSharedTileByteCount);
+    CopyHardwareDma3(gUiSharedTiles, BG_VRAM_TILES[frame], gUiSharedTileByteCount);
     CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
@@ -300,17 +300,15 @@ void InitializeNameInputCursorSprites(NewGameNameInputCore * core, u32 tile_inde
     core->sprites[1].attributes.palette_bank = 4;
 
     u8 row = 0;
-    u32 const offset = tile_index * TILE_SIZE_4BPP;
     for (; row <= 7; ++row) {
-        u32 const pixel_offset = offset + row * 4;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 1 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 2 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 3 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 4 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 5 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 6 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
-        *reinterpret_cast<u32 *>(OBJ_VRAM0 + 7 * TILE_SIZE_4BPP + pixel_offset) = 0x88888888;
+        OBJ_VRAM_TILES[tile_index][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 1][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 2][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 3][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 4][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 5][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 6][row] = 0x88888888;
+        OBJ_VRAM_TILES[tile_index + 7][row] = 0x88888888;
     }
     OBJ_PLTT_BANKS[4][8] = RGB(31, 19, 0);
     core->sprites[1].attributes.x = 144;
