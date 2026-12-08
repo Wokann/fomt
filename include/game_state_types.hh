@@ -221,8 +221,8 @@ void ConfirmTVShoppingOrder(struct TVShoppingOrderState * state);
 void CompleteTVShoppingDelivery(struct TVShoppingOrderState * state);
 void UpdateTVShoppingDeliveryCountdown(struct TVShoppingOrderState * state);
 
-// Unsigned byte sum modulo 2^32; a null pointer or zero count returns zero.
-u32 CalculateSaveImageChecksum(u8 const * data, u32 count);
+// Sum the save image bytes modulo 2^32. A null image or zero count returns zero.
+u32 CalculateSaveImageChecksum(GameStateSaveImage const * image, u32 count);
 // A serialized record has a size word, the image, and a checksum word.
 u32 GetSaveImageRecordSize();
 

@@ -805,11 +805,11 @@ void UpdateTVShoppingDeliveryCountdown(TVShoppingOrderState * state)
         --state->countdown;
 }
 
-u32 CalculateSaveImageChecksum(u8 const * data, u32 count)
+u32 CalculateSaveImageChecksum(GameStateSaveImage const * image, u32 count)
 {
     u32 sum = 0;
-    if (data != nullptr && count != 0) {
-        u8 const * cursor = data;
+    if (image != nullptr && count != 0) {
+        u8 const * cursor = reinterpret_cast<u8 const *>(image);
         do {
             sum += *cursor++;
         } while (--count != 0);
@@ -844,7 +844,7 @@ u32 WriteGameStateSaveImage(GameStateSaveImage const * image, SramAccess * acces
     }
 
     offset = record_offset + offsetof(SramSaveRecord, checksum);
-    checksum = CalculateSaveImageChecksum(reinterpret_cast<u8 const *>(image), size);
+    checksum = CalculateSaveImageChecksum(image, size);
     if (access->Write(offset, &checksum, sizeof(checksum)))
         return 0;
 
@@ -877,7 +877,7 @@ GameStateSaveImage::GameStateSaveImage(SramAccess & access, u32 offset, u32 & st
         status |= GAME_STATE_SAVE_READ_CHECKSUM_ERROR | SramAccess::GetStatus();
         return;
     }
-    if (CalculateSaveImageChecksum(reinterpret_cast<u8 const *>(this), image_bytes) != checksum)
+    if (CalculateSaveImageChecksum(this, image_bytes) != checksum)
         status |= GAME_STATE_SAVE_READ_RECORD_ERROR | SramAccess::GetStatus();
 }
 
