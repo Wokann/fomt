@@ -44,8 +44,7 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
     // attr1 is a real 16-bit register view; a whole-word bitfield assignment
     // would also rewrite attr0 with this old compiler.
     reinterpret_cast<HardwareSpriteOamAttributes *>(&attributes)->horizontal.x = x;
-    u8 & palette_attribute = reinterpret_cast<u8 *>(&attributes)[5];
-    palette_attribute = (palette_attribute & 15) | (palette << 4);
+    attributes.palette_bank = palette;
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamRecord & destination = buffer->sprites[count];
