@@ -30,7 +30,7 @@ void CopyHardwareDma3(void const * source, void * destination, u32 byte_count)
     } else {
         byte_count = 0;
     }
-    WriteHardwareDmaRegisters(saved_source, destination, byte_count, (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD);
+    WriteHardwareDmaRegisters(saved_source, destination, byte_count, &REG_DMA3);
 }
 
 void FillHardwareDma3(u32 value, void * destination, u32 byte_count)
@@ -47,7 +47,7 @@ void FillHardwareDma3(u32 value, void * destination, u32 byte_count)
             control = 0;
         }
         control |= DMA_SRC_FIXED << 16;
-        WriteHardwareDmaRegisters(&fill_value, destination, control, (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD);
+        WriteHardwareDmaRegisters(&fill_value, destination, control, &REG_DMA3);
     }
 }
 
@@ -97,13 +97,13 @@ void ExecuteDmaTransfer(struct DmaTransferDescriptor const * descriptor)
         fill_value = descriptor->source_or_value;
         source = &fill_value;
     }
-    WriteHardwareDmaRegisters(source, descriptor->destination, descriptor->control, (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD);
+    WriteHardwareDmaRegisters(source, descriptor->destination, descriptor->control, &REG_DMA3);
 }
 
 void ExecuteDmaTransfers(struct DmaTransferDescriptor const * first, struct DmaTransferDescriptor const * end)
 {
     struct DmaTransferDescriptor const * stop = end;
-    volatile struct HardwareDmaRegisters * registers = (volatile struct HardwareDmaRegisters *)&REG_DMA3SAD;
+    volatile struct HardwareDmaRegisters * registers = &REG_DMA3;
     struct DmaTransferDescriptor const * current = first;
     while (current != stop) {
         void const * source = reinterpret_cast<void const *>(current->source_or_value);

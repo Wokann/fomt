@@ -212,8 +212,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
 bool MapViewportTilemapCommand::Run()
 {
     u32 source_stride = source_width * sizeof(u16);
-    volatile HardwareDmaRegisters * registers =
-        reinterpret_cast<volatile HardwareDmaRegisters *>(&REG_DMA3SAD);
+    volatile HardwareDmaRegisters * registers = &REG_DMA3;
     for (u32 layer = 0; layer < ARRAY_COUNT(layers); ++layer) {
         u16 const * input = layers[layer].source;
         if (input != nullptr) {
