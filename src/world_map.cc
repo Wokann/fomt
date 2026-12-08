@@ -351,10 +351,9 @@ EC void QueueMapTilePatch(GameSceneWorldMap *,
     FarmHouseTilePatchDescriptor const & patch, u32 frame, HardwareDmaQueue & queue)
 {
     // The unused receiver and unchecked frame number preserve the native ABI.
-    u8 const * data = patch.frame_data;
-    MapTilePatchFrameHeader const * header = reinterpret_cast<MapTilePatchFrameHeader const *>(data);
+    MapTilePatchFrameHeader const * header = patch.frames;
     u32 tile_count = header->tiles_per_frame;
-    data += sizeof(MapTilePatchFrameHeader);
+    u8 const * data = reinterpret_cast<u8 const *>(header + 1);
     data += tile_count * frame * TILE_SIZE_4BPP;
     u32 destination_tile = patch.destination_tile;
     u32 byte_count = tile_count * TILE_SIZE_4BPP;

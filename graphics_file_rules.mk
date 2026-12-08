@@ -37,14 +37,23 @@ GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o \
     $(BUILD_DIR)/graphics/others/font/font_data.o $(BUILD_DIR)/graphics/others/font/special_glyphs.o \
     $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
+GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o
+GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.d)
 
-$(GRAPHICS_C_OBJECTS): FOMT_C_INCBIN := 1
+$(GRAPHICS_C_OBJECTS) $(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
 
-# Scan after CPP so the dependency file follows the same region as the C source.
-$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
+# Scan after CPP so the asset dependencies follow the region of the source.
+define FOMT_SCAN_GRAPHICS
 	$(FOMT_SCAN_C)
 	@$(CPP) $(CPPFLAGS) -P $< -o $(@:.d=.incbin.c)
 	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ')" >> $@
+endef
+
+$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
+	$(FOMT_SCAN_GRAPHICS)
+
+$(GRAPHICS_CC_DEPS): $(BUILD_DIR)/%.d: %.cc $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
+	$(FOMT_SCAN_GRAPHICS)
 
 # The menu's three poses share the complete tile stream from group zero.
 UI_HAND_CURSOR_DOMAIN := $(if $(filter JP,$(GAME_REGION)),jp,us)

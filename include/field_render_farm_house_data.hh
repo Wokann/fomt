@@ -2,6 +2,7 @@
 #define FIELD_RENDER_FARM_HOUSE_DATA_HH
 
 #include "field_render_rect_descriptors.hh"
+#include "map_tile_patch_frame_header.h"
 
 // QueueMapTilePatch reads the destination tile and source pointer from these
 // records.  The two bytes after destination_tile are compiler alignment for
@@ -9,19 +10,11 @@
 struct FarmHouseTilePatchDescriptor
 {
     u16 destination_tile;
-    u8 const * frame_data;
+    MapTilePatchFrameHeader const * frames;
 };
-
-
-// The native frame stream begins with two halfwords; tile bytes follow.
-struct MapTilePatchFrameHeader {
-    u16 tiles_per_frame;
-    u16 frame_count;
-};
-
 
 // Native timers compare elapsed updates against frame_duration at +0x08.
-// The animation frame count is read from frame_data, not from this field.
+// The animation frame count comes from the frame header.
 // Pointer alignment and tail alignment are natural structure padding.
 struct FarmHouseTilePatchAnimationDescriptor
 {

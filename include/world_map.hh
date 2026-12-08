@@ -175,8 +175,7 @@ static inline void QueueMapAnimationFrame(MapTilePatchAnimationState & state,
     if (state.update_pending) {
         state.update_pending = false;
         QueueMapTilePatch(map, animation.patch, state.frame, queue);
-        MapTilePatchFrameHeader const * frames =
-            reinterpret_cast<MapTilePatchFrameHeader const *>(animation.patch.frame_data);
+        MapTilePatchFrameHeader const * frames = animation.patch.frames;
         if (AdvanceMapAnimationFrame(state, frames->frame_count))
             state.frame = 0;
     }
