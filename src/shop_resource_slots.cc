@@ -99,14 +99,9 @@ struct ShopResourceSlotKeyOfValue {
     }
 };
 
-static inline ShopResourceSlotStoredEntry & ShopResourceSlotValue(RedBlackTreeNode * node)
-{
-    return static_cast<ShopResourceSlotNode *>(node)->entry;
-}
-
 static inline void const * const & ShopResourceSlotKey(RedBlackTreeNode * node)
 {
-    return ShopResourceSlotKeyOfValue()(ShopResourceSlotValue(node));
+    return ShopResourceSlotKeyOfValue()(static_cast<ShopResourceSlotNode *>(node)->entry);
 }
 
 ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(

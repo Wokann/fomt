@@ -88,20 +88,11 @@ struct TownMapMarkerKeyOfValue {
     {
         return value.position;
     }
-    TownMapMarkerPosition const & operator()(TownMapMarkerStoredEntry const & value) const
-    {
-        return value.position;
-    }
 };
-
-static inline TownMapMarkerStoredEntry & TownMapMarkerValue(RedBlackTreeNode * node)
-{
-    return static_cast<TownMapMarkerNode *>(node)->entry;
-}
 
 static inline TownMapMarkerPosition const & TownMapMarkerKey(RedBlackTreeNode * node)
 {
-    return TownMapMarkerKeyOfValue()(TownMapMarkerValue(node));
+    return static_cast<TownMapMarkerNode *>(node)->entry.position;
 }
 
 TownMapMarkerIterator TownMapMarkerCounts::InsertWithHint(

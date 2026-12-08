@@ -190,14 +190,9 @@ struct ResourceSpriteTileKeyOfValue {
     }
 };
 
-static inline ResourceSpriteTileStoredEntry & ResourceSpriteTileValue(RedBlackTreeNode * node)
-{
-    return static_cast<ResourceSpriteTileNode *>(node)->entry;
-}
-
 static inline IndexedResourceTileUnit const * const & ResourceSpriteTileKey(RedBlackTreeNode * node)
 {
-    return ResourceSpriteTileKeyOfValue()(ResourceSpriteTileValue(node));
+    return ResourceSpriteTileKeyOfValue()(static_cast<ResourceSpriteTileNode *>(node)->entry);
 }
 
 ResourceSpriteTileIterator ResourceSpriteTileCache::InsertWithHint(
@@ -466,14 +461,9 @@ struct ResourceSpritePaletteKeyOfValue {
     }
 };
 
-static inline ResourceSpritePaletteStoredEntry & ResourceSpritePaletteValue(RedBlackTreeNode * node)
-{
-    return static_cast<ResourceSpritePaletteNode *>(node)->entry;
-}
-
 static inline IndexedResourcePaletteBank const * const & ResourceSpritePaletteKey(RedBlackTreeNode * node)
 {
-    return ResourceSpritePaletteKeyOfValue()(ResourceSpritePaletteValue(node));
+    return ResourceSpritePaletteKeyOfValue()(static_cast<ResourceSpritePaletteNode *>(node)->entry);
 }
 
 ResourceSpritePaletteIterator ResourceSpritePaletteCache::InsertWithHint(
