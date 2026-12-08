@@ -52,13 +52,10 @@ static inline void SubmitBirthdaySprite(NewGameBirthdayInputCore * core,
 {
     HardwareSpriteBufferState * buffer =
         GetHardwareSpriteBuffer(&core->state);
-    u32 const & position_and_mode = reinterpret_cast<u32 const &>(attributes);
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamRecord & destination = buffer->sprites[count];
-        reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-        reinterpret_cast<u16 *>(&destination)[2] =
-            reinterpret_cast<u16 const *>(&attributes)[2];
+        CopyHardwareSpriteOamAttributes(destination, attributes);
         buffer->sprite_count = count + 1;
     }
 }
@@ -653,13 +650,12 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
         {
             HardwareSpriteBufferState * buffer =
                 GetHardwareSpriteBuffer(&core->state);
-            u32 const & position_and_mode =
-                reinterpret_cast<u32 const &>(core->cursor_attributes);
             u32 count = buffer->sprite_count;
             if (count < ARRAY_COUNT(buffer->sprites)) {
                 HardwareSpriteOamRecord & destination = buffer->sprites[count];
-                reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-                reinterpret_cast<u16 *>(&destination)[2] = core->cursor_attributes.tile_attributes;
+                memcpy(&destination, &core->cursor_attributes, sizeof(u32));
+                memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
+                    &core->cursor_attributes.tile_attributes, sizeof(u16));
                 buffer->sprite_count = count + 1;
             }
         }
@@ -669,13 +665,12 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
             {
                 HardwareSpriteBufferState * buffer =
                     GetHardwareSpriteBuffer(&core->state);
-                u32 const & position_and_mode =
-                    reinterpret_cast<u32 const &>(core->cursor_attributes);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     HardwareSpriteOamRecord & destination = buffer->sprites[count];
-                    reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-                    reinterpret_cast<u16 *>(&destination)[2] = core->cursor_attributes.tile_attributes;
+                    memcpy(&destination, &core->cursor_attributes, sizeof(u32));
+                    memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
+                        &core->cursor_attributes.tile_attributes, sizeof(u16));
                     buffer->sprite_count = count + 1;
                 }
             }
@@ -683,13 +678,12 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
             {
                 HardwareSpriteBufferState * buffer =
                     GetHardwareSpriteBuffer(&core->state);
-                u32 const & position_and_mode =
-                    reinterpret_cast<u32 const &>(core->cursor_attributes);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     HardwareSpriteOamRecord & destination = buffer->sprites[count];
-                    reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-                    reinterpret_cast<u16 *>(&destination)[2] = core->cursor_attributes.tile_attributes;
+                    memcpy(&destination, &core->cursor_attributes, sizeof(u32));
+                    memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
+                        &core->cursor_attributes.tile_attributes, sizeof(u16));
                     buffer->sprite_count = count + 1;
                 }
             }

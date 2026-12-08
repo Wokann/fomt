@@ -90,12 +90,10 @@ static inline void QueueHudCopy(HardwareDmaCopyLink & link,
 static inline void SubmitHudSprite(HardwareSpriteBufferState * buffer,
     HardwareSpriteOamRecord const & sprite)
 {
-    u32 const & position_and_mode = reinterpret_cast<u32 const &>(sprite);
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamRecord & destination = buffer->sprites[count];
-        reinterpret_cast<u32 *>(&destination)[0] = position_and_mode;
-        reinterpret_cast<u16 *>(&destination)[2] = reinterpret_cast<u16 const *>(&sprite)[2];
+        CopyHardwareSpriteOamAttributes(destination, sprite);
         buffer->sprite_count = count + 1;
     }
 }
