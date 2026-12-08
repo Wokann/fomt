@@ -81,7 +81,7 @@ void AActorEntity::RefreshSprite(u32 sprite_anim)
 
     if (ptr != nullptr)
     {
-        ptr->SetAnimation(sprite_anim);
+        ptr->sprite.SetAnimation(sprite_anim);
     }
 
     animation_countdown = GetActorAnimationDuration(game_object->GetActorAnimationArchive(), sprite_anim);
@@ -470,4 +470,14 @@ void EntitySpriteController::StartEffect(u32 index, bool persistent)
 void EntitySpriteController::SetEffectOffsetKind(u32 value)
 {
     this->effect_offset_kind = value;
+}
+
+void EntitySpriteController::SetAnimation(u32 index)
+{
+    this->sprite.SetAnimation(index);
+}
+
+u16 AActorEntity::GetAnimationCountdown() const
+{
+    return animation_countdown;
 }

@@ -208,16 +208,6 @@ inline bool AActorEntity::IsAnimationCountdownZero() const
     return zero;
 }
 
-inline u16 AActorEntity::GetAnimationCountdown() const
-{
-    return animation_countdown;
-}
-
-inline void EntitySpriteController::SetAnimation(u32 index)
-{
-    this->sprite.SetAnimation(index);
-}
-
 static inline void StartEntitySpriteEffect(EntitySpriteController * controller,
     u32 index, EntitySpriteEffectMode mode)
 {
