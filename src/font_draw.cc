@@ -38,8 +38,9 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
             {
                 bool right = column + 1 < width;
                 bool lower = row + 1 < height;
+                uptr const buffer_address = reinterpret_cast<uptr>(buffer);
                 u32 *first = reinterpret_cast<u32 *>((row * width + column) * sizeof(glyph[0])
-                    + reinterpret_cast<uptr>(buffer));
+                    + buffer_address);
                 CopyFontTile(first, glyph[0]);
                 if (lower)
                     CopyFontTile(FontBufferTile(buffer, width, column, row + 1), glyph[2]);
@@ -50,7 +51,7 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
                     if (lower)
                     {
                         right_tile = column + width * (row + 1);
-                        right_tile = right_tile * sizeof(glyph[0]) + reinterpret_cast<uptr>(buffer);
+                        right_tile = right_tile * sizeof(glyph[0]) + buffer_address;
                         CopyFontTile(reinterpret_cast<u32 *>(right_tile) + ARRAY_COUNT(glyph[0]), glyph[3]);
                     }
                 }
@@ -113,13 +114,14 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
                         glyph[2], background, foreground);
                 if (right && glyph_width > 1)
                 {
+                    uptr const buffer_address = reinterpret_cast<uptr>(buffer);
                     uptr top_left = width * row + column;
-                    top_left = top_left * sizeof(glyph[0]) + reinterpret_cast<uptr>(buffer);
+                    top_left = top_left * sizeof(glyph[0]) + buffer_address;
                     RecolorFontTile(top_left, sizeof(glyph[0]), glyph[1], background, foreground);
                     if (lower)
                     {
                         uptr bottom_left = column + width * (row + 1);
-                        bottom_left = bottom_left * sizeof(glyph[0]) + reinterpret_cast<uptr>(buffer);
+                        bottom_left = bottom_left * sizeof(glyph[0]) + buffer_address;
                         RecolorFontTile(bottom_left, sizeof(glyph[0]), glyph[3], background, foreground);
                     }
                 }

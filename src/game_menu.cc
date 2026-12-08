@@ -379,7 +379,7 @@ u32 GetMenuPanelItemCount(GameMenuPanel const * panel)
 u8 GetMenuPanelHeaderEnabled(GameMenuPanel const * panel)
 {
     u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
-    return *reinterpret_cast<u8 const *>(storage + offsetof(GameMenuPanelState, show_header));
+    return storage[offsetof(GameMenuPanelState, show_header)];
 }
 
 GameMenuTilemapPanel::~GameMenuTilemapPanel()
