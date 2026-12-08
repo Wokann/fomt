@@ -17,23 +17,6 @@
 
 enum { HORSE_RACE_PRIZE_ROW_HEIGHT = 16 };
 
-static inline u32 PrizeTileIndex(ObjTileCollectionEntry & entry)
-{
-    return GetObjTileIndex(&entry, entry.handle);
-}
-
-static inline u32 PrizePaletteBank(ObjPaletteCollectionEntry & entry)
-{
-    return entry.GetIndex();
-}
-
-static inline void QueueHorseRacePrizeBlend(HorseRaceMedalExchangeCore * core,
-    HardwareBlendOwner const & blend)
-{
-    HardwareLinkedList * list = GetHardwareCommandList(&core->state);
-    list->Append(blend.object);
-}
-
 static inline IndexedResourceGroupResult PrizeSpriteGroup(IndexedResourceHandle const & handle)
 {
     return handle.resource->GetGroupData(handle.resolved_resource[handle.current_entry_index].group_index);
@@ -85,7 +68,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
         i16 step = 0x889;
         fade.blend.Begin(step, 1, 1);
     }
-    QueueHorseRacePrizeBlend(this, blend);
+    GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     do
     {
@@ -209,7 +192,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                 i16 step = 0x889;
                 fade.blend.End(step, 1, 1);
             }
-            QueueHorseRacePrizeBlend(this, blend);
+            GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
             break;
         case 12:
@@ -385,15 +368,15 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     *palette++ = RGB(0, 31, 0);
     *palette++ = RGB(0, 0, 0);
     *palette++ = RGB(24, 16, 16);
-    reinterpret_cast<u16 *>(OBJ_PLTT + PrizePaletteBank(core->glyph_palette) * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + PrizePaletteBank(core->glyph_palette) * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
-    reinterpret_cast<u16 *>(OBJ_PLTT + PrizePaletteBank(core->glyph_palette) * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
+    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
+    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
+    reinterpret_cast<u16 *>(OBJ_PLTT + core->glyph_palette.GetIndex() * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)); ++index)
     {
         u32 character = gHorseRacePrizeExchangeCharacterCodes[index];
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
-        u32 tile = PrizeTileIndex(core->glyph_tiles) + index * UiSpriteGlyphBuffer::TileCount;
+        u32 tile = core->glyph_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount;
         CopyHardwareDma3(glyph.TileData(), reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), sizeof(glyph.tiles));
     }
 }
@@ -403,14 +386,14 @@ void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     group = PrizeSpriteGroup(core->up_arrow.resource);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + PrizePaletteBank(core->arrow_palette) * PLTT_SIZE_4BPP),
+        reinterpret_cast<void *>(OBJ_PLTT + core->arrow_palette.GetIndex() * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount());
     group = core->cursor_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        reinterpret_cast<void *>(OBJ_PLTT + PrizePaletteBank(core->cursor_palette) * PLTT_SIZE_4BPP),
+        reinterpret_cast<void *>(OBJ_PLTT + core->cursor_palette.GetIndex() * PLTT_SIZE_4BPP),
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        reinterpret_cast<void *>(OBJ_VRAM0 + PrizeTileIndex(core->cursor_tiles) * TILE_SIZE_4BPP), group.tiles.GetByteCount());
+        reinterpret_cast<void *>(OBJ_VRAM0 + core->cursor_tiles.GetTileIndex() * TILE_SIZE_4BPP), group.tiles.GetByteCount());
     NewGameTextTileBuffer<14> name;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->menu_prize_ids)); ++index)
     {
@@ -502,7 +485,7 @@ static inline void QueueHorseRacePrizeArrow(HorseRaceMedalExchangeCore * core,
     ObjTileCollectionEntry & arrow_tiles, IndexedResourceTileRange const & tiles, u32 tile_offset)
 {
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-        tiles.GetData(), PrizeTileIndex(arrow_tiles), tile_offset, tiles.GetByteCount());
+        tiles.GetData(), arrow_tiles.GetTileIndex(), tile_offset, tiles.GetByteCount());
 }
 
 void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
@@ -517,8 +500,8 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         parameters.x = 12;
         parameters.y = core->selection * HORSE_RACE_PRIZE_ROW_HEIGHT -
             static_cast<i16>(core->first_visible_row * HORSE_RACE_PRIZE_ROW_HEIGHT - 40);
-        parameters.tile_offset = PrizeTileIndex(core->cursor_tiles);
-        parameters.palette_offset = PrizePaletteBank(core->cursor_palette);
+        parameters.tile_offset = core->cursor_tiles.GetTileIndex();
+        parameters.palette_offset = core->cursor_palette.GetIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
         HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
@@ -531,8 +514,8 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         parameters = core->up_arrow.parameters;
         parameters.x = 232;
         parameters.y = 26;
-        parameters.tile_offset = PrizeTileIndex(core->arrow_tiles) + 4;
-        parameters.palette_offset = PrizePaletteBank(core->arrow_palette);
+        parameters.tile_offset = core->arrow_tiles.GetTileIndex() + 4;
+        parameters.palette_offset = core->arrow_palette.GetIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
         QueueHorseRacePrizeArrow(core, core->arrow_tiles, group.tiles, 4);
@@ -547,8 +530,8 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         parameters = core->down_arrow.parameters;
         parameters.x = 232;
         parameters.y = 152;
-        parameters.tile_offset = PrizeTileIndex(core->arrow_tiles) + 8;
-        parameters.palette_offset = PrizePaletteBank(core->arrow_palette);
+        parameters.tile_offset = core->arrow_tiles.GetTileIndex() + 8;
+        parameters.palette_offset = core->arrow_palette.GetIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
         QueueHorseRacePrizeArrow(core, core->arrow_tiles, group.tiles, 8);
@@ -573,7 +556,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     attributes.size = 0;
 #endif
-    attributes.palette_bank = static_cast<u16>(PrizePaletteBank(core->glyph_palette));
+    attributes.palette_bank = static_cast<u16>(core->glyph_palette.GetIndex());
     attributes.affine_coefficient = 0;
     attributes.mosaic = 1;
     while (--core->glyph_count >= 0)
@@ -581,7 +564,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         attributes.priority = core->glyphs[core->glyph_count].priority;
         attributes.x = core->glyphs[core->glyph_count].x;
         attributes.y = core->glyphs[core->glyph_count].y;
-        attributes.tile_index = PrizeTileIndex(core->glyph_tiles) +
+        attributes.tile_index = core->glyph_tiles.GetTileIndex() +
             core->glyphs[core->glyph_count].glyph_index * UiSpriteGlyphBuffer::TileCount;
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         u32 count = buffer->sprite_count;

@@ -167,13 +167,6 @@ choose_continuation:
         return SceneTransitionOwner(new IntroMenuTransition);
 }
 
-static inline void QueueIntroSceneBlend(IntroSceneCore * core, HardwareBlendOwner const & owner)
-{
-    HardwareLinkedList * list =
-        GetHardwareCommandList(&core->state);
-    list->Append(owner.object);
-}
-
 void StartIntroSceneCore(IntroSceneCore * core)
 {
     EnableHardwareForcedBlank(core);
@@ -183,7 +176,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
-    QueueIntroSceneBlend(core, owner);
+    GetHardwareCommandList(&core->state)->Append(owner.object);
     core->startup_phase = 0;
     core->music_players[0].Start(AUDIO_UNUSED_SLOT_000);
 
@@ -209,7 +202,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
             if (core->startup_hold_frames <= 0)
             {
                 EndHardwareBlend(&owner.object->blend, 0x889, 1, 0);
-                QueueIntroSceneBlend(core, owner);
+                GetHardwareCommandList(&core->state)->Append(owner.object);
                 core->startup_phase = 2;
             }
             break;
@@ -251,7 +244,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
-    QueueIntroSceneBlend(core, owner);
+    GetHardwareCommandList(&core->state)->Append(owner.object);
     core->music_players[0].Start(AUDIO_BGM_TITLE_SCREEN);
     core->sprite_matrix.pa = 0x400;
     core->sprite_matrix.pb = 0;
@@ -491,7 +484,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             HardwareBlendObject * object = owner.object;
             i16 step = 0x889;
             EndHardwareBlend(&object->blend, step, 1, 0);
-            QueueIntroSceneBlend(core, owner);
+            GetHardwareCommandList(&core->state)->Append(owner.object);
             core->startup_phase = 16;
             break;
         }
