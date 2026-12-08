@@ -916,9 +916,10 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);
+    volatile u16 * const text_palette = reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
+    text_palette[0] = RGB(0, 31, 0);
+    text_palette[1] = RGB(0, 0, 0);
+    text_palette[2] = RGB(24, 16, 16);
     reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[0] = RGB(0, 31, 0);
     reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[1] = RGB(0, 0, 0);
     reinterpret_cast<u16 *>(OBJ_PLTT + core->palette_618.GetIndex() * PLTT_SIZE_4BPP)[2] = RGB(24, 16, 16);

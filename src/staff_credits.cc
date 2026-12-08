@@ -247,9 +247,10 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     Unpack(gSharedSceneBackgroundLayer0Tilemap, reinterpret_cast<void *>(BG_SCREEN_ADDR(25)));
 #endif
-    *reinterpret_cast<volatile u16 *>(BG_PLTT) = black;
-    reinterpret_cast<volatile u16 *>(BG_PLTT)[2 * PLTT_SIZE_4BPP / sizeof(u16) + 1] = RGB(30, 30, 30);
-    reinterpret_cast<volatile u16 *>(BG_PLTT)[2 * PLTT_SIZE_4BPP / sizeof(u16) + 2] = RGB(15, 15, 15);
+    volatile u16 * const bg_palette = reinterpret_cast<volatile u16 *>(BG_PLTT);
+    bg_palette[0] = black;
+    bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 1] = RGB(30, 30, 30);
+    bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 2] = RGB(15, 15, 15);
 
     FillHardwareDma3(~0u, work.tilemap, sizeof(work.tilemap));
     tile = CREDITS_TEXT_TILE_BASE;

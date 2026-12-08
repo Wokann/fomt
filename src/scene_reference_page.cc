@@ -364,9 +364,10 @@ void LoadReferencePageGraphics(ReferencePageSceneCore * core)
     FillHardwareDma3(0x00030003, reinterpret_cast<void *>(BG_VRAM + 0xE000), BG_SCREEN_SIZE);
     DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_VRAM + 0xE800), 0, 0, 32, 3, 0, 0);
     CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[0] = 0x03E0;
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[1] = 0;
-    reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP)[2] = 0x4218;
+    volatile u16 * const text_palette = reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
+    text_palette[0] = 0x03E0;
+    text_palette[1] = 0;
+    text_palette[2] = 0x4218;
     reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[0] = 0x03E0;
     reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[1] = 0;
     reinterpret_cast<volatile u16 *>(OBJ_PLTT + core->title_sprite_palette.GetIndex() * PLTT_SIZE_4BPP)[2] = 0x4218;
