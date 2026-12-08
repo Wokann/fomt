@@ -7,8 +7,11 @@ struct MoneyAccountRecord {
     u32 income;
     u32 expense;
 
-    MoneyAccountRecord(u32 income = 0, u32 expense = 0)
-        : income(income), expense(expense) {}
+    void Clear()
+    {
+        income = 0;
+        expense = 0;
+    }
 
     static void * operator new(size_t, void * storage) throw() { return storage; }
 };
@@ -22,7 +25,7 @@ struct MoneyAccountHistory {
     {
         u32 active = other.count;
         MoneyAccountRecord const * start = other.Begin();
-        // The record arena is word storage; derive its byte extent from the type.
+        // Preserve the native copy constructor's operand order.
         u32 end_address = active * sizeof(MoneyAccountRecord);
         end_address += reinterpret_cast<u32>(start);
         MoneyAccountRecord const * last = reinterpret_cast<MoneyAccountRecord const *>(end_address);
@@ -48,14 +51,13 @@ struct MoneyAccountHistory {
     }
 
     u32 count;
-    // Slots are constructed only when appended. Default-constructing a full
-    // record array would incorrectly clear the unused native save storage.
-    u32 storage[sizeof(MoneyAccountRecord) * Capacity / sizeof(u32)];
+    // Clear new records explicitly so inactive slots keep their save bytes.
+    MoneyAccountRecord storage[Capacity];
 
     u32 Size() const { return count; }
     bool Empty() const { return count == 0; }
-    MoneyAccountRecord * Begin() { return reinterpret_cast<MoneyAccountRecord *>(storage); }
-    MoneyAccountRecord const * Begin() const { return reinterpret_cast<MoneyAccountRecord const *>(storage); }
+    MoneyAccountRecord * Begin() { return storage; }
+    MoneyAccountRecord const * Begin() const { return storage; }
     MoneyAccountRecord * End() { return &(*this)[count]; }
 
     void Append(MoneyAccountRecord const & value)
@@ -97,7 +99,7 @@ struct MoneyAccountHistory {
     {
         if (index >= count)
             return Begin();
-        return reinterpret_cast<MoneyAccountRecord const *>(storage) + (count - (index + 1));
+        return storage + (count - (index + 1));
     }
 
     // The original maximum readers require a nonempty history. Initialization
@@ -114,12 +116,12 @@ struct MoneyAccountHistory {
 
     MoneyAccountRecord & operator[](u32 index)
     {
-        return reinterpret_cast<MoneyAccountRecord *>(storage)[index];
+        return storage[index];
     }
 
     MoneyAccountRecord const & operator[](u32 index) const
     {
-        return reinterpret_cast<MoneyAccountRecord const *>(storage)[index];
+        return storage[index];
     }
 };
 

@@ -23,10 +23,16 @@ MoneyAccount * InitializeMoneyAccount(MoneyAccount * account)
 
 void AddMoneyToAccount(MoneyAccount * account, u32 amount)
 {
-    if (account->seasonal_history.Empty())
-        account->seasonal_history.Append(MoneyAccountRecord());
-    if (account->daily_history.Empty())
-        account->daily_history.Append(MoneyAccountRecord());
+    if (account->seasonal_history.Empty()) {
+        MoneyAccountRecord record;
+        record.Clear();
+        account->seasonal_history.Append(record);
+    }
+    if (account->daily_history.Empty()) {
+        MoneyAccountRecord record;
+        record.Clear();
+        account->daily_history.Append(record);
+    }
 
     u32 old_balance = account->GetBalance();
     account->balance = old_balance + LimitedAmount(1000000000u - old_balance, amount);
@@ -44,10 +50,16 @@ void AddMoneyToAccount(MoneyAccount * account, u32 amount)
 bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount)
 {
     // Native callers also get an empty record when a purchase is rejected.
-    if (account->seasonal_history.Empty())
-        account->seasonal_history.Append(MoneyAccountRecord());
-    if (account->daily_history.Empty())
-        account->daily_history.Append(MoneyAccountRecord());
+    if (account->seasonal_history.Empty()) {
+        MoneyAccountRecord record;
+        record.Clear();
+        account->seasonal_history.Append(record);
+    }
+    if (account->daily_history.Empty()) {
+        MoneyAccountRecord record;
+        record.Clear();
+        account->daily_history.Append(record);
+    }
 
     if (amount > account->balance)
         return false;
@@ -76,7 +88,9 @@ void StartMoneyAccountDay(MoneyAccount * account)
     }
     while (account->daily_history.Size() >= 30)
         account->daily_history.Erase(account->daily_history.Begin());
-    account->daily_history.Append(MoneyAccountRecord());
+    MoneyAccountRecord record;
+    record.Clear();
+    account->daily_history.Append(record);
 }
 
 void StartMoneyAccountSeason(MoneyAccount * account)
@@ -103,8 +117,12 @@ void StartMoneyAccountSeason(MoneyAccount * account)
     }
     while (account->seasonal_history.Size() >= 4)
         account->seasonal_history.Erase(account->seasonal_history.Begin());
-    account->seasonal_history.Append(MoneyAccountRecord());
-    account->daily_history.Assign(1, MoneyAccountRecord());
+    MoneyAccountRecord seasonal_record;
+    seasonal_record.Clear();
+    account->seasonal_history.Append(seasonal_record);
+    MoneyAccountRecord daily_record;
+    daily_record.Clear();
+    account->daily_history.Assign(1, daily_record);
 }
 
 MoneyAccountRecord const * GetMoneyAccountDailyRecord(MoneyAccount const * account, u32 index)
