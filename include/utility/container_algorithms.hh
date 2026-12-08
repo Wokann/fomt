@@ -53,7 +53,7 @@ inline Output copy_ptrs_inl(Input first, Input last, Output result,
 {
     if (last != first) {
         size_t bytes = reinterpret_cast<char const *>(last) - reinterpret_cast<char const *>(first);
-        return reinterpret_cast<Output>(static_cast<char *>(memmove(result, first, bytes)) + bytes);
+        return static_cast<Output>(memmove(result, first, bytes)) + bytes / sizeof(*result);
     }
     return result;
 }
