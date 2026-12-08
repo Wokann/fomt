@@ -178,10 +178,10 @@ void RenderNewGameMenuLabelTiles(NewGameMenuCore *)
 void SubmitNewGameMenuChoiceSprite(NewGameMenuCore * core, u32 row,
     NewGameMenuSpriteAttributes attributes)
 {
-    attributes.y += 8 + (row * 2 + 1) * 8;
-    attributes.x += core->choices[row] != 0 ? 192 : 128;
+    attributes.bits.y += 8 + (row * 2 + 1) * 8;
+    attributes.bits.x += core->choices[row] != 0 ? 192 : 128;
     if (row == 1 && core->active_row != 1)
-        attributes.affine_mode = 2;
+        attributes.bits.affine_mode = 2;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
         &core->state);
@@ -194,8 +194,8 @@ void SubmitNewGameMenuCursorSprite(NewGameMenuCore * core, u32 row,
     if (row == 1)
         row = 0;
     NewGameMenuSpriteAttributes attributes = initial;
-    attributes.y += 8 + (row * 2 + 1) * 8;
-    attributes.x += 16;
+    attributes.bits.y += 8 + (row * 2 + 1) * 8;
+    attributes.bits.x += 16;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
         &core->state);

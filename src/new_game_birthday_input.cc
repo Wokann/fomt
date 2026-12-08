@@ -322,14 +322,14 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #if defined(REGION_JP)
     i32 cell_width = core->cursor_column * 32;
     i32 gutter = core->cursor_column * 2 + 2;
-    core->cursor_attributes.x = cell_width + gutter;
+    core->cursor_attributes.bits.x = cell_width + gutter;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->cursor_attributes.x = core->cursor_column * 16;
+    core->cursor_attributes.bits.x = core->cursor_column * 16;
 #endif
     if (core->cursor_row > 0)
-        core->cursor_attributes.y = (core->cursor_row - 1) * 18 + 64;
+        core->cursor_attributes.bits.y = (core->cursor_row - 1) * 18 + 64;
     else
-        core->cursor_attributes.y = 40;
+        core->cursor_attributes.bits.y = 40;
 
     if (core->cursor_row == 0)
     {
@@ -472,16 +472,16 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
     OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()][7] = RGB(31, 19, 0);
     FillHardwareDma3(0, &core->cursor_attributes, sizeof(core->cursor_attributes));
 #if defined(REGION_JP)
-    core->cursor_attributes.size = 2;
-    core->cursor_attributes.shape = 1;
+    core->cursor_attributes.bits.size = 2;
+    core->cursor_attributes.bits.shape = 1;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->cursor_attributes.size = 1;
-    core->cursor_attributes.shape = 0;
+    core->cursor_attributes.bits.size = 1;
+    core->cursor_attributes.bits.shape = 0;
 #endif
-    core->cursor_attributes.object_mode = 1;
-    core->cursor_attributes.tile_index = core->cursor_tiles.GetTileIndex();
-    core->cursor_attributes.palette_bank = core->cursor_palette.GetIndex();
-    core->cursor_attributes.priority = 3;
+    core->cursor_attributes.bits.object_mode = 1;
+    core->cursor_attributes.bits.tile_index = core->cursor_tiles.GetTileIndex();
+    core->cursor_attributes.bits.palette_bank = core->cursor_palette.GetIndex();
+    core->cursor_attributes.bits.priority = 3;
     for (int tile = 0; tile < 8; ++tile) {
         for (int row = 0; row < 8; ++row) {
             OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex() + tile][row] = 0x77777777;
@@ -490,11 +490,11 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #if defined(REGION_JP)
     i32 cell_width = core->cursor_column * 32;
     i32 gutter = core->cursor_column * 2 + 2;
-    core->cursor_attributes.x = cell_width + gutter;
+    core->cursor_attributes.bits.x = cell_width + gutter;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->cursor_attributes.x = core->cursor_column * 16;
+    core->cursor_attributes.bits.x = core->cursor_column * 16;
 #endif
-    core->cursor_attributes.y = 40;
+    core->cursor_attributes.bits.y = 40;
 }
 
 void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
@@ -628,37 +628,34 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
             u32 count = buffer->sprite_count;
             if (count < ARRAY_COUNT(buffer->sprites)) {
                 HardwareSpriteOamSlot & destination = buffer->sprites[count];
-                memcpy(&destination, &core->cursor_attributes, sizeof(u32));
-                memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                    reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
+                destination.words.position_and_mode = core->cursor_attributes.words.position_and_mode;
+                destination.words.tile_palette = core->cursor_attributes.words.tile_palette;
                 buffer->sprite_count = count + 1;
             }
         }
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         if (core->cursor_row == 0) {
-            core->cursor_attributes.x = core->cursor_column * 16 + 16;
+            core->cursor_attributes.bits.x = core->cursor_column * 16 + 16;
             {
                 HardwareSpriteBufferState * buffer =
                     GetHardwareSpriteBuffer(&core->state);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     HardwareSpriteOamSlot & destination = buffer->sprites[count];
-                    memcpy(&destination, &core->cursor_attributes, sizeof(u32));
-                    memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                        reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
+                    destination.words.position_and_mode = core->cursor_attributes.words.position_and_mode;
+                    destination.words.tile_palette = core->cursor_attributes.words.tile_palette;
                     buffer->sprite_count = count + 1;
                 }
             }
-            core->cursor_attributes.x = core->cursor_column * 16 + 32;
+            core->cursor_attributes.bits.x = core->cursor_column * 16 + 32;
             {
                 HardwareSpriteBufferState * buffer =
                     GetHardwareSpriteBuffer(&core->state);
                 u32 count = buffer->sprite_count;
                 if (count < ARRAY_COUNT(buffer->sprites)) {
                     HardwareSpriteOamSlot & destination = buffer->sprites[count];
-                    memcpy(&destination, &core->cursor_attributes, sizeof(u32));
-                    memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
-                        reinterpret_cast<u8 const *>(&core->cursor_attributes) + sizeof(u32), sizeof(u16));
+                    destination.words.position_and_mode = core->cursor_attributes.words.position_and_mode;
+                    destination.words.tile_palette = core->cursor_attributes.words.tile_palette;
                     buffer->sprite_count = count + 1;
                 }
             }

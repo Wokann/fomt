@@ -3,6 +3,7 @@
 
 #include "prelude.h"
 #include "font_draw.hh"
+#include "hardware_sprite_buffer.hh"
 #include "ui_text_commands.hh"
 #include "gbaio.h"
 
@@ -105,7 +106,7 @@ typedef NewGameTextTileBuffer<1> UiSpriteGlyphBuffer;
 // Menu OAM coordinates use their wrapped hardware representation, not the
 // signed offsets stored in sprite archives. Only the first six bytes are
 // copied to OAM; the destination's affine coefficient is left untouched.
-struct NewGameMenuSpriteAttributes {
+struct NewGameMenuSpriteAttributeBits {
     u32 y : 8;
     u32 affine_mode : 2;
     u32 object_mode : 2;
@@ -121,6 +122,13 @@ struct NewGameMenuSpriteAttributes {
     u16 priority : 2;
     u16 palette_bank : 4;
     u16 affine_coefficient;
+};
+
+struct NewGameMenuSpriteAttributes {
+    union {
+        NewGameMenuSpriteAttributeBits bits;
+        HardwareSpriteOamWords words;
+    };
 };
 
 

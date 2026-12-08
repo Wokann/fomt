@@ -37,14 +37,16 @@ struct HardwareSpriteOamRecord {
     u16 affine_coefficient;
 };
 
+struct HardwareSpriteOamWords {
+    u32 position_and_mode;
+    u16 tile_palette;
+    u16 affine_coefficient;
+};
+
 // Buffered hardware slots can also be written a word or halfword at a time.
 union HardwareSpriteOamSlot {
     struct HardwareSpriteOamRecord bits;
-    struct {
-        u32 position_and_mode;
-        u16 tile_palette;
-        u16 affine_coefficient;
-    } words;
+    struct HardwareSpriteOamWords words;
 };
 
 // The UI emitter updates attr1 as a halfword, not as the complete attr0/1
