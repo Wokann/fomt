@@ -13,7 +13,7 @@ void ClearVBlankGuardedCommandList(struct HardwareLinkedList * list)
 // This retained cleanup installs the HardwareInterruptList table before
 // base cleanup. Its original emitting unit is still unknown; keep the native
 // ABI body until its relationship to the earlier destructor is recovered.
-void DestroyVBlankGuardedCommandList(struct HardwareLinkedList * list, u32 flags)
+void DestroyVBlankGuardedCommandList(HardwareInterruptList * list, u32 flags)
 {
     *reinterpret_cast<void ***>(reinterpret_cast<u8 *>(list) + 8) =
         reinterpret_cast<void **>(__vt_21HardwareInterruptList);

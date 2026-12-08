@@ -84,17 +84,19 @@ EXTERN_C
 typedef void (*HardwareLinkVirtualFunction)(void);
 
 // Direct native entry points for the remaining C and assembly callers.
-void DestroyHardwareLinkBase(void * object, u32 flags);
-u32 RunHardwareSentinelLink(void);
-void DestroyHardwareLinkedList(void * object, u32 flags);
-u32 RunHardwareLinkedList(struct HardwareLinkedList * list);
+void DestroyHardwareLinkBase(struct HardwareLinkBase * link, u32 flags);
+void DestroyHardwareLinkedList(struct HardwareLinkedList * list, u32 flags);
+#ifndef __cplusplus
+u8 RunHardwareSentinelLink(struct HardwareLink * link);
+u8 RunHardwareLinkedList(struct HardwareLinkedList * list);
+#endif
 void AppendHardwareLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
 void RemoveHardwareLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
 void ClearHardwareLinkedList(struct HardwareLinkedList * list);
 void SpliceHardwareLinkedLists(struct HardwareLinkedList * destination, struct HardwareLinkedList * source);
 void SwapHardwareLinkedLists(struct HardwareLinkedList * first, struct HardwareLinkedList * second);
 u32 IsHardwareLinkedListEmpty(struct HardwareLinkedList * list);
-u32 IsHardwareLinkAttached(struct HardwareLinkBase * link);
+u32 IsHardwareLinkAttached(struct HardwareLinkBase const * link);
 void InitializeHardwareLinkBase(struct HardwareLinkBase * link);
 
 EXTERN_C_END

@@ -40,12 +40,12 @@ struct HardwareInterruptList {
 
 EXTERN_C
 
-void ClearHardwareInterruptList(struct HardwareLinkedList * list);
-void DestroyHardwareInterruptList(struct HardwareLinkedList * list, u32 flags);
-void AppendHardwareInterruptLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
-void RemoveHardwareInterruptLink(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
-void SpliceHardwareInterruptLists(struct HardwareLinkedList * list, struct HardwareLinkedList * source);
-void SwapHardwareInterruptLists(struct HardwareLinkedList * list, struct HardwareLinkedList * other);
+void ClearHardwareInterruptList(struct HardwareInterruptList * list);
+void DestroyHardwareInterruptList(struct HardwareInterruptList * list, u32 flags);
+void AppendHardwareInterruptLink(struct HardwareInterruptList * list, struct HardwareLinkBase * link);
+void RemoveHardwareInterruptLink(struct HardwareInterruptList * list, struct HardwareLinkBase * link);
+void SpliceHardwareInterruptLists(struct HardwareInterruptList * list, struct HardwareLinkedList * source);
+void SwapHardwareInterruptLists(struct HardwareInterruptList * list, struct HardwareLinkedList * other);
 
 EXTERN_C_END
 
