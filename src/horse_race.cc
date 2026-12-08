@@ -1009,7 +1009,7 @@ extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
 {
     FillHardwareDma3(0, BG_CHAR_BLOCKS[2], 0x2C00);
     FillHardwareDma3(0, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
-    u16 (*tilemap)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(31));
+    u16 (*tilemap)[32] = BG_VRAM_DATA->screen_rows[31];
     for (u32 row = 0; row < 22; ++row)
         for (u32 column = 0; column < 32; ++column)
             tilemap[row][column] = 0x2000 + row * 32 + column;

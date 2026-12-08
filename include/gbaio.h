@@ -43,6 +43,7 @@ static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT
 // Character blocks and screen blocks share the background VRAM address range.
 union BgVram
 {
+    u8 bytes[BG_VRAM_SIZE];
     u32 tiles[BG_VRAM_SIZE / TILE_SIZE_4BPP][TILE_SIZE_4BPP / sizeof(u32)];
     u8 character_blocks[BG_VRAM_SIZE / BG_CHAR_SIZE][BG_CHAR_SIZE];
     u16 screen_blocks[BG_VRAM_SIZE / BG_SCREEN_SIZE][BG_SCREEN_SIZE / sizeof(u16)];

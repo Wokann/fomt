@@ -153,7 +153,7 @@ static inline void StoreMenuSpriteAttributes(HardwareSpriteBufferState * buffer,
 
 void RenderNewGameMenuLabelTiles(NewGameMenuCore *)
 {
-    u16 (*screen)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(29));
+    u16 (*screen)[32] = BG_VRAM_DATA->screen_rows[29];
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP],
         TILE_SIZE_4BPP);
     FillHardwareDma3(~u32(0), screen, BG_SCREEN_SIZE);

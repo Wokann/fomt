@@ -14,11 +14,8 @@ struct GameEventVariableList {
     GameEventVariableList(GameEventVariableList const & other) : count(0)
     {
         u32 const copied_count = other.count;
-        u16 const * const first = other.values;
-        u16 const * const last = first + copied_count;
-        if (first != last)
-            memmove(values, first, reinterpret_cast<u8 const *>(last) -
-                reinterpret_cast<u8 const *>(first));
+        if (copied_count != 0)
+            memmove(values, other.values, copied_count * sizeof(values[0]));
         count = copied_count;
     }
 

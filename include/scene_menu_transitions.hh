@@ -447,10 +447,7 @@ struct IntroStoryTransition : SceneTransition
 
 struct GameCubeLinkTransition : SceneTransition {
     GameCubeLinkTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene()
-    {
-        return SceneOwner(new GameCubeLinkScene(continuation, save));
-    }
+    virtual SceneOwner CreateScene();
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;

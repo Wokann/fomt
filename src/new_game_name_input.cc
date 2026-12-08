@@ -266,7 +266,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     if (core->prompt)
         core->prompt_buffer.DrawString(0, 0, core->prompt);
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
-        core->prompt_buffer.TileData(), reinterpret_cast<void *>(BG_VRAM + (count + 1) * stride),
+        core->prompt_buffer.TileData(), BG_VRAM_DATA->bytes + (count + 1) * stride,
         core->prompt_buffer.TileBytes());
     UiStateOwner * ui = core->ui_state;
     HardwareCoreState * hw = GetHardwareCoreState(&core->state);
@@ -341,7 +341,7 @@ void RenderNameInputName(NewGameNameInputCore * core)
     buffer.DrawString(144, 0, core->name);
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
     DmaTransferDescriptor transfer(buffer.tiles,
-        reinterpret_cast<void *>(VRAM + bytes * ARRAY_COUNT(core->keyboard_buffers)), bytes);
+        BG_VRAM_DATA->bytes + bytes * ARRAY_COUNT(core->keyboard_buffers), bytes);
     AppendTextDmaTransfer(queue, transfer);
 }
 
