@@ -56,8 +56,7 @@ inline void ScrollMenuSpriteRows::Grow(ScrollMenuSpriteRow * old_end, u32 count,
     std::destroy(first, last);
     if (first != nullptr)
         free(first);
-    ScrollMenuSpriteRow * new_capacity_end = reinterpret_cast<ScrollMenuSpriteRow *>(
-        new_size * sizeof(ScrollMenuSpriteRow) + reinterpret_cast<uptr>(replacement));
+    ScrollMenuSpriteRow * new_capacity_end = replacement + new_size;
     first = replacement;
     last = current;
     allocation.end = new_capacity_end;
