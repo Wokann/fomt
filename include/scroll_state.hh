@@ -54,7 +54,7 @@ private:
 // CPU-side tilemap rows and their queued display upload.
 struct ScrollState {
     ScrollState(u32 count, HardwareLinkedList * commands,
-        HardwareDisplayState * display, u8 * destination);
+        HardwareDisplayState * display, u16 * destination);
     HardwareLinkedList * commands;
     i16 height;
     i16 last_rendered_position;
@@ -62,7 +62,7 @@ struct ScrollState {
     i16 scroll_offset;
     i16 position;
     i16 bottom_limit;
-    u8 * destination;
+    u16 * destination;
     HardwareDisplayState * display;
     ScrollBufferRows rows;
     ScrollBufferUploadCommand upload;

@@ -221,7 +221,7 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * sa
     : menu(owner),
       scroll(new ScrollState(rows, GetHardwareCommandList(&owner->state),
           GetHardwareDisplayState(&owner->state),
-          reinterpret_cast<u8 *>(BG_SCREEN_ADDR(30)))),
+          BG_SCREEN_BLOCKS[30])),
       save_image(save), scroll_position(0)
 {
     title.Clear();

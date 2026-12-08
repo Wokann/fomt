@@ -2131,7 +2131,7 @@ asm_unified(
     "adds r0, r5, #0\n"
     "movs r1, #100\n"
     "adds r2, r4, #0\n"
-    "bl __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUc\n"
+    "bl __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs\n"
 #if defined(REGION_JP)
     "ldr r6, [sp, #324]\n"
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)

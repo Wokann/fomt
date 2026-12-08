@@ -54,7 +54,7 @@ inline ScrollBufferRows::ScrollBufferRows(u32 count)
 }
 
 ScrollState::ScrollState(u32 count, HardwareLinkedList * commands,
-    HardwareDisplayState * display, u8 * destination)
+    HardwareDisplayState * display, u16 * destination)
     : commands(commands), display(display), rows(count), upload()
 {
     memset(rows.first, 0xFF, count * sizeof(ScrollBufferRow));
@@ -86,14 +86,14 @@ extern "C" void UploadScrollBufferRows(ScrollState * state, i32 first, i32 last)
         i32 before_wrap = count - wrapped;
         SetScrollBufferTransfers(&state->upload,
             &state->rows[first],
-            state->destination + (32 - before_wrap) * 64, before_wrap * 64,
+            state->destination + (32 - before_wrap) * 32, before_wrap * 64,
             &state->rows[first + before_wrap],
             state->destination, wrapped * 64);
         state->commands->Append(&state->upload);
     } else {
         SetScrollBufferTransfers(&state->upload,
             &state->rows[first],
-            state->destination + (first & 31) * 64, count * 64,
+            state->destination + (first & 31) * 32, count * 64,
             nullptr, nullptr, 0);
         state->commands->Append(&state->upload);
     }
