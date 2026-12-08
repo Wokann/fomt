@@ -49,11 +49,6 @@ struct HardwareKeySnapshot {
     {
         return value & mask;
     }
-
-    u8 Byte(u32 index) const
-    {
-        return reinterpret_cast<u8 const *>(&value)[index];
-    }
 };
 
 #endif

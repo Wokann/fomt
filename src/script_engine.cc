@@ -79,12 +79,6 @@ static inline char const * ScriptCallText(ScriptEngine const & engine, u32 id)
     return gText_ScriptEngineUi_Error;
 }
 
-static inline char const * ScriptCallOptionalText(ScriptEngine const & engine, u32 id)
-{
-    return id == static_cast<u32>(-1) ? gText_ScriptEngineUi_FallbackNone
-        : ScriptCallText(engine, id);
-}
-
 static inline bool HasScriptMinigameExperience(HarvestSprite const & sprite, HarvestSprite::Task task)
 {
     return sprite.GetMinigameExp(task) != 0;

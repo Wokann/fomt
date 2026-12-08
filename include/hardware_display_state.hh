@@ -114,11 +114,6 @@ struct HardwareDisplayState {
         background_scroll[layer][1] = value;
     }
 
-    void SetDisplayControl(HardwareDisplayRegisterValue const & input)
-    {
-        WriteHardwareDisplayHalfword(control.dispcnt, input.value);
-    }
-
     void SetBlendControl(HardwareDisplayRegisterValue const & control)
     {
         WriteHardwareDisplayHalfword(blend_control, control.value);
@@ -133,12 +128,6 @@ struct HardwareDisplayState {
     void SetBackgroundY(unsigned int index, HardwareDisplayRegisterValue const & input)
     {
         WriteHardwareDisplayHalfword(background_scroll[index][1],
-            ReadHardwareDisplayHalfword(input.value));
-    }
-
-    void SetBackgroundControl(unsigned int index, HardwareDisplayRegisterValue const & input)
-    {
-        WriteHardwareDisplayHalfword(background_control[index],
             ReadHardwareDisplayHalfword(input.value));
     }
 #endif
