@@ -487,7 +487,7 @@ extern "C" void SetMenuGridCellIconFromArchive(GameMenuTilemapPanel * panel, u32
         IndexedResourcePaletteBank const * source = panel->icons[index].GetPalette();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_PLTT + (index + 3) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            BG_PLTT_BANKS[index + 3], PLTT_SIZE_4BPP);
     }
 
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
@@ -518,7 +518,7 @@ extern "C" void SetMenuGridCellIconFromData(GameMenuTilemapPanel * panel, u32 in
         IndexedResourcePaletteBank const * source = palette;
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_PLTT + (index + 3) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            BG_PLTT_BANKS[index + 3], PLTT_SIZE_4BPP);
     }
 
     MenuGridPosition position = (&gMenuGridTilePositions[1])[index];
@@ -588,7 +588,7 @@ extern "C" void SetMenuGridHeaderIconFromArchive(GameMenuTilemapPanel * panel,
         IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
     }
 
     MenuGridPosition position = gMenuGridTilePositions[0];
@@ -620,7 +620,7 @@ extern "C" void SetMenuGridHeaderIconFromData(GameMenuTilemapPanel * panel,
         IndexedResourcePaletteBank const * source = panel->header_icon.GetPalette();
         HardwareDmaQueue * queue = panel->dma_queue;
         QueueHardwareDmaTransfer(queue, source,
-            reinterpret_cast<void *>(BG_PLTT + 2 * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+            BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
     }
 
     MenuGridPosition position = gMenuGridTilePositions[0];

@@ -141,7 +141,7 @@ extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * cor
     Unpack(gHarvestingMinigameBg2TilemapLz, BG_SCREEN_BLOCKS[31]);
     Unpack(gHarvestingMinigameBg1TilemapLz, BG_SCREEN_BLOCKS[30]);
     Unpack(gHarvestingMinigameBgTilesLz, BG_CHAR_BLOCKS[0]);
-    CopyHardwareDma3(gHarvestingMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    CopyHardwareDma3(gHarvestingMinigameBgPalettes, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,

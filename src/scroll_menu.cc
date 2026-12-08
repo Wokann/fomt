@@ -36,7 +36,7 @@ ScrollMenu::ScrollMenu(u8 select_exit)
     Fill2DGfxTilemapRect(BG_SCREEN_BLOCKS[28] + 4, 1, 22, 2, 0, 32);
     WriteHardwareDisplayRegister(GetHardwareDisplayState(&this->state)->background_scroll[0][1], 0xFFFC);
     u8 const * palette = gUiSharedPalette;
-    CopyHardwareDma3(palette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
+    CopyHardwareDma3(palette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     CopyHardwareDma3(palette, reinterpret_cast<void *>(OBJ_PLTT), PLTT_SIZE_4BPP);
 
     UiSpriteGlyphBuffer glyph;

@@ -914,8 +914,8 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    volatile u16 * const text_palette = reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
+    volatile u16 * const text_palette = BG_PLTT_BANKS[2];
     text_palette[0] = RGB(0, 31, 0);
     text_palette[1] = RGB(0, 0, 0);
     text_palette[2] = RGB(24, 16, 16);
@@ -1197,7 +1197,7 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
     Unpack(gUiThreeLayerBackgroundTilemap2, core->background_tilemap.race + 0x100);
     Unpack(gUiThreeLayerBackgroundTilemap3, core->background_tilemap.race + 0x180);
     Unpack(gUiThreeLayerBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
-    CopyHardwareDma3(gUiThreeLayerBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    CopyHardwareDma3(gUiThreeLayerBackgroundPalette, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,

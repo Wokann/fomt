@@ -1179,8 +1179,9 @@ void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
     FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
     FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     Unpack(gIntroStoryBackgroundTiles, BG_CHAR_BLOCKS[0]);
-    CopyHardwareDma3(gIntroStoryBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), 2 * PLTT_SIZE_4BPP);
-    *reinterpret_cast<volatile u16 *>(BG_PLTT) = RGB(31, 31, 31);
+    CopyHardwareDma3(gIntroStoryBackgroundPalettes, BG_PLTT_BANKS[0], 2 * PLTT_SIZE_4BPP);
+    volatile u16 * const backdrop_palette = BG_PLTT_BANKS[0];
+    *backdrop_palette = RGB(31, 31, 31);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,

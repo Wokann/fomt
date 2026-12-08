@@ -209,7 +209,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     unsigned const frame = 600;
 #endif
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM + frame * TILE_SIZE_4BPP), gUiSharedTileByteCount);
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1, BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(24));

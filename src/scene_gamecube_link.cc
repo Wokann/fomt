@@ -35,7 +35,7 @@ void GameCubeLinkUiCore::Run()
     GetHardwareDisplayState(&this->state)->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_VRAM), gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), 32);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], 32);
     FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     OpenUiWindow(&ui);
     ui.ShowPortrait(0x38);

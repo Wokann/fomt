@@ -1095,7 +1095,7 @@ void CalendarSceneCore::LoadGraphics()
     Unpack(gUiSceneBackgroundLayer1Tilemap, layer_1_tilemap);
     Unpack(gUiSceneBackgroundLayer2Tilemap, layer_2_tilemap);
     Unpack(gUiSceneBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
-    CopyHardwareDma3(gCalendarBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    CopyHardwareDma3(gCalendarBackgroundPalette, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(context)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(context)->SetBackgroundFlags(3,

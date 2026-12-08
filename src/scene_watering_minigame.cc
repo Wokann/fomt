@@ -702,7 +702,7 @@ extern "C" void LoadWateringMinigameGraphics(HarvestSpriteWateringCore * core)
     Unpack(gWateringMinigameBg2TilemapLz, BG_SCREEN_BLOCKS[31]);
     Unpack(gWateringMinigameBg1TilemapLz, BG_SCREEN_BLOCKS[30]);
     Unpack(gWateringMinigameBgTilesLz, BG_CHAR_BLOCKS[0]);
-    CopyHardwareDma3(gWateringMinigameBgPalettes, reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), BG_PLTT_SIZE);
+    CopyHardwareDma3(gWateringMinigameBgPalettes, BG_PLTT_BANKS[1], BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,

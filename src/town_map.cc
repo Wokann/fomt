@@ -150,7 +150,7 @@ extern "C" void LoadTownMapBackground(TownMapUiCore * core)
     Unpack(winter ? gTownMapWinterTiles : gTownMapNonWinterTiles,
         reinterpret_cast<void *>(BG_VRAM));
     CopyHardwareDma3(winter ? gTownMapWinterPalette : gTownMapNonWinterPalette,
-        reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), 6 * PLTT_SIZE_4BPP);
+        BG_PLTT_BANKS[1], 6 * PLTT_SIZE_4BPP);
     CopyBgMap30x13(core, 30, winter ? gTownMapWinterBaseTilemap : gTownMapNonWinterBaseTilemap);
     CopyBgMap30x13(core, 29, winter ? gTownMapWinterOverlayTilemap : gTownMapNonWinterOverlayTilemap);
     if (season == SEASON_SPRING)

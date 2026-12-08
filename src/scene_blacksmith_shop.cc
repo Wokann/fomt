@@ -74,8 +74,7 @@ void BlacksmithShopSceneCore::DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y)
         group.tiles.GetData(), reinterpret_cast<void *>(BG_VRAM + first_tile * TILE_SIZE_4BPP),
         4 * TILE_SIZE_4BPP);
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&this->state),
-        group.palettes.GetData(), reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP
-            + (tile_x >> 1) * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP);
+        group.palettes.GetData(), BG_PLTT_BANKS[1 + (tile_x >> 1)], PLTT_SIZE_4BPP);
     Fill2DGfxTilemapRect(&scroll.value->rows[tile_y][tile_x],
         static_cast<u16>(first_tile), 2, 2, static_cast<u16>((tile_x >> 1) + 1), 32);
 }

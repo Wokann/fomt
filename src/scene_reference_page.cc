@@ -363,8 +363,8 @@ void LoadReferencePageGraphics(ReferencePageSceneCore * core)
     CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[29], 0, 0, 32, 3, 0, 0);
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    volatile u16 * const text_palette = reinterpret_cast<volatile u16 *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
+    volatile u16 * const text_palette = BG_PLTT_BANKS[2];
     text_palette[0] = 0x03E0;
     text_palette[1] = 0;
     text_palette[2] = 0x4218;

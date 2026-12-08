@@ -2721,11 +2721,11 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
     }
     Unpack(gFarmOutdoorTilesLz, BG_CHAR_BLOCKS[0]);
-    Unpack(gFarmOutdoorPaletteLz, reinterpret_cast<void *>(BG_PLTT));
+    Unpack(gFarmOutdoorPaletteLz, BG_PLTT_BANKS[0]);
     Unpack(gUiLayeredSceneAuxMap0, BG_SCREEN_BLOCKS[29]);
     Unpack(gUiLayeredSceneAuxMap1, BG_SCREEN_BLOCKS[31]);
     Unpack(gUiLayeredSceneAuxTiles, BG_CHAR_BLOCKS[1]);
-    CopyHardwareDma3(gChickenFestivalArenaPaletteBank7, reinterpret_cast<void *>(BG_PLTT + 7 * PLTT_SIZE_4BPP), 512);
+    CopyHardwareDma3(gChickenFestivalArenaPaletteBank7, BG_PLTT_BANKS[7], 512);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,

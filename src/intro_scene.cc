@@ -225,7 +225,7 @@ void InitializeIntroSceneBackground(IntroSceneCore * core)
     FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 1023 * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     FillHardwareDma3(~0u, reinterpret_cast<void *>(VRAM + 31 * BG_SCREEN_SIZE), BG_SCREEN_SIZE);
     Unpack(gSharedSceneBackgroundTiles, reinterpret_cast<void *>(VRAM));
-    CopyHardwareDma3(gSharedSceneBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gSharedSceneBackgroundPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     Unpack(gSharedSceneBackgroundLayer1Tilemap, reinterpret_cast<void *>(VRAM + 31 * BG_SCREEN_SIZE));
 
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(

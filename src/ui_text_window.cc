@@ -12,7 +12,7 @@ static inline void FillUiTextWindowTilemap(void * destination, u32 value)
 
 static inline void UploadUiTextWindowPalette(u32 palette)
 {
-    CpuFastSet(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP / sizeof(u32));
+    CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[palette], PLTT_SIZE_4BPP / sizeof(u32));
 }
 
 bool UiTextWindowBorderCommand::Run()

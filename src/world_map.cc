@@ -133,7 +133,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
     }
     if (time_palette_changed) {
         QueueHardwareDmaTransfer(&queue, time_palette_buffers[2],
-            reinterpret_cast<void *>(BG_PLTT + PLTT_SIZE_4BPP), TIME_PALETTE_BANK_COUNT * sizeof(IndexedResourcePaletteBank));
+            BG_PLTT_BANKS[1], TIME_PALETTE_BANK_COUNT * sizeof(IndexedResourcePaletteBank));
         time_palette_changed = false;
     }
     switch (map_data_id) {

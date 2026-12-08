@@ -752,7 +752,7 @@ extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * cor
     Unpack(gUiResourcePageMap0, BG_SCREEN_BLOCKS[31]);
     Unpack(gUiResourcePageMap1, BG_SCREEN_BLOCKS[30]);
     Unpack(gUiResourcePageTiles, BG_CHAR_BLOCKS[0]);
-    CopyHardwareDma3(gUiResourcePagePalette, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    CopyHardwareDma3(gUiResourcePagePalette, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,

@@ -134,7 +134,7 @@ bool UiTextWindowSetupCommand::Run()
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[command->screen_block],
         0, 3, 30, 7, command->first_tile, command->background_palette);
     u32 palette = command->background_palette;
-    CpuFastSet(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT + palette * PLTT_SIZE_4BPP), PLTT_SIZE_4BPP / sizeof(u32));
+    CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[palette], PLTT_SIZE_4BPP / sizeof(u32));
     CpuFastSet(IndexedResourceArchive(gUiHandCursorArchive).GetGroupData(0).palettes.data,
         OBJ_PLTT_BANKS[command->cursor_palette], PLTT_SIZE_4BPP / sizeof(u32));
     return false;

@@ -241,13 +241,13 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[2]);
 #endif
-    CopyHardwareDma3(gSharedSceneBackgroundPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gSharedSceneBackgroundPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
 #if defined(REGION_JP)
     Unpack(gSharedSceneBackgroundLayer1Tilemap, BG_SCREEN_BLOCKS[29]);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     Unpack(gSharedSceneBackgroundLayer0Tilemap, BG_SCREEN_BLOCKS[25]);
 #endif
-    volatile u16 * const bg_palette = reinterpret_cast<volatile u16 *>(BG_PLTT);
+    volatile u16 * const bg_palette = BG_PLTT_BANKS[0];
     bg_palette[0] = black;
     bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 1] = RGB(30, 30, 30);
     bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 2] = RGB(15, 15, 15);

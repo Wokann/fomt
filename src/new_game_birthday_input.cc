@@ -444,8 +444,8 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
-    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), PLTT_SIZE_4BPP);
-    u16 volatile * palette = reinterpret_cast<u16 volatile *>(BG_PLTT + 2 * PLTT_SIZE_4BPP);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
+    u16 volatile * palette = BG_PLTT_BANKS[2];
     *palette++ = RGB(0, 31, 0);
     *palette++ = RGB(0, 0, 0);
     *palette++ = RGB(24, 16, 16);

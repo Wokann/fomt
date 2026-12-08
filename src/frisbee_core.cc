@@ -4610,7 +4610,7 @@ extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
     Unpack(gFrisbeeOverlayTopTilemap, core->background_tilemap);
     Unpack(gBeachBackgroundTiles, reinterpret_cast<void *>(BG_VRAM));
     // Retail copies all BG banks, including 352 bytes beyond this palette.
-    CopyHardwareDma3(gFrisbeeBackgroundPalettes, reinterpret_cast<void *>(BG_PLTT), BG_PLTT_SIZE);
+    CopyHardwareDma3(gFrisbeeBackgroundPalettes, BG_PLTT_BANKS[0], BG_PLTT_SIZE);
     Unpack(gFrisbeeBackgroundAnimationTiles, core->background_animation_tiles);
     HardwareCoreState * const * context = &core->state;
     GetHardwareDisplayState(context)->SetDisplayFlags(
