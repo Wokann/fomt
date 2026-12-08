@@ -633,15 +633,6 @@ extern "C" bool HasEntityStarSparkleEffect(AEntity * entity)
 }
 
 
-static inline bool IsNewYearSunriseInProgress(EntityEventEffectHost const & host)
-{
-    bool active = false;
-    if (static_cast<MaryEventLifecycleState>(host.event_state->new_year_sunrise_event_state)
-        == EVENT_LIFECYCLE_IN_PROGRESS)
-        active = true;
-    return active;
-}
-
 EntityEventEffectController::EntityEventEffectController(EntityEventEffectHost * host)
     : EntityVisualController(host),
       moon(static_cast<MaryEventLifecycleState>(host->event_state->moon_viewing_festival_event_state)
@@ -650,7 +641,8 @@ EntityEventEffectController::EntityEventEffectController(EntityEventEffectHost *
       sunrise(), sparkles(), scrolling_sprites()
 {
     scrolling_sprites = new EventScrollingSprites(GetGameWorld(*entity),
-        IsNewYearSunriseInProgress(*host));
+        static_cast<MaryEventLifecycleState>(host->event_state->new_year_sunrise_event_state)
+            == EVENT_LIFECYCLE_IN_PROGRESS);
 }
 
 static inline void UpdateEventScrollingSprites(EventScrollingSprites & effect)

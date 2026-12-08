@@ -260,11 +260,6 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
     return false;
 }
 
-static inline SceneTransition * CreateLoadedMenuSaveTransition(GameStateSaveImageOwner & owner)
-{
-    return new NewGameLoadedSaveTransition(owner);
-}
-
 static inline void SetMenuContinuation(SceneTransitionOwner & owner, SceneTransition * next)
 {
     if (next != owner.get())
@@ -288,7 +283,7 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
                 if (core->current_save != nullptr)
                     new (core->current_save) GameStateSaveImage(*loaded.get());
             } else {
-                SetMenuContinuation(core->continuation, CreateLoadedMenuSaveTransition(loaded));
+                SetMenuContinuation(core->continuation, new NewGameLoadedSaveTransition(loaded));
             }
             core->music_player_2.Start(0xC5);
             SetLastUsedSramSaveSlot(&core->sram, slot);

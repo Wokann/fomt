@@ -12115,18 +12115,13 @@ static inline u8 IsAnimalEntitySlot(u32 entity_id)
     return entity_id - ENTITY_FARM_DOG <= ENTITY_BARN_ANIMAL_SLOT_16 - ENTITY_FARM_DOG;
 }
 
-static inline AnimalActor * ReadSelectedAnimal(PlayerActor const & player)
-{
-    u32 entity_id = player.selected_animal_entity_id;
-    if (IsAnimalEntitySlot(entity_id))
-        return static_cast<AnimalActor *>(player.GetGameObject()->GetEntity(entity_id));
-    return nullptr;
-}
-
 static inline void SelectAndPauseToolTarget(PlayerActor & player, AnimalInteractionPredicate predicate)
 {
     player.SelectNearestAnimal(predicate);
-    AnimalActor * target = ReadSelectedAnimal(player);
+    u32 entity_id = player.selected_animal_entity_id;
+    AnimalActor * target = IsAnimalEntitySlot(entity_id)
+        ? static_cast<AnimalActor *>(player.GetGameObject()->GetEntity(entity_id))
+        : nullptr;
     if (target != nullptr)
         target->PauseMovement(60);
 }

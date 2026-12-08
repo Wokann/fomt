@@ -50,14 +50,6 @@ extern template ScheduleEntry const * std::__upper_bound<
 #include FOMT_TEXT_INCLUDE(npc_entity.cc)
 
 
-static inline void TMP_ChangeAnim(ANpcEntity & self, u32 new_anim_id)
-{
-    if (self.anim_id != new_anim_id)
-    {
-        self.SetAnim(new_anim_id);
-    }
-}
-
 static inline u32 TMP_GetAnim(ANpcEntity & self)
 {
     return self.anim_id;
@@ -106,7 +98,9 @@ ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage c
     else
     {
         normal_update_suspended = true;
-        TMP_ChangeAnim(*this, npc->anim_id);
+        u32 const next_animation = npc->anim_id;
+        if (anim_id != next_animation)
+            SetAnim(next_animation);
     }
 }
 
