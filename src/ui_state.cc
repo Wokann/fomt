@@ -49,8 +49,7 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
     u32 count = buffer->sprite_count;
     if (count < ARRAY_COUNT(buffer->sprites)) {
         HardwareSpriteOamRecord & destination = buffer->sprites[count];
-        reinterpret_cast<u32 *>(&destination)[0] = reinterpret_cast<u32 const &>(attributes);
-        reinterpret_cast<u16 *>(&destination)[2] = reinterpret_cast<u16 const *>(&attributes)[2];
+        CopyHardwareSpriteOamAttributes(destination, attributes);
         buffer->sprite_count = count + 1;
     }
 }

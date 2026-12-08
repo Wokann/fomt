@@ -2,6 +2,9 @@
 #define HARDWARE_SPRITE_BUFFER_HH
 
 #include "prelude.h"
+#ifdef __cplusplus
+#include <string.h>
+#endif
 
 // OAM field values, using the hardware names shared with pokeemerald.
 #define ST_OAM_OBJ_NORMAL 0
@@ -36,6 +39,17 @@ struct HardwareSpriteOamRecord {
     u16 palette_bank : 4;
     u16 affine_coefficient;
 };
+
+#ifdef __cplusplus
+inline void CopyHardwareSpriteOamAttributes(HardwareSpriteOamRecord & destination,
+    HardwareSpriteOamRecord const & source)
+{
+    // Copy attr0/1 as a word and attr2 as a halfword, leaving the matrix slot intact.
+    memcpy(&destination, &source, sizeof(u32));
+    memcpy(reinterpret_cast<u8 *>(&destination) + sizeof(u32),
+        reinterpret_cast<u8 const *>(&source) + sizeof(u32), sizeof(u16));
+}
+#endif
 
 // The UI emitter updates attr1 as a halfword, not as the complete attr0/1
 // word. Bits 9..13 select an affine matrix; their upper two bits are the

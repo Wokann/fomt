@@ -1190,8 +1190,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         if (count < ARRAY_COUNT(buffer->sprites))
         {
             HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            reinterpret_cast<u32 *>(&destination)[0] = reinterpret_cast<u32 const &>(attributes);
-            reinterpret_cast<u16 *>(&destination)[2] = reinterpret_cast<u16 const *>(&attributes)[2];
+            CopyHardwareSpriteOamAttributes(destination, attributes);
             buffer->sprite_count = count + 1;
         }
         --core->glyph_count;
@@ -1683,8 +1682,7 @@ extern "C" void DrawHorseRaceContestantSprites(HorseRaceCore * core,
         if (count < ARRAY_COUNT(buffer->sprites))
         {
             HardwareSpriteOamRecord & destination = buffer->sprites[count];
-            reinterpret_cast<u32 *>(&destination)[0] = reinterpret_cast<u32 const &>(attributes);
-            reinterpret_cast<u16 *>(&destination)[2] = reinterpret_cast<u16 const *>(&attributes)[2];
+            CopyHardwareSpriteOamAttributes(destination, attributes);
             buffer->sprite_count = count + 1;
         }
     }
