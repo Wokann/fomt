@@ -28,10 +28,14 @@ struct PACKED ALIGN(2) MineFloorCell
 
 // GenerateLayout converts occupied map-tile coordinates to mine-cell
 // coordinates and returns its reserved neighboring cell. Only these two
-// bytes are known fields; the old C++ ABI supplies the remaining padding.
-struct MineFloorPosition {
-    MineFloorPosition() : column(0), row(0) {}
-    MineFloorPosition(i32 x, i32 y) : column(x), row(y) {}
+// bytes are coordinate fields. Native arrays use a four-byte stride.
+struct ALIGN(4) MineFloorPosition {
+    void Set(i32 x, i32 y)
+    {
+        column = x;
+        row = y;
+    }
+
     u8 column;
     u8 row;
 };

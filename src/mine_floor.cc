@@ -78,7 +78,16 @@ MineFloorPosition MineFloorState::GenerateLayout(MaryMineKind mine_kind,
     u32 floor, MineFloorPosition const * input, u32 count)
 {
     MineFloorPosition result;
+    result.Set(0, 0);
     MineFloorPosition excluded[MINE_EXCLUDED_POSITION_COUNT];
+    MineFloorPosition * slot = excluded;
+    i32 remaining = MINE_EXCLUDED_POSITION_COUNT - 1;
+    do {
+        slot->Set(0, 0);
+        ++slot;
+        --remaining;
+    } while (remaining != -1);
+
     for (u32 row = 0; row < ARRAY_COUNT(cells); ++row) {
         for (u32 column = 0; column < ARRAY_COUNT(cells[row]); ++column) {
             cells[row][column].type = MINE_CELL_SOIL;

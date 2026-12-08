@@ -2221,14 +2221,16 @@ i32 GameScene::IsPresentedItemGiftWrapped()
 struct OccupiedMineTiles {
     OccupiedMineTiles() : count(0) {}
 
-    MineFloorPosition * Data() { return reinterpret_cast<MineFloorPosition *>(slots); }
+    MineFloorPosition * Data() { return slots; }
     MineFloorPosition * End()
     {
-        return reinterpret_cast<MineFloorPosition *>(slots + count);
+        return slots + count;
     }
 
-    void Append(MineFloorPosition const & position)
+    void Append(i32 column, i32 row)
     {
+        MineFloorPosition position;
+        position.Set(column, row);
         if (count < ARRAY_COUNT(slots)) {
             new (End()) MineFloorPosition(position);
             ++count;
@@ -2241,7 +2243,7 @@ struct OccupiedMineTiles {
     }
 
     u32 count;
-    Placeholder<MineFloorPosition> slots[MINE_EXCLUDED_POSITION_COUNT];
+    MineFloorPosition slots[MINE_EXCLUDED_POSITION_COUNT];
 };
 
 static inline bool IsEntityOnMineFloor(AEntity const * entity, MaryMineKind mine_kind, u32 floor)
@@ -2269,28 +2271,28 @@ extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine, i32 depth)
     AEntity * basket = state->game_object.value->GetEntity(ENTITY_BASKET);
     if (basket != nullptr && IsEntityOnMineFloor(basket, mine_kind, floor)) {
         Box box = basket->GetBox();
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y2 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y2 / 8));
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
     }
 
     AEntity * dog = state->game_object.value->GetEntity(ENTITY_FARM_DOG);
     if (dog != nullptr && IsEntityOnMineFloor(dog, mine_kind, floor)) {
         Box box = dog->GetBox();
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y2 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y2 / 8));
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
     }
 
     AEntity * ball = state->game_object.value->GetEntity(ENTITY_BALL);
     if (ball != nullptr && IsEntityOnMineFloor(ball, mine_kind, floor)) {
         Box box = ball->GetBox();
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y1 / 8));
-        positions.Append(MineFloorPosition(box.x1 / 8, box.y2 / 8));
-        positions.Append(MineFloorPosition(box.x2 / 8, box.y2 / 8));
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
     }
 
     MineFloorPosition const * input = positions.count == 0 ? nullptr : positions.Data();
