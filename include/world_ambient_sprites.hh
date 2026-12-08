@@ -30,9 +30,6 @@ struct WorldAmbientSpriteController : EntityVisualController {
     virtual void Update();
     virtual void Draw(EntityDrawContext const & context);
 
-    inline SpriteOwner * Data();
-    inline SpriteOwner * End();
-
     /* +08 */ WorldAmbientSpriteOwners sprites;
 };
 

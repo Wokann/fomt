@@ -1,23 +1,13 @@
 #include "world_ambient_sprites.hh"
 #include "utility/reverse_iterator.hh"
 
-inline WorldAmbientSpriteController::SpriteOwner * WorldAmbientSpriteController::Data()
-{
-    return sprites.Data();
-}
-
-inline WorldAmbientSpriteController::SpriteOwner * WorldAmbientSpriteController::End()
-{
-    return sprites.End();
-}
-
 void WorldAmbientSpriteController::Draw(EntityDrawContext const & context)
 {
     GameObject * world = GetGameWorld(*entity);
     WorldSpriteDrawBuffer * buffer = context.buffer;
     HardwareDmaQueue * queue = context.queue;
-    SpriteOwner * first = Data();
-    SpriteOwner * last = End();
+    SpriteOwner * first = sprites.Data();
+    SpriteOwner * last = sprites.End();
     while (first != last) {
         if (first->Get())
             (*first)->Draw(world, buffer, queue);
@@ -27,8 +17,8 @@ void WorldAmbientSpriteController::Draw(EntityDrawContext const & context)
 
 void WorldAmbientSpriteController::Update()
 {
-    SpriteOwner * first = Data();
-    SpriteOwner * last = End();
+    SpriteOwner * first = sprites.Data();
+    SpriteOwner * last = sprites.End();
     while (first != last) {
         if (first->Get())
             (*first)->Update();
@@ -39,8 +29,8 @@ void WorldAmbientSpriteController::Update()
 WorldAmbientSpriteController::~WorldAmbientSpriteController()
 {
     typedef ReverseIterator<SpriteOwner *> Iterator;
-    Iterator first(End());
-    Iterator last(Data());
+    Iterator first(sprites.End());
+    Iterator last(sprites.Data());
     while (first != last) {
         first->~SpriteOwner();
         ++first;
