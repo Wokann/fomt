@@ -59,31 +59,19 @@ inline Output copy_ptrs_inl(Input first, Input last, Output result,
 }
 
 template<class Value, class Size>
-inline PointerCopyResult<Value const *, Value *> copy_n_ptrs_aux(Value const * first, Size count, Value * result)
+inline PointerCopyResult<Value const *, Value *> copy_n_ptrs(Value const * first, Size count, Value * result)
 {
     Value const * last = first + count;
     typedef typename __type_traits<Value>::has_trivial_assignment_operator Trait;
     return PointerCopyResult<Value const *, Value *>(last, copy_ptrs_inl(first, last, result, Trait()));
 }
 
-template<class Value, class Size>
-inline PointerCopyResult<Value const *, Value *> copy_n_ptrs(Value const * first, Size count, Value * result)
-{
-    return copy_n_ptrs_aux(first, count, result);
-}
-
-template<class Iterator>
-inline void destroy_object_inl(Iterator * object)
-{
-    object->~Iterator();
-}
-
-template<class Iterator>
-inline void destroy_range_inl(Iterator first, Iterator last,
+template<class T>
+inline void destroy_range_inl(T * first, T * last,
     __false_type const &)
 {
     for (; first != last; ++first)
-        destroy_object_inl(&*first);
+        first->~T();
 }
 
 template<class Iterator>
@@ -94,27 +82,21 @@ inline void destroy_range_inl(Iterator, Iterator, __true_type const &)
 // SGI stl_construct.h passes the trait by value and projects the element
 // type before dispatch. Keep this allocator-free pointer-range interface
 // separate from the STLport const-reference overload above.
-template<class Iterator>
-inline void destroy_ptrs_aux(Iterator first, Iterator last, __false_type)
+template<class T>
+inline void destroy_ptrs_aux(T * first, T * last, __false_type)
 {
     for (; first != last; ++first)
-        destroy_object_inl(&*first);
+        first->~T();
 }
 
 template<class Iterator>
 inline void destroy_ptrs_aux(Iterator, Iterator, __true_type) {}
 
-template<class Iterator, class Value>
-inline void destroy_ptrs_typed(Iterator first, Iterator last, Value *)
-{
-    typedef typename __type_traits<Value>::has_trivial_destructor Trait;
-    destroy_ptrs_aux(first, last, Trait());
-}
-
 template<class Value>
 inline void destroy_ptrs(Value * first, Value * last)
 {
-    destroy_ptrs_typed(first, last, static_cast<Value *>(nullptr));
+    typedef typename __type_traits<Value>::has_trivial_destructor Trait;
+    destroy_ptrs_aux(first, last, Trait());
 }
 
 template<class T>
@@ -156,18 +138,12 @@ Iterator find_ptrs(Iterator begin, Iterator last, Value const & value)
     }
 }
 
-template<class T, class Value>
-inline void construct_ptr_inl(T * destination, Value const & value)
-{
-    new (destination) T(value);
-}
-
 template<class T, class Size, class Value>
 inline T * uninitialized_fill_n_ptrs(T * first, Size count, Value const & value)
 {
     T * current = first;
     for (; count > 0; --count, ++current)
-        construct_ptr_inl(current, value);
+        new (current) T(value);
     return current;
 }
 
