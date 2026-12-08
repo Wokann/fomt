@@ -51,7 +51,7 @@ void FillHardwareDma3(u32 value, void * destination, u32 byte_count)
     }
 }
 
-DmaTransferDescriptor::DmaTransferDescriptor(void const * source, void * target, u32 byte_count)
+DmaTransferDescriptor & DmaTransferDescriptor::SetCopy(void const * source, void * target, u32 byte_count)
 {
     if (source != 0 && target != 0 && byte_count != 0 && (((u32)source | (u32)target | byte_count) & 1) == 0) {
         if ((((u32)source | (u32)target | byte_count) & 3) == 0)
@@ -65,9 +65,10 @@ DmaTransferDescriptor::DmaTransferDescriptor(void const * source, void * target,
     source_or_value = reinterpret_cast<uptr>(source);
     destination = target;
     control = byte_count;
+    return *this;
 }
 
-DmaTransferDescriptor::DmaTransferDescriptor(u32 value, void * target, u32 byte_count)
+DmaTransferDescriptor & DmaTransferDescriptor::SetFill(u32 value, void * target, u32 byte_count)
 {
     u32 result;
     if (target != 0) {
@@ -87,6 +88,7 @@ DmaTransferDescriptor::DmaTransferDescriptor(u32 value, void * target, u32 byte_
     source_or_value = value;
     destination = target;
     control = result;
+    return *this;
 }
 
 void ExecuteDmaTransfer(struct DmaTransferDescriptor const * descriptor)

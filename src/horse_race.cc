@@ -1235,7 +1235,9 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
 
 static inline void QueueHorseRaceTilePair(HardwareDmaQueue * queue, u16 const * source, void * destination)
 {
-    queue->PushBack(DmaTransferDescriptor(source, destination, 2 * sizeof(u16)));
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(source, destination, 2 * sizeof(u16));
+    queue->PushBack(transfer);
 }
 
 extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)

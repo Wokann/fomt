@@ -195,7 +195,9 @@ static inline void SetNameInputMapTile(u32 x, u32 y, u16 tile)
 static inline void QueueNameInputTiles(HardwareDmaQueue * queue, void const * source,
     void * destination, u32 bytes)
 {
-    AppendTextDmaTransfer(queue, DmaTransferDescriptor(source, destination, bytes));
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(source, destination, bytes);
+    AppendTextDmaTransfer(queue, transfer);
 }
 
 void InitializeNameInputScreen(NewGameNameInputCore * core)
@@ -340,7 +342,8 @@ void RenderNameInputName(NewGameNameInputCore * core)
     buffer.ClearRect(0, 0, 96, 16, 0);
     buffer.DrawString(144, 0, core->name);
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-    DmaTransferDescriptor transfer(buffer.tiles,
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(buffer.tiles,
         BG_VRAM_DATA->bytes + bytes * ARRAY_COUNT(core->keyboard_buffers), bytes);
     AppendTextDmaTransfer(queue, transfer);
 }
@@ -348,8 +351,9 @@ void RenderNameInputName(NewGameNameInputCore * core)
 static inline void QueueNameInputButtons(HardwareDmaQueue * queue,
     NewGameNameInputKeyboardBuffer const & buffer, u32 end_offset, u32 bytes)
 {
-    AppendTextDmaTransfer(queue, DmaTransferDescriptor(buffer.TileData(),
-        BG_CHAR_BLOCKS[0] + (end_offset - bytes), bytes));
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(buffer.TileData(), BG_CHAR_BLOCKS[0] + (end_offset - bytes), bytes);
+    AppendTextDmaTransfer(queue, transfer);
 }
 
 static inline void QueueNameInputRow(HardwareDmaQueue * queue, void const * source, u32 offset, u32 bytes)

@@ -38,8 +38,8 @@ void GameSceneSpriteBase::QueueTileUpload(HardwareDmaQueue & queue,
     if (source != nullptr)
         byte_count = range.byte_count;
     if (byte_count != 0) {
-        DmaTransferDescriptor transfer(source,
-            OBJ_VRAM_TILES[tiles.GetTileIndex()], byte_count);
+        DmaTransferDescriptor transfer;
+        transfer.SetCopy(source, OBJ_VRAM_TILES[tiles.GetTileIndex()], byte_count);
         queue.PushBack(transfer);
     }
 }

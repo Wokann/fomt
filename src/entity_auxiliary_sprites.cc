@@ -186,8 +186,8 @@ void EntityAuxiliarySprites::PrepareResources(HardwareDmaQueue & queue)
         IndexedResourceTileUnit const * source = range.data;
         u32 tile_index = entries[index].tiles.GetTileIndex();
         u32 byte_count = range.data ? range.byte_count : 0;
-        DmaTransferDescriptor transfer(source,
-            OBJ_VRAM_TILES[tile_index], byte_count);
+        DmaTransferDescriptor transfer;
+        transfer.SetCopy(source, OBJ_VRAM_TILES[tile_index], byte_count);
         queue.PushBack(transfer);
     }
     // All three groups use the first group's palette and retained index.

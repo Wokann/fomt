@@ -85,20 +85,20 @@ struct UiTextTileDimensions
 };
 
 
-// Eight 16-byte DMA descriptors; only the counted range has an active lifetime.
+// Only the counted descriptors have been initialized.
 struct UiDmaTransferQueue
 {
     u32 count;
-    u8 storage[8 * sizeof(DmaTransferDescriptor)];
+    DmaTransferDescriptor storage[8];
 
     UiDmaTransferQueue() : count(0) {}
     DmaTransferDescriptor * Begin()
     {
-        return reinterpret_cast<DmaTransferDescriptor *>(storage);
+        return storage;
     }
     DmaTransferDescriptor * End()
     {
-        return reinterpret_cast<DmaTransferDescriptor *>(storage + count * sizeof(DmaTransferDescriptor));
+        return storage + count;
     }
     bool Empty() const { return count == 0; }
     void Clear()
