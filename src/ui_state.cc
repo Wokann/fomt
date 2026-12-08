@@ -54,19 +54,6 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
 }
 
 
-static inline void ClearUiNameplateBuffer(UiTextTileBuffer4x2 * buffer)
-{
-    UiTextTileDimensions size(4, 2);
-    Clear2DGfxBuffer(size.Pack(), buffer->tiles, 0);
-}
-
-static inline void DrawUiNameplateBuffer(UiTextTileBuffer4x2 * buffer, char const * text)
-{
-    UiTextTileDimensions size(4, 2);
-    DrawStringTo2DGfxBuffer(size.Pack(), buffer->tiles,
-        0, 0, text);
-}
-
 // These inline bodies must be visible to UiStatePayload. The original
 // frontend emits their independent entries in reverse definition order.
 #pragma interface "ui_state.cc"
@@ -2121,7 +2108,8 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
     char const * cursor = text;
     for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
         UiTextTileBuffer4x2 * buffer = payload->nameplate_tiles + index;
-        ClearUiNameplateBuffer(buffer);
+        UiTextTileDimensions clear_size(4, 2);
+        Clear2DGfxBuffer(clear_size.Pack(), buffer->tiles, 0);
         if (remaining != 0) {
             char part[UI_NAMEPLATE_CHUNK_BYTE_COUNT + 1];
             char * output = part;
@@ -2130,7 +2118,8 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
                 --remaining;
             } while (remaining != 0 && output != part + UI_NAMEPLATE_CHUNK_BYTE_COUNT);
             *output = '\0';
-            DrawUiNameplateBuffer(buffer, part);
+            UiTextTileDimensions draw_size(4, 2);
+            DrawStringTo2DGfxBuffer(draw_size.Pack(), buffer->tiles, 0, 0, part);
         }
     }
     payload->nameplate_flags.active = 1;
