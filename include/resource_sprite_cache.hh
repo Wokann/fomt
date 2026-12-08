@@ -44,7 +44,7 @@ struct ResourceSpritePaletteNode : RedBlackTreeNode {
     ResourceSpritePaletteStoredEntry entry;
 };
 
-// A typed tree exposes its base-node links as references to its node type.
+// These stores preserve the native reload of the header between link updates.
 template <typename Node>
 static inline Node *& ResourceSpriteCacheLink(RedBlackTreeNode *& link)
 {
