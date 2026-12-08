@@ -45,8 +45,7 @@ struct RecordsScreenPageList {
     }
     RecordsScreenPageEntry & operator[](u32 index)
     {
-        return *reinterpret_cast<RecordsScreenPageEntry *>(reinterpret_cast<u8 *>(this)
-            + (sizeof(count) + index * sizeof(RecordsScreenPageEntry)));
+        return *reinterpret_cast<RecordsScreenPageEntry *>(storage + index * sizeof(RecordsScreenPageEntry));
     }
     RecordsScreenPageEntry * End()
     {

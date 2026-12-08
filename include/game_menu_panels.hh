@@ -70,8 +70,7 @@ struct GameMenuIconList {
     Slot storage[8];
     ~GameMenuIconList()
     {
-        GameMenuItemIcon * last = reinterpret_cast<GameMenuItemIcon *>(
-            reinterpret_cast<u8 *>(this) + (offsetof(GameMenuIconList, storage) + count * sizeof(Slot)));
+        GameMenuItemIcon * last = reinterpret_cast<GameMenuItemIcon *>(storage + count);
         GameMenuItemIcon * item = Begin();
         while (item != last) {
             item->~GameMenuItemIcon();

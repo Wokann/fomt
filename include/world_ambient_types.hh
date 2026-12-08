@@ -50,13 +50,11 @@ struct WorldAmbientSpriteOwners {
     Owner * Data() { return reinterpret_cast<Owner *>(storage); }
     Owner * End()
     {
-        return reinterpret_cast<Owner *>(reinterpret_cast<u8 *>(this)
-            + (offsetof(WorldAmbientSpriteOwners, storage) + count * sizeof(Owner)));
+        return reinterpret_cast<Owner *>(storage + count * (sizeof(Owner) / sizeof(u32)));
     }
     Owner & operator[](u32 index)
     {
-        return *reinterpret_cast<Owner *>(reinterpret_cast<u8 *>(this)
-            + (offsetof(WorldAmbientSpriteOwners, storage) + index * sizeof(Owner)));
+        return *reinterpret_cast<Owner *>(storage + index * (sizeof(Owner) / sizeof(u32)));
     }
     inline void Append(WorldAmbientSprite * sprite);
 
