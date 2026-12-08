@@ -211,6 +211,7 @@ static u32 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] =
 #define REG_IE REG(u16, 0x04000200)
 #define REG_IF REG(u16, 0x04000202)
 #define REG_IME REG(u16, 0x04000208)
+#define REG_IME_L REG(u8, 0x04000208)
 
 #define REG_WAITCNT REG(u16, 0x04000204)
 

@@ -79,7 +79,7 @@ void HandleGamePakInterrupt(void) __attribute__((section(".iwram")));
 
 void HandleGamePakInterrupt(void)
 {
-    *reinterpret_cast<volatile u8 *>(&REG_IME) = 0;
+    REG_IME_L = 0;
     REG_IE = 0;
     REG_DISPCNT = DISPCNT_FORCED_BLANK;
     REG_NR52 = 0;

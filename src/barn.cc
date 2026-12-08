@@ -584,7 +584,8 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
         // The original JP executable calls this accessor with a null receiver.
         // Preserve that verified regional behavior in the regional source path.
         u32 new_affection = rand();
-        u32 max_new_affection = reinterpret_cast<Animal const *>(0)->GetAffection() / 2;
+        Animal const * parent = nullptr;
+        u32 max_new_affection = parent->GetAffection() / 2;
         new_sheep.AddAffection(new_affection % max_new_affection);
 #elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         u32 max_new_affection = parent_sheep->GetAffection() / 2;

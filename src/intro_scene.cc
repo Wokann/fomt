@@ -77,7 +77,7 @@ extern int (*__vt_14IntroSceneCore[])(...);
 IntroSceneCore * ConstructIntroSceneCore(void * object)
 {
     IntroSceneCore * core = static_cast<IntroSceneCore *>(object);
-    ConstructHardwareContext(reinterpret_cast<HardwareContext *>(core));
+    ConstructHardwareContext(core);
     InstallHardwareContextNativeVTable(core, __vt_14IntroSceneCore);
     ConstructHardwareMusicPlayerSlot(&core->music_players[0], 0);
     ConstructHardwareMusicPlayerSlot(&core->music_players[1], 1);
