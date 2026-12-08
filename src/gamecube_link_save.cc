@@ -1,3 +1,4 @@
+#include <new>
 #include "config.h"
 #include "gamecube_link_save.hh"
 #include "game_state.hh"
@@ -5,8 +6,10 @@
 GameCubeLinkSaveData::GameCubeLinkSaveData(GameStateSaveImage * image)
     : save(image)
 {
-    outgoing = reinterpret_cast<GameCubeLinkOutgoingPacket *>(new u8[GetGameCubeLinkOutgoingSize(this)]);
-    incoming = reinterpret_cast<GameCubeLinkIncomingPacket *>(new u8[GetGameCubeLinkIncomingSize(this)]);
+    u8 * outgoing_storage = new u8[GetGameCubeLinkOutgoingSize(this)];
+    outgoing = new (outgoing_storage) GameCubeLinkOutgoingPacket;
+    u8 * incoming_storage = new u8[GetGameCubeLinkIncomingSize(this)];
+    incoming = new (incoming_storage) GameCubeLinkIncomingPacket;
     for (int i = 0; i < static_cast<int>(ARRAY_COUNT(received_milestones)); ++i) {
         GameStateLinkRecord const & record = save->link_record;
         int byte_index = i / 8;
