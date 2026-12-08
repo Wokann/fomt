@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <new>
 
-// A typed tree exposes its base-node links as references to its node type.
+// Preserve the original header reload after installing the root.
 template <typename Node>
 static inline Node *& ShopResourceSlotLink(RedBlackTreeNode *& link)
 {
@@ -49,18 +49,18 @@ extern "C" ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotM
     if (parent == cache->header || (right_hint == nullptr
         && (position != nullptr || ShopResourceSlotKeyLess(entry.source, parent->entry.source)))) {
         node = ConstructShopResourceSlotNode<ShopResourceSlotNode, ShopResourceSlotStoredEntry>(entry);
-        ShopResourceSlotLink<ShopResourceSlotNode>(parent->left) = node;
+        parent->left = node;
         if (parent == cache->header) {
             ShopResourceSlotLink<ShopResourceSlotNode>(parent->parent) = node;
-            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right) = node;
-        } else if (parent == ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left)) {
-            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left) = node;
+            cache->header->right = node;
+        } else if (parent == cache->header->left) {
+            cache->header->left = node;
         }
     } else {
         node = ConstructShopResourceSlotNode<ShopResourceSlotNode, ShopResourceSlotStoredEntry>(entry);
-        ShopResourceSlotLink<ShopResourceSlotNode>(parent->right) = node;
-        if (parent == ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right))
-            ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->right) = node;
+        parent->right = node;
+        if (parent == cache->header->right)
+            cache->header->right = node;
     }
     node->parent = parent;
     node->left = nullptr;
@@ -74,17 +74,17 @@ extern "C" ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotM
     ShopResourceSlotEntry const * entry)
 {
     ShopResourceSlotNode * parent = cache->header;
-    ShopResourceSlotNode * position = ShopResourceSlotLink<ShopResourceSlotNode>(parent->parent);
+    ShopResourceSlotNode * position = static_cast<ShopResourceSlotNode *>(parent->parent);
     bool less = true;
     while (position != nullptr) {
         parent = position;
         less = ShopResourceSlotKeyLess(entry->source, position->entry.source);
-        position = less ? ShopResourceSlotLink<ShopResourceSlotNode>(position->left)
-            : ShopResourceSlotLink<ShopResourceSlotNode>(position->right);
+        position = less ? static_cast<ShopResourceSlotNode *>(position->left)
+            : static_cast<ShopResourceSlotNode *>(position->right);
     }
     ShopResourceSlotIterator previous(parent);
     if (less) {
-        ShopResourceSlotIterator begin(ShopResourceSlotLink<ShopResourceSlotNode>(cache->header->left));
+        ShopResourceSlotIterator begin(static_cast<ShopResourceSlotNode *>(cache->header->left));
         if (previous == begin)
             return ShopResourceSlotInsertResult(InsertShopResourceSlotNode(cache, position, parent, *entry, nullptr), true);
         previous.node = static_cast<ShopResourceSlotNode *>(PreviousRedBlackTreeNode(previous.node));
@@ -118,7 +118,7 @@ static inline void const * const & ShopResourceSlotKey(RedBlackTreeNode * node)
 ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
     ShopResourceSlotIterator hint, ShopResourceSlotEntry const & entry)
 {
-    if (hint.node == ShopResourceSlotLink<ShopResourceSlotNode>(header->left)) {
+    if (hint.node == header->left) {
         if (count == 0)
             return InsertShopResourceSlot(this, &entry).iterator;
         if (ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(hint.node))) {
@@ -132,7 +132,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
             if (after.node == header)
                 return InsertShopResourceSlotNode(this, nullptr, hint.node, entry, hint.node);
             if (ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(after.node))) {
-                if (ShopResourceSlotLink<ShopResourceSlotNode>(hint.node->right) == nullptr)
+                if (hint.node->right == nullptr)
                     return InsertShopResourceSlotNode(this, nullptr, hint.node, entry, hint.node);
                 else
                     return InsertShopResourceSlotNode(this, after.node, after.node, entry, nullptr);
@@ -141,8 +141,8 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
             }
         }
     } else if (hint.node == header) {
-        if (ShopResourceSlotKeyLess(ShopResourceSlotKey(ShopResourceSlotLink<ShopResourceSlotNode>(header->right)), ShopResourceSlotKeyOfValue()(entry)))
-            return InsertShopResourceSlotNode(this, nullptr, ShopResourceSlotLink<ShopResourceSlotNode>(header->right), entry, header);
+        if (ShopResourceSlotKeyLess(ShopResourceSlotKey(header->right), ShopResourceSlotKeyOfValue()(entry)))
+            return InsertShopResourceSlotNode(this, nullptr, header->right, entry, header);
         else
             return InsertShopResourceSlot(this, &entry).iterator;
     } else {
@@ -150,7 +150,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
         before.node = static_cast<ShopResourceSlotNode *>(PreviousRedBlackTreeNode(before.node));
         bool before_position = ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(hint.node));
         if (before_position && ShopResourceSlotKeyLess(ShopResourceSlotKey(before.node), ShopResourceSlotKeyOfValue()(entry))) {
-            if (ShopResourceSlotLink<ShopResourceSlotNode>(before.node->right) == nullptr)
+            if (before.node->right == nullptr)
                 return InsertShopResourceSlotNode(this, nullptr, before.node, entry, before.node);
             else
                 return InsertShopResourceSlotNode(this, hint.node, hint.node, entry, nullptr);
@@ -162,7 +162,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
                 after_position = ShopResourceSlotKeyLess(ShopResourceSlotKey(hint.node), ShopResourceSlotKeyOfValue()(entry));
             if (!before_position && after_position && (after.node == header
                 || ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(after.node)))) {
-                if (ShopResourceSlotLink<ShopResourceSlotNode>(hint.node->right) == nullptr)
+                if (hint.node->right == nullptr)
                     return InsertShopResourceSlotNode(this, nullptr, hint.node, entry, hint.node);
                 else
                     return InsertShopResourceSlotNode(this, after.node, after.node, entry, nullptr);
