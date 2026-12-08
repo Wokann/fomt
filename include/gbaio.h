@@ -31,6 +31,7 @@ static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT
 #define VRAM 0x06000000
 #define OBJ_VRAM0 (VRAM + 0x10000)
 #define BG_VRAM VRAM
+#define BG_VRAM_SIZE (OBJ_VRAM0 - BG_VRAM)
 #define BG_CHAR_SIZE 0x4000
 #define BG_SCREEN_SIZE 0x800
 #define BG_CHAR_ADDR(n) (BG_VRAM + BG_CHAR_SIZE * (n))
@@ -39,12 +40,19 @@ static u16 (* const OBJ_PLTT_BANKS)[16] = reinterpret_cast<u16 (*)[16]>(OBJ_PLTT
 #define TOTAL_OBJ_TILE_COUNT 1024
 
 #ifdef __cplusplus
-static u8 (* const BG_VRAM_TILES)[TILE_SIZE_4BPP] =
-    reinterpret_cast<u8 (*)[TILE_SIZE_4BPP]>(BG_VRAM);
-static u8 (* const BG_CHAR_BLOCKS)[BG_CHAR_SIZE] =
-    reinterpret_cast<u8 (*)[BG_CHAR_SIZE]>(BG_VRAM);
-static u16 (* const BG_SCREEN_BLOCKS)[BG_SCREEN_SIZE / sizeof(u16)] =
-    reinterpret_cast<u16 (*)[BG_SCREEN_SIZE / sizeof(u16)]>(BG_VRAM);
+// Character blocks and screen blocks share the background VRAM address range.
+union BgVram
+{
+    u32 tiles[BG_VRAM_SIZE / TILE_SIZE_4BPP][TILE_SIZE_4BPP / sizeof(u32)];
+    u8 character_blocks[BG_VRAM_SIZE / BG_CHAR_SIZE][BG_CHAR_SIZE];
+    u16 screen_blocks[BG_VRAM_SIZE / BG_SCREEN_SIZE][BG_SCREEN_SIZE / sizeof(u16)];
+    u16 screen_rows[BG_VRAM_SIZE / BG_SCREEN_SIZE][32][32];
+};
+
+static BgVram * const BG_VRAM_DATA = reinterpret_cast<BgVram *>(BG_VRAM);
+static u32 (* const BG_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] = BG_VRAM_DATA->tiles;
+static u8 (* const BG_CHAR_BLOCKS)[BG_CHAR_SIZE] = BG_VRAM_DATA->character_blocks;
+static u16 (* const BG_SCREEN_BLOCKS)[BG_SCREEN_SIZE / sizeof(u16)] = BG_VRAM_DATA->screen_blocks;
 static u32 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] =
     reinterpret_cast<u32 (*)[TILE_SIZE_4BPP / sizeof(u32)]>(OBJ_VRAM0);
 #endif

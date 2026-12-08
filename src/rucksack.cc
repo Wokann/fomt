@@ -2,10 +2,10 @@
 #include <memory>
 
 template <typename T>
-inline Rucksack::Slots<T>::Slots(u32 size, T const & value)
+Rucksack::Slots<T>::Slots(u32 size, T const & value)
     : m_size(0)
 {
-    std::uninitialized_fill_n(reinterpret_cast<T *>(m_data), size, value);
+    std::uninitialized_fill_n(begin(), size, value);
     m_size = size;
 }
 

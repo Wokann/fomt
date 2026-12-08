@@ -84,11 +84,11 @@ EC bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, Game
     return false;
 }
 
-ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, u32 context, ScheduleInfo const * schedule,
+ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage const * context, ScheduleInfo const * schedule,
     u32 idle_animation, u32 walking_animation, u32 default_script)
     : AActorEntity(game_object, npc->GetLocation(), 2, npc->anim_id == NO_ANIM ? idle_animation : npc->anim_id),
       npc(npc),
-      schedule_context(reinterpret_cast<GameStateSaveImage const *>(context)),
+      schedule_context(context),
       schedule_info(schedule),
       schedule_index(npc->schedule_index),
       schedule_entry_index(npc->schedule_entry_index),
@@ -1669,7 +1669,7 @@ EC bool IsNpcInUpperFarmhouseStrip(ANpcEntity & self)
     return result;
 }
 
-LilliaNpcActor::LilliaNpcActor(GameObject * world, Npc * npc, u32 context)
+LilliaNpcActor::LilliaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gLilliaScheduleData.descriptor,
         607, 611, EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses)
@@ -1685,7 +1685,7 @@ EntityVisualController * LilliaNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-RickNpcActor::RickNpcActor(GameObject * world, Npc * npc, u32 context)
+RickNpcActor::RickNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gRickScheduleData.descriptor,
         531, 535, EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses)
@@ -1701,7 +1701,7 @@ EntityVisualController * RickNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-PopuriNpcActor::PopuriNpcActor(GameObject * world, Npc * npc, u32 context)
+PopuriNpcActor::PopuriNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gPopuriScheduleData.descriptor,
         559, 563, EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses)
@@ -1744,7 +1744,7 @@ EntityVisualController * PopuriNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-BarleyNpcActor::BarleyNpcActor(GameObject * world, Npc * npc, u32 context)
+BarleyNpcActor::BarleyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gBarleyScheduleData.descriptor,
         2543, 2547, EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses)
@@ -1760,7 +1760,7 @@ EntityVisualController * BarleyNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 3, 0, false);
 }
 
-MayNpcActor::MayNpcActor(GameObject * world, Npc * npc, u32 context)
+MayNpcActor::MayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gMayScheduleData.descriptor,
         2535, 2539, EventScript_1029_NPCEvent_May_DialogueAndGiftResponses)
@@ -1776,7 +1776,7 @@ EntityVisualController * MayNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 1, 0, false);
 }
 
-SaibaraNpcActor::SaibaraNpcActor(GameObject * world, Npc * npc, u32 context)
+SaibaraNpcActor::SaibaraNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gSaibaraScheduleData.descriptor,
         2465, 2469, EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses)
@@ -1792,7 +1792,7 @@ EntityVisualController * SaibaraNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-GrayNpcActor::GrayNpcActor(GameObject * world, Npc * npc, u32 context)
+GrayNpcActor::GrayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gGrayScheduleData.descriptor,
         2441, 2445, EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses)
@@ -1808,7 +1808,7 @@ EntityVisualController * GrayNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
 }
 
-DukeNpcActor::DukeNpcActor(GameObject * world, Npc * npc, u32 context)
+DukeNpcActor::DukeNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gDukeScheduleData.descriptor,
         2240, 2244, EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses)
@@ -1824,7 +1824,7 @@ EntityVisualController * DukeNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-MannaNpcActor::MannaNpcActor(GameObject * world, Npc * npc, u32 context)
+MannaNpcActor::MannaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gMannaScheduleData.descriptor,
         2256, 2260, EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses)
@@ -1840,7 +1840,7 @@ EntityVisualController * MannaNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-BasilNpcActor::BasilNpcActor(GameObject * world, Npc * npc, u32 context)
+BasilNpcActor::BasilNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gBasilScheduleData.descriptor,
         2059, 2063, EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses)
@@ -1856,7 +1856,7 @@ EntityVisualController * BasilNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
 }
 
-AnnaNpcActor::AnnaNpcActor(GameObject * world, Npc * npc, u32 context)
+AnnaNpcActor::AnnaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gAnnaScheduleData.descriptor,
         2123, 2127, EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses)
@@ -1872,7 +1872,7 @@ EntityVisualController * AnnaNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-MaryNpcActor::MaryNpcActor(GameObject * world, Npc * npc, u32 context)
+MaryNpcActor::MaryNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gMaryScheduleData.descriptor,
         2067, 2071, EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses)
@@ -1915,7 +1915,7 @@ EntityVisualController * MaryNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-ThomasNpcActor::ThomasNpcActor(GameObject * world, Npc * npc, u32 context)
+ThomasNpcActor::ThomasNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gThomasScheduleData.descriptor,
         2143, 2147, EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses)
@@ -1931,7 +1931,7 @@ EntityVisualController * ThomasNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-HarrisNpcActor::HarrisNpcActor(GameObject * world, Npc * npc, u32 context)
+HarrisNpcActor::HarrisNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gHarrisScheduleData.descriptor,
         2276, 2280, EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses)
@@ -1947,7 +1947,7 @@ EntityVisualController * HarrisNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
 }
 
-EllenNpcActor::EllenNpcActor(GameObject * world, Npc * npc, u32 context)
+EllenNpcActor::EllenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gEllenScheduleData.descriptor,
         1669, 1669, EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses)
@@ -1963,7 +1963,7 @@ EntityVisualController * EllenNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
 }
 
-StuNpcActor::StuNpcActor(GameObject * world, Npc * npc, u32 context)
+StuNpcActor::StuNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gStuScheduleData.descriptor,
         2232, 2236, EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses)
@@ -1979,7 +1979,7 @@ EntityVisualController * StuNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 1, 0, false);
 }
 
-JeffNpcActor::JeffNpcActor(GameObject * world, Npc * npc, u32 context)
+JeffNpcActor::JeffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gJeffScheduleData.descriptor,
         1673, 1677, EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses)
@@ -1995,7 +1995,7 @@ EntityVisualController * JeffNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-SashaNpcActor::SashaNpcActor(GameObject * world, Npc * npc, u32 context)
+SashaNpcActor::SashaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gSashaScheduleData.descriptor,
         1733, 1737, EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses)
@@ -2011,7 +2011,7 @@ EntityVisualController * SashaNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-KarenNpcActor::KarenNpcActor(GameObject * world, Npc * npc, u32 context)
+KarenNpcActor::KarenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gKarenScheduleData.descriptor,
         1681, 1685, EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses)
@@ -2054,7 +2054,7 @@ EntityVisualController * KarenNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-DoctorNpcActor::DoctorNpcActor(GameObject * world, Npc * npc, u32 context)
+DoctorNpcActor::DoctorNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gDoctorScheduleData.descriptor,
         800, 804, EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses)
@@ -2070,7 +2070,7 @@ EntityVisualController * DoctorNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-ElliNpcActor::ElliNpcActor(GameObject * world, Npc * npc, u32 context)
+ElliNpcActor::ElliNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gElliScheduleData.descriptor,
         2180, 2184, EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses)
@@ -2113,7 +2113,7 @@ EntityVisualController * ElliNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-CarterNpcActor::CarterNpcActor(GameObject * world, Npc * npc, u32 context)
+CarterNpcActor::CarterNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gCarterScheduleData.descriptor,
         2284, 2288, EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses)
@@ -2129,7 +2129,7 @@ EntityVisualController * CarterNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-CliffNpcActor::CliffNpcActor(GameObject * world, Npc * npc, u32 context)
+CliffNpcActor::CliffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gCliffScheduleData.descriptor,
         635, 639, EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses)
@@ -2164,7 +2164,7 @@ EntityVisualController * CliffNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-DougNpcActor::DougNpcActor(GameObject * world, Npc * npc, u32 context)
+DougNpcActor::DougNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gDougScheduleData.descriptor,
         1970, 1974, EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses)
@@ -2180,7 +2180,7 @@ EntityVisualController * DougNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-LouOrRubyNpcActor::LouOrRubyNpcActor(GameObject * world, Npc * npc, u32 context)
+LouOrRubyNpcActor::LouOrRubyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gLouScheduleData.descriptor,
         2034, 2038, EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes)
@@ -2196,7 +2196,7 @@ EntityVisualController * LouOrRubyNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-AnnNpcActor::AnnNpcActor(GameObject * world, Npc * npc, u32 context)
+AnnNpcActor::AnnNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gAnnScheduleData.descriptor,
         1982, 1986, EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses)
@@ -2239,7 +2239,7 @@ EntityVisualController * AnnNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-KaiNpcActor::KaiNpcActor(GameObject * world, Npc * npc, u32 context)
+KaiNpcActor::KaiNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gKaiScheduleData.descriptor,
         2306, 2310, EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses)
@@ -2255,7 +2255,7 @@ EntityVisualController * KaiNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-GotzNpcActor::GotzNpcActor(GameObject * world, Npc * npc, u32 context)
+GotzNpcActor::GotzNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gGotzScheduleData.descriptor,
         2515, 2519, EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses)
@@ -2292,7 +2292,7 @@ EntityVisualController * GotzNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 5, 27, 1, 0, 0, false);
 }
 
-ZackNpcActor::ZackNpcActor(GameObject * world, Npc * npc, u32 context)
+ZackNpcActor::ZackNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gZackScheduleData.descriptor,
         792, 796, EventScript_0997_NPCEvent_Zack_DialogueAndGiftResponses)
@@ -2335,7 +2335,7 @@ void ZackNpcActor::UpdateSchedule(i32 refresh_kind)
     }
 }
 
-WonNpcActor::WonNpcActor(GameObject * world, Npc * npc, u32 context)
+WonNpcActor::WonNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gWonScheduleData.descriptor,
         2135, 2139, EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses)
@@ -2351,7 +2351,7 @@ EntityVisualController * WonNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-GourmetNpcActor::GourmetNpcActor(GameObject * world, Npc * npc, u32 context)
+GourmetNpcActor::GourmetNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         nullptr,
         1657, 1661, EventScript_None)
@@ -2367,7 +2367,7 @@ EntityVisualController * GourmetNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
 }
 
-HarvestGoddessNpcActor::HarvestGoddessNpcActor(GameObject * world, Npc * npc, u32 context)
+HarvestGoddessNpcActor::HarvestGoddessNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         nullptr,
         1641, 1645, EventScript_None)
@@ -2383,7 +2383,7 @@ EntityVisualController * HarvestGoddessNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-KappaNpcActor::KappaNpcActor(GameObject * world, Npc * npc, u32 context)
+KappaNpcActor::KappaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         nullptr,
         2046, 2046, EventScript_None)
@@ -2399,7 +2399,7 @@ EntityVisualController * KappaNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-VanNpcActor::VanNpcActor(GameObject * world, Npc * npc, u32 context)
+VanNpcActor::VanNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gVanScheduleData.descriptor,
         2264, 2268, EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock)
@@ -2415,7 +2415,7 @@ EntityVisualController * VanNpcActor::CreateVisualController()
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
 }
 
-ChildNpcActor::ChildNpcActor(GameObject * world, Npc * npc, u32 context)
+ChildNpcActor::ChildNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gChildScheduleData.descriptor,
         ANIMATION_CHILD_WALKING_IDLE, ANIMATION_CHILD_FIRST_STEPS_WALK,

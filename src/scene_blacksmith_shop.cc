@@ -56,7 +56,7 @@ void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i32 y, u
     ResolveIndexedResourceHandle(&sprite.handle, resource_id);
     group = sprite.handle.GetGroupData();
     row.tiles = group.tiles.GetData();
-    row.palette = reinterpret_cast<u16 const *>(group.palettes.GetData());
+    row.palette = group.palettes.GetData();
     rows.PushBack(row);
 }
 

@@ -185,7 +185,7 @@ static inline void AppendTextDmaTransfer(HardwareDmaQueue * queue,
     }
 }
 
-static u16 (* const sNameInputTilemap)[32] = reinterpret_cast<u16 (*)[32]>(BG_SCREEN_ADDR(24));
+static u16 (* const sNameInputTilemap)[32] = BG_VRAM_DATA->screen_rows[24];
 
 static inline void SetNameInputMapTile(u32 x, u32 y, u16 tile)
 {

@@ -9,7 +9,7 @@ struct Npc;
 #pragma interface "npc_entity.hh"
 struct ANpcEntity : public AActorEntity
 {
-    ANpcEntity(GameObject * game_object, Npc * npc, u32 context, ScheduleInfo const * schedule,
+    ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage const * context, ScheduleInfo const * schedule,
         u32 idle_animation, u32 walking_animation, u32 default_script);
     ~ANpcEntity();
 
@@ -40,181 +40,181 @@ struct ANpcEntity : public AActorEntity
 // The world factory allocates 0x48 bytes for these actors, except Child's 0x4C.
 // Those native allocation sizes remain fixed until that factory is recovered.
 struct LilliaNpcActor : ANpcEntity {
-    LilliaNpcActor(GameObject * world, Npc * npc, u32 context);
+    LilliaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct RickNpcActor : ANpcEntity {
-    RickNpcActor(GameObject * world, Npc * npc, u32 context);
+    RickNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct PopuriNpcActor : ANpcEntity {
-    PopuriNpcActor(GameObject * world, Npc * npc, u32 context);
+    PopuriNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct BarleyNpcActor : ANpcEntity {
-    BarleyNpcActor(GameObject * world, Npc * npc, u32 context);
+    BarleyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct MayNpcActor : ANpcEntity {
-    MayNpcActor(GameObject * world, Npc * npc, u32 context);
+    MayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct SaibaraNpcActor : ANpcEntity {
-    SaibaraNpcActor(GameObject * world, Npc * npc, u32 context);
+    SaibaraNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct GrayNpcActor : ANpcEntity {
-    GrayNpcActor(GameObject * world, Npc * npc, u32 context);
+    GrayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct DukeNpcActor : ANpcEntity {
-    DukeNpcActor(GameObject * world, Npc * npc, u32 context);
+    DukeNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct MannaNpcActor : ANpcEntity {
-    MannaNpcActor(GameObject * world, Npc * npc, u32 context);
+    MannaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct BasilNpcActor : ANpcEntity {
-    BasilNpcActor(GameObject * world, Npc * npc, u32 context);
+    BasilNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct AnnaNpcActor : ANpcEntity {
-    AnnaNpcActor(GameObject * world, Npc * npc, u32 context);
+    AnnaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct MaryNpcActor : ANpcEntity {
-    MaryNpcActor(GameObject * world, Npc * npc, u32 context);
+    MaryNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct ThomasNpcActor : ANpcEntity {
-    ThomasNpcActor(GameObject * world, Npc * npc, u32 context);
+    ThomasNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct HarrisNpcActor : ANpcEntity {
-    HarrisNpcActor(GameObject * world, Npc * npc, u32 context);
+    HarrisNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct EllenNpcActor : ANpcEntity {
-    EllenNpcActor(GameObject * world, Npc * npc, u32 context);
+    EllenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct StuNpcActor : ANpcEntity {
-    StuNpcActor(GameObject * world, Npc * npc, u32 context);
+    StuNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct JeffNpcActor : ANpcEntity {
-    JeffNpcActor(GameObject * world, Npc * npc, u32 context);
+    JeffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct SashaNpcActor : ANpcEntity {
-    SashaNpcActor(GameObject * world, Npc * npc, u32 context);
+    SashaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct KarenNpcActor : ANpcEntity {
-    KarenNpcActor(GameObject * world, Npc * npc, u32 context);
+    KarenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct DoctorNpcActor : ANpcEntity {
-    DoctorNpcActor(GameObject * world, Npc * npc, u32 context);
+    DoctorNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct ElliNpcActor : ANpcEntity {
-    ElliNpcActor(GameObject * world, Npc * npc, u32 context);
+    ElliNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct CarterNpcActor : ANpcEntity {
-    CarterNpcActor(GameObject * world, Npc * npc, u32 context);
+    CarterNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct CliffNpcActor : ANpcEntity {
-    CliffNpcActor(GameObject * world, Npc * npc, u32 context);
+    CliffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct DougNpcActor : ANpcEntity {
-    DougNpcActor(GameObject * world, Npc * npc, u32 context);
+    DougNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct LouOrRubyNpcActor : ANpcEntity {
-    LouOrRubyNpcActor(GameObject * world, Npc * npc, u32 context);
+    LouOrRubyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct AnnNpcActor : ANpcEntity {
-    AnnNpcActor(GameObject * world, Npc * npc, u32 context);
+    AnnNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct KaiNpcActor : ANpcEntity {
-    KaiNpcActor(GameObject * world, Npc * npc, u32 context);
+    KaiNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct GotzNpcActor : ANpcEntity {
-    GotzNpcActor(GameObject * world, Npc * npc, u32 context);
+    GotzNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct ZackNpcActor : ANpcEntity {
-    ZackNpcActor(GameObject * world, Npc * npc, u32 context);
+    ZackNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void Update(EntityUpdateContext const & context);
     virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct WonNpcActor : ANpcEntity {
-    WonNpcActor(GameObject * world, Npc * npc, u32 context);
+    WonNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct GourmetNpcActor : ANpcEntity {
-    GourmetNpcActor(GameObject * world, Npc * npc, u32 context);
+    GourmetNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct HarvestGoddessNpcActor : ANpcEntity {
-    HarvestGoddessNpcActor(GameObject * world, Npc * npc, u32 context);
+    HarvestGoddessNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct KappaNpcActor : ANpcEntity {
-    KappaNpcActor(GameObject * world, Npc * npc, u32 context);
+    KappaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
 struct VanNpcActor : ANpcEntity {
-    VanNpcActor(GameObject * world, Npc * npc, u32 context);
+    VanNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
 };
 
@@ -227,7 +227,7 @@ struct ChildIdleAnimationChoice {
 
 
 struct ChildNpcActor : ANpcEntity {
-    ChildNpcActor(GameObject * world, Npc * npc, u32 context);
+    ChildNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
     virtual void Update(EntityUpdateContext const & context);
     virtual void UpdateSchedule(i32 refresh_kind);

@@ -115,8 +115,7 @@ extern "C" void CopyBgMapRect(
     {
         for (u32 column = x; column < max_x; column++)
         {
-            volatile u16 * destination = reinterpret_cast<volatile u16 *>(
-                BG_SCREEN_ADDR(map_block) + (y << 6) + (column << 1));
+            volatile u16 * destination = BG_SCREEN_BLOCKS[map_block] + y * 32 + column;
 
             *destination = *source++;
         }

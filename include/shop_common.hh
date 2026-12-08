@@ -58,7 +58,7 @@ struct ShopScreenRow {
     i16 y;
     i32 x;
     void const * tiles;
-    u16 const * palette;
+    IndexedResourcePaletteBank const * palette;
 };
 
 struct ShopScreenSprite {
