@@ -72,7 +72,7 @@ void UiTextRowOutput::LineFeed()
             UiTextRowEntry * entry = &row_buffer->Entry(column);
             UiTextTileBuffer4x2 * pixels = entry->pixels.value;
             UiTextTileDimensions dimensions(4, 2);
-            Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), pixels->tiles, 0);
+            Clear2DGfxBuffer(dimensions.Pack(), pixels->tiles, 0);
             entry->changed = entry->state.handle != 0;
         }
         pause_for_upload = 1;

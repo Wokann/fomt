@@ -24,12 +24,12 @@ struct YodelRanchNameTiles {
     void Clear()
     {
         UiTextTileDimensions size(12, 2);
-        Clear2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles, 0);
+        Clear2DGfxBuffer(size.Pack(), tiles, 0);
     }
     void Draw(char const * text)
     {
         UiTextTileDimensions size(12, 2);
-        DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
+        DrawStringTo2DGfxBufferExt(size.Pack(), tiles,
             0, 0, reinterpret_cast<u8 const *>(text), 0, 1);
     }
     u32 unk_00;

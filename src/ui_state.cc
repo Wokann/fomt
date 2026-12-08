@@ -59,13 +59,13 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
 static inline void ClearUiNameplateBuffer(UiTextTileBuffer4x2 * buffer)
 {
     UiTextTileDimensions size(4, 2);
-    Clear2DGfxBuffer(reinterpret_cast<u32 const &>(size), buffer->tiles, 0);
+    Clear2DGfxBuffer(size.Pack(), buffer->tiles, 0);
 }
 
 static inline void DrawUiNameplateBuffer(UiTextTileBuffer4x2 * buffer, char const * text)
 {
     UiTextTileDimensions size(4, 2);
-    DrawStringTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), buffer->tiles,
+    DrawStringTo2DGfxBuffer(size.Pack(), buffer->tiles,
         0, 0, reinterpret_cast<u8 const *>(text));
 }
 
@@ -114,7 +114,7 @@ inline UiTextRowOutput::UiTextRowOutput(ObjPaletteCollectionEntry * palette,
             {
                 UiTextTileBuffer4x2 * const buffer = entry->pixels.value;
                 UiTextTileDimensions dimensions(4, 2);
-                Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), buffer->tiles, 0);
+                Clear2DGfxBuffer(dimensions.Pack(), buffer->tiles, 0);
                 available = true;
             }
             entry->changed = available;

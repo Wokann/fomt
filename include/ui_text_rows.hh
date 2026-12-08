@@ -10,6 +10,7 @@
 #include "obj_palette_pool.hh"
 #include "obj_tile_collection.hh"
 #include "utility/container_algorithms.hh"
+#include <string.h>
 
 
 struct UiDmaTransferQueue;
@@ -73,6 +74,14 @@ struct UiTextTileDimensions
     u16 width;
     u16 height;
     UiTextTileDimensions(u16 first, u16 second) : width(first), height(second) {}
+
+    // The tile routines take the GBA halfword pair as one word.
+    u32 Pack() const
+    {
+        u32 packed;
+        memcpy(&packed, this, sizeof(packed));
+        return packed;
+    }
 };
 
 
@@ -285,7 +294,7 @@ static inline u32 DrawUiTextEntry(UiTextRowEntry * entry, u32 code, u32 column)
         UiTextTileBuffer4x2 * buffer = entry->pixels.value;
         u32 x = (column & 3) * 8;
         UiTextTileDimensions dimensions(4, 2);
-        u32 result = DrawCharacterGlyphTo2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions),
+        u32 result = DrawCharacterGlyphTo2DGfxBuffer(dimensions.Pack(),
             buffer->tiles, x, 0, code);
         if (result == 1 || result == 2)
             entry->changed = HasUiSelectionState(entry->state);
@@ -298,7 +307,7 @@ static inline void ClearUiTextEntry(UiTextRowEntry * entry)
 {
     UiTextTileBuffer4x2 * buffer = entry->pixels.value;
     UiTextTileDimensions dimensions(4, 2);
-    Clear2DGfxBuffer(reinterpret_cast<u32 const &>(dimensions), buffer->tiles, 0);
+    Clear2DGfxBuffer(dimensions.Pack(), buffer->tiles, 0);
     entry->changed = HasUiSelectionState(entry->state);
 }
 
