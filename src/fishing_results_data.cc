@@ -49,9 +49,7 @@ u32 FishingRecords::GetCatchCount(u32 index) const {
 }
 
 u32 FishingRecords::GetMaximumSize(u32 index) const {
-    u32 offset = index * sizeof(FishingRecord);
-    u8 const * maximum = reinterpret_cast<u8 const *>(&records[0].maximum_size);
-    return *reinterpret_cast<u32 const *>(maximum + offset);
+    return records[index].maximum_size;
 }
 
 // The record-screen caller consumes these six mapped values. Their precise
