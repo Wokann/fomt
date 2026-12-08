@@ -282,7 +282,7 @@ extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
 {
     u32 tile_row = (core->text_row_index + 11) & 15;
-    u8 centered[33];
+    char centered[33];
     core->text_buffer.Clear();
     if (core->has_more_credit_rows) {
         if (core->lines[core->text_row_index]) {
@@ -297,7 +297,7 @@ extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
                 for (i32 i = 0; i < length; ++i)
                     centered[start + i] = core->lines[core->text_row_index][i];
             }
-            core->text_buffer.DrawStringExt(0, 0, reinterpret_cast<char const *>(centered), 0, 1);
+            core->text_buffer.DrawStringExt(0, 0, centered, 0, 1);
         } else {
             core->has_more_credit_rows = false;
         }

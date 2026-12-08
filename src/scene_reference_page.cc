@@ -598,7 +598,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
     {
         if (core->lines[count][0] == '<')
         {
-            u8 const * text = reinterpret_cast<u8 const *>(core->lines[count]);
+            char const * text = core->lines[count];
             if (static_cast<u8>(text[1] - '0') <= 9)
             {
                 u8 digits[3];
@@ -618,8 +618,8 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
     core->starred_lines.Clear();
     for (i32 row = 0; row < count; ++row)
     {
-        u8 const * text = reinterpret_cast<u8 const *>(core->lines[row + 1]);
-        if ((text[0] << 8 | text[1]) == 0x819A)
+        char const * text = core->lines[row + 1];
+        if ((static_cast<u8>(text[0]) << 8 | static_cast<u8>(text[1])) == 0x819A)
             AppendReferenceStarredLine(core->starred_lines, row);
     }
     FillHardwareDma3(0, reinterpret_cast<void *>(BG_VRAM + 0xC00), sizeof(core->title.tiles) * 2);

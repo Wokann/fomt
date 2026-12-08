@@ -41,7 +41,7 @@ void FormatFullWidthDecimal(i32 value, char * output, u32 width)
         FormatUnsignedDecimal(remaining, end);
         ascii[10] = '\0';
     }
-    u8 const * cursor = reinterpret_cast<u8 const *>(ascii);
+    char const * cursor = ascii;
     u8 character;
     while ((character = *cursor) != '\0') {
         char const * glyph;
