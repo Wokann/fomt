@@ -6,7 +6,7 @@
 static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
     ResourceSpriteTileCache const & cache, IndexedResourceTileUnit const * const & source)
 {
-    ResourceSpriteTileNode const * candidate = cache.header;
+    RedBlackTreeNode const * candidate = cache.header;
     ResourceSpriteTileNode const * node = static_cast<ResourceSpriteTileNode const *>(candidate->parent);
     std::less<IndexedResourceTileUnit const *> less;
     while (node != nullptr) {
@@ -17,7 +17,7 @@ static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
             node = static_cast<ResourceSpriteTileNode const *>(node->right);
         }
     }
-    if (candidate == cache.header || less(source, candidate->entry.source))
+    if (candidate == cache.header || less(source, static_cast<ResourceSpriteTileNode const *>(candidate)->entry.source))
         candidate = cache.header;
     return ResourceSpriteTileConstIterator(candidate);
 }
@@ -25,7 +25,7 @@ static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
 static inline ResourceSpritePaletteConstIterator FindResourcePaletteCacheEntry(
     ResourceSpritePaletteCache const & cache, IndexedResourcePaletteBank const * const & source)
 {
-    ResourceSpritePaletteNode const * candidate = cache.header;
+    RedBlackTreeNode const * candidate = cache.header;
     ResourceSpritePaletteNode const * node = static_cast<ResourceSpritePaletteNode const *>(candidate->parent);
     std::less<IndexedResourcePaletteBank const *> less;
     while (node != nullptr) {
@@ -36,7 +36,7 @@ static inline ResourceSpritePaletteConstIterator FindResourcePaletteCacheEntry(
             node = static_cast<ResourceSpritePaletteNode const *>(node->right);
         }
     }
-    if (candidate == cache.header || less(source, candidate->entry.source))
+    if (candidate == cache.header || less(source, static_cast<ResourceSpritePaletteNode const *>(candidate)->entry.source))
         candidate = cache.header;
     return ResourceSpritePaletteConstIterator(candidate);
 }
@@ -352,7 +352,8 @@ i32 FindResourceSpriteTileIndex(ResourceSpriteRenderer const * renderer,
     ResourceSpriteTileConstIterator entry = FindResourceTileCacheEntry(storage->tile_cache, key);
     ResourceSpriteTileConstIterator end(storage->tile_cache.header);
     return entry != end
-        ? static_cast<i32>(GetObjTileIndex(&storage->tiles, entry.node->entry.handle)) : -1;
+        ? static_cast<i32>(GetObjTileIndex(&storage->tiles,
+            static_cast<ResourceSpriteTileNode const *>(entry.node)->entry.handle)) : -1;
 }
 
 i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer,
@@ -363,7 +364,8 @@ i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer,
     ResourceSpritePaletteConstIterator entry = FindResourcePaletteCacheEntry(storage->palette_cache, key);
     ResourceSpritePaletteConstIterator end(storage->palette_cache.header);
     return entry != end
-        ? static_cast<i32>(GetObjPaletteBank(&storage->palettes, entry.node->entry.handle)) : -1;
+        ? static_cast<i32>(GetObjPaletteBank(&storage->palettes,
+            static_cast<ResourceSpritePaletteNode const *>(entry.node)->entry.handle)) : -1;
 }
 
 void DrawResourceSprite(ResourceSpriteRenderer * renderer, HardwareSpriteBufferState * buffer,

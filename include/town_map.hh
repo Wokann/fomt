@@ -193,16 +193,16 @@ struct TownMapMarkerCounts {
         TownMapMarkerCountEntry const & entry) asm("InsertTownMapMarkerCountWithHint");
 
     u32 unk_00;
-    TownMapMarkerNode * header;
+    RedBlackTreeNode * header;
     u32 node_count;
     u32 unk_0C;
 };
 
 struct TownMapMarkerIterator {
     TownMapMarkerIterator() {}
-    explicit TownMapMarkerIterator(TownMapMarkerNode * value) : node(value) {}
+    explicit TownMapMarkerIterator(RedBlackTreeNode * value) : node(value) {}
     TownMapMarkerIterator(TownMapMarkerIterator const & other) : node(other.node) {}
-    TownMapMarkerNode * node;
+    RedBlackTreeNode * node;
 };
 
 inline bool operator==(TownMapMarkerIterator const & first, TownMapMarkerIterator const & second)

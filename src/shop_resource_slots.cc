@@ -6,13 +6,6 @@
 #include <stdlib.h>
 #include <new>
 
-// Preserve the original header reload after installing the root.
-template <typename Node>
-static inline Node *& ShopResourceSlotLink(RedBlackTreeNode *& link)
-{
-    return reinterpret_cast<Node *&>(link);
-}
-
 template <typename Key>
 static inline bool ShopResourceSlotKeyLess(Key const & first, Key const & second)
 {
@@ -44,14 +37,15 @@ extern "C" ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotM
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
     ShopResourceSlotEntry const & entry, RedBlackTreeNode * right_hint)
 {
-    ShopResourceSlotNode * parent = static_cast<ShopResourceSlotNode *>(parent_base);
+    RedBlackTreeNode * parent = parent_base;
     ShopResourceSlotNode * node;
     if (parent == cache->header || (right_hint == nullptr
-        && (position != nullptr || ShopResourceSlotKeyLess(entry.source, parent->entry.source)))) {
+        && (position != nullptr || ShopResourceSlotKeyLess(entry.source,
+            static_cast<ShopResourceSlotNode *>(parent)->entry.source)))) {
         node = ConstructShopResourceSlotNode<ShopResourceSlotNode, ShopResourceSlotStoredEntry>(entry);
         parent->left = node;
         if (parent == cache->header) {
-            ShopResourceSlotLink<ShopResourceSlotNode>(parent->parent) = node;
+            parent->parent = node;
             cache->header->right = node;
         } else if (parent == cache->header->left) {
             cache->header->left = node;
@@ -73,7 +67,7 @@ extern "C" ShopResourceSlotIterator InsertShopResourceSlotNode(ShopResourceSlotM
 extern "C" ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotMap * cache,
     ShopResourceSlotEntry const * entry)
 {
-    ShopResourceSlotNode * parent = cache->header;
+    RedBlackTreeNode * parent = cache->header;
     ShopResourceSlotNode * position = static_cast<ShopResourceSlotNode *>(parent->parent);
     bool less = true;
     while (position != nullptr) {
@@ -84,12 +78,12 @@ extern "C" ShopResourceSlotInsertResult InsertShopResourceSlot(ShopResourceSlotM
     }
     ShopResourceSlotIterator previous(parent);
     if (less) {
-        ShopResourceSlotIterator begin(static_cast<ShopResourceSlotNode *>(cache->header->left));
+        ShopResourceSlotIterator begin(cache->header->left);
         if (previous == begin)
             return ShopResourceSlotInsertResult(InsertShopResourceSlotNode(cache, position, parent, *entry, nullptr), true);
-        previous.node = static_cast<ShopResourceSlotNode *>(PreviousRedBlackTreeNode(previous.node));
+        previous.node = PreviousRedBlackTreeNode(previous.node);
     }
-    if (ShopResourceSlotKeyLess(previous.node->entry.source, entry->source))
+    if (ShopResourceSlotKeyLess(static_cast<ShopResourceSlotNode *>(previous.node)->entry.source, entry->source))
         return ShopResourceSlotInsertResult(InsertShopResourceSlotNode(cache, position, parent, *entry, nullptr), true);
     return ShopResourceSlotInsertResult(previous, false);
 }
@@ -128,7 +122,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
             if (!after_position)
                 return hint;
             ShopResourceSlotIterator after(hint);
-            after.node = static_cast<ShopResourceSlotNode *>(NextRedBlackTreeNode(after.node));
+            after.node = NextRedBlackTreeNode(after.node);
             if (after.node == header)
                 return InsertShopResourceSlotNode(this, nullptr, hint.node, entry, hint.node);
             if (ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(after.node))) {
@@ -147,7 +141,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
             return InsertShopResourceSlot(this, &entry).iterator;
     } else {
         ShopResourceSlotIterator before(hint);
-        before.node = static_cast<ShopResourceSlotNode *>(PreviousRedBlackTreeNode(before.node));
+        before.node = PreviousRedBlackTreeNode(before.node);
         bool before_position = ShopResourceSlotKeyLess(ShopResourceSlotKeyOfValue()(entry), ShopResourceSlotKey(hint.node));
         if (before_position && ShopResourceSlotKeyLess(ShopResourceSlotKey(before.node), ShopResourceSlotKeyOfValue()(entry))) {
             if (before.node->right == nullptr)
@@ -156,7 +150,7 @@ ShopResourceSlotIterator ShopResourceSlotMap::InsertWithHint(
                 return InsertShopResourceSlotNode(this, hint.node, hint.node, entry, nullptr);
         } else {
             ShopResourceSlotIterator after(hint);
-            after.node = static_cast<ShopResourceSlotNode *>(NextRedBlackTreeNode(after.node));
+            after.node = NextRedBlackTreeNode(after.node);
             bool after_position = !before_position;
             if (!before_position)
                 after_position = ShopResourceSlotKeyLess(ShopResourceSlotKey(hint.node), ShopResourceSlotKeyOfValue()(entry));

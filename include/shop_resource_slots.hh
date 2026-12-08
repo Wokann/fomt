@@ -29,7 +29,7 @@ struct ShopResourceSlotIterator;
 // initialized among these two otherwise unidentified words.
 struct ShopResourceSlotMap {
     u32 unk_00;
-    ShopResourceSlotNode * header;
+    RedBlackTreeNode * header;
     u32 count;
     u32 unk_0C;
     ShopResourceSlotIterator InsertWithHint(ShopResourceSlotIterator hint,
@@ -38,9 +38,9 @@ struct ShopResourceSlotMap {
 
 struct ShopResourceSlotIterator {
     ShopResourceSlotIterator() {}
-    explicit ShopResourceSlotIterator(ShopResourceSlotNode * value) : node(value) {}
+    explicit ShopResourceSlotIterator(RedBlackTreeNode * value) : node(value) {}
     ShopResourceSlotIterator(ShopResourceSlotIterator const & other) : node(other.node) {}
-    ShopResourceSlotNode * node;
+    RedBlackTreeNode * node;
 };
 inline bool operator==(ShopResourceSlotIterator const & first, ShopResourceSlotIterator const & second)
 {
