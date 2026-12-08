@@ -208,7 +208,7 @@ EC void SetActorAuxRenderProfile(AActorEntity & self, u32 profile)
 {
     if (self.unk_10.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->SetAuxRenderProfile(profile);
+        static_cast<EntitySpriteController *>(self.unk_10.Get())->aux_render_profile = profile;
     }
 }
 
@@ -419,4 +419,38 @@ void AActorEntity::Update(EntityUpdateContext const & context)
     EntityVisualController * visual = unk_10.Get();
     if (visual != nullptr)
         visual->Update();
+}
+
+bool EntitySpriteController::WouldAnimationWrap() const
+{
+    return WouldIndexedResourceHandleWrap(&this->sprite.handle);
+}
+
+bool EntitySpriteController::IsAnimationPlaying() const
+{
+    IndexedResourceHandle const & animation = this->sprite.handle;
+    bool playing = false;
+    if (animation.metric_scaled != 0)
+        playing = animation.scroll_delta != 0;
+    return playing;
+}
+
+u8 EntitySpriteController::GetFrameChangeFlag() const
+{
+    return this->sprite.tiles_pending_upload;
+}
+
+void EntitySpriteController::SetPriorityMode(u32 value)
+{
+    this->priority_mode = value;
+}
+
+void EntitySpriteController::SetUnknown89(u32 value)
+{
+    this->unk_89 = value;
+}
+
+void EntitySpriteController::SetAuxRenderProfile(u32 profile)
+{
+    this->aux_render_profile = profile;
 }

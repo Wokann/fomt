@@ -10965,7 +10965,7 @@ void PlayerSpriteController::Update()
 {
     EntitySpriteController::Update();
     PlayerActor * player = static_cast<PlayerActor *>(entity);
-    u8 frame_changed = GetFrameChangeFlag();
+    u8 frame_changed = sprite.tiles_pending_upload;
     if (player->tool_icon_override != 0xFFFF && frame_changed == 0)
         player->tool_icon_override = 0xFFFF;
     if (player->IsHoldingActorGraphic())

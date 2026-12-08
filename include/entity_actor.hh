@@ -241,42 +241,6 @@ inline void EntitySpriteController::StopEffect()
     this->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
 }
 
-inline void EntitySpriteController::SetAuxRenderProfile(u32 profile)
-{
-    this->aux_render_profile = profile;
-}
-
-inline void EntitySpriteController::SetUnknown89(u32 value)
-{
-    this->unk_89 = value;
-}
-
-inline void EntitySpriteController::SetPriorityMode(u32 value)
-{
-    this->priority_mode = value;
-}
-
-inline u8 EntitySpriteController::GetFrameChangeFlag() const
-{
-    return this->sprite.tiles_pending_upload;
-}
-
-inline bool EntitySpriteController::IsAnimationPlaying() const
-{
-    IndexedResourceHandle const & animation = this->sprite.handle;
-    bool playing = false;
-    if (animation.metric_scaled != 0)
-        playing = animation.scroll_delta != 0;
-    return playing;
-}
-
-inline bool EntitySpriteController::WouldAnimationWrap() const
-{
-    return WouldIndexedResourceHandleWrap(&this->sprite.handle);
-}
-
-
-
 #include "entity_actor_lifetimes.hh"
 
 struct EntitySpriteEffectOffset
