@@ -14,18 +14,18 @@
 
 struct GameStateSaveImage;
 
-// Native fixed-capacity lists store a count followed by placement-constructed
-// elements. Only the counted range contains live objects.
+// Shop rows and catalog indices are plain records. Unused slots are left
+// uninitialized, and insertion and erasure operate on the counted range.
 template<class T, u32 Capacity>
 struct ShopScreenList {
     u32 count;
-    u32 storage[(sizeof(T) * Capacity + sizeof(u32) - 1) / sizeof(u32)];
+    T entries[Capacity];
 
     ShopScreenList() : count(0) {}
     ~ShopScreenList() { destroy_ptrs(Begin(), End()); }
     u32 Size() const { return count; }
-    T * Begin() { return reinterpret_cast<T *>(storage); }
-    T * End() { return &(*this)[count]; }
+    T * Begin() { return entries; }
+    T * End() { return entries + count; }
     void PushBack(T const & value)
     {
         if (count < Capacity) {
@@ -47,8 +47,7 @@ struct ShopScreenList {
     }
     T & operator[](u32 index)
     {
-        return *reinterpret_cast<T *>(reinterpret_cast<u8 *>(this)
-            + (sizeof(count) + index * sizeof(T)));
+        return entries[index];
     }
 };
 
