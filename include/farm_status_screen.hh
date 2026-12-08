@@ -23,13 +23,11 @@ struct FarmStatusEntries {
     T * Begin() { return reinterpret_cast<T *>(storage); }
     T * End()
     {
-        return reinterpret_cast<T *>(reinterpret_cast<u8 *>(this)
-            + (sizeof(count) + count * sizeof(T)));
+        return reinterpret_cast<T *>(storage + count * (sizeof(T) / sizeof(u32)));
     }
     T & operator[](u32 index)
     {
-        return *reinterpret_cast<T *>(reinterpret_cast<u8 *>(this)
-            + (sizeof(count) + index * sizeof(T)));
+        return *reinterpret_cast<T *>(storage + index * (sizeof(T) / sizeof(u32)));
     }
     ~FarmStatusEntries()
     {
