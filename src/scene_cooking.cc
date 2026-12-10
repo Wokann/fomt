@@ -11,6 +11,7 @@
 #include "hardware_dma_queue.hh"
 #include "cooking_recipe_inventory.hh"
 #include "farm_house.hh"
+#include <new>
 
 extern "C" {
 extern u8 const gUiNavigationArrowArchive[];
@@ -370,585 +371,232 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
     core->page_glyphs[4] = (core->last_recipe_page + 1) % 10;
 }
 
+extern "C" void InitializeCookingRecipePanels(CookingSceneCore *, CookingRecipeRecord const &);
+extern "C" void RenderCookingSelectionMarkers(CookingSceneCore *, u16, u16, u8);
+
+static inline void AppendCookingBlend(HardwareLinkedList * list, HardwareBlendObject * const & object)
+{
+    // Keep the virtual table fetch before the queued object load.
+    register HardwareLinkedListVTable const * dispatch asm("r2") =
+        *reinterpret_cast<HardwareLinkedListVTable const * const *>(
+            reinterpret_cast<u8 const *>(&list->next) + sizeof(list->next));
+    asm ("" : "+l"(dispatch));
+    register HardwareLinkBase * link asm("r1") = object;
+    asm ("" : "+l"(link));
+    dispatch->append(list, link);
+}
+
+extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
+{
+    enum Stage {
+        FadeIn, ChooseCompleteRecipe, FadeOutForCooking, WaitForFadeOut,
+        PlayCooking, WaitForReveal, ShowResult, ChooseIncompleteRecipe,
+        PrepareAvailableIngredients, Leave, WaitForExit
+    };
+    enum { CompleteRecipePrompt = 0, MissingIngredientsPrompt = 1, DialogueClosed = 2,
+        DialogueOpening = 0, FadeStep = 0x889, CookingMusic = 0xad, CookingFrames = 120 };
+    i32 result = 0;
+    i16 stage = FadeIn;
+    bool draw_markers = true;
+    i16 frames = 0;
+
+    {
+        // The empty ingredient and the display value occupy the same temporary word.
+        volatile u32 preparation_storage;
+        EnableHardwareForcedBlank(core);
+        core->selection_highlight_palette.Reset();
+        {
+            RucksackItem * slot = core->ingredients;
+            i32 remaining = ARRAY_COUNT(core->ingredients) - 1;
+            do {
+                new (const_cast<u32 *>(&preparation_storage)) RucksackItem;
+                *slot = *reinterpret_cast<RucksackItem *>(const_cast<u32 *>(&preparation_storage));
+                ++slot;
+            } while (--remaining >= 0);
+        }
+        {
+            u8 zero = 0;
+            i32 left = ARRAY_COUNT(core->ingredient_slot_masks) - 1;
+            // Traverse the enclosing object's byte representation. The final
+            // decrement stays within that object, before the first page mask.
+            u8 * mask = reinterpret_cast<u8 *>(core) + offsetof(CookingSceneCore, ingredient_slot_masks)
+                + ARRAY_COUNT(core->ingredient_slot_masks) - 1;
+            do {
+                *mask-- = zero;
+            } while (--left >= 0);
+        }
+        InitializeCookingRecipePanels(core, core->stored_recipe);
+        {
+            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+            new (const_cast<u32 *>(&preparation_storage)) HardwareDisplayRegisterValue;
+            register HardwareDisplayRegisterValue * registers asm("r1") =
+                reinterpret_cast<HardwareDisplayRegisterValue *>(const_cast<u32 *>(&preparation_storage));
+            asm ("" : "+l"(registers));
+            register u16 control asm("r2") = BLDCNT_TGT1_ALL;
+            asm ("" : "+l"(control));
+            WriteHardwareDisplayHalfword(registers->value, control);
+            WriteHardwareDisplayHalfword(display->registers.blend_control, control);
+        }
+    }
+    HardwareBlendObject * effect = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
+    HardwareBlendOwner blend(effect);
+    {
+        i16 step = FadeStep;
+        BeginHardwareBlend(&effect->blend, step, 1, 1);
+    }
+    AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
+    core->dialogue_phase = DialogueClosed;
+    bool finished = false;
+
+    do {
+        UpdateHardwareFrame(core);
+        UpdateHardwareInput(&core->state);
+        switch (stage) {
+        case FadeIn:
+            if (!blend.IsQueued()) {
+                if (core->has_missing_ingredients == 0) {
+                    core->dialogue_id = CompleteRecipePrompt;
+                    core->dialogue_phase = DialogueOpening;
+                    stage = ChooseCompleteRecipe;
+                } else {
+                    core->dialogue_id = MissingIngredientsPrompt;
+                    core->dialogue_phase = DialogueOpening;
+                    stage = ChooseIncompleteRecipe;
+                }
+            }
+            break;
+        case ChooseCompleteRecipe:
+            if (core->dialogue_phase == DialogueClosed) {
+                i8 choice = static_cast<i8>(core->dialogue_choice);
+                switch (choice) {
+                case 0:
+                    SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
+                    stage = FadeOutForCooking;
+                    break;
+                case 1:
+                    stage = PrepareAvailableIngredients;
+                    break;
+                case 2:
+                    result = 2;
+                    stage = Leave;
+                    break;
+                }
+            }
+            break;
+        case FadeOutForCooking:
+            {
+                HardwareBlendObject * effect = blend.object;
+                i16 step = FadeStep;
+                EndHardwareBlend(&effect->blend, step, 2, 1);
+            }
+            AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
+            stage = WaitForFadeOut;
+            break;
+        case WaitForFadeOut:
+            if (!blend.IsQueued()) {
+                core->music_player_2.Start(CookingMusic);
+                frames = CookingFrames;
+                stage = PlayCooking;
+            }
+            break;
+        case PlayCooking:
+            if (--frames < 0) {
+                GetHardwareDisplayState(&core->state)->SetDisplayFlags(DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+                core->right_panel = nullptr;
+                core->left_panel = nullptr;
+                volatile u16 * const palette = BG_PLTT_BANKS[0];
+                palette[0] = 0;
+                draw_markers = false;
+                {
+                    HardwareBlendObject * effect = blend.object;
+                    i16 step = FadeStep;
+                    BeginHardwareBlend(&effect->blend, step, 2, 1);
+                }
+                AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
+                stage = WaitForReveal;
+            }
+            break;
+        case WaitForReveal:
+            if (!blend.IsQueued()) {
+                core->prepared_recipe = core->stored_recipe;
+                ExecuteCookingRecipe(core);
+                result = -1;
+                stage = ShowResult;
+            }
+            break;
+        case ShowResult:
+            if (core->dialogue_phase == DialogueClosed) {
+                SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
+                stage = Leave;
+            }
+            break;
+        case ChooseIncompleteRecipe:
+            if (core->dialogue_phase == DialogueClosed) {
+                switch (static_cast<i8>(core->dialogue_choice)) {
+                case 0:
+                    stage = PrepareAvailableIngredients;
+                    break;
+                case 1:
+                    result = 2;
+                    stage = Leave;
+                    break;
+                }
+            }
+            break;
+        case PrepareAvailableIngredients:
+            core->prepared_recipe = core->stored_recipe;
+            for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->ingredients)); ++i) {
+                if (!(core->available_ingredients_mask & (1 << i))) {
+                    core->prepared_recipe.ingredients[i] = 0;
+                    core->ingredients[i] = RucksackItem();
+                }
+            }
+            for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->ingredients)) - 1; ++i) {
+                if (core->prepared_recipe.ingredients[i] != 0)
+                    continue;
+                for (i32 from = i + 1; from < static_cast<i32>(ARRAY_COUNT(core->ingredients)); ++from) {
+                    if (core->prepared_recipe.ingredients[from] != 0) {
+                        core->prepared_recipe.ingredients[i] = core->prepared_recipe.ingredients[from];
+                        core->ingredients[i] = core->ingredients[from];
+                        core->prepared_recipe.ingredients[from] = 0;
+                        core->ingredients[from] = RucksackItem();
+                        break;
+                    }
+                }
+            }
+            result = 1;
+            stage = Leave;
+            break;
+        case Leave:
+            SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
+            {
+                HardwareBlendObject * effect = blend.object;
+                i16 step = FadeStep;
+                EndHardwareBlend(&effect->blend, step, 1, 1);
+            }
+            AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
+            stage = WaitForExit;
+            break;
+        case WaitForExit:
+            if (!blend.IsQueued())
+                finished = true;
+            break;
+        }
+        if (draw_markers)
+            RenderCookingSelectionMarkers(core, core->stored_recipe.utensil_mask,
+                core->available_ingredients_mask, 0);
+        core->Update();
+        UpdateCookingDialogue(core);
+    } while (!finished);
+
+    core->selection_highlight_palette.Clear();
+    return result;
+}
+
+
 asm_unified(
     ".text\n"
     ".align 2, 0\n"
-    "thumb_func_start RunSelectedCookingRecipe\n"
-    "RunSelectedCookingRecipe:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x10\n"
-    "    adds r6, r0, #0\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    movs r7, #0\n"
-    "    movs r1, #1\n"
-    "    str r1, [sp, #0xc]\n"
-    "    movs r2, #0\n"
-    "    mov sb, r2\n"
-    "    adds r0, r6, #0\n"
-    "    bl EnableHardwareForcedBlank\n"
-    "    movs r3, #0xc8\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r6, r3\n"
-    "    ldr r1, [r4, #4]\n"
-    "    adds r0, r4, #0\n"
-    "    bl ReleaseObjPaletteHandle\n"
-    "    adds r0, r4, #0\n"
-    "    bl AllocateObjPaletteHandle\n"
-    "    str r0, [r4, #4]\n"
-    "    ldr r4, .Lraw_code_0803EE94_108909_2\n"
-    "    adds r5, r6, r4\n"
-    "    movs r4, #7\n"
-    ".Lraw_code_0803EE94_108884_8:\n"
-    "    mov r0, sp\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [sp]\n"
-    "    stm r5!, {r0}\n"
-    "    subs r4, #1\n"
-    "    cmp r4, #0\n"
-    "    bge .Lraw_code_0803EE94_108884_8\n"
-    "    movs r2, #0\n"
-    "    movs r1, #8\n"
-    "    ldr r3, .Lraw_code_0803EE94_108909_6\n"
-    "    adds r0, r6, r3\n"
-    ".Lraw_code_0803EE94_108886_0:\n"
-    "    strb r2, [r0]\n"
-    "    subs r0, #1\n"
-    "    subs r1, #1\n"
-    "    cmp r1, #0\n"
-    "    bge .Lraw_code_0803EE94_108886_0\n"
-    "    movs r4, #0xcd\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r1, r6, r4\n"
-    "    adds r0, r6, #0\n"
-    "    bl InitializeCookingRecipePanels\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    movs r2, #0x3f\n"
-    "    strh r2, [r1]\n"
-    "    adds r0, #0x50\n"
-    "    strh r2, [r0]\n"
-    "    movs r0, #0x10\n"
-    "    bl __builtin_new\n"
-    "    adds r4, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    adds r1, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [r4]\n"
-    "    str r0, [r4, #4]\n"
-    "    ldr r0, .Lraw_code_0803EE94_108910_0\n"
-    "    str r0, [r4, #8]\n"
-    "    adds r5, r4, #0\n"
-    "    adds r5, #0xc\n"
-    "    adds r0, r5, #0\n"
-    "    bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "    str r4, [sp]\n"
-    "    ldr r1, .Lraw_code_0803EE94_108911_0\n"
-    "    adds r0, r5, #0\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl BeginHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r1, [sp]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, .Lraw_code_0803EE94_108912_2\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #2\n"
-    "    strb r0, [r1]\n"
-    "    movs r1, #0\n"
-    "    mov sl, r1\n"
-    ".Lraw_code_0803EE94_108904_4:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareFrame @ JP ROM 0x0809546C\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareInput\n"
-    "    adds r0, r7, #0\n"
-    "    cmp r0, #0xa\n"
-    "    bls .Lraw_code_0803EE94_108908_8\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108908_8:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_108912_6\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_code_0803EE94_108909_2: .word 0x00002BB0\n"
-    ".Lraw_code_0803EE94_108909_6: .word 0x00002BAF\n"
-    ".Lraw_code_0803EE94_108910_0: .word __vt_19HardwareBlendObject\n"
-    ".Lraw_code_0803EE94_108911_0: .word 0x00000889\n"
-    ".Lraw_code_0803EE94_108912_2: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108912_6: .word .Lswitch_080954A0\n"
-    ".Lswitch_080954A0: .word .Lraw_code_0803EE94_108915_6\n"
-    "    .word .Lraw_code_0803EE94_108920_10\n"
-    "    .word .Lraw_code_0803EE94_108927_0\n"
-    "    .word .Lraw_code_0803EE94_108934_2\n"
-    "    .word .Lraw_code_0803EE94_108938_2\n"
-    "    .word .Lraw_code_0803EE94_108954_6\n"
-    "    .word .Lraw_code_0803EE94_108957_8\n"
-    "    .word .Lraw_code_0803EE94_108961_0\n"
-    "    .word .Lraw_code_0803EE94_108965_6\n"
-    "    .word .Lraw_code_0803EE94_108977_6\n"
-    "    .word .Lraw_code_0803EE94_108984_4\n"
-    ".Lraw_code_0803EE94_108915_6:\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, [r0]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_code_0803EE94_108916_4\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108916_4:\n"
-    "    ldr r2, .Lraw_code_0803EE94_108918_2\n"
-    "    adds r0, r6, r2\n"
-    "    ldrb r2, [r0]\n"
-    "    cmp r2, #0\n"
-    "    bne .Lraw_code_0803EE94_108918_14\n"
-    "    ldr r3, .Lraw_code_0803EE94_108918_6\n"
-    "    adds r0, r6, r3\n"
-    "    movs r1, #0\n"
-    "    strh r2, [r0]\n"
-    "    ldr r4, .Lraw_code_0803EE94_108918_10\n"
-    "    adds r0, r6, r4\n"
-    "    strb r1, [r0]\n"
-    "    movs r7, #1\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108918_2: .word 0x0000035D\n"
-    ".Lraw_code_0803EE94_108918_6: .word 0x000033D4\n"
-    ".Lraw_code_0803EE94_108918_10: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108918_14:\n"
-    "    ldr r0, .Lraw_code_0803EE94_108920_2\n"
-    "    adds r1, r6, r0\n"
-    "    movs r2, #0\n"
-    "    movs r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    ldr r1, .Lraw_code_0803EE94_108920_6\n"
-    "    adds r0, r6, r1\n"
-    "    strb r2, [r0]\n"
-    "    movs r7, #7\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108920_2: .word 0x000033D4\n"
-    ".Lraw_code_0803EE94_108920_6: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108920_10:\n"
-    "    ldr r2, .Lraw_code_0803EE94_108923_6\n"
-    "    adds r0, r6, r2\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    asrs r0, r0, #0x18\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_108921_10\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108921_10:\n"
-    "    ldr r3, .Lraw_code_0803EE94_108923_10\n"
-    "    adds r0, r6, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    asrs r0, r0, #0x18\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_108922_10\n"
-    "    b .Lraw_code_0803EE94_108964_10\n"
-    ".Lraw_code_0803EE94_108922_10:\n"
-    "    cmp r0, #1\n"
-    "    bgt .Lraw_code_0803EE94_108923_14\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_108924_6\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108923_6: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108923_10: .word 0x000033D3\n"
-    ".Lraw_code_0803EE94_108923_14:\n"
-    "    cmp r0, #2\n"
-    "    bne .Lraw_code_0803EE94_108924_4\n"
-    "    b .Lraw_code_0803EE94_108964_14\n"
-    ".Lraw_code_0803EE94_108924_4:\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108924_6:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, .Lraw_code_0803EE94_108926_0\n"
-    "    bl SetUiWindowText\n"
-    "    movs r7, #2\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108926_0: .word gText_Cooking_Recipe_PageBreak\n"
-    ".Lraw_code_0803EE94_108927_0:\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, .Lraw_code_0803EE94_108933_14\n"
-    "    adds r0, #0xc\n"
-    "    movs r2, #2\n"
-    "    movs r3, #1\n"
-    "    bl EndHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r1, [sp]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    "    movs r7, #3\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108933_14: .word 0x00000889\n"
-    ".Lraw_code_0803EE94_108934_2:\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, [r0]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_code_0803EE94_108935_0\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108935_0:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x94\n"
-    "    movs r1, #0xad\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    movs r0, #0x78\n"
-    "    mov sb, r0\n"
-    "    movs r7, #4\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108938_2:\n"
-    "    mov r1, sb\n"
-    "    lsls r0, r1, #0x10\n"
-    "    ldr r2, .Lraw_code_0803EE94_108953_14\n"
-    "    adds r0, r0, r2\n"
-    "    lsrs r3, r0, #0x10\n"
-    "    mov sb, r3\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_108939_4\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108939_4:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    add r2, sp, #4\n"
-    "    movs r4, #0x82\n"
-    "    lsls r4, r4, #5\n"
-    "    adds r1, r4, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0]\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x7c\n"
-    "    movs r5, #0\n"
-    "    ldr r1, [r6, #0x7c]\n"
-    "    cmp r5, r1\n"
-    "    beq .Lraw_code_0803EE94_108944_8\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_108944_8\n"
-    "    movs r2, #0x84\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r1, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Lraw_code_0803EE94_108944_8:\n"
-    "    str r5, [r4]\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x78\n"
-    "    movs r5, #0\n"
-    "    ldr r1, [r6, #0x78]\n"
-    "    cmp r5, r1\n"
-    "    beq .Lraw_code_0803EE94_108946_12\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_108946_12\n"
-    "    movs r3, #0x84\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r1, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Lraw_code_0803EE94_108946_12:\n"
-    "    str r5, [r4]\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #0x13\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    movs r4, #0\n"
-    "    str r4, [sp, #0xc]\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, .Lraw_code_0803EE94_108954_2\n"
-    "    adds r0, #0xc\n"
-    "    movs r2, #2\n"
-    "    movs r3, #1\n"
-    "    bl BeginHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r1, [sp]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    "    movs r7, #5\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108953_14: .word 0xFFFF0000\n"
-    ".Lraw_code_0803EE94_108954_2: .word 0x00000889\n"
-    ".Lraw_code_0803EE94_108954_6:\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, [r0]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_code_0803EE94_108955_4\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108955_4:\n"
-    "    movs r0, #0xd2\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r1, r6, r0\n"
-    "    movs r2, #0xcd\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    ldm r0!, {r2, r3, r4}\n"
-    "    stm r1!, {r2, r3, r4}\n"
-    "    ldm r0!, {r3, r4}\n"
-    "    stm r1!, {r3, r4}\n"
-    "    adds r0, r6, #0\n"
-    "    bl ExecuteCookingRecipe\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    mov r8, r0\n"
-    "    movs r7, #6\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108957_8:\n"
-    "    ldr r1, .Lraw_code_0803EE94_108959_6\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    asrs r0, r0, #0x18\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_108958_8\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108958_8:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, .Lraw_code_0803EE94_108960_0\n"
-    "    bl SetUiWindowText\n"
-    "    movs r7, #9\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108959_6: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108960_0: .word gText_Cooking_Recipe_PageBreak\n"
-    ".Lraw_code_0803EE94_108961_0:\n"
-    "    ldr r2, .Lraw_code_0803EE94_108964_2\n"
-    "    adds r0, r6, r2\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    asrs r0, r0, #0x18\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_108962_14\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108962_14:\n"
-    "    ldr r3, .Lraw_code_0803EE94_108964_6\n"
-    "    adds r0, r6, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    asrs r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_108964_10\n"
-    "    cmp r0, #1\n"
-    "    beq .Lraw_code_0803EE94_108964_14\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108964_2: .word 0x000033D2\n"
-    ".Lraw_code_0803EE94_108964_6: .word 0x000033D3\n"
-    ".Lraw_code_0803EE94_108964_10:\n"
-    "    movs r7, #8\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108964_14:\n"
-    "    movs r4, #2\n"
-    "    mov r8, r4\n"
-    "    movs r7, #9\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108965_6:\n"
-    "    movs r0, #0xd2\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r1, r6, r0\n"
-    "    movs r2, #0xcd\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    ldm r0!, {r2, r3, r4}\n"
-    "    stm r1!, {r2, r3, r4}\n"
-    "    ldm r0!, {r3, r4}\n"
-    "    stm r1!, {r3, r4}\n"
-    "    movs r5, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_108975_6\n"
-    "    adds r4, r6, r0\n"
-    "    movs r7, #1\n"
-    ".Lraw_code_0803EE94_108967_2:\n"
-    "    movs r1, #0xd7\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    asrs r0, r5\n"
-    "    eors r0, r7\n"
-    "    ands r0, r7\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_108969_10\n"
-    "    lsls r1, r5, #1\n"
-    "    ldr r2, .Lraw_code_0803EE94_108975_10\n"
-    "    adds r0, r6, r2\n"
-    "    adds r0, r0, r1\n"
-    "    movs r1, #0\n"
-    "    strh r1, [r0]\n"
-    "    add r0, sp, #8\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [sp, #8]\n"
-    "    str r0, [r4]\n"
-    ".Lraw_code_0803EE94_108969_10:\n"
-    "    adds r4, #4\n"
-    "    adds r5, #1\n"
-    "    cmp r5, #7\n"
-    "    ble .Lraw_code_0803EE94_108967_2\n"
-    "    movs r4, #0\n"
-    ".Lraw_code_0803EE94_108970_4:\n"
-    "    lsls r0, r4, #1\n"
-    "    ldr r3, .Lraw_code_0803EE94_108975_10\n"
-    "    adds r1, r6, r3\n"
-    "    adds r1, r1, r0\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r5, r4, #1\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_108976_8\n"
-    "    adds r3, r5, #0\n"
-    "    cmp r5, #7\n"
-    "    bgt .Lraw_code_0803EE94_108976_8\n"
-    "    mov ip, r1\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    lsls r0, r5, #1\n"
-    "    ldr r1, .Lraw_code_0803EE94_108975_10\n"
-    "    adds r0, r0, r1\n"
-    "    adds r2, r0, r6\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r6\n"
-    "    ldr r1, .Lraw_code_0803EE94_108975_6\n"
-    "    adds r7, r0, r1\n"
-    "    lsls r0, r5, #2\n"
-    "    adds r0, r0, r1\n"
-    "    adds r4, r0, r6\n"
-    ".Lraw_code_0803EE94_108973_6:\n"
-    "    ldrh r0, [r2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_108975_14\n"
-    "    mov r3, ip\n"
-    "    strh r0, [r3]\n"
-    "    ldr r0, [r4]\n"
-    "    str r0, [r7]\n"
-    "    mov r0, r8\n"
-    "    strh r0, [r2]\n"
-    "    add r0, sp, #4\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [sp, #4]\n"
-    "    str r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_108976_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_108975_6: .word 0x00002BB0\n"
-    ".Lraw_code_0803EE94_108975_10: .word 0x0000034A\n"
-    ".Lraw_code_0803EE94_108975_14:\n"
-    "    adds r2, #2\n"
-    "    adds r4, #4\n"
-    "    adds r3, #1\n"
-    "    cmp r3, #7\n"
-    "    ble .Lraw_code_0803EE94_108973_6\n"
-    ".Lraw_code_0803EE94_108976_8:\n"
-    "    adds r4, r5, #0\n"
-    "    cmp r4, #6\n"
-    "    ble .Lraw_code_0803EE94_108970_4\n"
-    "    movs r1, #1\n"
-    "    mov r8, r1\n"
-    "    movs r7, #9\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108977_6:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x80\n"
-    "    ldr r1, .Lraw_code_0803EE94_108983_0\n"
-    "    bl SetUiWindowText\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, .Lraw_code_0803EE94_108984_0\n"
-    "    adds r0, #0xc\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl EndHardwareBlend\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r1, [sp]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    "    movs r7, #0xa\n"
-    "    b .Lraw_code_0803EE94_108985_6\n"
-    ".Lraw_code_0803EE94_108983_0: .word gText_Cooking_Recipe_PageBreak\n"
-    ".Lraw_code_0803EE94_108984_0: .word 0x00000889\n"
-    ".Lraw_code_0803EE94_108984_4:\n"
-    "    ldr r0, [sp]\n"
-    "    ldr r1, [r0]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_108985_6\n"
-    "    movs r2, #1\n"
-    "    mov sl, r2\n"
-    ".Lraw_code_0803EE94_108985_6:\n"
-    "    ldr r3, [sp, #0xc]\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_code_0803EE94_108987_6\n"
-    "    ldr r4, .Lraw_code_0803EE94_108995_6\n"
-    "    adds r0, r6, r4\n"
-    "    ldrh r1, [r0]\n"
-    "    lsls r1, r1, #0x14\n"
-    "    lsrs r1, r1, #0x14\n"
-    "    movs r2, #0xd7\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    ldrb r2, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r3, #0\n"
-    "    bl RenderCookingSelectionMarkers\n"
-    ".Lraw_code_0803EE94_108987_6:\n"
-    "    adds r0, r6, #0\n"
-    "    bl Update__23GameSceneMenuCorePrefix\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateCookingDialogue\n"
-    "    mov r3, sl\n"
-    "    cmp r3, #0\n"
-    "    bne .Lraw_code_0803EE94_108989_14\n"
-    "    b .Lraw_code_0803EE94_108904_4\n"
-    ".Lraw_code_0803EE94_108989_14:\n"
-    "    movs r0, #0xc8\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r6, r0\n"
-    "    ldr r1, [r4, #4]\n"
-    "    adds r0, r4, #0\n"
-    "    bl ReleaseObjPaletteHandle\n"
-    "    movs r0, #0\n"
-    "    str r0, [r4, #4]\n"
-    "    mov r4, r8\n"
-    "    ldr r1, [sp]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_108994_4\n"
-    "    ldr r0, [r1, #8]\n"
-    "    ldr r2, [r0, #0xc]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".Lraw_code_0803EE94_108994_4:\n"
-    "    adds r0, r4, #0\n"
-    "    add sp, #0x10\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    ".Lraw_code_0803EE94_108995_6: .word 0x00000346\n"
     "thumb_func_start SelectCookingUtensils\n"
     "SelectCookingUtensils:\n"
     "    push {r4, r5, r6, r7, lr}\n"

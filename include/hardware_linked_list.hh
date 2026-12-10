@@ -3,12 +3,10 @@
 
 #include "prelude.h"
 
-#ifndef __cplusplus
 struct HardwareLinkedList;
 struct HardwareLinkBase;
 
-// C ABI view of the compiler-owned HardwareLinkedList virtual methods.
-// C++ callers use the corresponding declarations on the classes below.
+// Layout of the hardware command list virtual table in the native ABI.
 struct HardwareLinkedListVTable {
     void const * metadata[2];
     u8 (*run)(struct HardwareLinkedList *);
@@ -19,8 +17,6 @@ struct HardwareLinkedListVTable {
     void (*splice)(struct HardwareLinkedList *, struct HardwareLinkedList *);
     void (*swap)(struct HardwareLinkedList *, struct HardwareLinkedList *);
 };
-
-#endif
 
 #ifdef __cplusplus
 // The class owner emits the tables and the implicit HardwareLink destructor.
