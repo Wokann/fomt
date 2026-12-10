@@ -7,12 +7,8 @@
 #include "gbaio.h"
 #include "font_draw.hh"
 #include "font_decimal.hh"
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
+#include "sprite_oam.h"
+#include "thumb_register_scope.h"
 
 static inline MenuGridPosition GetSpriteMenuTilePosition(MenuGridPosition const & source)
 {
@@ -150,9 +146,6 @@ GameMenuTilemapPanel::GameMenuTilemapPanel(HardwareDmaQueue * queue,
       show_header(show), header_icon(), heading(title), item_count(count)
 {
 }
-
-asm_unified(
-);
 
 static inline void ClearMenuFrameRows(u16 * background, u16 * frame)
 {
@@ -481,203 +474,125 @@ void GameMenuSpritePanel::DrawFrame()
         0x68, 8, 2, 0, 32);
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "thumb_func_start DrawItemIcons__19GameMenuSpritePanelP25HardwareSpriteBufferState\n"
-    "DrawItemIcons__19GameMenuSpritePanelP25HardwareSpriteBufferState:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x30\n"
-    "mov sl, r0\n"
-    "str r1, [sp, #0x20]\n"
-    "bl PruneCompletedCommands__13GameMenuPanel\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x24]\n"
-    "movs r0, #0x85\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sl\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "cmp r1, r0\n"
-    "bhs .Lmenu_2_3_00e4\n"
-    "movs r2, #0x85\n"
-    "lsls r2, r2, #2\n"
-    "add r2, sl\n"
-    "str r2, [sp, #0x28]\n"
-    "movs r0, #0xac\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sl\n"
-    "mov sb, r0\n"
-    "movs r7, #0x87\n"
-    "lsls r7, r7, #2\n"
-    "add r7, sl\n"
-    ".Lmenu_2_3_003c:\n"
-    "movs r1, #0\n"
-    "ldr r0, [r7]\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_2_3_004a\n"
-    "ldr r0, [r7, #4]\n"
-    "cmp r0, #0\n"
-    "bne .Lmenu_2_3_004c\n"
-    ".Lmenu_2_3_004a:\n"
-    "movs r1, #1\n"
-    ".Lmenu_2_3_004c:\n"
-    "str r1, [sp, #0x2c]\n"
-    "cmp r1, #0\n"
-    "bne .Lmenu_2_3_00ce\n"
-    "ldr r1, [sp, #0x24]\n"
-    "lsls r0, r1, #2\n"
-    "ldr r1, .Lmenu_2_3_0174\n"
-    "adds r0, r0, r1\n"
-    "ldr r5, [r0]\n"
-    "adds r6, r5, #0\n"
-    "adds r6, #0xf\n"
-    "lsls r6, r6, #0x18\n"
-    "ldr r2, .Lmenu_2_3_0178\n"
-    "ands r5, r2\n"
-    "lsrs r6, r6, #0x15\n"
-    "lsls r5, r5, #0x10\n"
-    "lsrs r5, r5, #0x15\n"
-    "ldr r0, [sp, #0x24]\n"
-    "lsls r4, r0, #3\n"
-    "mov r1, sl\n"
-    "adds r0, r4, r1\n"
-    "movs r2, #0xab\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r0, r2\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2]\n"
-    "bl GetObjTileIndex\n"
-    "mov r8, r0\n"
-    "add r4, sl\n"
-    "movs r0, #0xbb\n"
-    "lsls r0, r0, #2\n"
-    "adds r4, r4, r0\n"
-    "mov r2, sb\n"
-    "ldr r1, [r2, #0x40]\n"
-    "adds r0, r4, #0\n"
-    "bl GetObjPaletteBank\n"
-    "str r0, [sp]\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "ldr r0, [sp, #0x2c]\n"
-    "str r0, [sp, #0xc]\n"
-    "add r4, sp, #0x10\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "adds r2, r5, #0\n"
-    "mov r3, r8\n"
-    "bl InitializeMosaicSpriteOam\n"
-    "ldr r1, [sp, #0x20]\n"
-    "ldrb r2, [r1]\n"
-    "cmp r2, #0x7f\n"
-    "bhi .Lmenu_2_3_00ce\n"
-    "lsls r1, r2, #3\n"
-    "adds r1, #4\n"
-    "ldr r0, [sp, #0x20]\n"
-    "adds r1, r0, r1\n"
-    "ldr r0, [sp, #0x10]\n"
-    "str r0, [r1]\n"
-    "ldrh r0, [r4, #4]\n"
-    "strh r0, [r1, #4]\n"
-    "adds r0, r2, #1\n"
-    "ldr r1, [sp, #0x20]\n"
-    "strb r0, [r1]\n"
-    ".Lmenu_2_3_00ce:\n"
-    "movs r2, #8\n"
-    "add sb, r2\n"
-    "adds r7, #0xc\n"
-    "ldr r0, [sp, #0x24]\n"
-    "adds r0, #1\n"
-    "str r0, [sp, #0x24]\n"
-    "ldr r1, [sp, #0x28]\n"
-    "ldr r0, [r1]\n"
-    "ldr r2, [sp, #0x24]\n"
-    "cmp r2, r0\n"
-    "blo .Lmenu_2_3_003c\n"
-    ".Lmenu_2_3_00e4:\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #2\n"
-    "add r1, sl\n"
-    "movs r2, #0\n"
-    "ldr r0, [r1, #4]\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_2_3_00f8\n"
-    "ldr r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "bne .Lmenu_2_3_00fa\n"
-    ".Lmenu_2_3_00f8:\n"
-    "movs r2, #1\n"
-    ".Lmenu_2_3_00fa:\n"
-    "adds r7, r2, #0\n"
-    "cmp r7, #0\n"
-    "bne .Lmenu_2_3_0162\n"
-    "ldr r0, .Lmenu_2_3_017c\n"
-    "ldr r4, [r0]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xf\n"
-    "lsls r5, r5, #0x18\n"
-    "lsrs r5, r5, #0x15\n"
-    "lsrs r4, r4, #8\n"
-    "lsls r4, r4, #0x18\n"
-    "lsrs r4, r4, #0x15\n"
-    "movs r0, #0xa7\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sl\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjTileIndex\n"
-    "adds r6, r0, #0\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "add r0, sl\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjPaletteBank\n"
-    "str r0, [sp]\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r7, [sp, #0xc]\n"
-    "add r7, sp, #0x18\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "adds r3, r6, #0\n"
-    "bl InitializeMosaicSpriteOam\n"
-    "ldr r0, [sp, #0x20]\n"
-    "ldrb r2, [r0]\n"
-    "cmp r2, #0x7f\n"
-    "bhi .Lmenu_2_3_0162\n"
-    "lsls r0, r2, #3\n"
-    "adds r0, #4\n"
-    "ldr r1, [sp, #0x20]\n"
-    "adds r0, r1, r0\n"
-    "ldr r1, [sp, #0x18]\n"
-    "str r1, [r0]\n"
-    "ldrh r1, [r7, #4]\n"
-    "strh r1, [r0, #4]\n"
-    "adds r0, r2, #1\n"
-    "ldr r2, [sp, #0x20]\n"
-    "strb r0, [r2]\n"
-    ".Lmenu_2_3_0162:\n"
-    "add sp, #0x30\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lmenu_2_3_0174: .word gMenuGridTilePositions + 4\n"
-    ".Lmenu_2_3_0178: .word 0xffffff00\n"
-    ".Lmenu_2_3_017c: .word gMenuGridTilePositions\n"
-    "\n"
-);
+static inline u8 AreIconTilesOrPaletteMissing(u8 const * tile_field)
+{
+    // The cursor starts at the tile pointer and advances by a complete icon record.
+    i32 empty = 0;
+    if (!*reinterpret_cast<IndexedResourceTileUnit const * const *>(tile_field) ||
+        !*reinterpret_cast<IndexedResourcePaletteBank const * const *>(tile_field
+            + offsetof(GameMenuItemIcon, palette) - offsetof(GameMenuItemIcon, tiles)))
+    {
+        empty = 1;
+    }
+    return empty;
+}
+
+static inline void AppendMenuIconOam(u8 * raw_buffer, HardwareSpriteOamEntry const * entry)
+{
+    HardwareSpriteBufferState * buffer = reinterpret_cast<HardwareSpriteBufferState *>(raw_buffer);
+    u32 count = buffer->sprite_count;
+    if (count < ARRAY_COUNT(buffer->sprites))
+    {
+        // Write the first three OAM attributes through their packed word view.
+        // The fourth halfword holds matrix data.
+        HardwareSpriteOamWords * slot = &buffer->sprites[count].words;
+        slot->position_and_mode = reinterpret_cast<HardwareSpriteOamWords const *>(entry)->position_and_mode;
+        slot->tile_palette = reinterpret_cast<HardwareSpriteOamWords const *>(entry)->tile_palette;
+        buffer->sprite_count = count + 1;
+    }
+}
+
+static inline u8 AreHeaderIconTilesOrPaletteMissing(GameMenuItemIcon const * icon)
+{
+    i32 empty = 0;
+    if (icon->tiles == nullptr || icon->palette == nullptr)
+        empty = 1;
+    return empty;
+}
+
+void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * buffer)
+{
+    u8 * panel_base = reinterpret_cast<u8 *>(this);
+    // Preserve the buffer's saved register across both OAM submissions.
+    u8 * raw_buffer = reinterpret_cast<u8 *>(buffer);
+    // Keep the mask as a local value so agbcp uses the original temporary register.
+    u32 y_mask = ~0xffu;
+
+    // agbcp uses the loop note to keep the original register allocation across the prune call.
+    THUMB_REGISTER_SCOPE(1, GameMenuPanel::PruneCompletedCommands());
+
+    u32 index = 0;
+    if (index < this->icons.count)
+    {
+        // Keep the count address separate from the two field cursors.
+        u8 const * count_address = panel_base
+            + offsetof(GameMenuSpritePanel, icons) + offsetof(GameMenuIconList, count);
+        u32 const * count = reinterpret_cast<u32 const *>(count_address);
+        u8 const * handle_field = reinterpret_cast<u8 const *>(&this->item_tiles[0].handle);
+        u8 const * tile_field = reinterpret_cast<u8 const *>(&this->icons.storage[0].tiles);
+        do
+        {
+            i32 empty = AreIconTilesOrPaletteMissing(tile_field);
+            if (!empty)
+            {
+                // Both coordinates are taken from a single aligned word.
+                u32 position = reinterpret_cast<u32 const *>(gMenuGridTilePositions + 1)[index];
+                u32 x;
+                u32 y;
+                i32 tile_index;
+                i32 palette_bank;
+                x = (position + 15) << 24;
+                position &= y_mask;
+                x >>= 21;
+                y = (position << 16) >> 21;
+                {
+                    // The receivers use the current index, while the handles use the advancing cursor.
+                    u32 offset = index * sizeof(this->item_tiles[0]);
+                    u8 * tile_slot = reinterpret_cast<u8 *>(offset + reinterpret_cast<u32>(panel_base));
+                    tile_slot += offsetof(GameMenuSpritePanel, item_tiles);
+                    tile_index = GetObjTileIndex(tile_slot, *reinterpret_cast<u32 const *>(handle_field));
+                    offset += reinterpret_cast<u32>(panel_base);
+                    offset += offsetof(GameMenuSpritePanel, item_palettes);
+                    palette_bank = GetObjPaletteBank(reinterpret_cast<u8 *>(offset), *reinterpret_cast<u32 const *>(
+                        handle_field + offsetof(GameMenuSpritePanel, item_palettes[0].handle)
+                        - offsetof(GameMenuSpritePanel, item_tiles[0].handle)));
+                }
+
+                HardwareSpriteOamEntry entry = InitializeMosaicSpriteOam(x, y,
+                    tile_index, palette_bank, 1, ST_OAM_SIZE_1, empty);
+                AppendMenuIconOam(raw_buffer, &entry);
+            }
+            handle_field += sizeof(this->item_tiles[0]);
+            tile_field += sizeof(this->icons.storage[0]);
+            ++index;
+        } while (index < *count);
+    }
+
+    {
+        i32 empty = AreHeaderIconTilesOrPaletteMissing(reinterpret_cast<GameMenuItemIcon const *>(
+            panel_base + offsetof(GameMenuSpritePanel, header_icon)));
+        if (!empty)
+        {
+            u32 position = *reinterpret_cast<u32 const *>(&gMenuGridTilePositions[0]);
+            u32 x = static_cast<u8>(position + 15) * 8;
+            u32 y = static_cast<u8>(position >> 8) * 8;
+            i32 tile_index;
+            {
+                u8 * slot = panel_base + offsetof(GameMenuSpritePanel, header_tiles);
+                tile_index = GetObjTileIndex(slot, reinterpret_cast<ObjTileCollectionEntry *>(slot)->handle);
+            }
+            i32 palette_bank;
+            {
+                u8 * slot = panel_base + offsetof(GameMenuSpritePanel, header_palette);
+                palette_bank = GetObjPaletteBank(slot, reinterpret_cast<GameMenuSpritePaletteSlot *>(slot)->handle);
+            }
+
+            HardwareSpriteOamEntry entry = InitializeMosaicSpriteOam(x, y,
+                tile_index, palette_bank, 1, ST_OAM_SIZE_1, empty);
+            AppendMenuIconOam(raw_buffer, &entry);
+        }
+    }
+}
 
 extern "C" GameMenuItemIcon * GetSpriteMenuCellIcon(GameMenuSpritePanel * panel, u32 index)
 {
