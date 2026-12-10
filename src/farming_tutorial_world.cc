@@ -1164,22 +1164,6 @@ extern "C" GameSceneWorldMap * func_080AD778(FarmingTutorialWorld * world)
     return world->data.map.value;
 }
 
-inline u32 WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u32 index,
-    GameObjectBase * world, Vec2 const & position, bool timed)
-{
-    this->position = position;
-    sprite = nullptr;
-    this->timed = timed;
-    if (this->timed) {
-        sprite = new GameSceneIndexedSprite(resource, index, world, 2, 3, false);
-        remaining_frames = 16;
-        flicker_phase = 0;
-        return remaining_frames;
-    }
-    sprite = new GameSceneIndexedSprite(resource, 0x1A9, world, 2, 3, false);
-    return 0;
-}
-
 u32 FarmingTutorialWorld::ShowItemLanding(Location const & location, u16 resource_index)
 {
     MapTerrainView terrain = GetMapTerrain(location.map);

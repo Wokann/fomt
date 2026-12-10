@@ -2,7 +2,7 @@
 #define WORLD_RUNTIME_HH
 
 #include "prelude.h"
-#include "scene_sprite.hh"
+#include "scene_sprite_indexed.hh"
 #include "obj_palette_collection.hh"
 #include "obj_tile_collection.hh"
 #include "resource_archive.hh"
@@ -16,7 +16,6 @@ struct GameObject;
 struct GameSceneWorld;
 struct EntityAuxiliarySprites;
 struct WorldSpriteEffects;
-struct GameSceneIndexedSprite;
 struct GameObjectBase;
 
 // The native palette cache has 22 resource records and 13 retained banks.
@@ -93,8 +92,21 @@ struct WorldItemLandingGraphic {
 
     void Reset(IndexedResourceProvider * resource, u32 index,
         GameObject * world, Vec2 const & position);
-    inline u32 Reset(IndexedResourceProvider * resource, u32 index,
-        GameObjectBase * world, Vec2 const & position, bool timed);
+    u32 Reset(IndexedResourceProvider * resource, u32 index,
+        GameObjectBase * world, Vec2 const & position, bool timed)
+    {
+        this->position = position;
+        sprite = nullptr;
+        this->timed = timed;
+        if (this->timed) {
+            sprite = new GameSceneIndexedSprite(resource, index, world, 2, 3, false);
+            remaining_frames = 16;
+            flicker_phase = 0;
+            return remaining_frames;
+        }
+        sprite = new GameSceneIndexedSprite(resource, 0x1A9, world, 2, 3, false);
+        return 0;
+    }
 
     SmartPtr<GameSceneIndexedSprite> sprite;
     Vec2 position;
