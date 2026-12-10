@@ -5,6 +5,7 @@
 #include "calendar.hh"
 #include "new_game_menu.hh"
 #include <new>
+#include <iterator>
 #include <string.h>
 #include "hardware_blend.hh"
 #include "hardware_manager.hh"
@@ -42,6 +43,12 @@
 #include "world_runtime.hh"
 #include "scene_sprite.hh"
 #include "player_actor.hh"
+#include "world_prop_entities.hh"
+#include "world_ambient_entity_factory.hh"
+#include "roaming_npc_actor.hh"
+#include "harvest_sprite_actor.hh"
+#include "wild_dog_actor.hh"
+#include "animal_actor.hh"
 
 static inline HardwareMusicPlayerSlot * FindWorldExitSoundPlayer(GameSceneSongPlayerPool const & pool)
 {
@@ -5374,1260 +5381,317 @@ EC TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld &, u32 hour)
         return TIME_OF_DAY_PERIOD_AFTERNOON;
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start RefreshWorldEntitySlot\n"
-    "RefreshWorldEntitySlot:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #8\n"
-    "    adds r6, r0, #0\n"
-    "    mov sl, r1\n"
-    "    adds r0, #8\n"
-    "    lsls r7, r1, #2\n"
-    "    adds r4, r0, r7\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r1, #0\n"
-    "    beq .L0801A90C\n"
-    "    ldr r0, [r1, #0x14]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    "    movs r0, #0\n"
-    "    str r0, [r4]\n"
-    ".L0801A90C:\n"
-    "    movs r5, #0\n"
-    "    mov r0, sl\n"
-    "    cmp r0, #(.LslotPlayer - .LworldEntitySlotHandlers) / 4 - 1\n"
-    "    bls .L0801A918\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801A918:\n"
-    "    ldr r0, .L0801A920\n"
-    "    adds r0, r7, r0\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L0801A920: .word .LworldEntitySlotHandlers\n"
-    ".LworldEntitySlotHandlers:\n"
-    "    .word .LslotPlayer @ ENTITY_PLAYER\n"
-    "    .word .LslotLillia @ ENTITY_LILLIA\n"
-    "    .word .LslotRick @ ENTITY_RICK\n"
-    "    .word .LslotPopuri @ ENTITY_POPURI\n"
-    "    .word .LslotBarley @ ENTITY_BARLEY\n"
-    "    .word .LslotMay @ ENTITY_MAY\n"
-    "    .word .LslotSaibara @ ENTITY_SAIBARA\n"
-    "    .word .LslotGray @ ENTITY_GRAY\n"
-    "    .word .LslotDuke @ ENTITY_DUKE\n"
-    "    .word .LslotManna @ ENTITY_MANNA\n"
-    "    .word .LslotBasil @ ENTITY_BASIL\n"
-    "    .word .LslotAnna @ ENTITY_ANNA\n"
-    "    .word .LslotMary @ ENTITY_MARY\n"
-    "    .word .LslotThomas @ ENTITY_THOMAS\n"
-    "    .word .LslotHarris @ ENTITY_HARRIS\n"
-    "    .word .LslotEllen @ ENTITY_ELLEN\n"
-    "    .word .LslotStu @ ENTITY_STU\n"
-    "    .word .LslotJeff @ ENTITY_JEFF\n"
-    "    .word .LslotSasha @ ENTITY_SASHA\n"
-    "    .word .LslotKaren @ ENTITY_KAREN\n"
-    "    .word .LslotDoctor @ ENTITY_DOCTOR\n"
-    "    .word .LslotElli @ ENTITY_ELLI\n"
-    "    .word .LslotCarter @ ENTITY_CARTER\n"
-    "    .word .LslotCliff @ ENTITY_CLIFF\n"
-    "    .word .LslotDoug @ ENTITY_DOUG\n"
-    "    .word .LslotAnn @ ENTITY_ANN\n"
-    "    .word .LslotKai @ ENTITY_KAI\n"
-    "    .word .LslotGotz @ ENTITY_GOTZ\n"
-    "    .word .LslotZack @ ENTITY_ZACK\n"
-    "    .word .LslotWon @ ENTITY_WON\n"
-    "    .word .LslotGourmet @ ENTITY_GOURMET\n"
-    "    .word .LslotHarvestGoddess @ ENTITY_HARVEST_GODDESS\n"
-    "    .word .LslotKappa @ ENTITY_KAPPA\n"
-    "    .word .LslotVan @ ENTITY_VAN\n"
-    "    .word .LslotLouOrRuby @ ENTITY_LOU_OR_RUBY\n"
-    "    .word .LslotChild @ ENTITY_CHILD\n"
-    "    .word .LslotStaid @ ENTITY_STAID\n"
-    "    .word .LslotNappy @ ENTITY_NAPPY\n"
-    "    .word .LslotBold @ ENTITY_BOLD\n"
-    "    .word .LslotChef @ ENTITY_CHEF\n"
-    "    .word .LslotAqua @ ENTITY_AQUA\n"
-    "    .word .LslotHoggy @ ENTITY_HOGGY\n"
-    "    .word .LslotTimid @ ENTITY_TIMID\n"
-    "    .word .LslotFarmDog @ ENTITY_FARM_DOG\n"
-    "    .word .LslotFarmHorse @ ENTITY_FARM_HORSE\n"
-    "    .word .LslotWildDog @ slot 45: native wild dog; imported name needs correction\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_1\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_2\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_3\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_4\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_5\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_6\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_7\n"
-    "    .word .LslotCoopChicken @ ENTITY_ANIMAL_CHICKEN_SLOT_8\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_1\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_2\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_3\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_4\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_5\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_6\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_7\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_8\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_9\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_10\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_11\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_12\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_13\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_14\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_15\n"
-    "    .word .LslotBarnAnimal @ ENTITY_BARN_ANIMAL_SLOT_16\n"
-    "    .word .LslotScriptVisualEffect @ ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0\n"
-    "    .word .LslotScriptVisualEffect @ ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1\n"
-    "    .word .LslotScriptVisualEffect @ ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2\n"
-    "    .word .LslotScriptVisualEffect @ ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3\n"
-    "    .word .LslotBasket @ ENTITY_BASKET\n"
-    "    .word .LslotBall @ ENTITY_BALL\n"
-    "    .word .LslotCoopEgg @ entity slot 76\n"
-    "    .word .LslotCoopEgg @ entity slot 77\n"
-    "    .word .LslotCoopEgg @ entity slot 78\n"
-    "    .word .LslotCoopEgg @ entity slot 79\n"
-    "    .word .LslotCoopEgg @ entity slot 80\n"
-    "    .word .LslotCoopEgg @ entity slot 81\n"
-    "    .word .LslotCoopEgg @ entity slot 82\n"
-    "    .word .LslotCoopEgg @ entity slot 83\n"
-    "    .word .Lslot84 @ entity slot 84\n"
-    "    .word .LslotSouthTownFirst @ entity slot 85\n"
-    "    .word .LslotSouthTownFirst @ entity slot 86\n"
-    "    .word .LslotSouthTownFirst @ entity slot 87\n"
-    "    .word .LslotSouthTownSecond @ entity slot 88\n"
-    "    .word .LslotSouthTownSecond @ entity slot 89\n"
-    "    .word .LslotSouthTownSecond @ entity slot 90\n"
-    "    .word .LslotYodelRanchHouse @ entity slot 91\n"
-    "    .word .LslotInnSecondFloor @ entity slot 92\n"
-    "    .word .Lslot93 @ entity slot 93\n"
-    ".LslotPlayer:\n"
-    "    ldr r1, .L0801AAAC\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    bl CreateWorldPlayerEntity\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AAAC: .word 0x00001038\n"
-    ".LslotFarmDog:\n"
-    "    ldr r2, .L0801AB00\n"
-    "    adds r7, r6, r2\n"
-    "    ldr r2, [r7]\n"
-    "    ldr r1, .L0801AB04\n"
-    "    adds r0, r2, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r0, #0x10\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801AAC8\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AAC8:\n"
-    "    ldr r0, .L0801AB08\n"
-    "    adds r4, r2, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801AAE6\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #2\n"
-    "    bne .L0801AAE6\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AAE6:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r3, [r7]\n"
-    "    ldr r1, .L0801AB0C\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, #0x5c\n"
-    "    adds r3, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __8DogActorP10GameObjectP3DogP8Location\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AB00: .word 0x00001038\n"
-    ".L0801AB04: .word 0x0000219C\n"
-    ".L0801AB08: .word 0x00001C2C\n"
-    ".L0801AB0C: .word 0x00001C70\n"
-    ".LslotFarmHorse:\n"
-    "    ldr r2, .L0801AB60\n"
-    "    adds r0, r6, r2\n"
-    "    ldr r2, [r0]\n"
-    "    ldr r1, .L0801AB64\n"
-    "    adds r0, r2, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801AB28\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AB28:\n"
-    "    ldr r1, .L0801AB68\n"
-    "    adds r0, r2, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r0, #4\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801AB3A\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AB3A:\n"
-    "    adds r0, r2, #0\n"
-    "    adds r0, #0x14\n"
-    "    bl GetHorse__4Farm\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801AB4C\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AB4C:\n"
-    "    movs r0, #0x40\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __10HorseActorP10GameObjectP5Horse\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AB60: .word 0x00001038\n"
-    ".L0801AB64: .word 0x0000219A\n"
-    ".L0801AB68: .word 0x000021A1\n"
-    ".LslotCoopChicken:\n"
-    "    mov r7, sl\n"
-    "    subs r7, #0x2e\n"
-    "    ldr r2, .L0801ABF4\n"
-    "    adds r0, r6, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .L0801ABF8\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801AB9E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #3\n"
-    "    bne .L0801AB9E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetHeldChickenSlot\n"
-    "    cmp r0, r7\n"
-    "    bne .L0801AB9E\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AB9E:\n"
-    "    ldr r2, .L0801ABF4\n"
-    "    adds r4, r6, r2\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    mov r8, r1\n"
-    "    add r0, r8\n"
-    "    bl GetContestAnimalIndex__C4Coop\n"
-    "    cmp r7, r0\n"
-    "    bne .L0801ABB8\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801ABB8:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetCapacity__C4Coop\n"
-    "    cmp r7, r0\n"
-    "    blo .L0801ABCC\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801ABCC:\n"
-    "    ldr r0, [r4]\n"
-    "    add r0, r8\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetChicken__4CoopUi\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801ABE0\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801ABE0:\n"
-    "    movs r0, #0x3c\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __12ChickenActorP10GameObjectP7Chicken\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801ABF4: .word 0x00001038\n"
-    ".L0801ABF8: .word 0x00001C2C\n"
-    ".LslotBarnAnimal:\n"
-    "    mov r4, sl\n"
-    "    subs r4, #0x36\n"
-    "    mov sb, r4\n"
-    "    ldr r0, .L0801AC54\n"
-    "    adds r7, r6, r0\n"
-    "    ldr r0, [r7]\n"
-    "    movs r1, #0xbe\n"
-    "    lsls r1, r1, #3\n"
-    "    mov r8, r1\n"
-    "    add r0, r8\n"
-    "    bl GetContestAnimalIndex__C4Barn\n"
-    "    cmp r4, r0\n"
-    "    bne .L0801AC1C\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AC1C:\n"
-    "    ldr r0, [r7]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetCapacity__C4Barn\n"
-    "    cmp r4, r0\n"
-    "    blo .L0801AC30\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AC30:\n"
-    "    ldr r0, [r7]\n"
-    "    add r0, r8\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetCow__4BarnUi\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .L0801AC58\n"
-    "    movs r0, #0x3c\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __8CowActorP10GameObjectP3Cow\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AC54: .word 0x00001038\n"
-    ".L0801AC58:\n"
-    "    ldr r0, [r7]\n"
-    "    add r0, r8\n"
-    "    mov r1, sb\n"
-    "    bl GetSheep__4BarnUi\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801AC6C\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AC6C:\n"
-    "    movs r0, #0x3c\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __10SheepActorP10GameObjectP5Sheep\n"
-    "    bl .LuseCreatedEntity\n"
-    ".LslotCoopEgg:\n"
-    "    mov r7, sl\n"
-    "    subs r7, #0x4c\n"
-    "    ldr r0, .L0801ACC4\n"
-    "    adds r4, r6, r0\n"
-    "    ldr r0, [r4]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetCapacity__C4Coop\n"
-    "    cmp r7, r0\n"
-    "    blo .L0801AC9A\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AC9A:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r2, #0x82\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetEgg__C4CoopUi\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801ACB2\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801ACB2:\n"
-    "    movs r0, #0x18\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __13CoopEggEntityP14GameObjectBaseRC8Location\n"
-    "    bl .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801ACC4: .word 0x00001038\n"
-    ".LslotBall:\n"
-    "    ldr r0, .L0801AD60\n"
-    "    adds r4, r6, r0\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .L0801AD64\n"
-    "    adds r0, r0, r1\n"
-    "    bl HasDogBall__C6Farmer\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801ACE0\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801ACE0:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, .L0801AD68\n"
-    "    adds r4, r0, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801AD14\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #1\n"
-    "    bne .L0801AD14\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    add r1, sp, #4\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r1, #0\n"
-    "    bl GetId__C7Article\n"
-    "    cmp r0, #0x35\n"
-    "    bne .L0801AD14\n"
-    "    bl .LstoreWorldEntity\n"
-    ".L0801AD14:\n"
-    "    ldr r0, .L0801AD60\n"
-    "    adds r4, r6, r0\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r1, .L0801AD6C\n"
-    "    adds r0, r0, r1\n"
-    "    movs r1, #0x35\n"
-    "    bl GetFirstSlotWithArticle__C8RucksackUi\n"
-    "    adds r7, r0, #0\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    cmp r7, r0\n"
-    "    beq .L0801AD30\n"
-    "    b .LstoreWorldEntity\n"
-    ".L0801AD30:\n"
-    "    ldr r0, [r4]\n"
-    "    movs r2, #0xfa\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetShelf__9FarmHouse\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801AD4C\n"
-    "    movs r1, #0x35\n"
-    "    bl GetFirstSlotWith__C5ShelfUi\n"
-    "    cmp r0, r7\n"
-    "    beq .L0801AD4C\n"
-    "    b .LstoreWorldEntity\n"
-    ".L0801AD4C:\n"
-    "    movs r0, #0x2c\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, [r4]\n"
-    "    ldr r1, .L0801AD70\n"
-    "    adds r2, r2, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13DogBallEntityP10GameObjectP8Location\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AD60: .word 0x00001038\n"
-    ".L0801AD64: .word 0x00001BD8\n"
-    ".L0801AD68: .word 0x00001C2C\n"
-    ".L0801AD6C: .word 0x00001C38\n"
-    ".L0801AD70: .word 0x00001CCC\n"
-    ".LslotBasket:\n"
-    "    ldr r2, .L0801ADC0\n"
-    "    adds r7, r6, r2\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, .L0801ADC4\n"
-    "    adds r0, r0, r1\n"
-    "    bl HasShippingBasket__C6Farmer\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801AD8A\n"
-    "    b .LstoreWorldEntity\n"
-    ".L0801AD8A:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, .L0801ADC8\n"
-    "    adds r4, r0, r2\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801ADA8\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #4\n"
-    "    bne .L0801ADA8\n"
-    "    b .LstoreWorldEntity\n"
-    ".L0801ADA8:\n"
-    "    movs r0, #0x1c\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, [r7]\n"
-    "    movs r1, #0xe5\n"
-    "    lsls r1, r1, #5\n"
-    "    adds r2, r2, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801ADC0: .word 0x00001038\n"
-    ".L0801ADC4: .word 0x00001BD8\n"
-    ".L0801ADC8: .word 0x00001C2C\n"
-    ".LslotStaid:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801ADEC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801ADF0\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #0\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801ADEC: .word 0x00001038\n"
-    ".L0801ADF0: .word 0x00001CD4\n"
-    ".LslotNappy:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AE14\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AE18\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #1\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AE14: .word 0x00001038\n"
-    ".L0801AE18: .word 0x00001CD4\n"
-    ".LslotBold:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AE3C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AE40\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #2\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AE3C: .word 0x00001038\n"
-    ".L0801AE40: .word 0x00001CD4\n"
-    ".LslotChef:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AE64\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AE68\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #3\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AE64: .word 0x00001038\n"
-    ".L0801AE68: .word 0x00001CD4\n"
-    ".LslotAqua:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AE8C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AE90\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #4\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AE8C: .word 0x00001038\n"
-    ".L0801AE90: .word 0x00001CD4\n"
-    ".LslotHoggy:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AEB4\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AEB8\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #5\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AEB4: .word 0x00001038\n"
-    ".L0801AEB8: .word 0x00001CD4\n"
-    ".LslotTimid:\n"
-    "    movs r0, #0x44\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AEDC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    ldr r2, .L0801AEE0\n"
-    "    adds r3, r1, r2\n"
-    "    adds r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #6\n"
-    "    bl __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AEDC: .word 0x00001038\n"
-    ".L0801AEE0: .word 0x00001CD4\n"
-    ".LslotLillia:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AEFC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AF00\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AEFC: .word 0x00001038\n"
-    ".L0801AF00: .word 0x00001D44\n"
-    ".LslotRick:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AF1C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AF20\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12RickNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AF1C: .word 0x00001038\n"
-    ".L0801AF20: .word 0x00001D58\n"
-    ".LslotPopuri:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AF3C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AF40\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14PopuriNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AF3C: .word 0x00001038\n"
-    ".L0801AF40: .word 0x00001D6C\n"
-    ".LslotBarley:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AF5C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AF60\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14BarleyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AF5C: .word 0x00001038\n"
-    ".L0801AF60: .word 0x00001D84\n"
-    ".LslotMay:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AF7C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AF80\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11MayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AF7C: .word 0x00001038\n"
-    ".L0801AF80: .word 0x00001D98\n"
-    ".LslotSaibara:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AF9C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AFA0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __15SaibaraNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AF9C: .word 0x00001038\n"
-    ".L0801AFA0: .word 0x00001DAC\n"
-    ".LslotGray:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AFBC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AFC0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12GrayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AFBC: .word 0x00001038\n"
-    ".L0801AFC0: .word 0x00001DC4\n"
-    ".LslotDuke:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AFDC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801AFE0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12DukeNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AFDC: .word 0x00001038\n"
-    ".L0801AFE0: .word 0x00001DD8\n"
-    ".LslotManna:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801AFFC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B000\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13MannaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801AFFC: .word 0x00001038\n"
-    ".L0801B000: .word 0x00001DEC\n"
-    ".LslotBasil:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B020\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    movs r1, #0xf0\n"
-    "    lsls r1, r1, #5\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13BasilNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B020: .word 0x00001038\n"
-    ".LslotAnna:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B03C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B040\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12AnnaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B03C: .word 0x00001038\n"
-    ".L0801B040: .word 0x00001E14\n"
-    ".LslotMary:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B05C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B060\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12MaryNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B05C: .word 0x00001038\n"
-    ".L0801B060: .word 0x00001E28\n"
-    ".LslotThomas:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B080\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    movs r1, #0xf2\n"
-    "    lsls r1, r1, #5\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14ThomasNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B080: .word 0x00001038\n"
-    ".LslotHarris:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B09C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B0A0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14HarrisNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B09C: .word 0x00001038\n"
-    ".L0801B0A0: .word 0x00001E54\n"
-    ".LslotEllen:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B0BC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B0C0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13EllenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B0BC: .word 0x00001038\n"
-    ".L0801B0C0: .word 0x00001E68\n"
-    ".LslotStu:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B0DC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B0E0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11StuNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B0DC: .word 0x00001038\n"
-    ".L0801B0E0: .word 0x00001E7C\n"
-    ".LslotJeff:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B0FC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B100\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12JeffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B0FC: .word 0x00001038\n"
-    ".L0801B100: .word 0x00001E90\n"
-    ".LslotSasha:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B11C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B120\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13SashaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B11C: .word 0x00001038\n"
-    ".L0801B120: .word 0x00001EA4\n"
-    ".LslotKaren:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B13C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B140\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13KarenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B13C: .word 0x00001038\n"
-    ".L0801B140: .word 0x00001EB8\n"
-    ".LslotDoctor:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B15C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B160\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14DoctorNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B15C: .word 0x00001038\n"
-    ".L0801B160: .word 0x00001ED0\n"
-    ".LslotElli:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B17C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B180\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12ElliNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B17C: .word 0x00001038\n"
-    ".L0801B180: .word 0x00001EE4\n"
-    ".LslotCarter:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B19C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B1A0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __14CarterNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B19C: .word 0x00001038\n"
-    ".L0801B1A0: .word 0x00001EFC\n"
-    ".LslotCliff:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B1BC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B1C0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13CliffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B1BC: .word 0x00001038\n"
-    ".L0801B1C0: .word 0x00001F10\n"
-    ".LslotDoug:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B1DC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B1E0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12DougNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B1DC: .word 0x00001038\n"
-    ".L0801B1E0: .word 0x00001F24\n"
-    ".LslotAnn:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B1FC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B200\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11AnnNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B1FC: .word 0x00001038\n"
-    ".L0801B200: .word 0x00001F38\n"
-    ".LslotKai:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B21C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B220\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11KaiNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B21C: .word 0x00001038\n"
-    ".L0801B220: .word 0x00001F50\n"
-    ".LslotGotz:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B23C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B240\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12GotzNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B23C: .word 0x00001038\n"
-    ".L0801B240: .word 0x00001F64\n"
-    ".LslotZack:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B25C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B260\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12ZackNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B25C: .word 0x00001038\n"
-    ".L0801B260: .word 0x00001F7C\n"
-    ".LslotWon:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B27C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B280\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11WonNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B27C: .word 0x00001038\n"
-    ".L0801B280: .word 0x00001F90\n"
-    ".LslotGourmet:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B29C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B2A0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __15GourmetNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B29C: .word 0x00001038\n"
-    ".L0801B2A0: .word 0x00001FA4\n"
-    ".LslotHarvestGoddess:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B2BC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B2C0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __22HarvestGoddessNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B2BC: .word 0x00001038\n"
-    ".L0801B2C0: .word 0x00001FB8\n"
-    ".LslotKappa:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B2DC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B2E0\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __13KappaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B2DC: .word 0x00001038\n"
-    ".L0801B2E0: .word 0x00001FD0\n"
-    ".LslotVan:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B2FC\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B300\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __11VanNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B2FC: .word 0x00001038\n"
-    ".L0801B300: .word 0x00001FE4\n"
-    ".LslotLouOrRuby:\n"
-    "    movs r0, #0x48\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B31C\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, .L0801B320\n"
-    "    adds r2, r3, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __17LouOrRubyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B31C: .word 0x00001038\n"
-    ".L0801B320: .word 0x00001FFC\n"
-    ".LslotChild:\n"
-    "    ldr r2, .L0801B34C\n"
-    "    adds r7, r6, r2\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, .L0801B350\n"
-    "    adds r0, r0, r1\n"
-    "    bl GetChild__13NpcCollection\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    bne .L0801B33A\n"
-    "    b .LstoreWorldEntity\n"
-    ".L0801B33A:\n"
-    "    movs r0, #0x4c\n"
-    "    bl __builtin_new\n"
-    "    ldr r3, [r7]\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __13ChildNpcActorP10GameObjectP3NpcPC18GameStateSaveImage\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B34C: .word 0x00001038\n"
-    ".L0801B350: .word 0x00001CD4\n"
-    ".Lslot84:\n"
-    "    ldr r2, .L0801B368\n"
-    "    adds r0, r6, r2\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .L0801B36C\n"
-    "    adds r1, r1, r0\n"
-    "    adds r0, r6, #0\n"
-    "    bl CreateWorldAmbientEntity\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B368: .word 0x00001038\n"
-    ".L0801B36C: .word 0x00003494\n"
-    ".LslotWildDog:\n"
-    "    movs r0, #0x54\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B388\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r1, .L0801B38C\n"
-    "    adds r2, r2, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __12WildDogActorP10GameObjectP18WildDogRuntimeData\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B388: .word 0x00001038\n"
-    ".L0801B38C: .word 0x000034DC\n"
-    ".LslotScriptVisualEffect:\n"
-    "    mov r5, sl\n"
-    "    subs r5, #0x46\n"
-    "    ldr r0, .L0801B3B4\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r2, .L0801B3B8\n"
-    "    adds r4, r4, r2\n"
-    "    movs r0, #0x34\n"
-    "    bl __builtin_new\n"
-    "    lsls r1, r5, #1\n"
-    "    adds r1, r1, r5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r4, r4, r1\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B3B4: .word gCurrentGameSceneScriptController\n"
-    ".L0801B3B8: .word 0x00000524\n"
-    ".LslotSouthTownFirst:\n"
-    "    mov r4, sl\n"
-    "    subs r4, #0x55\n"
-    "    ldr r1, .L0801B3DC\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L0801B3E0\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetSouthTownNpcLocation1__13NpcCollectionUi\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl CreateSouthTownRoamingNpc1\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B3DC: .word 0x00001038\n"
-    ".L0801B3E0: .word 0x00001CD4\n"
-    ".LslotSouthTownSecond:\n"
-    "    mov r4, sl\n"
-    "    subs r4, #0x58\n"
-    "    ldr r1, .L0801B404\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L0801B408\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetSouthTownNpcLocation2__13NpcCollectionUi\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl CreateSouthTownRoamingNpc2\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B404: .word 0x00001038\n"
-    ".L0801B408: .word 0x00001CD4\n"
-    ".LslotYodelRanchHouse:\n"
-    "    ldr r1, .L0801B424\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L0801B428\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetYodelRanchHouseNpcLocation__13NpcCollection\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl CreateYodelRanchHouseRoamingNpc\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B424: .word 0x00001038\n"
-    ".L0801B428: .word 0x00001CD4\n"
-    ".LslotInnSecondFloor:\n"
-    "    ldr r1, .L0801B444\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L0801B448\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetInnSecondFloorNpcLocation__13NpcCollection\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl CreateInnSecondFloorRoamingNpc\n"
-    "    b .LuseCreatedEntity\n"
-    "    .align 2, 0\n"
-    ".L0801B444: .word 0x00001038\n"
-    ".L0801B448: .word 0x00001CD4\n"
-    ".Lslot93:\n"
-    "    movs r0, #0x1c\n"
-    "    bl __builtin_new\n"
-    "    ldr r2, .L0801B490\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r1, .L0801B494\n"
-    "    adds r2, r2, r1\n"
-    "    adds r1, r6, #0\n"
-    "    bl __21EntityEventEffectHostP10GameObjectP14GameEventState\n"
-    ".LuseCreatedEntity:\n"
-    "    adds r5, r0, #0\n"
-    ".LstoreWorldEntity:\n"
-    "    cmp r5, #0\n"
-    "    beq .L0801B47E\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #8\n"
-    "    mov r2, sl\n"
-    "    lsls r1, r2, #2\n"
-    "    adds r0, r0, r1\n"
-    "    str r5, [r0]\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    ldr r1, [r0, #0x10]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    ".L0801B47E:\n"
-    "    add sp, #8\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L0801B490: .word 0x00001038\n"
-    ".L0801B494: .word 0x0000214C\n"
-    "\n"
-);
+extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImage *);
+
+void GameSceneWorld::vfunc_38(u32 entity_id)
+{
+    // Slots 76-93 are native IDs not yet represented in MaryEntityId.
+    // The retail object factory uses 45 for the wild dog, not the Frisbee.
+    enum {
+        WildDogSlot = 45, FirstEggSlot = 76, LastEggSlot = 83, AmbientSlot = 84,
+        FirstSouthTownSlot = 85, LastSouthTownSlot = 87, SecondSouthTownSlot = 88,
+        LastSecondSouthTownSlot = 90, YodelRanchVisitorSlot = 91, InnVisitorSlot = 92,
+        EventEffectSlot = 93
+    };
+    AEntity ** const slots = data.entities;
+    AEntity ** const slot = slots + entity_id;
+    if (AEntity * old_entity = *slot) {
+        delete old_entity;
+        *slot = 0;
+    }
+
+    AEntity * entity = 0;
+
+    switch (entity_id) {
+        case ENTITY_PLAYER:
+            entity = CreateWorldPlayerEntity(this, save);
+            break;
+        case ENTITY_FARM_DOG:
+        {
+            if (save->event_state.frisbee_tournament_player_dog_entry_selected)
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_DOG)
+                break;
+            entity = new DogActor(this, &save->dog, &save->ball_location);
+            break;
+        }
+        case ENTITY_FARM_HORSE:
+            if (!save->event_state.festival_horse_race_player_entry_selected &&
+                !save->event_state.fall_festival_horse_race_player_entry_selected)
+                if (Horse * horse = save->farm.GetHorse())
+                    entity = new HorseActor(this, horse);
+            break;
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        {
+            u32 const index = entity_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_CHICKEN &&
+                GetHeldChickenSlot(&hand) == index)
+                break;
+            if (index == static_cast<u32>(save->farm.coop.GetContestAnimalIndex()))
+                break;
+            if (index >= save->farm.coop.GetCapacity())
+                break;
+            Chicken * chicken = save->farm.coop.GetChicken(index);
+            if (chicken)
+                entity = new ChickenActor(this, chicken);
+        }
+            break;
+        case ENTITY_BARN_ANIMAL_SLOT_1:
+        case ENTITY_BARN_ANIMAL_SLOT_2:
+        case ENTITY_BARN_ANIMAL_SLOT_3:
+        case ENTITY_BARN_ANIMAL_SLOT_4:
+        case ENTITY_BARN_ANIMAL_SLOT_5:
+        case ENTITY_BARN_ANIMAL_SLOT_6:
+        case ENTITY_BARN_ANIMAL_SLOT_7:
+        case ENTITY_BARN_ANIMAL_SLOT_8:
+        case ENTITY_BARN_ANIMAL_SLOT_9:
+        case ENTITY_BARN_ANIMAL_SLOT_10:
+        case ENTITY_BARN_ANIMAL_SLOT_11:
+        case ENTITY_BARN_ANIMAL_SLOT_12:
+        case ENTITY_BARN_ANIMAL_SLOT_13:
+        case ENTITY_BARN_ANIMAL_SLOT_14:
+        case ENTITY_BARN_ANIMAL_SLOT_15:
+        case ENTITY_BARN_ANIMAL_SLOT_16:
+        {
+            u32 const index = entity_id - ENTITY_BARN_ANIMAL_SLOT_1;
+            if (index == static_cast<u32>(save->farm.barn.GetContestAnimalIndex()))
+                break;
+            if (index >= save->farm.barn.GetCapacity())
+                break;
+            if (Cow * cow = save->farm.barn.GetCow(index))
+                entity = new CowActor(this, cow);
+            else if (Sheep * sheep = save->farm.barn.GetSheep(index))
+                entity = new SheepActor(this, sheep);
+        }
+            break;
+        case FirstEggSlot:
+        case 77:
+        case 78:
+        case 79:
+        case 80:
+        case 81:
+        case 82:
+        case LastEggSlot:
+        {
+            u32 const index = entity_id - FirstEggSlot;
+            if (index < save->farm.coop.GetCapacity())
+                if (Coop::Egg const * egg = save->farm.coop.GetEgg(index))
+                    entity = new CoopEggEntity(this, egg->location);
+        }
+            break;
+        case ENTITY_BALL:
+        {
+            if (!save->farmer.HasDogBall())
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_ARTICLE &&
+                hand.GetArticle().GetId() == ITEM_ARTICLE_BALL)
+                break;
+            i32 missing = save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL);
+            if (missing != -1)
+                break;
+            if (Shelf * shelf = save->farm.farm_house.GetShelf())
+                if (shelf->GetFirstSlotWith(ITEM_ARTICLE_BALL) != missing)
+                    break;
+            entity = new DogBallEntity(this, &save->ball_location);
+            break;
+        }
+        case ENTITY_BASKET:
+        {
+            if (!save->farmer.HasShippingBasket())
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_BASKET)
+                break;
+            entity = new ShippingBasketEntity(this, &save->shipping_basket);
+            break;
+        }
+        case ENTITY_STAID:
+            entity = new HarvestSpriteActor(this, ENTITY_STAID - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_NAPPY:
+            entity = new HarvestSpriteActor(this, ENTITY_NAPPY - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_BOLD:
+            entity = new HarvestSpriteActor(this, ENTITY_BOLD - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_CHEF:
+            entity = new HarvestSpriteActor(this, ENTITY_CHEF - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_AQUA:
+            entity = new HarvestSpriteActor(this, ENTITY_AQUA - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_HOGGY:
+            entity = new HarvestSpriteActor(this, ENTITY_HOGGY - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_TIMID:
+            entity = new HarvestSpriteActor(this, ENTITY_TIMID - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_LILLIA:
+            entity = new LilliaNpcActor(this, &save->npcs.lillia, save);
+            break;
+        case ENTITY_RICK:
+            entity = new RickNpcActor(this, &save->npcs.rick, save);
+            break;
+        case ENTITY_POPURI:
+            entity = new PopuriNpcActor(this, &save->npcs.popuri, save);
+            break;
+        case ENTITY_BARLEY:
+            entity = new BarleyNpcActor(this, &save->npcs.barley, save);
+            break;
+        case ENTITY_MAY:
+            entity = new MayNpcActor(this, &save->npcs.may, save);
+            break;
+        case ENTITY_SAIBARA:
+            entity = new SaibaraNpcActor(this, &save->npcs.saibara, save);
+            break;
+        case ENTITY_GRAY:
+            entity = new GrayNpcActor(this, &save->npcs.gray, save);
+            break;
+        case ENTITY_DUKE:
+            entity = new DukeNpcActor(this, &save->npcs.duke, save);
+            break;
+        case ENTITY_MANNA:
+            entity = new MannaNpcActor(this, &save->npcs.manna, save);
+            break;
+        case ENTITY_BASIL:
+            entity = new BasilNpcActor(this, &save->npcs.basil, save);
+            break;
+        case ENTITY_ANNA:
+            entity = new AnnaNpcActor(this, &save->npcs.anna, save);
+            break;
+        case ENTITY_MARY:
+            entity = new MaryNpcActor(this, &save->npcs.mary, save);
+            break;
+        case ENTITY_THOMAS:
+            entity = new ThomasNpcActor(this, &save->npcs.thomas, save);
+            break;
+        case ENTITY_HARRIS:
+            entity = new HarrisNpcActor(this, &save->npcs.harris, save);
+            break;
+        case ENTITY_ELLEN:
+            entity = new EllenNpcActor(this, &save->npcs.ellen, save);
+            break;
+        case ENTITY_STU:
+            entity = new StuNpcActor(this, &save->npcs.stu, save);
+            break;
+        case ENTITY_JEFF:
+            entity = new JeffNpcActor(this, &save->npcs.jeff, save);
+            break;
+        case ENTITY_SASHA:
+            entity = new SashaNpcActor(this, &save->npcs.sasha, save);
+            break;
+        case ENTITY_KAREN:
+            entity = new KarenNpcActor(this, &save->npcs.karen, save);
+            break;
+        case ENTITY_DOCTOR:
+            entity = new DoctorNpcActor(this, &save->npcs.doctor, save);
+            break;
+        case ENTITY_ELLI:
+            entity = new ElliNpcActor(this, &save->npcs.elli, save);
+            break;
+        case ENTITY_CARTER:
+            entity = new CarterNpcActor(this, &save->npcs.carter, save);
+            break;
+        case ENTITY_CLIFF:
+            entity = new CliffNpcActor(this, &save->npcs.cliff, save);
+            break;
+        case ENTITY_DOUG:
+            entity = new DougNpcActor(this, &save->npcs.doug, save);
+            break;
+        case ENTITY_ANN:
+            entity = new AnnNpcActor(this, &save->npcs.ann, save);
+            break;
+        case ENTITY_KAI:
+            entity = new KaiNpcActor(this, &save->npcs.kai, save);
+            break;
+        case ENTITY_GOTZ:
+            entity = new GotzNpcActor(this, &save->npcs.gotz, save);
+            break;
+        case ENTITY_ZACK:
+            entity = new ZackNpcActor(this, &save->npcs.zack, save);
+            break;
+        case ENTITY_WON:
+            entity = new WonNpcActor(this, &save->npcs.won, save);
+            break;
+        case ENTITY_GOURMET:
+            entity = new GourmetNpcActor(this, &save->npcs.gourmet, save);
+            break;
+        case ENTITY_HARVEST_GODDESS:
+            entity = new HarvestGoddessNpcActor(this, &save->npcs.harvest_goddess, save);
+            break;
+        case ENTITY_KAPPA:
+            entity = new KappaNpcActor(this, &save->npcs.kappa, save);
+            break;
+        case ENTITY_VAN:
+            entity = new VanNpcActor(this, &save->npcs.van, save);
+            break;
+        case ENTITY_LOU_OR_RUBY:
+            entity = new LouOrRubyNpcActor(this, &save->npcs.lou, save);
+            break;
+        case ENTITY_CHILD:
+            if (Child * child = save->npcs.GetChild())
+                entity = new ChildNpcActor(this, child, save);
+            break;
+        case AmbientSlot:
+            entity = CreateWorldAmbientEntity(this, &save->ambient_records);
+            break;
+        case WildDogSlot:
+            entity = new WildDogActor(this, &save->wild_dog);
+            break;
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3:
+        {
+            u32 const index = entity_id - ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0;
+            GameSceneControllerActorRecord * records = gCurrentGameSceneScriptController->actor_records;
+            entity = new ScriptVisualEffectActor(this, records + index);
+        }
+            break;
+        case FirstSouthTownSlot:
+        case 86:
+        case LastSouthTownSlot:
+        {
+            u32 const index = entity_id - FirstSouthTownSlot;
+            entity = CreateSouthTownRoamingNpc1(this, save->npcs.GetSouthTownNpcLocation1(index), index);
+        }
+            break;
+        case SecondSouthTownSlot:
+        case 89:
+        case LastSecondSouthTownSlot:
+        {
+            u32 const index = entity_id - SecondSouthTownSlot;
+            entity = CreateSouthTownRoamingNpc2(this, save->npcs.GetSouthTownNpcLocation2(index), index);
+        }
+            break;
+        case YodelRanchVisitorSlot:
+            entity = CreateYodelRanchHouseRoamingNpc(this, save->npcs.GetYodelRanchHouseNpcLocation());
+            break;
+        case InnVisitorSlot:
+            entity = CreateInnSecondFloorRoamingNpc(this, save->npcs.GetInnSecondFloorNpcLocation());
+            break;
+        case EventEffectSlot:
+            entity = new EntityEventEffectHost(this, &save->event_state);
+            break;
+    }
+
+    if (!entity)
+        return;
+    AEntity ** finish = data.entities;
+    std::advance(finish, entity_id);
+    *finish = entity;
+    entity->vfunc_10();
+}
 
 
 u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds)
@@ -8273,170 +7337,59 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
 
 asm_unified(
     ".text\n"
-    "    .global ApplyFieldItemToolAtLocation\n"
-    "    .thumb_func\n"
-    "    ApplyFieldItemToolAtLocation:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x30\n"
-    "    mov sl, r0\n"
-    "    adds r5, r1, #0\n"
-    "    str r2, [sp, #0x28]\n"
-    "    ldr r0, [sp, #0x50]\n"
-    "    mov sb, r0\n"
-    "    lsls r3, r3, #0x18\n"
-    "    lsrs r3, r3, #0x18\n"
-    "    str r3, [sp, #0x2c]\n"
-    "    ldr r7, .Lraw_game_state_3760_0\n"
-    "    add r7, sl\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, .Lraw_game_state_3760_4\n"
-    "    adds r6, r0, r1\n"
-    "    adds r0, #0x10\n"
-    "    bl GetCalendarEffectiveSeason\n"
-    "    mov r8, r0\n"
-    "    ldrb r0, [r5, #1]\n"
-    "    lsrs r0, r0, #2\n"
-    "    ldrh r1, [r5, #2]\n"
-    "    ldr r3, .Lraw_game_state_3760_8\n"
-    "    ands r1, r3\n"
-    "    lsls r1, r1, #6\n"
-    "    orrs r1, r0\n"
-    "    lsls r1, r1, #0x10\n"
-    "    asrs r1, r1, #0x10\n"
-    "    ldrb r2, [r5, #3]\n"
-    "    lsrs r2, r2, #2\n"
-    "    ldrh r0, [r5, #4]\n"
-    "    ands r0, r3\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    add r2, sp, #0x1c\n"
-    "    strh r1, [r2]\n"
-    "    strh r0, [r2, #2]\n"
-    "    adds r1, #1\n"
-    "    strh r1, [r2, #4]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r2, #6]\n"
-    "    ldrh r1, [r5]\n"
-    "    lsls r1, r1, #0x16\n"
-    "    lsrs r1, r1, #0x16\n"
-    "    adds r0, r6, #0\n"
-    "    mov r3, r8\n"
-    "    bl Find__C14FieldItemStateUiRC3Boxi\n"
-    "    adds r4, r0, #0\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    cmp r4, r0\n"
-    "    beq .Lraw_game_state_3766_4\n"
-    "    add r0, sp, #0xc\n"
-    "    adds r1, r6, #0\n"
-    "    adds r2, r4, #0\n"
-    "    bl GetRecord__C14FieldItemStateUi\n"
-    "    add r6, sp, #0xc\n"
-    "    ldr r1, [r7]\n"
-    "    adds r0, r1, #0\n"
-    "    adds r0, #0x14\n"
-    "    ldr r2, .Lraw_game_state_3760_4\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r3, [sp, #0x28]\n"
-    "    str r3, [sp]\n"
-    "    add r2, sp, #4\n"
-    "    add r7, sp, #0x2c\n"
-    "    ldrb r7, [r7]\n"
-    "    strb r7, [r2]\n"
-    "    mov r2, sb\n"
-    "    str r2, [sp, #8]\n"
-    "    adds r2, r4, #0\n"
-    "    mov r3, r8\n"
-    "    bl ApplyToolHitToFieldItem\n"
-    "    mov r3, sb\n"
-    "    ldrb r0, [r3]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_game_state_3766_0\n"
-    "    ldrh r0, [r5]\n"
-    "    lsls r0, r0, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    mov r7, sl\n"
-    "    ldr r1, [r7, #4]\n"
-    "    ldr r2, [r1]\n"
-    "    adds r5, r1, #0\n"
-    "    cmp r0, r2\n"
-    "    bne .Lraw_game_state_3766_0\n"
-    "    ldr r0, [r3, #4]\n"
-    "    cmp r0, #6\n"
-    "    beq .Lraw_game_state_3762_0\n"
-    "    cmp r0, #6\n"
-    "    bgt .Lraw_game_state_3760_12\n"
-    "    cmp r0, #4\n"
-    "    beq .Lraw_game_state_3761_6\n"
-    "    b .Lraw_game_state_3766_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_3760_0: .word 0x00001038\n"
-    ".Lraw_game_state_3760_4: .word 0x000034C8\n"
-    ".Lraw_game_state_3760_8: .word 0x000003FF\n"
-    ".Lraw_game_state_3760_12:\n"
-    "    cmp r0, #7\n"
-    "    beq .Lraw_game_state_3761_12\n"
-    "    cmp r0, #9\n"
-    "    beq .Lraw_game_state_3762_4\n"
-    "    b .Lraw_game_state_3766_4\n"
-    ".Lraw_game_state_3761_6:\n"
-    "    movs r3, #2\n"
-    "    movs r4, #2\n"
-    "    b .Lraw_game_state_3762_8\n"
-    ".Lraw_game_state_3761_12:\n"
-    "    movs r3, #4\n"
-    "    b .Lraw_game_state_3762_6\n"
-    ".Lraw_game_state_3762_0:\n"
-    "    movs r3, #4\n"
-    "    b .Lraw_game_state_3762_6\n"
-    ".Lraw_game_state_3762_4:\n"
-    "    movs r3, #6\n"
-    ".Lraw_game_state_3762_6:\n"
-    "    movs r4, #4\n"
-    ".Lraw_game_state_3762_8:\n"
-    "    movs r1, #8\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_game_state_3763_2\n"
-    "    adds r0, #7\n"
-    ".Lraw_game_state_3763_2:\n"
-    "    asrs r1, r0, #3\n"
-    "    movs r2, #0xa\n"
-    "    ldrsh r0, [r6, r2]\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_game_state_3763_14\n"
-    "    adds r0, #7\n"
-    ".Lraw_game_state_3763_14:\n"
-    "    asrs r0, r0, #3\n"
-    "    add r2, sp, #0x24\n"
-    "    strh r1, [r2]\n"
-    "    strh r0, [r2, #2]\n"
-    "    str r4, [sp]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #1\n"
-    "    bl ClearWorldMapTileRectangle\n"
-    ".Lraw_game_state_3766_0:\n"
-    "    movs r0, #1\n"
-    "    b .Lraw_game_state_3766_6\n"
-    ".Lraw_game_state_3766_4:\n"
-    "    movs r0, #0\n"
-    ".Lraw_game_state_3766_6:\n"
-    "    add sp, #0x30\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
 );
+
+extern "C" bool ApplyFieldItemToolAtLocation(GameSceneWorld & world, Location const & location,
+    i32 power, bool hammer, GameSceneFieldItemToolResult & result)
+{
+    FieldItemState & items = world.save->field_items;
+    i32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+    Box area(location.GetX(), location.GetY(), 1, 1);
+    i32 index = items.Find(location.GetMap(), area, season);
+    if (index != -1) {
+        FieldItemInstance record = items.GetRecord(index);
+        FieldItemInstance * record_data = &record;
+        GameStateSaveImage * current = world.save;
+        ApplyToolHitToFieldItem(current->farm, current->field_items, index, season, power, hammer, result);
+
+        if (result.removed) {
+            u32 requested_map = location.GetMap();
+            GameSceneWorld * current_world = &world;
+            GameSceneWorldMap * current_map = current_world->data.map.value;
+            u32 actual_map = current_map->map;
+            GameSceneWorldMap * map = current_map;
+            if (requested_map == actual_map) {
+                i32 width, height;
+                switch (result.kind) {
+                case GameSceneFieldItemToolResult::KIND_BRANCHES:
+                    width = 2;
+                    height = 2;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_STUMP:
+                    width = 4;
+                    height = 4;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_LARGE_STONE:
+                    width = 4;
+                    height = 4;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_HUGE_STONE:
+                    width = 6;
+                    height = 4;
+                    break;
+                default:
+                    goto failure;
+                }
+                Vec2 tile(record_data->x / 8, record_data->y / 8);
+                ClearWorldMapTileRectangle(map, 1, tile, width, height);
+            }
+        }
+        return true;
+    }
+failure:
+    return false;
+}
+
 
 bool GameSceneWorld::UseSickleAtLocation(Location const & location)
 {
