@@ -134,8 +134,8 @@ struct PlayerActor : PlayerActorBase {
     /* vt+50 */ virtual void UseHeldItem();
     /* vt+54 */ virtual void ClearHeldItem();
     /* vt+58 */ virtual void EatFood(Food const & food);
-    /* vt+5C */ virtual void SetHeldItem(RucksackItem const & item, bool wrapped);
-    /* vt+60 */ virtual void GiveBasket();
+    /* vt+5C */ virtual bool SetHeldItem(RucksackItem const & item, bool wrapped);
+    /* vt+60 */ virtual bool GiveBasket();
     /* vt+64 */ virtual bool ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
         MaryFatigueDelta fatigue_delta);
     /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id);

@@ -82,8 +82,8 @@ struct PlayerActorBase : AActorEntity {
     /* vt+50 */ virtual void UseHeldItem() = 0;
     /* vt+54 */ virtual void ClearHeldItem() = 0;
     /* vt+58 */ virtual void EatFood(Food const & food) = 0;
-    /* vt+5C */ virtual void SetHeldItem(RucksackItem const & item, bool wrapped) = 0;
-    /* vt+60 */ virtual void GiveBasket() = 0;
+    /* vt+5C */ virtual bool SetHeldItem(RucksackItem const & item, bool wrapped) = 0;
+    /* vt+60 */ virtual bool GiveBasket() = 0;
     /* vt+64 */ virtual bool ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
         MaryFatigueDelta fatigue_delta) = 0;
     /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id) = 0;
