@@ -92,7 +92,11 @@ EXTERN_C
 u32 SubmitWorldSpriteRecords(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
     u32 priorities, u32 sort_key, IndexedResourceSpriteRange const & range,
     GameObjectBase * palette_source, u32 tile_offset,
-    GameScenePaletteIndices const & palette_map) __attribute__((long_call));
+    GameScenePaletteIndices const & palette_map)
+#ifndef FOMT_ARM_CODE
+    __attribute__((long_call))
+#endif
+    ;
 
 EXTERN_C_END
 

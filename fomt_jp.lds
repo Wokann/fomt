@@ -852,7 +852,7 @@ SECTIONS
         src/main.o(.iwram);
         src/new.o(.data);
         src/hardware_sprite_buffer.o(.rodata);
-        src/scene_sprite.o(.iwram);
+        src/iwram_sprite_submit.o(.text);
         src/iwram_font.o(.text);
         src/interrupt_dispatch.o(.iwram);
         src/libc_random.o(.data);

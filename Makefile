@@ -367,8 +367,9 @@ $(BUILD_DIR)/src/scene_reference_page_lifetimes.o: CXXFLAGS += -fno-rerun-loop-o
 # Native ARM code in IWRAM uses the installed ARM frontend. Its
 # frameless output matches the original ABI. The frontend rejects
 # -fhex-asm and warns about debug information without a frame pointer.
-ARM_IWRAM_OBJS := $(addprefix $(BUILD_DIR)/src/, iwram_font.o iwram_sort.o iwram_palette_blend.o)
+ARM_IWRAM_OBJS := $(addprefix $(BUILD_DIR)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o iwram_palette_blend.o)
 $(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
+$(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
 $(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
 $(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
 
