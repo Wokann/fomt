@@ -1,9 +1,7 @@
 #ifndef WORLD_SPRITE_EFFECTS_HH
 #define WORLD_SPRITE_EFFECTS_HH
 
-// World construction owns this transient sprite pool. Native setup initializes
-// ten frame-resource records and sixteen live instances. Its constructor stays
-// imported until that whole body matches; unknown state remains unnamed.
+// World construction owns this transient sprite pool of frame records and live instances.
 #include "unknown_types.hh"
 #include "resource_archive.hh"
 #include "obj_tile_collection.hh"
