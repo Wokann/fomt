@@ -34,160 +34,77 @@
 #include "npc_schedule_gotz.hh"
 #include "npc_schedule_may.hh"
 #include "npc_schedule_barley.hh"
+#include "time_of_day.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .align 2, 0\n"
-    "    thumb_func_start __11GameDayDateRC12GameCalendar\n"
-    "__11GameDayDateRC12GameCalendar:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #12\n"
-    "    adds\tr7, r0, #0\n"
-    "    adds\tr5, r1, #0\n"
-    "    ldrb\tr3, [r5, #1]\n"
-    "    add\tr4, sp, #8\n"
-    "    strb\tr3, [r4, #0]\n"
-    "    ldrb\tr2, [r5, #0]\n"
-    "    lsls\tr2, r2, #29\n"
-    "    lsrs\tr2, r2, #29\n"
-    "    lsls\tr0, r3, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    lsls\tr3, r3, #25\n"
-    "    lsrs\tr3, r3, #27\n"
-    "    adds\tr2, #6\n"
-    "    lsls\tr1, r0, #4\n"
-    "    subs\tr1, r1, r0\n"
-    "    lsls\tr1, r1, #1\n"
-    "    lsls\tr0, r2, #4\n"
-    "    subs\tr0, r0, r2\n"
-    "    lsls\tr0, r0, #3\n"
-    "    adds\tr1, r1, r0\n"
-    "    adds\tr3, r3, r1\n"
-    "    mov\tr8, r4\n"
-    "    cmp\tr3, #6\n"
-    "    bls .LgameDayWeekdayReady\n"
-    "    adds\tr0, r3, #0\n"
-    "    movs\tr1, #7\n"
-    "    bl __umodsi3\n"
-    "    adds\tr3, r0, #0\n"
-    ".LgameDayWeekdayReady:\n"
-    "    movs\tr1, #8\n"
-    "    negs\tr1, r1\n"
-    "    movs\tr0, #7\n"
-    "    ands\tr0, r3\n"
-    "    ands\tr1, r6\n"
-    "    adds\tr6, r1, #0\n"
-    "    orrs\tr6, r0\n"
-    "    movs\tr3, #200\n"
-    "    str\tr3, [sp, #0]\n"
-    "    ldrb\tr0, [r5, #0]\n"
-    "    lsrs\tr2, r0, #3\n"
-    "    lsls\tr1, r2, #3\n"
-    "    subs\tr1, r1, r2\n"
-    "    lsls\tr0, r0, #29\n"
-    "    lsrs\tr0, r0, #29\n"
-    "    adds\tr1, r1, r0\n"
-    "    str\tr1, [sp, #4]\n"
-    "    add\tr0, sp, #4\n"
-    "    mov\tr2, sp\n"
-    "    cmp\tr3, r1\n"
-    "    bls .LgameDayYearReady\n"
-    "    adds\tr2, r0, #0\n"
-    ".LgameDayYearReady:\n"
-    "    ldr\tr4, [r2, #0]\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    lsls\tr0, r0, #11\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    cmp\tr0, #5\n"
-    "    bhi .LgameDayStoreResult\n"
-    "    mov\tr5, r8\n"
-    "    ldrb\tr3, [r5, #0]\n"
-    "    lsls\tr0, r3, #25\n"
-    "    lsrs\tr2, r0, #27\n"
-    "    cmp\tr2, #0\n"
-    "    bne .LgameDayDecrementDay\n"
-    "    lsls\tr0, r3, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    movs\tr1, #4\n"
-    "    negs\tr1, r1\n"
-    "    subs\tr0, #1\n"
-    "    movs\tr2, #3\n"
-    "    ands\tr0, r2\n"
-    "    ands\tr1, r3\n"
-    "    orrs\tr1, r0\n"
-    "    strb\tr1, [r5, #0]\n"
-    "    movs\tr2, #29\n"
-    "    b .LgameDayStoreDay\n"
-    ".LgameDayDecrementDay:\n"
-    "    subs\tr2, #1\n"
-    ".LgameDayStoreDay:\n"
-    "    movs\tr0, #31\n"
-    "    ands\tr2, r0\n"
-    "    lsls\tr2, r2, #2\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    movs\tr0, #125\t@ 0x7d\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r2\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    mov\tr0, r8\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    lsls\tr0, r1, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    cmp\tr0, #3\n"
-    "    bne .LgameDayRollbackWeekday\n"
-    "    lsls\tr0, r1, #25\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    cmp\tr0, #29\n"
-    "    bne .LgameDayRollbackWeekday\n"
-    "    subs\tr4, #1\n"
-    ".LgameDayRollbackWeekday:\n"
-    "    lsls\tr0, r6, #29\n"
-    "    lsrs\tr0, r0, #29\n"
-    "    movs\tr1, #6\n"
-    "    cmp\tr0, #1\n"
-    "    ble .LgameDayStoreWeekday\n"
-    "    subs\tr1, r0, #1\n"
-    ".LgameDayStoreWeekday:\n"
-    "    movs\tr0, #7\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr0, #8\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r6\n"
-    "    adds\tr6, r0, #0\n"
-    "    orrs\tr6, r1\n"
-    ".LgameDayStoreResult:\n"
-    "    strb\tr4, [r7, #0]\n"
-    "    mov\tr1, r8\n"
-    "    ldrb\tr0, [r1, #0]\n"
-    "    lsls\tr0, r0, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    strb\tr0, [r7, #1]\n"
-    "    add\tr0, sp, #8\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #25\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r7, #2]\n"
-    "    lsls\tr0, r6, #29\n"
-    "    lsrs\tr0, r0, #29\n"
-    "    strb\tr0, [r7, #3]\n"
-    "    adds\tr0, r7, #0\n"
-    "    add\tsp, #12\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-);
+static inline void PreviousGameDate(GameDate & date)
+{
+    u32 day = date.GetDay();
+    if (day == 0) {
+        GameDate::SeasonValue previous(date.GetSeason());
+        previous -= 1;
+        date.season = previous.value;
+        day = 29;
+    } else {
+        day = day - 1;
+    }
+    date.day = day;
+}
 
+struct PACKED ScheduleWeekday {
+    MaryDayOfWeek value : 3;
+
+    explicit ScheduleWeekday(u32 days)
+    {
+        if (days > DAY_OF_WEEK_SATURDAY)
+            days %= DAY_OF_WEEK_SATURDAY + 1;
+        // Merge the normalized weekday into the low three bits. The native
+        // register's upper bits are preserved but never read as a C++ value.
+        register u8 raw __asm__("r6");
+        __asm__ (".syntax unified\n"
+            "movs r1, #8\n"
+            "negs r1, r1\n"
+            "movs r0, #7\n"
+            "ands r0, %1\n"
+            "ands r1, %0\n"
+            "adds %0, r1, #0\n"
+            "orrs %0, r0\n"
+            ".syntax divided\n"
+            : "=&l"(raw)
+            : "l"(days)
+            : "r0", "r1", "cc");
+        reinterpret_cast<u8 &>(*this) = raw;
+    }
+};
+
+GameDayDate::GameDayDate(GameCalendar const & calendar)
+{
+    GameDate date(calendar.date);
+
+    u32 cycle_year = calendar.year.GetCycleYear();
+    u32 season = calendar.date.GetSeason();
+    u32 day = calendar.date.GetDay();
+    cycle_year += 6;
+    day += season * 30 + cycle_year * 120;
+    ScheduleWeekday weekday(day);
+    // Retain the native callee-save set selected for the packed temporaries.
+    __asm__ volatile ("" : : : "r9", "sl");
+    u32 year = calendar.GetYear(200);
+    // Calendar references here originate in the word-aligned save clock.
+    // Preserve the native packed word read before extracting the five hour bits.
+    u32 packed;
+    __asm__("ldr %0, [%1]" : "=l"(packed) : "l"(&calendar), "m"(calendar));
+    if (((packed << 11) >> 27) < 6) {
+        PreviousGameDate(date);
+        if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
+            --year;
+        weekday.value = static_cast<MaryDayOfWeek>(
+            weekday.value > 1 ? weekday.value - 1 : 6);
+    }
+    this->year = year;
+    this->season = date.GetSeason();
+    this->day = date.GetDay() + 1;
+    this->weekday = weekday.value;
+}
 
 u8 const gNpcFestivalScheduleDates[] ALIGN(1) = {
     DATE_NEW_YEAR_FESTIVAL,
