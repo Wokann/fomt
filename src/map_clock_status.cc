@@ -15,7 +15,7 @@ enum {
 
 static inline u8 const * GetMapClockStatusGlyph(u32 index)
 {
-    return gMapClockStatusGlyphTiles[index];
+    return gMapClockStatusGlyphTiles + index * TILE_SIZE_4BPP;
 }
 
 inline MapClockStatusHudData::MapClockStatusHudData()
@@ -1306,9 +1306,9 @@ void SetMapClockStatusHudSeason(MapClockStatusHudContent const * hud, int season
     case SEASON_FALL:   tiles[0] = 15; tiles[1] = 16; break;
     case SEASON_WINTER: tiles[0] = 17; tiles[1] = 18; break;
     }
-    memcpy(state->date_tiles.tiles[0], gMapClockStatusGlyphTiles[tiles[0]], TILE_SIZE_4BPP);
+    memcpy(state->date_tiles.tiles[0], GetMapClockStatusGlyph(tiles[0]), TILE_SIZE_4BPP);
     state->date_tiles.dirty = 1;
-    u8 const * second_tile = gMapClockStatusGlyphTiles[tiles[1]];
+    u8 const * second_tile = GetMapClockStatusGlyph(tiles[1]);
     memcpy(state->date_tiles.tiles[1], second_tile, TILE_SIZE_4BPP);
     state->date_tiles.dirty = 1;
 }
@@ -1349,7 +1349,7 @@ void SetMapClockStatusHudDayAndWeekday(MapClockStatusHudContent const * hud,
     case DAY_OF_WEEK_FRIDAY:    tiles[0] = 111; tiles[1] = 112; tiles[2] = 113; break;
     case DAY_OF_WEEK_SATURDAY:  tiles[0] = 114; tiles[1] = 115; tiles[2] = 116; break;
     }
-    memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE], gMapClockStatusGlyphTiles[tiles[0]], TILE_SIZE_4BPP);
+    memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE], GetMapClockStatusGlyph(tiles[0]), TILE_SIZE_4BPP);
     state->time_tiles.dirty = 1;
     u8 const * second_tile = GetMapClockStatusGlyph(tiles[1]);
     memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE + 1], second_tile, TILE_SIZE_4BPP);
@@ -1446,10 +1446,10 @@ void SetMapClockStatusHudMinuteDigits(MapClockStatusHudContent const * hud, u32 
     MapClockStatusHudData * state = hud->state;
     u32 tens = value / 10;
     u32 ones = value % 10;
-    u8 const * tens_tile = gMapClockStatusGlyphTiles[tens];
+    u8 const * tens_tile = GetMapClockStatusGlyph(tens);
     memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_MINUTE_TENS_TILE], tens_tile, TILE_SIZE_4BPP);
     state->time_tiles.dirty = 1;
-    u8 const * ones_tile = gMapClockStatusGlyphTiles[ones];
+    u8 const * ones_tile = GetMapClockStatusGlyph(ones);
     memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_MINUTE_TENS_TILE + 1], ones_tile, TILE_SIZE_4BPP);
     state->time_tiles.dirty = 1;
 }

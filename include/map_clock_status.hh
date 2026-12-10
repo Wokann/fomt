@@ -83,8 +83,8 @@ void SetMapClockStatusHudSeason(MapClockStatusHudContent const * hud, int season
 // weekday values retain the native Sunday fallback. No day clamp is added.
 void SetMapClockStatusHudDayAndWeekday(MapClockStatusHudContent const * hud,
     u32 day, u32 weekday);
-// Regional native atlas: 31 tiles in JP, 128 overseas; no shared count.
-extern u8 const gMapClockStatusGlyphTiles[][32];
+// JP stores 31 glyphs. Overseas atlases store 128 glyphs and a four-byte trailer.
+extern u8 const gMapClockStatusGlyphTiles[];
 // DE retains 24-hour digits; JP and US/EU keep their distinct 12-hour rules.
 // Callers own the valid-hour policy: this setter does not clamp or wrap.
 void SetMapClockStatusHudHour(MapClockStatusHudContent const * hud, u32 hour);
