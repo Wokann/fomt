@@ -19,22 +19,26 @@ struct HarvestSpriteAnimalCareSetup {
 
 struct AnimalCareMinigameResourceHandleOwner {
     IndexedResourceHandle * value;
+    AnimalCareMinigameResourceHandleOwner() : value(nullptr) {}
     IndexedResourceHandle * Get() const { return value; }
     ~AnimalCareMinigameResourceHandleOwner() { delete value; }
 };
 
 struct AnimalCareMinigameSpriteParametersOwner {
     IndexedResourceSpriteParameters * value;
+    AnimalCareMinigameSpriteParametersOwner() : value(nullptr) {}
     ~AnimalCareMinigameSpriteParametersOwner() { delete value; }
 };
 
 struct AnimalCareMinigameArchiveOwner {
     IndexedResourceArchive * value;
+    AnimalCareMinigameArchiveOwner(IndexedResourceArchive * archive) : value(archive) {}
     ~AnimalCareMinigameArchiveOwner() { delete value; }
 };
 
 // Native construction and cleanup visit these eleven handles individually.
 struct AnimalCareMinigameTileHandles {
+    AnimalCareMinigameTileHandles() {}
     ~AnimalCareMinigameTileHandles();
     ObjTileCollectionEntry timer;
     ObjTileCollectionEntry unk_08;
