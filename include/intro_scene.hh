@@ -245,7 +245,7 @@ IntroSceneCore * ConstructIntroSceneCore(void * core);
 void StartIntroSceneCore(IntroSceneCore * core);
 void InitializeIntroSceneBackground(IntroSceneCore * core);
 int RunIntroSceneSequence(IntroSceneCore * core);
-// Native resource upload/setup; a full C++ replacement is not yet matched.
+// Upload the opening sequence's tilemaps, tiles, and palettes.
 void InitializeIntroSceneSequenceResources(IntroSceneCore * core);
 // Update resource playback, refresh changed OBJ data through the DMA queue,
 // and submit the opening scene's sprites. JP also submits resource 9.
