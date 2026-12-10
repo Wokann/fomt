@@ -1226,561 +1226,199 @@ void GameScene::BeginEggIncubation(MaryChickenCoopIncubatorIndex incubator)
     current->game_object.value->RefreshChickenCoopIncubator(incubator);
 }
 
-asm_unified(
-    ".text\n"
-    "\n"
-    "    @ Packed RGB flash setup; the three channels are packed by VM 0x127.\n"
-    "    @ This verified common native body remains assembly, not recovered C++.\n"
-    "    thumb_func_start FlashScreenColor__9GameSceneUi\n"
-    "FlashScreenColor__9GameSceneUi:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x54\n"
-    "    ldr r5, [r0, #4]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0xea\n"
-    "    movs r4, #1\n"
-    "    strb r4, [r0]\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0xec\n"
-    "    strh r1, [r3]\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x10\n"
-    "    ldrh r0, [r5, #0x10]\n"
-    "    movs r6, #0x80\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r1, r6, #0\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r5, #0x10]\n"
-    "    mov r1, sp\n"
-    "    ldr r0, .L080147A4 @ =0x00001F0C\n"
-    "    strh r0, [r1]\n"
-    "    strh r0, [r5, #0x18]\n"
-    "    mov r0, sp\n"
-    "    movs r7, #0\n"
-    "    strh r7, [r0]\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r2, #0x10]\n"
-    "    mov r0, sp\n"
-    "    movs r1, #0\n"
-    "    strh r1, [r0]\n"
-    "    strh r1, [r5, #0x22]\n"
-    "    ldrh r1, [r3]\n"
-    "    mov r8, r5\n"
-    "    add r0, sp, #4\n"
-    "    ldr r2, .L080147A8\n"
-    "    movs r3, #2\n"
-    "    bl __21DmaTransferDescriptorUiPvUi\n"
-    "    add r2, sp, #4\n"
-    "    mov sb, r2\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .L080147AC\n"
-    "    cmp r1, #0\n"
-    "    beq .L0801476C\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r3, r4, r6}\n"
-    "    stm r0!, {r3, r4, r6}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L0801476C:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    movs r7, #3\n"
-    "    lsls r7, r7, #9\n"
-    "    str r7, [sp, #0x38]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x3c]\n"
-    "    movs r1, #0x1f\n"
-    "    lsls r1, r1, #0xb\n"
-    "    str r1, [sp, #0x40]\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x60\n"
-    "    str r2, [sp, #0x44]\n"
-    "    adds r3, r5, #0\n"
-    "    adds r3, #0xee\n"
-    "    str r3, [sp, #0x30]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x62\n"
-    "    str r4, [sp, #0x48]\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0xef\n"
-    "    str r6, [sp, #0x34]\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x9c\n"
-    "    str r7, [sp, #0x2c]\n"
-    "    b .L080148A0\n"
-    "    .align 2, 0\n"
-    ".L080147A4: .word 0x00001F0C\n"
-    ".L080147A8: .word BG_PLTT + 2\n"
-    ".L080147AC:\n"
-    "    str r1, [sp, #0x4c]\n"
-    "    str r4, [sp, #0x18]\n"
-    "    ldr r0, [r5]\n"
-    "    subs r0, r1, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x14]\n"
-    "    add r1, sp, #0x18\n"
-    "    add r0, sp, #0x14\n"
-    "    cmp r4, #1\n"
-    "    bhs .L080147C2\n"
-    "    adds r0, r1, #0\n"
-    ".L080147C2:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .L080147E0\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sl, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .L080147E4\n"
-    "    mov r0, sl\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .L080147E4\n"
-    ".L080147E0:\n"
-    "    movs r0, #0\n"
-    "    mov sl, r0\n"
-    ".L080147E4:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x50]\n"
-    "    mov r3, r8\n"
-    "    ldr r2, [r3]\n"
-    "    adds r3, r4, #0\n"
-    "    movs r4, #3\n"
-    "    lsls r4, r4, #9\n"
-    "    str r4, [sp, #0x38]\n"
-    "    movs r6, #0\n"
-    "    lsls r6, r6, #0xc\n"
-    "    str r6, [sp, #0x3c]\n"
-    "    movs r7, #0x1f\n"
-    "    lsls r7, r7, #0xb\n"
-    "    str r7, [sp, #0x40]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x60\n"
-    "    str r0, [sp, #0x44]\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0xee\n"
-    "    str r1, [sp, #0x30]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x62\n"
-    "    str r4, [sp, #0x48]\n"
-    "    adds r6, r5, #0\n"
-    "    adds r6, #0xef\n"
-    "    str r6, [sp, #0x34]\n"
-    "    adds r7, r5, #0\n"
-    "    adds r7, #0x9c\n"
-    "    str r7, [sp, #0x2c]\n"
-    "    b .L08014834\n"
-    ".L08014820:\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014830\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014830:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    ".L08014834:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    cmp r2, r0\n"
-    "    bne .L08014820\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x18]\n"
-    "    cmp r0, #1\n"
-    "    bne .L08014856\n"
-    "    cmp r4, #0\n"
-    "    beq .L08014852\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r2, r3, r6}\n"
-    "    stm r0!, {r2, r3, r6}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014852:\n"
-    "    adds r4, #0x10\n"
-    "    b .L08014878\n"
-    ".L08014856:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014876\n"
-    ".L0801485E:\n"
-    "    cmp r2, #0\n"
-    "    beq .L0801486E\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L0801486E:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .L0801485E\n"
-    ".L08014876:\n"
-    "    adds r4, r2, #0\n"
-    ".L08014878:\n"
-    "    mov r7, r8\n"
-    "    ldr r2, [r7, #4]\n"
-    "    ldr r0, [r7]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .L0801488A\n"
-    ".L08014884:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .L08014884\n"
-    ".L0801488A:\n"
-    "    cmp r0, #0\n"
-    "    beq .L08014892\n"
-    "    bl free\n"
-    ".L08014892:\n"
-    "    ldr r0, [sp, #0x50]\n"
-    "    add r0, sl\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    mov r2, r8\n"
-    "    str r1, [r2]\n"
-    "    str r4, [r2, #4]\n"
-    "    str r0, [r2, #0xc]\n"
-    ".L080148A0:\n"
-    "    ldr r1, .L080148E0 @ =0x11111111\n"
-    "    ldr r3, [sp, #0x38]\n"
-    "    movs r4, #0xf4\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r2, r3, r4\n"
-    "    mov r8, r5\n"
-    "    lsls r2, r2, #5\n"
-    "    movs r6, #0xc0\n"
-    "    lsls r6, r6, #0x13\n"
-    "    adds r2, r2, r6\n"
-    "    mov r0, sp\n"
-    "    movs r3, #0x20\n"
-    "    bl __21DmaTransferDescriptorUiPvUi\n"
-    "    mov sl, sp\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .L080148E4\n"
-    "    cmp r1, #0\n"
-    "    beq .L080148D6\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sp\n"
-    "    ldm r1!, {r2, r3, r7}\n"
-    "    stm r0!, {r2, r3, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L080148D6:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    b .L080149B0\n"
-    "    .align 2, 0\n"
-    ".L080148E0: .word 0x11111111\n"
-    ".L080148E4:\n"
-    "    str r1, [sp, #0x4c]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x20]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r4, r1, #0\n"
-    "    subs r0, r4, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x1c]\n"
-    "    add r1, sp, #0x20\n"
-    "    add r0, sp, #0x1c\n"
-    "    cmp r4, #1\n"
-    "    bhs .L080148FE\n"
-    "    adds r0, r1, #0\n"
-    ".L080148FE:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801491C\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sb, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .L08014920\n"
-    "    mov r0, sb\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .L08014920\n"
-    ".L0801491C:\n"
-    "    movs r0, #0\n"
-    "    mov sb, r0\n"
-    ".L08014920:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x50]\n"
-    "    mov r6, r8\n"
-    "    ldr r2, [r6]\n"
-    "    adds r3, r4, #0\n"
-    "    ldr r7, [sp, #0x4c]\n"
-    "    cmp r2, r7\n"
-    "    beq .L0801494A\n"
-    ".L08014930:\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014940\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014940:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    cmp r2, r0\n"
-    "    bne .L08014930\n"
-    ".L0801494A:\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x20]\n"
-    "    cmp r0, #1\n"
-    "    bne .L08014966\n"
-    "    cmp r4, #0\n"
-    "    beq .L08014962\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sl\n"
-    "    ldm r1!, {r2, r3, r6}\n"
-    "    stm r0!, {r2, r3, r6}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014962:\n"
-    "    adds r4, #0x10\n"
-    "    b .L08014988\n"
-    ".L08014966:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014986\n"
-    ".L0801496E:\n"
-    "    cmp r2, #0\n"
-    "    beq .L0801497E\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sl\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L0801497E:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .L0801496E\n"
-    ".L08014986:\n"
-    "    adds r4, r2, #0\n"
-    ".L08014988:\n"
-    "    mov r7, r8\n"
-    "    ldr r2, [r7, #4]\n"
-    "    ldr r0, [r7]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .L0801499A\n"
-    ".L08014994:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .L08014994\n"
-    ".L0801499A:\n"
-    "    cmp r0, #0\n"
-    "    beq .L080149A2\n"
-    "    bl free\n"
-    ".L080149A2:\n"
-    "    ldr r0, [sp, #0x50]\n"
-    "    add r0, sb\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    mov r2, r8\n"
-    "    str r1, [r2]\n"
-    "    str r4, [r2, #4]\n"
-    "    str r0, [r2, #0xc]\n"
-    ".L080149B0:\n"
-    "    movs r3, #0xf0\n"
-    "    lsls r3, r3, #8\n"
-    "    adds r0, r3, #0\n"
-    "    ldr r1, [sp, #0x3c]\n"
-    "    ands r1, r0\n"
-    "    movs r4, #0xf4\n"
-    "    lsls r4, r4, #1\n"
-    "    orrs r1, r4\n"
-    "    lsls r0, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    ldr r6, [sp, #0x40]\n"
-    "    movs r7, #0xc0\n"
-    "    lsls r7, r7, #0x13\n"
-    "    adds r2, r6, r7\n"
-    "    mov r0, sp\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #3\n"
-    "    bl __21DmaTransferDescriptorUiPvUi\n"
-    "    mov sb, sp\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .L080149F8\n"
-    "    cmp r1, #0\n"
-    "    beq .L080149F0\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sp\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L080149F0:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    b .L08014AB8\n"
-    ".L080149F8:\n"
-    "    mov sl, r1\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x28]\n"
-    "    ldr r0, [r5]\n"
-    "    subs r0, r1, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x24]\n"
-    "    add r1, sp, #0x28\n"
-    "    add r0, sp, #0x24\n"
-    "    cmp r4, #1\n"
-    "    bhs .L08014A10\n"
-    "    adds r0, r1, #0\n"
-    ".L08014A10:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .L08014A2E\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov r8, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .L08014A32\n"
-    "    mov r0, r8\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .L08014A32\n"
-    ".L08014A2E:\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    ".L08014A32:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x50]\n"
-    "    ldr r2, [r5]\n"
-    "    adds r3, r4, #0\n"
-    "    cmp r2, sl\n"
-    "    beq .L08014A56\n"
-    ".L08014A3E:\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014A4E\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014A4E:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    cmp r2, sl\n"
-    "    bne .L08014A3E\n"
-    ".L08014A56:\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x28]\n"
-    "    cmp r0, #1\n"
-    "    bne .L08014A72\n"
-    "    cmp r4, #0\n"
-    "    beq .L08014A6E\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r2, r6, r7}\n"
-    "    stm r0!, {r2, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014A6E:\n"
-    "    adds r4, #0x10\n"
-    "    b .L08014A94\n"
-    ".L08014A72:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .L08014A92\n"
-    ".L08014A7A:\n"
-    "    cmp r2, #0\n"
-    "    beq .L08014A8A\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".L08014A8A:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .L08014A7A\n"
-    ".L08014A92:\n"
-    "    adds r4, r2, #0\n"
-    ".L08014A94:\n"
-    "    ldr r2, [r5, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .L08014AA4\n"
-    ".L08014A9E:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .L08014A9E\n"
-    ".L08014AA4:\n"
-    "    cmp r0, #0\n"
-    "    beq .L08014AAC\n"
-    "    bl free\n"
-    ".L08014AAC:\n"
-    "    ldr r0, [sp, #0x50]\n"
-    "    add r0, r8\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    str r1, [r5]\n"
-    "    str r4, [r5, #4]\n"
-    "    str r0, [r5, #0xc]\n"
-    ".L08014AB8:\n"
-    "    mov r1, sp\n"
-    "    ldr r2, .L08014AF0 @ =0x00003E41\n"
-    "    adds r0, r2, #0\n"
-    "    strh r0, [r1]\n"
-    "    ldr r3, [sp, #0x44]\n"
-    "    strh r0, [r3]\n"
-    "    movs r2, #0\n"
-    "    movs r0, #0x10\n"
-    "    ldr r4, [sp, #0x30]\n"
-    "    strb r0, [r4]\n"
-    "    ldr r0, .L08014AF4 @ =0x00001010\n"
-    "    strh r0, [r1]\n"
-    "    ldr r6, [sp, #0x48]\n"
-    "    strh r0, [r6]\n"
-    "    ldr r7, [sp, #0x34]\n"
-    "    strb r2, [r7]\n"
-    "    movs r0, #0x1a\n"
-    "    ldr r1, [sp, #0x2c]\n"
-    "    str r0, [r1]\n"
-    "    add sp, #0x54\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L08014AF0: .word 0x00003E41\n"
-    ".L08014AF4: .word 0x00001010\n"
-);
+static inline void * AllocateFlashDmaBytes(u32 bytes)
+{
+    void * replacement = malloc(bytes);
+    if (replacement == nullptr)
+        replacement = RetryMemoryAllocation(bytes);
+    return replacement;
+}
+
+static inline DmaTransferDescriptor * AllocateFlashDmaDescriptors(u32 count)
+{
+    return count != 0
+        ? static_cast<DmaTransferDescriptor *>(AllocateFlashDmaBytes(count * sizeof(DmaTransferDescriptor)))
+        : nullptr;
+}
+
+static inline DmaTransferDescriptor * CopyFlashDmaDescriptors(DmaTransferDescriptor * first,
+    DmaTransferDescriptor * last, DmaTransferDescriptor * result)
+{
+    for (; first != last; ++first, ++result) {
+        if (result != nullptr)
+            new (result) DmaTransferDescriptor(*first);
+    }
+    return result;
+}
+
+static inline DmaTransferDescriptor * FillFlashDmaDescriptors(u32 count,
+    DmaTransferDescriptor * first, DmaTransferDescriptor const * value)
+{
+    for (; count != 0; --count, ++first) {
+        if (first != nullptr)
+            new (first) DmaTransferDescriptor(*value);
+    }
+    return first;
+}
+
+static inline void DestroyFlashDmaDescriptors(DmaTransferDescriptor * first,
+    DmaTransferDescriptor * last)
+{
+    for (; first != last; ++first)
+        first->~DmaTransferDescriptor();
+}
+
+static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescriptor * position,
+    u32 count, DmaTransferDescriptor const * value)
+{
+    u32 old_size = queue->last - queue->first;
+    u32 capacity = old_size + std::max(old_size, count);
+    DmaTransferDescriptor * replacement = AllocateFlashDmaDescriptors(capacity);
+    DmaTransferDescriptor * finish = replacement;
+    // Reload the queue start after allocation before copying the old entries.
+    finish = CopyFlashDmaDescriptors(
+        static_cast<HardwareDmaQueue volatile *>(queue)->first, position, finish);
+
+    if (count == 1) {
+        if (finish != nullptr)
+            new (finish) DmaTransferDescriptor(*value);
+        ++finish;
+    } else {
+        finish = FillFlashDmaDescriptors(count, finish, value);
+    }
+    {
+        DmaTransferDescriptor * last = queue->last;
+        DestroyFlashDmaDescriptors(queue->first, last);
+    }
+    if (queue->first != nullptr)
+        free(queue->first);
+    {
+        DmaTransferDescriptor * end = replacement + capacity;
+        queue->first = replacement;
+        queue->last = finish;
+        queue->allocation.end = end;
+    }
+}
+
+// Preserve the transfer pointer across the four-word descriptor copy.
+static inline DmaTransferDescriptor const * BorrowFlashDmaTransfer(DmaTransferDescriptor const * transfer)
+{
+    return transfer;
+}
+
+static inline void QueueFlashDmaFill(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer,
+    u32 value, i32 destination, i32 count)
+{
+    HardwareDmaQueue * current = queue;
+    DmaTransferDescriptor const * source;
+    transfer->SetFill(value, reinterpret_cast<void *>(destination), count);
+    source = BorrowFlashDmaTransfer(transfer);
+    if (queue->last != queue->allocation.end) {
+        if (queue->last != nullptr)
+            new (queue->last) DmaTransferDescriptor(*source);
+        ++queue->last;
+    } else {
+        GrowFlashDmaQueue(current, queue->last, 1, source);
+    }
+}
+
+static inline void QueueFlashDmaTile(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer,
+    u32 value, u32 tile_index, u32 video_memory, i32 count)
+{
+    HardwareDmaQueue * current = queue;
+    DmaTransferDescriptor const * source;
+    transfer->SetFill(value, reinterpret_cast<void *>((tile_index << 5) + video_memory), count);
+    source = BorrowFlashDmaTransfer(transfer);
+    if (queue->last != queue->allocation.end) {
+        if (queue->last != nullptr)
+            new (queue->last) DmaTransferDescriptor(*source);
+        ++queue->last;
+    } else {
+        GrowFlashDmaQueue(current, queue->last, 1, source);
+    }
+}
+
+static inline void SetFlashBackgroundControl(u16 * destination, u16 * shadow, u16 value)
+{
+    *shadow = value;
+    *destination = value;
+}
+
+void GameScene::FlashScreenColor(u32 color)
+{
+    u32 map_entry;
+    u32 character_block = 3;
+    u32 palette_bank = 0;
+    u32 screen_block = 31;
+    u32 tile_index = 488;
+    u32 video_memory = BG_VRAM;
+
+    GameSceneState * current = state;
+    current->screen_flash_active = 1;
+    current->screen_flash_color = color;
+    HardwareDisplayRegisters * registers = &current->display.registers;
+    {
+        u32 flags = registers->control.dispcnt;
+        registers->control.dispcnt = flags | DISPCNT_BG0_ON;
+    }
+    {
+        HardwareDisplayRegisterValue shadow;
+        DmaTransferDescriptor palette;
+        SetFlashBackgroundControl(&current->display.registers.background_control[0], &shadow.value,
+            BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31));
+        // The two offset writes each pass through the halfword scratch slot.
+        static_cast<volatile u16 &>(shadow.value) = 0;
+        registers->background_scroll[0][0] = 0;
+        static_cast<volatile u16 &>(shadow.value) = 0;
+        current->display.registers.background_scroll[0][1] = 0;
+        QueueFlashDmaFill(&current->dma_queue, &palette, current->screen_flash_color,
+            BG_PLTT + sizeof(u16), sizeof(u16));
+    }
+
+    {
+        DmaTransferDescriptor transfer;
+        {
+            // Every pixel uses palette entry 1.
+            u32 tile_pixels = 0x11111111u;
+            QueueFlashDmaTile(&current->dma_queue, &transfer, tile_pixels,
+                (character_block << 9) + tile_index, video_memory, TILE_SIZE_4BPP);
+        }
+        {
+            u16 entry = ((palette_bank << 12) & 0xF000) | tile_index;
+            map_entry = entry;
+        }
+        QueueFlashDmaFill(&current->dma_queue, &transfer, map_entry | (map_entry << 16),
+            (screen_block << 11) + video_memory, 32 * 20 * sizeof(u16));
+
+        // Reuse the DMA temporary's storage after its last queue copy.
+        {
+            u16 * blend = new (static_cast<void *>(&transfer)) u16;
+            *blend = BLDCNT_TGT1_BG0 | (1 << 6)
+                | ((BLDCNT_TGT1_ALL & ~BLDCNT_TGT1_BG0) << 8);
+            current->display.registers.blend_control = *blend;
+            {
+                u32 frame = 0;
+                // Keep the zero in a register before the strength and alpha writes.
+                asm ("" : "+l"(frame));
+                current->screen_flash_strength = 16;
+                {
+                    u32 weight = 16 | (16 << 8);
+                    *blend = weight;
+                    current->display.registers.blend_alpha = weight;
+                }
+                current->screen_flash_frame = frame;
+            }
+        }
+        current->script_state = 0x1A;
+    }
+
+    // This expression is discarded. Keeping it preserves the original
+    // spill slots for the tile offset and the two flash counter addresses.
+    map_entry = (map_entry + 11) * (map_entry - 5) ^ (map_entry + 22) * (map_entry - 10)
+        ^ (map_entry + 33) * (map_entry - 15) ^ (map_entry + 44) * (map_entry - 20)
+        ^ (map_entry + 55) * (map_entry - 25) ^ (map_entry + 66) * (map_entry - 30)
+        ^ (map_entry + 77) * (map_entry - 35);
+}
 
 
 
