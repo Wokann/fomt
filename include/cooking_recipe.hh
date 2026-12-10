@@ -2,9 +2,9 @@
 #define COOKING_RECIPE_HH
 
 #include "prelude.h"
+#ifdef __cplusplus
 #include "item.hh"
-
-struct CookingRecipeRecord;
+#endif
 
 enum CookingUtensilMask
 {
@@ -31,9 +31,25 @@ enum CookingUtensilMask
 #define COOKING_INGREDIENT_ITEM_MASK      0x0FFF
 #define COOKING_INGREDIENT_OR_NEXT        0x8000
 
+// Saved at GameStateSaveImage +0x2214. The low twelve bits select utensils;
+// bit twelve records that this recipe has been learned. The remaining three
+// bits are unknown and must survive construction, copying and updates.
+typedef struct CookingRecipeRecord
+{
+#ifdef __cplusplus
+    CookingRecipeRecord();
+#endif
+
+    u16 recipe_id; // One-based food/article result ID, not a MaryItemFoodId.
+    u16 ingredients[8];
+    u32 utensil_mask : 12;
+    u32 learned : 1;
+    u32 unk_13_5 : 3;
+} CookingRecipeRecord;
+
 // The native evaluation result is copied as twenty bytes. It is not a saved
 // CookingRecipeRecord: only its first eight bytes have identified fields.
-struct CookingRecipeEvaluation
+typedef struct CookingRecipeEvaluation
 {
     u16 recipe_id; // One-based food result; zero means no matching recipe.
     i16 stamina_bonus;
@@ -41,6 +57,7 @@ struct CookingRecipeEvaluation
     u16 utensil_mask;
     u8 unk_08[12];
 
+#ifdef __cplusplus
     Food ToFood() const
     {
         if (recipe_id != 0) {
@@ -50,31 +67,20 @@ struct CookingRecipeEvaluation
         }
         return Food(ITEM_FOOD_BREAD);
     }
-};
-
-
-// The evaluator's implementation remains native; this is its actual return ABI.
-extern "C" CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const & recipe);
-
-extern "C" {
-
-struct CookingRecipeInventoryMaskEntry
-{
-    u16 required_mask;
-    u16 selected_value;
-};
+#endif
+} CookingRecipeEvaluation;
 
 // Optional ingredients compare the key directly with the selected item code.
 // Optional utensils use a bit mask. Both lists end with a zero key.
-struct ALIGN(4) CookingRecipeBonusEntry
+typedef struct ALIGN(4) CookingRecipeBonusEntry
 {
     u16 key;
     i8 stamina_bonus;
     i8 fatigue_bonus;
-};
+} CookingRecipeBonusEntry;
 
 // A zero recipe_id terminates the table.
-struct CookingRecipeDefinition
+typedef struct CookingRecipeDefinition
 {
     u16 recipe_id;
     u16 base_stamina;
@@ -83,13 +89,17 @@ struct CookingRecipeDefinition
     u16 const * required_ingredients; // Zero-terminated list of item or grade-group keys.
     CookingRecipeBonusEntry const * optional_ingredients;
     CookingRecipeBonusEntry const * optional_utensils;
-};
+} CookingRecipeDefinition;
 
-// This is the physically contiguous recipe-list payload immediately after
-// gCookingRecipeDefinitions. Members are in ROM order. A name identifies
-// the first definition field that reaches the list; later definitions may
-// intentionally reuse that member.
-struct ALIGN(4) CookingRecipeDefinitionPayload
+typedef struct CookingRecipeInventoryMaskEntry
+{
+    u16 required_mask;
+    u16 selected_value;
+} CookingRecipeInventoryMaskEntry;
+
+// Ingredient and utensil lists follow gCookingRecipeDefinitions in ROM.
+// Multiple recipes may reference the same list.
+typedef struct ALIGN(4) CookingRecipeDefinitionPayload
 {
     u16 recipe_000_required_ingredients[3];
     u16 recipe_001_required_ingredients[3];
@@ -358,11 +368,20 @@ struct ALIGN(4) CookingRecipeDefinitionPayload
     u16 recipe_114_required_ingredients[6];
     u16 recipe_115_required_ingredients[7];
     u16 recipe_116_required_ingredients[8];
-};
+} CookingRecipeDefinitionPayload;
+
+EXTERN_C
+
 extern CookingRecipeInventoryMaskEntry const gCookingRecipeInventoryMaskEntries[9];
 extern CookingRecipeDefinition const gCookingRecipeDefinitions[];
 extern CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload;
 
-}
+#ifdef __cplusplus
+CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const & recipe);
+#else
+CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe);
+#endif
+
+EXTERN_C_END
 
 #endif // COOKING_RECIPE_HH

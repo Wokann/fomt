@@ -3,20 +3,6 @@
 
 #include "cooking_recipe.hh"
 
-// Saved at GameStateSaveImage +0x2214. The low twelve bits select utensils;
-// bit twelve records that this recipe has been learned. The remaining three
-// bits are unknown and must survive construction, copying and updates.
-struct CookingRecipeRecord
-{
-    CookingRecipeRecord();
-
-    u16 recipe_id; // One-based food/article result ID, not a MaryItemFoodId.
-    u16 ingredients[8];
-    u32 utensil_mask : 12;
-    u32 learned : 1;
-    u32 unk_13_5 : 3;
-};
-
 // The original constructor keeps one record per consecutive run of equal
 // definition IDs. It assumes the list fits 128 records; it does not globally
 // deduplicate IDs or perform a capacity check. Padding at +0xA07 is untouched.

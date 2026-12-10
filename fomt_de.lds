@@ -196,7 +196,7 @@ SECTIONS
         src/gamecube_link_save.o(.text);
         src/world_sprite_buffer.o(.text);
         src/scene_cooking.o(.text);
-        src/cooking_recipe.o(.text);
+        src/cooking_recipe_evaluation.o(.text);
         src/cooking_recipe_inventory.o(.text);
         src/money_account.o(.text);
         src/actor.o(.text);
