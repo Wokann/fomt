@@ -55,6 +55,8 @@ struct Rucksack
         T push_front(T value);
 
     private:
+        friend struct Rucksack;
+        inline void ResizeForUpgrade(u32 desired, T const & value);
         static inline void ConstructRange(const_iterator first, const_iterator last, iterator destination);
 
         u32 m_size;
