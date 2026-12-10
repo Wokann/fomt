@@ -1,4 +1,5 @@
 #include "calendar.hh"
+#include "hardware_blend.hh"
 #include "map_terrain.hh"
 #include "world_map.hh"
 #include "map_patch_flags.hh"
@@ -447,91 +448,35 @@ void GameSceneWorldMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "thumb_func_start BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi\n"
-    "BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #8\n"
-    "mov sl, r0\n"
-    "mov sb, r1\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "movs r0, #0x1f\n"
-    "ands r1, r0\n"
-    "mov sb, r1\n"
-    "mov r0, sl\n"
-    "ldr r0, [r0, #0x20]\n"
-    "mov r8, r0\n"
-    "mov r1, sl\n"
-    "ldr r7, [r1, #0x1c]\n"
-    "ldr r6, [r1, #0x24]\n"
-    "movs r0, #0x1f\n"
-    "ands r2, r0\n"
-    "lsls r2, r2, #5\n"
-    "str r2, [sp, #4]\n"
-    ".Lgame_map_time_palette_after_002e:\n"
-    "movs r0, #0x20\n"
-    "rsbs r0, r0, #0\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r5, #0\n"
-    "ands r0, r1\n"
-    "mov r1, sb\n"
-    "orrs r0, r1\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "ldr r1, .Lgame_map_time_palette_after_0094\n"
-    "ands r5, r1\n"
-    "orrs r5, r0\n"
-    "ldr r0, .Lgame_map_time_palette_after_0098\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r5, #0\n"
-    "ands r0, r1\n"
-    "ldr r1, [sp, #4]\n"
-    "orrs r0, r1\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "ldr r1, .Lgame_map_time_palette_after_009c\n"
-    "ands r5, r1\n"
-    "orrs r5, r0\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r7, #0\n"
-    "mov r2, r8\n"
-    "adds r3, r5, #0\n"
-    "ldr r4, .Lgame_map_time_palette_after_00a0\n"
-    "bl _call_via_r4\n"
-    "movs r0, #0x20\n"
-    "add r8, r0\n"
-    "adds r7, #0x20\n"
-    "adds r6, #0x20\n"
-    "ldr r1, [sp]\n"
-    "adds r1, #1\n"
-    "str r1, [sp]\n"
-    "cmp r1, #0xe\n"
-    "bls .Lgame_map_time_palette_after_002e\n"
-    "mov r1, sl\n"
-    "adds r1, #0x2a\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "add sp, #8\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lgame_map_time_palette_after_0094: .word 0xFFFFFF00\n"
-    ".Lgame_map_time_palette_after_0098: .word 0xFFFFFC1F\n"
-    ".Lgame_map_time_palette_after_009c: .word 0xFFFF0000\n"
-    ".Lgame_map_time_palette_after_00a0: .word BlendRgb5PaletteBank\n"
-);
+void GameSceneWorldMap::BlendTimeOfDayPalettes(u32 first_weight, u32 second_weight)
+{
+    u32 bank = 0;
+    u32 first_bits = first_weight & 31;
+    IndexedResourcePaletteBank const * second = time_palette_buffers[1];
+    IndexedResourcePaletteBank const * first = time_palette_buffers[0];
+    IndexedResourcePaletteBank * destination = time_palette_buffers[2];
+    i32 second_bits = static_cast<u8>(static_cast<i32>(second_weight) & 31) << 5;
+
+    // The native call leaves the upper 22 bits unspecified. Keep the
+    // register's existing bits and write both weights before each call.
+    register u32 incoming asm("r5");
+    __asm__ volatile ("" : "=l"(incoming));
+    Rgb5BlendWeights weights;
+    reinterpret_cast<u32 &>(weights) = incoming;
+    for (; bank < TIME_PALETTE_BANK_COUNT; ++bank) {
+        u8 & low_byte = reinterpret_cast<u8 &>(weights);
+        u32 narrow = (static_cast<i8>(low_byte) & ~31) | first_bits;
+        low_byte = narrow;
+        u16 & low_halfword = reinterpret_cast<u16 &>(weights);
+        narrow = (static_cast<i16>(low_halfword) & ~0x3e0) | second_bits;
+        low_halfword = narrow;
+        BlendRgb5PaletteBank(destination->colors, first->colors, second->colors, weights);
+        ++second;
+        ++first;
+        ++destination;
+    }
+    time_palette_changed = true;
+}
 
 void GameSceneWorldMap::LoadTiles(HardwareDmaQueue &)
 {
