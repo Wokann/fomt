@@ -3709,191 +3709,86 @@ FarmMapScreenScene::~FarmMapScreenScene()
     delete core;
 }
 
-asm_unified(
-    ".text\n"
-    "\t.global Run__18FarmMapScreenScene\n"
-    "\t.thumb_func\n"
-    "Run__18FarmMapScreenScene:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x18\n"
-    "\tmov sl, r0\n"
-    "\tstr r0, [sp, #0x14]\n"
-    "\tldr r6, [r1, #4]\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "\tadd r2, sp, #4\n"
-    "\tmovs r3, #0xf2\n"
-    "\tlsls r3, r3, #5\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0]\n"
-    "\tldr r3, .Ljp_080706B4\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0, #0xe]\n"
-    "\tldr r3, .Ljp_080706B8\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0, #0xc]\n"
-    "\tldr r3, .Ljp_080706BC\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r2]\n"
-    "\tstrh r1, [r0, #0xa]\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl LoadGraphics__17FarmMapScreenCore\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl FadeIn__17FarmMapScreenCore\n"
-    "\tadd r0, sp, #0xc\n"
-    "\tmov sb, r0\n"
-    "\tb .Ljp_08070776\n"
-    "\t.align 2, 0\n"
-    ".Ljp_080706B4: .word 0x0000DC40\n"
-    ".Ljp_080706B8: .word 0x0000D840\n"
-    ".Ljp_080706BC: .word 0x0000D440\n"
-    ".Ljp_080706C0:\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl GetHardwareHeldKeys\n"
-    "\tadds r3, r0, #0\n"
-    "\tstr r3, [sp, #8]\n"
-    "\tmovs r2, #0\n"
-    "\tmovs r7, #0\n"
-    "\tmovs r4, #0\n"
-    "\tlsls r1, r3, #0x18\n"
-    "\tlsls r0, r3, #0x19\n"
-    "\tlsrs r1, r1, #0x1f\n"
-    "\tlsrs r0, r0, #0x1f\n"
-    "\tcmp r1, r0\n"
-    "\tbeq .Ljp_080706E6\n"
-    "\tlsls r1, r3, #0x1a\n"
-    "\tlsls r0, r3, #0x1b\n"
-    "\tlsrs r4, r1, #0x1f\n"
-    "\tlsrs r0, r0, #0x1f\n"
-    "\teors r4, r0\n"
-    ".Ljp_080706E6:\n"
-    "\tmovs r5, #0x80\n"
-    "\tlsls r5, r5, #3\n"
-    "\tcmp r4, #0\n"
-    "\tbeq .Ljp_080706F2\n"
-    "\tmovs r5, #0xb5\n"
-    "\tlsls r5, r5, #2\n"
-    ".Ljp_080706F2:\n"
-    "\tadd r1, sp, #8\n"
-    "\tldrb r3, [r1, #1]\n"
-    "\tmovs r0, #1\n"
-    "\tands r0, r3\n"
-    "\tmov r8, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08070702\n"
-    "\tlsls r5, r5, #1\n"
-    ".Ljp_08070702:\n"
-    "\tmovs r0, #2\n"
-    "\tands r0, r3\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08070710\n"
-    "\tlsrs r0, r5, #0x1f\n"
-    "\tadds r0, r5, r0\n"
-    "\tasrs r5, r0, #1\n"
-    ".Ljp_08070710:\n"
-    "\tldrb r1, [r1]\n"
-    "\tmovs r0, #0x80\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_0807071C\n"
-    "\tadds r7, r5, #0\n"
-    ".Ljp_0807071C:\n"
-    "\tmovs r0, #0x40\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08070726\n"
-    "\tsubs r7, r7, r5\n"
-    ".Ljp_08070726:\n"
-    "\tmovs r0, #0x20\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08070730\n"
-    "\trsbs r2, r5, #0\n"
-    ".Ljp_08070730:\n"
-    "\tmovs r0, #0x10\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_0807073A\n"
-    "\tadds r2, r2, r5\n"
-    ".Ljp_0807073A:\n"
-    "\tadds r0, r6, #0\n"
-    "\tadds r1, r2, #0\n"
-    "\tadds r2, r7, #0\n"
-    "\tbl ScrollAndDrawArrows__17FarmMapScreenCoreii\n"
-    "\tadds r0, r6, #0\n"
-    "\tadds r0, #0xd0\n"
-    "\tldr r4, [r0]\n"
-    "\tldr r5, [r0, #4]\n"
-    "\tcmp r4, r5\n"
-    "\tbeq .Ljp_0807075E\n"
-    ".Ljp_08070750:\n"
-    "\tadds r0, r4, #0\n"
-    "\tadds r0, #8\n"
-    "\tbl UpdateIndexedResourceHandle\n"
-    "\tadds r4, #0x1c\n"
-    "\tcmp r4, r5\n"
-    "\tbne .Ljp_08070750\n"
-    ".Ljp_0807075E:\n"
-    "\tmov r3, r8\n"
-    "\tldrb r1, [r3]\n"
-    "\tmovs r0, #1\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbne .Ljp_08070770\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl RenderMarkers__17FarmMapScreenCore\n"
-    ".Ljp_08070770:\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl UpdateHardwareFrame\n"
-    ".Ljp_08070776:\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl UpdateHardwareInput\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl GetHardwarePressedKeys\n"
-    "\tmovs r1, #2\n"
-    "\tands r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_080706C0\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl FadeOut__17FarmMapScreenCore\n"
-    "\tldr r0, [r6, #0xc]\n"
-    "\tmovs r2, #0\n"
-    "\tstr r2, [r6, #0xc]\n"
-    "\tstr r0, [sp]\n"
-    "\tmov r1, sp\n"
-    "\tstr r1, [sp, #0xc]\n"
-    "\tmov r3, sb\n"
-    "\tstr r0, [r3, #4]\n"
-    "\tldr r1, [sp, #0xc]\n"
-    "\tstr r2, [r1]\n"
-    "\tldr r1, [sp, #0x14]\n"
-    "\tstr r0, [r1]\n"
-    "\tldr r1, [sp]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_080707BA\n"
-    "\tldr r0, [r1]\n"
-    "\tldr r2, [r0, #8]\n"
-    "\tadds r0, r1, #0\n"
-    "\tmovs r1, #3\n"
-    "\tbl _call_via_r2\n"
-    ".Ljp_080707BA:\n"
-    "\tmov r0, sl\n"
-    "\tadd sp, #0x18\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-);
+static inline SceneTransitionOwner RunFarmMapSession(FarmMapScreenCore * map)
+{
+    HardwareDisplayState * display = GetHardwareDisplayState(&map->state);
+    HardwareDisplayRegisterValue display_value;
+    u16 & staged = display_value.value;
+    u16 const dispcnt = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
+        | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
+    staged = dispcnt;
+    asm ("" : : "m"(staged));
+    register u16 value asm("r1") = dispcnt;
+    // Keep the original order of the halfword writes.
+    asm volatile ("strh %1, [%0]"
+        :
+        : "l"(&display->registers.control.dispcnt), "l"(value)
+        : "memory");
+    staged = BGCNT_SIZE(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC;
+    asm ("" : : "m"(staged));
+    display->registers.background_control[3] = staged;
+    staged = BGCNT_SIZE(3) | BGCNT_SCREENBASE(24) | BGCNT_MOSAIC;
+    asm ("" : : "m"(staged));
+    display->registers.background_control[2] = staged;
+    staged = BGCNT_SIZE(3) | BGCNT_SCREENBASE(20) | BGCNT_MOSAIC;
+    asm ("" : : "m"(staged));
+    display->registers.background_control[1] = staged;
+    map->LoadGraphics();
+    map->FadeIn();
+
+    while (true) {
+        UpdateHardwareInput(&map->state);
+        if (static_cast<u8>(GetHardwarePressedKeys(&map->state)) & B_BUTTON)
+            break;
+
+        HardwareKeySnapshot held;
+        u32 bits = GetHardwareHeldKeys(&map->state);
+        held.value = bits;
+        i32 dx = 0;
+        i32 dy = 0;
+        u32 diagonal = 0;
+        u32 down = bits << 24;
+        u32 up = bits << 25;
+        if ((down >> 31) != (up >> 31)) {
+            u32 left = bits << 26;
+            u32 right = bits << 27;
+            diagonal = (left >> 31) ^ (right >> 31);
+        }
+        i32 speed = diagonal ? 724 : 1024;
+        u8 const * buttons = held.bytes;
+        u8 const & shoulder = buttons[1];
+        if (shoulder & (R_BUTTON >> 8))
+            speed *= 2;
+        if (shoulder & (L_BUTTON >> 8))
+            speed /= 2;
+        if (buttons[0] & DPAD_DOWN)
+            dy = speed;
+        if (buttons[0] & DPAD_UP)
+            dy -= speed;
+        if (buttons[0] & DPAD_LEFT)
+            dx = -speed;
+        if (buttons[0] & DPAD_RIGHT)
+            dx += speed;
+        map->ScrollAndDrawArrows(dx, dy);
+
+        FarmMapScreenMarkers const & markers = map->markers;
+        FarmMapScreenMarker * first = markers.first;
+        FarmMapScreenMarker * last = markers.last;
+        for (; first != last; ++first)
+            UpdateIndexedResourceHandle(&first->resource);
+        if (!held.buttons.a)
+            map->RenderMarkers();
+        UpdateHardwareFrame(map);
+    }
+
+    map->FadeOut();
+    return map->continuation;
+}
+
+SceneTransitionOwner FarmMapScreenScene::Run()
+{
+    return RunFarmMapSession(core);
+}
 
 FarmMapScreenIndoorMarkerOrigin const gFarmMapScreenIndoorMarkerOrigins[] = {
     { 0x0078, 0x0010 },
