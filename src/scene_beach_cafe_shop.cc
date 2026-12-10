@@ -1,14 +1,14 @@
+#include <new>
+#include "hardware_blend.hh"
+#include "font_decimal.hh"
+#include "game_state.hh"
+#include "game_menu_panels.hh"
 #include "money_account.hh"
 #include "prelude.h"
 #include "scene_beach_cafe_shop.hh"
 #include "shop_ui.hh"
+#include "thumb_register_scope.h"
 #include "item.hh"
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
 
 BeachCafeShopSceneCore::BeachCafeShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image), phase(0), has_ordered(false), order()
@@ -40,674 +40,304 @@ void BeachCafeShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__22BeachCafeShopSceneCore\n"
-    "Run__22BeachCafeShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xf8\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_0038\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_0032\n"
-    "movs r0, #0\n"
-    "str r0, [r2]\n"
-    ".Lbeach_cafe_4_0032:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lbeach_cafe_4_0038:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_0058\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_0052\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lbeach_cafe_4_0052:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lbeach_cafe_4_0058:\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r7, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_0078\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_0072\n"
-    "movs r0, #2\n"
-    "str r0, [r2]\n"
-    ".Lbeach_cafe_4_0072:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lbeach_cafe_4_0078:\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r7, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_0098\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_0092\n"
-    "movs r0, #3\n"
-    "str r0, [r2]\n"
-    ".Lbeach_cafe_4_0092:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lbeach_cafe_4_0098:\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r1, r7, r5\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_00b8\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_00b2\n"
-    "movs r0, #4\n"
-    "str r0, [r2]\n"
-    ".Lbeach_cafe_4_00b2:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lbeach_cafe_4_00b8:\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r6, #4\n"
-    "str r6, [sp, #0xe0]\n"
-    "add r6, sp, #0x34\n"
-    "ldr r1, .Lbeach_cafe_4_017c\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x64\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x68\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x7c\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x98\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x9c\n"
-    "str r4, [r3]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0xa4\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0xac\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0xb4\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "add r6, sp, #0xbc\n"
-    "cmp sb, r0\n"
-    "blo .Lbeach_cafe_4_0128\n"
-    "b .Lbeach_cafe_4_0234\n"
-    ".Lbeach_cafe_4_0128:\n"
-    "add r5, sp, #0x18\n"
-    "mov r8, r5\n"
-    "adds r0, r4, #0\n"
-    "adds r0, r7, r0\n"
-    "str r0, [sp, #0xe4]\n"
-    "mov sl, r8\n"
-    "movs r1, #0xaa\n"
-    "lsls r1, r1, #2\n"
-    "adds r5, r7, r1\n"
-    "subs r2, #0x3c\n"
-    "str r2, [sp, #0xe8]\n"
-    ".Lbeach_cafe_4_013e:\n"
-    "add r1, sp, #8\n"
-    "ldr r3, [sp, #0xe0]\n"
-    "lsls r0, r3, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r1, [r5]\n"
-    "lsls r0, r1, #3\n"
-    "subs r0, r0, r1\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Lbeach_cafe_4_0180\n"
-    "mov r1, r8\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "mov r4, r8\n"
-    "ldr r0, [r4, #0xc]\n"
-    "cmp r0, #0\n"
-    "bne .Lbeach_cafe_4_0184\n"
-    "ldr r1, [sp, #0x18]\n"
-    "adds r0, r6, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r6, #0\n"
-    "bl GetIconId__C4Food\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "b .Lbeach_cafe_4_0186\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_017c: .word gCommonIndexedResourceArchive\n"
-    ".Lbeach_cafe_4_0180: .word gBeachCafeShopMenu\n"
-    ".Lbeach_cafe_4_0184:\n"
-    "ldr r1, [sp, #0x18]\n"
-    ".Lbeach_cafe_4_0186:\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x68]\n"
-    "ldr r3, [r1]\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "ldrh r2, [r0, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x6c]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xc0\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xc0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x9c\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldr r0, [sp, #0xa4]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0xac]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lbeach_cafe_4_01ea\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lbeach_cafe_4_01e4\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lbeach_cafe_4_01e4:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lbeach_cafe_4_01ea:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "ldr r3, [sp, #0xe0]\n"
-    "lsls r4, r3, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+namespace {
+
+enum BeachCafePhase {
+    BEACH_CAFE_SELECTING,
+    BEACH_CAFE_DIALOGUE,
+    BEACH_CAFE_CHARGE_ORDER,
+    BEACH_CAFE_CLOSING
+};
+
+// Invoke the Food constructor in the shared stack slot.
+void ConstructFood(void *, u32) asm("__4FoodUi");
+
+typedef ShopScreenList<u32, 40> ShopCatalog;
+
+// Keep the index scale and the catalog member offset in one address calculation.
+static inline u32 ReadCatalogEntry(ShopCatalog const * catalog, i32 index)
+{
+    u32 offset = index * sizeof(catalog->entries[0]) + offsetof(ShopCatalog, entries);
+    return *reinterpret_cast<u32 const *>(reinterpret_cast<u8 const *>(catalog) + offset);
+}
+
+}
+
+void BeachCafeShopSceneCore::Run()
+{
+    // Keep a common base for the field and call addresses in this frame.
+    u8 *scene = reinterpret_cast<u8 *>(this);
+    struct CatalogRowWork {
+        ShopScreenRow row;
+        BeachCafeShopMenuEntry menu_entry;
+    } work;
+
+    i32 row_index;
+    u32 catalog_index;
+    BeachCafeShopMenuEntry *selected_entry;
+    ShopCatalog *catalog_entries;
+    u32 *shared_slot;
+    HardwareBlendObject *blend;
+    BeachCafeShopOrder *new_order;
+    void **order_slot;
+    IndexedResourceHandle *icon_handle;
+    i32 closing;
+    i32 *current_phase;
+    u32 can_afford_order;
+    HardwareBlendObject *active_blend;
+
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog.PushBack(0);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog.PushBack(1);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog.PushBack(2);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog.PushBack(3);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog.PushBack(4);
+
+    work.row.x = 16;
+    row_index = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite sprite(&archive);
+    IndexedResourceGroupResult group;
+
+    // The food used to look up each icon and the later blend state share a stack slot.
+    struct BlendStorage {
+        u8 bytes[sizeof(HardwareBlendObject *)];
+    } ALIGN(4) storage;
+
+    catalog_index = 0;
+    {
+        u32 count = (&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog)->count;
+        shared_slot = reinterpret_cast<u32 *>(storage.bytes);
+        if (catalog_index < count)
+        {
+            do
+            {
+                u32 icon;
+                // Keep the row entry address live through the icon lookup.
+                BeachCafeShopMenuEntry *entry;
+                THUMB_REGISTER_SCOPE(1, entry = &work.menu_entry);
+                catalog_entries = &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog;
+                work.row.y = row_index * 8;
+                // Scale the catalog index by the entry size in words before taking its address.
+                *entry = *reinterpret_cast<BeachCafeShopMenuEntry const *>(
+                    reinterpret_cast<u8 const *>(&gBeachCafeShopMenu)
+                    + (ReadCatalogEntry(catalog_entries, catalog_index)
+                       * (sizeof(BeachCafeShopMenuEntry) / sizeof(u32))) * sizeof(u32));
+                selected_entry = &work.menu_entry;
+                if (entry->uses_description_override == 0)
+                {
+                    ConstructFood(shared_slot, work.menu_entry.food_ui_id);
+                    icon = reinterpret_cast<Food const *>(shared_slot)->GetIconId();
+                }
+                else
+                {
+                    icon = work.menu_entry.food_ui_id;
+                }
+
+                // Borrow the handle after choosing the icon so it does not compete with the catalog cursor.
+                icon_handle = &sprite.handle;
+                ResolveIndexedResourceHandle(icon_handle, icon);
+                group = icon_handle->GetGroupData();
+                work.row.tiles = group.tiles.GetData();
+                work.row.palette = group.palettes.GetData();
+                reinterpret_cast<BeachCafeShopSceneCore *>(scene)->rows.PushBack(work.row);
+                {
+                    ScrollBufferRow *rows = reinterpret_cast<BeachCafeShopSceneCore *>(scene)->scroll.value->rows.first;
+                    u16 *destination = &rows[row_index].tiles[25];
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+                    ::DrawDecimalTo2x2Tilemap(selected_entry->price, destination, 160, 0, 32);
+#else
+                    ::DrawDecimalTo1x2Tilemap(selected_entry->price, destination, 160, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "ldr r0, [sp, #0xe0]\n"
-    "adds r0, #2\n"
-    "str r0, [sp, #0xe0]\n"
-    "adds r5, #4\n"
-    "movs r1, #1\n"
-    "add sb, r1\n"
-    "ldr r2, [sp, #0xe4]\n"
-    "ldr r0, [r2]\n"
-    "cmp sb, r0\n"
-    "blo .Lbeach_cafe_4_013e\n"
-    ".Lbeach_cafe_4_0234:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "movs r3, #0xc\n"
-    "ldrsh r1, [r7, r3]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [sp, #0xe0]\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r1, [r7, #0x10]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__22BeachCafeShopSceneCoreUi\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r1, #0x3f\n"
-    "strh r1, [r6]\n"
-    "adds r0, #0x50\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lbeach_cafe_4_02f8\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [r6]\n"
-    "ldr r1, .Lbeach_cafe_4_02fc\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r6]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xec]\n"
-    "str r6, [sp, #0xf0]\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r5, r7, r5\n"
-    "str r5, [sp, #0xf4]\n"
-    "ldr r6, .Lbeach_cafe_4_0300\n"
-    "adds r6, r6, r7\n"
-    "mov sb, r6\n"
-    "add r0, sp, #0x18\n"
-    "mov r8, r0\n"
-    ".Lbeach_cafe_4_02bc:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r1, [sp, #0xf0]\n"
-    "ldr r3, [r1]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lbeach_cafe_4_02d8\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".Lbeach_cafe_4_02d8:\n"
-    "ldr r2, [sp, #0xec]\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_02e0\n"
-    "b .Lbeach_cafe_4_0534\n"
-    ".Lbeach_cafe_4_02e0:\n"
-    "ldr r5, .Lbeach_cafe_4_0304\n"
-    "adds r4, r7, r5\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #1\n"
-    "bne .Lbeach_cafe_4_02ec\n"
-    "b .Lbeach_cafe_4_045c\n"
-    ".Lbeach_cafe_4_02ec:\n"
-    "cmp r0, #1\n"
-    "bgt .Lbeach_cafe_4_0308\n"
-    "cmp r0, #0\n"
-    "beq .Lbeach_cafe_4_0316\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_02f8: .word __vt_19HardwareBlendObject\n"
-    ".Lbeach_cafe_4_02fc: .word 0x889\n"
-    ".Lbeach_cafe_4_0300: .word 0x6ac\n"
-    ".Lbeach_cafe_4_0304: .word 0x6a4\n"
-    ".Lbeach_cafe_4_0308:\n"
-    "cmp r0, #2\n"
-    "bne .Lbeach_cafe_4_030e\n"
-    "b .Lbeach_cafe_4_048e\n"
-    ".Lbeach_cafe_4_030e:\n"
-    "cmp r0, #3\n"
-    "bne .Lbeach_cafe_4_0314\n"
-    "b .Lbeach_cafe_4_04f8\n"
-    ".Lbeach_cafe_4_0314:\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".Lbeach_cafe_4_0316:\n"
-    "ldr r0, [r7, #0x14]\n"
-    "ldr r1, [r7, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Lbeach_cafe_4_0324\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__22BeachCafeShopSceneCoreUi\n"
-    ".Lbeach_cafe_4_0324:\n"
-    "ldr r6, .Lbeach_cafe_4_03a8\n"
-    "adds r0, r7, r6\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lbeach_cafe_4_0420\n"
-    "add r3, sp, #0x18\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "ldr r1, [sp, #0xf4]\n"
-    "adds r0, r1, r0\n"
-    "ldr r1, [r0]\n"
-    "lsls r0, r1, #3\n"
-    "subs r0, r0, r1\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Lbeach_cafe_4_03ac\n"
-    "adds r1, r3, #0\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lbeach_cafe_4_03b0\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0\n"
-    "ldr r0, [r3, #4]\n"
-    "mov sl, r3\n"
-    "cmp r1, r0\n"
-    "blo .Lbeach_cafe_4_0368\n"
-    "movs r2, #1\n"
-    ".Lbeach_cafe_4_0368:\n"
-    "cmp r2, #0\n"
-    "beq .Lbeach_cafe_4_0400\n"
-    "movs r0, #2\n"
-    "str r0, [r4]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "ldr r2, .Lbeach_cafe_4_03b4\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "cmp r5, r0\n"
-    "beq .Lbeach_cafe_4_0386\n"
-    "bl __builtin_delete\n"
-    ".Lbeach_cafe_4_0386:\n"
-    "str r5, [r4]\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3, #0xc]\n"
-    "cmp r0, #0\n"
-    "bne .Lbeach_cafe_4_03b8\n"
-    "add r4, sp, #0xc0\n"
-    "ldr r1, [sp, #0x18]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C4Food\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "b .Lbeach_cafe_4_03ba\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_03a8: .word 0x6a1\n"
-    ".Lbeach_cafe_4_03ac: .word gBeachCafeShopMenu\n"
-    ".Lbeach_cafe_4_03b0: .word 0x1aa8\n"
-    ".Lbeach_cafe_4_03b4: .word 0x6ac\n"
-    ".Lbeach_cafe_4_03b8:\n"
-    "ldr r0, [sp, #0x18]\n"
-    ".Lbeach_cafe_4_03ba:\n"
-    "str r0, [r5]\n"
-    "mov r4, sb\n"
-    "ldr r1, [r4]\n"
-    "mov r5, sl\n"
-    "ldr r0, [r5, #0x18]\n"
-    "str r0, [r1, #4]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r6, .Lbeach_cafe_4_03f8\n"
-    "adds r0, r0, r6\n"
-    "ldrh r1, [r1]\n"
-    "bl SetHeldActorGraphicIndex\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r4, .Lbeach_cafe_4_03fc\n"
-    "adds r0, r0, r4\n"
-    "ldr r1, [r5, #0x10]\n"
-    "bl AdjustFarmerStamina\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r4\n"
-    "ldr r1, [r5, #0x14]\n"
-    "bl AdjustFarmerFatigue\n"
-    "mov r0, sb\n"
-    "ldr r1, [r0]\n"
-    "ldr r0, [r5, #0x10]\n"
-    "str r0, [r1, #8]\n"
-    "ldr r0, [r5, #0x14]\n"
-    "str r0, [r1, #0xc]\n"
-    "b .Lbeach_cafe_4_0446\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_03f8: .word 0x1c2c\n"
-    ".Lbeach_cafe_4_03fc: .word 0x1bd8\n"
-    ".Lbeach_cafe_4_0400:\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lbeach_cafe_4_041c\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x9d\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #1\n"
-    "str r2, [r4]\n"
-    "b .Lbeach_cafe_4_0446\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_041c: .word gText_BeachCafeShop_InsufficientGold\n"
-    ".Lbeach_cafe_4_0420:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lbeach_cafe_4_0446\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lbeach_cafe_4_0458\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x99\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #3\n"
-    "str r0, [r4]\n"
-    ".Lbeach_cafe_4_0446:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "str r0, [r7, #0x14]\n"
-    "ldr r4, [sp, #0xf4]\n"
-    "ldr r1, [r4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopInputState\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_0458: .word gText_BeachCafeShop_NoOrder\n"
-    ".Lbeach_cafe_4_045c:\n"
-    "movs r5, #0xd4\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r7, r5\n"
-    "ldr r1, [r0]\n"
-    "cmp r1, #3\n"
-    "bne .Lbeach_cafe_4_0526\n"
-    "movs r6, #0xd5\n"
-    "lsls r6, r6, #3\n"
-    "adds r0, r7, r6\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lbeach_cafe_4_0478\n"
-    "str r1, [r4]\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".Lbeach_cafe_4_0478:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r2, [sp, #0xec]\n"
-    "str r2, [r4]\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r7, #0x14]\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".Lbeach_cafe_4_048e:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "ldr r3, [sp, #0xf4]\n"
-    "adds r0, r3, r0\n"
-    "ldr r1, [r0]\n"
-    "lsls r0, r1, #3\n"
-    "subs r0, r0, r1\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Lbeach_cafe_4_04ec\n"
-    "mov r1, r8\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldm r0!, {r3, r5, r6}\n"
-    "stm r1!, {r3, r5, r6}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lbeach_cafe_4_04f0\n"
-    "adds r0, r0, r1\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2, #4]\n"
-    "bl SubtractMoneyFromAccount\n"
-    "movs r3, #0xd5\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "movs r5, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl DrawShopMoney\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lbeach_cafe_4_04f4\n"
-    "bl SetShopMessageText\n"
-    "movs r6, #0xd2\n"
-    "lsls r6, r6, #2\n"
-    "adds r0, r7, r6\n"
-    "movs r1, #0x9a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #1\n"
-    "str r0, [r4]\n"
-    "b .Lbeach_cafe_4_0526\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_04ec: .word gBeachCafeShopMenu\n"
-    ".Lbeach_cafe_4_04f0: .word 0x1aa8\n"
-    ".Lbeach_cafe_4_04f4: .word gText_BeachCafeShop_OrderComplete\n"
-    ".Lbeach_cafe_4_04f8:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lbeach_cafe_4_0526\n"
-    "movs r2, #1\n"
-    "str r2, [sp, #0xec]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Lbeach_cafe_4_0530\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0xf0]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lbeach_cafe_4_0526:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "b .Lbeach_cafe_4_02bc\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_0530: .word 0x889\n"
-    ".Lbeach_cafe_4_0534:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "ldr r0, .Lbeach_cafe_4_0554\n"
-    "str r0, [sp, #0x34]\n"
-    "add sp, #0xf8\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lbeach_cafe_4_0554: .word __vt_23IndexedResourceProvider\n"
-);
+                }
+                Fill2DGfxTilemapRect(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->scroll.value->rows[row_index].tiles[26],
+                    32, 2, 2, 0, 32);
+                row_index += 2;
+                ++catalog_index;
+            } while (catalog_index < catalog_entries->count);
+        }
+    }
+
+    SetScrollPosition(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->scroll.value, reinterpret_cast<BeachCafeShopSceneCore *>(scene)->scroll_y);
+    SetScrollBottomLimit(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->scroll.value, (row_index + 8) * 8);
+    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->UpdateDescription(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row);
+    {
+        HardwareDisplayState *display = ::GetHardwareDisplayState(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state);
+        HardwareDisplayRegisterValue *control = new (shared_slot) HardwareDisplayRegisterValue;
+        display->SetBlendControl(*control = BLDCNT_TGT1_ALL);
+    }
+    blend = new HardwareBlendObject(::GetHardwareDisplayState(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state));
+    typedef HardwareBlendObject *BlendPointer;
+    BlendPointer *blend_slot = new (shared_slot) BlendPointer;
+    // Form the pointer slot before assigning the blend object to it.
+    *blend_slot = blend;
+    BeginHardwareBlend(&blend->blend, 0x889, 1, 1);
+    GetHardwareCommandList(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state)->Append(*blend_slot);
+    closing = 0;
+    {
+        u32 dialogue_phase = BEACH_CAFE_DIALOGUE;
+        BlendPointer *active_slot = blend_slot;
+        ShopCatalog *selection_catalog;
+        {
+            selection_catalog = &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->catalog;
+        }
+
+        // agbcp weights register references by loop depth, even for these one-pass loops.
+        // Keep the order pointer in a register without changing the catalog loop's stack layout.
+        THUMB_REGISTER_SCOPE(11, order_slot = &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->order.value);
+
+        for (;;)
+        {
+            ::UpdateHardwareFrame(reinterpret_cast<BeachCafeShopSceneCore *>(scene));
+            UpdateHardwareInput(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state);
+            active_blend = *active_slot;
+            // Test the pending link with the original Thumb sign-bit calculation.
+            if (static_cast<i32>((0u - reinterpret_cast<u32>(active_blend->previous_slot))
+                    | reinterpret_cast<u32>(active_blend->previous_slot)) < 0)
+            {
+                UpdateShopScreenDisplay(reinterpret_cast<BeachCafeShopSceneCore *>(scene));
+                continue;
+            }
+            if (closing)
+            {
+                delete active_blend;
+                return;
+            }
+            {
+                current_phase = &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->phase;
+            }
+
+            switch (*current_phase)
+            {
+            case BEACH_CAFE_SELECTING:
+                if (reinterpret_cast<BeachCafeShopSceneCore *>(scene)->previous_selected_row != reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row)
+                    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->UpdateDescription(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row);
+
+                if (reinterpret_cast<BeachCafeShopSceneCore *>(scene)->confirm_ready)
+                {
+                    // The narrowed index term folds to zero and keeps the menu entry address in the native form.
+                    BeachCafeShopMenuEntry *entry =
+                        reinterpret_cast<BeachCafeShopMenuEntry *>(reinterpret_cast<u8 *>(&work)
+                            + (offsetof(CatalogRowWork, menu_entry)
+                               + (static_cast<u32>(static_cast<u16>(
+                                      reinterpret_cast<u32>(selection_catalog))) >> 16)));
+                    {
+                        u32 index = ReadCatalogEntry(selection_catalog, reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row);
+                        *entry = *reinterpret_cast<BeachCafeShopMenuEntry const *>(
+                            reinterpret_cast<u8 const *>(&gBeachCafeShopMenu)
+                            + (index * (sizeof(BeachCafeShopMenuEntry) / sizeof(u32))) * sizeof(u32));
+                        // Keep the copied menu entry in its stack slot across the balance lookup.
+                        asm ("" : "+m"(*entry));
+                    }
+                    {
+                        u32 balance = reinterpret_cast<BeachCafeShopSceneCore *>(scene)->save->money_account.GetBalance();
+                        can_afford_order = 0;
+                        {
+                            u32 price;
+                            // Keep the price load at the register weight used for the balance check.
+                            THUMB_REGISTER_SCOPE(2, price = entry->price);
+                            selected_entry = entry;
+                            if (balance >= price)
+                                can_afford_order = 1;
+                        }
+                    }
+
+                    if (can_afford_order)
+                    {
+                        *current_phase = BEACH_CAFE_CHARGE_ORDER;
+                        new_order = new BeachCafeShopOrder;
+                        {
+                            void **previous_order = &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->order.value;
+                            if (new_order != *previous_order)
+                                delete static_cast<BeachCafeShopOrder *>(*previous_order);
+                            *previous_order = new_order;
+                        }
+                        if (selected_entry->uses_description_override == 0)
+                        {
+                            Food food(work.menu_entry.food_ui_id);
+                            new_order->icon_id = food.GetIconId();
+                        }
+                        else
+                        {
+                            new_order->icon_id = work.menu_entry.food_ui_id;
+                        }
+
+                        static_cast<BeachCafeShopOrder *>(*order_slot)->unk_04 = selected_entry->unk_18;
+                        SetHeldActorGraphicIndex(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->save->farmer.held_item,
+                            static_cast<u16>(static_cast<BeachCafeShopOrder *>(*order_slot)->icon_id));
+                        AdjustFarmerStamina(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->save->farmer, selected_entry->stamina_change);
+                        AdjustFarmerFatigue(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->save->farmer, selected_entry->fatigue_change);
+                        static_cast<BeachCafeShopOrder *>(*order_slot)->stamina_change = selected_entry->stamina_change;
+                        static_cast<BeachCafeShopOrder *>(*order_slot)->fatigue_change = selected_entry->fatigue_change;
+                    }
+                    else
+                    {
+                        SetShopMessageText(reinterpret_cast<BeachCafeShopSceneCore *>(scene), gText_BeachCafeShop_InsufficientGold);
+                        reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog.ShowPortrait(0x9d);
+                        *current_phase = dialogue_phase;
+                    }
+                }
+                else if (static_cast<u16>(GetHardwarePressedKeys(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state)) & B_BUTTON)
+                {
+                    SetShopMessageText(reinterpret_cast<BeachCafeShopSceneCore *>(scene), gText_BeachCafeShop_NoOrder);
+                    reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog.ShowPortrait(0x99);
+                    *current_phase = BEACH_CAFE_CLOSING;
+                }
+                reinterpret_cast<BeachCafeShopSceneCore *>(scene)->previous_selected_row = reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row;
+                // Keep the catalog count and scene base in their original registers at the input update.
+                THUMB_REGISTER_SCOPE(10, ::UpdateShopInputState(
+                    reinterpret_cast<BeachCafeShopSceneCore *>(scene), selection_catalog->count));
+                break;
+
+            case BEACH_CAFE_DIALOGUE:
+                if (reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog_state == 3)
+                {
+                    if (reinterpret_cast<BeachCafeShopSceneCore *>(scene)->has_ordered)
+                    {
+                        *current_phase = BEACH_CAFE_CLOSING;
+                    }
+                    else
+                    {
+                        HideUiWindowPortrait(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog);
+                        *current_phase = closing;
+                        reinterpret_cast<BeachCafeShopSceneCore *>(scene)->previous_selected_row = -1;
+                    }
+                }
+                break;
+
+            case BEACH_CAFE_CHARGE_ORDER:
+            {
+                BeachCafeShopMenuEntry *entry = &work.menu_entry;
+                // Use the same word-scaled menu lookup when charging the selected order.
+                *entry = *reinterpret_cast<BeachCafeShopMenuEntry const *>(
+                    reinterpret_cast<u8 const *>(&gBeachCafeShopMenu)
+                    + (ReadCatalogEntry(selection_catalog, static_cast<i32>(reinterpret_cast<BeachCafeShopSceneCore *>(scene)->selected_row))
+                       * (sizeof(BeachCafeShopMenuEntry) / sizeof(u32))) * sizeof(u32));
+                // Preserve register allocation at the debit call.
+                THUMB_REGISTER_SCOPE(11, ::SubtractMoneyFromAccount(
+                    &reinterpret_cast<BeachCafeShopSceneCore *>(scene)->save->money_account, entry->price));
+                reinterpret_cast<BeachCafeShopSceneCore *>(scene)->has_ordered = dialogue_phase;
+                ::DrawShopMoney(reinterpret_cast<BeachCafeShopSceneCore *>(scene));
+                SetShopMessageText(reinterpret_cast<BeachCafeShopSceneCore *>(scene), gText_BeachCafeShop_OrderComplete);
+                reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog.ShowPortrait(0x9a);
+                *current_phase = dialogue_phase;
+                break;
+            }
+
+            case BEACH_CAFE_CLOSING:
+                if (reinterpret_cast<BeachCafeShopSceneCore *>(scene)->dialog_state == 3)
+                {
+                    closing = dialogue_phase;
+                    EndHardwareBlend(&active_blend->blend, 0x889, dialogue_phase, 1);
+                    GetHardwareCommandList(&reinterpret_cast<BeachCafeShopSceneCore *>(scene)->state)->Append(*active_slot);
+                }
+                break;
+            }
+            UpdateShopScreenDisplay(reinterpret_cast<BeachCafeShopSceneCore *>(scene));
+        }
+    }
+}
 
 BeachCafeShopScene::BeachCafeShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new BeachCafeShopSceneCore(image)), continuation(next)
