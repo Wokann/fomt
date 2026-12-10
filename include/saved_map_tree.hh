@@ -15,11 +15,15 @@
 struct SavedMapGraphicsSlot {
     SavedMapGraphicsSlot() : tile_index(SAVED_MAP_NO_TILE_INDEX), palette_index(SAVED_MAP_NO_PALETTE_INDEX) {}
 
+    SavedMapGraphicsSlot(u32 tile, u32 palette) : tile_index(tile), palette_index(palette) {}
+
     u16 tile_index;
     u8 palette_index;
 };
 
 struct SavedMapTreeEntry {
+    SavedMapTreeEntry(i32 value, SavedMapGraphicsSlot const & mapped) : key(value), slot(mapped) {}
+    SavedMapTreeEntry(SavedMapTreeEntry const & other) : key(other.key), slot(other.slot) {}
     i32 key;
     SavedMapGraphicsSlot slot;
 };

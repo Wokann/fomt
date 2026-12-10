@@ -8463,123 +8463,79 @@ EC void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_p
 asm_unified(
     ".text\n"
     ".align 2, 0\n"
-    "thumb_func_start GetOrAllocateSavedMapGraphicsSlot\n"
-    "GetOrAllocateSavedMapGraphicsSlot:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0x28\n"
-    "adds r7, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "str r2, [sp, #0x20]\n"
-    "adds r0, r2, #0\n"
-    "cmp r0, #0xd @ FIELD_ITEM_APPLE\n"
-    "bne .Lsaved_map_tree_reset_after_0024\n"
-    "ldr r0, .Lsaved_map_tree_reset_after_0020\n"
-    "movs r1, #" STRINGIFY(FARM_FALL_APPLE_PALETTE_ROW) "\n"
-    "strh r0, [r7]\n"
-    "strb r1, [r7, #2]\n"
-    "b .Lsaved_map_tree_reset_after_00bc\n"
-    ".align 2, 0\n"
-    ".Lsaved_map_tree_reset_after_0020: .word " STRINGIFY(FARM_FALL_APPLE_FIRST_TILE) "\n"
-    ".Lsaved_map_tree_reset_after_0024:\n"
-    "mov r8, sp\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #8\n"
-    "add r2, sp, #0x20\n"
-    "mov ip, r2\n"
-    "ldr r4, [r1, #4]\n"
-    "ldr r2, [r4, #4]\n"
-    "mov sb, r1\n"
-    "cmp r2, #0\n"
-    "beq .Lsaved_map_tree_reset_after_0054\n"
-    "adds r6, r0, #0\n"
-    ".Lsaved_map_tree_reset_after_003a:\n"
-    "movs r3, #0\n"
-    "ldr r0, [r2, #0x10]\n"
-    "cmp r0, r6\n"
-    "bge .Lsaved_map_tree_reset_after_0044\n"
-    "movs r3, #1\n"
-    ".Lsaved_map_tree_reset_after_0044:\n"
-    "cmp r3, #0\n"
-    "bne .Lsaved_map_tree_reset_after_004e\n"
-    "adds r4, r2, #0\n"
-    "ldr r2, [r4, #8]\n"
-    "b .Lsaved_map_tree_reset_after_0050\n"
-    ".Lsaved_map_tree_reset_after_004e:\n"
-    "ldr r2, [r2, #0xc]\n"
-    ".Lsaved_map_tree_reset_after_0050:\n"
-    "cmp r2, #0\n"
-    "bne .Lsaved_map_tree_reset_after_003a\n"
-    ".Lsaved_map_tree_reset_after_0054:\n"
-    "ldr r3, [r1, #4]\n"
-    "cmp r4, r3\n"
-    "beq .Lsaved_map_tree_reset_after_006c\n"
-    "movs r2, #0\n"
-    "mov r0, ip\n"
-    "ldr r1, [r0]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "cmp r1, r0\n"
-    "bge .Lsaved_map_tree_reset_after_0068\n"
-    "movs r2, #1\n"
-    ".Lsaved_map_tree_reset_after_0068:\n"
-    "cmp r2, #0\n"
-    "beq .Lsaved_map_tree_reset_after_006e\n"
-    ".Lsaved_map_tree_reset_after_006c:\n"
-    "adds r4, r3, #0\n"
-    ".Lsaved_map_tree_reset_after_006e:\n"
-    "mov r2, r8\n"
-    "str r4, [r2]\n"
-    "mov r0, sb\n"
-    "ldr r1, [r0, #4]\n"
-    "str r1, [sp, #4]\n"
-    "movs r2, #0\n"
-    "ldr r0, [sp]\n"
-    "cmp r0, r1\n"
-    "bne .Lsaved_map_tree_reset_after_0082\n"
-    "movs r2, #1\n"
-    ".Lsaved_map_tree_reset_after_0082:\n"
-    "cmp r2, #0\n"
-    "beq .Lsaved_map_tree_reset_after_00b6\n"
-    "add r0, sp, #8\n"
-    "add r3, sp, #0x24\n"
-    "ldr r1, [r5]\n"
-    "ldr r2, [r5, #4]\n"
-    "strh r1, [r3]\n"
-    "strb r2, [r3, #2]\n"
-    "ldr r2, [sp, #0x20]\n"
-    "str r2, [sp, #0x18]\n"
-    "ldr r1, [sp, #0x24]\n"
-    "str r1, [sp, #0x1c]\n"
-    "str r2, [sp, #0x10]\n"
-    "str r1, [sp, #0x14]\n"
-    "mov r1, sb\n"
-    "add r2, sp, #0x10\n"
-    "bl InsertSavedMapTreeEntry\n"
-    "ldr r0, [sp, #8]\n"
-    "str r0, [sp]\n"
-    "ldr r0, [r5]\n"
-    "adds r0, #" STRINGIFY(SAVED_MAP_FIELD_ITEM_TILE_COUNT) "\n"
-    "str r0, [r5]\n"
-    "ldr r0, [r5, #4]\n"
-    "adds r0, #1\n"
-    "str r0, [r5, #4]\n"
-    ".Lsaved_map_tree_reset_after_00b6:\n"
-    "ldr r0, [sp]\n"
-    "ldr r0, [r0, #0x14]\n"
-    "str r0, [r7]\n"
-    ".Lsaved_map_tree_reset_after_00bc:\n"
-    "adds r0, r7, #0\n"
-    "add sp, #0x28\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-
 );
+
+// The staged map pair outlives the copy passed to the insertion routine.
+static inline SavedMapTreeEntry const & BorrowSavedMapInsertValue(SavedMapTreeEntry const & entry)
+{
+    return entry;
+}
+static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
+    FieldItemKind const * input, SavedMapTreeState * & cache)
+{
+    SavedMapTreeState * state = &owner->state;
+    FieldItemKind const & kind = *input;
+    SavedMapTreeNode * candidate = static_cast<SavedMapTreeNode *>(state->header);
+    SavedMapTreeNode * current = static_cast<SavedMapTreeNode *>(candidate->parent);
+    // Keep the state live across the lookup and in the original argument register.
+    register SavedMapTreeState * keep asm("r9") = state;
+    asm ("" : "+h"(keep) : "l"(current), "l"(candidate));
+    cache = keep;
+    while (current != nullptr) {
+        bool below = false;
+        if (current->entry.key < kind)
+            below = true;
+        if (!below) {
+            candidate = current;
+            current = static_cast<SavedMapTreeNode *>(candidate->left);
+        } else {
+            current = static_cast<SavedMapTreeNode *>(current->right);
+        }
+    }
+    // lower_bound may land on the sentinel or on the next greater key.
+    register SavedMapTreeNode * header asm("r3") = static_cast<SavedMapTreeNode *>(state->header);
+    asm ("" : "+l"(header));
+    if (candidate == header)
+        candidate = header;
+    else {
+        bool found_higher_key = false;
+        if (kind < candidate->entry.key)
+            found_higher_key = true;
+        if (found_higher_key)
+            candidate = header;
+    }
+    return SavedMapTreeIterator(candidate);
+}
+
+static inline SavedMapTreeInsertResult InsertReadySavedMapEntry(
+    SavedMapTreeState * state, SavedMapTreeEntry const & entry)
+{
+    register SavedMapTreeState * arg asm("r1") = state;
+    asm volatile ("" : "+l"(arg) : : "memory");
+    return InsertSavedMapTreeEntry(arg, &entry);
+}
+
+extern "C" SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, FieldItemKind kind)
+{
+    if (kind == FIELD_ITEM_APPLE)
+        return SavedMapGraphicsSlot(FARM_FALL_APPLE_FIRST_TILE, FARM_FALL_APPLE_PALETTE_ROW);
+
+    SavedMapTreeState * keep;
+    SavedMapTreeIterator found = FindSavedMapSlot(tree, &kind, keep);
+    SavedMapTreeState * state = keep;
+    SavedMapTreeIterator end(static_cast<SavedMapTreeNode *>(state->header));
+    if (found == end) {
+        SavedMapTreeInsertResult result =
+            InsertReadySavedMapEntry(state, SavedMapTreeEntry(BorrowSavedMapInsertValue(
+                SavedMapTreeEntry(kind, SavedMapGraphicsSlot(
+                    tree->next_tile_index, tree->next_palette_index)))));
+        found = result.iterator;
+        tree->next_tile_index += SAVED_MAP_FIELD_ITEM_TILE_COUNT;
+        ++tree->next_palette_index;
+    }
+    return found.node->entry.slot;
+}
+
 
 extern "C" SavedMapTreeNode * GetFirstSavedMapTreeNode(SavedMapTree * tree)
 {
