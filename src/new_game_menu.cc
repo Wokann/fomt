@@ -24,6 +24,7 @@ extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
 #include "new_game_menu.hh"
 #include "time_of_day.hh"
 #include "ui_graphics_sizes.hh"
+#include "ui_text_window_border.hh"
 #include "new_game_data.hh"
 
 #include "hardware_context.hh"
@@ -422,754 +423,361 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
     }
 }
 
-asm_unified(
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    ".text\n"
-    ".thumb\n"
-    "thumb_func_start RunNewGameMenuCore\n"
-    "RunNewGameMenuCore: @ 0x08004570\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x5c\n"
-    "    str r0, [sp, #0x58]\n"
-    "    adds r6, r1, #0\n"
-    "    adds r0, r6, #0\n"
-    "    bl EnableHardwareForcedBlank\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    adds r5, r0, #0\n"
-    "    add r0, sp, #0xc\n"
-    "    movs r2, #((DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON) >> 5)\n"
-    "    lsls r2, r2, #5\n"
-    "    adds r1, r2, #0\n"
-    "    strh r1, [r0]\n"
-    "    movs r4, #0\n"
-    "    strh r1, [r5]\n"
-    "    ldr r0, .L080046A4 @ =gUiSharedPalette\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #(BG_PLTT >> 19)\n"
-    "    lsls r1, r1, #0x13\n"
-    "    ldr r2, .L080046A8 @ =gUiSharedPaletteByteCount\n"
-    "    ldr r2, [r2]\n"
-    "    bl CopyHardwareDma3\n"
-    "    add r1, sp, #0xc\n"
-    "    ldr r2, .L080046AC @ =(BG_PRIO_0 | (3 << BF_BG_GFX_BASE_OFFSET) | BGCNT_MOSAIC | (30 << BF_BG_MAP_BASE_OFFSET) | BG_SIZE_256x256)\n"
-    "    adds r0, r2, #0\n"
-    "    strh r0, [r1]\n"
-    "    strh r0, [r5, #0xe]\n"
-    "    ldr r0, .L080046B0 @ =gUiSharedTiles\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .L080046B4 @ =(VRAM + 3 * BG_CHAR_SIZE)\n"
-    "    ldr r2, .L080046B8 @ =gUiSharedTileByteCount\n"
-    "    ldr r2, [r2]\n"
-    "    bl CopyHardwareDma3\n"
-    "    ldr r0, .L080046BC @ =(VRAM + 30 * BG_SCREEN_SIZE)\n"
-    "    movs r1, #0x14\n"
-    "    str r1, [sp]\n"
-    "    str r4, [sp, #4]\n"
-    "    str r4, [sp, #8]\n"
-    "    movs r1, #0\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0x1e\n"
-    "    bl DrawUiTextWindowBorder\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r2, #((BG_PRIO_0 | BGCNT_MOSAIC | (29 << BF_BG_MAP_BASE_OFFSET) | BG_SIZE_256x256) >> 5)\n"
-    "    lsls r2, r2, #5\n"
-    "    adds r0, r2, #0\n"
-    "    strh r0, [r1]\n"
-    "    strh r0, [r5, #0xc]\n"
-    "    adds r0, r6, #0\n"
-    "    bl RenderNewGameMenuLabelTiles\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x2c\n"
-    "    bl ClearUiStateLowFlags\n"
-    "    adds r0, r4, #0\n"
-    "    bl OpenUiWindowImmediately\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuUi\n"
-    "    ldrh r0, [r5, #8]\n"
-    "    movs r1, #BGCNT_MOSAIC\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r5, #8]\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    add r0, sp, #0x10\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x1c\n"
-    "    movs r2, #0\n"
-    "    bl GetGroupData__C22IndexedResourceArchiveUi\n"
-    "    ldr r4, [sp, #0x18]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x4c\n"
-    "    ldr r1, [r0, #4]\n"
-    "    bl GetObjTileIndex\n"
-    "    adds r1, r0, #0\n"
-    "    lsls r1, r1, #5\n"
-    "    ldr r0, .L080046C0 @ =OBJ_VRAM0\n"
-    "    adds r1, r1, r0\n"
-    "    adds r0, r4, #0\n"
-#if UI_HAND_CURSOR_TILE_BYTES <= 255
-    "    movs r2, #" STRINGIFY(UI_HAND_CURSOR_TILE_BYTES) "\n"
-#else
-    "    ldr r2, .Lmenu_cursor_tile_bytes\n"
-#endif
-    "    bl CopyHardwareDma3\n"
-    "    ldr r4, [sp, #0x20]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x54\n"
-    "    ldr r1, [r0, #4]\n"
-    "    bl GetObjPaletteBank\n"
-    "    adds r1, r0, #0\n"
-    "    lsls r1, r1, #5\n"
-    "    ldr r2, .L080046C4 @ =OBJ_PLTT\n"
-    "    adds r1, r1, r2\n"
-    "    adds r0, r4, #0\n"
-    "    movs r2, #PLTT_SIZE_4BPP\n"
-    "    bl CopyHardwareDma3\n"
-    "    movs r4, #0\n"
-    ".L08004656:\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    adds r4, #1\n"
-    "    cmp r4, #5\n"
-    "    bls .L08004656\n"
-    "    adds r0, r6, #0\n"
-    "    bl RunNewGameMenuOpeningBlend\n"
-    "    movs r0, #0x8c\n"
-    "    adds r0, r0, r6\n"
-    "    mov sl, r0\n"
-    ".L08004674:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareFrame\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateHardwareInput\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuUi\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareRepeatedKeys\n"
-    "    adds r7, r0, #0\n"
-    "    mov r5, sl\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r0, #1\n"
-    "    bne .L08004698\n"
-    "    b .L08004A9E\n"
-    ".L08004698:\n"
-    "    cmp r0, #1\n"
-    "    bgt .L080046C8\n"
-    "    cmp r0, #0\n"
-    "    beq .L080046D6\n"
-    "    b .L08004674\n"
-    "    .align 2, 0\n"
-    ".L080046A4: .word gUiSharedPalette\n"
-    ".L080046A8: .word gUiSharedPaletteByteCount\n"
-    ".L080046AC: .word (BG_PRIO_0 | (3 << BF_BG_GFX_BASE_OFFSET) | BGCNT_MOSAIC | (30 << BF_BG_MAP_BASE_OFFSET) | BG_SIZE_256x256)\n"
-    ".L080046B0: .word gUiSharedTiles\n"
-    ".L080046B4: .word (VRAM + 3 * BG_CHAR_SIZE)\n"
-    ".L080046B8: .word gUiSharedTileByteCount\n"
-    ".L080046BC: .word (VRAM + 30 * BG_SCREEN_SIZE)\n"
-    ".L080046C0: .word OBJ_VRAM0\n"
-    ".L080046C4: .word OBJ_PLTT\n"
-#if UI_HAND_CURSOR_TILE_BYTES > 255
-    ".Lmenu_cursor_tile_bytes: .word " STRINGIFY(UI_HAND_CURSOR_TILE_BYTES) "\n"
-#endif
-    ".L080046C8:\n"
-    "    cmp r0, #2\n"
-    "    bne .L080046CE\n"
-    "    b .L08004AC4\n"
-    ".L080046CE:\n"
-    "    cmp r0, #3\n"
-    "    bne .L080046D4\n"
-    "    b .L08004B1A\n"
-    ".L080046D4:\n"
-    "    b .L08004674\n"
-    ".L080046D6:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x64\n"
-    "    adds r0, r4, #0\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    cmp r0, #0\n"
-    "    bge .L0800474A\n"
-    "    ldr r1, [r6, #0x64]\n"
-    "    ldr r3, [r1]\n"
-    "    ldrh r2, [r4, #0xc]\n"
-    "    lsls r2, r2, #2\n"
-    "    ldr r0, [r6, #0x68]\n"
-    "    adds r0, r0, r2\n"
-    "    ldrh r2, [r0]\n"
-    "    add r0, sp, #0x30\n"
-    "    ldr r3, [r3, #0x10]\n"
-    "    bl _call_via_r3\n"
-    "    add r1, sp, #0x30\n"
-    "    adds r0, r1, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl memcpy\n"
-    "    ldr r1, [sp, #0x30]\n"
-    "    ldrb r0, [r1]\n"
-    "    adds r5, r6, #0\n"
-    "    adds r5, #0x78\n"
-    "    strb r0, [r5]\n"
-    "    ldrh r1, [r1, #2]\n"
-    "    lsls r1, r1, #0x17\n"
-    "    adds r3, r6, #0\n"
-    "    adds r3, #0x7a\n"
-    "    lsrs r1, r1, #0x17\n"
-    "    ldrh r2, [r3]\n"
-    "    ldr r0, .L0800479C @ =0xFFFFFE00\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r3]\n"
-    "    adds r4, #0x1c\n"
-    "    ldr r1, [r4]\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldr r1, [r4]\n"
-    "    ldr r0, [r6, #8]\n"
-    "    adds r2, r6, #0\n"
-    "    adds r2, #0x5c\n"
-    "    cmp r0, #0\n"
-    "    beq .L08004740\n"
-    "    adds r2, r5, #0\n"
-    ".L08004740:\n"
-    "    ldr r3, [r2, #4]\n"
-    "    ldr r2, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SubmitNewGameMenuCursorSprite\n"
-    ".L0800474A:\n"
-    "    movs r1, #2\n"
-    "    mov sb, r1\n"
-    "    adds r0, r7, #0\n"
-    "    ands r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r5, r0, #0x18\n"
-    "    cmp r5, #0\n"
-    "    beq .L080047AE\n"
-    "    ldr r0, [r6, #8]\n"
-    "    cmp r0, #0\n"
-    "    beq .L080047A0\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x80\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r0, #1\n"
-    "    beq .L0800476C\n"
-    "    b .L08004B36\n"
-    ".L0800476C:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xc6\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    movs r0, #0\n"
-    "    str r0, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #1\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    b .L08004674\n"
-    "    .align 2, 0\n"
-    ".L0800479C: .word 0xFFFFFE00\n"
-    ".L080047A0:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xc6\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    add r4, sp, #0x50\n"
-    "    b .L08004AF2\n"
-    ".L080047AE:\n"
-    "    movs r2, #1\n"
-    "    mov r8, r2\n"
-    "    movs r1, #1\n"
-    "    adds r0, r7, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .L080048A0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x80\n"
-    "    ldr r7, [r0]\n"
-    "    cmp r7, #0\n"
-    "    bne .L080047F2\n"
-    "    str r1, [r0]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #1\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xc5\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .L08004674\n"
-    ".L080047F2:\n"
-    "    cmp r7, #1\n"
-    "    beq .L080047F8\n"
-    "    b .L08004674\n"
-    ".L080047F8:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x85\n"
-    "    ldrb r1, [r0]\n"
-    "    subs r0, #1\n"
-    "    ldrb r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .L08004864\n"
-    "    lsls r0, r1, #7\n"
-    "    adds r0, r0, r6\n"
-    "    adds r0, #0x98\n"
-    "    movs r1, #0\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .L08004816\n"
-    "    movs r1, #1\n"
-    ".L08004816:\n"
-    "    cmp r1, r8\n"
-    "    beq .L08004840\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x10\n"
-    "    ldr r1, .L08004834 @ =gText_NewGameSave_LoadPrompt\n"
-    "    ldr r2, .L08004838\n"
-    "    ldr r3, .L0800483C\n"
-    "    str r5, [sp]\n"
-    "    str r5, [sp, #4]\n"
-    "    str r5, [sp, #8]\n"
-    "    bl SetUiWindowPromptChoices\n"
-    "    mov r0, sb\n"
-    "    b .L08004B30\n"
-    "    .align 2, 0\n"
-    ".L08004834: .word gText_NewGameSave_LoadPrompt\n"
+// Pass the hidden return slot before loading the virtual entry, so the
+// subsequent native copy materializes its own stack address.
+static inline void ReadNewGameCursorGroup(IndexedResourceGroupResult * storage,
+    NewGameMenuCore * core, IndexedResourceHandle * selector)
+{
+    IndexedResourceProvider const * provider = core->selector_resource.resource;
+    typedef void (*ReadGroup)(IndexedResourceGroupResult *, IndexedResourceProvider const *, u16);
+    ReadGroup const * vtable = *reinterpret_cast<ReadGroup const * const *>(provider);
+    u16 const group = core->selector_resource.resolved_resource[selector->current_entry_index].group_index;
+
+    register IndexedResourceGroupResult * output asm("r0") = storage;
+    asm volatile ("" : "+l"(output) : "l"(group) : "memory");
+    // The provider ABI places GetGroupData at byte offset 0x10.
+    enum { GET_GROUP_DATA_ENTRY = 4 };
+    vtable[GET_GROUP_DATA_ENTRY](output, provider, group);
+}
+
+// The zero high halfword keeps the input masks live until register allocation.
+static inline u32 MenuKeyHighHalf(u32 value)
+{
+    return static_cast<u32>(static_cast<u16>(value)) >> 16;
+}
+
+SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
+{
+    EnableHardwareForcedBlank(core);
+    u32 choice_mask = 1;
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    display->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    CopyHardwareDma3(gUiSharedPalette, reinterpret_cast<void *>(BG_PLTT), gUiSharedPaletteByteCount);
+    display->SetBackgroundFlags(3,
+        BGCNT_PRIORITY(0) | BGCNT_CHARBASE(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    CopyHardwareDma3(gUiSharedTiles, reinterpret_cast<void *>(BG_CHAR_ADDR(3)), gUiSharedTileByteCount);
+    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(BG_SCREEN_ADDR(30)), 0, 0, 30, 20, 0, 0);
+    display->SetBackgroundFlags(2, BGCNT_PRIORITY(0) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
+
+    RenderNewGameMenuLabelTiles(core);
+    ClearUiStateLowFlags(core->ui_state, 0x2C);
+    OpenUiWindowImmediately(&core->ui_state);
+    UpdateNewGameMenuUi(core);
+    u16 const background0 = display->registers.background_control[0];
+    WriteHardwareDisplayHalfword(display->registers.background_control[0], background0 | BGCNT_MOSAIC);
+    UpdateNewGameMenuStatusText(core);
+
+    IndexedResourceGroupResult group = core->resources.IndexedResourceArchive::GetGroupData(0);
+    CopyHardwareDma3(group.tiles.GetData(),
+        reinterpret_cast<void *>(OBJ_VRAM0 + core->state_entry.GetTileIndex() * TILE_SIZE_4BPP),
+        UI_HAND_CURSOR_TILE_BYTES);
+    CopyHardwareDma3(group.palettes.GetData(),
+        reinterpret_cast<void *>(OBJ_PLTT + core->resource_entry.GetIndex() * PLTT_SIZE_4BPP),
+        PLTT_SIZE_4BPP);
+
+    u32 row;
+    for (row = 0; row <= 5; row++)
+        SubmitNewGameMenuChoiceSprite(core, row, core->option_attributes);
+    RunNewGameMenuOpeningBlend(core);
+
+    NewGameMenuPhase * phase = &core->phase;
 #if defined(REGION_JP)
-    ".L08004838: .word gText_NewGameMenu_Yes_2\n"
-    ".L0800483C: .word gText_NewGameMenu_No_2\n"
+    char const * const yes = gText_NewGameMenu_Yes_2;
+    char const * const no = gText_NewGameMenu_No_2;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".L08004838: .word gText_NewGameMenu_Yes\n"
-    ".L0800483C: .word gText_NewGameMenu_No\n"
+    char const * const yes = gText_NewGameMenu_Yes;
+    char const * const no = gText_NewGameMenu_No;
 #endif
-    ".L08004840:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x10\n"
-    "    ldr r1, .L08004860 @ =gText_NewGameStatus_NoSavedData\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0\n"
-    "    bl SetUiWindowTextAtSpeedWithVariables\n"
-    "    movs r0, #3\n"
-    "    mov r2, sl\n"
-    "    str r0, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xc7\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .L08004674\n"
-    "    .align 2, 0\n"
-    ".L08004860: .word gText_NewGameStatus_NoSavedData\n"
-    ".L08004864:\n"
-    "    lsls r0, r1, #7\n"
-    "    adds r0, r0, r6\n"
-    "    adds r0, #0x98\n"
-    "    movs r1, #0\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .L08004874\n"
-    "    movs r1, #1\n"
-    ".L08004874:\n"
-    "    cmp r1, r8\n"
-    "    bne .L0800487A\n"
-    "    b .L08004ABC\n"
-    ".L0800487A:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x10\n"
-    "    ldr r1, .L08004894 @ =gText_NewGameSave_OverwritePrompt\n"
-    "    ldr r2, .L08004898\n"
-    "    ldr r3, .L0800489C\n"
-    "    str r4, [sp]\n"
-    "    str r4, [sp, #4]\n"
-    "    str r4, [sp, #8]\n"
-    "    bl SetUiWindowPromptChoices\n"
-    "    mov r0, sl\n"
-    "    str r7, [r0]\n"
-    "    b .L08004674\n"
-    "    .align 2, 0\n"
-    ".L08004894: .word gText_NewGameSave_OverwritePrompt\n"
-#if defined(REGION_JP)
-    ".L08004898: .word gText_NewGameMenu_Yes_2\n"
-    ".L0800489C: .word gText_NewGameMenu_No_2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".L08004898: .word gText_NewGameMenu_Yes\n"
-    ".L0800489C: .word gText_NewGameMenu_No\n"
-#endif
-    ".L080048A0:\n"
-    "    adds r0, r7, #0\n"
-    "    lsls r1, r0, #(31 - KEY_INDEX_RIGHT)\n"
-    "    lsls r0, r0, #(31 - KEY_INDEX_LEFT)\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    cmp r1, r0\n"
-    "    bne .L080048B0\n"
-    "    b .L08004A16\n"
-    ".L080048B0:\n"
-    "    adds r2, r6, #0\n"
-    "    adds r2, #0x80\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x84\n"
-    "    ldr r0, [r2]\n"
-    "    adds r1, r1, r0\n"
-    "    ldrb r4, [r1]\n"
-    "    mov r0, r8\n"
-    "    eors r4, r0\n"
-    "    strb r4, [r1]\n"
-    "    ldr r0, [r6, #8]\n"
-    "    adds r5, r2, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .L08004980\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r0, #5\n"
-    "    bls .L080048D4\n"
-    "    b .L08004A08\n"
-    ".L080048D4:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .L080048E0 @ =.L080048E4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".L080048E0: .word .L080048E4\n"
-    ".L080048E4: @ jump table\n"
-    "    .word .L080048FC @ case 0\n"
-    "    .word .L080048FC @ case 1\n"
-    "    .word .L08004904 @ case 2\n"
-    "    .word .L08004924 @ case 3\n"
-    "    .word .L08004940 @ case 4\n"
-    "    .word .L0800495C @ case 5\n"
-    ".L080048FC:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    b .L08004A08\n"
-    ".L08004904:\n"
-    "    ldr r3, [r6, #8]\n"
-    "    rsbs r1, r4, #0\n"
-    "    orrs r1, r4\n"
-    "    ldr r2, .L08004920 @ =0x00002210\n"
-    "    adds r3, r3, r2\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    ldrb r2, [r3]\n"
-    "    movs r0, #2\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r3]\n"
-    "    b .L08004A08\n"
-    "    .align 2, 0\n"
-    ".L08004920: .word 0x00002210\n"
-    ".L08004924:\n"
-    "    ldr r2, [r6, #8]\n"
-    "    movs r3, #1\n"
-    "    cmp r4, #0\n"
-    "    beq .L0800492E\n"
-    "    movs r3, #0\n"
-    ".L0800492E:\n"
-    "    ldr r0, .L0800493C @ =0x00002210\n"
-    "    adds r2, r2, r0\n"
-    "    lsls r3, r3, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #3\n"
-    "    rsbs r0, r0, #0\n"
-    "    b .L08004972\n"
-    "    .align 2, 0\n"
-    ".L0800493C: .word 0x00002210\n"
-    ".L08004940:\n"
-    "    ldr r2, [r6, #8]\n"
-    "    movs r3, #1\n"
-    "    cmp r4, #0\n"
-    "    beq .L0800494A\n"
-    "    movs r3, #0\n"
-    ".L0800494A:\n"
-    "    ldr r1, .L08004958 @ =0x00002210\n"
-    "    adds r2, r2, r1\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #5\n"
-    "    rsbs r0, r0, #0\n"
-    "    b .L08004972\n"
-    "    .align 2, 0\n"
-    ".L08004958: .word 0x00002210\n"
-    ".L0800495C:\n"
-    "    ldr r2, [r6, #8]\n"
-    "    movs r3, #1\n"
-    "    cmp r4, #0\n"
-    "    beq .L08004966\n"
-    "    movs r3, #0\n"
-    ".L08004966:\n"
-    "    ldr r0, .L0800497C @ =0x00002210\n"
-    "    adds r2, r2, r0\n"
-    "    lsls r3, r3, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #9\n"
-    "    rsbs r0, r0, #0\n"
-    ".L08004972:\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    b .L08004A08\n"
-    "    .align 2, 0\n"
-    ".L0800497C: .word 0x00002210\n"
-    ".L08004980:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x85\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r0, r6\n"
-    "    movs r1, #0xcc\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r4, r4, r1\n"
-    "    movs r1, #0\n"
-    "    ldr r0, [r4]\n"
-    "    lsls r0, r0, #0x1f\n"
-    "    cmp r0, #0\n"
-    "    beq .L080049A2\n"
-    "    movs r1, #1\n"
-    ".L080049A2:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x86\n"
-    "    strb r1, [r0]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #2\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldrb r0, [r4]\n"
-    "    lsrs r0, r0, #1\n"
-    "    mov r2, r8\n"
-    "    eors r0, r2\n"
-    "    ands r0, r2\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x87\n"
-    "    strb r0, [r1]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #3\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldrb r0, [r4]\n"
-    "    lsrs r0, r0, #2\n"
-    "    mov r1, r8\n"
-    "    eors r0, r1\n"
-    "    ands r0, r1\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x88\n"
-    "    strb r0, [r1]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #4\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldrb r0, [r4]\n"
-    "    lsrs r0, r0, #3\n"
-    "    mov r2, r8\n"
-    "    eors r0, r2\n"
-    "    ands r0, r2\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x89\n"
-    "    strb r0, [r1]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    movs r1, #5\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    ".L08004A08:\n"
-    "    ldr r1, [r5]\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    b .L08004A92\n"
-    ".L08004A16:\n"
-    "    ldr r0, [r6, #8]\n"
-    "    cmp r0, #0\n"
-    "    bne .L08004A1E\n"
-    "    b .L08004674\n"
-    ".L08004A1E:\n"
-    "    lsls r1, r7, #(31 - KEY_INDEX_DOWN)\n"
-    "    lsls r0, r7, #(31 - KEY_INDEX_UP)\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    cmp r1, r0\n"
-    "    bne .L08004A2C\n"
-    "    b .L08004674\n"
-    ".L08004A2C:\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x80\n"
-    "    ldr r4, [r1]\n"
-    "    movs r0, #DPAD_DOWN\n"
-    "    ands r0, r7\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r0, r0, #0x18\n"
-    "    adds r5, r1, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .L08004A52\n"
-    "    cmp r4, #0\n"
-    "    bne .L08004A48\n"
-    "    mov r0, sb\n"
-    "    b .L08004A66\n"
-    ".L08004A48:\n"
-    "    movs r0, #0\n"
-    "    cmp r4, #5\n"
-    "    beq .L08004A66\n"
-    "    adds r0, r4, #1\n"
-    "    b .L08004A66\n"
-    ".L08004A52:\n"
-    "    cmp r4, #2\n"
-    "    beq .L08004A66\n"
-    "    cmp r4, #1\n"
-    "    bne .L08004A5E\n"
-    "    movs r0, #5\n"
-    "    b .L08004A66\n"
-    ".L08004A5E:\n"
-    "    movs r0, #5\n"
-    "    cmp r4, #0\n"
-    "    beq .L08004A66\n"
-    "    subs r0, r4, #1\n"
-    ".L08004A66:\n"
-    "    str r0, [r5]\n"
-    "    ldr r2, [r6, #0x5c]\n"
-    "    ldr r3, [r6, #0x60]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldr r1, [r5]\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SubmitNewGameMenuChoiceSprite\n"
-    "    ldr r1, [r5]\n"
-    "    ldr r2, [r6, #0x78]\n"
-    "    ldr r3, [r6, #0x7c]\n"
-    "    adds r0, r6, #0\n"
-    "    bl SubmitNewGameMenuCursorSprite\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    ".L08004A92:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xcb\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .L08004674\n"
-    ".L08004A9E:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetState__C12UiStateOwner\n"
-    "    cmp r0, #3\n"
-    "    beq .L08004AB2\n"
-    "    cmp r0, #6\n"
-    "    bne .L08004AB2\n"
-    "    b .L08004674\n"
-    ".L08004AB2:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetChoiceResult__C12UiStateOwner\n"
-    "    cmp r0, #1\n"
-    "    bne .L08004B04\n"
-    ".L08004ABC:\n"
-    "    adds r0, r6, #0\n"
-    "    bl TrySaveNewGameMenuSlot\n"
-    "    b .L08004674\n"
-    ".L08004AC4:\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetState__C12UiStateOwner\n"
-    "    cmp r0, #3\n"
-    "    beq .L08004AD8\n"
-    "    cmp r0, #6\n"
-    "    bne .L08004AD8\n"
-    "    b .L08004674\n"
-    ".L08004AD8:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetChoiceResult__C12UiStateOwner\n"
-    "    cmp r0, #1\n"
-    "    bne .L08004B04\n"
-    "    adds r0, r6, #0\n"
-    "    bl TryLoadNewGameMenuSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L08004AF0\n"
-    "    b .L08004674\n"
-    ".L08004AF0:\n"
-    "    add r4, sp, #0x54\n"
-    ".L08004AF2:\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0\n"
-    "    bl __23HardwareMusicPlayerSlotUc\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    bl FadeOut__23HardwareMusicPlayerSlotUs\n"
-    "    b .L08004B36\n"
-    ".L08004B04:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x18\n"
-    "    movs r1, #0xc5\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    movs r0, #0\n"
-    "    str r0, [r5]\n"
-    "    b .L08004674\n"
-    ".L08004B1A:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x10\n"
-    "    bl GetState__C12UiStateOwner\n"
-    "    cmp r0, #5\n"
-    "    bne .L08004B28\n"
-    "    b .L08004674\n"
-    ".L08004B28:\n"
-    "    adds r0, r6, #0\n"
-    "    bl UpdateNewGameMenuStatusText\n"
-    "    movs r0, #0\n"
-    ".L08004B30:\n"
-    "    mov r1, sl\n"
-    "    str r0, [r1]\n"
-    "    b .L08004674\n"
-    ".L08004B36:\n"
-    "    adds r0, r6, #0\n"
-    "    bl RunNewGameMenuClosingBlend\n"
-    "    ldr r1, [r6, #0xc]\n"
-    "    movs r0, #0\n"
-    "    str r0, [r6, #0xc]\n"
-    "    ldr r2, [sp, #0x58]\n"
-    "    str r1, [r2]\n"
-    "    ldr r0, [sp, #0x58]\n"
-    "    add sp, #0x5c\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-);
+
+    for (;;) {
+        UpdateHardwareFrame(core);
+        UpdateHardwareInput(&core->state);
+        UpdateNewGameMenuUi(core);
+        u32 keys = GetHardwareRepeatedKeys(&core->state);
+
+        NewGameMenuPhase * current_phase = phase;
+        switch (*current_phase) {
+        case NEW_GAME_MENU_SELECTION: {
+            {
+                // Keep the selector in r4 across the animation update and draw.
+                register IndexedResourceHandle * selector asm("r4") = &core->selector_resource;
+                register i32 group_changed asm("r0");
+                asm volatile ("add %1, %0, #0\n\t"
+                              "bl UpdateIndexedResourceHandle\n\t"
+                              "lsl %1, %1, #30"
+                    : "+l"(selector), "=l"(group_changed)
+                    : : "r1", "r2", "r3", "lr", "cc", "memory");
+                if (group_changed < 0) {
+                    u32 storage[sizeof(IndexedResourceGroupResult) / sizeof(u32)];
+                    ReadNewGameCursorGroup(reinterpret_cast<IndexedResourceGroupResult *>(storage), core, selector);
+
+                    // The native aggregate copy uses the same return slot on both sides.
+                    register IndexedResourceGroupResult * source asm("r1") =
+                        reinterpret_cast<IndexedResourceGroupResult *>(storage);
+                    asm volatile ("add r0, %0, #0\n\t"
+                                  "mov r2, %1\n\t"
+                                  "bl memcpy"
+                        : "+l"(source) : "I"(sizeof(IndexedResourceGroupResult))
+                        : "r0", "r2", "r3", "lr", "cc", "memory");
+
+                    IndexedResourceGroupResult const & cursor_group =
+                        *reinterpret_cast<IndexedResourceGroupResult *>(storage);
+                    HardwareSpriteOamRecord const & sprite = *cursor_group.sprites.Data();
+                    core->selector_attributes.bits.y = *reinterpret_cast<u8 const *>(&sprite);
+                    core->selector_attributes.bits.x = sprite.x;
+
+                    // Reuse the live selector address when finding the active row.
+                    asm ("" : "+l"(selector));
+                    u32 const & active_row = *reinterpret_cast<u32 const *>(reinterpret_cast<uptr>(selector)
+                        + offsetof(NewGameMenuCore, active_row) - offsetof(NewGameMenuCore, selector_resource));
+                    SubmitNewGameMenuChoiceSprite(core, active_row, core->selector_attributes);
+                    SubmitNewGameMenuCursorSprite(core, active_row,
+                        core->current_save ? core->selector_attributes : core->option_attributes);
+                }
+            }
+
+            u32 cancel_mask = B_BUTTON + MenuKeyHighHalf(keys >> 2);
+            u8 cancel = static_cast<u8>(keys & cancel_mask);
+            if (cancel) {
+                if (core->current_save) {
+                    if (core->active_row != 1)
+                        break;
+                    core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
+                    core->active_row = 0;
+                    UpdateNewGameMenuStatusText(core);
+                    SubmitNewGameMenuChoiceSprite(core, 1, core->option_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, 0, core->selector_attributes);
+                    continue;
+                }
+                core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
+                HardwareMusicPlayerSlot(0).FadeOut(2);
+                break;
+            }
+
+            choice_mask = A_BUTTON + MenuKeyHighHalf(keys >> 1);
+            if (keys & A_BUTTON) {
+                i32 active_row = core->active_row;
+                if (active_row == 0) {
+                    core->active_row = 1;
+                    SubmitNewGameMenuChoiceSprite(core, 0, core->option_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, 1, core->selector_attributes);
+                    UpdateNewGameMenuStatusText(core);
+                    core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
+                    continue;
+                }
+                if (active_row != 1)
+                    continue;
+
+                u8 slot = core->choices[1];
+                u8 read_diary = core->choices[0];
+                if (read_diary) {
+                    if (core->save_slot_status[slot].IsEmpty() != choice_mask) {
+                        SetUiWindowPromptChoices(&core->ui_state, gText_NewGameSave_LoadPrompt,
+                            yes, no, nullptr, nullptr, nullptr);
+                        *phase = static_cast<NewGameMenuPhase>(cancel_mask);
+                    } else {
+                        SetUiWindowTextAtSpeedWithVariables(&core->ui_state, gText_NewGameStatus_NoSavedData, 0, 0);
+                        *phase = NEW_GAME_MENU_NOTICE;
+                        core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                    }
+                    continue;
+                }
+                if (core->save_slot_status[slot].IsEmpty() == choice_mask) {
+                    TrySaveNewGameMenuSlot(core);
+                    continue;
+                }
+                SetUiWindowPromptChoices(&core->ui_state, gText_NewGameSave_OverwritePrompt,
+                    yes, no, nullptr, nullptr, nullptr);
+                *phase = NEW_GAME_MENU_SAVE_CONFIRMATION;
+                continue;
+            }
+
+            u32 right_key;
+            u32 left_key;
+            {
+                u32 horizontal_keys = keys + MenuKeyHighHalf(keys >> 3);
+                right_key = horizontal_keys << 27;
+                horizontal_keys <<= 26;
+                left_key = horizontal_keys;
+            }
+            if ((right_key >> 31) != (left_key >> 31)) {
+                u8 choice = core->choices[core->active_row];
+                choice ^= choice_mask;
+                core->choices[core->active_row] = choice;
+                GameStateSaveImage * save = core->current_save;
+                u32 * active_row = &core->active_row;
+                if (save) {
+                    switch (*active_row) {
+                    case 0:
+                    case 1:
+                        UpdateNewGameMenuStatusText(core);
+                        break;
+                    case 2: {
+                        GameStateSaveImage * current = core->current_save;
+                        u32 enabled = (choice != 0);
+                        current->display_options.control_scheme = enabled;
+                        break;
+                    }
+                    case 3: {
+                        GameStateSaveImage * current = core->current_save;
+                        u32 enabled = 1;
+                        if (choice)
+                            enabled = 0;
+                        current->display_options.show_clock = enabled;
+                        break;
+                    }
+                    case 4: {
+                        GameStateSaveImage * current = core->current_save;
+                        u32 enabled = 1;
+                        if (choice)
+                            enabled = 0;
+                        current->display_options.show_portrait = enabled;
+                        break;
+                    }
+                    case 5: {
+                        GameStateSaveImage * current = core->current_save;
+                        u32 enabled = 1;
+                        if (choice)
+                            enabled = 0;
+                        current->display_options.show_nameplate = enabled;
+                        break;
+                    }
+                    }
+                } else {
+                    UpdateNewGameMenuStatusText(core);
+
+                    u32 slot = core->choices[1];
+                    u32 offset = slot * sizeof(GameDisplayOptions);
+                    u32 options_offset;
+                    register GameDisplayOptions const * options asm("r4");
+                    // Keep the slot stride addition ahead of the member offset.
+                    asm ("add %0, %2, %3\n\t"
+                         "mov %1, %4\n\t"
+                         "lsl %1, %1, #1\n\t"
+                         "add %0, %0, %1"
+                        : "=&l"(options), "=&l"(options_offset)
+                        : "l"(offset), "l"(core),
+                          "I"(offsetof(NewGameMenuCore, saved_display_options) / 2)
+                        : "cc");
+
+                    u8 const * flags = reinterpret_cast<u8 const *>(options);
+                    {
+                        // The control choice reads the packed word, while the other choices read its low byte.
+                        u8 control_choice = 0;
+                        if ((*reinterpret_cast<u32 const *>(flags) << 31) != 0) {
+                            control_choice = 1;
+                            // Keep the initializer's row counter live on this path.
+                            row = 7;
+                        }
+                        core->choices[2] = control_choice;
+                    }
+                    SubmitNewGameMenuChoiceSprite(core, 2, core->option_attributes);
+
+                    // Preserve inversion before masking each row's packed display bit.
+                    {
+                        u32 hidden = (*flags >> CLOCK_DISPLAY_BIT) ^ choice_mask;
+                        asm volatile ("" : : "l"(hidden));
+                        core->choices[3] = hidden & choice_mask;
+                        SubmitNewGameMenuChoiceSprite(core, 3, core->option_attributes);
+                    }
+                    {
+                        u32 hidden = (*flags >> PORTRAIT_DISPLAY_BIT) ^ choice_mask;
+                        asm volatile ("" : : "l"(hidden));
+                        core->choices[4] = hidden & choice_mask;
+                        SubmitNewGameMenuChoiceSprite(core, 4, core->option_attributes);
+                    }
+                    {
+                        u32 hidden = (*flags >> NAMEPLATE_DISPLAY_BIT) ^ choice_mask;
+                        asm volatile ("" : : "l"(hidden));
+                        core->choices[5] = hidden & choice_mask;
+                        SubmitNewGameMenuChoiceSprite(core, 5, core->option_attributes);
+                    }
+                }
+                SubmitNewGameMenuChoiceSprite(core, *active_row, core->selector_attributes);
+            } else {
+                if (!core->current_save)
+                    continue;
+                u32 down_key = keys << 24;
+                u32 up_key = keys << 25;
+                if ((down_key >> 31) == (up_key >> 31))
+                    continue;
+
+                i32 previous = core->active_row;
+                i32 next = DPAD_DOWN;
+                next &= keys;
+                next = static_cast<u8>(next);
+                u32 * active_row = &core->active_row;
+                if (next) {
+                    if (previous == 0)
+                        next = cancel_mask + MenuKeyHighHalf(keys >> 9);
+                    else
+                        next = previous == 5 ? 0 : previous + 1;
+                } else {
+                    if (previous == 2)
+                        next = 0;
+                    else if (previous == 1)
+                        next = 5 + MenuKeyHighHalf(keys >> 10);
+                    else
+                        next = previous == 0 ? 5 : previous - 1;
+                }
+                *active_row = next;
+                SubmitNewGameMenuChoiceSprite(core, previous, core->option_attributes);
+                SubmitNewGameMenuChoiceSprite(core, *active_row, core->selector_attributes);
+                SubmitNewGameMenuCursorSprite(core, *active_row, core->selector_attributes);
+                UpdateNewGameMenuStatusText(core);
+            }
+            core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
+            continue;
+        }
+        case NEW_GAME_MENU_SAVE_CONFIRMATION: {
+            UiStateOwner * window = &core->ui_state;
+            i32 state = window->GetState();
+            if (state != 3) {
+                if (state == 6)
+                    continue;
+            }
+            if (window->GetChoiceResult() == 1) {
+                TrySaveNewGameMenuSlot(core);
+                continue;
+            }
+            // Share the cancellation path without combining the two dialogs.
+            goto cancel_confirmation;
+        }
+        case NEW_GAME_MENU_LOAD_CONFIRMATION: {
+            UiStateOwner * window = &core->ui_state;
+            i32 state = window->GetState();
+            if (state != 3) {
+                if (state == 6)
+                    continue;
+            }
+            if (window->GetChoiceResult() == 1) {
+                if (TryLoadNewGameMenuSlot(core)) {
+                    HardwareMusicPlayerSlot(0).FadeOut(2);
+                    break;
+                }
+                continue;
+            }
+        }
+        cancel_confirmation:
+            core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
+            UpdateNewGameMenuStatusText(core);
+            *current_phase = NEW_GAME_MENU_SELECTION;
+            continue;
+        case NEW_GAME_MENU_NOTICE:
+            if (core->ui_state.GetState() == 5)
+                continue;
+            UpdateNewGameMenuStatusText(core);
+            *phase = NEW_GAME_MENU_SELECTION;
+            continue;
+        default:
+            continue;
+        }
+        break;
+    }
+
+    RunNewGameMenuClosingBlend(core);
+    return core->continuation;
+}
 
 NewGameMenuScene::NewGameMenuScene()
 {
