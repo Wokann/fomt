@@ -857,7 +857,7 @@ SECTIONS
         src/interrupt_dispatch.o(.iwram);
         src/libc_random.o(.data);
         src/iwram_sort.o(.text);
-        src/hardware_blend.o(.iwram);
+        src/iwram_palette_blend.o(.text);
         src/allocation_failure.o(.data);
     } > IWRAM AT> ROM = 0xFF
 

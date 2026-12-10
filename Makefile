@@ -364,13 +364,13 @@ $(addprefix $(BUILD_DIR)/src/, \
 $(BUILD_DIR)/src/scene_reference_page_lifetimes.o: CXXFLAGS += -fno-rerun-loop-opt
 
 # overrides for matching
-# IWRAM sorting is native ARM code, not Thumb. Use the installed ARM frontend
-# through the ordinary C++ channel. Its frameless ARM output matches the
-# original ABI; this old frontend rejects -fhex-asm and warns about debug
-# information without a frame pointer, so omit only those two compiler options.
-$(BUILD_DIR)/src/iwram_sort.o: CC1PLUS := $(ARM_CC1PLUS)
-$(BUILD_DIR)/src/iwram_sort.o: CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
-$(BUILD_DIR)/src/iwram_sort.o: $(ARM_CC1PLUS)
+# Native ARM code in IWRAM uses the installed ARM frontend. Its
+# frameless output matches the original ABI. The frontend rejects
+# -fhex-asm and warns about debug information without a frame pointer.
+ARM_IWRAM_OBJS := $(addprefix $(BUILD_DIR)/src/, iwram_sort.o iwram_palette_blend.o)
+$(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
+$(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
+$(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
 
 $(addprefix $(BUILD_DIR)/src/,m4a.o libc_string.o): CC1 := $(OLD_CC1)
 $(addprefix $(BUILD_DIR)/src/,m4a.o libc_string.o): $(OLD_CC1)
