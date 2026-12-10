@@ -1,3 +1,4 @@
+#include "obj_tile_collection.hh"
 #include "game_scene.hh"
 #include "status_screen_transitions_construction.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
@@ -370,142 +371,40 @@ asm_unified(
     ".include \"asm/macro.inc\"\n"
     ".include \"asm/gba.inc\"\n"
     "\n"
-    "    @ Existing native opening lifecycle, shared by all four regions.\n"
-    "    @ C++ matching is pending; do not count this entry as recovered C++.\n"
-    "    thumb_func_start TalkOpen__9GameScene\n"
-    "TalkOpen__9GameScene: @ 0x080124D0\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    sub sp, #0x14\n"
-    "    ldr r7, [r0, #4]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #0xb4\n"
-    "    movs r5, #0\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r5, r1\n"
-    "    beq .L080124F2\n"
-    "    cmp r1, #0\n"
-    "    beq .L080124F2\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".L080124F2:\n"
-    "    str r5, [r4]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #0xb8\n"
-    "    movs r5, #0\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r5, r1\n"
-    "    beq .L08012510\n"
-    "    cmp r1, #0\n"
-    "    beq .L08012510\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".L08012510:\n"
-    "    str r5, [r4]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xac\n"
-    "    ldr r5, [r0]\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r5, #0\n"
-    "    bne .L080125CA\n"
-    "    adds r0, #0x3c\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .L0801257A\n"
-    "    movs r0, #4\n"
-    "    bl __builtin_new\n"
-    "    adds r4, r0, #0\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __17ObjTileCollection\n"
-    "    add r0, sp, #0x10\n"
-    "    bl __20ObjPaletteCollection\n"
-    "    add r1, sp, #0x10\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp]\n"
-    "    add r0, sp, #0xc\n"
-    "    str r0, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0\n"
-    "    movs r2, #0x1f\n"
-    "    movs r3, #0\n"
-    "    bl __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection\n"
-    "    adds r5, r6, #0\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r6]\n"
-    "    cmp r4, r0\n"
-    "    beq .L08012566\n"
-    "    cmp r0, #0\n"
-    "    beq .L08012566\n"
-    "    movs r1, #3\n"
-    "    bl _._12UiStateOwner\n"
-    ".L08012566:\n"
-    "    str r4, [r5]\n"
-    "    add r0, sp, #0x10\n"
-    "    movs r1, #2\n"
-    "    bl _._20ObjPaletteCollection\n"
-    "    add r0, sp, #0xc\n"
-    "    movs r1, #2\n"
-    "    bl _._17ObjTileCollection\n"
-    "    b .L080125CA\n"
-    ".L0801257A:\n"
-    "    movs r0, #4\n"
-    "    bl __builtin_new\n"
-    "    adds r4, r0, #0\n"
-    "    add r0, sp, #0xc\n"
-    "    bl __17ObjTileCollection\n"
-    "    add r0, sp, #0x10\n"
-    "    bl __20ObjPaletteCollection\n"
-    "    add r0, sp, #0x10\n"
-    "    str r5, [sp]\n"
-    "    add r1, sp, #0xc\n"
-    "    str r1, [sp, #4]\n"
-    "    str r0, [sp, #8]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0\n"
-    "    movs r2, #0x1f\n"
-    "    movs r3, #0\n"
-    "    bl __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection\n"
-    "    adds r5, r6, #0\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r6]\n"
-    "    cmp r4, r0\n"
-    "    beq .L080125B8\n"
-    "    cmp r0, #0\n"
-    "    beq .L080125B8\n"
-    "    movs r1, #3\n"
-    "    bl _._12UiStateOwner\n"
-    ".L080125B8:\n"
-    "    str r4, [r5]\n"
-    "    add r0, sp, #0x10\n"
-    "    movs r1, #2\n"
-    "    bl _._20ObjPaletteCollection\n"
-    "    add r0, sp, #0xc\n"
-    "    movs r1, #2\n"
-    "    bl _._17ObjTileCollection\n"
-    ".L080125CA:\n"
-    "    ldr r0, [r6]\n"
-    "    bl GetState__C12UiStateOwner\n"
-    "    cmp r0, #3\n"
-    "    beq .L080125E2\n"
-    "    ldr r0, [r6]\n"
-    "    bl OpenUiWindow\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x9c\n"
-    "    movs r0, #0xe\n"
-    "    str r0, [r1]\n"
-    ".L080125E2:\n"
-    "    add sp, #0x14\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
 );
+
+static inline void InstallGameTalkWindow(GameSceneTalkWindowOwner & owner, UiStateOwner * next)
+{
+    GameSceneTalkWindowOwner * slot = &owner;
+    UiStateOwner * value = next;
+    *slot = value;
+}
+
+template<u32 Portrait> static inline void CreateGameTalkWindow(GameSceneTalkWindowOwner & owner)
+{
+    // Install the window before the temporary resource pools go out of scope.
+    InstallGameTalkWindow(owner,
+        new UiStateOwner(0, 31, 0, Portrait, ObjTileCollection(), ObjPaletteCollection()));
+}
+void GameScene::TalkOpen()
+{
+    GameSceneState * current = state;
+    current->time_window = nullptr;
+    current->pause_menu_selector = nullptr;
+    UiStateOwner * existing = current->talk_window.Get();
+    GameSceneTalkWindowOwner & talk_window = current->talk_window;
+    if (existing == nullptr) {
+        if (current->world_display_hidden == 0)
+            CreateGameTalkWindow<1>(talk_window);
+        else
+            CreateGameTalkWindow<0>(talk_window);
+    }
+    if (talk_window.Get()->GetState() != 3) {
+        OpenUiWindow(talk_window.Get());
+        current->script_state = 0x0E;
+    }
+}
+
 
 
 

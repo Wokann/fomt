@@ -4336,266 +4336,106 @@ asm_unified(
     ".Lraw_code_0803EE94_6050_14: .word 0x00002268\n"
     ".Lraw_code_0803EE94_6051_2: .word 0x00002330\n"
     ".Lraw_code_0803EE94_6051_6: .word 0x0000042C\n"
-    "    .global SelectFrisbeeThrowResult\n"
-    "    .thumb_func\n"
-    "SelectFrisbeeThrowResult:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, r8\n"
-    "    push {r7}\n"
-    "    adds r6, r0, #0\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    ldr r1, .Lraw_code_0803EE94_6078_0\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lauto_08054B40\n"
-    "    ldr r2, .Lraw_code_0803EE94_6078_4\n"
-    "    adds r1, r6, r2\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_08054AFC\n"
-    "    subs r0, #1\n"
-    "    movs r1, #0x32\n"
-    "    bl __divsi3\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    b .Lauto_08054AFE\n"
-    ".Lraw_code_0803EE94_6078_0: .word 0x00002324\n"
-    ".Lraw_code_0803EE94_6078_4: .word 0x00002266\n"
-    "    .Lauto_08054AFC:\n"
-    "    movs r0, #0\n"
-    "    .Lauto_08054AFE:\n"
-    "    adds r7, r0, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_6109_2\n"
-    "    adds r5, r6, r0\n"
-    "    ldrb r0, [r5]\n"
-    "    movs r3, #5\n"
-    "    cmp r0, #5\n"
-    "    bhi .Lauto_08054B0E\n"
-    "    adds r3, r0, #0\n"
-    "    .Lauto_08054B0E:\n"
-    "    ldr r2, .Lraw_code_0803EE94_6110_0\n"
-    "    lsls r1, r7, #0x10\n"
-    "    asrs r1, r1, #0x10\n"
-    "    lsls r0, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r0, r3, r0\n"
-    "    adds r0, r0, r2\n"
-    "    ldrb r4, [r0]\n"
-    "    bl rand\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    cmp r4, r0\n"
-    "    ble .Lauto_08054B40\n"
-    "    movs r0, #5\n"
-    "    strb r0, [r5]\n"
-    "    movs r0, #6\n"
-    "    b .Lauto_08054CC4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6109_2: .word 0x00002326\n"
-    ".Lraw_code_0803EE94_6110_0: .word gFrisbeePracticeRefusalChance\n"
-    "    .Lauto_08054B40:\n"
-    "    ldr r2, .Lraw_code_0803EE94_6120_0\n"
-    "    adds r1, r6, r2\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    cmp r0, #0x8f\n"
-    "    bne .Lauto_08054B54\n"
-    "    movs r0, #7\n"
-    "    b .Lauto_08054CC4\n"
-    ".Lraw_code_0803EE94_6120_0: .word 0x000022D8\n"
-    "    .Lauto_08054B54:\n"
-    "    movs r0, #0\n"
-    "    ldrsh r2, [r1, r0]\n"
-    "    ldr r1, .Lraw_code_0803EE94_6131_2\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    cmp r2, r1\n"
-    "    ble .Lauto_08054B6C\n"
-    "    movs r4, #0x64\n"
-    "    b .Lauto_08054B84\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6131_2: .word 0x000022DC\n"
-    "    .Lauto_08054B6C:\n"
-    "    adds r0, r1, #0\n"
-    "    subs r0, #8\n"
-    "    cmp r2, r0\n"
-    "    ble .Lauto_08054B78\n"
-    "    movs r4, #0x46\n"
-    "    b .Lauto_08054B84\n"
-    "    .Lauto_08054B78:\n"
-    "    adds r0, r1, #0\n"
-    "    subs r0, #0x10\n"
-    "    movs r4, #0\n"
-    "    cmp r2, r0\n"
-    "    ble .Lauto_08054B84\n"
-    "    movs r4, #0x1e\n"
-    "    .Lauto_08054B84:\n"
-    "    ldr r2, .Lraw_code_0803EE94_6172_2\n"
-    "    adds r0, r6, r2\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r0, r2]\n"
-    "    adds r0, r1, #0\n"
-    "    subs r0, #0x30\n"
-    "    cmp r0, #0\n"
-    "    bge .Lauto_08054B96\n"
-    "    adds r0, #7\n"
-    "    .Lauto_08054B96:\n"
-    "    lsls r0, r0, #0xd\n"
-    "    lsrs r7, r0, #0x10\n"
-    "    ldr r0, .Lraw_code_0803EE94_6172_6\n"
-    "    adds r1, r6, r0\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_08054BC0\n"
-    "    subs r0, #1\n"
-    "    movs r1, #0x19\n"
-    "    bl __divsi3\n"
-    "    adds r0, #1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r5, r0, #0x10\n"
-    "    b .Lauto_08054BC2\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6172_2: .word 0x000022D8\n"
-    ".Lraw_code_0803EE94_6172_6: .word 0x00002264\n"
-    "    .Lauto_08054BC0:\n"
-    "    movs r5, #0\n"
-    "    .Lauto_08054BC2:\n"
-    "    bl rand\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    cmp r4, r0\n"
-    "    ble .Lauto_08054C78\n"
-    "    ldr r3, .Lraw_code_0803EE94_6184_0\n"
-    "    lsls r0, r5, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    lsls r1, r7, #0x10\n"
-    "    asrs r1, r1, #0x10\n"
-    "    movs r2, #0xb\n"
-    "    muls r1, r2, r1\n"
-    "    adds r0, r0, r1\n"
-    "    adds r0, r0, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_6185_6\n"
-    "    cmp r0, #2\n"
-    "    bgt .Lraw_code_0803EE94_6185_0\n"
-    "    cmp r0, #1\n"
-    "    beq .Lraw_code_0803EE94_6189_6\n"
-    "    b .Lraw_code_0803EE94_6189_10\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6184_0: .word gFrisbeeThrowPassedRollOutcomes\n"
-    ".Lraw_code_0803EE94_6185_0:\n"
-    "    cmp r0, #3\n"
-    "    beq .Lraw_code_0803EE94_6186_4\n"
-    "    b .Lraw_code_0803EE94_6189_10\n"
-    ".Lraw_code_0803EE94_6185_6:\n"
-    "    movs r1, #2\n"
-    "    mov r8, r1\n"
-    "    b .Lraw_code_0803EE94_6189_10\n"
-    ".Lraw_code_0803EE94_6186_4:\n"
-    "    bl rand\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    movs r2, #2\n"
-    "    mov r8, r2\n"
-    "    cmp r0, #0x45\n"
-    "    bgt .Lraw_code_0803EE94_6189_10\n"
-    ".Lraw_code_0803EE94_6189_6:\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    ".Lraw_code_0803EE94_6189_10:\n"
-    "    ldr r1, .Lraw_code_0803EE94_6196_4\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_6207_10\n"
-    "    ldr r0, [r6, #8]\n"
-    "    ldr r2, .Lraw_code_0803EE94_6196_8\n"
-    "    adds r0, r0, r2\n"
-    "    bl GetFirstFreeItemSlot__C8Rucksack\n"
-    "    movs r1, #1\n"
-    "    rsbs r1, r1, #0\n"
-    "    cmp r0, r1\n"
-    "    beq .Lraw_code_0803EE94_6207_10\n"
-    "    ldr r1, .Lraw_code_0803EE94_6196_12\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .Lraw_code_0803EE94_6197_0\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_6207_10\n"
-    "    ldr r2, .Lraw_code_0803EE94_6197_4\n"
-    "    adds r0, r6, r2\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    cmp r0, #0x64\n"
-    "    ble .Lraw_code_0803EE94_6207_10\n"
-    "    bl rand\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    cmp r0, #4\n"
-    "    bgt .Lraw_code_0803EE94_6207_10\n"
-    "    movs r2, #8\n"
-    "    mov r8, r2\n"
-    "    b .Lraw_code_0803EE94_6207_10\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6196_4: .word 0x00002324\n"
-    ".Lraw_code_0803EE94_6196_8: .word 0x00001C38\n"
-    ".Lraw_code_0803EE94_6196_12: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_6197_0: .word 0x0000012B\n"
-    ".Lraw_code_0803EE94_6197_4: .word 0x00002264\n"
-    "    .Lauto_08054C78:\n"
-    "    ldr r3, .Lraw_code_0803EE94_6202_0\n"
-    "    lsls r0, r5, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    lsls r1, r7, #0x10\n"
-    "    asrs r1, r1, #0x10\n"
-    "    movs r2, #0xb\n"
-    "    muls r1, r2, r1\n"
-    "    adds r0, r0, r1\n"
-    "    adds r0, r0, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_6203_6\n"
-    "    cmp r0, #2\n"
-    "    bgt .Lraw_code_0803EE94_6203_0\n"
-    "    cmp r0, #1\n"
-    "    beq .Lraw_code_0803EE94_6207_6\n"
-    "    b .Lraw_code_0803EE94_6207_10\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6202_0: .word gFrisbeeThrowFailedRollOutcomes\n"
-    ".Lraw_code_0803EE94_6203_0:\n"
-    "    cmp r0, #3\n"
-    "    beq .Lraw_code_0803EE94_6204_4\n"
-    "    b .Lraw_code_0803EE94_6207_10\n"
-    ".Lraw_code_0803EE94_6203_6:\n"
-    "    movs r1, #5\n"
-    "    mov r8, r1\n"
-    "    b .Lraw_code_0803EE94_6207_10\n"
-    ".Lraw_code_0803EE94_6204_4:\n"
-    "    bl rand\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    movs r2, #4\n"
-    "    mov r8, r2\n"
-    "    cmp r0, #0x45\n"
-    "    bgt .Lraw_code_0803EE94_6207_10\n"
-    ".Lraw_code_0803EE94_6207_6:\n"
-    "    movs r0, #3\n"
-    "    mov r8, r0\n"
-    ".Lraw_code_0803EE94_6207_10:\n"
-    "    mov r0, r8\n"
-    "    .Lauto_08054CC4:\n"
-    "    pop {r3}\n"
-    "    mov r8, r3\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
 );
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
+{
+    u16 cursor_band;
+    i32 result = 0;
+    if (!core->contest) {
+        u16 affection_band;
+        if (core->dog_affection != 0)
+            affection_band = __divsi3(core->dog_affection - 1, 50);
+        else
+            affection_band = 0;
+
+        cursor_band = affection_band;
+        u8 daily_throws = core->daily_throw_count;
+        u32 throw_band = 5;
+        if (daily_throws <= 5)
+            throw_band = daily_throws;
+        i32 refusal = gFrisbeePracticeRefusalChance[(i16)cursor_band][throw_band];
+        if (refusal > __modsi3(rand(), 100)) {
+            core->daily_throw_count = 5;
+            return 6;
+        }
+    }
+
+    if (core->power_gauge_cursor_y == 143)
+        return 7;
+
+    i32 cursor = core->power_gauge_cursor_y;
+    i32 endpoint;
+    do {
+        endpoint = core->power_gauge_endpoint_y;
+    } while (0);
+    i16 success;
+    if (cursor > endpoint)
+        success = 100;
+    else if (cursor > endpoint - 8)
+        do {
+            success = 70;
+        } while (0);
+    else {
+        i32 short_cutoff = endpoint - 16;
+        do {
+            success = 0;
+        } while (0);
+        if (cursor > short_cutoff)
+            success = 30;
+    }
+
+    cursor_band = (core->power_gauge_cursor_y - 48) / 8;
+    u16 skill_band;
+    if (core->dog_gauge_limit != 0)
+        skill_band = __divsi3(core->dog_gauge_limit - 1, 25) + 1;
+    else
+        skill_band = 0;
+
+    if (success > __modsi3(rand(), 100)) {
+        switch (gFrisbeeThrowPassedRollOutcomes[(i16)cursor_band][(i16)skill_band]) {
+        case 1:
+            result = 1;
+            break;
+        case 2:
+            result = 2;
+            break;
+        case 3: {
+            i32 roll = __modsi3(rand(), 100);
+            result = 2;
+            if (roll < 70)
+                result = 1;
+            break;
+        }
+        }
+
+        if (!core->contest && core->save->farmer.rucksack.GetFirstFreeItemSlot() != (u32)-1 &&
+            core->throw_distance >= 300 && core->dog_gauge_limit > 100 && __modsi3(rand(), 100) < 5)
+            result = 8;
+    } else {
+        switch (gFrisbeeThrowFailedRollOutcomes[(i16)cursor_band][(i16)skill_band]) {
+        case 1:
+            result = 3;
+            break;
+        case 2:
+            result = 5;
+            break;
+        case 3: {
+            i32 roll = __modsi3(rand(), 100);
+            result = 4;
+            if (roll < 70)
+                result = 3;
+            break;
+        }
+        }
+    }
+    return result;
+}
+
 
 extern "C" void LoadFrisbeeBackground(FrisbeeCore * core)
 {
