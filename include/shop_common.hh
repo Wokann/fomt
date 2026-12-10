@@ -71,15 +71,25 @@ struct ShopScreenSprite {
 };
 
 // The cursor has a word-sized vertical position, unlike the other sprites.
+// Cursor Y is initialized as its own word-sized position value.
+struct ShopScreenCursorY {
+    i32 value;
+    ShopScreenCursorY(i32 initial) : value(initial) {}
+};
 struct ShopScreenCursor {
     explicit ShopScreenCursor(IndexedResourceProvider * provider)
         : x(12), y(40), handle(provider, 0, 0x100), visible(1), scroll_frames(0) {}
     i16 x;
-    i32 y;
+    ShopScreenCursorY y;
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
     u8 visible;
     i32 scroll_frames;
+};
+
+// Item palette owners are empty during construction, then reset with their tile slots.
+struct ShopScreenItemPalette : ObjPaletteCollectionEntry {
+    ShopScreenItemPalette() : ObjPaletteCollectionEntry(false) {}
 };
 
 #pragma interface "shop_common.hh"
@@ -110,7 +120,7 @@ struct ShopScreenCore : HardwareContext {
     ObjTileCollectionEntry quantity_down_arrow_tiles;
     ObjPaletteCollectionEntry quantity_arrow_palette;
     ObjTileCollectionEntry item_tiles[9];
-    ObjPaletteCollectionEntry item_palettes[9];
+    ShopScreenItemPalette item_palettes[9];
     // This mask uses SetInterruptNestingMask, not InterruptGuard's API.
     u16 interrupt_mask;
     UiVCountBinding vcount;
