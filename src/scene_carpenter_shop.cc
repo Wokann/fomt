@@ -545,99 +545,53 @@ asm_unified(
     ".align 2, 0\n"
     ".Lcarpenter_2_03e8: .word __vt_23IndexedResourceProvider\n"
     "\n"
-    "thumb_func_start DrawRemodelChoices__22CarpenterShopSceneCorei\n"
-    "DrawRemodelChoices__22CarpenterShopSceneCorei:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #8\n"
-    "mov r8, r0\n"
-    "movs r0, #0xb\n"
-    "mov ip, r0\n"
-    "movs r7, #4\n"
-    "mov r4, r8\n"
-    "adds r4, #0x20\n"
-    "mov r6, r8\n"
-    "adds r6, #0x24\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2, #0x20]\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r4, r0\n"
-    "adds r3, r0, #0\n"
-    "adds r2, r6, #0\n"
-    "ldr r5, [r4]\n"
-    "cmp r2, r3\n"
-    "beq .Lcarpenter_3_0032\n"
-    ".Lcarpenter_3_002c:\n"
-    "adds r2, #0x10\n"
-    "cmp r2, r3\n"
-    "bne .Lcarpenter_3_002c\n"
-    ".Lcarpenter_3_0032:\n"
-    "subs r0, r0, r6\n"
-    "asrs r0, r0, #4\n"
-    "subs r0, r5, r0\n"
-    "str r0, [r4]\n"
-    "cmp r1, #9\n"
-    "beq .Lcarpenter_3_0054\n"
-    "cmp r1, #9\n"
-    "bgt .Lcarpenter_3_0048\n"
-    "cmp r1, #8\n"
-    "beq .Lcarpenter_3_004e\n"
-    "b .Lcarpenter_3_005e\n"
-    ".Lcarpenter_3_0048:\n"
-    "cmp r1, #0xa\n"
-    "beq .Lcarpenter_3_005a\n"
-    "b .Lcarpenter_3_005e\n"
-    ".Lcarpenter_3_004e:\n"
-    "movs r0, #0xb\n"
-    "mov ip, r0\n"
-    "b .Lcarpenter_3_005e\n"
-    ".Lcarpenter_3_0054:\n"
-    "movs r1, #0xe\n"
-    "mov ip, r1\n"
-    "b .Lcarpenter_3_005e\n"
-    ".Lcarpenter_3_005a:\n"
-    "movs r2, #0x11\n"
-    "mov ip, r2\n"
-    ".Lcarpenter_3_005e:\n"
-    "mov r1, ip\n"
-    "lsls r0, r1, #3\n"
-    "add r0, ip\n"
-    "lsls r0, r0, #2\n"
-    "adds r4, r0, #0\n"
-    "adds r4, #0xd0\n"
-    "movs r5, #2\n"
-    ".Lcarpenter_3_006c:\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "lsls r1, r7, #6\n"
-    "adds r0, r0, r1\n"
-    "adds r0, #4\n"
-    "lsls r1, r4, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "movs r2, #0\n"
-    "str r2, [sp]\n"
-    "movs r2, #0x20\n"
-    "str r2, [sp, #4]\n"
-    "movs r2, #0x12\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "adds r7, #2\n"
-    "adds r4, #0x24\n"
-    "subs r5, #1\n"
-    "cmp r5, #0\n"
-    "bge .Lcarpenter_3_006c\n"
-    "adds r0, r7, #0\n"
-    "add sp, #8\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    "\n"
 );
+
+i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
+{
+    i32 label = 11;
+    i32 tile_row = 4;
+    u32 count_pos = (u32)this;
+    count_pos += offsetof(ShopScreenCore, rows.count);
+    u8 * begin = reinterpret_cast<u8 *>(rows.Begin());
+    u8 * last = reinterpret_cast<u8 *>(count_pos)
+        + ((static_cast<i32>(rows.Size()) << 4) + sizeof(rows.count));
+    register u8 * stop __asm__("r3") = last;
+    u8 * cur = begin;
+    i32 size;
+    do {
+        size = *reinterpret_cast<i32 *>(count_pos);
+    } while (0);
+    // Keep separate end and iterator registers while clearing the native row range.
+    __asm__ volatile ("" : : "r"(stop), "r"(cur));
+    if (cur != stop) {
+        do {
+            cur += sizeof(ShopScreenRow);
+        } while (cur != stop);
+    }
+    cur = begin;
+    *reinterpret_cast<u32 *>(count_pos) = size - ((last - cur) >> 4);
+    switch (category) {
+    case 8:
+        label = 11;
+        break;
+    case 9:
+        label = 14;
+        break;
+    case 10:
+        label = 17;
+        break;
+    }
+    count_pos = label * (18 * 2) + 208;
+    i32 rows_left = 2;
+    do {
+        Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][2], static_cast<u16>(count_pos), 18, 2, 0, 32);
+        tile_row += 2;
+        count_pos += 36;
+    } while (--rows_left >= 0);
+    return tile_row;
+}
+
 
 void CarpenterShopSceneCore::UpdateDescription(u32 selection)
 {
