@@ -125,583 +125,186 @@ void GameStateSaveImage::MarkTownCottageOwned() { owns_town_cottage = true; }
 void GameStateSaveImage::MarkSeasideCottageOwned() { owns_seaside_cottage = true; }
 void GameStateSaveImage::MarkMythicToolObtained() { obtained_mythic_tool = true; }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    thumb_func_start DayUpdate__18GameStateSaveImage\n"
-    "DayUpdate__18GameStateSaveImage:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x1c\n"
-    "    adds r6, r0, #0\n"
-    "    ldrb r1, [r6]\n"
-    "    movs r0, #0x11\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r6]\n"
-    "    ldr r0, [r6, #0xc]\n"
-    "    str r0, [r6, #8]\n"
-    "    ldrb r0, [r6, #0x11]\n"
-    "    lsls r1, r0, #0x1e\n"
-    "    movs r3, #3\n"
-    "    lsrs r1, r1, #0x1e\n"
-    "    movs r4, #4\n"
-    "    rsbs r4, r4, #0\n"
-    "    adds r2, r4, #0\n"
-    "    mov r5, sb\n"
-    "    ands r2, r5\n"
-    "    orrs r2, r1\n"
-    "    mov sb, r2\n"
-    "    lsls r0, r0, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    adds r0, #1\n"
-    "    adds r5, r0, #1\n"
-    "    cmp r0, #0x1e\n"
-    "    bne .Ljp_08010F82\n"
-    "    lsls r0, r2, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    adds r0, #1\n"
-    "    ands r0, r3\n"
-    "    ands r2, r4\n"
-    "    orrs r2, r0\n"
-    "    mov sb, r2\n"
-    "    movs r5, #1\n"
-    ".Ljp_08010F82:\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    movs r2, #0\n"
-    "    movs r1, #0x14\n"
-    "    adds r1, r1, r6\n"
-    "    mov sl, r1\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x11\n"
-    "    str r0, [sp, #0x18]\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #8\n"
-    "    str r1, [sp, #0x14]\n"
-    "    mov r1, sb\n"
-    "    lsls r0, r1, #0x1e\n"
-    "    lsrs r3, r0, #0x1e\n"
-    "    ldr r4, .Ljp_080110CC @ =gMandatorySunnyCalendarDates\n"
-    ".Ljp_08010FA2:\n"
-    "    adds r0, r2, r4\n"
-    "    ldrb r1, [r0]\n"
-    "    lsls r0, r1, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r3, r0\n"
-    "    bne .Ljp_08010FBA\n"
-    "    lsls r0, r1, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    cmp r5, r0\n"
-    "    bne .Ljp_08010FBA\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    ".Ljp_08010FBA:\n"
-    "    adds r2, #1\n"
-    "    cmp r2, #0x18\n"
-    "    ble .Ljp_08010FA2\n"
-    "    ldr r1, .Ljp_080110D0 @ =0x00001CD4\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetPartnerCharacterId__C13NpcCollection\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08011036\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetWeddingDate__C13NpcCollection\n"
-    "    adds r4, r0, #0\n"
-    "    mov ip, r4\n"
-    "    movs r3, #0xc8\n"
-    "    str r3, [sp, #4]\n"
-    "    ldrb r0, [r6, #0x10]\n"
-    "    lsrs r2, r0, #3\n"
-    "    lsls r1, r2, #3\n"
-    "    subs r1, r1, r2\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    lsrs r0, r0, #0x1d\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #8]\n"
-    "    add r0, sp, #8\n"
-    "    add r2, sp, #4\n"
-    "    cmp r3, r1\n"
-    "    bls .Ljp_08010FF6\n"
-    "    adds r2, r0, #0\n"
-    ".Ljp_08010FF6:\n"
-    "    ldr r7, [r2]\n"
-    "    str r3, [sp, #0xc]\n"
-    "    ldrb r0, [r4]\n"
-    "    lsrs r2, r0, #3\n"
-    "    lsls r1, r2, #3\n"
-    "    subs r1, r1, r2\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    lsrs r0, r0, #0x1d\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #0x10]\n"
-    "    add r2, sp, #0x10\n"
-    "    add r0, sp, #0xc\n"
-    "    cmp r3, r1\n"
-    "    bls .Ljp_08011014\n"
-    "    adds r0, r2, #0\n"
-    ".Ljp_08011014:\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r7, r0\n"
-    "    bne .Ljp_08011036\n"
-    "    mov r0, sb\n"
-    "    lsls r1, r0, #0x1e\n"
-    "    mov r0, ip\n"
-    "    ldrb r2, [r0, #1]\n"
-    "    lsls r0, r2, #0x1e\n"
-    "    cmp r1, r0\n"
-    "    bne .Ljp_08011036\n"
-    "    lsls r0, r2, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    adds r0, #1\n"
-    "    cmp r5, r0\n"
-    "    bne .Ljp_08011036\n"
-    "    movs r1, #1\n"
-    "    mov r8, r1\n"
-    ".Ljp_08011036:\n"
-    "    ldr r5, .Ljp_080110D4 @ =0x00001D6C\n"
-    "    adds r4, r6, r5\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bne .Ljp_08011052\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetDaysSinceRivalEvent__C12Bachelorette\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_08011052\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    ".Ljp_08011052:\n"
-    "    ldr r1, .Ljp_080110D8 @ =0x00001E28\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bne .Ljp_0801106E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetDaysSinceRivalEvent__C12Bachelorette\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_0801106E\n"
-    "    movs r5, #1\n"
-    "    mov r8, r5\n"
-    ".Ljp_0801106E:\n"
-    "    ldr r0, .Ljp_080110DC @ =0x00001EB8\n"
-    "    adds r4, r6, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bne .Ljp_0801108A\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetDaysSinceRivalEvent__C12Bachelorette\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_0801108A\n"
-    "    movs r1, #1\n"
-    "    mov r8, r1\n"
-    ".Ljp_0801108A:\n"
-    "    ldr r5, .Ljp_080110E0 @ =0x00001EE4\n"
-    "    adds r4, r6, r5\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bne .Ljp_080110A6\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetDaysSinceRivalEvent__C12Bachelorette\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_080110A6\n"
-    "    movs r0, #1\n"
-    "    mov r8, r0\n"
-    ".Ljp_080110A6:\n"
-    "    ldr r1, .Ljp_080110E4 @ =0x00001F38\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C12Bachelorette\n"
-    "    cmp r0, #4\n"
-    "    bne .Ljp_080110C2\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetDaysSinceRivalEvent__C12Bachelorette\n"
-    "    cmp r0, #5\n"
-    "    bne .Ljp_080110C2\n"
-    "    movs r5, #1\n"
-    "    mov r8, r5\n"
-    ".Ljp_080110C2:\n"
-    "    mov r0, r8\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljp_080110E8\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0801114A\n"
-    "    .align 2, 0\n"
-    ".Ljp_080110CC: .word gMandatorySunnyCalendarDates\n"
-    ".Ljp_080110D0: .word 0x00001CD4\n"
-    ".Ljp_080110D4: .word 0x00001D6C\n"
-    ".Ljp_080110D8: .word 0x00001E28\n"
-    ".Ljp_080110DC: .word 0x00001EB8\n"
-    ".Ljp_080110E0: .word 0x00001EE4\n"
-    ".Ljp_080110E4: .word 0x00001F38\n"
-    ".Ljp_080110E8:\n"
-    "    bl rand\n"
-    "    asrs r2, r0, #2\n"
-    "    movs r0, #0xff\n"
-    "    ands r2, r0\n"
-    "    mov r1, sb\n"
-    "    lsls r0, r1, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_08011118\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_08011106\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08011110\n"
-    "    b .Ljp_0801114C\n"
-    ".Ljp_08011106:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_0801112A\n"
-    "    cmp r0, #3\n"
-    "    beq .Ljp_08011136\n"
-    "    b .Ljp_0801114C\n"
-    ".Ljp_08011110:\n"
-    "    cmp r2, #0xb3\n"
-    "    bls .Ljp_0801114A\n"
-    "    movs r0, #1\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_08011118:\n"
-    "    cmp r2, #0xe5\n"
-    "    bhi .Ljp_08011120\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_08011120:\n"
-    "    subs r2, #0xe6\n"
-    "    cmp r2, #0xc\n"
-    "    bls .Ljp_0801114A\n"
-    "    movs r0, #3\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_0801112A:\n"
-    "    cmp r2, #0xcd\n"
-    "    bhi .Ljp_08011132\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_08011132:\n"
-    "    movs r0, #1\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_08011136:\n"
-    "    cmp r2, #0x7f\n"
-    "    bhi .Ljp_0801113E\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_0801113E:\n"
-    "    subs r2, #0x80\n"
-    "    cmp r2, #0x65\n"
-    "    bhi .Ljp_08011148\n"
-    "    movs r0, #2\n"
-    "    b .Ljp_0801114A\n"
-    ".Ljp_08011148:\n"
-    "    movs r0, #4\n"
-    ".Ljp_0801114A:\n"
-    "    str r0, [r6, #0xc]\n"
-    ".Ljp_0801114C:\n"
-    "    ldr r1, [r6, #8]\n"
-    "    mov r0, sl\n"
-    "    ldr r2, [sp, #0x18]\n"
-    "    bl DayUpdate__4FarmiRC8GameDate\n"
-    "    ldrb r1, [r6, #0x11]\n"
-    "    lsls r0, r1, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08011180\n"
-    "    lsls r0, r1, #0x1e\n"
-    "    lsrs r7, r0, #0x1e\n"
-    "    ldr r5, .Ljp_080111E0 @ =0x000009DC\n"
-    "    adds r4, r6, r5\n"
-    "    ldr r1, .Ljp_080111E4 @ =0x00001AA8\n"
-    "    adds r0, r6, r1\n"
-    "    cmp r4, r0\n"
-    "    bhs .Ljp_08011180\n"
-    "    adds r5, r0, #0\n"
-    ".Ljp_08011172:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl OnSeasonChange__9FieldPlot6Season\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    blo .Ljp_08011172\n"
-    ".Ljp_08011180:\n"
-    "    ldr r0, .Ljp_080111E8 @ =0x00001BD8\n"
-    "    adds r5, r6, r0\n"
-    "    adds r0, r5, #0\n"
-    "    bl UpdateFarmerDailyCounters\n"
-    "    ldr r1, .Ljp_080111EC @ =0x00001C70\n"
-    "    adds r0, r6, r1\n"
-    "    bl DayUpdate__3Dog\n"
-    "    ldr r1, .Ljp_080111F0 @ =0x00002C74\n"
-    "    adds r0, r6, r1\n"
-    "    bl UpdateTVShoppingDeliveryCountdown\n"
-    "    ldr r0, .Ljp_080111F4 @ =0x00001CD4\n"
-    "    adds r4, r6, r0\n"
-    "    ldr r1, .Ljp_080111F8 @ =0x0000214C\n"
-    "    adds r2, r6, r1\n"
-    "    mov r0, sl\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r1, [sp, #0x14]\n"
-    "    adds r3, r5, #0\n"
-    "    bl DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl InitializeSchedules__13NpcCollectionRC18GameStateSaveImage\n"
-    "    ldr r1, .Ljp_080111FC @ =0x00001F64\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsConstructionComplete__C4Gotz\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_080111CA\n"
-    "    b .Ljp_08011308\n"
-    ".Ljp_080111CA:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetConstruction__C4Gotz\n"
-    "    cmp r0, #0xd\n"
-    "    bls .Ljp_080111D6\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080111D6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljp_08011200 @ =.Ljp_08011204\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_080111E0: .word 0x000009DC\n"
-    ".Ljp_080111E4: .word 0x00001AA8\n"
-    ".Ljp_080111E8: .word 0x00001BD8\n"
-    ".Ljp_080111EC: .word 0x00001C70\n"
-    ".Ljp_080111F0: .word 0x00002C74\n"
-    ".Ljp_080111F4: .word 0x00001CD4\n"
-    ".Ljp_080111F8: .word 0x0000214C\n"
-    ".Ljp_080111FC: .word 0x00001F64\n"
-    ".Ljp_08011200: .word .Ljp_08011204\n"
-    ".Ljp_08011204: @ jump table\n"
-    "    .word .Ljp_080112F8 @ case 0\n"
-    "    .word .Ljp_0801123C @ case 1\n"
-    "    .word .Ljp_0801125C @ case 2\n"
-    "    .word .Ljp_08011268 @ case 3\n"
-    "    .word .Ljp_08011274 @ case 4\n"
-    "    .word .Ljp_0801127C @ case 5\n"
-    "    .word .Ljp_0801128A @ case 6\n"
-    "    .word .Ljp_08011298 @ case 7\n"
-    "    .word .Ljp_080112A6 @ case 8\n"
-    "    .word .Ljp_080112B4 @ case 9\n"
-    "    .word .Ljp_080112C2 @ case 10\n"
-    "    .word .Ljp_080112D0 @ case 11\n"
-    "    .word .Ljp_080112DE @ case 12\n"
-    "    .word .Ljp_080112EC @ case 13\n"
-    ".Ljp_0801123C:\n"
-    "    movs r5, #0xfa\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r4, r6, r5\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetUpgradeLevel__C9FarmHouse\n"
-    "    cmp r0, #1\n"
-    "    bhi .Ljp_08011254\n"
-    "    adds r0, r4, #0\n"
-    "    bl UpgradeHouseLevel__9FarmHouse\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_08011254:\n"
-    "    adds r0, r4, #0\n"
-    "    bl AddBathroom__9FarmHouse\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_0801125C:\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r6, r1\n"
-    "    bl Upgrade__4Coop\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_08011268:\n"
-    "    movs r5, #0xbe\n"
-    "    lsls r5, r5, #3\n"
-    "    adds r0, r6, r5\n"
-    "    bl Upgrade__4Barn\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_08011274:\n"
-    "    adds r0, r6, #0\n"
-    "    bl MarkTownCottageOwned__18GameStateSaveImage\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_0801127C:\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    movs r1, #0\n"
-    "    bl SetWindowStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_0801128A:\n"
-    "    movs r5, #0xfa\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r0, r6, r5\n"
-    "    movs r1, #1\n"
-    "    bl SetWindowStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_08011298:\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    movs r1, #2\n"
-    "    bl SetWindowStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112A6:\n"
-    "    movs r5, #0xfa\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r0, r6, r5\n"
-    "    movs r1, #0\n"
-    "    bl SetMailboxStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112B4:\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    movs r1, #1\n"
-    "    bl SetMailboxStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112C2:\n"
-    "    movs r5, #0xfa\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r0, r6, r5\n"
-    "    movs r1, #2\n"
-    "    bl SetMailboxStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112D0:\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    movs r1, #0\n"
-    "    bl SetDoghouseStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112DE:\n"
-    "    movs r5, #0xfa\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r0, r6, r5\n"
-    "    movs r1, #1\n"
-    "    bl SetDoghouseStyle__9FarmHouseUi\n"
-    "    b .Ljp_080112F8\n"
-    ".Ljp_080112EC:\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r6, r1\n"
-    "    movs r1, #2\n"
-    "    bl SetDoghouseStyle__9FarmHouseUi\n"
-    ".Ljp_080112F8:\n"
-    "    ldr r5, .Ljp_08011304 @ =0x00001F64\n"
-    "    adds r0, r6, r5\n"
-    "    bl FinishConstruction__4Gotz\n"
-    "    b .Ljp_0801130E\n"
-    "    .align 2, 0\n"
-    ".Ljp_08011304: .word 0x00001F64\n"
-    ".Ljp_08011308:\n"
-    "    adds r0, r4, #0\n"
-    "    bl UpdateConstructionWorksite__4Gotz\n"
-    ".Ljp_0801130E:\n"
-    "    ldr r0, .Ljp_08011334 @ =0x00001DAC\n"
-    "    adds r4, r6, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsOrderComplete__C7Saibara\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0801138A\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetOrder__C7Saibara\n"
-    "    cmp r0, #0x24\n"
-    "    beq .Ljp_08011358\n"
-    "    cmp r0, #0x24\n"
-    "    bgt .Ljp_08011338\n"
-    "    cmp r0, #0x23\n"
-    "    beq .Ljp_0801133E\n"
-    "    b .Ljp_0801138A\n"
-    "    .align 2, 0\n"
-    ".Ljp_08011334: .word 0x00001DAC\n"
-    ".Ljp_08011338:\n"
-    "    cmp r0, #0x25\n"
-    "    beq .Ljp_08011372\n"
-    "    b .Ljp_0801138A\n"
-    ".Ljp_0801133E:\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800C5C4__C4Coop\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0801138A\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800C888__4Coop\n"
-    "    b .Ljp_0801138A\n"
-    ".Ljp_08011358:\n"
-    "    movs r5, #0xbe\n"
-    "    lsls r5, r5, #3\n"
-    "    adds r4, r6, r5\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800CF00__C4Barn\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0801138A\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800D3A0__4Barn\n"
-    "    b .Ljp_0801138A\n"
-    ".Ljp_08011372:\n"
-    "    movs r0, #0xbe\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r4, r6, r0\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800CF08__C4Barn\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0801138A\n"
-    "    adds r0, r4, #0\n"
-    "    bl method_0800D3B8__4Barn\n"
-    ".Ljp_0801138A:\n"
-    "    ldrb r0, [r6, #0x11]\n"
-    "    lsls r0, r0, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_080113A4\n"
-    "    ldr r1, .Ljp_080113A0 @ =0x00001AA8\n"
-    "    adds r0, r6, r1\n"
-    "    bl StartMoneyAccountSeason\n"
-    "    b .Ljp_080113AC\n"
-    "    .align 2, 0\n"
-    ".Ljp_080113A0: .word 0x00001AA8\n"
-    ".Ljp_080113A4:\n"
-    "    ldr r5, .Ljp_080113E0 @ =0x00001AA8\n"
-    "    adds r0, r6, r5\n"
-    "    bl StartMoneyAccountDay\n"
-    ".Ljp_080113AC:\n"
-    "    ldr r1, .Ljp_080113E4 @ =0x000034C8\n"
-    "    adds r0, r6, r1\n"
-    "    bl Reset__14FieldItemState\n"
-    "    ldr r5, .Ljp_080113E8 @ =0x000034DC\n"
-    "    adds r0, r6, r5\n"
-    "    bl ResetWildDogRuntimeState\n"
-    "    ldrb r1, [r6, #3]\n"
-    "    movs r0, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r6, #3]\n"
-    "    ldrb r1, [r6, #4]\n"
-    "    movs r0, #2\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r6, #4]\n"
-    "    add sp, #0x1c\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_080113E0: .word 0x00001AA8\n"
-    ".Ljp_080113E4: .word 0x000034C8\n"
-    ".Ljp_080113E8: .word 0x000034DC\n"
-);
+void GameStateSaveImage::DayUpdate()
+{
+    offered_small_fish_at_beach = false;
+    clock.weather_today = clock.weather_tomorrow;
+    GameDate forecast;
+    forecast.season = clock.calendar.date.GetSeason();
+    u32 today = clock.calendar.date.GetDay() + 1;
+    // Compare the forecast as a one-based day without narrowing it into a date.
+    i32 forecast_day = today + 1;
+    if (today == DAY_30) {
+        forecast.season = static_cast<Season>(forecast.season + 1);
+        forecast_day = 1;
+    }
+    i32 mandatory_sunny = 0;
+    for (i32 index = 0; index < 25; ++index) {
+        // The table stores one-based days in the same format as birthdays.
+        Season const season = forecast.GetSeason();
+        u8 const packed_date = gMandatorySunnyCalendarDates[index];
+        CharacterBirthdayDate const date = { packed_date };
+
+        if (season == date.fields.season
+            && forecast_day == date.fields.day)
+            mandatory_sunny = 1;
+    }
+    if (npcs.GetPartnerCharacterId() == 0) {
+        WeddingDate const & wedding = npcs.GetWeddingDate();
+        // The original clamps the calendar and wedding years separately.
+        u32 current_year_limit = 200;
+        u32 unbounded_current_year = clock.calendar.GetYear();
+        u32 current_year = BoundDayIndex(current_year_limit, unbounded_current_year);
+        u32 wedding_year_limit = 200;
+        u32 unbounded_wedding_year = wedding.GetYear();
+        u32 wedding_year = BoundDayIndex(wedding_year_limit, unbounded_wedding_year);
+        if (current_year == wedding_year && forecast.season == wedding.date.GetSeason()
+            && forecast_day == static_cast<i32>(wedding.date.GetDay() + 1))
+            mandatory_sunny = 1;
+    }
+    if (npcs.popuri.GetRivalEventCount() == 4 && npcs.popuri.GetDaysSinceRivalEvent() == 5)
+        mandatory_sunny = 1;
+    if (npcs.mary.GetRivalEventCount() == 4 && npcs.mary.GetDaysSinceRivalEvent() == 5)
+        mandatory_sunny = 1;
+    if (npcs.karen.GetRivalEventCount() == 4 && npcs.karen.GetDaysSinceRivalEvent() == 5)
+        mandatory_sunny = 1;
+    if (npcs.elli.GetRivalEventCount() == 4 && npcs.elli.GetDaysSinceRivalEvent() == 5)
+        mandatory_sunny = 1;
+    if (npcs.ann.GetRivalEventCount() == 4 && npcs.ann.GetDaysSinceRivalEvent() == 5)
+        mandatory_sunny = 1;
+    if (mandatory_sunny == 1) {
+        clock.weather_tomorrow = WEATHER_SUNNY;
+    } else {
+        u32 random = (rand() >> 2) & 255;
+        // This test folds to false. Its branch preserves agbcp's register allocation
+        // for the forecast and the mandatory-sunshine flag.
+        if ((static_cast<u32>(static_cast<u16>(random)) >> 16) != 0)
+            random = (random + 1) * (random + 2);
+        switch (forecast.season) {
+        case SEASON_SPRING:
+            if (random <= 179)
+                clock.weather_tomorrow = WEATHER_SUNNY;
+            else
+                clock.weather_tomorrow = WEATHER_RAIN;
+            break;
+        case SEASON_SUMMER:
+            if (random <= 229)
+                clock.weather_tomorrow = WEATHER_SUNNY;
+            else if ((random -= 230) <= 12)
+                clock.weather_tomorrow = WEATHER_RAIN;
+            else
+                clock.weather_tomorrow = WEATHER_TYPHOON;
+            break;
+        case SEASON_FALL:
+            if (random <= 205)
+                clock.weather_tomorrow = WEATHER_SUNNY;
+            else
+                clock.weather_tomorrow = WEATHER_RAIN;
+            break;
+        case SEASON_WINTER:
+            if (random <= 127)
+                clock.weather_tomorrow = WEATHER_SUNNY;
+            else if ((random -= 128) <= 101)
+                clock.weather_tomorrow = WEATHER_SNOW;
+            else {
+                // The shifted status folds to zero and keeps the original
+                // register allocation across the rival-wedding checks.
+                clock.weather_tomorrow = WEATHER_SNOWSTORM
+                    + (static_cast<u32>(static_cast<u8>(mandatory_sunny)) >> 8);
+            }
+            break;
+        }
+    }
+    farm.DayUpdate(clock.weather_today, clock.calendar.date);
+    if (clock.calendar.date.GetDay() == 0) {
+        Season season = clock.calendar.date.GetSeason();
+        FieldPlot * plot = farm.field.plots;
+        while (plot < farm.field.plots + ARRAY_COUNT(farm.field.plots)) {
+            plot->OnSeasonChange(season);
+            ++plot;
+        }
+    }
+    UpdateFarmerDailyCounters(farmer);
+    dog.DayUpdate();
+    UpdateTVShoppingDeliveryCountdown(&tv_shopping);
+    npcs.DayUpdate(clock, event_state, farmer, farm);
+    npcs.InitializeSchedules(*this);
+    if (npcs.gotz.IsConstructionComplete()) {
+        switch (npcs.gotz.GetConstruction()) {
+        case Gotz::CONSTRUCTION_NONE:
+            break;
+        case Gotz::CONSTRUCTION_UPGRADE_FARMHOUSE:
+            if (farm.farm_house.GetUpgradeLevel() <= FARMHOUSE_UPGRADE_FIRST_EXTENSION)
+                farm.farm_house.UpgradeHouseLevel();
+            else
+                farm.farm_house.AddBathroom();
+            break;
+        case Gotz::CONSTRUCTION_UPGRADE_COOP:
+            farm.coop.Upgrade();
+            break;
+        case Gotz::CONSTRUCTION_UPGRADE_BARN:
+            farm.barn.Upgrade();
+            break;
+        case Gotz::CONSTRUCTION_BUILD_TOWN_COTTAGE:
+            MarkTownCottageOwned();
+            break;
+        case Gotz::CONSTRUCTION_WINDOW_WITH_SHUTTERS:
+            farm.farm_house.SetWindowStyle(0);
+            break;
+        case Gotz::CONSTRUCTION_WINDOW_WITHOUT_SHUTTERS:
+            farm.farm_house.SetWindowStyle(1);
+            break;
+        case Gotz::CONSTRUCTION_ROUND_WINDOW:
+            farm.farm_house.SetWindowStyle(2);
+            break;
+        case Gotz::CONSTRUCTION_RED_MAILBOX:
+            farm.farm_house.SetMailboxStyle(0);
+            break;
+        case Gotz::CONSTRUCTION_BLUE_MAILBOX:
+            farm.farm_house.SetMailboxStyle(1);
+            break;
+        case Gotz::CONSTRUCTION_STRANGE_MAILBOX:
+            farm.farm_house.SetMailboxStyle(2);
+            break;
+        case Gotz::CONSTRUCTION_RED_DOGHOUSE:
+            farm.farm_house.SetDoghouseStyle(0);
+            break;
+        case Gotz::CONSTRUCTION_BLUE_DOGHOUSE:
+            farm.farm_house.SetDoghouseStyle(1);
+            break;
+        case Gotz::CONSTRUCTION_STRANGE_DOGHOUSE:
+            farm.farm_house.SetDoghouseStyle(2);
+            break;
+        }
+        npcs.gotz.FinishConstruction();
+    } else {
+        npcs.gotz.UpdateConstructionWorksite();
+    }
+    if (npcs.saibara.IsOrderComplete()) {
+        switch (static_cast<i32>(npcs.saibara.GetOrder())) {
+        case BLACKSMITH_ORDER_MAYONNAISE_MAKER:
+            if (!farm.coop.method_0800C5C4())
+                farm.coop.method_0800C888();
+            break;
+        case BLACKSMITH_ORDER_CHEESE_MAKER:
+            if (!farm.barn.method_0800CF00())
+                farm.barn.method_0800D3A0();
+            break;
+        case BLACKSMITH_ORDER_YARN_MAKER:
+            if (!farm.barn.method_0800CF08())
+                farm.barn.method_0800D3B8();
+            break;
+        }
+    }
+    if (clock.calendar.date.GetDay() == 0)
+        StartMoneyAccountSeason(&money_account);
+    else
+        StartMoneyAccountDay(&money_account);
+    field_items.Reset();
+    ResetWildDogRuntimeState(wild_dog);
+    mountain_cottage_fireplace_lit = false;
+    town_cottage_fireplace_lit = false;
+}
 
 
 bool GameStateSaveImage::CollectShippingRevenue()
