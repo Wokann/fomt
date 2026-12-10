@@ -66,9 +66,9 @@ struct NewGameMenuCore : HardwareContext {
     IndexedResourceArchive resources;
     ObjTileCollectionEntry state_entry;
     ObjPaletteCollectionEntry resource_entry;
-    HardwareSpriteOamRecord option_attributes;
+    NewGameMenuSpriteAttributes option_attributes;
     IndexedResourceHandle selector_resource;
-    HardwareSpriteOamRecord selector_attributes;
+    NewGameMenuSpriteAttributes selector_attributes;
     u32 active_row;
     u8 choices[6];
     u8 unk_8A[2];

@@ -128,6 +128,8 @@ struct NewGameMenuSpriteAttributes {
     union {
         NewGameMenuSpriteAttributeBits bits;
         HardwareSpriteOamWords words;
+        // Preserve a sprite archive record when copying it into menu OAM.
+        HardwareSpriteOamRecord archive_record;
     };
 };
 
