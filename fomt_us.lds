@@ -849,16 +849,16 @@ SECTIONS
     .iwram :
     ALIGN(4)
     {
-        src/main.o(.iwram);
-        src/new.o(.data);
-        src/hardware_sprite_buffer.o(.rodata);
-        src/iwram_sprite_submit.o(.text);
-        src/iwram_font.o(.text);
-        src/interrupt_dispatch.o(.iwram);
-        src/libc_random.o(.data);
-        src/iwram_sort.o(.text);
-        src/iwram_palette_blend.o(.text);
-        src/allocation_failure.o(.data);
+        src/main.o(.text.iwram);
+        src/new.o(.data.iwram);
+        src/hardware_sprite_buffer.o(.rodata.iwram);
+        src/iwram_sprite_submit.o(.text.iwram);
+        src/iwram_font.o(.text.iwram);
+        src/iwram_interrupt_dispatch.o(.text.iwram);
+        src/libc_random.o(.data.iwram);
+        src/iwram_sort.o(.text.iwram);
+        src/iwram_palette_blend.o(.text.iwram);
+        src/allocation_failure.o(.data.iwram);
     } > IWRAM AT> ROM = 0xFF
 
     __iwram_vma     = ADDR(.iwram);

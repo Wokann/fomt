@@ -1,7 +1,7 @@
 #include "rgb5_blend_weights.h"
 
 extern "C" void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * second,
-    Rgb5BlendWeights weights) NAKED;
+    Rgb5BlendWeights weights) NAKED SECTION(".text.iwram");
 
 void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * second,
     Rgb5BlendWeights weights)

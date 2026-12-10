@@ -34,7 +34,7 @@ static inline void AdjustUnsignedWordHeap(u32 * first, ptrdiff_t hole, ptrdiff_t
     PushUnsignedWordHeap(first, hole, top, value);
 }
 
-void MakeUnsignedWordHeap(u32 * first, u32 * last)
+SECTION(".text.iwram") void MakeUnsignedWordHeap(u32 * first, u32 * last)
 {
     if (last - first < 2)
         return;
@@ -60,13 +60,13 @@ static inline void PopUnsignedWordHeap(u32 * first, u32 * last)
     PopUnsignedWordHeap(first, last - 1, last - 1, u32(*(last - 1)));
 }
 
-void SortUnsignedWordHeap(u32 * first, u32 * last)
+SECTION(".text.iwram") void SortUnsignedWordHeap(u32 * first, u32 * last)
 {
     while (last - first > 1)
         PopUnsignedWordHeap(first, last--);
 }
 
-void SortUnsignedWords(u32 * first, u32 * last)
+SECTION(".text.iwram") void SortUnsignedWords(u32 * first, u32 * last)
 {
     MakeUnsignedWordHeap(first, last);
     SortUnsignedWordHeap(first, last);

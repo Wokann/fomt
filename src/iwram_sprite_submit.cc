@@ -49,7 +49,7 @@ static inline u32 PackWorldSpriteCoordinates(u32 coordinates,
     return flags | ((y_word >> 24) | (x_word >> 7));
 }
 
-extern "C" u32 SubmitWorldSpriteRecords(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
+extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
     u32 priorities, u32 sort_key, IndexedResourceSpriteRange const & range,
     GameObjectBase * palette_source, u32 tile_offset,
     GameScenePaletteIndices const & palette_map)

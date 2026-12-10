@@ -90,5 +90,4 @@ void operator delete[](void * ptr, std::nothrow_t const & nothrow)
 }
 
 // The initialized callback belongs to the existing IWRAM load image.
-// Keep ordinary .data storage instead of an untyped assembler definition.
-std::new_handler __new_handler __attribute__((section(".data"))) = nullptr;
+std::new_handler __new_handler SECTION(".data.iwram") = nullptr;

@@ -12,7 +12,7 @@ static inline u8 * NextGlyphTileRow(u8 * row, u32 line)
     return row;
 }
 
-extern "C" void DrawGlyph2Tile(FontDoubleWidthGlyph const * glyph, FontGlyphTiles * destination)
+extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const * glyph, FontGlyphTiles * destination)
 {
     u8 const * source = reinterpret_cast<u8 const *>(glyph);
     u8 * row = reinterpret_cast<u8 *>(destination);
@@ -118,7 +118,7 @@ extern "C" void DrawGlyph2Tile(FontDoubleWidthGlyph const * glyph, FontGlyphTile
     }
 }
 
-extern "C" void DrawGlyph1Tile(FontSingleWidthGlyph const * glyph, FontGlyphTiles * destination)
+extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const * glyph, FontGlyphTiles * destination)
 {
     u8 const * source = reinterpret_cast<u8 const *>(glyph);
     u8 * row = reinterpret_cast<u8 *>(destination);

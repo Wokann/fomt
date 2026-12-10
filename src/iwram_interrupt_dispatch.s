@@ -1,6 +1,6 @@
     .include "asm/macro.inc"
     .syntax unified
-    .section .iwram, "ax", %progbits
+    .section .text.iwram, "ax", %progbits
 
 .include "asm/gba.inc"
 arm_func_start DispatchInterrupt

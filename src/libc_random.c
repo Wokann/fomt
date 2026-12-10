@@ -1,6 +1,6 @@
 #include "libc_random.h"
 
-u32 gRandomSeed = 1;
+u32 gRandomSeed SECTION(".data.iwram") = 1;
 
 void srand(unsigned int seed)
 {

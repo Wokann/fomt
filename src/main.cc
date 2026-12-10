@@ -75,7 +75,7 @@ void HandleSoftResetKeyInterrupt(void)
     }
 }
 
-void HandleGamePakInterrupt(void) __attribute__((section(".iwram")));
+void HandleGamePakInterrupt(void) SECTION(".text.iwram");
 
 void HandleGamePakInterrupt(void)
 {

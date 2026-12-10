@@ -4,9 +4,8 @@
 #include "gbaio.h"
 #include "gbasvc.h"
 
-// A distinct initialized IWRAM data run, before the grouped sprite renderer.
-// Its halfword lookup requires two-byte alignment, not per-record sections.
-struct HardwareSpriteDimensions const gHardwareSpriteDimensions[3][4] = {
+// Indexed sprite rendering reads width and height together as a halfword.
+struct HardwareSpriteDimensions const gHardwareSpriteDimensions[3][4] SECTION(".rodata.iwram") = {
     { { 8, 8 }, { 16, 16 }, { 32, 32 }, { 64, 64 } },
     { { 16, 8 }, { 32, 8 }, { 32, 16 }, { 64, 32 } },
     { { 8, 16 }, { 8, 32 }, { 16, 32 }, { 32, 64 } },
