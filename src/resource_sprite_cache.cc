@@ -1,7 +1,9 @@
 #include "resource_sprite_cache.hh"
 #include "allocation_failure.hh"
-#include <stdlib.h>
+#include <functional>
 #include <new>
+#include <stdlib.h>
+#include <string.h>
 
 
 void RotateRedBlackTreeLeft(RedBlackTreeNode * node, RedBlackTreeNode *& root)
@@ -571,302 +573,128 @@ void EraseResourceSpritePaletteNodes(ResourceSpritePaletteCache * cache, Resourc
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".thumb\n"
-    "    .align 2, 0\n"
-    "\tthumb_func_start DrawCachedResourceSprites\n"
-    "DrawCachedResourceSprites: \n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x28\n"
-    "\tmov sl, r0\n"
-    "\tstr r1, [sp, #0x10]\n"
-    "\tstr r3, [sp, #0x14]\n"
-    "\tldr r0, [r2, #8]\n"
-    "\tstr r0, [sp, #0x18]\n"
-    "\tldr r1, [r2, #0x10]\n"
-    "\tstr r1, [sp, #0x1c]\n"
-    "\tldr r3, [r2]\n"
-    "\tmovs r0, #0\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .L080E2BD8\n"
-    "\tldrh r0, [r2, #4]\n"
-    ".L080E2BD8:\n"
-    "\tlsls r0, r0, #3\n"
-    "\tadds r0, r3, r0\n"
-    "\tstr r0, [sp, #0x20]\n"
-    "\tcmp r3, r0\n"
-    "\tbne .L080E2BE4\n"
-    "\tb .L080E2DA2\n"
-    ".L080E2BE4:\n"
-    "\tldm r3!, {r0, r1}\n"
-    "\tstr r0, [sp]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tldr r2, [sp]\n"
-    "\tlsls r0, r2, #7\n"
-    "\tasrs r6, r0, #0x17\n"
-    "\tldr r0, [sp, #0x14]\n"
-    "\tadds r6, r6, r0\n"
-    "\tstr r3, [sp, #0x24]\n"
-    "\tcmp r6, #0xef\n"
-    "\tble .L080E2BFC\n"
-    "\tb .L080E2D98\n"
-    ".L080E2BFC:\n"
-    "\tmov r0, sp\n"
-    "\tldrb r0, [r0]\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tasrs r0, r0, #0x18\n"
-    "\tmov r8, r0\n"
-    "\tldr r1, [sp, #0x48]\n"
-    "\tadd r8, r1\n"
-    "\tmov r0, r8\n"
-    "\tcmp r0, #0x9f\n"
-    "\tble .L080E2C12\n"
-    "\tb .L080E2D98\n"
-    ".L080E2C12:\n"
-    "\tlsls r1, r2, #0x10\n"
-    "\tlsrs r1, r1, #0x1e\n"
-    "\tlsls r1, r1, #2\n"
-    "\tlsrs r0, r2, #0x1e\n"
-    "\tadds r1, r1, r0\n"
-    "\tldr r2, .L080E2C84 @ =gResourceSpritePackedCellSizes\n"
-    "\tlsrs r0, r1, #1\n"
-    "\tadds r0, r0, r2\n"
-    "\tldrb r2, [r0]\n"
-    "\tmovs r0, #1\n"
-    "\tands r1, r0\n"
-    "\tlsls r1, r1, #2\n"
-    "\tasrs r2, r1\n"
-    "\tmovs r3, #3\n"
-    "\tadds r1, r2, #0\n"
-    "\tands r1, r3\n"
-    "\tmovs r4, #8\n"
-    "\tadds r0, r4, #0\n"
-    "\tlsls r0, r1\n"
-    "\tadds r0, r6, r0\n"
-    "\tcmp r0, #0\n"
-    "\tbgt .L080E2C40\n"
-    "\tb .L080E2D98\n"
-    ".L080E2C40:\n"
-    "\tlsrs r1, r2, #2\n"
-    "\tands r1, r3\n"
-    "\tadds r0, r4, #0\n"
-    "\tlsls r0, r1\n"
-    "\tadd r0, r8\n"
-    "\tcmp r0, #0\n"
-    "\tbgt .L080E2C50\n"
-    "\tb .L080E2D98\n"
-    ".L080E2C50:\n"
-    "\tldr r0, [sp, #4]\n"
-    "\tlsls r0, r0, #0x16\n"
-    "\tlsrs r0, r0, #0x11\n"
-    "\tldr r1, [sp, #0x18]\n"
-    "\tadds r0, r1, r0\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r1, sl\n"
-    "\tadds r1, #4\n"
-    "\tadd r7, sp, #8\n"
-    "\tldr r4, [r1, #4]\n"
-    "\tldr r2, [r4, #4]\n"
-    "\tmov ip, r1\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E2C8E\n"
-    "\tadds r5, r0, #0\n"
-    ".L080E2C6E:\n"
-    "\tmovs r3, #0\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tcmp r0, r5\n"
-    "\tbhs .L080E2C78\n"
-    "\tmovs r3, #1\n"
-    ".L080E2C78:\n"
-    "\tcmp r3, #0\n"
-    "\tbne .L080E2C88\n"
-    "\tadds r4, r2, #0\n"
-    "\tldr r2, [r4, #8]\n"
-    "\tb .L080E2C8A\n"
-    "\t.align 2, 0\n"
-    ".L080E2C84: .word gResourceSpritePackedCellSizes\n"
-    ".L080E2C88:\n"
-    "\tldr r2, [r2, #0xc]\n"
-    ".L080E2C8A:\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E2C6E\n"
-    ".L080E2C8E:\n"
-    "\tldr r3, [r1, #4]\n"
-    "\tcmp r4, r3\n"
-    "\tbeq .L080E2CA4\n"
-    "\tmovs r2, #0\n"
-    "\tldr r1, [r7]\n"
-    "\tldr r0, [r4, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E2CA0\n"
-    "\tmovs r2, #1\n"
-    ".L080E2CA0:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E2CA6\n"
-    ".L080E2CA4:\n"
-    "\tadds r4, r3, #0\n"
-    ".L080E2CA6:\n"
-    "\tmov r0, ip\n"
-    "\tldr r1, [r0, #4]\n"
-    "\teors r1, r4\n"
-    "\trsbs r0, r1, #0\n"
-    "\torrs r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbge .L080E2CBE\n"
-    "\tldr r1, [r4, #0x14]\n"
-    "\tmov r0, sl\n"
-    "\tbl GetObjTileIndex\n"
-    "\tb .L080E2CC2\n"
-    ".L080E2CBE:\n"
-    "\tmovs r0, #1\n"
-    "\trsbs r0, r0, #0\n"
-    ".L080E2CC2:\n"
-    "\tmov sb, r0\n"
-    "\tcmp r0, #0\n"
-    "\tblt .L080E2D98\n"
-    "\tldr r0, [sp, #4]\n"
-    "\tlsls r0, r0, #0x10\n"
-    "\tlsrs r0, r0, #0x1c\n"
-    "\tlsls r0, r0, #5\n"
-    "\tldr r1, [sp, #0x1c]\n"
-    "\tadds r0, r1, r0\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tmov r1, sl\n"
-    "\tadds r1, #0x18\n"
-    "\tadd r7, sp, #0xc\n"
-    "\tldr r4, [r1, #4]\n"
-    "\tldr r2, [r4, #4]\n"
-    "\tmov ip, r1\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E2D02\n"
-    "\tadds r5, r0, #0\n"
-    ".L080E2CE8:\n"
-    "\tmovs r3, #0\n"
-    "\tldr r0, [r2, #0x10]\n"
-    "\tcmp r0, r5\n"
-    "\tbhs .L080E2CF2\n"
-    "\tmovs r3, #1\n"
-    ".L080E2CF2:\n"
-    "\tcmp r3, #0\n"
-    "\tbne .L080E2CFC\n"
-    "\tadds r4, r2, #0\n"
-    "\tldr r2, [r4, #8]\n"
-    "\tb .L080E2CFE\n"
-    ".L080E2CFC:\n"
-    "\tldr r2, [r2, #0xc]\n"
-    ".L080E2CFE:\n"
-    "\tcmp r2, #0\n"
-    "\tbne .L080E2CE8\n"
-    ".L080E2D02:\n"
-    "\tldr r3, [r1, #4]\n"
-    "\tcmp r4, r3\n"
-    "\tbeq .L080E2D18\n"
-    "\tmovs r2, #0\n"
-    "\tldr r1, [r7]\n"
-    "\tldr r0, [r4, #0x10]\n"
-    "\tcmp r1, r0\n"
-    "\tbhs .L080E2D14\n"
-    "\tmovs r2, #1\n"
-    ".L080E2D14:\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .L080E2D1A\n"
-    ".L080E2D18:\n"
-    "\tadds r4, r3, #0\n"
-    ".L080E2D1A:\n"
-    "\tmov r0, ip\n"
-    "\tldr r1, [r0, #4]\n"
-    "\teors r1, r4\n"
-    "\trsbs r0, r1, #0\n"
-    "\torrs r0, r1\n"
-    "\tcmp r0, #0\n"
-    "\tbge .L080E2D36\n"
-    "\tldr r1, [r4, #0x14]\n"
-    "\tmov r0, sl\n"
-    "\tadds r0, #0x14\n"
-    "\tbl GetObjPaletteBank\n"
-    "\tadds r4, r0, #0\n"
-    "\tb .L080E2D3A\n"
-    ".L080E2D36:\n"
-    "\tmovs r4, #1\n"
-    "\trsbs r4, r4, #0\n"
-    ".L080E2D3A:\n"
-    "\tcmp r4, #0\n"
-    "\tblt .L080E2D98\n"
-    "\tmov r1, r8\n"
-    "\tlsls r0, r1, #0x18\n"
-    "\tlsrs r0, r0, #0x18\n"
-    "\tldr r1, .L080E2DB4 @ =0xFFFFFF00\n"
-    "\tldr r3, [sp]\n"
-    "\tands r3, r1\n"
-    "\torrs r3, r0\n"
-    "\tldr r0, .L080E2DB8 @ =0x000001FF\n"
-    "\tands r6, r0\n"
-    "\tlsls r1, r6, #0x10\n"
-    "\tldr r0, .L080E2DBC @ =0xFE00FFFF\n"
-    "\tands r3, r0\n"
-    "\torrs r3, r1\n"
-    "\tstr r3, [sp]\n"
-    "\tmov r1, sb\n"
-    "\tlsls r0, r1, #0x16\n"
-    "\tlsrs r0, r0, #0x16\n"
-    "\tldr r1, .L080E2DC0 @ =0xFFFFFC00\n"
-    "\tmov r5, sp\n"
-    "\tldr r2, [sp, #4]\n"
-    "\tands r2, r1\n"
-    "\torrs r2, r0\n"
-    "\tlsls r0, r4, #0x10\n"
-    "\tlsrs r0, r0, #0x10\n"
-    "\tmovs r1, #0xf\n"
-    "\tands r0, r1\n"
-    "\tlsls r0, r0, #0xc\n"
-    "\tldr r1, .L080E2DC4 @ =0xFFFF0FFF\n"
-    "\tands r2, r1\n"
-    "\torrs r2, r0\n"
-    "\tstr r2, [sp, #4]\n"
-    "\tldr r0, [sp, #0x10]\n"
-    "\tldrb r2, [r0]\n"
-    "\tcmp r2, #0x7f\n"
-    "\tbhi .L080E2D98\n"
-    "\tlsls r0, r2, #3\n"
-    "\tadds r0, #4\n"
-    "\tldr r1, [sp, #0x10]\n"
-    "\tadds r0, r1, r0\n"
-    "\tstr r3, [r0]\n"
-    "\tldrh r1, [r5, #4]\n"
-    "\tstrh r1, [r0, #4]\n"
-    "\tadds r0, r2, #1\n"
-    "\tldr r1, [sp, #0x10]\n"
-    "\tstrb r0, [r1]\n"
-    ".L080E2D98:\n"
-    "\tldr r3, [sp, #0x24]\n"
-    "\tldr r0, [sp, #0x20]\n"
-    "\tcmp r3, r0\n"
-    "\tbeq .L080E2DA2\n"
-    "\tb .L080E2BE4\n"
-    ".L080E2DA2:\n"
-    "\tadd sp, #0x28\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".L080E2DB4: .word 0xFFFFFF00\n"
-    ".L080E2DB8: .word 0x000001FF\n"
-    ".L080E2DBC: .word 0xFE00FFFF\n"
-    ".L080E2DC0: .word 0xFFFFFC00\n"
-    ".L080E2DC4: .word 0xFFFF0FFF\n"
-    "\n"
+extern u8 const gResourceSpritePackedCellSizes[];
 
-);
+static inline ResourceSpriteTileConstIterator FindResourceTileCacheEntry(
+    ResourceSpriteTileCache const & cache, IndexedResourceTileUnit const * const & source,
+    ResourceSpriteTileCache const * & end_cache)
+{
+    RedBlackTreeNode const * candidate = cache.header;
+    ResourceSpriteTileNode const * node = static_cast<ResourceSpriteTileNode const *>(candidate->parent);
+    // Keep the receiver live for the end-iterator read after traversal.
+    register ResourceSpriteTileCache const * receiver asm("r12") = &cache;
+    asm ("" : "+r"(receiver) : "l"(node), "l"(candidate));
+    end_cache = receiver;
+    std::less<IndexedResourceTileUnit const *> less;
+    while (node != nullptr) {
+        if (!less(node->entry.source, source)) {
+            candidate = node;
+            node = static_cast<ResourceSpriteTileNode const *>(node->left);
+        } else {
+            node = static_cast<ResourceSpriteTileNode const *>(node->right);
+        }
+    }
+    if (candidate == cache.header || less(source, static_cast<ResourceSpriteTileNode const *>(candidate)->entry.source))
+        candidate = cache.header;
+    return ResourceSpriteTileConstIterator(candidate);
+}
+
+static inline ResourceSpritePaletteConstIterator FindResourcePaletteCacheEntry(
+    ResourceSpritePaletteCache const & cache, IndexedResourcePaletteBank const * const & source,
+    ResourceSpritePaletteCache const * & end_cache)
+{
+    RedBlackTreeNode const * candidate = cache.header;
+    ResourceSpritePaletteNode const * node = static_cast<ResourceSpritePaletteNode const *>(candidate->parent);
+    register ResourceSpritePaletteCache const * receiver asm("r12") = &cache;
+    asm ("" : "+r"(receiver) : "l"(node), "l"(candidate));
+    end_cache = receiver;
+    std::less<IndexedResourcePaletteBank const *> less;
+    while (node != nullptr) {
+        if (!less(node->entry.source, source)) {
+            candidate = node;
+            node = static_cast<ResourceSpritePaletteNode const *>(node->left);
+        } else {
+            node = static_cast<ResourceSpritePaletteNode const *>(node->right);
+        }
+    }
+    if (candidate == cache.header || less(source, static_cast<ResourceSpritePaletteNode const *>(candidate)->entry.source))
+        candidate = cache.header;
+    return ResourceSpritePaletteConstIterator(candidate);
+}
+
+static inline i32 ResolveCachedTileIndex(ResourceSpriteRendererStorage & storage, ResourceSpriteTileCache const & cache,
+    IndexedResourceTileUnit const * const & source)
+{
+    ResourceSpriteTileCache const * end_cache;
+    ResourceSpriteTileConstIterator entry = FindResourceTileCacheEntry(cache, source, end_cache);
+    RedBlackTreeNode * const volatile & header = end_cache->header;
+    ResourceSpriteTileConstIterator end(header);
+    return entry != end
+        ? static_cast<i32>(GetObjTileIndex(&storage.tiles,
+            static_cast<ResourceSpriteTileNode const *>(entry.node)->entry.handle))
+        : -1;
+}
+
+static inline i32 ResolveCachedPaletteBank(ResourceSpriteRendererStorage & storage, ResourceSpritePaletteCache const & cache,
+    IndexedResourcePaletteBank const * const & source)
+{
+    ResourceSpritePaletteCache const * end_cache;
+    ResourceSpritePaletteConstIterator entry = FindResourcePaletteCacheEntry(cache, source, end_cache);
+    RedBlackTreeNode * const volatile & header = end_cache->header;
+    ResourceSpritePaletteConstIterator end(header);
+    return entry != end
+        ? static_cast<i32>(GetObjPaletteBank(&storage.palettes,
+            static_cast<ResourceSpritePaletteNode const *>(entry.node)->entry.handle))
+        : -1;
+}
+
+void DrawCachedResourceSprites(ResourceSpriteRendererStorage * storage, HardwareSpriteBufferState * buffer,
+    IndexedResourceGroupResult const * group, i32 x, i32 y)
+{
+    IndexedResourceTileUnit const * tiles = group->tiles.GetData();
+    IndexedResourcePaletteBank const * palettes = group->palettes.GetData();
+    HardwareSpriteOamRecord const * current = group->sprites.Data();
+    HardwareSpriteOamRecord const * end = current + group->sprites.Count();
+    for (; current != end; ++current) {
+        HardwareSpriteOamRecord sprite = *current;
+        i16 const local_x = sprite.x;
+        i32 screen_x = local_x;
+        screen_x += x;
+        if (screen_x >= 240)
+            continue;
+        i32 screen_y = sprite.y;
+        screen_y += y;
+        if (screen_y >= 160)
+            continue;
+        u32 cell = sprite.shape * 4 + sprite.size;
+        u32 sizes = gResourceSpritePackedCellSizes[cell / 2] >> ((cell & 1) * 4);
+        if (screen_x + (8 << (sizes & 3)) <= 0)
+            continue;
+        if (screen_y + (8 << ((sizes >> 2) & 3)) <= 0)
+            continue;
+        IndexedResourceTileUnit const * const tile_source = tiles + sprite.tile_index;
+        ResourceSpriteTileCache const & tile_cache = storage->tile_cache;
+        i32 tile_index = ResolveCachedTileIndex(*storage, tile_cache, tile_source);
+        if (tile_index < 0)
+            continue;
+        IndexedResourcePaletteBank const * const palette_source = palettes + sprite.palette_bank;
+        ResourceSpritePaletteCache const & palette_cache = storage->palette_cache;
+        i32 palette_bank = ResolveCachedPaletteBank(*storage, palette_cache, palette_source);
+        if (palette_bank < 0)
+            continue;
+        sprite.y = screen_y;
+        sprite.x = screen_x;
+        sprite.tile_index = tile_index;
+        sprite.palette_bank = palette_bank;
+        u32 index = buffer->sprite_count;
+        if (index < ARRAY_COUNT(buffer->sprites)) {
+            HardwareSpriteOamWords & target = buffer->sprites[index].words;
+            // Attribute writes leave the slot's affine coefficient intact.
+            memcpy(&target, &sprite, offsetof(HardwareSpriteOamWords, affine_coefficient));
+            buffer->sprite_count = index + 1;
+        }
+    }
+}
 
 inline ResourceSpriteTileCache::ResourceSpriteTileCache(Allocator const & input)
     : allocator(NodeAllocator(input)), header(nullptr)
