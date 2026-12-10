@@ -3,11 +3,8 @@
 #include "prelude.h"
 #include "scene_special_merchant_shop.hh"
 #include "item.hh"
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-);
+#include "font_decimal.hh"
+#include "font_draw.hh"
 
 enum SpecialMerchantShopPhase {
     SPECIAL_MERCHANT_BROWSE,
@@ -27,343 +24,121 @@ SpecialMerchantShopSceneCore::~SpecialMerchantShopSceneCore()
 {
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start DrawCatalog__28SpecialMerchantShopSceneCore\n"
-    "DrawCatalog__28SpecialMerchantShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x140\n"
-    "adds r7, r0, #0\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r0, #4\n"
-    "str r0, [sp, #0x134]\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lspecial_merchant_2_0160\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r1, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r1, #4]\n"
-    "add r6, sp, #0x88\n"
-    "str r4, [r6]\n"
-    "strh r4, [r6, #4]\n"
-    "add r5, sp, #0x90\n"
-    "str r4, [r5]\n"
-    "strh r4, [r5, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r3, r7, #0\n"
-    "adds r3, #0x20\n"
-    "movs r2, #0x24\n"
-    "adds r2, r2, r7\n"
-    "mov ip, r2\n"
-    "ldr r0, [r7, #0x20]\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r3, r0\n"
-    "adds r2, r0, #0\n"
-    "mov r1, ip\n"
-    "ldr r4, [r3]\n"
-    "cmp r1, r2\n"
-    "beq .Lspecial_merchant_2_0092\n"
-    ".Lspecial_merchant_2_008c:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-    "bne .Lspecial_merchant_2_008c\n"
-    ".Lspecial_merchant_2_0092:\n"
-    "mov r1, ip\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #4\n"
-    "subs r0, r4, r0\n"
-    "str r0, [r3]\n"
-    "movs r2, #0\n"
-    "mov sl, r2\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp sl, r0\n"
-    "blo .Lspecial_merchant_2_00ae\n"
-    "b .Lspecial_merchant_2_025c\n"
-    ".Lspecial_merchant_2_00ae:\n"
-    "movs r4, #0\n"
-    "mov sb, r4\n"
-    "movs r5, #0\n"
-    "adds r0, r3, #0\n"
-    "adds r0, r7, r0\n"
-    "str r0, [sp, #0x138]\n"
-    "add r6, sp, #0xa0\n"
-    "movs r1, #0xaa\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r7\n"
-    "mov r8, r1\n"
-    ".Lspecial_merchant_2_00c4:\n"
-    "add r1, sp, #8\n"
-    "ldr r2, [sp, #0x134]\n"
-    "lsls r0, r2, #3\n"
-    "strh r0, [r1]\n"
-    "mov r3, r8\n"
-    "ldr r0, [r3]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lspecial_merchant_2_0164\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r2, sp, #0x12c\n"
-    "str r0, [r2]\n"
-    "str r1, [r2, #4]\n"
-    "ldr r1, [r2]\n"
-    "cmp r1, #0xa\n"
-    "beq .Lspecial_merchant_2_0168\n"
-    "add r4, sp, #0x128\n"
-    "adds r0, r4, #0\n"
-    "bl __7ArticleUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C7Article\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "add r4, sp, #0x4c\n"
-    "adds r0, r4, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa0\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r1, sp, #0x80\n"
-    "adds r0, r6, #0\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r4}\n"
-    "stm r1!, {r2, r4}\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lspecial_merchant_2_0210\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lspecial_merchant_2_0158\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lspecial_merchant_2_0158:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    "b .Lspecial_merchant_2_0210\n"
-    ".align 2, 0\n"
-    ".Lspecial_merchant_2_0160: .word gCommonIndexedResourceArchive\n"
-    ".Lspecial_merchant_2_0164: .word gSpecialMerchantShopCatalog\n"
-    ".Lspecial_merchant_2_0168:\n"
-    "mov r3, sp\n"
-    "adds r3, #0xc0\n"
-    "str r3, [sp, #0x13c]\n"
-    "adds r0, r3, #0\n"
-    "ldr r1, .Lspecial_merchant_2_0298\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0xf0\n"
-    "strh r5, [r0]\n"
-    "strh r5, [r0, #2]\n"
-    "add r0, sp, #0xf4\n"
-    "ldr r1, [sp, #0x13c]\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x108\n"
-    "strh r5, [r0]\n"
-    "strh r5, [r0, #2]\n"
-    "strh r5, [r0, #4]\n"
-    "strh r5, [r0, #6]\n"
-    "strh r5, [r0, #8]\n"
-    "str r5, [r0, #0xc]\n"
-    "mov r4, sb\n"
-    "strb r4, [r0, #0x10]\n"
-    "strb r4, [r0, #0x11]\n"
-    "str r5, [r0, #0x14]\n"
-    "strb r4, [r0, #0x18]\n"
-    "add r0, sp, #0x124\n"
-    "strb r4, [r0]\n"
-    "add r0, sp, #0xf4\n"
-    "ldr r1, [r0]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r0, #0xc]\n"
-    "add r0, sp, #0xf8\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa0\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r1, sp, #0x80\n"
-    "adds r0, r6, #0\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3}\n"
-    "stm r1!, {r2, r3}\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "ldr r4, [sp, #0x13c]\n"
-    "mov ip, r4\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lspecial_merchant_2_020a\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lspecial_merchant_2_0204\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lspecial_merchant_2_0204:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lspecial_merchant_2_020a:\n"
-    "ldr r0, .Lspecial_merchant_2_029c\n"
-    "mov r1, ip\n"
-    "str r0, [r1]\n"
-    ".Lspecial_merchant_2_0210:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "ldr r2, [sp, #0x134]\n"
-    "lsls r4, r2, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "add r0, sp, #0x12c\n"
-    "ldr r0, [r0, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+
+extern "C" u8 const gCommonIndexedResourceArchive[];
+extern "C" u8 const gSpecialMerchantRecordPlayerArchive[];
+
+static inline SpecialMerchantShopCatalogEntry GetSpecialMerchantShopCatalogEntry(u32 selection)
+{
+    return gSpecialMerchantShopCatalog[selection];
+}
+
+typedef void (*BuildCatalogIconGroup)(IndexedResourceGroupResult *, IndexedResourceProvider const *, u32);
+
+// Preserve the copy emitted for the old compiler's group return slot.
+extern "C" void CopyCatalogIconGroup(void *, void const *, u32) asm("memcpy");
+
+static inline void ReadCatalogIconGroup(IndexedResourceHandle const & handle, ShopScreenRow & row)
+{
+    // This provider ABI passes an aggregate result in an explicit output slot.
+    IndexedResourceProvider const * provider = handle.resource;
+    BuildCatalogIconGroup const * table = *reinterpret_cast<BuildCatalogIconGroup const * const *>(provider);
+    u32 const group_index = handle.CurrentGroupIndex();
+    // Preserve address formation through the adjacent row and icon work records.
+    uptr const returned_group_offset = sizeof(ShopScreenRow) + sizeof(IndexedResourceArchive)
+        + sizeof(ShopScreenSprite) + sizeof(IndexedResourceGroupResult);
+    IndexedResourceGroupResult * const result = reinterpret_cast<IndexedResourceGroupResult *>(
+        reinterpret_cast<uptr>(&row) + (static_cast<u32>(static_cast<u16>(group_index)) >> 16)
+        + returned_group_offset);
+    enum { BUILD_GROUP_ENTRY = 4 };
+    BuildCatalogIconGroup const build = table[BUILD_GROUP_ENTRY];
+    build(result, provider, group_index);
+}
+
+void SpecialMerchantShopSceneCore::DrawCatalog()
+{
+    ShopScreenRow row;
+    row.x = 16;
+    i32 tile_row = 4;
+    IndexedResourceArchive article_archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite article_sprite(&article_archive);
+    IndexedResourceGroupResult current_group;
+    // The virtual group builder fills this aligned stack slot.
+    u32 icon_return_storage[sizeof(IndexedResourceGroupResult) / sizeof(u32)];
+
+    ClearScrollBuffer(scroll.value);
+    // Keep the original range-clearing cursors and the count load independent.
+    u32 * count_address = &rows.count;
+    register ShopScreenRow * first asm("r12") = rows.Begin();
+    ShopScreenRow * const last = &rows[static_cast<u32 const volatile &>(rows.count)];
+    register ShopScreenRow const * finish asm("r2") = last;
+    register ShopScreenRow * current asm("r1") = first;
+    asm ("" : "+r"(first), "+r"(count_address));
+    u32 const previous_count = *count_address;
+    asm ("" : : "r"(current), "r"(finish));
+    if (current != finish) {
+        do {
+            current->~ShopScreenRow();
+            ++current;
+        } while (current != finish);
+    }
+    *count_address = previous_count - (last - first);
+
+    u32 index = 0;
+    if (index < catalog.count) {
+        u32 const * catalog_count;
+        do {
+            u32 const * selection = &catalog.entries[index];
+            row.y = tile_row * 8;
+            SpecialMerchantShopCatalogEntry entry = GetSpecialMerchantShopCatalogEntry(*selection);
+            catalog_count = &catalog.count;
+
+            if (entry.item_id != SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL) {
+                Article article(entry.item_id);
+                u16 const icon_id = article.GetIconId();
+                ResolveIndexedResourceHandle(&article_sprite.handle, icon_id);
+
+                IndexedResourceGroupResult * const returned = reinterpret_cast<IndexedResourceGroupResult *>(icon_return_storage);
+                ReadCatalogIconGroup(article_sprite.handle, row);
+                CopyCatalogIconGroup(returned, returned, sizeof(*returned));
+                current_group = *returned;
+                row.tiles = static_cast<IndexedResourceTileUnit * const volatile &>(current_group.tiles.data);
+                row.palette = static_cast<IndexedResourcePaletteBank * const volatile &>(current_group.palettes.data);
+                rows.PushBack(row);
+            } else {
+                IndexedResourceArchive player_archive(gSpecialMerchantRecordPlayerArchive);
+                ShopScreenSprite player_sprite(&player_archive);
+
+                IndexedResourceGroupResult * const returned = reinterpret_cast<IndexedResourceGroupResult *>(icon_return_storage);
+                ReadCatalogIconGroup(player_sprite.handle, row);
+                CopyCatalogIconGroup(returned, returned, sizeof(*returned));
+                current_group = *returned;
+                row.tiles = static_cast<IndexedResourceTileUnit * const volatile &>(current_group.tiles.data);
+                row.palette = static_cast<IndexedResourcePaletteBank * const volatile &>(current_group.palettes.data);
+                rows.PushBack(row);
+            }
+
+            u16 * const price_tile = &scroll.value->rows[tile_row][25];
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(entry.price, price_tile, 0xA0, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(entry.price, price_tile, 0xA0, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "str r5, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "ldr r0, [sp, #0x134]\n"
-    "adds r0, #2\n"
-    "str r0, [sp, #0x134]\n"
-    "movs r1, #4\n"
-    "add r8, r1\n"
-    "movs r2, #1\n"
-    "add sl, r2\n"
-    "ldr r3, [sp, #0x138]\n"
-    "ldr r0, [r3]\n"
-    "cmp sl, r0\n"
-    "bhs .Lspecial_merchant_2_025c\n"
-    "b .Lspecial_merchant_2_00c4\n"
-    ".Lspecial_merchant_2_025c:\n"
-    "movs r0, #0\n"
-    "strh r0, [r7, #0xc]\n"
-    "movs r4, #0xc9\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r7, r2]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [sp, #0x134]\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r0, .Lspecial_merchant_2_029c\n"
-    "str r0, [sp, #0x18]\n"
-    "add sp, #0x140\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lspecial_merchant_2_0298: .word gSpecialMerchantRecordPlayerArchive\n"
-    ".Lspecial_merchant_2_029c: .word __vt_23IndexedResourceProvider\n"
-    "\n"
-);
+            // Keep the fill width in the same register as the original layout.
+            i32 width;
+            do {
+                width = 32;
+            } while (0);
+            Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, width);
+            tile_row += 2;
+        } while (++index < *catalog_count);
+    }
+
+    scroll_y = 0;
+    cursor.y.value = 40;
+    ResetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, (tile_row + 8) * 8);
+}
 
 #include "shop_ui.hh"
 void SpecialMerchantShopSceneCore::UpdateDescription(u32 selection)
@@ -381,7 +156,6 @@ void SpecialMerchantShopSceneCore::UpdateDescription(u32 selection)
 
 #include "game_state.hh"
 #include "hardware_blend_owner.hh"
-#include "font_decimal.hh"
 
 void SpecialMerchantShopSceneCore::Run()
 {
