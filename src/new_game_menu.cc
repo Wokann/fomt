@@ -33,6 +33,7 @@ extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
 #include "hardware_interrupt_guard.hh"
 #include "hardware_sound.hh"
 #include "sram_image.hh"
+#include <stddef.h>
 #include <string.h>
 
 #include <new>
@@ -299,444 +300,131 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
     return false;
 }
 
-// Shared native constructor for JP/US/EU/DE. Keep the complete body
-// while the recovered C++ temporary lifetimes remain unmatched.
-// Calls, vtables and external data use real relocatable symbols.
+enum NewGameDisplayOptionBit {
+    CLOCK_DISPLAY_BIT = 1,
+    PORTRAIT_DISPLAY_BIT = 2,
+    NAMEPLATE_DISPLAY_BIT = 3,
+};
+
+static inline void ApplyDisplayVisibility(NewGameMenuCore * core,
+    GameDisplayOptions const & display, NewGameMenuSpriteAttributes const & sprite)
+{
+    u8 const & options = reinterpret_cast<u8 const &>(display);
+    u8 hide_clock = !((options >> CLOCK_DISPLAY_BIT) & 1);
+    core->choices[3] = hide_clock;
+    SubmitNewGameMenuChoiceSprite(core, 3, sprite);
+    u8 hide_portrait = !((options >> PORTRAIT_DISPLAY_BIT) & 1);
+    core->choices[4] = hide_portrait;
+    SubmitNewGameMenuChoiceSprite(core, 4, sprite);
+    u8 hide_nameplate = !((options >> NAMEPLATE_DISPLAY_BIT) & 1);
+    core->choices[5] = hide_nameplate;
+    SubmitNewGameMenuChoiceSprite(core, 5, sprite);
+}
+
+// The running scene and the title menu read their options from different owners.
+static inline void ApplyCurrentDisplayOptions(NewGameMenuCore * core, GameDisplayOptions const & display)
+{
+    NewGameMenuSpriteAttributes const & sprite = core->option_attributes;
+    // Keep the packed-bit test as the Thumb conditional used by the original menu.
+    register u32 choice asm("r1") = 0;
+    u32 raw;
+    memcpy(&raw, &display, sizeof(raw));
+    register u32 bit asm("r0") = raw << 31;
+    asm("cmp %1, #0\n\t"
+        "beq 1f\n\t"
+        "mov %0, #1\n"
+        "1:"
+        : "+l"(choice) : "l"(bit) : "cc");
+    core->choices[2] = choice;
+    SubmitNewGameMenuChoiceSprite(core, 2, sprite);
+    ApplyDisplayVisibility(core, display, sprite);
+}
+
+static inline void ApplySlotDisplayOptions(NewGameMenuCore * core, GameDisplayOptions const & display)
+{
+    NewGameMenuSpriteAttributes const & sprite = core->option_attributes;
+    register u32 choice asm("r1") = 0;
+    asm ("" : : "l"(choice));
+    u32 raw;
+    memcpy(&raw, &display, sizeof(raw));
+    register u32 bit asm("r0") = raw << 31;
+    asm ("" : : "l"(bit));
+    if (bit != 0)
+        choice = 1;
+    asm ("" : : "l"(choice));
+    core->choices[2] = choice;
+    SubmitNewGameMenuChoiceSprite(core, 2, sprite);
+    ApplyDisplayVisibility(core, display, sprite);
+}
+
+NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner next)
+    : HardwareContext(HardwareSpriteBufferParameters(7, 0)),
+      current_save(save),
+      continuation(next),
+      ui_state(0, 31, 15, 0, ObjTileCollection(), ObjPaletteCollection()),
+      music_player_1(1),
+      music_player_2(2),
+      resources(gUiHandCursorArchive),
+      state_entry(2),
+      option_attributes(),
+      selector_resource(&resources, 0, 256),
+      active_row(0),
+      phase(NEW_GAME_MENU_SELECTION)
+{
+    IndexedResourceGroupResult group = resources.IndexedResourceArchive::GetGroupData(0);
+    option_attributes.archive_record = group.sprites.Data()[0];
+    option_attributes.bits.tile_index = state_entry.GetTileIndex();
+    option_attributes.bits.palette_bank = resource_entry.GetIndex();
+    option_attributes.bits.mosaic = 1;
+    selector_attributes = option_attributes;
+
+    for (u32 slot = 0; slot < ARRAY_COUNT(save_slot_status); ++slot) {
+        u32 mask = GetSramSaveSlotMask(&sram);
+        u32 flag = (1u << slot);
+        bool saved = (flag & mask) != 0;
+        if (saved) {
+            u32 offset = GetSramSaveSlotOffset(&sram, slot);
+            u32 status = 0;
+            i32 remaining = 3;
+            do {
+                GameStateSaveImageOwner snapshot(new GameStateSaveImage(sram, offset, status));
+                if (status == 0) {
+                    FormatNewGameSaveSlotSummary(this, save_slot_status[slot], snapshot.get());
+                    saved_display_options[slot] = snapshot.get()->display_options;
+                    break;
+                }
+                // The SRAM constructor has already torn down the failed image.
+                ::operator delete(snapshot.release());
+            } while (--remaining != -1);
+        }
+    }
+
+    u32 last_save_slot = GetLastUsedSramSaveSlot(&sram);
+    if (current_save != nullptr) {
+        choices[0] = 0;
+        choices[1] = last_save_slot != 0;
+        register GameStateSaveImage const * image asm("r0") = current_save;
+        asm ("" : "+l"(image));
+        GameDisplayOptions const & display = image->display_options;
+        ApplyCurrentDisplayOptions(this, display);
+    } else {
+        active_row = 1;
+        choices[0] = 1;
+        choices[1] = last_save_slot != 0;
+        // Form the indexed byte address first, then project the save-options member.
+        register u32 offset asm("r0") = choices[1] * sizeof(GameDisplayOptions);
+        asm("" : "+l"(offset));
+        register u8 const * object asm("r4");
+        asm ("add %0, %1, %2" : "=l"(object) : "l"(offset), "l"(this));
+        GameDisplayOptions const & display = *reinterpret_cast<GameDisplayOptions const *>(
+            object + offsetof(NewGameMenuCore, saved_display_options));
+        ApplySlotDisplayOptions(this, display);
+    }
+}
+
 asm_unified(
     ".include \"asm/macro.inc\"\n"
     ".include \"asm/gba.inc\"\n"
-    "thumb_func_start InitializeNewGameMenuCore\n"
-    "InitializeNewGameMenuCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, r9\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #112\n"
-    "adds r7, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "str r2, [sp, #64]\n"
-    "add r1, sp, #56\n"
-    "movs r0, #7\n"
-    "movs r5, #0\n"
-    "strb r0, [r1, #0]\n"
-    "strb r5, [r1, #1]\n"
-    "adds r0, r7, #0\n"
-    "bl __15HardwareContextRC30HardwareSpriteBufferParameters\n"
-    "ldr r0, .Lnew_game_menu_ctor_1D4\n"
-    "str r0, [r7, #4]\n"
-    "str r4, [r7, #8]\n"
-    "ldr r1, [sp, #64]\n"
-    "ldr r0, [r1, #0]\n"
-    "str r5, [r1, #0]\n"
-    "str r0, [r7, #12]\n"
-    "add r0, sp, #12\n"
-    "bl __17ObjTileCollection\n"
-    "add r4, sp, #16\n"
-    "adds r0, r4, #0\n"
-    "bl __20ObjPaletteCollection\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #16\n"
-    "str r5, [sp, #0]\n"
-    "add r2, sp, #12\n"
-    "str r2, [sp, #4]\n"
-    "str r4, [sp, #8]\n"
-    "movs r1, #0\n"
-    "movs r2, #31\n"
-    "movs r3, #15\n"
-    "bl __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl _._20ObjPaletteCollection\n"
-    "add r0, sp, #12\n"
-    "movs r1, #2\n"
-    "bl _._17ObjTileCollection\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #20\n"
-    "movs r1, #1\n"
-    "bl __23HardwareMusicPlayerSlotUc\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #24\n"
-    "movs r1, #2\n"
-    "bl __23HardwareMusicPlayerSlotUc\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #28\n"
-    "ldr r1, .Lnew_game_menu_ctor_1D8\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "adds r4, r7, #0\n"
-    "adds r4, #76\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeObjTilePoolOwner\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl AllocateObjTileHandle\n"
-    "str r0, [r4, #4]\n"
-    "adds r4, #8\n"
-    "adds r0, r4, #0\n"
-    "bl ConstructObjPalettePoolOwner\n"
-    "adds r0, r4, #0\n"
-    "bl AllocateObjPaletteHandle\n"
-    "str r0, [r4, #4]\n"
-    "movs r0, #0\n"
-    "movs r1, #0\n"
-    "str r0, [r7, #92]\n"
-    "str r1, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #100\n"
-    "movs r3, #128\n"
-    "lsls r3, r3, #1\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #128\n"
-    "str r5, [r0, #0]\n"
-    "adds r0, #12\n"
-    "str r5, [r0, #0]\n"
-    "adds r0, #4\n"
-    "bl __10SramAccess\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #152\n"
-    "movs r1, #1\n"
-    "mov r3, sp\n"
-    "adds r3, #20\n"
-    "str r3, [sp, #108]\n"
-    "movs r3, #0\n"
-    "movs r2, #1\n"
-    "negs r2, r2\n"
-    ".Lnew_game_menu_ctor_E2:\n"
-    "strb r3, [r0, #0]\n"
-    "adds r0, #128\n"
-    "subs r1, #1\n"
-    "cmp r1, r2\n"
-    "bne .Lnew_game_menu_ctor_E2\n"
-    "movs r0, #204\n"
-    "lsls r0, r0, #1\n"
-    "adds r4, r7, r0\n"
-    "movs r5, #1\n"
-    "movs r1, #28\n"
-    "adds r1, r1, r7\n"
-    "mov sl, r1\n"
-    "movs r2, #76\n"
-    "adds r2, r2, r7\n"
-    "mov r8, r2\n"
-    "adds r3, r7, #0\n"
-    "adds r3, #84\n"
-    "str r3, [sp, #68]\n"
-    "movs r0, #144\n"
-    "adds r0, r0, r7\n"
-    "mov r9, r0\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #96\n"
-    "str r1, [sp, #76]\n"
-    "adds r2, r7, #0\n"
-    "adds r2, #97\n"
-    "str r2, [sp, #80]\n"
-    "adds r3, #9\n"
-    "str r3, [sp, #72]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #132\n"
-    "str r0, [sp, #84]\n"
-    "adds r1, #37\n"
-    "str r1, [sp, #88]\n"
-    "adds r2, #37\n"
-    "str r2, [sp, #92]\n"
-    "adds r3, #42\n"
-    "str r3, [sp, #96]\n"
-    "adds r0, #4\n"
-    "str r0, [sp, #100]\n"
-    "adds r1, #4\n"
-    "str r1, [sp, #104]\n"
-    "movs r6, #1\n"
-    "negs r6, r6\n"
-    ".Lnew_game_menu_ctor_13A:\n"
-    "adds r0, r4, #0\n"
-    "bl InitializeGameDisplayOptions\n"
-    "adds r4, #4\n"
-    "subs r5, #1\n"
-    "cmp r5, r6\n"
-    "bne .Lnew_game_menu_ctor_13A\n"
-    "ldr r0, [sp, #108]\n"
-    "mov r1, sl\n"
-    "movs r2, #0\n"
-    "bl GetGroupData__C22IndexedResourceArchiveUi\n"
-    "ldr r0, [sp, #20]\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0, #0]\n"
-    "str r0, [r7, #92]\n"
-    "str r1, [r7, #96]\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2, #4]\n"
-    "mov r0, r8\n"
-    "bl GetObjTileIndex\n"
-    "ldr r3, .Lnew_game_menu_ctor_1DC\n"
-    "adds r1, r3, #0\n"
-    "ands r0, r1\n"
-    "ldr r1, [sp, #76]\n"
-    "ldrh r2, [r1, #0]\n"
-    "ldr r1, .Lnew_game_menu_ctor_1E0\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "ldr r2, [sp, #76]\n"
-    "strh r1, [r2, #0]\n"
-    "ldr r3, [sp, #68]\n"
-    "ldr r1, [r3, #4]\n"
-    "adds r0, r3, #0\n"
-    "bl GetObjPaletteBank\n"
-    "lsls r0, r0, #4\n"
-    "ldr r1, [sp, #80]\n"
-    "ldrb r2, [r1, #0]\n"
-    "movs r1, #15\n"
-    "ands r1, r2\n"
-    "orrs r1, r0\n"
-    "ldr r2, [sp, #80]\n"
-    "strb r1, [r2, #0]\n"
-    "ldr r3, [sp, #72]\n"
-    "ldrb r0, [r3, #0]\n"
-    "movs r1, #16\n"
-    "orrs r0, r1\n"
-    "strb r0, [r3, #0]\n"
-    "ldr r0, [r7, #92]\n"
-    "ldr r1, [r7, #96]\n"
-    "str r0, [r7, #120]\n"
-    "str r1, [r7, #124]\n"
-    "movs r4, #0\n"
-    ".Lnew_game_menu_ctor_1A8:\n"
-    "mov r0, r9\n"
-    "bl GetSramSaveSlotMask\n"
-    "movs r1, #1\n"
-    "lsls r1, r4\n"
-    "ands r1, r0\n"
-    "negs r0, r1\n"
-    "orrs r0, r1\n"
-    "adds r1, r4, #1\n"
-    "mov sl, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lnew_game_menu_ctor_24A\n"
-    "mov r0, r9\n"
-    "adds r1, r4, #0\n"
-    "bl GetSramSaveSlotOffset\n"
-    "mov r8, r0\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #60]\n"
-    "movs r5, #3\n"
-    "add r6, sp, #60\n"
-    "b .Lnew_game_menu_ctor_204\n"
-    ".Lnew_game_menu_ctor_1D4: .word __vt_15NewGameMenuCore\n"
-    ".Lnew_game_menu_ctor_1D8: .word gUiHandCursorArchive\n"
-    ".Lnew_game_menu_ctor_1DC: .word 0x3FF\n"
-    ".Lnew_game_menu_ctor_1E0: .word 0xFFFFFC00\n"
-    ".Lnew_game_menu_ctor_1E4:\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #52]\n"
-    "adds r0, r2, #0\n"
-    "bl __builtin_delete\n"
-    "ldr r0, [sp, #52]\n"
-    "cmp r0, #0\n"
-    "beq .Lnew_game_menu_ctor_1FA\n"
-    "movs r1, #3\n"
-    "bl _._18GameStateSaveImage\n"
-    ".Lnew_game_menu_ctor_1FA:\n"
-    "subs r5, #1\n"
-    "movs r0, #1\n"
-    "negs r0, r0\n"
-    "cmp r5, r0\n"
-    "beq .Lnew_game_menu_ctor_24A\n"
-    ".Lnew_game_menu_ctor_204:\n"
-    "ldr r0, .Lnew_game_menu_ctor_2DC\n"
-    "bl __builtin_new\n"
-    "mov r1, r9\n"
-    "mov r2, r8\n"
-    "adds r3, r6, #0\n"
-    "bl __18GameStateSaveImageR10SramAccessUiRUi\n"
-    "adds r2, r0, #0\n"
-    "str r2, [sp, #52]\n"
-    "ldr r0, [sp, #60]\n"
-    "cmp r0, #0\n"
-    "bne .Lnew_game_menu_ctor_1E4\n"
-    "lsls r1, r4, #7\n"
-    "adds r1, #152\n"
-    "adds r1, r7, r1\n"
-    "adds r0, r7, #0\n"
-    "bl FormatNewGameSaveSlotSummary\n"
-    "ldr r2, [sp, #52]\n"
-    "lsls r0, r4, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r3, #204\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "ldr r3, .Lnew_game_menu_ctor_2E0\n"
-    "adds r1, r2, r3\n"
-    "ldr r1, [r1, #0]\n"
-    "str r1, [r0, #0]\n"
-    "cmp r2, #0\n"
-    "beq .Lnew_game_menu_ctor_24A\n"
-    "adds r0, r2, #0\n"
-    "movs r1, #3\n"
-    "bl _._18GameStateSaveImage\n"
-    ".Lnew_game_menu_ctor_24A:\n"
-    "mov r4, sl\n"
-    "cmp r4, #1\n"
-    "bls .Lnew_game_menu_ctor_1A8\n"
-    "mov r0, r9\n"
-    "bl GetLastUsedSramSaveSlot\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "cmp r0, #0\n"
-    "beq .Lnew_game_menu_ctor_2E4\n"
-    "movs r0, #0\n"
-    "ldr r1, [sp, #84]\n"
-    "strb r0, [r1, #0]\n"
-    "negs r0, r2\n"
-    "orrs r0, r2\n"
-    "lsrs r0, r0, #31\n"
-    "ldr r2, [sp, #88]\n"
-    "strb r0, [r2, #0]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r3, .Lnew_game_menu_ctor_2E0\n"
-    "adds r5, r0, r3\n"
-    "movs r1, #0\n"
-    "ldr r0, [r5, #0]\n"
-    "lsls r0, r0, #31\n"
-    "cmp r0, #0\n"
-    "beq .Lnew_game_menu_ctor_280\n"
-    "movs r1, #1\n"
-    ".Lnew_game_menu_ctor_280:\n"
-    "ldr r0, [sp, #92]\n"
-    "strb r1, [r0, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #2\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r5, #0]\n"
-    "lsrs r0, r0, #1\n"
-    "movs r4, #1\n"
-    "eors r0, r4\n"
-    "ands r0, r4\n"
-    "ldr r1, [sp, #96]\n"
-    "strb r0, [r1, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #3\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r5, #0]\n"
-    "lsrs r0, r0, #2\n"
-    "eors r0, r4\n"
-    "ands r0, r4\n"
-    "ldr r2, [sp, #100]\n"
-    "strb r0, [r2, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #4\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r5, #0]\n"
-    "lsrs r0, r0, #3\n"
-    "eors r0, r4\n"
-    "ands r0, r4\n"
-    "ldr r3, [sp, #104]\n"
-    "strb r0, [r3, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #5\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "b .Lnew_game_menu_ctor_36C\n"
-    ".Lnew_game_menu_ctor_2DC: .word 0x34F4\n"
-    ".Lnew_game_menu_ctor_2E0: .word 0x2210\n"
-    ".Lnew_game_menu_ctor_2E4:\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #128\n"
-    "movs r1, #1\n"
-    "str r1, [r0, #0]\n"
-    "movs r5, #1\n"
-    "ldr r0, [sp, #84]\n"
-    "strb r1, [r0, #0]\n"
-    "negs r0, r2\n"
-    "orrs r0, r2\n"
-    "lsrs r0, r0, #31\n"
-    "ldr r1, [sp, #88]\n"
-    "strb r0, [r1, #0]\n"
-    "ldrb r0, [r1, #0]\n"
-    "lsls r0, r0, #2\n"
-    "adds r4, r0, r7\n"
-    "movs r2, #204\n"
-    "lsls r2, r2, #1\n"
-    "adds r4, r4, r2\n"
-    "movs r1, #0\n"
-    "ldr r0, [r4, #0]\n"
-    "lsls r0, r0, #31\n"
-    "cmp r0, #0\n"
-    "beq .Lnew_game_menu_ctor_314\n"
-    "movs r1, #1\n"
-    ".Lnew_game_menu_ctor_314:\n"
-    "ldr r3, [sp, #92]\n"
-    "strb r1, [r3, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #2\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r4, #0]\n"
-    "lsrs r0, r0, #1\n"
-    "eors r0, r5\n"
-    "ands r0, r5\n"
-    "ldr r1, [sp, #96]\n"
-    "strb r0, [r1, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #3\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r4, #0]\n"
-    "lsrs r0, r0, #2\n"
-    "eors r0, r5\n"
-    "ands r0, r5\n"
-    "ldr r2, [sp, #100]\n"
-    "strb r0, [r2, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #4\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    "ldrb r0, [r4, #0]\n"
-    "lsrs r0, r0, #3\n"
-    "eors r0, r5\n"
-    "ands r0, r5\n"
-    "ldr r3, [sp, #104]\n"
-    "strb r0, [r3, #0]\n"
-    "ldr r2, [r7, #92]\n"
-    "ldr r3, [r7, #96]\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #5\n"
-    "bl SubmitNewGameMenuChoiceSprite\n"
-    ".Lnew_game_menu_ctor_36C:\n"
-    "ldr r0, [sp, #64]\n"
-    "ldr r1, [r0, #0]\n"
-    "cmp r1, #0\n"
-    "beq .Lnew_game_menu_ctor_380\n"
-    "ldr r0, [r1, #0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lnew_game_menu_ctor_380:\n"
-    "adds r0, r7, #0\n"
-    "add sp, #112\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov r9, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-);
-
-asm_unified(
     ".text\n"
     ".thumb\n"
     "thumb_func_start RunNewGameMenuCore\n"
