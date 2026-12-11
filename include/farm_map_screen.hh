@@ -131,12 +131,6 @@ struct FarmMapScreenBuildingPreview
     u16 unused;
 };
 
-struct FarmMapScreenExteriorStyleData
-{
-    u8 doghouse[3];
-    u8 mailbox[3][3];
-};
-
 extern u8 const gUiNavigationArrowArchive[];
 extern u8 const gFarmStatusMapIndexedResourceArchive[];
 
@@ -160,6 +154,5 @@ extern u16 const gFarmMapScreenTileLookup[];
 extern FarmMapScreenBuildingPreview const gFarmMapScreenFarmHousePreviews[];
 extern FarmMapScreenBuildingPreview const gFarmMapScreenCoopPreviews[];
 extern FarmMapScreenBuildingPreview const gFarmMapScreenBarnPreviews[];
-extern FarmMapScreenExteriorStyleData const gFarmMapScreenExteriorStyleData;
 
 #endif // FARM_MAP_SCREEN_HH

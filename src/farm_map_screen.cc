@@ -2,6 +2,8 @@
 #include "calendar.hh"
 #include "game_state.hh"
 #include "hardware_blend.hh"
+#include "hardware_dma.hh"
+#include "map_tile_patch_frame_header.h"
 #include "compression.hh"
 #include "allocation_failure.hh"
 #include "unknown_inlines.hh"
@@ -131,388 +133,154 @@ void FarmMapScreenCore::CopyTilemapRect(u32 screen_block, u32 x, u32 y,
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "\t.global LoadGraphics__17FarmMapScreenCore\n"
-    "\t.thumb_func\n"
-    "LoadGraphics__17FarmMapScreenCore:\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x20\n"
-    "\tmov sb, r0\n"
-    "\tldr r0, [r0, #8]\n"
-    "\tadds r0, #0x10\n"
-    "\tbl GetCalendarEffectiveSeason\n"
-    "\tmovs r1, #0\n"
-    "\tcmp r0, #3\n"
-    "\tbne .Ljp_0806E90E\n"
-    "\tmovs r1, #1\n"
-    ".Ljp_0806E90E:\n"
-    "\tstr r1, [sp, #0xc]\n"
-    "\tldr r0, .Ljp_0806E9C8\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_0806E918\n"
-    "\tldr r0, .Ljp_0806E9CC\n"
-    ".Ljp_0806E918:\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #0x13\n"
-    "\tbl Unpack\n"
-    "\tldr r0, .Ljp_0806E9D0\n"
-    "\tldr r1, [sp, #0xc]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_0806E92A\n"
-    "\tldr r0, .Ljp_0806E9D4\n"
-    ".Ljp_0806E92A:\n"
-    "\tmovs r1, #0xa0\n"
-    "\tlsls r1, r1, #0x13\n"
-    "\tmovs r2, #0x80\n"
-    "\tlsls r2, r2, #2\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tldr r2, .Ljp_0806E9D8\n"
-    "\tldr r3, [sp, #0xc]\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .Ljp_0806E940\n"
-    "\tldr r2, .Ljp_0806E9DC\n"
-    ".Ljp_0806E940:\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x1c\n"
-    "\tbl LoadTilemap__17FarmMapScreenCoreUiPCUc\n"
-    "\tldr r2, .Ljp_0806E9E0\n"
-    "\tldr r0, [sp, #0xc]\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_0806E952\n"
-    "\tldr r2, .Ljp_0806E9E4\n"
-    ".Ljp_0806E952:\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x18\n"
-    "\tbl LoadTilemap__17FarmMapScreenCoreUiPCUc\n"
-    "\tldr r2, .Ljp_0806E9E8\n"
-    "\tldr r1, [sp, #0xc]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_0806E964\n"
-    "\tldr r2, .Ljp_0806E9EC\n"
-    ".Ljp_0806E964:\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x14\n"
-    "\tbl LoadTilemap__17FarmMapScreenCoreUiPCUc\n"
-    "\tmovs r1, #0\n"
-    "\tldr r2, [sp, #0xc]\n"
-    "\tlsls r2, r2, #2\n"
-    "\tstr r2, [sp, #0x1c]\n"
-    "\tldr r3, [sp, #0xc]\n"
-    "\tlsls r3, r3, #1\n"
-    "\tstr r3, [sp, #0x18]\n"
-    "\tmov r2, sb\n"
-    "\tldr r0, [r2, #8]\n"
-    "\tldr r3, .Ljp_0806E9F0\n"
-    "\tadds r3, r0, r3\n"
-    "\tstr r3, [sp, #0x10]\n"
-    "\tmovs r0, #0x1f\n"
-    "\tmov ip, r0\n"
-    ".Ljp_0806E988:\n"
-    "\tmovs r2, #0\n"
-    "\tmov r8, r2\n"
-    "\tadds r7, r1, #0\n"
-    "\tadds r7, #0xb\n"
-    "\tadds r3, r1, #1\n"
-    "\tstr r3, [sp, #0x14]\n"
-    "\tlsrs r0, r7, #5\n"
-    "\tlsls r5, r0, #1\n"
-    "\tmov sl, r5\n"
-    "\tadds r0, r7, #0\n"
-    "\tmov r2, ip\n"
-    "\tands r0, r2\n"
-    "\tlsls r0, r0, #6\n"
-    "\tmovs r3, #0xc0\n"
-    "\tlsls r3, r3, #0x13\n"
-    "\tadds r6, r0, r3\n"
-    "\tmovs r0, #0xac\n"
-    "\tmuls r0, r1, r0\n"
-    "\tldr r1, [sp, #0x10]\n"
-    "\tadds r4, r0, r1\n"
-    ".Ljp_0806E9B0:\n"
-    "\tmov r2, r8\n"
-    "\tadds r2, #0x11\n"
-    "\tldr r0, [r4]\n"
-    "\tlsls r0, r0, #0x1e\n"
-    "\tlsrs r0, r0, #0x1e\n"
-    "\tcmp r0, #1\n"
-    "\tbeq .Ljp_0806E9F4\n"
-    "\tcmp r0, #1\n"
-    "\tble .Ljp_0806EA3E\n"
-    "\tcmp r0, #2\n"
-    "\tbeq .Ljp_0806EA24\n"
-    "\tb .Ljp_0806EA3E\n"
-    ".Ljp_0806E9C8: .word gFarmMapBackgroundTilesLz\n"
-    ".Ljp_0806E9CC: .word gFarmMapWinterBackgroundTilesLz\n"
-    ".Ljp_0806E9D0: .word gFarmMapBackgroundPalette\n"
-    ".Ljp_0806E9D4: .word gFarmMapWinterBackgroundPalette\n"
-    ".Ljp_0806E9D8: .word gFarmMapBg3TilemapLz\n"
-    ".Ljp_0806E9DC: .word gFarmMapWinterBg3TilemapLz\n"
-    ".Ljp_0806E9E0: .word gFarmMapBg2TilemapLz\n"
-    ".Ljp_0806E9E4: .word gFarmMapWinterBg2TilemapLz\n"
-    ".Ljp_0806E9E8: .word gFarmMapBg1TilemapLz\n"
-    ".Ljp_0806E9EC: .word gFarmMapWinterBg1TilemapLz\n"
-    ".Ljp_0806E9F0: .word 0x000009DC\n"
-    ".Ljp_0806E9F4:\n"
-    "\tlsrs r1, r2, #5\n"
-    "\tadd r1, sl\n"
-    "\tadds r1, #0x1c\n"
-    "\tlsls r1, r1, #0xb\n"
-    "\tadds r0, r7, #0\n"
-    "\tmov r3, ip\n"
-    "\tands r0, r3\n"
-    "\tlsls r0, r0, #6\n"
-    "\tmovs r3, #0xc0\n"
-    "\tlsls r3, r3, #0x13\n"
-    "\tadds r0, r0, r3\n"
-    "\tadds r1, r1, r0\n"
-    "\tadds r0, r2, #0\n"
-    "\tmov r3, ip\n"
-    "\tands r0, r3\n"
-    "\tlsls r0, r0, #1\n"
-    "\tadds r1, r1, r0\n"
-    "\tldr r3, .Ljp_0806EA20\n"
-    "\tadds r0, r3, #0\n"
-    "\tstrh r0, [r1]\n"
-    "\tb .Ljp_0806EA3E\n"
-    "\t.align 2, 0\n"
-    ".Ljp_0806EA20: .word 0x00009186\n"
-    ".Ljp_0806EA24:\n"
-    "\tlsrs r0, r2, #5\n"
-    "\tadds r0, r5, r0\n"
-    "\tadds r0, #0x1c\n"
-    "\tlsls r0, r0, #0xb\n"
-    "\tadds r0, r0, r6\n"
-    "\tadds r1, r2, #0\n"
-    "\tmov r3, ip\n"
-    "\tands r1, r3\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r3, .Ljp_0806EBE0\n"
-    "\tadds r1, r3, #0\n"
-    "\tstrh r1, [r0]\n"
-    ".Ljp_0806EA3E:\n"
-    "\tldr r1, [r4]\n"
-    "\tlsls r0, r1, #0x14\n"
-    "\tlsrs r0, r0, #0x1c\n"
-    "\tcmp r0, #8\n"
-    "\tbgt .Ljp_0806EA70\n"
-    "\tcmp r0, #1\n"
-    "\tblt .Ljp_0806EA70\n"
-    "\tlsls r0, r1, #0x18\n"
-    "\tlsrs r3, r0, #0x1a\n"
-    "\tcmp r3, #0x26\n"
-    "\tbhi .Ljp_0806EA70\n"
-    "\tlsrs r1, r2, #5\n"
-    "\tadds r1, r5, r1\n"
-    "\tadds r1, #0x18\n"
-    "\tlsls r1, r1, #0xb\n"
-    "\tadds r1, r1, r6\n"
-    "\tmov r0, ip\n"
-    "\tands r2, r0\n"
-    "\tlsls r0, r2, #1\n"
-    "\tadds r1, r1, r0\n"
-    "\tldr r2, .Ljp_0806EBE4\n"
-    "\tlsls r0, r3, #1\n"
-    "\tadds r0, r0, r2\n"
-    "\tldrh r0, [r0]\n"
-    "\tstrh r0, [r1]\n"
-    ".Ljp_0806EA70:\n"
-    "\tadds r4, #4\n"
-    "\tmovs r1, #1\n"
-    "\tadd r8, r1\n"
-    "\tmov r2, r8\n"
-    "\tcmp r2, #0x2a\n"
-    "\tbls .Ljp_0806E9B0\n"
-    "\tldr r1, [sp, #0x14]\n"
-    "\tcmp r1, #0x18\n"
-    "\tbhi .Ljp_0806EA84\n"
-    "\tb .Ljp_0806E988\n"
-    ".Ljp_0806EA84:\n"
-    "\tmov r3, sb\n"
-    "\tldr r0, [r3, #8]\n"
-    "\tmovs r6, #0xfa\n"
-    "\tlsls r6, r6, #1\n"
-    "\tadds r0, r0, r6\n"
-    "\tbl GetUpgradeLevel__C9FarmHouse\n"
-    "\tlsls r0, r0, #4\n"
-    "\tldr r1, .Ljp_0806EBE8\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrh r2, [r0, #8]\n"
-    "\tldrh r3, [r0, #0xa]\n"
-    "\tldrb r1, [r0, #0xc]\n"
-    "\tstr r1, [sp]\n"
-    "\tldrb r1, [r0, #0xd]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tldr r1, [sp, #0x1c]\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r0, [r0]\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x18\n"
-    "\tbl CopyTilemapRect__17FarmMapScreenCoreUiUiUiUiUiPCUs\n"
-    "\tmov r2, sb\n"
-    "\tldr r0, [r2, #8]\n"
-    "\tmovs r3, #0x82\n"
-    "\tlsls r3, r3, #3\n"
-    "\tadds r0, r0, r3\n"
-    "\tbl GetUpgradeLevel__C4Coop\n"
-    "\tlsls r0, r0, #4\n"
-    "\tldr r1, .Ljp_0806EBEC\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrh r2, [r0, #8]\n"
-    "\tldrh r3, [r0, #0xa]\n"
-    "\tldrb r1, [r0, #0xc]\n"
-    "\tstr r1, [sp]\n"
-    "\tldrb r1, [r0, #0xd]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tldr r1, [sp, #0x1c]\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r0, [r0]\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x18\n"
-    "\tbl CopyTilemapRect__17FarmMapScreenCoreUiUiUiUiUiPCUs\n"
-    "\tmov r2, sb\n"
-    "\tldr r0, [r2, #8]\n"
-    "\tmovs r3, #0xbe\n"
-    "\tlsls r3, r3, #3\n"
-    "\tadds r0, r0, r3\n"
-    "\tbl GetUpgradeLevel__C4Barn\n"
-    "\tlsls r0, r0, #4\n"
-    "\tldr r1, .Ljp_0806EBF0\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrh r2, [r0, #8]\n"
-    "\tldrh r3, [r0, #0xa]\n"
-    "\tldrb r1, [r0, #0xc]\n"
-    "\tstr r1, [sp]\n"
-    "\tldrb r1, [r0, #0xd]\n"
-    "\tstr r1, [sp, #4]\n"
-    "\tldr r1, [sp, #0x1c]\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r0, [r0]\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x18\n"
-    "\tbl CopyTilemapRect__17FarmMapScreenCoreUiUiUiUiUiPCUs\n"
-    "\tmov r2, sb\n"
-    "\tldr r0, [r2, #8]\n"
-    "\tadds r0, r0, r6\n"
-    "\tbl GetDoghouseStyle__C9FarmHouse\n"
-    "\tadds r4, r0, #0\n"
-    "\tldr r1, .Ljp_0806EBF4\n"
-    "\tldr r3, [sp, #0xc]\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .Ljp_0806EB2A\n"
-    "\tldr r1, .Ljp_0806EBF8\n"
-    ".Ljp_0806EB2A:\n"
-    "\tadds r0, r1, #4\n"
-    "\tldrh r2, [r1]\n"
-    "\tadds r1, r2, #0\n"
-    "\tmuls r1, r4, r1\n"
-    "\tlsls r1, r1, #5\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r1, .Ljp_0806EBFC\n"
-    "\tlsls r2, r2, #5\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tmovs r5, #2\n"
-    "\tstr r5, [sp]\n"
-    "\tstr r5, [sp, #4]\n"
-    "\tldr r0, .Ljp_0806EC00\n"
-    "\tadds r0, r4, r0\n"
-    "\tldrb r0, [r0]\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x14\n"
-    "\tmovs r2, #0x18\n"
-    "\tmovs r3, #3\n"
-    "\tbl SetTilemapPalette__17FarmMapScreenCoreUiUiUiUiUiUi\n"
-    "\tmov r1, sb\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tadds r0, r0, r6\n"
-    "\tbl GetMailboxStyle__C9FarmHouse\n"
-    "\tadds r4, r0, #0\n"
-    "\tldr r1, .Ljp_0806EC04\n"
-    "\tldr r2, [sp, #0xc]\n"
-    "\tcmp r2, #0\n"
-    "\tbeq .Ljp_0806EB6E\n"
-    "\tldr r1, .Ljp_0806EC08\n"
-    ".Ljp_0806EB6E:\n"
-    "\tadds r0, r1, #4\n"
-    "\tldrh r2, [r1]\n"
-    "\tadds r1, r2, #0\n"
-    "\tmuls r1, r4, r1\n"
-    "\tlsls r1, r1, #5\n"
-    "\tadds r0, r0, r1\n"
-    "\tldr r1, .Ljp_0806EC0C\n"
-    "\tlsls r2, r2, #5\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tmovs r0, #1\n"
-    "\tstr r0, [sp]\n"
-    "\tstr r5, [sp, #4]\n"
-    "\tldr r1, .Ljp_0806EC10\n"
-    "\tldr r3, [sp, #0x18]\n"
-    "\tldr r2, [sp, #0xc]\n"
-    "\tadds r0, r3, r2\n"
-    "\tadds r0, r4, r0\n"
-    "\tadds r0, r0, r1\n"
-    "\tldrb r0, [r0]\n"
-    "\tstr r0, [sp, #8]\n"
-    "\tmov r0, sb\n"
-    "\tmovs r1, #0x14\n"
-    "\tmovs r2, #0x11\n"
-    "\tmovs r3, #3\n"
-    "\tbl SetTilemapPalette__17FarmMapScreenCoreUiUiUiUiUiUi\n"
-    "\tldr r4, .Ljp_0806EC14\n"
-    "\tldr r3, [sp, #0xc]\n"
-    "\tcmp r3, #0\n"
-    "\tbeq .Ljp_0806EBAE\n"
-    "\tldr r4, .Ljp_0806EC18\n"
-    ".Ljp_0806EBAE:\n"
-    "\tmov r1, sb\n"
-    "\tldr r0, [r1, #8]\n"
-    "\tadds r0, r0, r6\n"
-    "\tbl GetWindowStyle__C9FarmHouse\n"
-    "\tadds r1, r0, #0\n"
-    "\tadds r0, r4, #4\n"
-    "\tldrh r2, [r4]\n"
-    "\tmuls r1, r2, r1\n"
-    "\tlsls r1, r1, #5\n"
-    "\tadds r0, r0, r1\n"
-    "\tmovs r1, #0xc0\n"
-    "\tlsls r1, r1, #0x13\n"
-    "\tlsls r2, r2, #5\n"
-    "\tbl CopyHardwareDma3\n"
-    "\tadd sp, #0x20\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r0}\n"
-    "\tbx r0\n"
-    "\t.align 2, 0\n"
-    ".Ljp_0806EBE0: .word 0x00009187\n"
-    ".Ljp_0806EBE4: .word gFarmMapScreenTileLookup\n"
-    ".Ljp_0806EBE8: .word gFarmMapScreenFarmHousePreviews\n"
-    ".Ljp_0806EBEC: .word gFarmMapScreenCoopPreviews\n"
-    ".Ljp_0806EBF0: .word gFarmMapScreenBarnPreviews\n"
-    ".Ljp_0806EBF4: .word gFarmMapDoghouseStyleTiles\n"
-    ".Ljp_0806EBF8: .word gFarmMapWinterDoghouseStyleTiles\n"
-    ".Ljp_0806EBFC: .word 0x060002C0\n"
-    ".Ljp_0806EC00: .word gFarmMapScreenExteriorStyleData\n"
-    ".Ljp_0806EC04: .word gFarmMapMailboxStyleTiles\n"
-    ".Ljp_0806EC08: .word gFarmMapWinterMailboxStyleTiles\n"
-    ".Ljp_0806EC0C: .word 0x06000340\n"
-    ".Ljp_0806EC10: .word gFarmMapScreenExteriorStyleData + 3\n"
-    ".Ljp_0806EC14: .word gFarmMapWindowStyleTiles\n"
-    ".Ljp_0806EC18: .word gFarmMapWinterWindowStyleTiles\n"
-);
+extern u8 const gFarmMapScreenDoghouseStylePalettes[3];
+extern u8 const gFarmMapScreenMailboxStylePalettes[9];
+
+extern "C" {
+extern u16 const gFarmMapBackgroundPalette[];
+extern u8 const gFarmMapBackgroundTilesLz[];
+extern u8 const gFarmMapBg1TilemapLz[];
+extern u8 const gFarmMapBg2TilemapLz[];
+extern u8 const gFarmMapBg3TilemapLz[];
+extern MapTilePatchFrameHeader const gFarmMapDoghouseStyleTiles;
+extern MapTilePatchFrameHeader const gFarmMapMailboxStyleTiles;
+extern MapTilePatchFrameHeader const gFarmMapWindowStyleTiles;
+extern u16 const gFarmMapWinterBackgroundPalette[];
+extern u8 const gFarmMapWinterBackgroundTilesLz[];
+extern u8 const gFarmMapWinterBg1TilemapLz[];
+extern u8 const gFarmMapWinterBg2TilemapLz[];
+extern u8 const gFarmMapWinterBg3TilemapLz[];
+extern MapTilePatchFrameHeader const gFarmMapWinterDoghouseStyleTiles;
+extern MapTilePatchFrameHeader const gFarmMapWinterMailboxStyleTiles;
+extern MapTilePatchFrameHeader const gFarmMapWinterWindowStyleTiles;
+}
+
+static inline volatile u16 * GetFarmMapOverlayTile(u32 first_screen, u32 x, u32 y, u32 mask)
+{
+    uptr row_address = BG_VRAM + ((y & mask) << 6);
+    u32 screen = (y >> 5) * 2 + (x >> 5) + first_screen;
+    return reinterpret_cast<volatile u16 *>(screen * BG_SCREEN_SIZE + row_address) + (x & mask);
+}
+// Separate the soil address from the row shared by the other tile writes.
+// The halfword conversion contributes zero for the valid map coordinates.
+
+static inline u32 KeepFarmMapSoilAddressSeparate(u32 coordinate)
+{
+    return static_cast<u32>(static_cast<u16>(coordinate)) >> 16;
+}
+
+static inline volatile u16 * GetFarmMapSoilTile(u32 first_screen, u32 x, u32 screen_row, u32 y, u32 row_bias, u32 mask)
+{
+    uptr screen_address = (screen_row + (x >> 5) + first_screen) * BG_SCREEN_SIZE;
+    uptr row_address = BG_VRAM + (((y + row_bias) & mask) << 6);
+    return reinterpret_cast<volatile u16 *>(screen_address + row_address) + (x & mask);
+}
+
+void FarmMapScreenCore::LoadGraphics()
+{
+    enum
+    {
+        SceneryScreen = 20,
+        CropScreen = 24,
+        SoilScreen = 28,
+        PlotOriginX = 17,
+        PlotOriginY = 11,
+        ShadedTilledGround = 0x9186,
+        WateredGround = 0x9187,
+        FirstCropStage = 1,
+        LastCropStage = 8,
+        LastCropTile = 38,
+        DoghouseTile = 22,
+        MailboxTile = 26,
+    };
+    u32 row;
+    i32 winter;
+    {
+        i32 season = GetCalendarEffectiveSeason(save->clock.calendar);
+        i32 winter_index = 0;
+        if (season == SEASON_WINTER)
+            winter_index = 1;
+        winter = winter_index;
+    }
+    Unpack(winter ? gFarmMapWinterBackgroundTilesLz : gFarmMapBackgroundTilesLz, BG_VRAM_TILES[0]);
+    CopyHardwareDma3(winter ? gFarmMapWinterBackgroundPalette : gFarmMapBackgroundPalette, BG_PLTT_BANKS, BG_PLTT_SIZE);
+    LoadTilemap(SoilScreen, winter ? gFarmMapWinterBg3TilemapLz : gFarmMapBg3TilemapLz);
+    LoadTilemap(CropScreen, winter ? gFarmMapWinterBg2TilemapLz : gFarmMapBg2TilemapLz);
+    LoadTilemap(SceneryScreen, winter ? gFarmMapWinterBg1TilemapLz : gFarmMapBg1TilemapLz);
+
+    for (row = 0; row < Farm::FIELD_HEIGHT; ++row)
+    {
+        u32 column = 0;
+        FieldPlot const * plots = save->farm.field.plots;
+        u32 screen_mask = 31;
+        u32 map_y = row + PlotOriginY;
+        u32 soil_block_bias = KeepFarmMapSoilAddressSeparate(row);
+        for (; column < Farm::FIELD_WIDTH; ++column)
+        {
+            u32 map_x = column + PlotOriginX;
+            // The original display path reads soil and crop state as separate words.
+            u32 const volatile * packed_plot =
+                reinterpret_cast<u32 const volatile *>(&plots[row * Farm::FIELD_WIDTH + column]);
+            switch (static_cast<i32>((*packed_plot << 30) >> 30))
+            {
+                case 0:
+                    break;
+                case 1:
+                    *GetFarmMapSoilTile(SoilScreen, map_x, (map_y >> 5) * 2 + soil_block_bias, map_y, KeepFarmMapSoilAddressSeparate(map_x), screen_mask) =
+                        ShadedTilledGround;
+                    break;
+                case 2:
+                    *GetFarmMapOverlayTile(SoilScreen, map_x, map_y, screen_mask) = WateredGround;
+                    break;
+            }
+            u32 crop_fields = *packed_plot;
+            u32 stage = (crop_fields << 20) >> 28;
+            switch (static_cast<i32>(stage))
+            {
+                case FirstCropStage ... LastCropStage:
+                {
+                    u32 crop = (crop_fields << 24) >> 26;
+                    if (crop <= LastCropTile)
+                        *GetFarmMapOverlayTile(CropScreen, map_x, map_y, screen_mask) = gFarmMapScreenTileLookup[crop];
+                }
+            }
+        }
+    }
+
+    {
+        FarmMapScreenBuildingPreview const & preview = gFarmMapScreenFarmHousePreviews[save->farm.farm_house.GetUpgradeLevel()];
+        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+    }
+    {
+        FarmMapScreenBuildingPreview const & preview = gFarmMapScreenCoopPreviews[save->farm.coop.GetUpgradeLevel()];
+        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+    }
+    {
+        FarmMapScreenBuildingPreview const & preview = gFarmMapScreenBarnPreviews[save->farm.barn.GetUpgradeLevel()];
+        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+    }
+
+    i32 style = save->farm.farm_house.GetDoghouseStyle();
+    {
+        MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterDoghouseStyleTiles : &gFarmMapDoghouseStyleTiles;
+        u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
+        CopyHardwareDma3(tiles + bank->tiles_per_frame * style * TILE_SIZE_4BPP, BG_VRAM_TILES[DoghouseTile], bank->tiles_per_frame * TILE_SIZE_4BPP);
+    }
+    SetTilemapPalette(SceneryScreen, 24, 3, 2, 2, gFarmMapScreenDoghouseStylePalettes[style]);
+    style = save->farm.farm_house.GetMailboxStyle();
+    {
+        MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterMailboxStyleTiles : &gFarmMapMailboxStyleTiles;
+        u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
+        CopyHardwareDma3(tiles + bank->tiles_per_frame * style * TILE_SIZE_4BPP, BG_VRAM_TILES[MailboxTile], bank->tiles_per_frame * TILE_SIZE_4BPP);
+    }
+    SetTilemapPalette(SceneryScreen, 17, 3, 1, 2,
+        gFarmMapScreenMailboxStylePalettes[style + winter * 3]);
+
+    MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterWindowStyleTiles : &gFarmMapWindowStyleTiles;
+    i32 window_style = save->farm.farm_house.GetWindowStyle();
+    u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
+    CopyHardwareDma3(tiles + window_style * bank->tiles_per_frame * TILE_SIZE_4BPP, BG_VRAM_TILES[0], bank->tiles_per_frame * TILE_SIZE_4BPP);
+}
 
 void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
 {
@@ -3823,11 +3591,12 @@ FarmMapScreenBuildingPreview const gFarmMapScreenBarnPreviews[] = {
     { { gFarmMapBarnLevel1PrimaryTilemap, gFarmMapBarnLevel1AlternateTilemap }, 0x001D, 0x0001, 0x0B, 0x07, 0x0000 },
 };
 
-FarmMapScreenExteriorStyleData const gFarmMapScreenExteriorStyleData = {
-    { 0x05, 0x06, 0x05 },
-    {
-        { 0x05, 0x06, 0x08 },
-        { 0x05, 0x01, 0x01 },
-        { 0x00, 0x00, 0x00 },
-    },
+u8 const gFarmMapScreenDoghouseStylePalettes[] ALIGN(1) = {
+    0x05, 0x06, 0x05,
+};
+
+u8 const gFarmMapScreenMailboxStylePalettes[] ALIGN(1) = {
+    0x05, 0x06, 0x08,
+    0x05, 0x01, 0x01,
+    0x00, 0x00, 0x00,
 };
