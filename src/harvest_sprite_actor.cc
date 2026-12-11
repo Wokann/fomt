@@ -763,603 +763,250 @@ asm_unified(
     "    pop\t{r4, r5, r6, r7}\n"
     "    pop\t{r1}\n"
     "    bx\tr1\n"
-    "    .global SelectHarvestSpriteWorkTarget\n"
-    "    .thumb_func\n"
-    "SelectHarvestSpriteWorkTarget:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #108\t@ 0x6c\n"
-    "    str\tr0, [sp, #68]\t@ 0x44\n"
-    "    adds\tr5, r1, #0\n"
-    "    adds\tr7, r2, #0\n"
-    "    adds\tr4, r3, #0\n"
-    "    ldr\tr3, [sp, #140]\t@ 0x8c\n"
-    "    add\tr2, sp, #12\n"
-    "    ldrb\tr1, [r2, #0]\n"
-    "    movs\tr6, #16\n"
-    "    negs\tr6, r6\n"
-    "    adds\tr0, r6, #0\n"
-    "    ands\tr0, r1\n"
-    "    strb\tr0, [r2, #0]\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    lsrs\tr1, r1, #2\n"
-    "    ldrh\tr0, [r4, #2]\n"
-    "    ldr r2, .Ljp_08032EE4\n"
-    "    ands\tr0, r2\n"
-    "    lsls\tr0, r0, #6\n"
-    "    orrs\tr0, r1\n"
-    "    lsls\tr0, r0, #16\n"
-    "    asrs\tr0, r0, #16\n"
-    "    str\tr0, [sp, #72]\t@ 0x48\n"
-    "    ldrb\tr1, [r4, #3]\n"
-    "    lsrs\tr1, r1, #2\n"
-    "    ldrh\tr0, [r4, #4]\n"
-    "    ands\tr0, r2\n"
-    "    lsls\tr0, r0, #6\n"
-    "    orrs\tr0, r1\n"
-    "    lsls\tr0, r0, #16\n"
-    "    asrs\tr0, r0, #16\n"
-    "    mov\tsl, r0\n"
-    "    cmp\tr3, #1\n"
-    "    bne .Ljp_08032ED8\n"
-    "    b .Ljp_0803301A\n"
-    ".Ljp_08032ED8:\n"
-    "    cmp\tr3, #1\n"
-    "    bgt .Ljp_08032EE8\n"
-    "    cmp\tr3, #0\n"
-    "    beq .Ljp_08032EF0\n"
-    "    b .Ljp_080332FE\n"
+);
+
+namespace {
+
+// The temporary sale probe and reservation reuse the same native storage.
+union HarvestProbeTemporary {
+    struct {
+        u8 item[sizeof(RucksackItem)];
+        u8 food[sizeof(Food)];
+    } produce;
+    u32 candidate_storage[sizeof(HarvestSpriteWorkTarget) / sizeof(u32)];
+};
+// These routines use the native hidden-result and packed-by-value APCS interfaces.
+extern "C" void TakePlotProduct(RucksackItem *, FieldPlot *) asm("PickUpContents__9FieldPlot");
+extern "C" void ReadPlotFood(Food *, RucksackItem const *) asm("GetFood__C12RucksackItem");
+extern "C" void MakePlotFoodProduct(Product *, u32) asm("__7ProductG4Food");
+extern "C" u32 ReadPlotArticleArgument(RucksackItem const *) asm("GetArticle__C12RucksackItem");
+extern "C" void MakePlotArticleProduct(Product *, u32) asm("__7ProductG7Article");
+
+static inline u32 DistanceSquaredToPlot(u32 col, u32 row, i32 x, i32 y)
+{
+    i32 dx = (col * 2 + 35) * 8 - x;
+    i32 dy = (row * 2 + 23) * 8 - y;
+    return dx * dx + dy * dy;
+}
+struct HarvestPlotProbe {
+    HarvestProbeTemporary temporary;
+    u8 plot_storage[sizeof(FieldPlot)] ALIGN(4);
+};
+static inline bool CanSellPlotContents(HarvestPlotProbe * probe, FieldPlot const & cell)
+{
+    u8 food_product_storage, article_product_storage;
+    RucksackItem * item;
+    if (cell.GetContentsStage() != 5)
+        return false;
+    FieldPlot & plot = *reinterpret_cast<FieldPlot *>(probe->plot_storage);
+    plot = cell;
+    // Keep the pickup destination in the native aggregate-return slot.
+    do {
+        TakePlotProduct(reinterpret_cast<RucksackItem *>(probe->temporary.produce.item), &plot);
+    } while (0);
+    item = reinterpret_cast<RucksackItem *>(probe->temporary.produce.item);
+    if (item->IsEmpty())
+        return false;
+    switch (item->GetKind()) {
+    default:
+        return false;
+    case RucksackItem::KIND_FOOD: {
+        // Preserve the three-byte Food result until the APCS argument is packed.
+        do {
+            ReadPlotFood(reinterpret_cast<Food *>(probe->temporary.produce.food), item);
+        } while (0);
+        u8 * food_product_byte;
+        // Preserve the original Product address register across packing.
+        do {
+            food_product_byte = &food_product_storage;
+        } while (0);
+        u8 const * food_cursor = probe->temporary.produce.food;
+        u32 food_id = *food_cursor++;
+        u32 food_id_and_stamina = (*food_cursor << 8) | food_id;
+        u8 const * fatigue_byte = probe->temporary.produce.food + 2;
+        MakePlotFoodProduct(reinterpret_cast<Product *>(food_product_byte),
+            (*fatigue_byte << 16) | food_id_and_stamina);
+        return reinterpret_cast<Product *>(food_product_byte)->GetPrice() != 0;
+    }
+    case RucksackItem::KIND_ARTICLE: {
+        // Keep the Product destination separate from the item argument in agbcp.
+        u8 * article_product_byte = &article_product_storage + (((u32)(u16)(u32)(item)) >> 16);
+        u32 article = ReadPlotArticleArgument(item);
+        MakePlotArticleProduct(reinterpret_cast<Product *>(article_product_byte), article);
+        return reinterpret_cast<Product *>(article_product_byte)->GetPrice() != 0;
+    }
+    }
+}
+}
+
+extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
+    Farm *, GameObject *, u32, i32, i32, HarvestSpriteWorkTarget const *);
+
+extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, GameObject * world,
+    Location const & origin, HarvestSprite::Task task, HarvestSpriteWorkTarget const * reservations)
+{
+    HarvestSpriteWorkTarget result;
+    i32 x = origin.x;
+    i32 y = origin.y;
+    switch (task) {
+    case HarvestSprite::TASK_HARVEST: {
+        i32 kind_mask = -16;
+        HarvestPlotProbe probe;
+        u32 best_distance = 0;
+        u32 row = 0;
+        Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> * grid;
+        // Keep the field base in the native search register.
+        do {
+            grid = &farm->field;
+        } while (0);
+        do {
+            u32 col = 0;
+            do {
+                i32 dx = (col * 2 + 35) * 8 - x;
+                i32 dy = (row * 2 + 23) * 8 - y;
+                u32 distance = dx * dx + dy * dy;
+                if (result.kind == HARVEST_SPRITE_TARGET_NONE || distance < best_distance) {
+                    FieldPlot const & cell = grid->PlotAt(col, row);
+                    if (CanSellPlotContents(&probe, cell)) {
+                        HarvestSpriteWorkTarget & candidate
+                            = *reinterpret_cast<HarvestSpriteWorkTarget *>(
+                                probe.temporary.candidate_storage);
+                        u8 & kind_byte = reinterpret_cast<u8 &>(candidate);
+                        kind_byte = (kind_byte & kind_mask) | HARVEST_SPRITE_TARGET_HARVEST_PLOT;
+                        candidate.x_or_index = col;
+                        candidate.y = row;
+                        if (!HasHarvestSpriteWorkTarget(reservations, candidate)) {
+                            result = candidate;
+                            best_distance = distance;
+                        }
+                    }
+                }
+                col++;
+            } while (col < Farm::FIELD_WIDTH);
+            row++;
+        } while (row < Farm::FIELD_HEIGHT);
+        break;
+    }
+    case HarvestSprite::TASK_WATER: {
+        HarvestProbeTemporary temporary;
+        u32 best_distance = 0;
+        u32 row = 0;
+        Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> * grid = &farm->field;
+        i32 kind_mask = -16;
+        do {
+            u32 col = 0;
+            do {
+                FieldPlot const & plot = grid->PlotAt(col, row);
+                u32 growth_stage = plot.GetContentsStage();
+                u32 can_water = 0;
+                if (plot.GetSoilState() == 1 && growth_stage - 1 <= 3)
+                    can_water = ((u32) - (i32)(plot.GetContentsType() ^ 20)) >> 31;
+                if (can_water) {
+                    u32 distance = DistanceSquaredToPlot(col, row, x, y);
+                    if (result.kind == HARVEST_SPRITE_TARGET_NONE || distance < best_distance) {
+                        HarvestSpriteWorkTarget & candidate
+                            = *reinterpret_cast<HarvestSpriteWorkTarget *>(
+                                temporary.candidate_storage);
+                        u8 & kind_byte = reinterpret_cast<u8 &>(candidate);
+                        kind_byte = (kind_byte & kind_mask) | HARVEST_SPRITE_TARGET_WATER_PLOT;
+                        candidate.x_or_index = col;
+                        candidate.y = row;
+                        if (!HasHarvestSpriteWorkTarget(reservations, candidate)) {
+                            result = candidate;
+                            best_distance = distance;
+                        }
+                    }
+                }
+                col++;
+            } while (col < Farm::FIELD_WIDTH);
+            row++;
+        } while (row < Farm::FIELD_HEIGHT);
+        break;
+    }
+    case HarvestSprite::TASK_ANIMALS: {
+        Vec2 barn_exit_result, barn_exit, coop_exit_result, coop_exit, barn_entry_result,
+            barn_entry, coop_entry_result, coop_entry;
+        Vec2 *barn_exit_view, *coop_exit_view, *barn_entry_view, *coop_entry_view;
+        barn_exit_result = Farm::GetBarnExitPosition();
+        barn_exit = barn_exit_result;
+        barn_exit_view = &barn_exit;
+        coop_exit_result = Farm::GetCoopExitPosition();
+        coop_exit = coop_exit_result;
+        // Preserve the returned position and its borrowed address across calls.
+        do {
+            coop_exit_view = &coop_exit;
+        } while (0);
+        barn_entry_result = Barn::method_0800CE58();
+        barn_entry = barn_entry_result;
+        barn_entry_view = &barn_entry;
+        coop_entry_result = Coop::method_0800C554();
+        coop_entry = coop_entry_result;
+        coop_entry_view = &coop_entry;
+        switch ((i32)origin.map) {
+        case MAP_FARM:
+            result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_FARM, x, y, reservations);
+            if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                break;
+            {
+                i32 dx, dy;
+                u32 barn_distance, coop_distance;
+                dx = barn_exit_view->x - x;
+                dy = barn_exit_view->y - y;
+                barn_distance = dx * dx + dy * dy;
+                dx = coop_exit_view->x - x;
+                dy = coop_exit_view->y - y;
+                coop_distance = dx * dx + dy * dy;
+                if (barn_distance <= coop_distance) {
+                    result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_BARN,
+                        barn_entry_view->x, barn_entry_view->y, reservations);
+                    if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                        break;
+                    result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
+                        coop_entry_view->x, coop_entry_view->y, reservations);
+                }
+                else {
+                    result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
+                        coop_entry_view->x, coop_entry_view->y, reservations);
+                    if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                        break;
+                    result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_BARN,
+                        barn_entry_view->x, barn_entry_view->y, reservations);
+                }
+            }
+            break;
+        case MAP_BARN:
+            result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_BARN, x, y, reservations);
+            if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                break;
+            result = SelectHarvestSpriteAnimalWorkTarget(
+                farm, world, MAP_FARM, barn_exit_view->x, barn_exit_view->y, reservations);
+            if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                break;
+            result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
+                coop_entry_view->x, coop_entry_view->y, reservations);
+            break;
+        case MAP_CHICKEN_COOP:
+            result = SelectHarvestSpriteAnimalWorkTarget(
+                farm, world, MAP_CHICKEN_COOP, x, y, reservations);
+            if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                break;
+            result = SelectHarvestSpriteAnimalWorkTarget(
+                farm, world, MAP_FARM, coop_exit_view->x, coop_exit_view->y, reservations);
+            if (result.kind != HARVEST_SPRITE_TARGET_NONE)
+                break;
+            result = SelectHarvestSpriteAnimalWorkTarget(
+                farm, world, MAP_BARN, barn_entry_view->x, barn_entry_view->y, reservations);
+            break;
+        }
+        break;
+    }
+    }
+    return result;
+}
+
+asm_unified(
+    ".text\n"
     "    .align 2, 0\n"
-    ".Ljp_08032EE4:\n"
-    "    .word 0x000003FF\n"
-    ".Ljp_08032EE8:\n"
-    "    cmp\tr3, #2\n"
-    "    bne .Ljp_08032EEE\n"
-    "    b .Ljp_080330D0\n"
-    ".Ljp_08032EEE:\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_08032EF0:\n"
-    "    movs\tr0, #0\n"
-    "    str\tr0, [sp, #76]\t@ 0x4c\n"
-    "    mov\tr9, r0\n"
-    "    ldr r1, .Ljp_08032F88\n"
-    "    adds\tr1, r5, r1\n"
-    "    str\tr1, [sp, #80]\t@ 0x50\n"
-    "    mov\tr2, sp\n"
-    "    adds\tr2, #32\n"
-    "    str\tr2, [sp, #84]\t@ 0x54\n"
-    ".Ljp_08032F02:\n"
-    "    movs\tr7, #0\n"
-    "    mov\tr3, r9\n"
-    "    lsls\tr3, r3, #1\n"
-    "    str\tr3, [sp, #100]\t@ 0x64\n"
-    "    mov\tr4, r9\n"
-    "    adds\tr4, #1\n"
-    "    str\tr4, [sp, #96]\t@ 0x60\n"
-    "    ldr\tr6, [sp, #72]\t@ 0x48\n"
-    "    negs\tr0, r6\n"
-    "    movs\tr1, #140\t@ 0x8c\n"
-    "    lsls\tr1, r1, #1\n"
-    "    adds\tr6, r0, r1\n"
-    ".Ljp_08032F1A:\n"
-    "    ldr\tr0, [sp, #100]\t@ 0x64\n"
-    "    adds\tr0, #23\n"
-    "    lsls\tr0, r0, #3\n"
-    "    mov\tr2, sl\n"
-    "    subs\tr0, r0, r2\n"
-    "    adds\tr1, r6, #0\n"
-    "    muls\tr1, r6\n"
-    "    adds\tr3, r0, #0\n"
-    "    muls\tr3, r0\n"
-    "    adds\tr0, r3, #0\n"
-    "    adds\tr1, r1, r0\n"
-    "    mov\tr8, r1\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032F42\n"
-    "    ldr\tr4, [sp, #76]\t@ 0x4c\n"
-    "    cmp\tr8, r4\n"
-    "    bcs .Ljp_08033006\n"
-    ".Ljp_08032F42:\n"
-    "    movs\tr0, #43\t@ 0x2b\n"
-    "    mov\tr1, r9\n"
-    "    muls\tr1, r0\n"
-    "    adds\tr0, r1, #0\n"
-    "    adds\tr0, r7, r0\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr\tr2, [sp, #80]\t@ 0x50\n"
-    "    adds\tr0, r2, r0\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    lsls\tr0, r1, #20\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #5\n"
-    "    bne .Ljp_08032F82\n"
-    "    str\tr1, [sp, #28]\n"
-    "    add\tr0, sp, #20\n"
-    "    add\tr1, sp, #28\n"
-    "    bl PickUpContents__9FieldPlot\n"
-    "    add\tr5, sp, #20\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl IsEmpty__C12RucksackItem\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032F82\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl GetKind__C12RucksackItem\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032F8C\n"
-    "    cmp\tr0, #1\n"
-    "    beq .Ljp_08032FB4\n"
-    ".Ljp_08032F82:\n"
-    "    movs\tr1, #0\n"
-    "    b .Ljp_08032FD2\n"
-    "    .align 2, 0\n"
-    ".Ljp_08032F88:\n"
-    "    .word 0x000009C8\n"
-    ".Ljp_08032F8C:\n"
-    "    add\tr0, sp, #24\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl GetFood__C12RucksackItem\n"
-    "    add\tr0, sp, #24\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    adds\tr0, #1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #26\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    lsls\tr1, r1, #16\n"
-    "    orrs\tr1, r0\n"
-    "    ldr\tr0, [sp, #84]\t@ 0x54\n"
-    "    bl __7ProductG4Food\n"
-    "    ldr\tr0, [sp, #84]\t@ 0x54\n"
-    "    b .Ljp_08032FC8\n"
-    ".Ljp_08032FB4:\n"
-    "    mov\tr4, sp\n"
-    "    adds\tr4, #33\t@ 0x21\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl GetArticle__C12RucksackItem\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl __7ProductG7Article\n"
-    "    adds\tr0, r4, #0\n"
-    ".Ljp_08032FC8:\n"
-    "    bl GetPrice__C7Product\n"
-    "    negs\tr1, r0\n"
-    "    orrs\tr1, r0\n"
-    "    lsrs\tr1, r1, #31\n"
-    ".Ljp_08032FD2:\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Ljp_08033006\n"
-    "    add\tr4, sp, #20\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    movs\tr0, #16\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #2\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    strb\tr7, [r4, #1]\n"
-    "    mov\tr3, r9\n"
-    "    strb\tr3, [r4, #2]\n"
-    "    ldr\tr0, [sp, #144]\t@ 0x90\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08033006\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r4}\n"
-    "    stmia\tr1!, {r2, r4}\n"
-    "    mov\tr3, r8\n"
-    "    str\tr3, [sp, #76]\t@ 0x4c\n"
-    ".Ljp_08033006:\n"
-    "    adds\tr6, #16\n"
-    "    adds\tr7, #1\n"
-    "    cmp\tr7, #42\t@ 0x2a\n"
-    "    bls .Ljp_08032F1A\n"
-    "    ldr\tr4, [sp, #96]\t@ 0x60\n"
-    "    mov\tr9, r4\n"
-    "    cmp\tr4, #24\n"
-    "    bhi .Ljp_08033018\n"
-    "    b .Ljp_08032F02\n"
-    ".Ljp_08033018:\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_0803301A:\n"
-    "    movs\tr0, #0\n"
-    "    str\tr0, [sp, #88]\t@ 0x58\n"
-    "    movs\tr7, #0\n"
-    "    ldr r1, .Ljp_080330CC\n"
-    "    adds\tr1, r1, r5\n"
-    "    mov\tr9, r1\n"
-    ".Ljp_08033026:\n"
-    "    movs\tr6, #0\n"
-    "    adds\tr2, r7, #1\n"
-    "    mov\tr8, r2\n"
-    "    ldr\tr3, [sp, #72]\t@ 0x48\n"
-    "    negs\tr0, r3\n"
-    "    movs\tr4, #140\t@ 0x8c\n"
-    "    lsls\tr4, r4, #1\n"
-    "    adds\tr5, r0, r4\n"
-    ".Ljp_08033036:\n"
-    "    movs\tr0, #43\t@ 0x2b\n"
-    "    muls\tr0, r7\n"
-    "    adds\tr0, r6, r0\n"
-    "    lsls\tr0, r0, #2\n"
-    "    add\tr0, r9\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    lsls\tr0, r1, #20\n"
-    "    lsrs\tr2, r0, #28\n"
-    "    movs\tr3, #0\n"
-    "    lsls\tr0, r1, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    cmp\tr0, #1\n"
-    "    bne .Ljp_08033062\n"
-    "    subs\tr0, r2, #1\n"
-    "    cmp\tr0, #3\n"
-    "    bhi .Ljp_08033062\n"
-    "    lsls\tr0, r1, #24\n"
-    "    lsrs\tr0, r0, #26\n"
-    "    movs\tr1, #20\n"
-    "    eors\tr0, r1\n"
-    "    negs\tr0, r0\n"
-    "    lsrs\tr3, r0, #31\n"
-    ".Ljp_08033062:\n"
-    "    cmp\tr3, #0\n"
-    "    beq .Ljp_080330BC\n"
-    "    lsls\tr0, r7, #4\n"
-    "    adds\tr0, #184\t@ 0xb8\n"
-    "    mov\tr1, sl\n"
-    "    subs\tr0, r0, r1\n"
-    "    adds\tr1, r5, #0\n"
-    "    muls\tr1, r5\n"
-    "    adds\tr2, r0, #0\n"
-    "    muls\tr2, r0\n"
-    "    adds\tr0, r2, #0\n"
-    "    adds\tr1, r1, r0\n"
-    "    adds\tr2, r1, #0\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_0803308C\n"
-    "    ldr\tr3, [sp, #88]\t@ 0x58\n"
-    "    cmp\tr1, r3\n"
-    "    bcs .Ljp_080330BC\n"
-    ".Ljp_0803308C:\n"
-    "    add\tr4, sp, #20\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    movs\tr0, #16\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #1\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    strb\tr6, [r4, #1]\n"
-    "    strb\tr7, [r4, #2]\n"
-    "    ldr\tr0, [sp, #144]\t@ 0x90\n"
-    "    adds\tr1, r4, #0\n"
-    "    str\tr2, [sp, #104]\t@ 0x68\n"
-    "    bl HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget\n"
-    "    lsls\tr0, r0, #24\n"
-    "    ldr\tr2, [sp, #104]\t@ 0x68\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080330BC\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r3, r4}\n"
-    "    stmia\tr1!, {r3, r4}\n"
-    "    str\tr2, [sp, #88]\t@ 0x58\n"
-    ".Ljp_080330BC:\n"
-    "    adds\tr5, #16\n"
-    "    adds\tr6, #1\n"
-    "    cmp\tr6, #42\t@ 0x2a\n"
-    "    bls .Ljp_08033036\n"
-    "    mov\tr7, r8\n"
-    "    cmp\tr7, #24\n"
-    "    bls .Ljp_08033026\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_080330CC:\n"
-    "    .word 0x000009C8\n"
-    ".Ljp_080330D0:\n"
-    "    add\tr0, sp, #36\t@ 0x24\n"
-    "    bl GetBarnExitPosition__4Farm\n"
-    "    ldr\tr0, [sp, #36]\t@ 0x24\n"
-    "    str\tr0, [sp, #40]\t@ 0x28\n"
-    "    add\tr6, sp, #40\t@ 0x28\n"
-    "    mov\tr8, r6\n"
-    "    add\tr0, sp, #44\t@ 0x2c\n"
-    "    bl GetCoopExitPosition__4Farm\n"
-    "    ldr\tr0, [sp, #44]\t@ 0x2c\n"
-    "    str\tr0, [sp, #48]\t@ 0x30\n"
-    "    add\tr6, sp, #48\t@ 0x30\n"
-    "    add\tr0, sp, #52\t@ 0x34\n"
-    "    bl method_0800CE58__4Barn\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    str\tr0, [sp, #56]\t@ 0x38\n"
-    "    mov\tr0, sp\n"
-    "    adds\tr0, #56\t@ 0x38\n"
-    "    str\tr0, [sp, #92]\t@ 0x5c\n"
-    "    add\tr0, sp, #60\t@ 0x3c\n"
-    "    bl method_0800C554__4Coop\n"
-    "    ldr\tr0, [sp, #60]\t@ 0x3c\n"
-    "    str\tr0, [sp, #64]\t@ 0x40\n"
-    "    add\tr1, sp, #64\t@ 0x40\n"
-    "    mov\tr9, r1\n"
-    "    ldrh\tr0, [r4, #0]\n"
-    "    lsls\tr0, r0, #22\n"
-    "    lsrs\tr0, r0, #22\n"
-    "    cmp\tr0, #17\n"
-    "    bne .Ljp_08033114\n"
-    "    b .Ljp_0803327E\n"
-    ".Ljp_08033114:\n"
-    "    cmp\tr0, #17\n"
-    "    bgt .Ljp_0803311E\n"
-    "    cmp\tr0, #2\n"
-    "    beq .Ljp_08033124\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_0803311E:\n"
-    "    cmp\tr0, #37\t@ 0x25\n"
-    "    beq .Ljp_080331FA\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_08033124:\n"
-    "    ldr\tr2, [sp, #72]\t@ 0x48\n"
-    "    str\tr2, [sp, #0]\n"
-    "    mov\tr3, sl\n"
-    "    str\tr3, [sp, #4]\n"
-    "    ldr\tr4, [sp, #144]\t@ 0x90\n"
-    "    str\tr4, [sp, #8]\n"
-    "    add\tr4, sp, #20\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #2\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08033152\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_08033152:\n"
-    "    mov\tr1, r8\n"
-    "    movs\tr2, #0\n"
-    "    ldrsh\tr0, [r1, r2]\n"
-    "    ldr\tr1, [sp, #72]\t@ 0x48\n"
-    "    subs\tr3, r0, r1\n"
-    "    mov\tr2, r8\n"
-    "    movs\tr1, #2\n"
-    "    ldrsh\tr0, [r2, r1]\n"
-    "    mov\tr2, sl\n"
-    "    subs\tr1, r0, r2\n"
-    "    adds\tr2, r3, #0\n"
-    "    muls\tr2, r3\n"
-    "    adds\tr0, r1, #0\n"
-    "    muls\tr0, r1\n"
-    "    adds\tr2, r2, r0\n"
-    "    movs\tr3, #0\n"
-    "    ldrsh\tr0, [r6, r3]\n"
-    "    ldr\tr1, [sp, #72]\t@ 0x48\n"
-    "    subs\tr3, r0, r1\n"
-    "    movs\tr1, #2\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    mov\tr6, sl\n"
-    "    subs\tr1, r0, r6\n"
-    "    adds\tr0, r3, #0\n"
-    "    muls\tr0, r3\n"
-    "    adds\tr3, r1, #0\n"
-    "    muls\tr3, r1\n"
-    "    adds\tr1, r3, #0\n"
-    "    adds\tr0, r0, r1\n"
-    "    cmp\tr2, r0\n"
-    "    bhi .Ljp_080331AC\n"
-    "    ldr\tr6, [sp, #92]\t@ 0x5c\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r6, r2]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr3, [sp, #144]\t@ 0x90\n"
-    "    str\tr3, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #37\t@ 0x25\n"
-    "    b .Ljp_08033240\n"
-    ".Ljp_080331AC:\n"
-    "    mov\tr6, r9\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r6, r2]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr3, [sp, #144]\t@ 0x90\n"
-    "    str\tr3, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #17\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r6}\n"
-    "    stmia\tr1!, {r2, r6}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080331DE\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_080331DE:\n"
-    "    ldr\tr3, [sp, #92]\t@ 0x5c\n"
-    "    movs\tr6, #0\n"
-    "    ldrsh\tr0, [r3, r6]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr1, #2\n"
-    "    ldrsh\tr0, [r3, r1]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr2, [sp, #144]\t@ 0x90\n"
-    "    str\tr2, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #37\t@ 0x25\n"
-    "    b .Ljp_08033270\n"
-    ".Ljp_080331FA:\n"
-    "    ldr\tr6, [sp, #72]\t@ 0x48\n"
-    "    str\tr6, [sp, #0]\n"
-    "    mov\tr0, sl\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr1, [sp, #144]\t@ 0x90\n"
-    "    str\tr1, [sp, #8]\n"
-    "    add\tr4, sp, #20\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #37\t@ 0x25\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080332FE\n"
-    "    mov\tr6, r8\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r6, r2]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr3, [sp, #144]\t@ 0x90\n"
-    "    str\tr3, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #2\n"
-    ".Ljp_08033240:\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r6}\n"
-    "    stmia\tr1!, {r2, r6}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080332FE\n"
-    "    mov\tr3, r9\n"
-    "    movs\tr6, #0\n"
-    "    ldrsh\tr0, [r3, r6]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr1, #2\n"
-    "    ldrsh\tr0, [r3, r1]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr2, [sp, #144]\t@ 0x90\n"
-    "    str\tr2, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #17\n"
-    ".Ljp_08033270:\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r3, r4}\n"
-    "    stmia\tr1!, {r3, r4}\n"
-    "    b .Ljp_080332FE\n"
-    ".Ljp_0803327E:\n"
-    "    ldr\tr0, [sp, #72]\t@ 0x48\n"
-    "    str\tr0, [sp, #0]\n"
-    "    mov\tr1, sl\n"
-    "    str\tr1, [sp, #4]\n"
-    "    ldr\tr2, [sp, #144]\t@ 0x90\n"
-    "    str\tr2, [sp, #8]\n"
-    "    add\tr4, sp, #20\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #17\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080332FE\n"
-    "    movs\tr3, #0\n"
-    "    ldrsh\tr0, [r6, r3]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr1, #2\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr2, [sp, #144]\t@ 0x90\n"
-    "    str\tr2, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #2\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r3, r6}\n"
-    "    stmia\tr1!, {r3, r6}\n"
-    "    add\tr0, sp, #12\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080332FE\n"
-    "    ldr\tr1, [sp, #92]\t@ 0x5c\n"
-    "    movs\tr2, #0\n"
-    "    ldrsh\tr0, [r1, r2]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    movs\tr3, #2\n"
-    "    ldrsh\tr0, [r1, r3]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr6, [sp, #144]\t@ 0x90\n"
-    "    str\tr6, [sp, #8]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr3, #37\t@ 0x25\n"
-    "    bl SelectHarvestSpriteAnimalWorkTarget\n"
-    "    add\tr1, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    ".Ljp_080332FE:\n"
-    "    ldr\tr1, [sp, #68]\t@ 0x44\n"
-    "    add\tr0, sp, #12\n"
-    "    ldmia\tr0!, {r4, r6}\n"
-    "    stmia\tr1!, {r4, r6}\n"
-    "    ldr\tr0, [sp, #68]\t@ 0x44\n"
-    "    add\tsp, #108\t@ 0x6c\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
     "    .global IsHarvestSpriteWorkTargetAvailable\n"
     "    .thumb_func\n"
     "IsHarvestSpriteWorkTargetAvailable:\n"
