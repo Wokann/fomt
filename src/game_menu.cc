@@ -822,717 +822,142 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     return result;
 }
 
-asm_unified(
-    "thumb_func_start FormatMenuHeldItemDescription\n"
-    "FormatMenuHeldItemDescription:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x14\n"
-    "adds r7, r0, #0\n"
-    "adds r6, r1, #0\n"
-    "adds r5, r2, #0\n"
-    "movs r4, #0\n"
-    "strb r4, [r6]\n"
-    "adds r0, r5, #0\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #5\n"
-    "bls .Lmenu_10_4_0022\n"
+static inline u32 BoundedHeldItemTextLength(char const * text, u32 capacity)
+{
+    u32 length = strlen(text);
+    if (length > capacity)
+        length = capacity;
+    return length;
+}
+
+static inline void CopyHeldItemText(char * buffer, char const * text)
+{
+    u32 length = BoundedHeldItemTextLength(text, FixedStr<99>::MAX_LENGTH);
+    memcpy(buffer, text, length);
+    buffer[length] = '\0';
+}
+
+// Retain the animal name while measuring its bounded copy.
+static inline void AppendHeldItemText(char * buffer, char const * measured_name,
+    char const * name)
+{
+    u32 used = strlen(buffer);
+    char * destination = buffer + used;
+    u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+    if (remaining != 0) {
+        u32 length = BoundedHeldItemTextLength(measured_name, remaining);
+        memcpy(destination, name, length);
+        destination[length] = '\0';
+    }
+}
+
+static inline void AppendHeldItemText(char * buffer, char const * text)
+{
+    AppendHeldItemText(buffer, text, text);
+}
+
+static inline char * FormatWrappedHeldItemName(char * buffer, char const * name)
+{
+    CopyHeldItemText(buffer, name);
+    AppendHeldItemText(buffer, gItemStatusWrappedAsPresentTextRef);
+    return buffer;
+}
+
+static inline char const * FormatHeldItemDescriptionBuffer(GameSceneMenuCorePrefix * core,
+    char * buffer, HeldItem const * item)
+{
+    char const * result = nullptr;
+    buffer[0] = '\0';
+    switch (item->GetKind()) {
+    case HeldItem::KIND_FOOD:
+        if (IsHeldItemWrapped(item))
+            result = FormatWrappedHeldItemName(buffer, GetHeldFood(item).GetName());
+        else
+            result = GetHeldFood(item).GetDesc();
+        break;
+
+    case HeldItem::KIND_ARTICLE:
+        if (IsHeldItemWrapped(item))
+            result = FormatWrappedHeldItemName(buffer, item->GetArticle().GetName());
+        else
+            result = item->GetArticle().GetDesc();
+        break;
+
+    case HeldItem::KIND_DOG:
+        if (core->save->dog.GetGrowthStage() == Dog::STAGE_1)
+            CopyHeldItemText(buffer, gText_AnimalStatus_Dog);
+        else
+            CopyHeldItemText(buffer, gText_AnimalStatus_Puppy);
+        {
+            char const * name = core->save->dog.GetName();
+            char const * const & measured_name = name;
+            AppendHeldItemText(buffer, measured_name, name);
+        }
+        result = buffer;
+        break;
+
+    case HeldItem::KIND_CHICKEN: {
+        Chicken * chicken = core->save->farm.coop.GetChicken(GetHeldChickenSlot(item));
+        if (chicken->GetGrowthStage() == Chicken::STAGE_1)
+            CopyHeldItemText(buffer, gText_AnimalStatus_Chicken);
+        else
+            CopyHeldItemText(buffer, gText_AnimalStatus_Chick);
+
+        char const * name = chicken->GetName();
+        char const * const & measured_name = name;
+        AppendHeldItemText(buffer, measured_name, name);
+        if (chicken->IsSick())
+            AppendHeldItemText(buffer, gText_AnimalStatus_Sick);
+        else if (chicken->IsUnhappy())
+            AppendHeldItemText(buffer, gText_AnimalStatus_Unhappy);
+        else
+            AppendHeldItemText(buffer, gText_AnimalStatus_Healthy);
+        result = buffer;
+        break;
+    }
+
+    case HeldItem::KIND_BASKET: {
+        char count[12];
+        CopyHeldItemText(buffer, gText_ItemStatus_BasketName);
 #if defined(REGION_JP)
-    "b .Lmenu_10_4_038e\n"
+        FormatFullWidthDecimal(core->save->shipping_basket.GetSize(), count, 0);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0398\n"
+        FormatSignedDecimal(core->save->shipping_basket.GetSize(), count, 0);
 #endif
-    ".Lmenu_10_4_0022:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lmenu_10_4_002c\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
+        AppendHeldItemText(buffer, gText_ItemStatus_BasketDescription);
+        // Keep the destination live through the count and suffix.
+        char * basket_text = buffer;
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        AppendHeldItemText(buffer, gText_ItemStatus_BasketHoldingPrefix);
 #endif
-    ".Lmenu_10_4_002c: .word .Lmenu_10_4_0030\n"
-    ".Lmenu_10_4_0030:\n"
-    ".word .Lmenu_10_4_0048\n"
-    ".word .Lmenu_10_4_0076\n"
-    ".word .Lmenu_10_4_0106\n"
-#if defined(REGION_JP)
-    ".word .Lmenu_10_4_017c\n"
-    ".word .Lmenu_10_4_02c0\n"
-    ".word .Lmenu_10_4_038e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".word .Lmenu_10_4_016c\n"
-    ".word .Lmenu_10_4_0294\n"
-    ".word .Lmenu_10_4_0398\n"
-#endif
-    ".Lmenu_10_4_0048:\n"
-    "adds r0, r5, #0\n"
-    "bl IsHeldItemWrapped\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_10_4_0064\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetHeldFood\n"
-    "mov r0, sp\n"
-    "bl GetName__C4Food\n"
-    "b .Lmenu_10_4_0092\n"
-    ".Lmenu_10_4_0064:\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetHeldFood\n"
-    "mov r0, sp\n"
-    "bl GetDesc__C4Food\n"
-    "adds r4, r0, #0\n"
-#if defined(REGION_JP)
-    "b .Lmenu_10_4_038e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0398\n"
-#endif
-    ".Lmenu_10_4_0076:\n"
-    "adds r0, r5, #0\n"
-    "bl IsHeldItemWrapped\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lmenu_10_4_00f0\n"
-    "adds r0, r5, #0\n"
-    "bl GetArticle__C8HeldItem\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0x10\n"
-    "strb r1, [r0]\n"
-    "bl GetName__C7Article\n"
-    ".Lmenu_10_4_0092:\n"
-    "adds r5, r0, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x63\n"
-    "bls .Lmenu_10_4_00a0\n"
-    "movs r4, #0x63\n"
-    ".Lmenu_10_4_00a0:\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0\n"
-    "mov sb, r1\n"
-    "strb r1, [r0]\n"
-    "ldr r0, .Lmenu_10_4_00ec\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "bne .Lmenu_10_4_00ca\n"
-#if defined(REGION_JP)
-    "b .Lmenu_10_4_038c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0396\n"
-#endif
-    ".Lmenu_10_4_00ca:\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lmenu_10_4_00d8\n"
-    "adds r4, r5, #0\n"
-    ".Lmenu_10_4_00d8:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r7, r4\n"
-    "mov r1, sb\n"
-    ".Lmenu_10_4_00e6:\n"
-    "strb r1, [r0]\n"
-#if defined(REGION_JP)
-    "b .Lmenu_10_4_038c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0396\n"
-#endif
-    ".align 2, 0\n"
-    ".Lmenu_10_4_00ec: .word gItemStatusWrappedAsPresentTextRef\n"
-    ".Lmenu_10_4_00f0:\n"
-    "adds r0, r5, #0\n"
-    "bl GetArticle__C8HeldItem\n"
-    "adds r1, r0, #0\n"
-    "mov r0, sp\n"
-    "adds r0, #0x11\n"
-    "strb r1, [r0]\n"
-    "bl GetDesc__C7Article\n"
-    "adds r4, r0, #0\n"
-#if defined(REGION_JP)
-    "b .Lmenu_10_4_038e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0398\n"
-#endif
-    ".Lmenu_10_4_0106:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lmenu_10_4_0118\n"
-    "adds r0, r0, r1\n"
-    "bl GetGrowthStage__C3Dog\n"
-    "cmp r0, #1\n"
-    "bne .Lmenu_10_4_0120\n"
-    "ldr r5, .Lmenu_10_4_011c\n"
-    "b .Lmenu_10_4_0122\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lmenu_10_4_0118: .word 0x1c70\n"
-    ".Lmenu_10_4_011c: .word gText_AnimalStatus_Dog\n"
-    ".Lmenu_10_4_0120:\n"
-#if defined(REGION_JP)
-    "ldr r5, .Lmenu_10_4_0174\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r5, .Lmenu_10_4_0164\n"
-#endif
-    ".Lmenu_10_4_0122:\n"
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x63\n"
-    "bls .Lmenu_10_4_0130\n"
-    "movs r4, #0x63\n"
-    ".Lmenu_10_4_0130:\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [r7, #8]\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lmenu_10_4_0178\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, .Lmenu_10_4_0168\n"
-#endif
-    "adds r0, r0, r1\n"
-    "bl GetName__C6Animal\n"
-    "mov r8, r0\n"
-    "mov r4, r8\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "bne .Lmenu_10_4_0160\n"
-#if defined(REGION_JP)
-    "b .Lmenu_10_4_038c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0396\n"
-#endif
-    ".Lmenu_10_4_0160:\n"
-    "adds r0, r4, #0\n"
-#if defined(REGION_JP)
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lmenu_10_4_016e\n"
-    "adds r4, r5, #0\n"
-    ".Lmenu_10_4_016e:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "b .Lmenu_10_4_0380\n"
-    ".Lmenu_10_4_0174: .word gText_AnimalStatus_Puppy\n"
-    ".Lmenu_10_4_0178: .word 0x1c70\n"
-    ".Lmenu_10_4_017c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_037a\n"
-    ".align 2, 0\n"
-    ".Lmenu_10_4_0164: .word gText_AnimalStatus_Puppy\n"
-    ".Lmenu_10_4_0168: .word 0x1c70\n"
-    ".Lmenu_10_4_016c:\n"
-#endif
-    "ldr r4, [r7, #8]\n"
-    "movs r0, #0x82\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r4, r0\n"
-    "adds r0, r5, #0\n"
-    "bl GetHeldChickenSlot\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetChicken__4CoopUi\n"
-    "mov sb, r0\n"
-    "bl GetGrowthStage__C7Chicken\n"
-    "cmp r0, #1\n"
-#if defined(REGION_JP)
-    "bne .Lmenu_10_4_01a4\n"
-    "ldr r5, .Lmenu_10_4_01a0\n"
-    "b .Lmenu_10_4_01a6\n"
-    ".Lmenu_10_4_01a0: .word gText_AnimalStatus_Chicken\n"
-    ".Lmenu_10_4_01a4:\n"
-    "ldr r5, .Lmenu_10_4_0238\n"
-    ".Lmenu_10_4_01a6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lmenu_10_4_0194\n"
-    "ldr r5, .Lmenu_10_4_0190\n"
-    "b .Lmenu_10_4_0196\n"
-    ".align 2, 0\n"
-    ".Lmenu_10_4_0190: .word gText_AnimalStatus_Chicken\n"
-    ".Lmenu_10_4_0194:\n"
-    "ldr r5, .Lmenu_10_4_020c\n"
-    ".Lmenu_10_4_0196:\n"
-#endif
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x63\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_01b4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_01a4\n"
-#endif
-    "movs r4, #0x63\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_01b4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_01a4:\n"
-#endif
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "mov r0, sb\n"
-    "bl GetName__C6Animal\n"
-    "mov r8, r0\n"
-    "mov r4, r8\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_01fc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_01ec\n"
-#endif
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_01ec\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_01dc\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_01ec:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_01dc:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_01fc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_01ec:\n"
-#endif
-    "mov r0, sb\n"
-    "bl IsSick__C9Livestock\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "mov sl, r0\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_0240\n"
-    "ldr r1, .Lmenu_10_4_023c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_0214\n"
-    "ldr r1, .Lmenu_10_4_0210\n"
-#endif
-    "mov r8, r1\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-#if defined(REGION_JP)
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "bne .Lmenu_10_4_0222\n"
-    "b .Lmenu_10_4_038c\n"
-    ".Lmenu_10_4_0222:\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lmenu_10_4_0230\n"
-    "adds r4, r5, #0\n"
-    ".Lmenu_10_4_0230:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "b .Lmenu_10_4_0380\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lmenu_10_4_0370\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0238: .word gText_AnimalStatus_Chick\n"
-    ".Lmenu_10_4_023c: .word gText_AnimalStatus_Sick\n"
-    ".Lmenu_10_4_0240:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_020c: .word gText_AnimalStatus_Chick\n"
-    ".Lmenu_10_4_0210: .word gText_AnimalStatus_Sick\n"
-    ".Lmenu_10_4_0214:\n"
-#endif
-    "mov r0, sb\n"
-    "bl IsUnhappy__C9Livestock\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "mov r8, r0\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_0288\n"
-    "ldr r0, .Lmenu_10_4_0284\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_025c\n"
-    "ldr r0, .Lmenu_10_4_0258\n"
-#endif
-    "mov r8, r0\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "bne .Lmenu_10_4_0266\n"
-    "b .Lmenu_10_4_038c\n"
-    ".Lmenu_10_4_0266:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lmenu_10_4_023a\n"
-    "b .Lmenu_10_4_0396\n"
-    ".Lmenu_10_4_023a:\n"
-#endif
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_0274\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_0248\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0274:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0248:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r7, r4\n"
-    "mov r1, sl\n"
-    "b .Lmenu_10_4_00e6\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0284: .word gText_AnimalStatus_Unhappy\n"
-    ".Lmenu_10_4_0288:\n"
-    "ldr r0, .Lmenu_10_4_02bc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lmenu_10_4_0258: .word gText_AnimalStatus_Unhappy\n"
-    ".Lmenu_10_4_025c:\n"
-    "ldr r0, .Lmenu_10_4_0290\n"
-#endif
-    "mov sb, r0\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_038c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lmenu_10_4_0272\n"
-    "b .Lmenu_10_4_0396\n"
-    ".Lmenu_10_4_0272:\n"
-#endif
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_02aa\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_0280\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_02aa:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0280:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "mov r1, sb\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r7, r4\n"
-    "mov r1, r8\n"
-    "b .Lmenu_10_4_00e6\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_02bc: .word gText_AnimalStatus_Healthy\n"
-    ".Lmenu_10_4_02c0:\n"
-    "ldr r5, .Lmenu_10_4_03a0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0290: .word gText_AnimalStatus_Healthy\n"
-    ".Lmenu_10_4_0294:\n"
-    "ldr r5, .Lmenu_10_4_03ac\n"
-#endif
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0x63\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_02d0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_02a4\n"
-#endif
-    "movs r4, #0x63\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_02d0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_02a4:\n"
-#endif
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0\n"
-    "mov sb, r1\n"
-    "strb r1, [r0]\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r1, #0xe5\n"
-    "lsls r1, r1, #5\n"
-    "adds r0, r0, r1\n"
-    "bl GetSize__C22ShippingBasketContents\n"
-    "add r1, sp, #4\n"
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
-    "ldr r0, .Lmenu_10_4_03a4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
-    "ldr r0, .Lmenu_10_4_03b0\n"
-#endif
-    "mov r8, r0\n"
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_0328\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_02fc\n"
-#endif
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_0318\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_02ec\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0318:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_02ec:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r0, r7, r4\n"
-    "mov r1, sb\n"
-    "strb r1, [r0]\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0328:\n"
-    "mov r8, r6\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_02fc:\n"
-    "mov sb, r6\n"
-    "ldr r0, .Lmenu_10_4_03b4\n"
-    "mov r8, r0\n"
-#endif
-    "adds r0, r6, #0\n"
-    "bl strlen\n"
-    "adds r7, r6, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_0358\n"
-    "add r0, sp, #4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_0330\n"
-    "mov r0, r8\n"
-#endif
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_0348\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_0320\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0348:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0320:\n"
-#endif
-    "adds r0, r7, #0\n"
-#if defined(REGION_JP)
-    "add r1, sp, #4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov r1, r8\n"
-#endif
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_0358:\n"
-    "ldr r0, .Lmenu_10_4_03a8\n"
-    "mov sb, r0\n"
-    "mov r0, r8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0330:\n"
-    "mov r7, sb\n"
-    "adds r0, r7, #0\n"
-#endif
-    "bl strlen\n"
-#if defined(REGION_JP)
-    "mov r1, r8\n"
-    "adds r7, r1, r0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "adds r1, r7, r0\n"
-    "mov r8, r1\n"
-#endif
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lmenu_10_4_038c\n"
-    "mov r0, sb\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lmenu_10_4_0364\n"
-    "add r0, sp, #4\n"
-#endif
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-#if defined(REGION_JP)
-    "bls .Lmenu_10_4_037c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bls .Lmenu_10_4_0352\n"
-#endif
-    "adds r4, r5, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_037c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0352:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #4\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lmenu_10_4_0364:\n"
-    "ldr r1, .Lmenu_10_4_03b8\n"
-    "mov r8, r1\n"
-#endif
-    "adds r0, r7, #0\n"
-#if defined(REGION_JP)
-    "mov r1, sb\n"
-    ".Lmenu_10_4_0380:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl strlen\n"
-    "adds r7, r7, r0\n"
-    ".Lmenu_10_4_0370:\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lmenu_10_4_0396\n"
-    "mov r0, r8\n"
-    ".Lmenu_10_4_037a:\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lmenu_10_4_0386\n"
-    "adds r4, r5, #0\n"
-    ".Lmenu_10_4_0386:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-#endif
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_038c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0396:\n"
-#endif
-    "adds r4, r6, #0\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_038e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lmenu_10_4_0398:\n"
-#endif
-    "adds r0, r4, #0\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-#if defined(REGION_JP)
-    ".Lmenu_10_4_03a0: .word gText_ItemStatus_BasketName\n"
-    ".Lmenu_10_4_03a4: .word gText_ItemStatus_BasketDescription\n"
-    ".Lmenu_10_4_03a8: .word gText_ItemStatus_BasketHoldingSuffix\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lmenu_10_4_03ac: .word gText_ItemStatus_BasketName\n"
-    ".Lmenu_10_4_03b0: .word gText_ItemStatus_BasketDescription\n"
-    ".Lmenu_10_4_03b4: .word gText_ItemStatus_BasketHoldingPrefix\n"
-    ".Lmenu_10_4_03b8: .word gText_ItemStatus_BasketHoldingSuffix\n"
-#endif
-    "\n"
-);
+        {
+            char * text = basket_text;
+            u32 used = strlen(text);
+            char * destination = text + used;
+            u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+            if (remaining != 0) {
+                u32 length = BoundedHeldItemTextLength(count, remaining);
+                memcpy(destination, count, length);
+                destination[length] = '\0';
+            }
+            AppendHeldItemText(text, gText_ItemStatus_BasketHoldingSuffix);
+        }
+        result = buffer;
+        break;
+    }
+
+    case HeldItem::KIND_ACTOR_GRAPHIC:
+        break;
+    }
+    return result;
+}
+
+extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * core,
+    FixedStr<99> & output, HeldItem const * item)
+{
+    // FixedStr stores its characters at the start of the object.
+    return FormatHeldItemDescriptionBuffer(core, reinterpret_cast<char *>(&output), item);
+}
 
 char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> & output, RucksackItem item)
 {
