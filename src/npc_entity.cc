@@ -164,638 +164,325 @@ void ANpcEntity::SetEventScript(MaryScriptId script_id)
     npc->unk_10 = script_id;
 }
 
-NAKED void ANpcEntity::UpdateSchedule(i32 refresh_kind)
-{
-    // https://decomp.me/scratch/hL2sP
+extern template PathPointA const * std::__upper_bound<
+    PathPointA const *, u32, NpcPathTimeCompare, ptrdiff_t>(
+    PathPointA const *, PathPointA const *, u32 const &,
+    NpcPathTimeCompare, ptrdiff_t *);
 
-    asm_unified("\
-        push {r4, r5, r6, r7, lr}\n\
-        mov r7, sl\n\
-        mov r6, sb\n\
-        mov r5, r8\n\
-        push {r5, r6, r7}\n\
-        sub sp, #0x34\n\
-        adds r6, r0, #0\n\
-        str r1, [sp, #0x14]\n\
-        cmp r1, #0\n\
-        bgt .L08034F16\n\
-        b .L08035370\n\
-    .L08034F16:\n\
-        ldr r1, [r6, #0x38]\n\
-        movs r0, #0x3c\n\
-        adds r0, r0, r6\n\
-        mov r8, r0\n\
-        adds r2, r6, #0\n\
-        adds r2, #0x3d\n\
-        str r2, [sp, #0x30]\n\
-        cmp r1, #0\n\
-        bne .L08034F2A\n\
-        b .L08035312\n\
-    .L08034F2A:\n\
-        ldr r3, [sp, #0x14]\n\
-        cmp r3, #2\n\
-        ble .L08034F3C\n\
-        ldr r0, [r6, #0x34]\n\
-        ldr r1, [r1]\n\
-        bl _call_via_r1\n\
-        mov r4, r8\n\
-        strb r0, [r4]\n\
-    .L08034F3C:\n\
-        ldr r0, [r6, #0x38]\n\
-        mov r2, r8\n\
-        ldrb r1, [r2]\n\
-        ldr r0, [r0, #8]\n\
-        lsls r1, r1, #2\n\
-        adds r1, r1, r0\n\
-        ldr r7, [r1]\n\
-        cmp r7, #0\n\
-        bne .L08034F50\n\
-        b .L08035312\n\
-    .L08034F50:\n\
-        ldr r0, [r6]\n\
-        ldr r1, [r0]\n\
-        movs r3, #0xa2\n\
-        lsls r3, r3, #1\n\
-        adds r1, r1, r3\n\
-        ldr r1, [r1]\n\
-        bl _call_via_r1\n\
-        ldrh r3, [r0, #0xa]\n\
-        lsls r0, r3, #0x1b\n\
-        lsrs r0, r0, #0x1b\n\
-        subs r2, r0, #6\n\
-        cmp r2, #0\n\
-        bge .L08034F6E\n\
-        adds r2, #0x18\n\
-    .L08034F6E:\n\
-        lsls r1, r2, #4\n\
-        subs r1, r1, r2\n\
-        lsls r1, r1, #2\n\
-        lsls r0, r3, #0x15\n\
-        lsrs r0, r0, #0x1a\n\
-        adds r1, r1, r0\n\
-        mov sl, r1\n\
-        ldr r4, [sp, #0x14]\n\
-        cmp r4, #2\n\
-        ble .L08034FAA\n\
-        str r1, [sp, #0xc]\n\
-        ldr r4, [r7, #4]\n\
-        ldrh r1, [r7]\n\
-        lsls r1, r1, #3\n\
-        adds r1, r4, r1\n\
-        add r2, sp, #0xc\n\
-        movs r5, #0\n\
-        str r5, [sp]\n\
-        adds r0, r4, #0\n\
-        movs r3, #0\n\
-        bl __upper_bound__H4ZPC13ScheduleEntryZUiZ22NpcScheduleTimeCompareZl_X01T0RCX11X21PX31_X01\n\
-        subs r0, r0, r4\n\
-        asrs r0, r0, #3\n\
-        subs r0, #1\n\
-        ldr r1, [sp, #0x30]\n\
-        strb r0, [r1]\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x3e\n\
-        strb r5, [r0]\n\
-    .L08034FAA:\n\
-        ldr r2, [sp, #0x30]\n\
-        ldrb r1, [r2]\n\
-        ldrh r3, [r7]\n\
-        cmp r1, r3\n\
-        blo .L08034FB6\n\
-        b .L08035312\n\
-    .L08034FB6:\n\
-        lsls r1, r1, #3\n\
-        ldr r0, [r7, #4]\n\
-        adds r3, r0, r1\n\
-        ldr r4, [r3, #4]\n\
-        str r4, [sp, #0x18]\n\
-        cmp r4, #0\n\
-        bne .L08034FC6\n\
-        b .L08035312\n\
-    .L08034FC6:\n\
-        movs r0, #0\n\
-        str r0, [sp, #0x1c]\n\
-        ldr r4, [r4]\n\
-        cmp r4, #0\n\
-        bne .L08034FD2\n\
-        b .L08035290\n\
-    .L08034FD2:\n\
-        ldr r2, [sp, #0x18]\n\
-        ldrh r1, [r2, #4]\n\
-        cmp r1, #0\n\
-        bne .L08034FDC\n\
-        b .L08035290\n\
-    .L08034FDC:\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x3e\n\
-        ldrb r2, [r0]\n\
-        mov sb, r0\n\
-        cmp r2, r1\n\
-        blo .L08034FEA\n\
-        b .L08035312\n\
-    .L08034FEA:\n\
-        ldr r0, [sp, #0x18]\n\
-        movs r1, #6\n\
-        ldrsh r7, [r0, r1]\n\
-        movs r1, #8\n\
-        ldrsh r0, [r0, r1]\n\
-        mov r8, r0\n\
-        ldr r1, [sp, #0x18]\n\
-        ldrb r0, [r1, #0xb]\n\
-        lsls r1, r0, #0x1c\n\
-        lsrs r5, r1, #0x1e\n\
-        lsls r0, r0, #0x1b\n\
-        cmp r0, #0\n\
-        bge .L08035006\n\
-        b .L08035184\n\
-    .L08035006:\n\
-        str r4, [sp, #0x20]\n\
-        ldrh r0, [r3]\n\
-        movs r1, #0\n\
-        cmp sl, r0\n\
-        blo .L08035014\n\
-        mov r2, sl\n\
-        subs r1, r2, r0\n\
-    .L08035014:\n\
-        str r1, [sp, #0x10]\n\
-        ldr r3, [sp, #0x14]\n\
-        cmp r3, #2\n\
-        ble .L08035048\n\
-        ldr r0, [sp, #0x18]\n\
-        ldrh r1, [r0, #4]\n\
-        lsls r1, r1, #3\n\
-        adds r1, r4, r1\n\
-        add r2, sp, #0x10\n\
-        ldr r3, [sp, #0x1c]\n\
-        str r3, [sp]\n\
-        adds r0, r4, #0\n\
-        movs r3, #0\n\
-        bl __upper_bound__H4ZPC10PathPointAZUiZ18NpcPathTimeCompareZl_X01T0RCX11X21PX31_X01\n\
-        subs r0, r0, r4\n\
-        asrs r0, r0, #3\n\
-        mov r4, sb\n\
-        strb r0, [r4]\n\
-        ldr r0, [sp, #0x18]\n\
-        ldrh r1, [r0, #4]\n\
-        ldrb r0, [r4]\n\
-        cmp r0, r1\n\
-        blo .L08035048\n\
-        subs r0, r1, #1\n\
-        strb r0, [r4]\n\
-    .L08035048:\n\
-        mov r1, sb\n\
-        ldrb r0, [r1]\n\
-        lsls r0, r0, #3\n\
-        ldr r2, [sp, #0x20]\n\
-        adds r4, r2, r0\n\
-        movs r3, #0\n\
-        str r3, [sp, #0x24]\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x20\n\
-        str r0, [sp, #0x2c]\n\
-        cmp r2, r4\n\
-        beq .L08035094\n\
-    .L08035060:\n\
-        ldrh r1, [r2]\n\
-        str r1, [sp, #0x24]\n\
-        movs r3, #2\n\
-        ldrsh r1, [r2, r3]\n\
-        ldrb r0, [r2, #4]\n\
-        lsls r0, r0, #0x1f\n\
-        cmp r0, #0\n\
-        bne .L08035080\n\
-        cmp r7, r1\n\
-        beq .L0803508E\n\
-        movs r5, #3\n\
-        cmp r7, r1\n\
-        ble .L0803507C\n\
-        movs r5, #2\n\
-    .L0803507C:\n\
-        adds r7, r1, #0\n\
-        b .L0803508E\n\
-    .L08035080:\n\
-        cmp r8, r1\n\
-        beq .L0803508E\n\
-        movs r5, #0\n\
-        cmp r8, r1\n\
-        ble .L0803508C\n\
-        movs r5, #1\n\
-    .L0803508C:\n\
-        mov r8, r1\n\
-    .L0803508E:\n\
-        adds r2, #8\n\
-        cmp r2, r4\n\
-        bne .L08035060\n\
-    .L08035094:\n\
-        movs r1, #0\n\
-        ldrb r0, [r4, #4]\n\
-        lsls r0, r0, #0x1f\n\
-        cmp r0, #0\n\
-        bne .L080350A0\n\
-        movs r1, #1\n\
-    .L080350A0:\n\
-        mov sb, r1\n\
-        movs r1, #2\n\
-        ldrsh r0, [r4, r1]\n\
-        mov r3, r8\n\
-        subs r2, r0, r3\n\
-        mov r1, sb\n\
-        cmp r1, #0\n\
-        beq .L080350B2\n\
-        subs r2, r0, r7\n\
-    .L080350B2:\n\
-        str r2, [sp, #0x28]\n\
-        cmp r2, #0\n\
-        beq .L0803510E\n\
-        ldrh r0, [r4]\n\
-        ldr r3, [sp, #0x24]\n\
-        subs r0, r0, r3\n\
-        movs r1, #0x19\n\
-        adds r3, r0, #0\n\
-        muls r3, r1, r3\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x3f\n\
-        ldrb r1, [r0]\n\
-        mov sl, r0\n\
-        cmp r1, #0\n\
-        bne .L080350DA\n\
-        lsls r0, r2, #0x10\n\
-        adds r1, r3, #0\n\
-        bl __divsi3\n\
-        b .L080350DC\n\
-    .L080350DA:\n\
-        movs r0, #0\n\
-    .L080350DC:\n\
-        mov r2, sb\n\
-        cmp r2, #0\n\
-        beq .L080350F2\n\
-        movs r5, #3\n\
-        ldr r3, [sp, #0x28]\n\
-        cmp r3, #0\n\
-        bge .L080350EC\n\
-        movs r5, #2\n\
-    .L080350EC:\n\
-        str r0, [r6, #0x18]\n\
-        movs r0, #0\n\
-        b .L080350FA\n\
-    .L080350F2:\n\
-        ldr r1, [sp, #0x28]\n\
-        lsrs r5, r1, #0x1f\n\
-        mov r2, sb\n\
-        str r2, [r6, #0x18]\n\
-    .L080350FA:\n\
-        str r0, [r6, #0x1c]\n\
-        movs r3, #0\n\
-        str r3, [sp, #0x1c]\n\
-        mov r1, sl\n\
-        ldrb r0, [r1]\n\
-        cmp r0, #0\n\
-        bne .L08035112\n\
-        movs r2, #1\n\
-        str r2, [sp, #0x1c]\n\
-        b .L08035112\n\
-    .L0803510E:\n\
-        str r2, [r6, #0x18]\n\
-        str r2, [r6, #0x1c]\n\
-    .L08035112:\n\
-        ldr r3, [sp, #0x14]\n\
-        cmp r3, #2\n\
-        ble .L08035168\n\
-        adds r1, r6, #0\n\
-        adds r1, #0x40\n\
-        movs r0, #0\n\
-        strh r0, [r1]\n\
-        mov r0, sb\n\
-        cmp r0, #0\n\
-        beq .L08035146\n\
-        ldr r0, [sp, #0x10]\n\
-        ldrh r1, [r4]\n\
-        cmp r0, r1\n\
-        bhs .L08035140\n\
-        ldr r1, [r6, #0x18]\n\
-        ldr r2, [sp, #0x24]\n\
-        subs r0, r0, r2\n\
-        movs r3, #0x19\n\
-        muls r0, r3, r0\n\
-        muls r0, r1, r0\n\
-        asrs r0, r0, #0x10\n\
-        adds r7, r7, r0\n\
-        b .L08035266\n\
-    .L08035140:\n\
-        movs r0, #2\n\
-        ldrsh r7, [r4, r0]\n\
-        b .L08035266\n\
-    .L08035146:\n\
-        ldr r0, [sp, #0x10]\n\
-        ldrh r1, [r4]\n\
-        cmp r0, r1\n\
-        bhs .L08035160\n\
-        ldr r1, [r6, #0x1c]\n\
-        ldr r2, [sp, #0x24]\n\
-        subs r0, r0, r2\n\
-        movs r3, #0x19\n\
-        muls r0, r3, r0\n\
-        muls r0, r1, r0\n\
-        asrs r0, r0, #0x10\n\
-        add r8, r0\n\
-        b .L08035266\n\
-    .L08035160:\n\
-        movs r1, #2\n\
-        ldrsh r0, [r4, r1]\n\
-        mov r8, r0\n\
-        b .L08035266\n\
-    .L08035168:\n\
-        ldr r2, [sp, #0x14]\n\
-        cmp r2, #1\n\
-        bgt .L08035170\n\
-        b .L0803527E\n\
-    .L08035170:\n\
-        ldr r0, [sp, #0x10]\n\
-        ldr r3, [sp, #0x24]\n\
-        subs r0, r0, r3\n\
-        movs r4, #0x19\n\
-        adds r1, r0, #0\n\
-        muls r1, r4, r1\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x40\n\
-        strh r1, [r0]\n\
-        b .L08035266\n\
-    .L08035184:\n\
-        lsls r0, r2, #3\n\
-        adds r3, r4, r0\n\
-        adds r1, r4, #0\n\
-        movs r0, #0x40\n\
-        adds r0, r0, r6\n\
-        mov sb, r0\n\
-        adds r2, r6, #0\n\
-        adds r2, #0x20\n\
-        str r2, [sp, #0x2c]\n\
-        cmp r1, r3\n\
-        beq .L080351BC\n\
-    .L0803519A:\n\
-        movs r4, #0\n\
-        ldrsh r2, [r1, r4]\n\
-        ldrb r0, [r1, #6]\n\
-        lsls r0, r0, #0x1d\n\
-        cmp r0, #0\n\
-        blt .L080351AE\n\
-        cmp r7, r2\n\
-        beq .L080351B4\n\
-        adds r7, r2, #0\n\
-        b .L080351B4\n\
-    .L080351AE:\n\
-        cmp r8, r2\n\
-        beq .L080351B4\n\
-        mov r8, r2\n\
-    .L080351B4:\n\
-        ldrh r0, [r1, #4]\n\
-        adds r1, #8\n\
-        cmp r1, r3\n\
-        bne .L0803519A\n\
-    .L080351BC:\n\
-        ldr r0, [sp, #0x14]\n\
-        cmp r0, #1\n\
-        ble .L080351C8\n\
-        movs r0, #0\n\
-        mov r1, sb\n\
-        strh r0, [r1]\n\
-    .L080351C8:\n\
-        movs r1, #0\n\
-        ldrb r0, [r3, #6]\n\
-        lsls r0, r0, #0x1d\n\
-        cmp r0, #0\n\
-        blt .L080351D4\n\
-        movs r1, #1\n\
-    .L080351D4:\n\
-        adds r5, r1, #0\n\
-        movs r2, #0\n\
-        ldrsh r0, [r3, r2]\n\
-        mov r1, r8\n\
-        subs r4, r0, r1\n\
-        cmp r5, #0\n\
-        beq .L080351E4\n\
-        subs r4, r0, r7\n\
-    .L080351E4:\n\
-        mov r2, sb\n\
-        ldrh r0, [r2]\n\
-        cmp r0, #0\n\
-        bne .L0803524A\n\
-        cmp r4, #0\n\
-        beq .L0803524A\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x3f\n\
-        ldrb r1, [r0]\n\
-        movs r2, #0\n\
-        mov sl, r0\n\
-        cmp r1, #0\n\
-        bne .L08035202\n\
-        movs r2, #0x80\n\
-        lsls r2, r2, #8\n\
-    .L08035202:\n\
-        ldrh r0, [r3, #2]\n\
-        cmp r0, #0\n\
-        beq .L0803520A\n\
-        muls r2, r0, r2\n\
-    .L0803520A:\n\
-        cmp r5, #0\n\
-        beq .L08035224\n\
-        cmp r4, #0\n\
-        bge .L0803521A\n\
-        movs r5, #2\n\
-        rsbs r0, r2, #0\n\
-        str r0, [r6, #0x18]\n\
-        b .L0803521E\n\
-    .L0803521A:\n\
-        movs r5, #3\n\
-        str r2, [r6, #0x18]\n\
-    .L0803521E:\n\
-        movs r0, #0\n\
-        str r0, [r6, #0x1c]\n\
-        b .L08035238\n\
-    .L08035224:\n\
-        cmp r4, #0\n\
-        bge .L08035230\n\
-        movs r5, #1\n\
-        rsbs r0, r2, #0\n\
-        str r0, [r6, #0x1c]\n\
-        b .L08035234\n\
-    .L08035230:\n\
-        movs r5, #0\n\
-        str r2, [r6, #0x1c]\n\
-    .L08035234:\n\
-        movs r0, #0\n\
-        str r0, [r6, #0x18]\n\
-    .L08035238:\n\
-        movs r3, #0\n\
-        str r3, [sp, #0x1c]\n\
-        mov r4, sl\n\
-        ldrb r0, [r4]\n\
-        cmp r0, #0\n\
-        bne .L08035266\n\
-        movs r0, #1\n\
-        str r0, [sp, #0x1c]\n\
-        b .L08035266\n\
-    .L0803524A:\n\
-        cmp r5, #0\n\
-        beq .L08035254\n\
-        movs r1, #0\n\
-        ldrsh r7, [r3, r1]\n\
-        b .L0803525A\n\
-    .L08035254:\n\
-        movs r4, #0\n\
-        ldrsh r2, [r3, r4]\n\
-        mov r8, r2\n\
-    .L0803525A:\n\
-        movs r0, #0\n\
-        str r0, [r6, #0x18]\n\
-        str r0, [r6, #0x1c]\n\
-        ldrb r0, [r3, #6]\n\
-        lsls r0, r0, #0x1e\n\
-        lsrs r5, r0, #0x1e\n\
-    .L08035266:\n\
-        ldr r0, [sp, #0x14]\n\
-        cmp r0, #1\n\
-        ble .L0803527E\n\
-        ldr r2, [sp, #0x18]\n\
-        ldrh r1, [r2, #0xa]\n\
-        lsls r1, r1, #0x16\n\
-        lsrs r1, r1, #0x16\n\
-        adds r0, r6, #0\n\
-        adds r2, r7, #0\n\
-        mov r3, r8\n\
-        bl SetLocation__7AEntityUiii\n\
-    .L0803527E:\n\
-        ldr r3, [sp, #0x2c]\n\
-        ldrb r0, [r3]\n\
-        cmp r0, r5\n\
-        beq .L080352CA\n\
-        adds r0, r6, #0\n\
-        adds r1, r5, #0\n\
-        bl SetAnimFacing__12AActorEntityUi\n\
-        b .L080352CA\n\
-    .L08035290:\n\
-        ldr r4, [sp, #0x14]\n\
-        cmp r4, #1\n\
-        ble .L080352AC\n\
-        ldr r0, [sp, #0x18]\n\
-        ldrh r1, [r0, #0xa]\n\
-        lsls r1, r1, #0x16\n\
-        lsrs r1, r1, #0x16\n\
-        movs r3, #6\n\
-        ldrsh r2, [r0, r3]\n\
-        movs r4, #8\n\
-        ldrsh r3, [r0, r4]\n\
-        adds r0, r6, #0\n\
-        bl SetLocation__7AEntityUiii\n\
-    .L080352AC:\n\
-        ldr r1, [sp, #0x18]\n\
-        ldrb r0, [r1, #0xb]\n\
-        lsls r0, r0, #0x1c\n\
-        lsrs r1, r0, #0x1e\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x20\n\
-        ldrb r0, [r0]\n\
-        cmp r0, r1\n\
-        beq .L080352C4\n\
-        adds r0, r6, #0\n\
-        bl SetAnimFacing__12AActorEntityUi\n\
-    .L080352C4:\n\
-        movs r0, #0\n\
-        str r0, [r6, #0x18]\n\
-        str r0, [r6, #0x1c]\n\
-    .L080352CA:\n\
-        ldr r2, [sp, #0x14]\n\
-        cmp r2, #1\n\
-        ble .L080352E2\n\
-        ldr r4, [r6, #0x30]\n\
-        add r0, sp, #4\n\
-        adds r1, r6, #0\n\
-        bl GetLocation__C12AActorEntity\n\
-        adds r0, r4, #0\n\
-        add r1, sp, #4\n\
-        bl SetLocation__3NpcRC13ActorLocation\n\
-    .L080352E2:\n\
-        ldr r3, [sp, #0x1c]\n\
-        cmp r3, #0\n\
-        beq .L080352F8\n\
-        ldr r0, [r6, #0x14]\n\
-        ldr r1, [r0, #0x28]\n\
-        adds r0, r6, #0\n\
-        bl _call_via_r1\n\
-        lsls r0, r0, #0x18\n\
-        cmp r0, #0\n\
-        beq .L080352FE\n\
-    .L080352F8:\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x44\n\
-        b .L08035302\n\
-    .L080352FE:\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x46\n\
-    .L08035302:\n\
-        ldrh r1, [r0]\n\
-        ldrh r0, [r6, #0x22]\n\
-        cmp r0, r1\n\
-        beq .L08035370\n\
-        adds r0, r6, #0\n\
-        bl SetAnim__12AActorEntityUi\n\
-        b .L08035370\n\
-    .L08035312:\n\
-        ldr r4, [sp, #0x14]\n\
-        cmp r4, #1\n\
-        ble .L08035334\n\
-        adds r0, r6, #0\n\
-        movs r1, #0x8d\n\
-        lsls r1, r1, #2\n\
-        bl SetMap__7AEntityUi\n\
-        ldr r4, [r6, #0x30]\n\
-        add r0, sp, #4\n\
-        adds r1, r6, #0\n\
-        bl GetLocation__C12AActorEntity\n\
-        adds r0, r4, #0\n\
-        add r1, sp, #4\n\
-        bl SetLocation__3NpcRC13ActorLocation\n\
-    .L08035334:\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x20\n\
-        ldrb r0, [r0]\n\
-        cmp r0, #0\n\
-        beq .L08035346\n\
-        adds r0, r6, #0\n\
-        movs r1, #0\n\
-        bl SetAnimFacing__12AActorEntityUi\n\
-    .L08035346:\n\
-        movs r4, #0\n\
-        str r4, [r6, #0x18]\n\
-        str r4, [r6, #0x1c]\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x44\n\
-        ldrh r1, [r0]\n\
-        ldrh r0, [r6, #0x22]\n\
-        cmp r0, r1\n\
-        beq .L0803535E\n\
-        adds r0, r6, #0\n\
-        bl SetAnim__12AActorEntityUi\n\
-    .L0803535E:\n\
-        mov r0, r8\n\
-        strb r4, [r0]\n\
-        ldr r1, [sp, #0x30]\n\
-        strb r4, [r1]\n\
-        adds r0, r6, #0\n\
-        adds r0, #0x3e\n\
-        strb r4, [r0]\n\
-        adds r0, #2\n\
-        strh r4, [r0]\n\
-    .L08035370:\n\
-        add sp, #0x34\n\
-        pop {r3, r4, r5}\n\
-        mov r8, r3\n\
-        mov sb, r4\n\
-        mov sl, r5\n\
-        pop {r4, r5, r6, r7}\n\
-        pop {r0}\n\
-        bx r0\n\
-    ");
+void ANpcEntity::UpdateSchedule(i32 refresh_kind)
+{
+    u32 relative_minute;
+    Schedule const * schedule;
+    ScheduleEntry const * entry;
+    PathInfo const * path;
+    i32 moving;
+    u32 point_count;
+    void const * points;
+    i32 x, y;
+    u32 direction;
+    u32 minute;
+    PathPointA const * time_point;
+    PathPointA const * first_time_point;
+    u32 previous_minute;
+    i32 distance;
+    i32 horizontal;
+    PathPointA const * previous_time_point;
+    u8 * active_schedule;
+    u8 * current_facing;
+    u8 * active_entry;
+    u8 * active_point;
+
+    if (refresh_kind <= 0)
+        return;
+    {
+        ScheduleInfo const * info = schedule_info;
+        active_schedule = &schedule_index;
+        active_entry = &schedule_entry_index;
+        if (!info)
+            goto clear_schedule;
+    }
+    if (refresh_kind > 2)
+        schedule_index = schedule_info->select_schedule(schedule_context);
+    schedule = schedule_info->schedules[*active_schedule];
+    if (!schedule)
+        goto clear_schedule;
+
+    {
+        GameTime const & clock = GetGameWorld(*this)->GetClock()->calendar.time;
+        i32 hour = clock.clock_hour - 6;
+        if (hour < 0)
+            hour += 24;
+        minute = hour * 60 + clock.clock_minute;
+    }
+    if (refresh_kind > 2) {
+        u32 search_minute = minute;
+        {
+            ScheduleEntry const * first = schedule->time_entries;
+            *active_entry = std::__upper_bound(first, first + schedule->num_time_entries,
+                search_minute, NpcScheduleTimeCompare(), static_cast<ptrdiff_t *>(0)) - first - 1;
+        }
+        path_point_index = 0;
+    }
+    if (*active_entry >= schedule->num_time_entries)
+        goto clear_schedule;
+    entry = schedule->time_entries + *active_entry;
+    path = entry->path;
+    if (!path)
+        goto clear_schedule;
+
+    moving = 0;
+    points = path->points;
+    time_point = static_cast<PathPointA const *>(points);
+    if (!time_point)
+        goto stationary;
+    point_count = path->num_points;
+    if (!point_count)
+        goto stationary;
+    {
+        u8 * index = &path_point_index;
+        u32 current_index = *index;
+        active_point = index;
+        if (current_index >= point_count)
+            goto clear_schedule;
+    }
+    x = path->x_start;
+    y = path->y_start;
+    direction = path->facing_start;
+    if (!path->uses_speed_points) {
+        i32 frames_per_minute = 25;
+        first_time_point = time_point;
+        {
+            u32 elapsed;
+            u32 start_minute = entry->time;
+            elapsed = 0;
+            if (minute >= start_minute)
+                elapsed = minute - start_minute;
+            relative_minute = elapsed;
+        }
+        if (refresh_kind > 2) {
+            *active_point = std::__upper_bound(time_point, time_point + path->num_points,
+                relative_minute, NpcPathTimeCompare(), static_cast<ptrdiff_t *>(0)) - time_point;
+            if (*active_point >= path->num_points)
+                *active_point = path->num_points - 1;
+        }
+        {
+            u32 index = *active_point;
+            time_point = first_time_point + index;
+            previous_time_point = first_time_point;
+        }
+        previous_minute = 0;
+        current_facing = &facing;
+        while (previous_time_point != time_point) {
+            i32 target;
+            previous_minute = previous_time_point->instant;
+            target = previous_time_point->coord;
+            if (!previous_time_point->is_y_coord) {
+                if (x != target) {
+                    direction = FACING_RIGHT;
+                    if (x > target)
+                        direction = FACING_LEFT;
+                    x = target;
+                }
+            } else if (y != target) {
+                direction = FACING_DOWN;
+                if (y > target)
+                    direction = FACING_UP;
+                y = target;
+            }
+            ++previous_time_point;
+        }
+        {
+            u32 use_x = 0;
+            if (!time_point->is_y_coord)
+                use_x = 1;
+            horizontal = use_x;
+        }
+        {
+            i32 offset = time_point->coord - y;
+            if (horizontal)
+                offset = time_point->coord - x;
+            distance = offset;
+        }
+        if (distance) {
+            i32 velocity;
+            i32 duration;
+            // Keep the original stack layout when converting travel minutes to frames.
+            do {
+                duration = (time_point->instant - previous_minute) * frames_per_minute;
+            } while (0);
+            if (!movement_pause_frames)
+                velocity = (distance * 0x10000) / duration;
+            else
+                velocity = 0;
+            if (horizontal) {
+                direction = FACING_RIGHT;
+                if (distance < 0)
+                    direction = FACING_LEFT;
+                x_speed_q16 = velocity;
+                velocity = 0;
+            } else {
+                direction = static_cast<u32>(distance) >> 31;
+                x_speed_q16 = 0;
+            }
+            y_speed_q16 = velocity;
+            moving = 0;
+            if (!movement_pause_frames)
+                moving = 1;
+        } else {
+            x_speed_q16 = distance;
+            y_speed_q16 = distance;
+        }
+
+        if (refresh_kind > 2) {
+            path_wait_frames = 0;
+            if (horizontal) {
+                if (relative_minute < time_point->instant) {
+                    i32 velocity = x_speed_q16;
+                    x += static_cast<i32>((relative_minute - previous_minute) * frames_per_minute * velocity) >> 16;
+                } else {
+                    x = time_point->coord;
+                }
+            } else {
+                if (relative_minute < time_point->instant) {
+                    i32 velocity = y_speed_q16;
+                    y += static_cast<i32>((relative_minute - previous_minute) * frames_per_minute * velocity) >> 16;
+                } else {
+                    y = time_point->coord;
+                }
+            }
+        } else if (refresh_kind > 1) {
+            path_wait_frames = (relative_minute - previous_minute) * frames_per_minute;
+        }
+    } else {
+        u16 * wait;
+        i32 offset;
+        PathPointB const * speed_point = static_cast<PathPointB const *>(points) + *active_point;
+        PathPointB const * previous_speed_point = static_cast<PathPointB const *>(points);
+        wait = &path_wait_frames;
+        current_facing = &facing;
+        while (previous_speed_point != speed_point) {
+            i32 target = previous_speed_point->coord;
+            if (!previous_speed_point->is_y_coord) {
+                if (x != target)
+                    x = target;
+            } else if (y != target) {
+                y = target;
+            }
+            // Keep the original read of the wait field while replaying a past point.
+            u16 const previous_wait = static_cast<PathPointB const volatile *>(previous_speed_point)->wait_frames;
+            (void)previous_wait;
+            ++previous_speed_point;
+        }
+        if (refresh_kind > 1)
+            *wait = 0;
+        {
+            u32 use_x = 0;
+            if (!speed_point->is_y_coord)
+                use_x = 1;
+            direction = use_x;
+        }
+        offset = speed_point->coord - y;
+        if (direction)
+            offset = speed_point->coord - x;
+        if (*wait == 0 && offset != 0) {
+            i32 speed;
+            if (!movement_pause_frames)
+                speed = 0x8000;
+            else
+                speed = 0;
+            if (speed_point->speed)
+                speed *= speed_point->speed;
+            if (direction) {
+                if (offset < 0) {
+                    direction = FACING_LEFT;
+                    x_speed_q16 = -speed;
+                } else {
+                    direction = FACING_RIGHT;
+                    x_speed_q16 = speed;
+                }
+                y_speed_q16 = 0;
+            } else {
+                if (offset < 0) {
+                    direction = FACING_UP;
+                    y_speed_q16 = -speed;
+                } else {
+                    // Materialize the facing separately from the earlier axis test.
+                    asm ("" : "=l"(direction) : "0"(static_cast<u32>(FACING_DOWN)));
+                    y_speed_q16 = speed;
+                }
+                x_speed_q16 = 0;
+            }
+            moving = 0;
+            if (!movement_pause_frames)
+                moving = 1;
+        } else {
+            if (direction)
+                x = speed_point->coord;
+            else
+                y = speed_point->coord;
+            x_speed_q16 = 0;
+            y_speed_q16 = 0;
+            direction = speed_point->facing;
+        }
+    }
+
+    if (refresh_kind > 1)
+        AEntity::SetLocation(path->location_start, x, y);
+    if (*current_facing != direction)
+        SetAnimFacing(direction);
+    goto update_actor;
+
+stationary:
+    if (refresh_kind > 1)
+        AEntity::SetLocation(path->location_start, path->x_start, path->y_start);
+    {
+        u32 stationary_facing = path->facing_start;
+        if (facing != stationary_facing)
+            SetAnimFacing(stationary_facing);
+    }
+    x_speed_q16 = 0;
+    y_speed_q16 = 0;
+
+update_actor:
+    if (refresh_kind > 1) {
+        Npc * saved_npc = npc;
+        ActorLocation const & location = GetLocation();
+        saved_npc->SetLocation(location);
+    }
+    {
+        u16 * animation;
+        if (!moving || IsNormalUpdateSuspended())
+            animation = &unk_44;
+        else
+            animation = &unk_46;
+        {
+            u32 next_animation = *animation;
+            if (anim_id != next_animation)
+                SetAnim(next_animation);
+        }
+    }
+    return;
+
+clear_schedule:
+    if (refresh_kind > 1) {
+        PutOutOfTown();
+        Npc * saved_npc = npc;
+        ActorLocation const & location = GetLocation();
+        saved_npc->SetLocation(location);
+    }
+    if (facing)
+        SetAnimFacing(FACING_DOWN);
+    x_speed_q16 = 0;
+    y_speed_q16 = 0;
+    {
+        u32 idle_animation = unk_44;
+        if (anim_id != idle_animation)
+            SetAnim(idle_animation);
+    }
+    *active_schedule = 0;
+    *active_entry = 0;
+    path_point_index = 0;
+    path_wait_frames = 0;
 }
 
 static inline i32 NpcPathOverlapMask(Box const & first, Box const & second)
@@ -1158,10 +845,6 @@ LilliaNpcActor::LilliaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * LilliaNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1173,10 +856,6 @@ RickNpcActor::RickNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
         531, 535, EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * RickNpcActor::CreateVisualController()
 {
@@ -1233,10 +912,6 @@ BarleyNpcActor::BarleyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * BarleyNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 3, 0, false);
@@ -1248,10 +923,6 @@ MayNpcActor::MayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
         2535, 2539, EventScript_1029_NPCEvent_May_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * MayNpcActor::CreateVisualController()
 {
@@ -1265,10 +936,6 @@ SaibaraNpcActor::SaibaraNpcActor(GameObject * world, Npc * npc, GameStateSaveIma
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * SaibaraNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1280,10 +947,6 @@ GrayNpcActor::GrayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
         2441, 2445, EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * GrayNpcActor::CreateVisualController()
 {
@@ -1297,10 +960,6 @@ DukeNpcActor::DukeNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * DukeNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1312,10 +971,6 @@ MannaNpcActor::MannaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
         2256, 2260, EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * MannaNpcActor::CreateVisualController()
 {
@@ -1329,10 +984,6 @@ BasilNpcActor::BasilNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * BasilNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
@@ -1344,10 +995,6 @@ AnnaNpcActor::AnnaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
         2123, 2127, EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * AnnaNpcActor::CreateVisualController()
 {
@@ -1404,10 +1051,6 @@ ThomasNpcActor::ThomasNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * ThomasNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1419,10 +1062,6 @@ HarrisNpcActor::HarrisNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
         2276, 2280, EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * HarrisNpcActor::CreateVisualController()
 {
@@ -1436,10 +1075,6 @@ EllenNpcActor::EllenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * EllenNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
@@ -1451,10 +1086,6 @@ StuNpcActor::StuNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
         2232, 2236, EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * StuNpcActor::CreateVisualController()
 {
@@ -1468,10 +1099,6 @@ JeffNpcActor::JeffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * JeffNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1483,10 +1110,6 @@ SashaNpcActor::SashaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
         1733, 1737, EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * SashaNpcActor::CreateVisualController()
 {
@@ -1543,10 +1166,6 @@ DoctorNpcActor::DoctorNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * DoctorNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1602,10 +1221,6 @@ CarterNpcActor::CarterNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * CarterNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1653,10 +1268,6 @@ DougNpcActor::DougNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * DougNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1668,10 +1279,6 @@ LouOrRubyNpcActor::LouOrRubyNpcActor(GameObject * world, Npc * npc, GameStateSav
         2034, 2038, EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * LouOrRubyNpcActor::CreateVisualController()
 {
@@ -1728,10 +1335,6 @@ KaiNpcActor::KaiNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * KaiNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1781,10 +1384,6 @@ ZackNpcActor::ZackNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * ZackNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 2, 0, false);
@@ -1824,10 +1423,6 @@ WonNpcActor::WonNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * WonNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1839,10 +1434,6 @@ GourmetNpcActor::GourmetNpcActor(GameObject * world, Npc * npc, GameStateSaveIma
         1657, 1661, EventScript_None)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * GourmetNpcActor::CreateVisualController()
 {
@@ -1856,10 +1447,6 @@ HarvestGoddessNpcActor::HarvestGoddessNpcActor(GameObject * world, Npc * npc, Ga
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * HarvestGoddessNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1872,10 +1459,6 @@ KappaNpcActor::KappaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 {
 }
 
-asm_unified(
-    ".text\n"
-);
-
 EntityVisualController * KappaNpcActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, 27, 1, 0, 0, false);
@@ -1887,10 +1470,6 @@ VanNpcActor::VanNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
         2264, 2268, EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 EntityVisualController * VanNpcActor::CreateVisualController()
 {
