@@ -12,31 +12,75 @@
 #include <memory>
 #include <algorithm>
 
+static inline void * AllocateTownMapMarkerBytes(u32 bytes)
+{
+    void * storage = malloc(bytes);
+    if (storage == nullptr)
+        storage = RetryMemoryAllocation(bytes);
+    return storage;
+}
+
+static inline TownMapMarker * AllocateTownMapMarkers(u32 count)
+{
+    return count != 0
+        ? static_cast<TownMapMarker *>(AllocateTownMapMarkerBytes(count * sizeof(TownMapMarker)))
+        : nullptr;
+}
+
+static inline TownMapMarker * CopyTownMapMarkers(TownMapMarker * first, TownMapMarker * last,
+    TownMapMarker * destination)
+{
+    for (; first != last; first++, destination++)
+        std::construct(destination, *first);
+    return destination;
+}
+
+static inline TownMapMarker * FillTownMapMarkers(u32 count, TownMapMarker * destination,
+    TownMapMarker const * value)
+{
+    for (; count != 0; count--, destination++)
+        std::construct(destination, *value);
+    return destination;
+}
+
+static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * old_end,
+    u32 count, TownMapMarker const * value)
+{
+    u32 size = markers->last - markers->first;
+    u32 capacity = size + std::max(size, count);
+    TownMapMarker * replacement = AllocateTownMapMarkers(capacity);
+    TownMapMarker * end;
+    end = replacement;
+    end = CopyTownMapMarkers(markers->first, old_end, end);
+    if (count == 1) {
+        std::construct(end, *value);
+        end++;
+    } else {
+        end = FillTownMapMarkers(count, end, value);
+    }
+    {
+        TownMapMarker * last = markers->last;
+        for (TownMapMarker * marker = markers->first; marker != last; marker++)
+            marker->~TownMapMarker();
+    }
+    if (markers->first != nullptr)
+        free(markers->first);
+    {
+        TownMapMarker * capacity_end = reinterpret_cast<TownMapMarker *>(
+            capacity * sizeof(TownMapMarker) + reinterpret_cast<uptr>(replacement));
+        markers->first = replacement;
+        markers->last = end;
+        markers->capacity_end = capacity_end;
+    }
+}
+
 inline void TownMapMarkers::PushBack(TownMapMarker const & value)
 {
     if (last != capacity_end) {
         std::construct(last, value);
-        ++last;
+        last++;
     } else {
-        u32 count = 1;
-        u32 size = last - first;
-        u32 capacity = size + std::max(size, count);
-        TownMapMarker * storage = nullptr;
-        if (capacity != 0) {
-            storage = static_cast<TownMapMarker *>(malloc(capacity * sizeof(TownMapMarker)));
-            if (storage == nullptr)
-                storage = static_cast<TownMapMarker *>(RetryMemoryAllocation(capacity * sizeof(TownMapMarker)));
-        }
-        TownMapMarker * end = storage;
-        for (TownMapMarker const * source = first; source != last; ++source, ++end)
-            std::construct(end, *source);
-        end = std::uninitialized_fill_n(end, count, value);
-        std::destroy(first, last);
-        if (first != nullptr)
-            free(first);
-        first = storage;
-        last = end;
-        capacity_end = storage + capacity;
+        GrowTownMapMarkers(this, last, 1, &value);
     }
 }
 
@@ -255,406 +299,147 @@ extern "C" bool TownMapHotspotContains(
     return result;
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start AddTownMapMarker\n"
-    "AddTownMapMarker:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, r9\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #76\n"
-    "    mov sl, r0\n"
-    "    adds r3, r1, #0\n"
-    "    str r2, [sp, #64]\n"
-    "    movs r0, #206\n"
-    "    lsls r0, r0, #1\n"
-    "    add r0, sl\n"
-    "    ldrh r0, [r0, #32]\n"
-    "    cmp r2, r0\n"
-    "    bcc .Lscalar_9_0\n"
-    "    b .Lscalar_9_45\n"
-    ".Lscalar_9_0:\n"
-    "    movs r6, #0\n"
-    "    ldrh r0, [r3, #0]\n"
-    "    lsls r0, r0, #22\n"
-    "    lsrs r1, r0, #22\n"
-    "    cmp r1, #51\n"
-    "    bhi .Lscalar_9_7\n"
-    "    lsls r1, r1, #3\n"
-    "    ldr r0, .Lscalar_9_4\n"
-    "    adds r7, r1, r0\n"
-    "    ldr r5, [r7, #4]\n"
-    "    cmp r5, #0\n"
-    "    beq .Lscalar_9_3\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    lsrs r1, r1, #2\n"
-    "    ldrh r0, [r3, #2]\n"
-    "    ldr r2, .Lscalar_9_5\n"
-    "    ands r0, r2\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r1\n"
-    "    lsls r0, r0, #16\n"
-    "    asrs r4, r0, #16\n"
-    "    ldrb r1, [r3, #3]\n"
-    "    lsrs r1, r1, #2\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    ands r0, r2\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r1\n"
-    "    lsls r0, r0, #16\n"
-    "    asrs r1, r0, #16\n"
-    "    adds r2, r5, #0\n"
-    "    ldrh r0, [r2, #0]\n"
-    "    ldrh r3, [r2, #4]\n"
-    "    cmp r0, r3\n"
-    "    bcs .Lscalar_9_3\n"
-    "    ldrh r0, [r2, #2]\n"
-    "    ldrh r5, [r2, #6]\n"
-    "    cmp r0, r5\n"
-    "    bcs .Lscalar_9_3\n"
-    ".Lscalar_9_1:\n"
-    "    ldrh r0, [r2, #0]\n"
-    "    cmp r0, r4\n"
-    "    bgt .Lscalar_9_2\n"
-    "    ldrh r0, [r2, #4]\n"
-    "    cmp r4, r0\n"
-    "    bge .Lscalar_9_2\n"
-    "    ldrh r0, [r2, #2]\n"
-    "    cmp r0, r1\n"
-    "    bgt .Lscalar_9_2\n"
-    "    ldrh r3, [r2, #6]\n"
-    "    cmp r1, r3\n"
-    "    blt .Lscalar_9_6\n"
-    ".Lscalar_9_2:\n"
-    "    adds r2, #12\n"
-    "    ldrh r0, [r2, #0]\n"
-    "    ldrh r5, [r2, #4]\n"
-    "    cmp r0, r5\n"
-    "    bcs .Lscalar_9_3\n"
-    "    ldrh r0, [r2, #2]\n"
-    "    ldrh r3, [r2, #6]\n"
-    "    cmp r0, r3\n"
-    "    bcc .Lscalar_9_1\n"
-    ".Lscalar_9_3:\n"
-    "    cmp r6, #0\n"
-    "    bne .Lscalar_9_11\n"
-    "    adds r6, r7, #0\n"
-    "    b .Lscalar_9_10\n"
-    "    .align 2, 0\n"
-    ".Lscalar_9_4: .word gTownMapAreaLookup\n"
-    ".Lscalar_9_5: .word 0x000003ff\n"
-    ".Lscalar_9_6:\n"
-    "    adds r6, r2, #0\n"
-    "    adds r6, #8\n"
-    "    b .Lscalar_9_3\n"
-    ".Lscalar_9_7:\n"
-    "    adds r0, r1, #0\n"
-    "    subs r0, #52\n"
-    "    cmp r0, #255\n"
-    "    bhi .Lscalar_9_9\n"
-    "    ldr r6, .Lscalar_9_8\n"
-    "    b .Lscalar_9_10\n"
-    "    .align 2, 0\n"
-    ".Lscalar_9_8: .word gTownMapAreaLookupFallback_034To133\n"
-    ".Lscalar_9_9:\n"
-    "    ldr r4, .Lscalar_9_15\n"
-    "    adds r0, r1, r4\n"
-    "    cmp r0, #255\n"
-    "    bhi .Lscalar_9_10\n"
-    "    ldr r6, .Lscalar_9_16\n"
-    ".Lscalar_9_10:\n"
-    "    cmp r6, #0\n"
-    "    bne .Lscalar_9_11\n"
-    "    b .Lscalar_9_45\n"
-    ".Lscalar_9_11:\n"
-    "    mov r9, sp\n"
-    "    movs r7, #238\n"
-    "    lsls r7, r7, #1\n"
-    "    add r7, sl\n"
-    "    add r5, sp, #28\n"
-    "    mov r8, r5\n"
-    "    ldr r3, [r7, #4]\n"
-    "    ldr r1, [r3, #4]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lscalar_9_19\n"
-    "    ldrb r4, [r6, #0]\n"
-    ".Lscalar_9_12:\n"
-    "    adds r2, r1, #0\n"
-    "    adds r2, #16\n"
-    "    movs r5, #0\n"
-    "    ldrb r0, [r1, #16]\n"
-    "    cmp r0, r4\n"
-    "    bcc .Lscalar_9_13\n"
-    "    cmp r4, r0\n"
-    "    bcc .Lscalar_9_14\n"
-    "    ldrb r0, [r2, #1]\n"
-    "    ldrb r2, [r6, #1]\n"
-    "    cmp r0, r2\n"
-    "    bcs .Lscalar_9_14\n"
-    ".Lscalar_9_13:\n"
-    "    movs r5, #1\n"
-    ".Lscalar_9_14:\n"
-    "    cmp r5, #0\n"
-    "    bne .Lscalar_9_17\n"
-    "    adds r3, r1, #0\n"
-    "    ldr r1, [r3, #8]\n"
-    "    b .Lscalar_9_18\n"
-    "    .align 2, 0\n"
-    ".Lscalar_9_15: .word 0xfffffecc\n"
-    ".Lscalar_9_16: .word gTownMapAreaLookupFallback_134To233\n"
-    ".Lscalar_9_17:\n"
-    "    ldr r1, [r1, #12]\n"
-    ".Lscalar_9_18:\n"
-    "    cmp r1, #0\n"
-    "    bne .Lscalar_9_12\n"
-    ".Lscalar_9_19:\n"
-    "    mov r4, r8\n"
-    "    str r3, [r4, #0]\n"
-    "    movs r5, #0\n"
-    "    ldr r0, [r7, #4]\n"
-    "    str r0, [sp, #32]\n"
-    "    movs r2, #0\n"
-    "    ldr r1, [sp, #28]\n"
-    "    cmp r1, r0\n"
-    "    bne .Lscalar_9_20\n"
-    "    movs r2, #1\n"
-    ".Lscalar_9_20:\n"
-    "    cmp r2, #0\n"
-    "    bne .Lscalar_9_23\n"
-    "    adds r3, r1, #0\n"
-    "    adds r3, #16\n"
-    "    movs r4, #0\n"
-    "    ldrb r2, [r6, #0]\n"
-    "    ldrb r0, [r1, #16]\n"
-    "    cmp r2, r0\n"
-    "    bcc .Lscalar_9_21\n"
-    "    cmp r0, r2\n"
-    "    bcc .Lscalar_9_22\n"
-    "    ldrb r0, [r6, #1]\n"
-    "    ldrb r3, [r3, #1]\n"
-    "    cmp r0, r3\n"
-    "    bcs .Lscalar_9_22\n"
-    ".Lscalar_9_21:\n"
-    "    movs r4, #1\n"
-    ".Lscalar_9_22:\n"
-    "    cmp r4, #0\n"
-    "    beq .Lscalar_9_24\n"
-    ".Lscalar_9_23:\n"
-    "    movs r5, #1\n"
-    ".Lscalar_9_24:\n"
-    "    cmp r5, #0\n"
-    "    beq .Lscalar_9_25\n"
-    "    ldr r0, [sp, #28]\n"
-    "    str r0, [sp, #40]\n"
-    "    movs r1, #0\n"
-    "    add r3, sp, #44\n"
-    "    ldr r0, [r6, #0]\n"
-    "    str r0, [sp, #44]\n"
-    "    strb r1, [r3, #4]\n"
-    "    add r2, sp, #52\n"
-    "    ldr r0, [sp, #40]\n"
-    "    str r0, [sp, #52]\n"
-    "    add r0, sp, #36\n"
-    "    adds r1, r7, #0\n"
-    "    bl InsertTownMapMarkerCountWithHint\n"
-    "    ldr r0, [sp, #36]\n"
-    "    str r0, [sp, #28]\n"
-    ".Lscalar_9_25:\n"
-    "    ldr r1, [sp, #28]\n"
-    "    ldrb r2, [r6, #0]\n"
-    "    ldrb r4, [r1, #20]\n"
-    "    adds r0, r4, #1\n"
-    "    strb r0, [r1, #20]\n"
-    "    lsls r4, r4, #24\n"
-    "    ldrb r5, [r6, #1]\n"
-    "    lsrs r4, r4, #21\n"
-    "    adds r4, r4, r2\n"
-    "    movs r1, #206\n"
-    "    lsls r1, r1, #1\n"
-    "    add r1, sl\n"
-    "    movs r3, #128\n"
-    "    lsls r3, r3, #1\n"
-    "    add r0, sp, #28\n"
-    "    ldr r2, [sp, #64]\n"
-    "    bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "    mov r7, r9\n"
-    "    str r4, [r7, #0]\n"
-    "    str r5, [r7, #4]\n"
-    "    mov r1, r9\n"
-    "    adds r1, #8\n"
-    "    add r0, sp, #28\n"
-    "    ldmia r0!, {r2, r3, r4}\n"
-    "    stmia r1!, {r2, r3, r4}\n"
-    "    ldmia r0!, {r5, r7}\n"
-    "    stmia r1!, {r5, r7}\n"
-    "    movs r6, #230\n"
-    "    lsls r6, r6, #1\n"
-    "    add r6, sl\n"
-    "    mov r9, sp\n"
-    "    ldr r1, [r6, #4]\n"
-    "    ldr r0, [r6, #12]\n"
-    "    cmp r1, r0\n"
-    "    beq .Lscalar_9_27\n"
-    "    cmp r1, #0\n"
-    "    beq .Lscalar_9_26\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sp\n"
-    "    ldmia r1!, {r2, r3, r4}\n"
-    "    stmia r0!, {r2, r3, r4}\n"
-    "    ldmia r1!, {r2, r5, r7}\n"
-    "    stmia r0!, {r2, r5, r7}\n"
-    "    ldr r1, [r1, #0]\n"
-    "    str r1, [r0, #0]\n"
-    ".Lscalar_9_26:\n"
-    "    ldr r0, [r6, #4]\n"
-    "    adds r0, #28\n"
-    "    str r0, [r6, #4]\n"
-    "    b .Lscalar_9_45\n"
-    ".Lscalar_9_27:\n"
-    "    str r1, [sp, #68]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #60]\n"
-    "    ldr r2, [r6, #0]\n"
-    "    adds r3, r1, #0\n"
-    "    subs r1, r3, r2\n"
-    "    ldr r0, .Lscalar_9_30\n"
-    "    muls r0, r1\n"
-    "    asrs r4, r0, #2\n"
-    "    str r4, [sp, #56]\n"
-    "    add r3, sp, #60\n"
-    "    add r0, sp, #56\n"
-    "    adds r1, r2, #0\n"
-    "    cmp r4, #1\n"
-    "    bcs .Lscalar_9_28\n"
-    "    adds r0, r3, #0\n"
-    ".Lscalar_9_28:\n"
-    "    ldr r0, [r0, #0]\n"
-    "    adds r4, r4, r0\n"
-    "    mov r8, r4\n"
-    "    cmp r4, #0\n"
-    "    beq .Lscalar_9_31\n"
-    "    lsls r4, r4, #3\n"
-    "    mov r5, r8\n"
-    "    subs r0, r4, r5\n"
-    "    lsls r5, r0, #2\n"
-    "    adds r0, r5, #0\n"
-    "    bl malloc\n"
-    "    mov sl, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Lscalar_9_29\n"
-    "    adds r0, r5, #0\n"
-    "    bl RetryMemoryAllocation\n"
-    ".Lscalar_9_29:\n"
-    "    ldr r1, [r6, #0]\n"
-    "    b .Lscalar_9_32\n"
-    ".Lscalar_9_30: .word 0xb6db6db7\n"
-    ".Lscalar_9_31:\n"
-    "    movs r0, #0\n"
-    "    mov sl, r0\n"
-    ".Lscalar_9_32:\n"
-    "    adds r5, r0, #0\n"
-    "    str r5, [sp, #72]\n"
-    "    adds r2, r1, #0\n"
-    "    adds r3, r5, #0\n"
-    "    ldr r7, [sp, #68]\n"
-    "    cmp r2, r7\n"
-    "    beq .Lscalar_9_35\n"
-    ".Lscalar_9_33:\n"
-    "    cmp r3, #0\n"
-    "    beq .Lscalar_9_34\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldmia r1!, {r4, r5, r7}\n"
-    "    stmia r0!, {r4, r5, r7}\n"
-    "    ldmia r1!, {r4, r5, r7}\n"
-    "    stmia r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1, #0]\n"
-    "    str r1, [r0, #0]\n"
-    ".Lscalar_9_34:\n"
-    "    adds r2, #28\n"
-    "    adds r3, #28\n"
-    "    ldr r0, [sp, #68]\n"
-    "    cmp r2, r0\n"
-    "    bne .Lscalar_9_33\n"
-    ".Lscalar_9_35:\n"
-    "    adds r5, r3, #0\n"
-    "    ldr r0, [sp, #60]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lscalar_9_37\n"
-    "    cmp r5, #0\n"
-    "    beq .Lscalar_9_36\n"
-    "    adds r0, r5, #0\n"
-    "    mov r1, r9\n"
-    "    ldmia r1!, {r2, r3, r4}\n"
-    "    stmia r0!, {r2, r3, r4}\n"
-    "    ldmia r1!, {r2, r3, r7}\n"
-    "    stmia r0!, {r2, r3, r7}\n"
-    "    ldr r1, [r1, #0]\n"
-    "    str r1, [r0, #0]\n"
-    ".Lscalar_9_36:\n"
-    "    adds r5, #28\n"
-    "    b .Lscalar_9_41\n"
-    ".Lscalar_9_37:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Lscalar_9_40\n"
-    ".Lscalar_9_38:\n"
-    "    cmp r2, #0\n"
-    "    beq .Lscalar_9_39\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, r9\n"
-    "    ldmia r1!, {r4, r5, r7}\n"
-    "    stmia r0!, {r4, r5, r7}\n"
-    "    ldmia r1!, {r4, r5, r7}\n"
-    "    stmia r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1, #0]\n"
-    "    str r1, [r0, #0]\n"
-    ".Lscalar_9_39:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #28\n"
-    "    cmp r3, #0\n"
-    "    bne .Lscalar_9_38\n"
-    ".Lscalar_9_40:\n"
-    "    adds r5, r2, #0\n"
-    ".Lscalar_9_41:\n"
-    "    ldr r3, [r6, #4]\n"
-    "    ldr r1, [r6, #0]\n"
-    "    adds r0, r1, #0\n"
-    "    cmp r1, r3\n"
-    "    beq .Lscalar_9_43\n"
-    ".Lscalar_9_42:\n"
-    "    adds r0, #28\n"
-    "    cmp r0, r3\n"
-    "    bne .Lscalar_9_42\n"
-    ".Lscalar_9_43:\n"
-    "    cmp r1, #0\n"
-    "    beq .Lscalar_9_44\n"
-    "    adds r0, r1, #0\n"
-    "    bl free\n"
-    ".Lscalar_9_44:\n"
-    "    mov r1, sl\n"
-    "    mov r2, r8\n"
-    "    subs r0, r1, r2\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r3, [sp, #72]\n"
-    "    adds r0, r0, r3\n"
-    "    str r3, [r6, #0]\n"
-    "    str r5, [r6, #4]\n"
-    "    str r0, [r6, #12]\n"
-    ".Lscalar_9_45:\n"
-    "    add sp, #76\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov r9, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-);
+// The native tree insertion uses caller storage for its nontrivial iterator result.
+extern "C" void InsertTownMapMarkerCountWithHint(TownMapMarkerIterator * result,
+    TownMapMarkerCounts * counts, TownMapMarkerIterator const * hint,
+    TownMapMarkerCountEntry const * value);
+
+struct TownMapMarkerLookup {
+    TownMapMarkerIterator position;
+    TownMapMarkerIterator end;
+    TownMapMarkerIterator inserted;
+    TownMapMarkerIterator previous;
+    TownMapMarkerCountEntry entry;
+    TownMapMarkerIterator hint;
+};
+
+// Stack slots are always available. Keep ordinary placement construction
+// for copies into the marker queue's allocated storage.
+struct TownMapStackPlacement {};
+
+inline void * operator new(size_t, void * storage, TownMapStackPlacement)
+{
+    return storage;
+}
+
+static inline bool TownMapPositionLess(TownMapMarkerPosition const * lhs, TownMapMarkerPosition const * rhs)
+{
+    return *lhs < *rhs;
+}
+
+static inline bool TownMapIteratorsEqual(RedBlackTreeNode ** lhs, RedBlackTreeNode ** rhs)
+{
+    return *lhs == *rhs;
+}
+
+static inline void FindTownMapPositionLowerBound(RedBlackTreeNode ** result, TownMapMarkerCounts * counts,
+    TownMapMarkerPosition const * position)
+{
+    RedBlackTreeNode * lower_bound = counts->header;
+    RedBlackTreeNode * node = lower_bound->parent;
+    while (node != nullptr) {
+        i32 less = TownMapPositionLess(&static_cast<TownMapMarkerNode *>(node)->entry.position, position);
+        if (!less) {
+            lower_bound = node;
+            node = lower_bound->left;
+        } else {
+            node = node->right;
+        }
+    }
+    *result = lower_bound;
+}
+
+void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resource_id)
+{
+    enum {
+        MapFieldShift = 32 - 10,
+        MarkerSpacing = 8,
+        MarkerScrollDelta = 256,
+    };
+    struct {
+        u8 marker[sizeof(TownMapMarker)] ALIGN(4);
+        u8 lookup[sizeof(TownMapMarkerLookup)] ALIGN(4);
+    } storage;
+
+    if (resource_id >= core->marker_archive.GetEntryDescriptorCount())
+        return;
+
+    TownMapMarkerPosition const * position = nullptr;
+    u32 map = (static_cast<u32>(location->GetMap()) << MapFieldShift) >> MapFieldShift;
+    if (map < TOWN_MAP_AREA_LOOKUP_COUNT) {
+        TownMapAreaLookup const * area = &gTownMapAreaLookup[map];
+        TownMapAreaBounds const * bounds = area->bounds;
+        if (bounds != nullptr) {
+            i32 x = location->GetX();
+            i32 y = location->GetY();
+            TownMapAreaBounds const * region = bounds;
+            while (region->min_x < region->max_x && region->min_y < region->max_y) {
+                if (region->min_x <= x && x < region->max_x
+                    && region->min_y <= y && y < region->max_y) {
+                    position = &region->marker_position;
+                    break;
+                }
+                region++;
+            }
+        }
+        if (position == nullptr)
+            position = &area->marker_position;
+    } else if (map - MAP_SPRING_MINE_FLOOR_0 <= MAP_SPRING_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
+        position = &gTownMapAreaLookupFallback_034To133.marker_position;
+    } else if (map - MAP_LAKE_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_LAKE_MINE_FLOOR_0) {
+        position = &gTownMapAreaLookupFallback_134To233.marker_position;
+    }
+    if (position == nullptr)
+        return;
+
+    TownMapMarker * marker = reinterpret_cast<TownMapMarker *>(storage.marker);
+    TownMapMarkerCounts * counts = &core->marker_counts;
+    // Keep the lookup member accesses relative to the shared stack slot.
+    new (storage.lookup) TownMapMarkerLookup;
+    FindTownMapPositionLowerBound(&reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node,
+        counts, position);
+
+    bool needs_insert = false;
+    reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->end.node = counts->header;
+    if (TownMapIteratorsEqual(&reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node,
+            &reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->end.node)
+        || TownMapPositionLess(position, &static_cast<TownMapMarkerNode *>(
+            reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node)->entry.position))
+        needs_insert = true;
+    if (needs_insert) {
+        reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->previous.node =
+            reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node;
+        {
+            i32 count = 0;
+            TownMapMarkerCountEntry * entry = &reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->entry;
+            entry->position = *position;
+            entry->count = count;
+        }
+        {
+            TownMapMarkerIterator * hint = &reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->hint;
+            reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->hint =
+                reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->previous;
+            InsertTownMapMarkerCountWithHint(&reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->inserted,
+                counts, hint, &reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->entry);
+        }
+        reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node =
+            reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->inserted.node;
+    }
+
+    RedBlackTreeNode * node = reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->position.node;
+    u32 x = position->x;
+    u8 count = static_cast<TownMapMarkerNode *>(node)->entry.count++;
+    u8 y = position->y;
+    u32 stacked_x = static_cast<u8>(count) * MarkerSpacing + x;
+
+    // The resource handle reuses the space occupied by the completed lookup.
+    reinterpret_cast<TownMapMarkerLookup *>(storage.lookup)->~TownMapMarkerLookup();
+    new (storage.lookup) IndexedResourceHandle(&core->marker_archive, resource_id, MarkerScrollDelta);
+    new (marker, TownMapStackPlacement()) TownMapMarker(
+        stacked_x, y, *reinterpret_cast<IndexedResourceHandle *>(storage.lookup));
+
+    core->markers.PushBack(*reinterpret_cast<TownMapMarker *>(storage.marker));
+}
 
 asm_unified(
     ".text\n"

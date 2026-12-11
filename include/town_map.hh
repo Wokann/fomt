@@ -222,6 +222,9 @@ struct TownMapMarker {
         u32 index, i32 scroll_delta)
         : x(x), y(y), resource(archive, index, scroll_delta) {}
 
+    TownMapMarker(i32 x, i32 y, IndexedResourceHandle const & handle)
+        : x(x), y(y), resource(handle) {}
+
     i32 x;
     i32 y;
     IndexedResourceHandle resource;
