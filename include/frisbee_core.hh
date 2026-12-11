@@ -163,8 +163,8 @@ struct FrisbeeCore : HardwareContext {
     // Loaded by the background initializer and copied to BG screen block30.
     u16 background_tilemap[20][32];
     u8 unk_225A[2];
-    u32 unk_225C;
-    u32 unk_2260;
+    u32 round_banner;
+    u32 loaded_round_banner;
     i16 dog_gauge_limit;
     i16 dog_affection;
     // Positions use 16.16 fixed point; course_scroll_x is in whole pixels.
