@@ -763,603 +763,249 @@ extern "C" bool CanPlayerLeapFromFarmField(PlayerActor const *,
     return false;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start ResolvePlayerTerrainMovement\n"
-    "ResolvePlayerTerrainMovement:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x5c\n"
-    "    mov sb, r0\n"
-    "    mov r8, r1\n"
-    "    str r2, [sp, #0x4c]\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    str r0, [sp, #0x50]\n"
-    "    mov r2, sb\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r2, [r1]\n"
-    "    add r0, sp, #8\n"
-    "    ldr r3, [r2, #0x34]\n"
-    "    ldr r2, [sp, #0x50]\n"
-    "    bl _call_via_r3\n"
-    "    add r5, sp, #8\n"
-    "    mov sl, r5\n"
-    "    mov r0, sb\n"
-    "    movs r1, #0xa\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    str r0, [sp, #0x54]\n"
-    "    mov r2, sb\n"
-    "    movs r5, #0xe\n"
-    "    ldrsh r2, [r2, r5]\n"
-    "    str r2, [sp, #0x58]\n"
-    "    mov r0, sb\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    add r4, sp, #0x14\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    adds r6, r4, #0\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #1\n"
-    "    beq .Ljp_08025198\n"
-    "    cmp r1, #1\n"
-    "    bgt .Ljp_0802515C\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08025168\n"
-    "    b .Ljp_08025554\n"
-    ".Ljp_0802515C:\n"
-    "    mov r2, r8\n"
-    "    cmp r2, #2\n"
-    "    beq .Ljp_080251CA\n"
-    "    cmp r2, #3\n"
-    "    beq .Ljp_080251F2\n"
-    "    b .Ljp_08025554\n"
-    ".Ljp_08025168:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    add r2, sp, #0x1c\n"
-    "    mov r5, r8\n"
-    "    str r5, [sp]\n"
-    "    str r5, [sp, #4]\n"
-    "    add r0, sp, #8\n"
-    "    adds r1, r6, #0\n"
-    "    movs r3, #0\n"
-    "    bl ClipMapTerrainMovement\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08025230\n"
-    "    ldr r0, [sp, #0x58]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [sp, #0x58]\n"
-    "    ldrh r0, [r6, #2]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6, #2]\n"
-    "    ldrh r0, [r6, #6]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6, #6]\n"
-    "    b .Ljp_08025222\n"
-    ".Ljp_08025198:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    rsbs r0, r0, #0\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    add r3, sp, #0x1c\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    add r0, sp, #8\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #0\n"
-    "    bl ClipMapTerrainMovement\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08025230\n"
-    "    ldr r2, [sp, #0x58]\n"
-    "    adds r2, r2, r1\n"
-    "    str r2, [sp, #0x58]\n"
-    "    ldrh r0, [r6, #2]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6, #2]\n"
-    "    ldrh r0, [r6, #6]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6, #6]\n"
-    "    b .Ljp_08025222\n"
-    ".Ljp_080251CA:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    rsbs r0, r0, #0\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    add r0, sp, #0x1c\n"
-    "    str r0, [sp]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #4]\n"
-    "    add r0, sp, #8\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0\n"
-    "    bl ClipMapTerrainMovement\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08025230\n"
-    "    ldr r5, [sp, #0x54]\n"
-    "    adds r5, r5, r1\n"
-    "    str r5, [sp, #0x54]\n"
-    "    b .Ljp_08025216\n"
-    ".Ljp_080251F2:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp]\n"
-    "    add r0, sp, #0x1c\n"
-    "    str r0, [sp, #4]\n"
-    "    add r0, sp, #8\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0\n"
-    "    bl ClipMapTerrainMovement\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08025230\n"
-    "    ldr r0, [sp, #0x54]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [sp, #0x54]\n"
-    ".Ljp_08025216:\n"
-    "    ldrh r0, [r6]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6]\n"
-    "    ldrh r0, [r6, #4]\n"
-    "    adds r0, r0, r1\n"
-    "    strh r0, [r6, #4]\n"
-    ".Ljp_08025222:\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    bge .Ljp_0802522A\n"
-    "    rsbs r1, r1, #0\n"
-    ".Ljp_0802522A:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    subs r0, r0, r1\n"
-    "    str r0, [sp, #0x4c]\n"
-    ".Ljp_08025230:\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08025238\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_08025238:\n"
-    "    mov r7, r8\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x48]\n"
-    "    ldr r0, [sp, #0x14]\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    str r0, [sp, #0x20]\n"
-    "    str r1, [sp, #0x24]\n"
-    "    cmp r7, #1\n"
-    "    beq .Ljp_0802526E\n"
-    "    cmp r7, #1\n"
-    "    bgt .Ljp_08025254\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_0802525E\n"
-    "    b .Ljp_0802529E\n"
-    ".Ljp_08025254:\n"
-    "    cmp r7, #2\n"
-    "    beq .Ljp_0802527E\n"
-    "    cmp r7, #3\n"
-    "    beq .Ljp_08025290\n"
-    "    b .Ljp_0802529E\n"
-    ".Ljp_0802525E:\n"
-    "    add r1, sp, #0x20\n"
-    "    ldrh r0, [r1, #2]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldrh r0, [r1, #6]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1, #6]\n"
-    "    b .Ljp_0802529E\n"
-    ".Ljp_0802526E:\n"
-    "    add r1, sp, #0x20\n"
-    "    ldrh r0, [r1, #2]\n"
-    "    subs r0, #1\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldrh r0, [r1, #6]\n"
-    "    subs r0, #1\n"
-    "    strh r0, [r1, #6]\n"
-    "    b .Ljp_0802529E\n"
-    ".Ljp_0802527E:\n"
-    "    add r1, sp, #0x20\n"
-    "    movs r2, #1\n"
-    "    rsbs r2, r2, #0\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, r0, r2\n"
-    "    strh r0, [r1]\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    adds r0, r0, r2\n"
-    "    b .Ljp_0802529C\n"
-    ".Ljp_08025290:\n"
-    "    add r1, sp, #0x20\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    adds r0, #1\n"
-    ".Ljp_0802529C:\n"
-    "    strh r0, [r1, #4]\n"
-    ".Ljp_0802529E:\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0\n"
-    "    bge .Ljp_080252A6\n"
-    "    b .Ljp_080253F8\n"
-    ".Ljp_080252A6:\n"
-    "    cmp r1, #1\n"
-    "    ble .Ljp_080252FE\n"
-    "    cmp r1, #3\n"
-    "    ble .Ljp_080252B0\n"
-    "    b .Ljp_080253F8\n"
-    ".Ljp_080252B0:\n"
-    "    add r4, sp, #0x20\n"
-    "    movs r3, #1\n"
-    "    rsbs r3, r3, #0\n"
-    "    movs r0, #8\n"
-    "    str r0, [sp]\n"
-    "    mov r0, sb\n"
-    "    mov r1, sl\n"
-    "    adds r2, r4, #0\n"
-    "    bl FindUnblockedTerrainStepY__11PlayerActorRC14MapTerrainViewRC3BoxiUi\n"
-    "    str r0, [sp, #0x48]\n"
-    "    cmp r0, #8\n"
-    "    bhi .Ljp_080253AA\n"
-    "    rsbs r2, r0, #0\n"
-    "    add r0, sp, #0x14\n"
-    "    movs r5, #0\n"
-    "    ldrsh r3, [r0, r5]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    movs r5, #4\n"
-    "    ldrsh r4, [r6, r5]\n"
-    "    movs r1, #6\n"
-    "    ldrsh r5, [r6, r1]\n"
-    "    add r1, sp, #0x28\n"
-    "    strh r3, [r1]\n"
-    "    adds r0, r2, r0\n"
-    "    strh r0, [r1, #2]\n"
-    "    strh r4, [r1, #4]\n"
-    "    adds r2, r2, r5\n"
-    "    strh r2, [r1, #6]\n"
-    "    mov r0, sl\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080253AA\n"
-    "    b .Ljp_080253A2\n"
-    ".Ljp_080252FE:\n"
-    "    add r4, sp, #0x20\n"
-    "    movs r3, #1\n"
-    "    rsbs r3, r3, #0\n"
-    "    movs r0, #8\n"
-    "    str r0, [sp]\n"
-    "    mov r0, sb\n"
-    "    mov r1, sl\n"
-    "    adds r2, r4, #0\n"
-    "    bl FindUnblockedTerrainStepX__11PlayerActorRC14MapTerrainViewRC3BoxiUi\n"
-    "    str r0, [sp, #0x48]\n"
-    "    cmp r0, #8\n"
-    "    bhi .Ljp_0802534E\n"
-    "    rsbs r2, r0, #0\n"
-    "    add r0, sp, #0x14\n"
-    "    movs r5, #0\n"
-    "    ldrsh r0, [r0, r5]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r3, [r6, r1]\n"
-    "    movs r5, #4\n"
-    "    ldrsh r4, [r6, r5]\n"
-    "    movs r1, #6\n"
-    "    ldrsh r5, [r6, r1]\n"
-    "    add r1, sp, #0x30\n"
-    "    adds r0, r2, r0\n"
-    "    strh r0, [r1]\n"
-    "    strh r3, [r1, #2]\n"
-    "    adds r2, r2, r4\n"
-    "    strh r2, [r1, #4]\n"
-    "    strh r5, [r1, #6]\n"
-    "    mov r0, sl\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802534E\n"
-    "    movs r7, #2\n"
-    "    b .Ljp_080253F8\n"
-    ".Ljp_0802534E:\n"
-    "    movs r0, #8\n"
-    "    str r0, [sp]\n"
-    "    mov r0, sb\n"
-    "    mov r1, sl\n"
-    "    add r2, sp, #0x20\n"
-    "    movs r3, #1\n"
-    "    bl FindUnblockedTerrainStepX__11PlayerActorRC14MapTerrainViewRC3BoxiUi\n"
-    "    str r0, [sp, #0x48]\n"
-    "    cmp r0, #8\n"
-    "    bhi .Ljp_080253F8\n"
-    "    add r0, sp, #0x14\n"
-    "    movs r2, #2\n"
-    "    ldrsh r3, [r6, r2]\n"
-    "    movs r5, #4\n"
-    "    ldrsh r4, [r6, r5]\n"
-    "    movs r2, #6\n"
-    "    ldrsh r1, [r6, r2]\n"
-    "    mov ip, r1\n"
-    "    add r1, sp, #0x38\n"
-    "    add r2, sp, #0x48\n"
-    "    movs r5, #0\n"
-    "    ldrsh r0, [r0, r5]\n"
-    "    ldrh r5, [r2]\n"
-    "    adds r0, r0, r5\n"
-    "    strh r0, [r1]\n"
-    "    strh r3, [r1, #2]\n"
-    "    ldrh r0, [r2]\n"
-    "    adds r0, r0, r4\n"
-    "    strh r0, [r1, #4]\n"
-    "    mov r0, ip\n"
-    "    strh r0, [r1, #6]\n"
-    "    mov r0, sl\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080253F8\n"
-    "    movs r7, #3\n"
-    "    b .Ljp_080253F8\n"
-    ".Ljp_080253A2:\n"
-    "    movs r7, #1\n"
-    "    b .Ljp_080253F8\n"
-    ".Ljp_080253A6:\n"
-    "    ldr r0, [r4]\n"
-    "    b .Ljp_08025458\n"
-    ".Ljp_080253AA:\n"
-    "    movs r0, #8\n"
-    "    str r0, [sp]\n"
-    "    mov r0, sb\n"
-    "    mov r1, sl\n"
-    "    add r2, sp, #0x20\n"
-    "    movs r3, #1\n"
-    "    bl FindUnblockedTerrainStepY__11PlayerActorRC14MapTerrainViewRC3BoxiUi\n"
-    "    str r0, [sp, #0x48]\n"
-    "    cmp r0, #8\n"
-    "    bhi .Ljp_080253F8\n"
-    "    add r0, sp, #0x14\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    movs r2, #2\n"
-    "    ldrsh r3, [r6, r2]\n"
-    "    movs r5, #4\n"
-    "    ldrsh r4, [r6, r5]\n"
-    "    movs r1, #6\n"
-    "    ldrsh r5, [r6, r1]\n"
-    "    add r1, sp, #0x40\n"
-    "    strh r0, [r1]\n"
-    "    add r2, sp, #0x48\n"
-    "    ldrh r0, [r2]\n"
-    "    adds r0, r0, r3\n"
-    "    strh r0, [r1, #2]\n"
-    "    strh r4, [r1, #4]\n"
-    "    ldrh r0, [r2]\n"
-    "    adds r0, r0, r5\n"
-    "    strh r0, [r1, #6]\n"
-    "    mov r0, sl\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080253F8\n"
-    "    movs r7, #0\n"
-    ".Ljp_080253F8:\n"
-    "    cmp r7, r8\n"
-    "    beq .Ljp_08025402\n"
-    "    ldr r0, [sp, #0x48]\n"
-    "    cmp r0, #3\n"
-    "    bls .Ljp_080254FC\n"
-    ".Ljp_08025402:\n"
-    "    ldr r2, [sp, #0x50]\n"
-    "    cmp r2, #2\n"
-    "    bne .Ljp_080254FC\n"
-    "    mov r0, sb\n"
-    "    adds r0, #0x3e\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #2\n"
-    "    bne .Ljp_080254FC\n"
-    "    mov r0, sb\n"
-    "    mov r1, sl\n"
-    "    mov r2, r8\n"
-    "    adds r3, r6, #0\n"
-    "    bl CanPlayerLeapFromFarmField\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080254FC\n"
-    "    mov r5, sb\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    mov r7, sb\n"
-    "    adds r7, #0x3c\n"
-    "    cmp r4, r5\n"
-    "    beq .Ljp_08025454\n"
-    ".Ljp_08025442:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_080253A6\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .Ljp_08025442\n"
-    ".Ljp_08025454:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".Ljp_08025458:\n"
-    "    movs r1, #0x69\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    movs r3, #0\n"
-    "    movs r5, #0\n"
-    "    mov r0, r8\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_08025490\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_08025472\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802547E\n"
-    "    b .Ljp_080254C8\n"
-    ".Ljp_08025472:\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #2\n"
-    "    beq .Ljp_080254A2\n"
-    "    cmp r1, #3\n"
-    "    beq .Ljp_080254B4\n"
-    "    b .Ljp_080254C8\n"
-    ".Ljp_0802547E:\n"
-    "    movs r2, #6\n"
-    "    ldrsh r0, [r6, r2]\n"
-    "    movs r5, #2\n"
-    "    ldrsh r1, [r6, r5]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r3, r0, #0\n"
-    "    adds r3, #0x10\n"
-    "    ldr r0, [sp, #0x58]\n"
-    "    b .Ljp_080254C6\n"
-    ".Ljp_08025490:\n"
-    "    movs r1, #6\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    movs r2, #2\n"
-    "    ldrsh r1, [r6, r2]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r3, r0, #0\n"
-    "    ldr r0, [sp, #0x58]\n"
-    "    b .Ljp_080254C6\n"
-    ".Ljp_080254A2:\n"
-    "    movs r1, #4\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    add r1, sp, #0x14\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r1, r2]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r0, #0x10\n"
-    "    rsbs r3, r0, #0\n"
-    "    b .Ljp_080254C4\n"
-    ".Ljp_080254B4:\n"
-    "    movs r1, #4\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    add r1, sp, #0x14\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r1, r2]\n"
-    "    subs r0, r0, r1\n"
-    "    adds r3, r0, #0\n"
-    "    adds r3, #0x10\n"
-    ".Ljp_080254C4:\n"
-    "    ldr r0, [sp, #0x54]\n"
-    ".Ljp_080254C6:\n"
-    "    adds r5, r0, r3\n"
-    ".Ljp_080254C8:\n"
-    "    adds r1, r7, #0\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_080254DE\n"
-    "    movs r0, #0x2c\n"
-    "    strb r0, [r1]\n"
-    "    mov r1, sb\n"
-    "    adds r1, #0x80\n"
-    "    lsls r0, r3, #0xc\n"
-    "    str r0, [r1]\n"
-    "    b .Ljp_080254F4\n"
-    ".Ljp_080254DE:\n"
-    "    cmp r0, #7\n"
-    "    bne .Ljp_08025546\n"
-    "    movs r0, #0x2d\n"
-    "    strb r0, [r7]\n"
-    "    mov r4, sb\n"
-    "    adds r4, #0x80\n"
-    "    lsls r0, r3, #0x10\n"
-    "    movs r1, #0xc\n"
-    "    bl __divsi3\n"
-    "    str r0, [r4]\n"
-    ".Ljp_080254F4:\n"
-    "    mov r0, sb\n"
-    "    adds r0, #0x84\n"
-    "    strh r5, [r0]\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_080254FC:\n"
-    "    cmp r7, r8\n"
-    "    beq .Ljp_08025546\n"
-    "    add r3, sp, #0x4c\n"
-    "    ldr r1, [sp, #0x48]\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    add r2, sp, #0x48\n"
-    "    cmp r1, r0\n"
-    "    bls .Ljp_0802550E\n"
-    "    adds r2, r3, #0\n"
-    ".Ljp_0802550E:\n"
-    "    ldr r0, [r2]\n"
-    "    cmp r7, #1\n"
-    "    beq .Ljp_08025530\n"
-    "    cmp r7, #1\n"
-    "    bgt .Ljp_0802551E\n"
-    "    cmp r7, #0\n"
-    "    beq .Ljp_08025528\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_0802551E:\n"
-    "    cmp r7, #2\n"
-    "    beq .Ljp_08025538\n"
-    "    cmp r7, #3\n"
-    "    beq .Ljp_08025540\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_08025528:\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #0x58]\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_08025530:\n"
-    "    ldr r2, [sp, #0x58]\n"
-    "    subs r2, r2, r0\n"
-    "    str r2, [sp, #0x58]\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_08025538:\n"
-    "    ldr r5, [sp, #0x54]\n"
-    "    subs r5, r5, r0\n"
-    "    str r5, [sp, #0x54]\n"
-    "    b .Ljp_08025546\n"
-    ".Ljp_08025540:\n"
-    "    ldr r1, [sp, #0x54]\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #0x54]\n"
-    ".Ljp_08025546:\n"
-    "    ldr r2, [sp, #0x54]\n"
-    "    lsls r0, r2, #0x10\n"
-    "    mov r5, sb\n"
-    "    str r0, [r5, #8]\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    lsls r0, r1, #0x10\n"
-    "    str r0, [r5, #0xc]\n"
-    ".Ljp_08025554:\n"
-    "    add sp, #0x5c\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
+static inline u32 * ShorterTerrainStep(u32 * left, u32 * right)
+{
+    return *left > *right ? right : left;
+}
+
+static inline void SetTerrainSlideBox(i32 x1, i32 y1, i32 x2, i32 y2,
+    i32 dx, i32 dy, Box * result)
+{
+    result->x1 = dx + x1;
+    result->y1 = dy + y1;
+    result->x2 = dx + x2;
+    result->y2 = dy + y2;
+}
+
+extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction, i32 distance)
+{
+    enum { MaxSlideProbe = 8, MaxSlideBeforeJump = 3 };
+
+    i32 clipped;
+    // Keep the probe boxes in the original Thumb stack order.
+    Box leading_probe;
+    Box upper_probe;
+    Box left_probe;
+    Box right_probe;
+    Box lower_probe;
+    Box * probe;
+
+    u32 remaining = distance;
+    i32 map_id = player->location_map;
+    MapTerrainView terrain = GetGameWorld(*player)->GetMapTerrain(map_id);
+    // Retain the terrain result address across the four clip paths.
+    MapTerrainView const * map = &terrain;
+    i32 x = player->GetQ16X() >> 16;
+    i32 y = player->GetQ16Y() >> 16;
+    Box bounds = player->GetBox();
+    switch (direction) {
+    case FACING_DOWN:
+        clipped = remaining;
+        ClipMapTerrainMovement(*map, bounds, &clipped, nullptr, nullptr, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            y += delta;
+            bounds.y1 += delta;
+            bounds.y2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_UP:
+        clipped = -remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, &clipped, nullptr, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            y += delta;
+            bounds.y1 += delta;
+            bounds.y2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_LEFT:
+        clipped = -remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, nullptr, &clipped, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            x += delta;
+            bounds.x1 += delta;
+            bounds.x2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_RIGHT:
+        clipped = remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, nullptr, nullptr, &clipped);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            x += delta;
+            bounds.x1 += delta;
+            bounds.x2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    default:
+        return;
+    }
+    // Probe perpendicular to the intended direction only if clipping left some movement.
+    if (remaining != 0) {
+        i32 slide_direction = direction;
+        u32 slide_distance = 0;
+        leading_probe = bounds;
+
+        switch (slide_direction) {
+        case FACING_DOWN:
+            probe = &leading_probe;
+            probe->y1 = probe->y1 + 1;
+            probe->y2 = probe->y2 + 1;
+            break;
+        case FACING_UP:
+            probe = &leading_probe;
+            probe->y1 = probe->y1 - 1;
+            probe->y2 = probe->y2 - 1;
+            break;
+        case FACING_LEFT:
+            MoveTerrainProbeBoxX(leading_probe, -1);
+            break;
+        case FACING_RIGHT:
+            probe = &leading_probe;
+            probe->x1 = probe->x1 + 1;
+            probe->x2 = probe->x2 + 1;
+            break;
+        }
+        // Keep the low-byte collision result test used by the original Thumb code.
+        switch (direction) {
+        case FACING_DOWN:
+        case FACING_UP: {
+            u32 across_left = player->FindUnblockedTerrainStepX(*map, leading_probe, -1, MaxSlideProbe);
+            slide_distance = across_left;
+            if (across_left <= MaxSlideProbe) {
+                i32 left_offset = -static_cast<i32>(across_left);
+                // Keep the collision-box source and offsets in the original registers.
+                THUMB_REGISTER_SCOPE(5, {
+                    Box const * source = &bounds;
+                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
+                        left_offset, 0, &left_probe);
+                });
+                if ((IsMapTerrainBoxBlocked(*map, left_probe) ^ 1) << 24) {
+                    slide_direction = FACING_LEFT;
+                    break;
+                }
+            }
+            u32 across_right = player->FindUnblockedTerrainStepX(*map, leading_probe, 1, MaxSlideProbe);
+            slide_distance = across_right;
+            if (across_right <= MaxSlideProbe) {
+                // Keep the collision-box source and offsets in the original registers.
+                THUMB_REGISTER_SCOPE(5, {
+                    Box const * source = &bounds;
+                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
+                        slide_distance, 0, &right_probe);
+                });
+                if ((IsMapTerrainBoxBlocked(*map, right_probe) ^ 1) << 24)
+                    slide_direction = FACING_RIGHT;
+            }
+            break;
+        }
+        case FACING_LEFT:
+        case FACING_RIGHT: {
+            u32 across_up = player->FindUnblockedTerrainStepY(*map, leading_probe, -1, MaxSlideProbe);
+            slide_distance = across_up;
+            if (across_up <= MaxSlideProbe) {
+                i32 up_offset = -static_cast<i32>(across_up);
+                // Keep the collision-box source and offsets in the original registers.
+                THUMB_REGISTER_SCOPE(5, {
+                    Box const * source = &bounds;
+                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
+                        0, up_offset, &upper_probe);
+                });
+                if ((IsMapTerrainBoxBlocked(*map, upper_probe) ^ 1) << 24) {
+                    slide_direction = FACING_UP;
+                    break;
+                }
+            }
+            u32 across_down = player->FindUnblockedTerrainStepY(*map, leading_probe, 1, MaxSlideProbe);
+            slide_distance = across_down;
+            if (across_down <= MaxSlideProbe) {
+                // Keep the collision-box source and offsets in the original registers.
+                THUMB_REGISTER_SCOPE(5, {
+                    Box const * source = &bounds;
+                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
+                        0, slide_distance, &lower_probe);
+                });
+                if ((IsMapTerrainBoxBlocked(*map, lower_probe) ^ 1) << 24)
+                    slide_direction = FACING_DOWN;
+            }
+            break;
+        }
+        }
+        if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
+            map_id == MAP_FARM && player->movement_mode == 2 &&
+            (CanPlayerLeapFromFarmField(player, *map, direction, bounds) << 24)) {
+            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(
+                AUDIO_SFX_ENTER_HOT_SPRING);
+            i32 jump_distance = 0;
+            i32 landing = 0;
+            switch (direction) {
+            case FACING_DOWN:
+                jump_distance = bounds.y2 - bounds.y1 + 16;
+                landing = y + jump_distance;
+                break;
+            case FACING_UP:
+                jump_distance = -(bounds.y2 - bounds.y1 + 16);
+                landing = y + jump_distance;
+                break;
+            case FACING_LEFT:
+                jump_distance = -(bounds.x2 - bounds.x1 + 16);
+                landing = x + jump_distance;
+                break;
+            case FACING_RIGHT:
+                jump_distance = bounds.x2 - bounds.x1 + 16;
+                landing = x + jump_distance;
+                break;
+            }
+            u8 action = player->action_state;
+            if (action == 0) {
+                player->action_state = 0x2C;
+                player->action_move_speed_q16 = jump_distance * 0x1000;
+                player->field_jump_landing_pixel = landing;
+            } else if (action == 7) {
+                player->action_state = 0x2D;
+                player->action_move_speed_q16 = (jump_distance * 0x10000) / 12;
+                player->field_jump_landing_pixel = landing;
+            }
+        } else if (slide_direction != direction) {
+            u32 * step_address = ShorterTerrainStep(&slide_distance, &remaining);
+            u32 side_step = *step_address;
+            switch (slide_direction) {
+            case FACING_DOWN:
+                y += side_step;
+                break;
+            case FACING_UP:
+                y -= side_step;
+                break;
+            case FACING_LEFT:
+                x -= side_step;
+                break;
+            case FACING_RIGHT:
+                x += side_step;
+                break;
+            }
+        }
+    }
+    player->x_q16 = static_cast<u32>(x) << 16;
+    player->y_q16 = static_cast<u32>(y) << 16;
+}
 
 void PlayerActor::CycleRucksackWhileHolding(bool front)
 {
