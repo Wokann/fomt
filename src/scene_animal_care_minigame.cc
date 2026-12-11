@@ -6782,363 +6782,225 @@ asm_unified(
     ".Lanimal_care_14_0e78: .word 0x848\n"
     ".Lanimal_care_14_0e7c: .word 0x838\n"
     "\n"
-    "thumb_func_start ShowAnimalCareMinigameTargetScore\n"
-    "ShowAnimalCareMinigameTargetScore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x64\n"
-    "adds r7, r0, #0\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lanimal_care_15_00c8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, .Lanimal_care_15_00d4\n"
-#endif
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
-    "add r0, sp, #0x14\n"
-    "ldr r4, .Lanimal_care_15_00cc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
-    "add r0, sp, #0x10\n"
-    "ldr r4, .Lanimal_care_15_00d8\n"
-#endif
-    "adds r1, r4, #0\n"
-#if defined(REGION_JP)
-    "movs r2, #0xa\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x18\n"
-    "ldr r6, .Lanimal_care_15_00dc\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0xe\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x28\n"
-    "ldr r2, .Lanimal_care_15_00e0\n"
-    "mov r8, r2\n"
-    "mov r1, r8\n"
-    "movs r2, #0xb\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x18\n"
-    "ldr r6, .Lanimal_care_15_00dc\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0xe\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x28\n"
-    "ldr r2, .Lanimal_care_15_00e0\n"
-    "mov r8, r2\n"
-    "mov r1, r8\n"
-    "movs r2, #0xa\n"
-#endif
-#endif
-    "bl memcpy\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x20\n"
-    "ldr r6, .Lanimal_care_15_00d0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x12\n"
-    "bl memcpy\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-    "add r5, sp, #0x34\n"
-#if defined(REGION_JP)
-    "adds r1, r5, #0\n"
-    "adds r0, r4, #0\n"
-    "ldm r0!, {r2, r3}\n"
-    "stm r1!, {r2, r3}\n"
-    "ldrh r0, [r0]\n"
-    "strh r0, [r1]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, [r4]\n"
-    "str r1, [sp, #0x34]\n"
-    "ldrh r0, [r4, #4]\n"
-    "strh r0, [r5, #4]\n"
-    "str r1, [sp, #0x34]\n"
-    "strh r0, [r5, #4]\n"
-#endif
-    "adds r0, r5, #0\n"
-#if defined(REGION_JP)
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldrh r1, [r4]\n"
-    "strh r1, [r0]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "adds r1, r6, #0\n"
-    "bl strcat\n"
-#endif
-    "adds r0, r5, #0\n"
-    "add r1, sp, #0xc\n"
-    "bl strcat\n"
-    "adds r0, r5, #0\n"
-#if defined(REGION_JP)
-    "adds r1, r6, #0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "mov r1, r8\n"
-#endif
-    "bl strcat\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #0x5c]\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x60]\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r2, sp, #0x58\n"
-    "movs r3, #0xba\n"
-    "lsls r3, r3, #5\n"
-    "adds r1, r3, #0\n"
-    "strh r1, [r2]\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x83\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r4, [r4]\n"
-    "mov sl, r4\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "movs r2, #0x81\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sl\n"
-    "mov r1, sb\n"
-    "mov r2, r8\n"
-    "adds r3, r6, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-#if defined(REGION_JP)
-    "b .Lanimal_care_15_01bc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lanimal_care_15_01cc\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_00c8: .word 0x90e\n"
-    ".Lanimal_care_15_00cc: .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix\n"
-    ".Lanimal_care_15_00d0: .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix\n"
-    ".Lanimal_care_15_00d4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_00d4: .word 0x90e\n"
-    ".Lanimal_care_15_00d8: .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix\n"
-    ".Lanimal_care_15_00dc: .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix\n"
-    ".Lanimal_care_15_00e0: .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix\n"
-    ".Lanimal_care_15_00e4:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "movs r0, #0x83\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "bl GetState__C12UiStateOwner\n"
-    "mov sl, r0\n"
-    "ldr r4, [r4]\n"
-    "mov sb, r4\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-    "movs r2, #0x81\n"
-    "lsls r2, r2, #4\n"
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "cmp r0, #6\n"
-#if defined(REGION_JP)
-    "bhi .Lanimal_care_15_01bc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bhi .Lanimal_care_15_01cc\n"
-#endif
-    "lsls r0, r0, #2\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lanimal_care_15_0140\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, .Lanimal_care_15_0150\n"
-#endif
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_0140: .word .Lanimal_care_15_0144\n"
-    ".Lanimal_care_15_0144:\n"
-    ".word .Lanimal_care_15_0160\n"
-    ".word .Lanimal_care_15_01a0\n"
-    ".word .Lanimal_care_15_01a0\n"
-    ".word .Lanimal_care_15_0182\n"
-    ".word .Lanimal_care_15_01a0\n"
-    ".word .Lanimal_care_15_01a0\n"
-    ".word .Lanimal_care_15_01a0\n"
-    ".Lanimal_care_15_0160:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_0150: .word .Lanimal_care_15_0154\n"
-    ".Lanimal_care_15_0154:\n"
-    ".word .Lanimal_care_15_0170\n"
-    ".word .Lanimal_care_15_01b0\n"
-    ".word .Lanimal_care_15_01b0\n"
-    ".word .Lanimal_care_15_0192\n"
-    ".word .Lanimal_care_15_01b0\n"
-    ".word .Lanimal_care_15_01b0\n"
-    ".word .Lanimal_care_15_01b0\n"
-    ".Lanimal_care_15_0170:\n"
-#endif
-    "ldr r3, [sp, #0x5c]\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "bne .Lanimal_care_15_0174\n"
-    "ldr r0, .Lanimal_care_15_0170\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lanimal_care_15_0184\n"
-    "ldr r0, .Lanimal_care_15_0180\n"
-#endif
-    "adds r1, r7, r0\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lanimal_care_15_01bc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lanimal_care_15_01cc\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_0170: .word 0x838\n"
-    ".Lanimal_care_15_0174:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_0180: .word 0x838\n"
-    ".Lanimal_care_15_0184:\n"
-#endif
-    "movs r1, #0x83\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl OpenUiWindow\n"
-#if defined(REGION_JP)
-    "b .Lanimal_care_15_01bc\n"
-    ".Lanimal_care_15_0182:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lanimal_care_15_01cc\n"
-    ".Lanimal_care_15_0192:\n"
-#endif
-    "mov r2, sl\n"
-    "cmp r2, #1\n"
-#if defined(REGION_JP)
-    "bne .Lanimal_care_15_01a0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lanimal_care_15_01b0\n"
-#endif
-    "movs r3, #0x83\n"
-    "lsls r3, r3, #3\n"
-    "adds r4, r7, r3\n"
-    "ldr r0, [r4]\n"
-    "add r1, sp, #0x34\n"
-    "bl SetUiWindowText\n"
-    "ldr r0, [r4]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x5c]\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_01a0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_01b0:\n"
-#endif
-    "ldr r1, [sp, #0x60]\n"
-    "adds r1, #1\n"
-    "str r1, [sp, #0x60]\n"
-    "cmp r1, #0x78\n"
-#if defined(REGION_JP)
-    "ble .Lanimal_care_15_01bc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lanimal_care_15_01cc\n"
-#endif
-    "movs r2, #0x83\n"
-    "lsls r2, r2, #3\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "ldr r0, [r4]\n"
-    "bl CloseUiWindow\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_01bc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_01cc:\n"
-#endif
-    "adds r0, r7, #0\n"
-    "bl DrawAnimalCareMinigameFrame\n"
-#if defined(REGION_JP)
-    "ldr r3, .Lanimal_care_15_01e0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r3, .Lanimal_care_15_01f0\n"
-#endif
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-#if defined(REGION_JP)
-    "bne .Lanimal_care_15_01ce\n"
-    "b .Lanimal_care_15_00d4\n"
-    ".Lanimal_care_15_01ce:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lanimal_care_15_01de\n"
-    "b .Lanimal_care_15_00e4\n"
-    ".Lanimal_care_15_01de:\n"
-#endif
-    "add sp, #0x64\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lanimal_care_15_01e0: .word 0x838\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lanimal_care_15_01f0: .word 0x838\n"
-#endif
-    "\n"
 );
+
+extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core)
+{
+#if defined(REGION_JP)
+    enum {
+        DigitCapacity = 8,
+        PrefixBytes = 10, PrefixCapacity = 12,
+        SuffixBytes = 18, SuffixCapacity = 20,
+    };
+#elif defined(REGION_US) || defined(REGION_EU)
+    enum {
+        DigitCapacity = 4,
+        PrefixBytes = 6, PrefixCapacity = 8,
+        LeadBytes = 14, LeadCapacity = 16,
+        SuffixBytes = 10, SuffixCapacity = 12,
+    };
+#elif defined(REGION_DE)
+    enum {
+        DigitCapacity = 4,
+        PrefixBytes = 6, PrefixCapacity = 8,
+        LeadBytes = 14, LeadCapacity = 16,
+        SuffixBytes = 11, SuffixCapacity = 12,
+    };
+#endif
+    struct ScorePrompt {
+        char digits[DigitCapacity];
+        char prefix_copy[PrefixCapacity];
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        char lead_copy[LeadCapacity];
+#endif
+        char suffix_copy[SuffixCapacity];
+        char message[36];
+        u16 display_flags;
+        i32 score_pending;
+        i32 elapsed_frames;
+    } prompt;
+
+#if defined(REGION_JP)
+    FormatFullWidthDecimal(core->target_score, prompt.digits, 0);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    FormatSignedDecimal(core->target_score, prompt.digits, 0);
+#endif
+
+    // Form each stack-buffer argument before loading its source symbol.
+    register char * prefix_copy_buffer asm("r0") = prompt.prefix_copy;
+    asm("" : "+l"(prefix_copy_buffer));
+    register char const * prefix asm("r4") = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix;
+    memcpy(prefix_copy_buffer, prefix, PrefixBytes);
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    register char * lead_copy_buffer asm("r0") = prompt.lead_copy;
+    asm("" : "+l"(lead_copy_buffer));
+    register char const * lead asm("r6") = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix;
+    memcpy(lead_copy_buffer, lead, LeadBytes);
+#endif
+    register char * suffix_copy_buffer asm("r0") = prompt.suffix_copy;
+    asm("" : "+l"(suffix_copy_buffer));
+#if defined(REGION_JP)
+    register char const * suffix asm("r6") = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    register char const * suffix asm("r8") = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix;
+#endif
+    memcpy(suffix_copy_buffer, suffix, SuffixBytes);
+
+    // Keep the concatenation pointer separate from the later window argument.
+    char * message = prompt.message;
+    asm("" : "+l"(message));
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    typedef u16 PrefixTail;
+    // Preserve both prefix writes with the original word and tail widths.
+    u32 const control = *reinterpret_cast<u32 const *>(prefix);
+    *reinterpret_cast<volatile u32 *>(prompt.message) = control;
+    PrefixTail const tail = *reinterpret_cast<PrefixTail const *>(prefix + sizeof(control));
+    *reinterpret_cast<volatile PrefixTail *>(message + sizeof(control)) = tail;
+    *reinterpret_cast<volatile u32 *>(prompt.message) = control;
+    *reinterpret_cast<volatile PrefixTail *>(message + sizeof(control)) = tail;
+    strcat(message, lead);
+#elif defined(REGION_JP)
+    // Copy the Japanese control prefix twice, using two words and a halfword each time.
+    asm volatile("add r1, %1, #0\n"
+        "add r0, %0, #0\n"
+        "ldmia r0!, {r2, r3}\n"
+        "stmia r1!, {r2, r3}\n"
+        "ldrh r0, [r0]\n"
+        "strh r0, [r1]\n"
+        "add r0, %1, #0\n"
+        "ldmia %0!, {r1, r2}\n"
+        "stmia r0!, {r1, r2}\n"
+        "ldrh r1, [%0]\n"
+        "strh r1, [r0]\n"
+        : "+l"(prefix)
+        : "l"(message)
+        : "r0", "r1", "r2", "r3", "cc", "memory");
+#endif
+    strcat(message, prompt.digits);
+    strcat(message, suffix);
+
+    // Keep the two counter initializations in the original scratch registers.
+    register i32 pending_value asm("r3") = 1;
+    asm("" : "+l"(pending_value));
+    prompt.score_pending = pending_value;
+    register i32 first_frame asm("r0") = 0;
+    asm("" : "+l"(first_frame));
+    prompt.elapsed_frames = first_frame;
+    {
+        u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
+        enum {
+            DisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
+                         | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
+        };
+        // Form the local halfword address before expanding the display mask.
+        register u16 * flags asm("r2") = &prompt.display_flags;
+        asm("" : "+l"(flags));
+        register u16 value asm("r1");
+        asm("mov r3, %1\n\tlsl r3, r3, #5\n\tadd %0, r3, #0"
+            : "=l"(value) : "I"(DisplayFlags >> 5) : "r3", "cc");
+        *flags = value;
+        *shadow = value;
+    }
+
+    {
+        // Retain the window owner across the portrait and first window update.
+        register u32 owner_offset asm("r0") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+        register GameSceneTalkWindowOwner * owner asm("r4");
+        asm("add %0, %1, %2" : "=l"(owner) : "l"(core), "l"(owner_offset));
+        HideUiWindowPortrait(owner->Get());
+        // Preserve the callee-saved registers for the first frame arguments.
+        register UiStateOwner * window asm("sl") = owner->Get();
+        asm("" : "+r"(window));
+        register HardwareCoreState * hardware asm("sb") = GetHardwareCoreState(&core->state);
+        asm("" : "+r"(hardware));
+        register HardwareSpriteBufferState * sprites asm("r8") = GetHardwareSpriteBuffer(&core->state);
+        asm("" : "+r"(sprites));
+        register HardwareDisplayState * display asm("r6") = GetHardwareDisplayState(&core->state);
+        asm("" : "+l"(display));
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+        window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+    }
+
+    // Start with the same draw and phase check used after each update.
+    u32 phase;
+    goto draw_frame;
+    do {
+        {
+            UpdateHardwareFrame(core);
+            UpdateHardwareInput(&core->state);
+            // Keep the owner slot across GetState and the window update.
+            register u32 owner_offset asm("r0") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+            register GameSceneTalkWindowOwner * owner asm("r4");
+            asm("add %0, %1, %2" : "=l"(owner) : "l"(core), "l"(owner_offset));
+            i32 previous_state = owner->Get()->GetState();
+            UiStateOwner * window = owner->Get();
+            HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+            HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+            HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+            HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+            HardwareMusicPlayerSlot * music = &core->music_player_1;
+            u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+            switch (next_state) {
+            case 0: {
+                // Preserve the distinct load used for the close-or-open decision.
+                register i32 pending asm("r3") = prompt.score_pending;
+                asm("" : "+l"(pending));
+                if (pending == 0)
+                    core->phase = 2;
+                else
+                    OpenUiWindow(core->ui_state.Get());
+                break;
+            }
+            case 3:
+                if (previous_state == 1) {
+                    // Keep the same slot for the text and resume calls.
+                    register u32 owner_offset asm("r3") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+                    register GameSceneTalkWindowOwner * owner asm("r4");
+                    asm("add %0, %1, %2" : "=l"(owner) : "l"(core), "l"(owner_offset));
+                    SetUiWindowText(owner->Get(), prompt.message);
+                    owner->Get()->DisableResume();
+                    // Store the cleared pending flag from the return register.
+                    register i32 shown asm("r0") = 0;
+                    asm("" : "+l"(shown));
+                    prompt.score_pending = shown;
+                }
+                // Fall through to the timeout while the window is active.
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6: {
+                // Use the original stack load, increment, and store for the frame counter.
+                register i32 frame asm("r1");
+                asm("ldr %0, %1\n\tadd %0, #1\n\tstr %0, %1"
+                    : "=&l"(frame), "+m"(prompt.elapsed_frames) : : "cc");
+                if (frame > 120) {
+                    // Reload the owner slot for both timeout calls.
+                    register u32 owner_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+                    register GameSceneTalkWindowOwner * owner asm("r4");
+                    asm("add %0, %1, %2" : "=l"(owner) : "l"(core), "l"(owner_offset));
+                    owner->Get()->EnableResume();
+                    CloseUiWindow(owner->Get());
+                }
+                break;
+            }
+            }
+        }
+draw_frame:
+        DrawAnimalCareMinigameFrame(core);
+        {
+            register u32 phase_offset asm("r3") = offsetof(HarvestSpriteAnimalCareCore, phase);
+            register u32 current_phase asm("r0");
+            asm("add %0, %1, %2\n\tldr %0, [%0]"
+                : "=l"(current_phase) : "l"(core), "l"(phase_offset) : "memory", "cc");
+            phase = current_phase;
+        }
+    } while (phase == 1);
+}
+
 
 void HarvestSpriteAnimalCareCore::WaitForStart()
 {
