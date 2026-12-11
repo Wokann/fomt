@@ -72,13 +72,13 @@ static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * 
             capacity * sizeof(TownMapMarker) + reinterpret_cast<uptr>(replacement));
         markers->first = replacement;
         markers->last = end;
-        markers->capacity_end = capacity_end;
+        markers->allocation.end = capacity_end;
     }
 }
 
 inline void TownMapMarkers::PushBack(TownMapMarker const & value)
 {
-    if (last != capacity_end) {
+    if (last != allocation.end) {
         std::construct(last, value);
         last++;
     } else {
@@ -267,7 +267,9 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
         text = gText_TownMap_Empty;
         break;
     case 29:
-        text = core->show_alternate_text ? core->farm_label : core->farm_description;
+        text = core->show_alternate_text
+            ? static_cast<char const *>(core->farm_label)
+            : static_cast<char const *>(core->farm_description);
         break;
     case 10:
         if (core->show_alternate_text && core->save->npcs.mary.GetRivalEventCount() > 4)

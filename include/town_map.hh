@@ -4,6 +4,7 @@
 #include "prelude.h"
 #include "red_black_tree.hh"
 #include "allocation_failure.hh"
+#include "utility/fixed_str.hh"
 #include <stdlib.h>
 
 // Both lookup records and tree keys store a four-byte-aligned pair of
@@ -231,13 +232,18 @@ struct TownMapMarker {
 };
 
 struct TownMapMarkers {
+    struct Allocator {};
+    // The stateless allocator precedes the capacity pointer.
+    struct Allocation {
+        Allocator allocator;
+        TownMapMarker * end;
+    };
     inline ~TownMapMarkers();
     inline void PushBack(TownMapMarker const & value);
 
     TownMapMarker * first;
     TownMapMarker * last;
-    u32 unk_08;
-    TownMapMarker * capacity_end;
+    Allocation allocation;
 };
 
 
@@ -261,7 +267,7 @@ struct GameStateSaveImage;
 struct TownMapUiCore;
 
 // The native UI owns its core and returns the result-bearing continuation.
-// Its constructor and virtual methods are still supplied by native code.
+// The constructor still follows the original assembly implementation.
 struct TownMapUiScene : AScene {
     TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner next, bool allow_teleport);
     virtual ~TownMapUiScene();
@@ -287,8 +293,8 @@ struct TownMapUiCore : HardwareContext {
     i32 cursor_y;
     i32 current_hotspot;
     // Appends are capped at 127 bytes, leaving the C string terminator.
-    char farm_description[128];
-    char farm_label[128];
+    FixedStr<127> farm_description;
+    FixedStr<127> farm_label;
     char const * description_text;
     IndexedResourceArchive marker_archive;
     TownMapMarkers markers;
