@@ -8733,18 +8733,6 @@ asm_unified(
 );
 
 
-enum CoopEggEntitySlot
-{
-    COOP_EGG_ENTITY_SLOT_1 = 76,
-    COOP_EGG_ENTITY_SLOT_2,
-    COOP_EGG_ENTITY_SLOT_3,
-    COOP_EGG_ENTITY_SLOT_4,
-    COOP_EGG_ENTITY_SLOT_5,
-    COOP_EGG_ENTITY_SLOT_6,
-    COOP_EGG_ENTITY_SLOT_7,
-    COOP_EGG_ENTITY_SLOT_8,
-};
-
 static inline void RelocateFarmHouseEntity(AEntity * entity,
     FarmHouseEntityPosition const * positions, u32 position_count)
 {

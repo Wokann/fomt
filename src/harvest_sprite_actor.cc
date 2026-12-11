@@ -3,6 +3,9 @@
 #include "actor_movement.hh"
 #include "npc_collection.hh"
 #include "farm.hh"
+#include "animal_actor.hh"
+#include "player_actor.hh"
+#include "world_prop_entities.hh"
 #include "entity_ui.hh"
 #include "random.hh"
 #include "game_object.hh"
@@ -1004,256 +1007,160 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
     return result;
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "    .global IsHarvestSpriteWorkTargetAvailable\n"
-    "    .thumb_func\n"
-    "IsHarvestSpriteWorkTargetAvailable:\n"
-    "    push\t{r4, r5, r6, lr}\n"
-    "    sub\tsp, #16\n"
-    "    adds\tr4, r0, #0\n"
-    "    adds\tr5, r1, #0\n"
-    "    adds\tr3, r2, #0\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #8\n"
-    "    bhi .Ljp_080333DC\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Ljp_08033338\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08033338:\n"
-    "    .word .Ljp_0803333C\n"
-    ".Ljp_0803333C:\n"
-    "    .word .Ljp_080333DC\n"
-    "    .word .Ljp_08033360\n"
-    "    .word .Ljp_0803339C\n"
-    "    .word .Ljp_08033438\n"
-    "    .word .Ljp_08033454\n"
-    "    .word .Ljp_08033474\n"
-    "    .word .Ljp_0803349C\n"
-    "    .word .Ljp_080334E8\n"
-    "    .word .Ljp_080334F8\n"
-    ".Ljp_08033360:\n"
-    "    ldrb\tr2, [r4, #2]\n"
-    "    ldr r0, .Ljp_08033398\n"
-    "    adds\tr1, r5, r0\n"
-    "    movs\tr0, #43\t@ 0x2b\n"
-    "    muls\tr0, r2\n"
-    "    ldrb\tr4, [r4, #1]\n"
-    "    adds\tr0, r0, r4\n"
-    "    lsls\tr0, r0, #2\n"
-    "    adds\tr1, r1, r0\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    lsls\tr0, r1, #20\n"
-    "    lsrs\tr2, r0, #28\n"
-    "    movs\tr3, #0\n"
-    "    lsls\tr0, r1, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    cmp\tr0, #1\n"
-    "    bne .Ljp_08033394\n"
-    "    subs\tr0, r2, #1\n"
-    "    cmp\tr0, #3\n"
-    "    bhi .Ljp_08033394\n"
-    "    lsls\tr0, r1, #24\n"
-    "    lsrs\tr0, r0, #26\n"
-    "    movs\tr1, #20\n"
-    "    eors\tr0, r1\n"
-    "    negs\tr0, r0\n"
-    "    lsrs\tr3, r0, #31\n"
-    ".Ljp_08033394:\n"
-    "    adds\tr0, r3, #0\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_08033398:\n"
-    "    .word 0x000009C8\n"
-    ".Ljp_0803339C:\n"
-    "    ldrb\tr2, [r4, #2]\n"
-    "    ldr r0, .Ljp_080333E0\n"
-    "    adds\tr1, r5, r0\n"
-    "    movs\tr0, #43\t@ 0x2b\n"
-    "    muls\tr0, r2\n"
-    "    ldrb\tr4, [r4, #1]\n"
-    "    adds\tr0, r0, r4\n"
-    "    lsls\tr0, r0, #2\n"
-    "    adds\tr1, r1, r0\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    lsls\tr0, r1, #20\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #5\n"
-    "    bne .Ljp_080333DC\n"
-    "    str\tr1, [sp, #8]\n"
-    "    add\tr1, sp, #8\n"
-    "    mov\tr0, sp\n"
-    "    bl PickUpContents__9FieldPlot\n"
-    "    mov\tr0, sp\n"
-    "    bl IsEmpty__C12RucksackItem\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080333DC\n"
-    "    mov\tr0, sp\n"
-    "    bl GetKind__C12RucksackItem\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080333E4\n"
-    "    cmp\tr0, #1\n"
-    "    beq .Ljp_08033418\n"
-    ".Ljp_080333DC:\n"
-    "    movs\tr0, #0\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_080333E0:\n"
-    "    .word 0x000009C8\n"
-    ".Ljp_080333E4:\n"
-    "    add\tr4, sp, #12\n"
-    "    add\tr0, sp, #4\n"
-    "    mov\tr1, sp\n"
-    "    bl GetFood__C12RucksackItem\n"
-    "    add\tr0, sp, #4\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    adds\tr0, #1\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #6\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    lsls\tr1, r1, #16\n"
-    "    orrs\tr1, r0\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl __7ProductG4Food\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl GetPrice__C7Product\n"
-    "    negs\tr1, r0\n"
-    "    orrs\tr1, r0\n"
-    "    lsrs\tr0, r1, #31\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_08033418:\n"
-    "    mov\tr4, sp\n"
-    "    adds\tr4, #13\n"
-    "    mov\tr0, sp\n"
-    "    bl GetArticle__C12RucksackItem\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl __7ProductG7Article\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl GetPrice__C7Product\n"
-    "    negs\tr1, r0\n"
-    "    orrs\tr1, r0\n"
-    "    lsrs\tr0, r1, #31\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_08033438:\n"
-    "    movs\tr6, #0\n"
-    "    movs\tr0, #255\t@ 0xff\n"
-    "    lsls\tr0, r0, #2\n"
-    "    adds\tr5, r5, r0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl GetStoredBushelCount__C4Coop\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08033494\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl HasBushelForEnt__C4CoopUi\n"
-    "    b .Ljp_0803348C\n"
-    ".Ljp_08033454:\n"
-    "    movs\tr6, #0\n"
-    "    ldr r0, .Ljp_08033470\n"
-    "    adds\tr5, r5, r0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl GetStoredBushelCount__C4Barn\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08033494\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl HasBushelForStall__C4BarnUi\n"
-    "    b .Ljp_0803348C\n"
-    "    .align 2, 0\n"
-    ".Ljp_08033470:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_08033474:\n"
-    "    movs\tr6, #0\n"
-    "    ldr r0, .Ljp_08033498\n"
-    "    adds\tr5, r5, r0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl GetStoredBushelCount__C4Barn\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08033494\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl HasBushelForPregnancyStall__C4BarnUi\n"
-    ".Ljp_0803348C:\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08033494\n"
-    "    movs\tr6, #1\n"
-    ".Ljp_08033494:\n"
-    "    adds\tr0, r6, #0\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_08033498:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_0803349C:\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr1, #54\t@ 0x36\n"
-    "    ldr\tr0, [r3, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    adds\tr0, r3, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, r0, #0\n"
-    "    movs\tr5, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_080334E4\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #80]\t@ 0x50\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080334E2\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #84]\t@ 0x54\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_080334E2\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #88]\t@ 0x58\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080334E4\n"
-    ".Ljp_080334E2:\n"
-    "    movs\tr5, #1\n"
-    ".Ljp_080334E4:\n"
-    "    adds\tr0, r5, #0\n"
-    "    b .Ljp_0803350E\n"
-    ".Ljp_080334E8:\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr1, #46\t@ 0x2e\n"
-    "    ldr\tr0, [r3, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    adds\tr0, r3, #0\n"
-    "    bl _call_via_r2\n"
-    "    b .Ljp_080333DC\n"
-    ".Ljp_080334F8:\n"
-    "    ldrb\tr1, [r4, #1]\n"
-    "    adds\tr1, #76\t@ 0x4c\n"
-    "    ldr\tr0, [r3, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    adds\tr0, r3, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr1, r0, #0\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    lsrs\tr0, r0, #31\n"
-    ".Ljp_0803350E:\n"
-    "    add\tsp, #16\n"
-    "    pop\t{r4, r5, r6}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-);
+extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const * target,
+    Farm const * farm, GameObject const * world)
+{
+    switch (target->kind)
+    {
+    case HARVEST_SPRITE_TARGET_WATER_PLOT:
+    {
+        FieldPlot const & plot = farm->field.PlotAt(target->x_or_index, target->y);
+        u32 growth_stage = plot.GetContentsStage();
+        bool available = false;
+        // This check returns a normalized Thumb boolean for the six-bit crop field.
+        if (plot.GetSoilState() == 1 && growth_stage - 1 <= 3)
+            available = static_cast<u32>(-static_cast<i32>(plot.GetContentsType() ^ SEED_CROP_GRASS)) >> 31;
+        return available;
+    }
+    case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
+    {
+        FieldPlot const & plot = farm->field.PlotAt(target->x_or_index, target->y);
+        if (plot.GetContentsStage() == 5)
+        {
+            FieldPlot harvest = plot;
+            RucksackItem item = harvest.PickUpContents();
+            if (!item.IsEmpty())
+            {
+                switch (item.GetKind())
+                {
+                default:
+                    return false;
+                case RucksackItem::KIND_FOOD:
+                {
+                    u8 food_storage[sizeof(u32)] ALIGN(4);
+                    u8 product_storage[sizeof(Product)];
+                    register Product * product asm("r4") = reinterpret_cast<Product *>(product_storage);
+                    // Keep the Product destination live across the hidden Food return.
+                    asm("" : "+l"(product));
+                    ReadPlotFood(reinterpret_cast<Food *>(food_storage), &item);
+                    register u32 id_and_stamina asm("r0");
+                    register u32 id asm("r1");
+                    // Recompute the address after GetFood from the compiler's
+                    // stack operand, then pack the three-byte APCS argument.
+                    asm(
+                        ".macro .Lload_food_slot%= dest, base, displacement=#0]\n\t"
+                        ".ifnc \\base,[sp\n\t"
+                        ".ifnc \\base,[sp]\n\t"
+                        ".error \"Expected a stack slot for the Food return value\"\n\t"
+                        ".endif\n\t"
+                        ".endif\n\t"
+                        ".set .Lfood_offset%=, 0\n\t"
+                        ".set .Lfood_hex%=, 0\n\t"
+                        ".irpc digit, \\displacement\n\t"
+                        ".ifc \\digit,]\n\t"
+                        ".set .Lfood_hex%=, 0\n\t"
+                        ".endif\n\t"
+                        ".ifne .Lfood_hex%=\n\t"
+                        ".set .Lfood_offset%=, (.Lfood_offset%= << 4) + 0x\\digit\n\t"
+                        ".endif\n\t"
+                        ".ifc \\digit,x\n\t"
+                        ".set .Lfood_hex%=, 1\n\t"
+                        ".endif\n\t"
+                        ".endr\n\t"
+                        "add \\dest, sp, #.Lfood_offset%=\n\t"
+                        ".endm\n\t"
+                        ".Lload_food_slot%= %1, %2\n\t"
+                        ".purgem .Lload_food_slot%=\n\t"
+                        "ldrb %0, [%1]\n\t"
+                        "add %1, #1\n\tldrb %1, [%1]\n\t"
+                        "lsl %1, %1, #8\n\torr %1, %0"
+                        : "=&l"(id), "=&l"(id_and_stamina)
+                        : "m"(*reinterpret_cast<u32 const *>(food_storage))
+                        : "cc", "memory");
+                    register u32 packed_food asm("r1") =
+                        reinterpret_cast<u32>(food_storage + offsetof(Food, fatigue_bonus));
+                    asm("ldrb %0, [%0]\n\tlsl %0, %0, #16\n\torr %0, %1"
+                        : "+l"(packed_food) : "l"(id_and_stamina) : "cc");
+                    MakePlotFoodProduct(product, packed_food);
+                    u32 price = product->GetPrice();
+                    // Keep the original unsigned nonzero test in this result register.
+                    register bool available asm("r0");
+                    u32 mask;
+                    asm("neg %1, %2\n\torr %1, %2\n\tlsr %0, %1, #31"
+                        : "=l"(available), "=&l"(mask) : "0"(price) : "cc");
+                    return available;
+                }
+                case RucksackItem::KIND_ARTICLE:
+                {
+                    u32 price = Product(item.GetArticle()).GetPrice();
+                    // Keep the original unsigned nonzero test in this result register.
+                    register bool available asm("r0");
+                    u32 mask;
+                    asm("neg %1, %2\n\torr %1, %2\n\tlsr %0, %1, #31"
+                        : "=l"(available), "=&l"(mask) : "0"(price) : "cc");
+                    return available;
+                }
+                }
+            }
+        }
+    }
+    case HARVEST_SPRITE_TARGET_NONE:
+    default:
+        return false;
+    case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
+    {
+        bool available = false;
+        if (farm->coop.GetStoredBushelCount() != 0
+            && !farm->coop.HasBushelForEnt(target->x_or_index))
+            available = true;
+        return available;
+    }
+    case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
+    {
+        bool available = false;
+        if (farm->barn.GetStoredBushelCount() != 0
+            && !farm->barn.HasBushelForStall(target->x_or_index))
+            available = true;
+        return available;
+    }
+    case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
+    {
+        bool available = false;
+        if (farm->barn.GetStoredBushelCount() != 0
+            && !farm->barn.HasBushelForPregnancyStall(target->x_or_index))
+            available = true;
+        return available;
+    }
+    case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
+    {
+        register u32 entity_id asm("r1") = target->x_or_index + ENTITY_BARN_ANIMAL_SLOT_1;
+        // Evaluate the slot before fetching the GetEntity virtual function.
+        asm("" : "+l"(entity_id));
+        AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(entity_id));
+        bool available = false;
+        if (animal != nullptr && (animal->CanBeBrushed()
+            || animal->CanBeMilked() || animal->CanBeSheared()))
+            available = true;
+        return available;
+    }
+    case HARVEST_SPRITE_TARGET_CHICKEN:
+    {
+        register u32 entity_id asm("r1") = target->x_or_index + ENTITY_ANIMAL_CHICKEN_SLOT_1;
+        // Evaluate the slot before fetching the GetEntity virtual function.
+        asm("" : "+l"(entity_id));
+        // The original queries the chicken entity and still rejects this target.
+        world->GetEntity(entity_id);
+        return false;
+    }
+    case HARVEST_SPRITE_TARGET_EGG:
+    {
+        register u32 entity_id asm("r1") = target->x_or_index + COOP_EGG_ENTITY_SLOT_1;
+        // Evaluate the slot before fetching the GetEntity virtual function.
+        asm("" : "+l"(entity_id));
+        return world->GetEntity(entity_id) != nullptr;
+    }
+    }
+}
 
 extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * target,
     Farm const *, GameObject const * world)
@@ -1278,7 +1185,7 @@ extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * tar
         break;
     case HARVEST_SPRITE_TARGET_EGG:
         entity_id = target->x_or_index;
-        entity_id += 76;
+        entity_id += COOP_EGG_ENTITY_SLOT_1;
         break;
     default:
     case HARVEST_SPRITE_TARGET_NONE:
@@ -1321,7 +1228,7 @@ extern "C" Vec2 GetHarvestSpriteWorkTargetPosition(
         return GetHarvestSpriteTargetEntityPosition(world,
             ENTITY_ANIMAL_CHICKEN_SLOT_1 + target->x_or_index);
     case HARVEST_SPRITE_TARGET_EGG:
-        return GetHarvestSpriteTargetEntityPosition(world, 76 + target->x_or_index);
+        return GetHarvestSpriteTargetEntityPosition(world, COOP_EGG_ENTITY_SLOT_1 + target->x_or_index);
     }
 }
 
