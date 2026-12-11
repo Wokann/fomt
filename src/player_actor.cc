@@ -457,454 +457,177 @@ static inline void MoveTerrainProbeBoxY(Box & box, i32 step)
     box.y2 += step;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "\n"
-    "    thumb_func_start Update__11PlayerActorRC19EntityUpdateContext\n"
-    "Update__11PlayerActorRC19EntityUpdateContext:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x60\n"
-    "    adds r5, r0, #0\n"
-    "    mov sl, r1\n"
-    "    ldr r1, [r1]\n"
-    "    mov r0, sl\n"
-    "    ldrb r2, [r0, #4]\n"
-    "    adds r0, r5, #0\n"
-    "    bl UpdateAction__11PlayerActorP18HardwareInputStateb\n"
-    "    adds r0, r5, #0\n"
-    "    bl UpdatePlayerMovementAndCollision\n"
-    "    adds r0, r5, #0\n"
-    "    bl SelectActionAnimation__11PlayerActor\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r1, r0, #0x10\n"
-    "    ldrh r0, [r5, #0x22]\n"
-    "    cmp r0, r1\n"
-    "    beq .Ljp_08024A9C\n"
-    "    adds r0, r5, #0\n"
-    "    bl SetAnim__12AActorEntityUi\n"
-    ".Ljp_08024A9C:\n"
-    "    ldrh r0, [r5, #0x24]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08024AA6\n"
-    "    subs r0, #1\n"
-    "    b .Ljp_08024AA8\n"
-    ".Ljp_08024AA6:\n"
-    "    ldrh r0, [r5, #0x26]\n"
-    ".Ljp_08024AA8:\n"
-    "    strh r0, [r5, #0x24]\n"
-    "    ldr r2, [r5, #0x10]\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08024ABA\n"
-    "    ldr r0, [r2, #4]\n"
-    "    ldr r1, [r0, #0xc]\n"
-    "    adds r0, r2, #0\n"
-    "    @ 08024D22 bl [Update__22PlayerSpriteController]\n"
-    "    bl _call_via_r1\n"
-    ".Ljp_08024ABA:\n"
-    "    ldr r0, [r5, #0x18]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08024AC8\n"
-    "    ldr r0, [r5, #0x1c]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08024AC8\n"
-    "    b .Ljp_08024D12\n"
-    ".Ljp_08024AC8:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x3c\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0x35\n"
-    "    bne .Ljp_08024AD4\n"
-    "    b .Ljp_08024D12\n"
-    ".Ljp_08024AD4:\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    add r0, sp, #0x20\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r5, #0\n"
-    "    @ 08024D48 bl [func_08024BFC]\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #0x20]\n"
-    "    ldr r1, [sp, #0x24]\n"
-    "    str r0, [sp, #0x28]\n"
-    "    str r1, [sp, #0x2c]\n"
-    "    add r3, sp, #0x28\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_08024B66\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_08024B02\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08024B0E\n"
-    "    b .Ljp_08024C82\n"
-    ".Ljp_08024B02:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_08024BB6\n"
-    "    cmp r0, #3\n"
-    "    bne .Ljp_08024B0C\n"
-    "    b .Ljp_08024C28\n"
-    ".Ljp_08024B0C:\n"
-    "    b .Ljp_08024C82\n"
-    ".Ljp_08024B0E:\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    movs r2, #6\n"
-    "    ldrsh r1, [r3, r2]\n"
-    "    add r2, sp, #0x30\n"
-    "    subs r1, #1\n"
-    "    strh r0, [r2]\n"
-    "    strh r1, [r2, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024B3A\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r7, sp\n"
-    "    adds r1, r7, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024B34\n"
-    "    ldr r0, [sp, #0x30]\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08024B34:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Ljp_08024B3A:\n"
-    "    movs r1, #4\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    movs r2, #6\n"
-    "    ldrsh r1, [r3, r2]\n"
-    "    add r2, sp, #0x34\n"
-    "    subs r0, #1\n"
-    "    subs r1, #1\n"
-    "    strh r0, [r2]\n"
-    "    strh r1, [r2, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bls .Ljp_08024B54\n"
-    "    b .Ljp_08024C82\n"
-    ".Ljp_08024B54:\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r7, sp\n"
-    "    adds r1, r7, r0\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_08024B62\n"
-    "    b .Ljp_08024C7C\n"
-    ".Ljp_08024B62:\n"
-    "    ldr r0, [sp, #0x34]\n"
-    "    b .Ljp_08024C7A\n"
-    ".Ljp_08024B66:\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    movs r7, #2\n"
-    "    ldrsh r2, [r3, r7]\n"
-    "    add r1, sp, #0x38\n"
-    "    strh r0, [r1]\n"
-    "    strh r2, [r1, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024B90\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r2, sp\n"
-    "    adds r1, r2, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024B8A\n"
-    "    ldr r0, [sp, #0x38]\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08024B8A:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Ljp_08024B90:\n"
-    "    movs r7, #4\n"
-    "    ldrsh r0, [r3, r7]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r2, [r3, r1]\n"
-    "    add r1, sp, #0x3c\n"
-    "    subs r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    strh r2, [r1, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024C82\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r2, sp\n"
-    "    adds r1, r2, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024C7C\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    b .Ljp_08024C7A\n"
-    ".Ljp_08024BB6:\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r3, r7]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r2, [r3, r1]\n"
-    "    add r1, sp, #0x40\n"
-    "    strh r0, [r1]\n"
-    "    strh r2, [r1, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024BE0\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r2, sp\n"
-    "    adds r1, r2, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024BDA\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08024BDA:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Ljp_08024BE0:\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r3, r7]\n"
-    "    movs r2, #6\n"
-    "    ldrsh r1, [r3, r2]\n"
-    "    add r2, sp, #0x44\n"
-    "    subs r1, #1\n"
-    "    strh r0, [r2]\n"
-    "    strh r1, [r2, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024C82\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r7, sp\n"
-    "    adds r1, r7, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024C7C\n"
-    "    ldr r0, [sp, #0x44]\n"
-    "    b .Ljp_08024C7A\n"
-    ".Ljp_08024C06:\n"
-    "    mov r0, r8\n"
-    "    ldr r2, [r0]\n"
-    "    movs r7, #0xa0\n"
-    "    lsls r7, r7, #1\n"
-    "    adds r2, r2, r7\n"
-    "    lsls r0, r1, #0xf\n"
-    "    lsrs r0, r0, #0x11\n"
-    "    add r1, sp, #0x50\n"
-    "    movs r3, #0\n"
-    "    str r0, [sp, #0x50]\n"
-    "    str r3, [r1, #4]\n"
-    "    ldr r3, [r2]\n"
-    "    mov r0, r8\n"
-    "    movs r2, #0\n"
-    "    @ 08024E8E bl [QueueWorldScript]\n"
-    "    bl _call_via_r3\n"
-    "    b .Ljp_08024CFC\n"
-    ".Ljp_08024C28:\n"
-    "    movs r1, #4\n"
-    "    ldrsh r0, [r3, r1]\n"
-    "    movs r7, #2\n"
-    "    ldrsh r2, [r3, r7]\n"
-    "    add r1, sp, #0x48\n"
-    "    subs r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    strh r2, [r1, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024C54\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r2, sp\n"
-    "    adds r1, r2, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024C4E\n"
-    "    ldr r0, [sp, #0x48]\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08024C4E:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Ljp_08024C54:\n"
-    "    movs r7, #4\n"
-    "    ldrsh r0, [r3, r7]\n"
-    "    movs r2, #6\n"
-    "    ldrsh r1, [r3, r2]\n"
-    "    add r2, sp, #0x4c\n"
-    "    subs r0, #1\n"
-    "    subs r1, #1\n"
-    "    strh r0, [r2]\n"
-    "    strh r1, [r2, #2]\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #3\n"
-    "    bhi .Ljp_08024C82\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r7, sp\n"
-    "    adds r1, r7, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024C7C\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    ".Ljp_08024C7A:\n"
-    "    str r0, [r1]\n"
-    ".Ljp_08024C7C:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Ljp_08024C82:\n"
-    "    ldrh r2, [r5, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    mov r8, r0\n"
-    "    add r4, sp, #0x14\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r3, [r1, #0x34]\n"
-    "    mov r1, r8\n"
-    "    @ 08024EFE bl [GetWorldMapTerrain]\n"
-    "    bl _call_via_r3\n"
-    "    mov ip, r4\n"
-    "    movs r6, #0\n"
-    "    ldr r0, [sp]\n"
-    "    add r1, sp, #4\n"
-    "    mov sb, r1\n"
-    "    cmp r6, r0\n"
-    "    bhs .Ljp_08024CFC\n"
-    "    ldr r3, [sp, #0x14]\n"
-    "    ldrh r2, [r4, #8]\n"
-    "    str r2, [sp, #0x5c]\n"
-    "    mov r4, sb\n"
-    ".Ljp_08024CAC:\n"
-    "    ldrh r0, [r4]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r2, r0, #0x13\n"
-    "    ldrh r0, [r4, #2]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x13\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08024CE2\n"
-    "    ldr r7, [sp, #0x5c]\n"
-    "    cmp r2, r7\n"
-    "    bhi .Ljp_08024CE2\n"
-    "    mov r1, ip\n"
-    "    ldrh r1, [r1, #0xa]\n"
-    "    cmp r0, r1\n"
-    "    bhi .Ljp_08024CE2\n"
-    "    mov r7, ip\n"
-    "    ldr r1, [r7, #4]\n"
-    "    ldr r7, [sp, #0x5c]\n"
-    "    muls r0, r7, r0\n"
-    "    adds r0, r0, r2\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08024CDC\n"
-    "    adds r0, r1, r0\n"
-    "    ldrb r0, [r0]\n"
-    ".Ljp_08024CDC:\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r3, r0\n"
-    "    b .Ljp_08024CE4\n"
-    ".Ljp_08024CE2:\n"
-    "    movs r0, #0\n"
-    ".Ljp_08024CE4:\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08024CF2\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .Ljp_08024DA0 @ =0x0001FFFC\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08024C06\n"
-    ".Ljp_08024CF2:\n"
-    "    adds r4, #4\n"
-    "    adds r6, #1\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r6, r0\n"
-    "    blo .Ljp_08024CAC\n"
-    ".Ljp_08024CFC:\n"
-    "    ldr r0, [sp]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    mov r2, sp\n"
-    "    adds r1, r2, r0\n"
-    "    mov r0, sb\n"
-    "    cmp r0, r1\n"
-    "    beq .Ljp_08024D12\n"
-    ".Ljp_08024D0C:\n"
-    "    adds r0, #4\n"
-    "    cmp r0, r1\n"
-    "    bne .Ljp_08024D0C\n"
-    ".Ljp_08024D12:\n"
-    "    mov r7, sl\n"
-    "    ldrb r0, [r7, #4]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08024D90\n"
-    "    ldr r0, [r5, #0x34]\n"
-    "    ldr r1, .Ljp_08024DA4 @ =0x00001C34\n"
-    "    adds r4, r0, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08024D4E\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    add r0, sp, #0x58\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x4e\n"
-    "    bne .Ljp_08024D4E\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    ldr r3, [r0, #0x64]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #1\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    ".Ljp_08024D4E:\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsEmpty__C9ToolStack\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08024D90\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetTool__C9ToolStack\n"
-    "    adds r1, r0, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x59\n"
-    "    strb r1, [r0]\n"
-    "    bl GetId__C4Tool\n"
-    "    cmp r0, #0x4f\n"
-    "    bne .Ljp_08024D90\n"
-    "    ldr r0, [r5, #0x34]\n"
-    "    ldr r2, .Ljp_08024DA8 @ =0x00001BD8\n"
-    "    adds r0, r0, r2\n"
-    "    bl func_0800EE2C\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08024D90\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    movs r2, #1\n"
-    "    rsbs r2, r2, #0\n"
-    "    ldr r3, [r0, #0x64]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0\n"
-    "    bl _call_via_r3\n"
-    ".Ljp_08024D90:\n"
-    "    add sp, #0x60\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08024DA0: .word 0x0001FFFC\n"
-    ".Ljp_08024DA4: .word 0x00001C34\n"
-    ".Ljp_08024DA8: .word 0x00001BD8\n"
-    "\n"
-);
+extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player);
+
+struct PlayerStepCorners {
+    enum { CAPACITY = 4 };
+
+    u32 count;
+    u8 storage[CAPACITY * sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+
+    Vec2 * Begin()
+    {
+        return reinterpret_cast<Vec2 *>(storage);
+    }
+
+    Vec2 * End()
+    {
+        // Preserve the Thumb address arithmetic through the count field.
+        return reinterpret_cast<Vec2 *>(reinterpret_cast<uptr>(this) +
+            offsetof(PlayerStepCorners, storage) + count * sizeof(Vec2));
+    }
+
+    void Append(Vec2 const & corner)
+    {
+        if (count < CAPACITY) {
+            Vec2 * slot = End();
+            std::construct(slot, corner);
+            ++count;
+        }
+    }
+};
+
+struct PlayerUpdateFrame {
+    PlayerStepCorners corners;
+    u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
+    Box returned_box;
+    Box bounds;
+    u8 corner_inputs[8][sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+    GameSceneScriptRequest request;
+    u8 goddess_tool[sizeof(Tool)];
+    u8 kappa_tool[sizeof(Tool)];
+};
+
+static inline Vec2 * ConstructPlayerStepCorner(void * storage, i32 x, i32 y)
+{
+    return new (storage) Vec2(x, y);
+}
+
+void PlayerActor::Update(EntityUpdateContext const & context)
+{
+    PlayerUpdateFrame frame;
+    UpdateAction(context.input, context.minute_advanced);
+    UpdatePlayerMovementAndCollision(this);
+
+    u32 animation = static_cast<u16>(SelectActionAnimation());
+    if (anim_id != animation)
+        SetAnim(animation);
+    if (animation_countdown)
+        animation_countdown--;
+    else
+        animation_countdown = animation_reload;
+    if (unk_10.Get())
+        unk_10.Get()->Update();
+
+    if ((x_speed_q16 || y_speed_q16) && action_state != 0x35) {
+        {
+            // Keep the GetBox virtual entry after the result address in the call sequence.
+            typedef void (*ReadBounds)(Box *, PlayerActor const *);
+            enum {
+                VTableOffset = sizeof(AEntity) - sizeof(ReadBounds const *),
+                GetBoxSlot = 0x0C / sizeof(ReadBounds),
+            };
+            ReadBounds const * table = *reinterpret_cast<ReadBounds const * const *>(
+                reinterpret_cast<u8 *>(this) + VTableOffset);
+            Box * result = &frame.returned_box;
+            asm ("" : "+l"(result) : "l"(table));
+            table[GetBoxSlot](result, this);
+        }
+
+        frame.bounds = frame.returned_box;
+        Box * bounds = &frame.bounds;
+        frame.corners.count = 0;
+        switch (facing) {
+        case FACING_DOWN:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[0], bounds->x1, bounds->y2 - 1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[1], bounds->x2 - 1, bounds->y2 - 1));
+            break;
+        case FACING_UP:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[2], bounds->x1, bounds->y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[3], bounds->x2 - 1, bounds->y1));
+            break;
+        case FACING_LEFT:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[4], bounds->x1, bounds->y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[5], bounds->x1, bounds->y2 - 1));
+            break;
+        case FACING_RIGHT:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[6], bounds->x2 - 1, bounds->y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[7], bounds->x2 - 1, bounds->y2 - 1));
+            break;
+        }
+
+        GameObject * world;
+        MapTerrainView * returned_terrain;
+        {
+            u32 map_id = location_map;
+            // Keep the world address separate from the terrain result slot.
+            THUMB_REGISTER_SCOPE(1, world = GetGameWorld(*this));
+            returned_terrain = new (frame.terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
+        }
+
+        MapTerrainView * terrain = returned_terrain;
+        u32 corner_index = 0;
+        FieldRenderTileAttributes const * attributes;
+        u32 width;
+        Vec2 * corner;
+        if (corner_index < frame.corners.count) {
+            attributes = terrain->attributes;
+            width = terrain->width;
+            corner = frame.corners.Begin();
+        }
+        while (corner_index < frame.corners.count) {
+            i32 x = corner->x >> 3;
+            i32 y = corner->y >> 3;
+            FieldRenderTileAttributes const * tile;
+            if (attributes && static_cast<u32>(x) <= width &&
+                static_cast<u32>(y) <= terrain->height) {
+                u8 const * indices = terrain->indices;
+                u32 offset = y * width + x;
+                if (indices)
+                    offset = indices[offset];
+                // Keep the selected tile in the original Thumb register.
+                THUMB_REGISTER_SCOPE(5, tile = attributes + offset);
+            } else {
+                tile = nullptr;
+            }
+            if (tile && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK)) {
+                {
+                    world->QueueScript(frame.request.Assign(tile->fields.step_script_id, 0), 0);
+                }
+                break;
+            }
+            corner++;
+            corner_index++;
+        }
+        Vec2 * end = frame.corners.End();
+        Vec2 * begin = frame.corners.Begin();
+        destroy_ptrs(begin, end);
+    }
+
+    if (context.minute_advanced) {
+        ToolStack const * held_tool = &save_image->farmer.held_tool;
+        if (!held_tool->IsEmpty()) {
+            Tool tool = held_tool->GetTool();
+            Tool * goddess = new (frame.goddess_tool) Tool(tool);
+            if (goddess->GetId() == ITEM_TOOL_GEM_GODDESS)
+                ChangeStaminaAndFatigue(1, 0);
+        }
+        if (!held_tool->IsEmpty()) {
+            Tool tool = held_tool->GetTool();
+            Tool * kappa = new (frame.kappa_tool) Tool(tool);
+            if (kappa->GetId() == ITEM_TOOL_GEM_KAPPA && func_0800EE2C(save_image->farmer))
+                ChangeStaminaAndFatigue(0, -1);
+        }
+    }
+}
 
 void PlayerActor::UpdateWhileSuspended(EntityUpdateContext const & context)
 {
