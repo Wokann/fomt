@@ -267,7 +267,6 @@ struct GameStateSaveImage;
 struct TownMapUiCore;
 
 // The native UI owns its core and returns the result-bearing continuation.
-// The constructor still follows the original assembly implementation.
 struct TownMapUiScene : AScene {
     TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner next, bool allow_teleport);
     virtual ~TownMapUiScene();

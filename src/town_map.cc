@@ -5,6 +5,8 @@
 #include "gbaio.h"
 #include "game_scene.hh"
 #include "town_map.hh"
+#include "farm_map_screen.hh"
+#include "game_menu.hh"
 #include "calendar.hh"
 #include "compression.hh"
 #include "hardware_dma.hh"
@@ -465,548 +467,334 @@ void DrawTownMap(TownMapUiCore * core)
     }
 }
 
-asm_unified(
-    "    .global __14TownMapUiSceneP18GameStateSaveImageG20SceneTransitionOwnerb\n"
-    "    .thumb_func\n"
-    "__14TownMapUiSceneP18GameStateSaveImageG20SceneTransitionOwnerb: @ 0x0807865C\n"
-    "\tpush {r4, r5, r6, r7, lr}\n"
-    "\tmov r7, sl\n"
-    "\tmov r6, sb\n"
-    "\tmov r5, r8\n"
-    "\tpush {r5, r6, r7}\n"
-    "\tsub sp, #0x90\n"
-    "\tstr r0, [sp, #0x78]\n"
-    "\tadds r4, r1, #0\n"
-    "\tstr r2, [sp, #0x7c]\n"
-    "\tadds r6, r3, #0\n"
-    "\tldr r0, .Ljp_080789F8 @ =__vt_14TownMapUiScene\n"
-    "\tldr r1, [sp, #0x78]\n"
-    "\tstr r0, [r1]\n"
-    "\tmovs r0, #0xf6\n"
-    "\tlsls r0, r0, #1\n"
-    "\tbl __builtin_new\n"
-    "\tadds r1, r0, #0\n"
-    "\tldr r2, [sp, #0x7c]\n"
-    "\tldr r0, [r2]\n"
-    "\tmovs r3, #0\n"
-    "\tmov r8, r3\n"
-    "\tstr r3, [r2]\n"
-    "\tstr r0, [sp, #0xc]\n"
-    "\tadd r5, sp, #0x10\n"
-    "\tadds r7, r1, #0\n"
-    "\tadds r0, r7, #0\n"
-    "\tbl __15HardwareContext\n"
-    "\tldr r0, .Ljp_080789FC @ =__vt_13TownMapUiCore\n"
-    "\tstr r0, [r7, #4]\n"
-    "\tstr r4, [r7, #8]\n"
-    "\tldr r0, [sp, #0xc]\n"
-    "\tmov r1, r8\n"
-    "\tstr r1, [sp, #0xc]\n"
-    "\tstr r0, [r7, #0xc]\n"
-    "\tstr r6, [r7, #0x10]\n"
-    "\tstrb r1, [r7, #0x14]\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl __17ObjTileCollection\n"
-    "\tadd r0, sp, #0x14\n"
-    "\tbl __20ObjPaletteCollection\n"
-    "\tadd r4, sp, #0x14\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x18\n"
-    "\tmov r2, r8\n"
-    "\tstr r2, [sp]\n"
-    "\tstr r5, [sp, #4]\n"
-    "\tstr r4, [sp, #8]\n"
-    "\tmovs r1, #0\n"
-    "\tmovs r2, #0x1f\n"
-    "\tmovs r3, #0xf\n"
-    "\tbl __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection\n"
-    "\tadds r0, r4, #0\n"
-    "\tmovs r1, #2\n"
-    "\tbl _._20ObjPaletteCollection\n"
-    "\tadds r0, r5, #0\n"
-    "\tmovs r1, #2\n"
-    "\tbl _._17ObjTileCollection\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x1c\n"
-    "\tbl __24MapClockStatusHudContent\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x20\n"
-    "\tbl __22ResourceSpriteRenderer\n"
-    "\tadds r5, r7, #0\n"
-    "\tadds r5, #0x28\n"
-    "\tldr r1, .Ljp_08078A00 @ =gUiHandCursorArchive\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl __22IndexedResourceArchivePCUc\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x58\n"
-    "\tadds r1, r5, #0\n"
-    "\tmovs r2, #0\n"
-    "\tbl GetGroupData__C22IndexedResourceArchiveUi\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x78\n"
-    "\tadds r1, r5, #0\n"
-    "\tmovs r2, #0\n"
-    "\tmovs r3, #0x80\n"
-    "\tlsls r3, r3, #1\n"
-    "\tbl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x8c\n"
-    "\tmov r3, r8\n"
-    "\tstr r3, [r0]\n"
-    "\tadds r0, #4\n"
-    "\tstr r3, [r0]\n"
-    "\tadds r1, r7, #0\n"
-    "\tadds r1, #0x94\n"
-    "\tmovs r0, #0x28\n"
-    "\tstr r0, [r1]\n"
-    "\tmovs r0, #0x98\n"
-    "\tadds r0, r0, r7\n"
-    "\tmov sl, r0\n"
-    "\tstrb r3, [r0]\n"
-    "\tmovs r1, #0x8c\n"
-    "\tlsls r1, r1, #1\n"
-    "\tadds r1, r1, r7\n"
-    "\tmov sb, r1\n"
-    "\tmov r2, r8\n"
-    "\tstrb r2, [r1]\n"
-    "\tmovs r3, #0xcc\n"
-    "\tlsls r3, r3, #1\n"
-    "\tadds r0, r7, r3\n"
-    "\tmov r1, r8\n"
-    "\tstr r1, [r0]\n"
-    "\tmovs r2, #0xce\n"
-    "\tlsls r2, r2, #1\n"
-    "\tadds r6, r7, r2\n"
-    "\tldr r1, .Ljp_08078A04 @ =gFarmStatusMapIndexedResourceArchive\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl __22IndexedResourceArchivePCUc\n"
-    "\tmovs r3, #0xe6\n"
-    "\tlsls r3, r3, #1\n"
-    "\tadds r0, r7, r3\n"
-    "\tmov r1, r8\n"
-    "\tstr r1, [r0]\n"
-    "\tstr r1, [r0, #4]\n"
-    "\tmovs r2, #0xea\n"
-    "\tlsls r2, r2, #1\n"
-    "\tadds r0, r7, r2\n"
-    "\tstr r1, [r0, #4]\n"
-    "\tadds r3, #0x10\n"
-    "\tadds r4, r7, r3\n"
-    "\tstr r1, [r4, #4]\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl malloc\n"
-    "\tcmp r0, #0\n"
-    "\tbne .Ljp_0807877E\n"
-    "\tmovs r0, #0x18\n"
-    "\tbl RetryMemoryAllocation\n"
-    ".Ljp_0807877E:\n"
-    "\tstr r0, [r4, #4]\n"
-    "\tmov r1, r8\n"
-    "\tstr r1, [r4, #8]\n"
-    "\tstr r1, [r4, #0xc]\n"
-    "\tstrb r1, [r0]\n"
-    "\tstr r1, [r0, #4]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #8]\n"
-    "\tldr r0, [r4, #4]\n"
-    "\tstr r0, [r0, #0xc]\n"
-    "\tmovs r4, #0\n"
-    "\tldrh r5, [r5, #0x22]\n"
-    "\tmov r2, sl\n"
-    "\tstr r2, [sp, #0x8c]\n"
-    "\tmov r3, sb\n"
-    "\tstr r3, [sp, #0x84]\n"
-    "\tmov sb, r6\n"
-    "\tmov r0, sp\n"
-    "\tadds r0, #0x24\n"
-    "\tstr r0, [sp, #0x80]\n"
-    "\tmov r1, sp\n"
-    "\tadds r1, #0x64\n"
-    "\tstr r1, [sp, #0x88]\n"
-    "\tadd r2, sp, #0x6c\n"
-    "\tmov sl, r2\n"
-    "\tcmp r4, r5\n"
-    "\tbhs .Ljp_080787D0\n"
-    ".Ljp_080787B4:\n"
-    "\tadd r0, sp, #0x24\n"
-    "\tadds r1, r7, #0\n"
-    "\tadds r1, #0x28\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl GetGroupData__C22IndexedResourceArchiveUi\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x20\n"
-    "\tadd r1, sp, #0x24\n"
-    "\tbl LoadResourceSprite\n"
-    "\tadds r4, #1\n"
-    "\tcmp r4, r5\n"
-    "\tblo .Ljp_080787B4\n"
-    ".Ljp_080787D0:\n"
-    "\tldr r1, .Ljp_08078A08 @ =gTownMapResourceIds\n"
-    "\tadd r0, sp, #0x24\n"
-    "\tmovs r2, #8\n"
-    "\tbl memcpy\n"
-    "\tmovs r6, #0\n"
-    "\tmov r8, sl\n"
-    ".Ljp_080787DE:\n"
-    "\tlsls r0, r6, #1\n"
-    "\tldr r3, [sp, #0x80]\n"
-    "\tadds r0, r3, r0\n"
-    "\tldrh r2, [r0]\n"
-    "\tldr r0, [sp, #0x88]\n"
-    "\tmov r1, sb\n"
-    "\tbl Resolve__C22IndexedResourceArchiveUi\n"
-    "\tldr r0, [sp, #0x64]\n"
-    "\tldr r1, [sp, #0x68]\n"
-    "\tstr r0, [sp, #0x6c]\n"
-    "\tstr r1, [sp, #0x70]\n"
-    "\tmovs r4, #0\n"
-    "\tldr r0, [sp, #0x6c]\n"
-    "\tmovs r1, #0\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08078804\n"
-    "\tmov r0, sl\n"
-    "\tldrh r1, [r0, #4]\n"
-    ".Ljp_08078804:\n"
-    "\tadds r5, r1, #0\n"
-    "\tadds r6, #1\n"
-    "\tcmp r4, r5\n"
-    "\tbhs .Ljp_0807882E\n"
-    ".Ljp_0807880C:\n"
-    "\tlsls r0, r4, #2\n"
-    "\tmov r2, r8\n"
-    "\tldr r1, [r2]\n"
-    "\tadds r1, r1, r0\n"
-    "\tldrh r2, [r1]\n"
-    "\tadd r0, sp, #0x44\n"
-    "\tmov r1, sb\n"
-    "\tbl GetGroupData__C22IndexedResourceArchiveUi\n"
-    "\tadds r0, r7, #0\n"
-    "\tadds r0, #0x20\n"
-    "\tadd r1, sp, #0x44\n"
-    "\tbl LoadResourceSprite\n"
-    "\tadds r4, #1\n"
-    "\tcmp r4, r5\n"
-    "\tblo .Ljp_0807880C\n"
-    ".Ljp_0807882E:\n"
-    "\tcmp r6, #3\n"
-    "\tbls .Ljp_080787DE\n"
-    "\tldr r0, [r7, #8]\n"
-    "\tadds r0, #0x14\n"
-    "\tbl GetName__C4Farm\n"
-    "\tmov sb, r0\n"
-    "\tldr r6, [sp, #0x8c]\n"
-    "\tmov r4, sb\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl strlen\n"
-    "\tadds r3, r6, r0\n"
-    "\tmov r8, r3\n"
-    "\tmovs r1, #0x7f\n"
-    "\tsubs r5, r1, r0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_08078872\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl strlen\n"
-    "\tadds r4, r0, #0\n"
-    "\tcmp r4, r5\n"
-    "\tbls .Ljp_08078860\n"
-    "\tadds r4, r5, #0\n"
-    ".Ljp_08078860:\n"
-    "\tmov r0, r8\n"
-    "\tmov r1, sb\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl memcpy\n"
-    "\tmov r0, r8\n"
-    "\tadds r1, r0, r4\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r1]\n"
-    ".Ljp_08078872:\n"
-    "\tldr r1, .Ljp_08078A0C @ =gText_TownMap_PlayerFarmNameSuffix\n"
-    "\tmov sb, r1\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl strlen\n"
-    "\tadds r2, r6, r0\n"
-    "\tmov r8, r2\n"
-    "\tmovs r1, #0x7f\n"
-    "\tsubs r5, r1, r0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_080788A8\n"
-    "\tmov r0, sb\n"
-    "\tbl strlen\n"
-    "\tadds r4, r0, #0\n"
-    "\tcmp r4, r5\n"
-    "\tbls .Ljp_08078896\n"
-    "\tadds r4, r5, #0\n"
-    ".Ljp_08078896:\n"
-    "\tmov r0, r8\n"
-    "\tmov r1, sb\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl memcpy\n"
-    "\tmov r3, r8\n"
-    "\tadds r1, r3, r4\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r1]\n"
-    ".Ljp_080788A8:\n"
-    "\tldr r0, .Ljp_08078A10 @ =gText_TownMap_PlayerFarmDescription\n"
-    "\tmov r8, r0\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl strlen\n"
-    "\tadds r6, r6, r0\n"
-    "\tmovs r1, #0x7f\n"
-    "\tsubs r5, r1, r0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_080788DA\n"
-    "\tmov r0, r8\n"
-    "\tbl strlen\n"
-    "\tadds r4, r0, #0\n"
-    "\tcmp r4, r5\n"
-    "\tbls .Ljp_080788CA\n"
-    "\tadds r4, r5, #0\n"
-    ".Ljp_080788CA:\n"
-    "\tadds r0, r6, #0\n"
-    "\tmov r1, r8\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl memcpy\n"
-    "\tadds r1, r6, r4\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r1]\n"
-    ".Ljp_080788DA:\n"
-    "\tldr r0, [r7, #8]\n"
-    "\tadds r0, #0x14\n"
-    "\tbl GetName__C4Farm\n"
-    "\tmov sb, r0\n"
-    "\tldr r6, [sp, #0x84]\n"
-    "\tmov r4, sb\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl strlen\n"
-    "\tadds r1, r6, r0\n"
-    "\tmov r8, r1\n"
-    "\tmovs r1, #0x7f\n"
-    "\tsubs r5, r1, r0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_0807891A\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl strlen\n"
-    "\tadds r4, r0, #0\n"
-    "\tcmp r4, r5\n"
-    "\tbls .Ljp_08078908\n"
-    "\tadds r4, r5, #0\n"
-    ".Ljp_08078908:\n"
-    "\tmov r0, r8\n"
-    "\tmov r1, sb\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl memcpy\n"
-    "\tmov r2, r8\n"
-    "\tadds r1, r2, r4\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r1]\n"
-    ".Ljp_0807891A:\n"
-    "\tldr r3, .Ljp_08078A14 @ =gText_TownMap_PlayerFarmLabel\n"
-    "\tmov r8, r3\n"
-    "\tadds r0, r6, #0\n"
-    "\tbl strlen\n"
-    "\tadds r6, r6, r0\n"
-    "\tmovs r1, #0x7f\n"
-    "\tsubs r5, r1, r0\n"
-    "\tcmp r5, #0\n"
-    "\tbeq .Ljp_0807894C\n"
-    "\tmov r0, r8\n"
-    "\tbl strlen\n"
-    "\tadds r4, r0, #0\n"
-    "\tcmp r4, r5\n"
-    "\tbls .Ljp_0807893C\n"
-    "\tadds r4, r5, #0\n"
-    ".Ljp_0807893C:\n"
-    "\tadds r0, r6, #0\n"
-    "\tmov r1, r8\n"
-    "\tadds r2, r4, #0\n"
-    "\tbl memcpy\n"
-    "\tadds r1, r6, r4\n"
-    "\tmovs r0, #0\n"
-    "\tstrb r0, [r1]\n"
-    ".Ljp_0807894C:\n"
-    "\tldr r4, [r7, #8]\n"
-    "\tldr r0, .Ljp_08078A18 @ =0x00001BD8\n"
-    "\tadds r5, r4, r0\n"
-    "\tadd r0, sp, #0x2c\n"
-    "\tadds r1, r5, #0\n"
-    "\tbl GetLocation__C6Farmer\n"
-    "\tadds r0, r7, #0\n"
-    "\tadd r1, sp, #0x2c\n"
-    "\tmovs r2, #0\n"
-    "\tbl AddTownMapMarker\n"
-    "\tldr r1, [r7, #8]\n"
-    "\tldr r2, .Ljp_08078A1C @ =0x0000219C\n"
-    "\tadds r0, r1, r2\n"
-    "\tldrb r0, [r0]\n"
-    "\tlsls r0, r0, #0x1b\n"
-    "\tcmp r0, #0\n"
-    "\tblt .Ljp_08078986\n"
-    "\tldr r3, .Ljp_08078A20 @ =0x00001C70\n"
-    "\tadds r1, r1, r3\n"
-    "\tadd r0, sp, #0x2c\n"
-    "\tbl GetLocation__C5Actor\n"
-    "\tadds r0, r7, #0\n"
-    "\tadd r1, sp, #0x2c\n"
-    "\tmovs r2, #1\n"
-    "\tbl AddTownMapMarker\n"
-    ".Ljp_08078986:\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl HasShippingBasket__C6Farmer\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_080789C4\n"
-    "\tldr r0, .Ljp_08078A24 @ =0x00001C2C\n"
-    "\tadds r4, r4, r0\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl IsHeldItemEmpty\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tcmp r0, #0\n"
-    "\tbne .Ljp_080789AC\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl GetKind__C8HeldItem\n"
-    "\tcmp r0, #4\n"
-    "\tbeq .Ljp_080789C4\n"
-    ".Ljp_080789AC:\n"
-    "\tldr r1, [r7, #8]\n"
-    "\tmovs r2, #0xe5\n"
-    "\tlsls r2, r2, #5\n"
-    "\tadds r1, r1, r2\n"
-    "\tadd r0, sp, #0x2c\n"
-    "\tbl GetLocation__C22ShippingBasketContents\n"
-    "\tadds r0, r7, #0\n"
-    "\tadd r1, sp, #0x2c\n"
-    "\tmovs r2, #3\n"
-    "\tbl AddTownMapMarker\n"
-    ".Ljp_080789C4:\n"
-    "\tadds r0, r5, #0\n"
-    "\tbl HasDogBall__C6Farmer\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08078AA6\n"
-    "\tadds r4, r5, #0\n"
-    "\tadds r4, #0x54\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl IsHeldItemEmpty\n"
-    "\tlsls r0, r0, #0x18\n"
-    "\tcmp r0, #0\n"
-    "\tbne .Ljp_08078A32\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl GetKind__C8HeldItem\n"
-    "\tcmp r0, #1\n"
-    "\tbne .Ljp_08078A32\n"
-    "\tadds r0, r4, #0\n"
-    "\tbl GetArticle__C8HeldItem\n"
-    "\tadds r1, r0, #0\n"
-    "\tadd r0, sp, #0x74\n"
-    "\tb .Ljp_08078A28\n"
-    "\t.align 2, 0\n"
-    ".Ljp_080789F8: .word __vt_14TownMapUiScene\n"
-    ".Ljp_080789FC: .word __vt_13TownMapUiCore\n"
-    ".Ljp_08078A00: .word gUiHandCursorArchive\n"
-    ".Ljp_08078A04: .word gFarmStatusMapIndexedResourceArchive\n"
-    ".Ljp_08078A08: .word gTownMapResourceIds\n"
-    ".Ljp_08078A0C: .word gText_TownMap_PlayerFarmNameSuffix\n"
-    ".Ljp_08078A10: .word gText_TownMap_PlayerFarmDescription\n"
-    ".Ljp_08078A14: .word gText_TownMap_PlayerFarmLabel\n"
-    ".Ljp_08078A18: .word 0x00001BD8\n"
-    ".Ljp_08078A1C: .word 0x0000219C\n"
-    ".Ljp_08078A20: .word 0x00001C70\n"
-    ".Ljp_08078A24: .word 0x00001C2C\n"
-    ".Ljp_08078A28:\n"
-    "\tstrb r1, [r0]\n"
-    "\tbl GetId__C7Article\n"
-    "\tcmp r0, #0x35\n"
-    "\tbeq .Ljp_08078AA6\n"
-    ".Ljp_08078A32:\n"
-    "\tadds r0, r5, #0\n"
-    "\tadds r0, #0x60\n"
-    "\tmovs r1, #0x35\n"
-    "\tbl GetFirstSlotWithArticle__C8RucksackUi\n"
-    "\tcmp r0, #0\n"
-    "\tbge .Ljp_08078AA6\n"
-    "\tldr r0, [r7, #8]\n"
-    "\tmovs r3, #0xfa\n"
-    "\tlsls r3, r3, #1\n"
-    "\tadds r0, r0, r3\n"
-    "\tbl GetShelf__C9FarmHouse\n"
-    "\tcmp r0, #0\n"
-    "\tbeq .Ljp_08078A5A\n"
-    "\tmovs r1, #0x35\n"
-    "\tbl GetFirstSlotWith__C5ShelfUi\n"
-    "\tcmp r0, #0\n"
-    "\tbge .Ljp_08078A70\n"
-    ".Ljp_08078A5A:\n"
-    "\tldr r1, [r7, #8]\n"
-    "\tldr r0, .Ljp_08078A6C @ =0x00001CCC\n"
-    "\tadds r1, r1, r0\n"
-    "\tadds r0, r7, #0\n"
-    "\tmovs r2, #2\n"
-    "\tbl AddTownMapMarker\n"
-    "\tb .Ljp_08078AA6\n"
-    "\t.align 2, 0\n"
-    ".Ljp_08078A6C: .word 0x00001CCC\n"
-    ".Ljp_08078A70:\n"
-    "\tadd r1, sp, #0x2c\n"
-    "\tmovs r4, #0x1d\n"
-    "\tldrh r2, [r1]\n"
-    "\tldr r3, .Ljp_08078AE4 @ =0xFFFFFC00\n"
-    "\tadds r0, r3, #0\n"
-    "\tands r0, r2\n"
-    "\torrs r0, r4\n"
-    "\tstrh r0, [r1]\n"
-    "\tldrb r4, [r1, #1]\n"
-    "\tmovs r2, #3\n"
-    "\tadds r0, r2, #0\n"
-    "\tands r0, r4\n"
-    "\tstrb r0, [r1, #1]\n"
-    "\tldrh r4, [r1, #2]\n"
-    "\tadds r0, r3, #0\n"
-    "\tands r0, r4\n"
-    "\tstrh r0, [r1, #2]\n"
-    "\tldrb r0, [r1, #3]\n"
-    "\tands r2, r0\n"
-    "\tstrb r2, [r1, #3]\n"
-    "\tldrh r0, [r1, #4]\n"
-    "\tands r3, r0\n"
-    "\tstrh r3, [r1, #4]\n"
-    "\tadds r0, r7, #0\n"
-    "\tmovs r2, #2\n"
-    "\tbl AddTownMapMarker\n"
-    ".Ljp_08078AA6:\n"
-    "\tldr r1, [sp, #0xc]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_08078AB8\n"
-    "\tldr r0, [r1]\n"
-    "\tldr r2, [r0, #8]\n"
-    "\tadds r0, r1, #0\n"
-    "\tmovs r1, #3\n"
-    "\tbl _call_via_r2\n"
-    ".Ljp_08078AB8:\n"
-    "\tldr r1, [sp, #0x78]\n"
-    "\tstr r7, [r1, #4]\n"
-    "\tldr r2, [sp, #0x7c]\n"
-    "\tldr r1, [r2]\n"
-    "\tcmp r1, #0\n"
-    "\tbeq .Ljp_08078AD0\n"
-    "\tldr r0, [r1]\n"
-    "\tldr r2, [r0, #8]\n"
-    "\tadds r0, r1, #0\n"
-    "\tmovs r1, #3\n"
-    "\tbl _call_via_r2\n"
-    ".Ljp_08078AD0:\n"
-    "\tldr r0, [sp, #0x78]\n"
-    "\tadd sp, #0x90\n"
-    "\tpop {r3, r4, r5}\n"
-    "\tmov r8, r3\n"
-    "\tmov sb, r4\n"
-    "\tmov sl, r5\n"
-    "\tpop {r4, r5, r6, r7}\n"
-    "\tpop {r1}\n"
-    "\tbx r1\n"
-    "\t.align 2, 0\n"
-    ".Ljp_08078AE4: .word 0xFFFFFC00\n"
-    "\n"
-);
+extern "C" {
+extern u8 TownMapUiCoreVTable[] asm("__vt_13TownMapUiCore");
+extern u8 TownMapUiSceneVTable[] asm("__vt_14TownMapUiScene");
+
+void ReadTownMapFarmerLocation(ActorLocation *, Farmer const *) asm("GetLocation__C6Farmer");
+void ReadTownMapActorLocation(ActorLocation *, Actor const *) asm("GetLocation__C5Actor");
+void ReadTownMapBasketLocation(Location *, ShippingBasketContents const *)
+    asm("GetLocation__C22ShippingBasketContents");
+void ReadTownMapArchiveGroup(IndexedResourceGroupResult *, IndexedResourceArchive const *, u32)
+    asm("GetGroupData__C22IndexedResourceArchiveUi");
+void ReadTownMapArchiveResult(IndexedResourceResult *, IndexedResourceArchive const *, u32)
+    asm("Resolve__C22IndexedResourceArchiveUi");
+// The original field access consumes these packed and legacy return ABIs.
+u8 ReadTownMapArticleId(HeldItem const *) asm("GetArticle__C8HeldItem");
+i32 ReadTownMapHeldItemKind(HeldItem const *) asm("GetKind__C8HeldItem");
+i32 FindTownMapShelfArticle(Shelf const *, u32) asm("GetFirstSlotWith__C5ShelfUi");
+void * CopyTownMapBytes(void *, void const *, u32) asm("memcpy");
+u32 TownMapTextLength(void const *) asm("strlen");
+}
+
+// Delay folding the legacy Thumb address dependencies until register allocation.
+// These adjustments are zero and do not change the address or counter value.
+#define TOWN_MAP_HALFWORD_DEPENDENCY(value) (((u32)(u16)(uptr)(value)) >> 16)
+#define TOWN_MAP_BYTE_DEPENDENCY(value) (((u32)(u8)(uptr)(value)) >> 8)
+
+static inline u8 * AppendTownMapText(u8 * text, char const * suffix)
+{
+    u8 * original = text;
+    u32 length = TownMapTextLength(text);
+    u8 * end = text + length;
+    u32 remaining = FixedStr<127>::MAX_LENGTH - length;
+    if (remaining != 0) {
+        u32 size = TownMapTextLength(suffix);
+        if (size > remaining)
+            size = remaining;
+        CopyTownMapBytes(end, suffix, size);
+        end[size] = 0;
+    }
+    return original;
+}
+
+static inline u8 * AppendTownMapFarmName(u8 * text, char const * name)
+{
+    u8 * original = text;
+    // Keep the source of the length calculation live separately from the copy.
+    char const * measure = name + TOWN_MAP_HALFWORD_DEPENDENCY(name);
+    u32 length = TownMapTextLength(text);
+    u8 * end = text + length;
+    u32 remaining = FixedStr<127>::MAX_LENGTH - length;
+    if (remaining != 0) {
+        u32 size = TownMapTextLength(measure);
+        if (size > remaining)
+            size = remaining;
+        CopyTownMapBytes(end, name, size);
+        end[size] = 0;
+    }
+    return original;
+}
+
+static inline u8 * AppendTownMapFarmName(u8 * text, GameStateSaveImage const * save)
+{
+    char const * name = save->farm.GetName();
+    return AppendTownMapFarmName(text, name);
+}
+
+static inline void SetTownMapShelfLocation(Location * location)
+{
+    u32 map = MAP_FARMHOUSE;
+    location->map = static_cast<MaryMapId>(map);
+    location->x = 0;
+    location->y = 0;
+}
+
+enum TownMapMarkerIndex {
+    TOWN_MAP_MARKER_PLAYER,
+    TOWN_MAP_MARKER_DOG,
+    TOWN_MAP_MARKER_BALL,
+    TOWN_MAP_MARKER_SHIPPING_BASKET,
+    TOWN_MAP_MARKER_COUNT,
+};
+
+struct TownMapConstructionState {
+    SceneTransition * continuation;
+    u8 window_tiles[sizeof(ObjTileCollection)] ALIGN(4);
+    u8 window_palette[sizeof(ObjPaletteCollection)] ALIGN(4);
+    // Keep the cursor result after the original container-policy temporary slots.
+    u8 container_policy_storage[3 * sizeof(uptr)];
+    union {
+        u8 cursor_group[sizeof(IndexedResourceGroupResult)];
+        u16 marker_ids[TOWN_MAP_MARKER_COUNT];
+    } cursor;
+    u8 marker_group[sizeof(IndexedResourceGroupResult)];
+    u8 returned_entries[sizeof(IndexedResourceResult)] ALIGN(4);
+    u8 resolved_entries[sizeof(IndexedResourceResult)] ALIGN(4);
+    u8 held_article_id;
+};
+
+// Location returns borrow the former cursor group's second range after loading.
+#define TOWN_MAP_CONSTRUCT_LOCATION(state, value) \
+    reinterpret_cast<ActorLocation *>(reinterpret_cast<u8 *>(&(state).cursor) \
+        + offsetof(IndexedResourceGroupResult, tiles) + (value))
+
+// The native constructor receives the incoming owner slot and a word-sized flag.
+extern "C" TownMapUiScene * ConstructTownMapScene(TownMapUiScene * scene,
+    GameStateSaveImage * image, SceneTransitionOwner * input, i32 can_teleport)
+    asm("__14TownMapUiSceneP18GameStateSaveImageG20SceneTransitionOwnerb");
+
+extern "C" TownMapUiScene * ConstructTownMapScene(TownMapUiScene * scene,
+    GameStateSaveImage * image, SceneTransitionOwner * input, i32 can_teleport)
+{
+    TownMapConstructionState state;
+    TownMapUiCore * core;
+
+    *reinterpret_cast<void **>(scene) = TownMapUiSceneVTable;
+    TownMapUiCore * allocated = static_cast<TownMapUiCore *>(::operator new(sizeof(TownMapUiCore)));
+    state.continuation = input->release();
+
+    ObjTileCollection * tile_slot = reinterpret_cast<ObjTileCollection *>(state.window_tiles);
+    core = allocated;
+    ConstructHardwareContext(core);
+    InstallHardwareContextNativeVTable(core, TownMapUiCoreVTable);
+    core->save = image;
+
+    SceneTransition * continuation = state.continuation;
+    state.continuation = nullptr;
+    new (&core->continuation, TownMapStackPlacement()) SceneTransitionOwner(continuation);
+    core->allow_teleport = can_teleport;
+    core->show_alternate_text = false;
+
+    new (tile_slot, TownMapStackPlacement()) ObjTileCollection();
+    {
+        // Form the first palette address in the original call argument register.
+        u32 offset = TOWN_MAP_HALFWORD_DEPENDENCY(tile_slot) + offsetof(TownMapConstructionState, window_palette);
+        new (reinterpret_cast<u8 *>(&state) + offset, TownMapStackPlacement()) ObjPaletteCollection();
+    }
+    u8 * palette_slot = state.window_palette;
+    ConstructUiStateOwner(&core->ui, 0, 31, 15, 0,
+        *tile_slot,
+        *reinterpret_cast<ObjPaletteCollection *>(palette_slot));
+    reinterpret_cast<ObjPaletteCollection *>(palette_slot)->~ObjPaletteCollection();
+    tile_slot->~ObjTileCollection();
+
+    new (&core->clock, TownMapStackPlacement()) MapClockStatusHudContent();
+    new (&core->renderer, TownMapStackPlacement()) ResourceSpriteRenderer();
+    IndexedResourceArchive * cursor_archive = &core->cursor_archive;
+    ConstructIndexedResourceArchive(cursor_archive, gUiHandCursorArchive);
+    ReadTownMapArchiveGroup(&core->cursor_group, cursor_archive, 0);
+    // The legacy Thumb compiler lays out the provider, entry and rate in order.
+    ConstructIndexedResourceHandle(&core->cursor,
+        reinterpret_cast<IndexedResourceArchive *>(reinterpret_cast<u8 *>(cursor_archive)
+            + TOWN_MAP_BYTE_DEPENDENCY(core)),
+        TOWN_MAP_HALFWORD_DEPENDENCY(cursor_archive), TOWN_MAP_BYTE_DEPENDENCY(cursor_archive) + 256);
+
+    core->cursor_x = 0;
+    core->cursor_y = 0;
+    core->current_hotspot = TOWN_MAP_HOTSPOT_COUNT;
+    u8 * description_begin = reinterpret_cast<u8 *>(&core->farm_description[0]);
+    *description_begin = 0;
+    u8 * label_begin = reinterpret_cast<u8 *>(&core->farm_label[0]);
+    *label_begin = 0;
+    core->description_text = nullptr;
+    IndexedResourceArchive * archive = &core->marker_archive;
+    ConstructIndexedResourceArchive(archive, gFarmStatusMapIndexedResourceArchive);
+    {
+        TownMapMarkers * markers = &core->markers;
+        markers->first = nullptr;
+        markers->last = nullptr;
+        TownMapMarkers::Allocation * allocation = &markers->allocation;
+        allocation->end = nullptr;
+    }
+
+    // Keep the sentinel reloads around member initialization.
+    TownMapMarkerCounts volatile * tree = &core->marker_counts;
+    tree->header = nullptr;
+    void * node = malloc(sizeof(TownMapMarkerNode));
+    if (node == nullptr)
+        node = RetryMemoryAllocation(sizeof(TownMapMarkerNode));
+    tree->header = static_cast<RedBlackTreeNode *>(node);
+    tree->node_count = 0;
+    tree->unk_0C = 0;
+    static_cast<RedBlackTreeNode *>(node)->black = false;
+    static_cast<RedBlackTreeNode *>(node)->parent = nullptr;
+    node = tree->header;
+    static_cast<RedBlackTreeNode *>(node)->left = static_cast<RedBlackTreeNode *>(node);
+    node = tree->header;
+    static_cast<RedBlackTreeNode *>(node)->right = static_cast<RedBlackTreeNode *>(node);
+
+    u32 cursor = 0;
+    u32 cursor_count = cursor_archive->group_descriptor_count;
+    u16 * marker_ids;
+    u8 * label;
+    IndexedResourceResult * returned;
+    u8 * description;
+    volatile IndexedResourceResult * snapshot;
+    volatile IndexedResourceResult * entries;
+    IndexedResourceArchive * marker_archive;
+    description = reinterpret_cast<u8 *>(&core->farm_description[0]);
+    label = reinterpret_cast<u8 *>(&core->farm_label[0]);
+    marker_archive = &core->marker_archive;
+    marker_ids = state.cursor.marker_ids;
+    returned = reinterpret_cast<IndexedResourceResult *>(state.returned_entries);
+    snapshot = reinterpret_cast<volatile IndexedResourceResult *>(state.resolved_entries);
+
+    // Re-form each address from its stack slot for the original Thumb calls.
+    while (cursor < cursor_count) {
+        u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(cursor) + offsetof(TownMapConstructionState, cursor);
+        ReadTownMapArchiveGroup(reinterpret_cast<IndexedResourceGroupResult *>(
+            reinterpret_cast<u8 *>(&state) + output), &core->cursor_archive, cursor);
+        u32 group = TOWN_MAP_BYTE_DEPENDENCY(cursor) + offsetof(TownMapConstructionState, cursor);
+        LoadResourceSprite(reinterpret_cast<ResourceSpriteRenderer *>(reinterpret_cast<u8 *>(&core->renderer)
+            + TOWN_MAP_HALFWORD_DEPENDENCY(group)), reinterpret_cast<IndexedResourceGroupResult *>(
+            reinterpret_cast<u8 *>(&state) + group));
+        ++cursor;
+    }
+    {
+        u16 const * ids = gTownMapResourceIds + TOWN_MAP_BYTE_DEPENDENCY(cursor_count);
+        u32 offset = TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count) + offsetof(TownMapConstructionState, cursor);
+        CopyTownMapBytes(reinterpret_cast<u8 *>(&state) + offset, ids, sizeof(state.cursor.marker_ids));
+    }
+
+    u32 marker = 0;
+    entries = snapshot;
+    do {
+        ReadTownMapArchiveResult(returned, marker_archive, ({
+            u32 offset = marker * sizeof(*marker_ids);
+            *reinterpret_cast<u16 const *>(reinterpret_cast<u8 const *>(marker_ids) + offset);
+        }));
+        new (state.resolved_entries, TownMapStackPlacement()) IndexedResourceResult(
+            reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
+        u32 entry = 0;
+        u32 count;
+        {
+            IndexedResourceEntry * data =
+                reinterpret_cast<volatile IndexedResourceResult &>(state.resolved_entries).entries;
+            u32 present = 0;
+            if (data != nullptr)
+                present = const_cast<IndexedResourceResult *>(snapshot)->entry_count;
+            count = present;
+        }
+        // Retain the bounds value across the outer counter increment.
+        marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
+        while (entry < count) {
+            u16 group_id = ({
+                // The Thumb group lookup forms this byte offset in r0.
+                register u32 offset asm("r0") = entry * sizeof(IndexedResourceEntry);
+                reinterpret_cast<IndexedResourceEntry *>(reinterpret_cast<u8 *>(entries->entries)
+                    + offset)->group_index;
+            });
+            u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry) + offsetof(TownMapConstructionState, marker_group);
+            ReadTownMapArchiveGroup(reinterpret_cast<IndexedResourceGroupResult *>(
+                reinterpret_cast<u8 *>(&state) + output), marker_archive, group_id);
+            u32 group = TOWN_MAP_BYTE_DEPENDENCY(entry) + offsetof(TownMapConstructionState, marker_group);
+            LoadResourceSprite(reinterpret_cast<ResourceSpriteRenderer *>(reinterpret_cast<u8 *>(&core->renderer)
+                + TOWN_MAP_HALFWORD_DEPENDENCY(group)), reinterpret_cast<IndexedResourceGroupResult *>(
+                reinterpret_cast<u8 *>(&state) + group));
+            ++entry;
+        }
+    } while (marker <= ARRAY_COUNT(state.cursor.marker_ids) - 1);
+
+    AppendTownMapText(AppendTownMapText(AppendTownMapFarmName(description, core->save),
+        gText_TownMap_PlayerFarmNameSuffix), gText_TownMap_PlayerFarmDescription);
+    AppendTownMapText(AppendTownMapFarmName(label, core->save), gText_TownMap_PlayerFarmLabel);
+
+    // Keep the save pointer in the original register across the actor and basket calls.
+    register GameStateSaveImage * save asm("r4") = core->save;
+    Farmer * farmer = &save->farmer;
+    // Retain the producer-specific address lifetimes of the shared location slot.
+    ReadTownMapFarmerLocation(TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_HALFWORD_DEPENDENCY(farmer)), farmer);
+    AddTownMapMarker(reinterpret_cast<TownMapUiCore *>(reinterpret_cast<u8 *>(core)
+        + TOWN_MAP_HALFWORD_DEPENDENCY(farmer + 1)),
+        TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_BYTE_DEPENDENCY(farmer)), TOWN_MAP_MARKER_PLAYER);
+
+    GameStateSaveImage * dog_save = core->save;
+    // Load the byte containing frisbee_tournament_player_dog_entry_selected.
+    enum { FrisbeeContestantFlagsOffset = 0x50, DogSelectedBit = 4 };
+    u8 contestant = reinterpret_cast<u8 const *>(&dog_save->event_state)[FrisbeeContestantFlagsOffset];
+    if (static_cast<i32>(static_cast<u32>(contestant) << (31 - DogSelectedBit)) >= 0) {
+        {
+            Dog const * dog = &dog_save->dog;
+            ReadTownMapActorLocation(TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_HALFWORD_DEPENDENCY(dog)), dog);
+        }
+        AddTownMapMarker(reinterpret_cast<TownMapUiCore *>(reinterpret_cast<u8 *>(core)
+            + TOWN_MAP_HALFWORD_DEPENDENCY(save + 1)),
+            TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_BYTE_DEPENDENCY(save)), TOWN_MAP_MARKER_DOG);
+    }
+
+    if (static_cast<u8>(farmer->HasShippingBasket())) {
+        HeldItem const * held = &save->farmer.held_item;
+        if (static_cast<u8>(IsHeldItemEmpty(held))
+            || ReadTownMapHeldItemKind(held) != HeldItem::KIND_BASKET) {
+            {
+                ShippingBasketContents const * basket = &core->save->shipping_basket;
+                ReadTownMapBasketLocation(TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_HALFWORD_DEPENDENCY(basket)), basket);
+            }
+            AddTownMapMarker(reinterpret_cast<TownMapUiCore *>(reinterpret_cast<u8 *>(core)
+                + TOWN_MAP_HALFWORD_DEPENDENCY(held + 1)),
+                TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_BYTE_DEPENDENCY(held)), TOWN_MAP_MARKER_SHIPPING_BASKET);
+        }
+    }
+
+    if (static_cast<u8>(farmer->HasDogBall())) {
+        HeldItem const * held = &farmer->held_item;
+        if ((static_cast<u8>(IsHeldItemEmpty(held))
+            || ReadTownMapHeldItemKind(held) != HeldItem::KIND_ARTICLE
+            || (state.held_article_id = ReadTownMapArticleId(held),
+                reinterpret_cast<Article *>(&state.held_article_id)->GetId() != ITEM_ARTICLE_BALL))
+            && static_cast<i32>(farmer->rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL)) < 0) {
+            FarmHouse const & house = core->save->farm.farm_house;
+            Shelf const * shelf = house.GetShelf();
+            if (shelf == nullptr || FindTownMapShelfArticle(shelf, ITEM_ARTICLE_BALL) < 0) {
+                AddTownMapMarker(core, &core->save->ball_location, TOWN_MAP_MARKER_BALL);
+            } else {
+                Location * location = TOWN_MAP_CONSTRUCT_LOCATION(state, TOWN_MAP_HALFWORD_DEPENDENCY(core));
+                SetTownMapShelfLocation(location);
+                AddTownMapMarker(core, location, TOWN_MAP_MARKER_BALL);
+            }
+        }
+    }
+
+    delete state.continuation;
+    scene->core = core;
+    delete input->get();
+    return scene;
+}
+
+#undef TOWN_MAP_CONSTRUCT_LOCATION
+#undef TOWN_MAP_HALFWORD_DEPENDENCY
+#undef TOWN_MAP_BYTE_DEPENDENCY
 
 TownMapUiScene::~TownMapUiScene()
 {
@@ -1234,8 +1022,7 @@ extern "C" SceneTransitionOwner * RunTownMapScene(SceneTransitionOwner * result,
 
 #undef STORE_TOWN_MAP_DISPLAY
 
-// TownMapUiScene copies these four IDs then resolves each from the Town Map
-// indexed resource archive before its UI is created.
+// Preload the resource groups used by the four town map markers.
 u16 const gTownMapResourceIds[] = {
         0x0000,
         0x0001,
