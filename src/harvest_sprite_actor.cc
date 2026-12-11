@@ -69,704 +69,407 @@ extern "C" u16 const gHarvestSpriteEffectAnimations[] = {
 
 
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .global SelectHarvestSpriteAnimalWorkTarget\n"
-    "    .thumb_func\n"
-    "SelectHarvestSpriteAnimalWorkTarget:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #72\t@ 0x48\n"
-    "    str\tr0, [sp, #40]\t@ 0x28\n"
-    "    str\tr1, [sp, #44]\t@ 0x2c\n"
-    "    mov\tsl, r2\n"
-    "    str\tr3, [sp, #48]\t@ 0x30\n"
-    "    mov\tr2, sp\n"
-    "    ldrb\tr1, [r2, #0]\n"
-    "    movs\tr4, #16\n"
-    "    negs\tr4, r4\n"
-    "    adds\tr0, r4, #0\n"
-    "    ands\tr0, r1\n"
-    "    strb\tr0, [r2, #0]\n"
-    "    movs\tr0, #0\n"
-    "    str\tr0, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr1, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr1, #37\t@ 0x25\n"
-    "    beq .Ljp_08032976\n"
-    "    b .Ljp_08032BB0\n"
-    ".Ljp_08032976:\n"
-    "    ldr\tr2, [sp, #44]\t@ 0x2c\n"
-    "    ldr r3, .Ljp_080329C4\n"
-    "    adds\tr7, r2, r3\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl GetStoredBushelCount__C4Barn\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032988\n"
-    "    b .Ljp_08032BB0\n"
-    ".Ljp_08032988:\n"
-    "    movs\tr6, #0\n"
-    "    str\tr6, [sp, #56]\t@ 0x38\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl GetPregnancyStallCapacity__C4Barn\n"
-    "    mov\tr9, r0\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr0, r9\n"
-    "    bcs .Ljp_08032A3A\n"
-    "    add\tr1, sp, #20\n"
-    "    mov\tr8, r1\n"
-    ".Ljp_0803299E:\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl GetPregnancyStallLinkedStall__C4BarnUi\n"
-    "    mvns\tr0, r0\n"
-    "    lsrs\tr4, r0, #31\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl HasBushelForPregnancyStall__C4BarnUi\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080329C8\n"
-    "    cmp\tr4, #0\n"
-    "    bne .Ljp_08032A34\n"
-    "    ldr\tr2, [sp, #56]\t@ 0x38\n"
-    "    adds\tr2, #1\n"
-    "    str\tr2, [sp, #56]\t@ 0x38\n"
-    "    b .Ljp_08032A34\n"
-    ".Ljp_080329C4:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_080329C8:\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_08032A34\n"
-    "    add\tr0, sp, #16\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr2, r6, #0\n"
-    "    bl method_0800D0C0__C4BarnUi\n"
-    "    ldr\tr0, [sp, #16]\n"
-    "    str\tr0, [sp, #20]\n"
-    "    mov\tr3, r8\n"
-    "    movs\tr0, #0\n"
-    "    ldrsh\tr1, [r3, r0]\n"
-    "    ldr\tr2, [sp, #104]\t@ 0x68\n"
-    "    subs\tr1, r1, r2\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r3, r2]\n"
-    "    ldr\tr3, [sp, #108]\t@ 0x6c\n"
-    "    subs\tr0, r0, r3\n"
-    "    adds\tr2, r1, #0\n"
-    "    muls\tr2, r1\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr3, r0, #0\n"
-    "    muls\tr3, r0\n"
-    "    adds\tr0, r3, #0\n"
-    "    adds\tr5, r1, r0\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032A0A\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr5, r0\n"
-    "    bcs .Ljp_08032A34\n"
-    ".Ljp_08032A0A:\n"
-    "    add\tr4, sp, #8\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    movs\tr0, #16\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #5\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    strb\tr6, [r4, #1]\n"
-    "    ldr\tr0, [sp, #112]\t@ 0x70\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032A34\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    str\tr5, [sp, #52]\t@ 0x34\n"
-    ".Ljp_08032A34:\n"
-    "    adds\tr6, #1\n"
-    "    cmp\tr6, r9\n"
-    "    bcc .Ljp_0803299E\n"
-    ".Ljp_08032A3A:\n"
-    "    movs\tr6, #0\n"
-    "    mov\tr9, r6\n"
-    "    ldr\tr1, [sp, #44]\t@ 0x2c\n"
-    "    ldr r2, .Ljp_08032AC4\n"
-    "    adds\tr0, r1, r2\n"
-    "    bl GetCapacity__C4Barn\n"
-    "    adds\tr6, r0, #0\n"
-    "    movs\tr5, #0\n"
-    "    cmp\tr9, r6\n"
-    "    bcs .Ljp_08032A9A\n"
-    ".Ljp_08032A50:\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl GetBarnAnimal__C4BarnUi\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_08032A94\n"
-    "    mov\tr3, sl\n"
-    "    ldr\tr0, [r3, #0]\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr1, #54\t@ 0x36\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    mov\tr0, sl\n"
-    "    bl _call_via_r2\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032A94\n"
-    "    ldrh\tr0, [r0, #4]\n"
-    "    cmp\tr0, #37\t@ 0x25\n"
-    "    bne .Ljp_08032A94\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl HasBeenFed__C9Livestock\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032A94\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl IsPregnant__C10BarnAnimal\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032A94\n"
-    "    movs\tr0, #1\n"
-    "    add\tr9, r0\n"
-    ".Ljp_08032A94:\n"
-    "    adds\tr5, #1\n"
-    "    cmp\tr5, r6\n"
-    "    bcc .Ljp_08032A50\n"
-    ".Ljp_08032A9A:\n"
-    "    mov\tr1, r9\n"
-    "    cmp\tr1, #0\n"
-    "    bne .Ljp_08032AA2\n"
-    "    b .Ljp_08032BB0\n"
-    ".Ljp_08032AA2:\n"
-    "    str\tr6, [sp, #60]\t@ 0x3c\n"
-    "    movs\tr2, #0\n"
-    "    mov\tr8, r2\n"
-    "    movs\tr4, #0\n"
-    "    cmp\tr8, r6\n"
-    "    bcs .Ljp_08032AE2\n"
-    ".Ljp_08032AAE:\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasBushelForStall__C4BarnUi\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032AC8\n"
-    "    ldr\tr3, [sp, #56]\t@ 0x38\n"
-    "    adds\tr3, #1\n"
-    "    str\tr3, [sp, #56]\t@ 0x38\n"
-    "    b .Ljp_08032ADA\n"
-    ".Ljp_08032AC4:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_08032AC8:\n"
-    "    cmp\tr4, #15\n"
-    "    bhi .Ljp_08032ADA\n"
-    "    movs\tr1, #31\n"
-    "    ands\tr1, r4\n"
-    "    movs\tr0, #1\n"
-    "    lsls\tr0, r1\n"
-    "    mov\tr6, r8\n"
-    "    orrs\tr6, r0\n"
-    "    mov\tr8, r6\n"
-    ".Ljp_08032ADA:\n"
-    "    adds\tr4, #1\n"
-    "    ldr\tr0, [sp, #60]\t@ 0x3c\n"
-    "    cmp\tr4, r0\n"
-    "    bcc .Ljp_08032AAE\n"
-    ".Ljp_08032AE2:\n"
-    "    ldr\tr1, [sp, #56]\t@ 0x38\n"
-    "    cmp\tr9, r1\n"
-    "    bls .Ljp_08032BB0\n"
-    "    movs\tr3, #0\n"
-    "    movs\tr4, #31\n"
-    "    movs\tr5, #1\n"
-    "    ldr\tr2, [sp, #112]\t@ 0x70\n"
-    ".Ljp_08032AF0:\n"
-    "    ldrb\tr0, [r2, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #4\n"
-    "    bne .Ljp_08032B12\n"
-    "    ldr\tr6, [sp, #56]\t@ 0x38\n"
-    "    adds\tr6, #1\n"
-    "    str\tr6, [sp, #56]\t@ 0x38\n"
-    "    ldrb\tr1, [r2, #1]\n"
-    "    cmp\tr1, #15\n"
-    "    bhi .Ljp_08032B12\n"
-    "    ands\tr1, r4\n"
-    "    adds\tr0, r5, #0\n"
-    "    lsls\tr0, r1\n"
-    "    mov\tr1, r8\n"
-    "    bics\tr1, r0\n"
-    "    mov\tr8, r1\n"
-    ".Ljp_08032B12:\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr3, #1\n"
-    "    cmp\tr3, #6\n"
-    "    bls .Ljp_08032AF0\n"
-    "    ldr\tr2, [sp, #56]\t@ 0x38\n"
-    "    cmp\tr9, r2\n"
-    "    bls .Ljp_08032BB0\n"
-    "    movs\tr4, #0\n"
-    "    ldr\tr3, [sp, #60]\t@ 0x3c\n"
-    "    cmp\tr4, r3\n"
-    "    bcs .Ljp_08032BB0\n"
-    "    mov\tr6, sp\n"
-    "    adds\tr6, #28\n"
-    "    str\tr6, [sp, #68]\t@ 0x44\n"
-    "    add\tr5, sp, #8\n"
-    "    movs\tr0, #16\n"
-    "    negs\tr0, r0\n"
-    "    mov\tr9, r0\n"
-    ".Ljp_08032B36:\n"
-    "    movs\tr0, #0\n"
-    "    cmp\tr4, #15\n"
-    "    bhi .Ljp_08032B4E\n"
-    "    movs\tr0, #31\n"
-    "    ands\tr0, r4\n"
-    "    movs\tr1, #1\n"
-    "    lsls\tr1, r0\n"
-    "    mov\tr2, r8\n"
-    "    ands\tr1, r2\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    lsrs\tr0, r0, #31\n"
-    ".Ljp_08032B4E:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032BA8\n"
-    "    add\tr0, sp, #24\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr2, r4, #0\n"
-    "    bl method_0800D074__C4BarnUi\n"
-    "    ldr\tr0, [sp, #24]\n"
-    "    str\tr0, [sp, #28]\n"
-    "    ldr\tr3, [sp, #68]\t@ 0x44\n"
-    "    movs\tr6, #0\n"
-    "    ldrsh\tr1, [r3, r6]\n"
-    "    ldr\tr0, [sp, #104]\t@ 0x68\n"
-    "    subs\tr1, r1, r0\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r3, r2]\n"
-    "    ldr\tr3, [sp, #108]\t@ 0x6c\n"
-    "    subs\tr0, r0, r3\n"
-    "    adds\tr6, r1, #0\n"
-    "    muls\tr6, r1\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr2, r0, #0\n"
-    "    muls\tr2, r0\n"
-    "    adds\tr0, r2, #0\n"
-    "    adds\tr2, r1, r0\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032B90\n"
-    "    ldr\tr3, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr2, r3\n"
-    "    bcs .Ljp_08032BA8\n"
-    ".Ljp_08032B90:\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    mov\tr0, r9\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #4\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    strb\tr4, [r5, #1]\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr0, r5, #0\n"
-    "    ldmia\tr0!, {r3, r6}\n"
-    "    stmia\tr1!, {r3, r6}\n"
-    "    str\tr2, [sp, #52]\t@ 0x34\n"
-    ".Ljp_08032BA8:\n"
-    "    adds\tr4, #1\n"
-    "    ldr\tr6, [sp, #60]\t@ 0x3c\n"
-    "    cmp\tr4, r6\n"
-    "    bcc .Ljp_08032B36\n"
-    ".Ljp_08032BB0:\n"
-    "    ldr\tr0, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr0, #17\n"
-    "    beq .Ljp_08032BB8\n"
-    "    b .Ljp_08032D20\n"
-    ".Ljp_08032BB8:\n"
-    "    ldr\tr1, [sp, #44]\t@ 0x2c\n"
-    "    movs\tr2, #255\t@ 0xff\n"
-    "    lsls\tr2, r2, #2\n"
-    "    adds\tr7, r1, r2\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl GetStoredBushelCount__C4Coop\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032BCC\n"
-    "    b .Ljp_08032D20\n"
-    ".Ljp_08032BCC:\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl GetCapacity__C4Coop\n"
-    "    adds\tr6, r0, #0\n"
-    "    movs\tr3, #0\n"
-    "    mov\tr9, r3\n"
-    "    movs\tr5, #0\n"
-    "    cmp\tr9, r6\n"
-    "    bcs .Ljp_08032C1C\n"
-    ".Ljp_08032BDE:\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl GetChicken__C4CoopUi\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_08032C16\n"
-    "    mov\tr1, sl\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    adds\tr1, r5, #0\n"
-    "    adds\tr1, #46\t@ 0x2e\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    mov\tr0, sl\n"
-    "    bl _call_via_r2\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032C16\n"
-    "    ldrh\tr0, [r0, #4]\n"
-    "    cmp\tr0, #17\n"
-    "    bne .Ljp_08032C16\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl HasBeenFed__C9Livestock\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032C16\n"
-    "    movs\tr2, #1\n"
-    "    add\tr9, r2\n"
-    ".Ljp_08032C16:\n"
-    "    adds\tr5, #1\n"
-    "    cmp\tr5, r6\n"
-    "    bcc .Ljp_08032BDE\n"
-    ".Ljp_08032C1C:\n"
-    "    mov\tr3, r9\n"
-    "    cmp\tr3, #0\n"
-    "    beq .Ljp_08032D20\n"
-    "    str\tr6, [sp, #64]\t@ 0x40\n"
-    "    movs\tr5, #0\n"
-    "    mov\tr8, r5\n"
-    "    movs\tr4, #0\n"
-    "    cmp\tr8, r6\n"
-    "    bcs .Ljp_08032C5A\n"
-    ".Ljp_08032C2E:\n"
-    "    adds\tr0, r7, #0\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasBushelForEnt__C4CoopUi\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032C40\n"
-    "    adds\tr5, #1\n"
-    "    b .Ljp_08032C52\n"
-    ".Ljp_08032C40:\n"
-    "    cmp\tr4, #7\n"
-    "    bhi .Ljp_08032C52\n"
-    "    movs\tr1, #31\n"
-    "    ands\tr1, r4\n"
-    "    movs\tr0, #1\n"
-    "    lsls\tr0, r1\n"
-    "    mov\tr6, r8\n"
-    "    orrs\tr6, r0\n"
-    "    mov\tr8, r6\n"
-    ".Ljp_08032C52:\n"
-    "    adds\tr4, #1\n"
-    "    ldr\tr0, [sp, #64]\t@ 0x40\n"
-    "    cmp\tr4, r0\n"
-    "    bcc .Ljp_08032C2E\n"
-    ".Ljp_08032C5A:\n"
-    "    cmp\tr9, r5\n"
-    "    bls .Ljp_08032D20\n"
-    "    movs\tr3, #0\n"
-    "    movs\tr4, #31\n"
-    "    movs\tr6, #1\n"
-    "    ldr\tr2, [sp, #112]\t@ 0x70\n"
-    ".Ljp_08032C66:\n"
-    "    ldrb\tr0, [r2, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #3\n"
-    "    bne .Ljp_08032C84\n"
-    "    adds\tr5, #1\n"
-    "    ldrb\tr1, [r2, #1]\n"
-    "    cmp\tr1, #7\n"
-    "    bhi .Ljp_08032C84\n"
-    "    ands\tr1, r4\n"
-    "    adds\tr0, r6, #0\n"
-    "    lsls\tr0, r1\n"
-    "    mov\tr1, r8\n"
-    "    bics\tr1, r0\n"
-    "    mov\tr8, r1\n"
-    ".Ljp_08032C84:\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr3, #1\n"
-    "    cmp\tr3, #6\n"
-    "    bls .Ljp_08032C66\n"
-    "    cmp\tr9, r5\n"
-    "    bls .Ljp_08032D20\n"
-    "    movs\tr4, #0\n"
-    "    ldr\tr2, [sp, #64]\t@ 0x40\n"
-    "    cmp\tr4, r2\n"
-    "    bcs .Ljp_08032D20\n"
-    "    mov\tr3, sp\n"
-    "    adds\tr3, #36\t@ 0x24\n"
-    "    str\tr3, [sp, #68]\t@ 0x44\n"
-    "    add\tr5, sp, #8\n"
-    "    movs\tr6, #16\n"
-    "    negs\tr6, r6\n"
-    "    mov\tr9, r6\n"
-    ".Ljp_08032CA6:\n"
-    "    movs\tr0, #0\n"
-    "    cmp\tr4, #7\n"
-    "    bhi .Ljp_08032CBE\n"
-    "    movs\tr0, #31\n"
-    "    ands\tr0, r4\n"
-    "    movs\tr1, #1\n"
-    "    lsls\tr1, r0\n"
-    "    mov\tr0, r8\n"
-    "    ands\tr1, r0\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    lsrs\tr0, r0, #31\n"
-    ".Ljp_08032CBE:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032D18\n"
-    "    add\tr0, sp, #32\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr2, r4, #0\n"
-    "    bl method_0800C6F0__C4CoopUi\n"
-    "    ldr\tr0, [sp, #32]\n"
-    "    str\tr0, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr2, [sp, #68]\t@ 0x44\n"
-    "    movs\tr3, #0\n"
-    "    ldrsh\tr1, [r2, r3]\n"
-    "    ldr\tr6, [sp, #104]\t@ 0x68\n"
-    "    subs\tr1, r1, r6\n"
-    "    movs\tr3, #2\n"
-    "    ldrsh\tr0, [r2, r3]\n"
-    "    ldr\tr6, [sp, #108]\t@ 0x6c\n"
-    "    subs\tr0, r0, r6\n"
-    "    adds\tr2, r1, #0\n"
-    "    muls\tr2, r1\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr3, r0, #0\n"
-    "    muls\tr3, r0\n"
-    "    adds\tr0, r3, #0\n"
-    "    adds\tr2, r1, r0\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032D00\n"
-    "    ldr\tr6, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr2, r6\n"
-    "    bcs .Ljp_08032D18\n"
-    ".Ljp_08032D00:\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    mov\tr0, r9\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #3\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    strb\tr4, [r5, #1]\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr0, r5, #0\n"
-    "    ldmia\tr0!, {r3, r6}\n"
-    "    stmia\tr1!, {r3, r6}\n"
-    "    str\tr2, [sp, #52]\t@ 0x34\n"
-    ".Ljp_08032D18:\n"
-    "    adds\tr4, #1\n"
-    "    ldr\tr0, [sp, #64]\t@ 0x40\n"
-    "    cmp\tr4, r0\n"
-    "    bcc .Ljp_08032CA6\n"
-    ".Ljp_08032D20:\n"
-    "    movs\tr6, #54\t@ 0x36\n"
-    "    movs\tr7, #16\n"
-    "    negs\tr7, r7\n"
-    ".Ljp_08032D26:\n"
-    "    mov\tr1, sl\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    mov\tr0, sl\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_08032DCE\n"
-    "    ldrh\tr0, [r4, #4]\n"
-    "    ldr\tr2, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr0, r2\n"
-    "    bne .Ljp_08032DCE\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #80]\t@ 0x50\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032D72\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #84]\t@ 0x54\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032D72\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #88]\t@ 0x58\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032DCE\n"
-    ".Ljp_08032D72:\n"
-    "    movs\tr3, #10\n"
-    "    ldrsh\tr1, [r4, r3]\n"
-    "    ldr\tr0, [sp, #104]\t@ 0x68\n"
-    "    subs\tr1, r1, r0\n"
-    "    movs\tr2, #14\n"
-    "    ldrsh\tr0, [r4, r2]\n"
-    "    ldr\tr3, [sp, #108]\t@ 0x6c\n"
-    "    subs\tr0, r0, r3\n"
-    "    adds\tr2, r1, #0\n"
-    "    muls\tr2, r1\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr3, r0, #0\n"
-    "    muls\tr3, r0\n"
-    "    adds\tr0, r3, #0\n"
-    "    adds\tr1, r1, r0\n"
-    "    adds\tr5, r1, #0\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032DA2\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr1, r0\n"
-    "    bcs .Ljp_08032DCE\n"
-    ".Ljp_08032DA2:\n"
-    "    add\tr4, sp, #8\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    adds\tr0, r7, #0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #6\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    adds\tr0, r6, #0\n"
-    "    subs\tr0, #54\t@ 0x36\n"
-    "    strb\tr0, [r4, #1]\n"
-    "    ldr\tr0, [sp, #112]\t@ 0x70\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032DCE\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    str\tr5, [sp, #52]\t@ 0x34\n"
-    ".Ljp_08032DCE:\n"
-    "    adds\tr6, #1\n"
-    "    cmp\tr6, #69\t@ 0x45\n"
-    "    bls .Ljp_08032D26\n"
-    "    movs\tr4, #46\t@ 0x2e\n"
-    ".Ljp_08032DD6:\n"
-    "    mov\tr6, sl\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    mov\tr0, sl\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, #1\n"
-    "    cmp\tr4, #53\t@ 0x35\n"
-    "    bls .Ljp_08032DD6\n"
-    "    movs\tr5, #76\t@ 0x4c\n"
-    "    movs\tr7, #16\n"
-    "    negs\tr7, r7\n"
-    ".Ljp_08032DF0:\n"
-    "    mov\tr1, sl\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    ldr\tr2, [r0, #68]\t@ 0x44\n"
-    "    mov\tr0, sl\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr2, r0, #0\n"
-    "    cmp\tr2, #0\n"
-    "    beq .Ljp_08032E68\n"
-    "    ldrh\tr0, [r2, #4]\n"
-    "    ldr\tr3, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr0, r3\n"
-    "    bne .Ljp_08032E68\n"
-    "    movs\tr6, #10\n"
-    "    ldrsh\tr1, [r2, r6]\n"
-    "    ldr\tr0, [sp, #104]\t@ 0x68\n"
-    "    subs\tr1, r1, r0\n"
-    "    movs\tr3, #14\n"
-    "    ldrsh\tr0, [r2, r3]\n"
-    "    ldr\tr6, [sp, #108]\t@ 0x6c\n"
-    "    subs\tr0, r0, r6\n"
-    "    adds\tr2, r1, #0\n"
-    "    muls\tr2, r1\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr3, r0, #0\n"
-    "    muls\tr3, r0\n"
-    "    adds\tr0, r3, #0\n"
-    "    adds\tr1, r1, r0\n"
-    "    adds\tr6, r1, #0\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08032E3C\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    cmp\tr1, r0\n"
-    "    bcs .Ljp_08032E68\n"
-    ".Ljp_08032E3C:\n"
-    "    add\tr4, sp, #8\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    adds\tr0, r7, #0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #8\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    adds\tr0, r5, #0\n"
-    "    subs\tr0, #76\t@ 0x4c\n"
-    "    strb\tr0, [r4, #1]\n"
-    "    ldr\tr0, [sp, #112]\t@ 0x70\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08032E68\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr0, r4, #0\n"
-    "    ldmia\tr0!, {r2, r3}\n"
-    "    stmia\tr1!, {r2, r3}\n"
-    "    str\tr6, [sp, #52]\t@ 0x34\n"
-    ".Ljp_08032E68:\n"
-    "    adds\tr5, #1\n"
-    "    cmp\tr5, #83\t@ 0x53\n"
-    "    bls .Ljp_08032DF0\n"
-    "    ldr\tr1, [sp, #40]\t@ 0x28\n"
-    "    mov\tr0, sp\n"
-    "    ldmia\tr0!, {r2, r6}\n"
-    "    stmia\tr1!, {r2, r6}\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    add\tsp, #72\t@ 0x48\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-);
+namespace
+{
+
+// The positional getters return a four-byte aggregate through a hidden pointer.
+extern "C" void ReadPregnancyFeederPosition(Vec2 volatile *, Barn const *,
+                                            u32) asm("method_0800D0C0__C4BarnUi");
+extern "C" void ReadBarnFeederPosition(Vec2 volatile *, Barn const *, u32) asm("method_0800D074__C4BarnUi");
+extern "C" void ReadCoopFeederPosition(Vec2 volatile *, Coop const *, u32) asm("method_0800C6F0__C4CoopUi");
+
+static inline void SetAnimalTargetKind(u8 * flags, HarvestSpriteWorkTargetKind kind, i32 keep_mask)
+{
+    // Keep the other bits in the first byte of the target record.
+    *flags = (*flags & keep_mask) | kind;
+}
+
+static inline void ReadFeederCoordinatePair(Vec2 volatile * destination, Vec2 const volatile * source)
+{
+    // Copy the pair as one aligned word.
+    *reinterpret_cast<volatile u32 *>(destination) = *reinterpret_cast<volatile u32 const *>(source);
+}
+
+} // namespace
+
+extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
+    Farm * farm, GameObject const * world, u32 map, i32 x, i32 y, HarvestSpriteWorkTarget const * reservations)
+{
+    HarvestSpriteWorkTarget result;
+    u8 candidate_storage[sizeof(HarvestSpriteWorkTarget)] ALIGN(4);
+    // The three hidden results are copied to separate coordinate pairs.
+    volatile Vec2 pregnancy_result ALIGN(4);
+    volatile Vec2 pregnancy_position ALIGN(4);
+    volatile Vec2 barn_result ALIGN(4);
+    volatile Vec2 barn_position ALIGN(4);
+    volatile Vec2 coop_result ALIGN(4);
+    volatile Vec2 coop_position ALIGN(4);
+    Vec2 const * feeder_position;
+    u8 * target_flags;
+    i32 feeder_kind_mask;
+    i32 empty_feeders;
+    u32 feeder_distance;
+    u32 feeder_index;
+    u32 hungry_count;
+    // Only one of these facilities is selected by the map.
+    void const * facility;
+
+    enum
+    {
+        BarnFeederCount = 16,
+        CoopFeederCount = 8,
+        ReservationCount = 7,
+    };
+
+    u32 nearest_distance = 0;
+    if (map == MAP_BARN)
+    {
+        facility = &farm->barn;
+        if (reinterpret_cast<Barn const *>(facility)->GetStoredBushelCount() != 0)
+        {
+            u32 occupied_barn_feeders = 0;
+            u32 pregnancy_index = 0;
+            u32 pregnancy_capacity = reinterpret_cast<Barn const *>(facility)->GetPregnancyStallCapacity();
+            if (nearest_distance < pregnancy_capacity)
+            {
+                Vec2 const * pregnancy_coordinates = const_cast<Vec2 *>(&pregnancy_position);
+                i32 pregnancy_kind_mask = ~0xF;
+                do
+                {
+                    u32 has_linked_animal =
+                        static_cast<u32>(
+                            ~reinterpret_cast<Barn const *>(facility)->GetPregnancyStallLinkedStall(
+                                pregnancy_index)) >>
+                        31;
+                    if (reinterpret_cast<Barn const *>(facility)->HasBushelForPregnancyStall(pregnancy_index))
+                    {
+                        if (has_linked_animal == 0)
+                        {
+                            ++occupied_barn_feeders;
+                        }
+                    }
+                    else if (has_linked_animal != 0)
+                    {
+                        ReadPregnancyFeederPosition(&pregnancy_result, reinterpret_cast<Barn const *>(facility),
+                                                    pregnancy_index);
+                        ReadFeederCoordinatePair(&pregnancy_position, &pregnancy_result);
+                        i32 pregnancy_dx = pregnancy_coordinates->x - x;
+                        i32 pregnancy_dy = pregnancy_coordinates->y - y;
+                        u32 pregnancy_distance = (pregnancy_dx * pregnancy_dx) + (pregnancy_dy * pregnancy_dy);
+                        if (result.kind == HARVEST_SPRITE_TARGET_NONE || pregnancy_distance < nearest_distance)
+                        {
+                            HarvestSpriteWorkTarget & candidate =
+                                *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
+                            SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH,
+                                                pregnancy_kind_mask);
+                            candidate.x_or_index = static_cast<u8>(pregnancy_index);
+                            if (!HasHarvestSpriteWorkTarget(reservations, candidate))
+                            {
+                                result = candidate;
+                                nearest_distance = pregnancy_distance;
+                            }
+                        }
+                    }
+                    ++pregnancy_index;
+                } while (pregnancy_index < pregnancy_capacity);
+            }
+            hungry_count = 0;
+            u32 barn_capacity = farm->barn.GetCapacity();
+            u32 animal_index = 0;
+            if (hungry_count < barn_capacity)
+            {
+                do
+                {
+                    BarnAnimal const * livestock =
+                        reinterpret_cast<Barn const *>(facility)->GetBarnAnimal(animal_index);
+                    if (livestock != nullptr)
+                    {
+                        AEntity const * barn_entity =
+                            world->GetEntity(animal_index + ENTITY_BARN_ANIMAL_SLOT_1);
+                        if (barn_entity != nullptr && barn_entity->GetMap() == MAP_BARN &&
+                            !livestock->HasBeenFed() && !livestock->IsPregnant())
+                        {
+                            ++hungry_count;
+                        }
+                    }
+                    ++animal_index;
+                } while (animal_index < barn_capacity);
+            }
+            if (hungry_count != 0)
+            {
+                u32 barn_slots = barn_capacity;
+                empty_feeders = 0;
+                u32 barn_slot = 0;
+                if (empty_feeders < barn_capacity)
+                {
+                    do
+                    {
+                        if (reinterpret_cast<Barn const *>(facility)->HasBushelForStall(barn_slot))
+                        {
+                            ++occupied_barn_feeders;
+                        }
+                        else if (barn_slot < BarnFeederCount)
+                        {
+                            empty_feeders |= 1 << (0x1F & barn_slot);
+                        }
+                        ++barn_slot;
+                    } while (barn_slot < barn_slots);
+                }
+                if (hungry_count > occupied_barn_feeders)
+                {
+                    u32 barn_reservation_index = 0;
+                    u32 shift_mask = 31;
+                    u32 single_bit = 1;
+                    // Keep the barn reservation mask operands in their native order.
+                    asm("" : "+l"(shift_mask), "+l"(single_bit));
+
+                    do
+                    {
+                        if (reservations[barn_reservation_index].kind == HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH)
+                        {
+                            ++occupied_barn_feeders;
+                            u8 barn_reserved_slot = reservations[barn_reservation_index].x_or_index;
+                            if (barn_reserved_slot < BarnFeederCount)
+                            {
+                                empty_feeders &= ~(single_bit << (barn_reserved_slot & shift_mask));
+                            }
+                        }
+
+                        ++barn_reservation_index;
+                    } while (barn_reservation_index < ReservationCount);
+                    if (hungry_count > occupied_barn_feeders)
+                    {
+                        feeder_index = 0;
+                        if (feeder_index < barn_slots)
+                        {
+                            feeder_position = const_cast<Vec2 *>(&barn_position);
+                            do
+                            {
+                                target_flags = candidate_storage;
+                                feeder_kind_mask = ~0xF;
+                                u32 barn_feeder_empty = 0;
+                                if (feeder_index < BarnFeederCount)
+                                {
+                                    i32 barn_feeder_bit = (1 << (0x1F & feeder_index)) & empty_feeders;
+                                    barn_feeder_empty =
+                                        static_cast<u32>((0 - barn_feeder_bit) | barn_feeder_bit) >> 31;
+                                }
+                                if (barn_feeder_empty != 0)
+                                {
+                                    ReadBarnFeederPosition(
+                                        &barn_result, reinterpret_cast<Barn const *>(facility), feeder_index);
+                                    ReadFeederCoordinatePair(&barn_position, &barn_result);
+                                    i32 barn_feeder_dx = feeder_position->x - x;
+                                    i32 barn_feeder_dy = feeder_position->y - y;
+                                    feeder_distance =
+                                        (barn_feeder_dx * barn_feeder_dx) + (barn_feeder_dy * barn_feeder_dy);
+                                    if (result.kind == HARVEST_SPRITE_TARGET_NONE ||
+                                        feeder_distance < nearest_distance)
+                                    {
+                                        HarvestSpriteWorkTarget & candidate =
+                                            *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
+                                        SetAnimalTargetKind(target_flags,
+                                                            HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH,
+                                                            feeder_kind_mask);
+                                        candidate.x_or_index = static_cast<u8>(feeder_index);
+                                        result = candidate;
+                                        nearest_distance = feeder_distance;
+                                    }
+                                }
+                                ++feeder_index;
+                            } while (feeder_index < barn_slots);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (map == MAP_CHICKEN_COOP)
+    {
+        facility = &farm->coop;
+        if (reinterpret_cast<Coop const *>(facility)->GetStoredBushelCount() != 0)
+        {
+            u32 coop_capacity = reinterpret_cast<Coop const *>(facility)->GetCapacity();
+            hungry_count = 0;
+            u32 chicken_index = 0;
+            if (hungry_count < coop_capacity)
+            {
+                do
+                {
+                    Chicken const * chicken =
+                        reinterpret_cast<Coop const *>(facility)->GetChicken(chicken_index);
+                    if (chicken != nullptr)
+                    {
+                        AEntity const * coop_entity =
+                            world->GetEntity(chicken_index + ENTITY_ANIMAL_CHICKEN_SLOT_1);
+                        if (coop_entity != nullptr && coop_entity->GetMap() == MAP_CHICKEN_COOP &&
+                            !chicken->HasBeenFed())
+                        {
+                            ++hungry_count;
+                        }
+                    }
+                    ++chicken_index;
+                } while (chicken_index < coop_capacity);
+            }
+            if (hungry_count != 0)
+            {
+                u32 coop_slots = coop_capacity;
+                u32 occupied_coop_feeders = 0;
+                empty_feeders = 0;
+                u32 coop_slot = 0;
+                if (empty_feeders < coop_capacity)
+                {
+                    do
+                    {
+                        if (reinterpret_cast<Coop const *>(facility)->HasBushelForEnt(coop_slot))
+                        {
+                            ++occupied_coop_feeders;
+                        }
+                        else if (coop_slot < CoopFeederCount)
+                        {
+                            empty_feeders |= 1 << (0x1F & coop_slot);
+                        }
+                        ++coop_slot;
+                    } while (coop_slot < coop_slots);
+                }
+                if (hungry_count > occupied_coop_feeders)
+                {
+                    u32 coop_reservation_index = 0;
+                    u32 shift_mask;
+                    u32 single_bit;
+                    // A single-pass scope keeps the shift operands in the native registers.
+                    do
+                    {
+                        shift_mask = 31;
+                        single_bit = 1;
+                    } while (0);
+
+                    do
+                    {
+                        if (reservations[coop_reservation_index].kind ==
+                            HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH)
+                        {
+                            ++occupied_coop_feeders;
+                            u8 coop_reserved_slot = reservations[coop_reservation_index].x_or_index;
+                            if (coop_reserved_slot < CoopFeederCount)
+                            {
+                                empty_feeders &= ~(single_bit << (coop_reserved_slot & shift_mask));
+                            }
+                        }
+
+                        ++coop_reservation_index;
+                    } while (coop_reservation_index < ReservationCount);
+                    if (hungry_count > occupied_coop_feeders)
+                    {
+                        feeder_index = 0;
+                        if (feeder_index < coop_slots)
+                        {
+                            feeder_position = const_cast<Vec2 *>(&coop_position);
+                            do
+                            {
+                                target_flags = candidate_storage;
+                                feeder_kind_mask = ~0xF;
+                                u32 coop_feeder_empty = 0;
+                                if (feeder_index < CoopFeederCount)
+                                {
+                                    i32 coop_feeder_bit = (1 << (0x1F & feeder_index)) & empty_feeders;
+                                    coop_feeder_empty =
+                                        static_cast<u32>((0 - coop_feeder_bit) | coop_feeder_bit) >> 31;
+                                }
+                                if (coop_feeder_empty != 0)
+                                {
+                                    ReadCoopFeederPosition(
+                                        &coop_result, reinterpret_cast<Coop const *>(facility), feeder_index);
+                                    ReadFeederCoordinatePair(&coop_position, &coop_result);
+                                    i32 coop_feeder_dx = feeder_position->x - x;
+                                    i32 coop_feeder_dy = feeder_position->y - y;
+                                    feeder_distance =
+                                        (coop_feeder_dx * coop_feeder_dx) + (coop_feeder_dy * coop_feeder_dy);
+                                    if (result.kind == HARVEST_SPRITE_TARGET_NONE ||
+                                        feeder_distance < nearest_distance)
+                                    {
+                                        HarvestSpriteWorkTarget & candidate =
+                                            *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
+                                        SetAnimalTargetKind(target_flags,
+                                                            HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH,
+                                                            feeder_kind_mask);
+                                        candidate.x_or_index = static_cast<u8>(feeder_index);
+                                        result = candidate;
+                                        nearest_distance = feeder_distance;
+                                    }
+                                }
+                                ++feeder_index;
+                            } while (feeder_index < coop_slots);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    u32 animal_id = ENTITY_BARN_ANIMAL_SLOT_1;
+    i32 entity_kind_mask = ~0xF;
+    do
+    {
+        AnimalActor const * work_animal = static_cast<AnimalActor *>(world->GetEntity(animal_id));
+        if (work_animal != nullptr && work_animal->GetMap() == map &&
+            (work_animal->CanBeBrushed() || work_animal->CanBeMilked() || work_animal->CanBeSheared()))
+        {
+            i32 animal_dx = (work_animal->GetQ16X() >> 16) - x;
+            i32 animal_dy = (work_animal->GetQ16Y() >> 16) - y;
+            u32 animal_distance = (animal_dx * animal_dx) + (animal_dy * animal_dy);
+            // Keep the checked distance live across the reservation lookup.
+            u32 selected_distance = animal_distance;
+            if ((result.kind == HARVEST_SPRITE_TARGET_NONE) || (animal_distance < nearest_distance))
+            {
+                HarvestSpriteWorkTarget & candidate =
+                    *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
+                SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_BARN_ANIMAL, entity_kind_mask);
+                candidate.x_or_index = static_cast<u8>(animal_id - ENTITY_BARN_ANIMAL_SLOT_1);
+                if (!HasHarvestSpriteWorkTarget(reservations, candidate))
+                {
+                    result = candidate;
+                    nearest_distance = selected_distance;
+                }
+            }
+        }
+        ++animal_id;
+    } while (animal_id <= ENTITY_BARN_ANIMAL_SLOT_16);
+    // The original still queries each chicken entity without selecting it.
+    u32 chicken_id = ENTITY_ANIMAL_CHICKEN_SLOT_1;
+    do
+    {
+        world->GetEntity(chicken_id);
+        ++chicken_id;
+    } while (chicken_id <= ENTITY_ANIMAL_CHICKEN_SLOT_8);
+    u32 egg_id = COOP_EGG_ENTITY_SLOT_1;
+    entity_kind_mask = ~0xF;
+    do
+    {
+        AEntity const * egg = world->GetEntity(egg_id);
+        if (egg != nullptr && egg->GetMap() == map)
+        {
+            i32 egg_dx = (egg->GetQ16X() >> 16) - x;
+            i32 egg_dy = (egg->GetQ16Y() >> 16) - y;
+            u32 egg_distance = (egg_dx * egg_dx) + (egg_dy * egg_dy);
+            // Keep the checked distance live across the reservation lookup.
+            u32 selected_distance = egg_distance;
+            if ((result.kind == HARVEST_SPRITE_TARGET_NONE) || (egg_distance < nearest_distance))
+            {
+                HarvestSpriteWorkTarget & candidate =
+                    *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
+                SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_EGG, entity_kind_mask);
+                candidate.x_or_index = static_cast<u8>(egg_id - COOP_EGG_ENTITY_SLOT_1);
+                if (!HasHarvestSpriteWorkTarget(reservations, candidate))
+                {
+                    result = candidate;
+                    nearest_distance = selected_distance;
+                }
+            }
+        }
+        ++egg_id;
+    } while (egg_id <= COOP_EGG_ENTITY_SLOT_8);
+    return result;
+}
 
 namespace {
 
@@ -841,9 +544,6 @@ static inline bool CanSellPlotContents(HarvestPlotProbe * probe, FieldPlot const
     }
 }
 }
-
-extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
-    Farm *, GameObject *, u32, i32, i32, HarvestSpriteWorkTarget const *);
 
 extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, GameObject * world,
     Location const & origin, HarvestSprite::Task task, HarvestSpriteWorkTarget const * reservations)
