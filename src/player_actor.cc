@@ -2115,318 +2115,144 @@ void PlayerActor::HideHeldGraphic()
     held_graphic.state = 0;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start CheckHeldItemPlacement\n"
-    "CheckHeldItemPlacement: @ 0x0802A574\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x34\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r0, [r5, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    mov r8, r0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A594\n"
-    "    b .Ljp_0802A806\n"
-    ".Ljp_0802A594:\n"
-    "    mov r0, r8\n"
-    "    bl IsHeldItemWrapped\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A5A2\n"
-    "    b .Ljp_0802A7D4\n"
-    ".Ljp_0802A5A2:\n"
-    "    movs r1, #0xa\n"
-    "    ldrsh r0, [r5, r1]\n"
-    "    mov sb, r0\n"
-    "    movs r0, #0xe\n"
-    "    ldrsh r4, [r5, r0]\n"
-    "    mov sl, r4\n"
-    "    mov r4, sb\n"
-    "    mov r7, sl\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_0802A5D0\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_0802A5C6\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A5DC\n"
-    "    b .Ljp_0802A5FA\n"
-    ".Ljp_0802A5C6:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_0802A5E6\n"
-    "    cmp r0, #3\n"
-    "    beq .Ljp_0802A5F2\n"
-    "    b .Ljp_0802A5FA\n"
-    ".Ljp_0802A5D0:\n"
-    "    movs r1, #0x14\n"
-    "    rsbs r1, r1, #0\n"
-    "    adds r1, r1, r7\n"
-    "    mov sl, r1\n"
-    "    subs r7, #0x10\n"
-    "    b .Ljp_0802A5FA\n"
-    ".Ljp_0802A5DC:\n"
-    "    movs r0, #0x14\n"
-    "    adds r0, r0, r7\n"
-    "    mov sl, r0\n"
-    "    adds r7, #0x10\n"
-    "    b .Ljp_0802A5FA\n"
-    ".Ljp_0802A5E6:\n"
-    "    movs r1, #0x14\n"
-    "    rsbs r1, r1, #0\n"
-    "    adds r1, r1, r4\n"
-    "    mov sb, r1\n"
-    "    subs r4, #0x10\n"
-    "    b .Ljp_0802A5FA\n"
-    ".Ljp_0802A5F2:\n"
-    "    movs r0, #0x14\n"
-    "    adds r0, r0, r4\n"
-    "    mov sb, r0\n"
-    "    adds r4, #0x10\n"
-    ".Ljp_0802A5FA:\n"
-    "    ldr r1, [r5]\n"
-    "    str r1, [sp, #0x30]\n"
-    "    ldrh r6, [r5, #4]\n"
-    "    ldr r1, [r1]\n"
-    "    mov r0, sp\n"
-    "    ldr r3, [r1, #0x34]\n"
-    "    ldr r1, [sp, #0x30]\n"
-    "    adds r2, r6, #0\n"
-    "    bl _call_via_r3\n"
-    "    mov r5, sp\n"
-    "    mov r0, r8\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #5\n"
-    "    bls .Ljp_0802A61C\n"
-    "    b .Ljp_0802A806\n"
-    ".Ljp_0802A61C:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljp_0802A628 @ =.Ljp_0802A62C\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802A628: .word .Ljp_0802A62C\n"
-    ".Ljp_0802A62C: @ jump table\n"
-    "    .word .Ljp_0802A7D4 @ case 0\n"
-    "    .word .Ljp_0802A644 @ case 1\n"
-    "    .word .Ljp_0802A7D8 @ case 2\n"
-    "    .word .Ljp_0802A7DC @ case 3\n"
-    "    .word .Ljp_0802A7E0 @ case 4\n"
-    "    .word .Ljp_0802A806 @ case 5\n"
-    ".Ljp_0802A644:\n"
-    "    mov r0, r8\n"
-    "    bl GetArticle__C8HeldItem\n"
-    "    add r1, sp, #0x14\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r1, #0\n"
-    "    bl CanBeDiscarded__C7Article\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802A65C\n"
-    "    b .Ljp_0802A806\n"
-    ".Ljp_0802A65C:\n"
-    "    add r0, sp, #0x14\n"
-    "    bl GetId__C7Article\n"
-    "    subs r0, #0x31\n"
-    "    cmp r0, #0x29\n"
-    "    bls .Ljp_0802A66A\n"
-    "    b .Ljp_0802A7D4\n"
-    ".Ljp_0802A66A:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Ljp_0802A674 @ =.Ljp_0802A678\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802A674: .word .Ljp_0802A678\n"
-    ".Ljp_0802A678: @ jump table\n"
-    "    .word .Ljp_0802A720 @ case 0\n"
-    "    .word .Ljp_0802A736 @ case 1\n"
-    "    .word .Ljp_0802A7D4 @ case 2\n"
-    "    .word .Ljp_0802A7D4 @ case 3\n"
-    "    .word .Ljp_0802A732 @ case 4\n"
-    "    .word .Ljp_0802A7D4 @ case 5\n"
-    "    .word .Ljp_0802A7D4 @ case 6\n"
-    "    .word .Ljp_0802A7D4 @ case 7\n"
-    "    .word .Ljp_0802A7D4 @ case 8\n"
-    "    .word .Ljp_0802A7D4 @ case 9\n"
-    "    .word .Ljp_0802A7D4 @ case 10\n"
-    "    .word .Ljp_0802A7D4 @ case 11\n"
-    "    .word .Ljp_0802A7D4 @ case 12\n"
-    "    .word .Ljp_0802A7D4 @ case 13\n"
-    "    .word .Ljp_0802A7D4 @ case 14\n"
-    "    .word .Ljp_0802A7D4 @ case 15\n"
-    "    .word .Ljp_0802A7D4 @ case 16\n"
-    "    .word .Ljp_0802A7D4 @ case 17\n"
-    "    .word .Ljp_0802A7D4 @ case 18\n"
-    "    .word .Ljp_0802A7D4 @ case 19\n"
-    "    .word .Ljp_0802A7D4 @ case 20\n"
-    "    .word .Ljp_0802A7D4 @ case 21\n"
-    "    .word .Ljp_0802A7D4 @ case 22\n"
-    "    .word .Ljp_0802A7D4 @ case 23\n"
-    "    .word .Ljp_0802A7D4 @ case 24\n"
-    "    .word .Ljp_0802A7D4 @ case 25\n"
-    "    .word .Ljp_0802A7D4 @ case 26\n"
-    "    .word .Ljp_0802A7D4 @ case 27\n"
-    "    .word .Ljp_0802A7D4 @ case 28\n"
-    "    .word .Ljp_0802A7D4 @ case 29\n"
-    "    .word .Ljp_0802A7D4 @ case 30\n"
-    "    .word .Ljp_0802A7D4 @ case 31\n"
-    "    .word .Ljp_0802A7D4 @ case 32\n"
-    "    .word .Ljp_0802A7D4 @ case 33\n"
-    "    .word .Ljp_0802A7D4 @ case 34\n"
-    "    .word .Ljp_0802A7D4 @ case 35\n"
-    "    .word .Ljp_0802A7D4 @ case 36\n"
-    "    .word .Ljp_0802A7D4 @ case 37\n"
-    "    .word .Ljp_0802A7D4 @ case 38\n"
-    "    .word .Ljp_0802A7D4 @ case 39\n"
-    "    .word .Ljp_0802A736 @ case 40\n"
-    "    .word .Ljp_0802A736 @ case 41\n"
-    ".Ljp_0802A720:\n"
-    "    adds r0, r5, #0\n"
-    "    mov r1, sb\n"
-    "    mov r2, sl\n"
-    "    bl IsMapTerrainFootprintOnWater\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A736\n"
-    "    b .Ljp_0802A7D4\n"
-    ".Ljp_0802A732:\n"
-    "    movs r0, #3\n"
-    "    b .Ljp_0802A808\n"
-    ".Ljp_0802A736:\n"
-    "    ldr r0, [sp, #0x30]\n"
-    "    ldr r0, [r0]\n"
-    "    mov sb, r0\n"
-    "    movs r1, #0xe8\n"
-    "    add sb, r1\n"
-    "    add r1, sp, #0xc\n"
-    "    ldr r0, .Ljp_0802A7B8 @ =0x000003FF\n"
-    "    mov r8, r0\n"
-    "    mov r0, r8\n"
-    "    ands r6, r0\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r5, .Ljp_0802A7BC @ =0xFFFFFC00\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r6\n"
-    "    strh r0, [r1]\n"
-    "    lsls r4, r4, #0x10\n"
-    "    lsrs r2, r4, #0x10\n"
-    "    movs r0, #0x3f\n"
-    "    mov sl, r0\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    ldrb r6, [r1, #1]\n"
-    "    movs r3, #3\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r6\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r1, #1]\n"
-    "    lsrs r4, r4, #0x16\n"
-    "    mov r0, r8\n"
-    "    ands r4, r0\n"
-    "    ldrh r2, [r1, #2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r4\n"
-    "    strh r0, [r1, #2]\n"
-    "    lsls r2, r7, #0x10\n"
-    "    lsrs r0, r2, #0x10\n"
-    "    mov r4, sl\n"
-    "    ands r0, r4\n"
-    "    lsls r0, r0, #2\n"
-    "    ldrb r4, [r1, #3]\n"
-    "    ands r3, r4\n"
-    "    orrs r3, r0\n"
-    "    strb r3, [r1, #3]\n"
-    "    lsrs r2, r2, #0x16\n"
-    "    mov r0, r8\n"
-    "    ands r2, r0\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r5, r0\n"
-    "    orrs r5, r2\n"
-    "    strh r5, [r1, #4]\n"
-    "    mov r4, sb\n"
-    "    ldr r3, [r4]\n"
-    "    ldr r0, [sp, #0x30]\n"
-    "    add r2, sp, #0x14\n"
-    "    bl _call_via_r3\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_0802A806\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_0802A7C0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A7C6\n"
-    "    b .Ljp_0802A806\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802A7B8: .word 0x000003FF\n"
-    ".Ljp_0802A7BC: .word 0xFFFFFC00\n"
-    ".Ljp_0802A7C0:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_0802A7CA\n"
-    "    b .Ljp_0802A806\n"
-    ".Ljp_0802A7C6:\n"
-    "    movs r0, #1\n"
-    "    b .Ljp_0802A808\n"
-    ".Ljp_0802A7CA:\n"
-    "    add r0, sp, #0x14\n"
-    "    bl GetId__C7Article\n"
-    "    cmp r0, #0x31\n"
-    "    beq .Ljp_0802A806\n"
-    ".Ljp_0802A7D4:\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0802A808\n"
-    ".Ljp_0802A7D8:\n"
-    "    add r1, sp, #0x18\n"
-    "    b .Ljp_0802A7E2\n"
-    ".Ljp_0802A7DC:\n"
-    "    add r1, sp, #0x20\n"
-    "    b .Ljp_0802A7E2\n"
-    ".Ljp_0802A7E0:\n"
-    "    add r1, sp, #0x28\n"
-    ".Ljp_0802A7E2:\n"
-    "    subs r0, r4, #7\n"
-    "    strh r0, [r1]\n"
-    "    subs r0, r7, #4\n"
-    "    strh r0, [r1, #2]\n"
-    "    adds r0, r4, #7\n"
-    "    strh r0, [r1, #4]\n"
-    "    adds r0, r7, #5\n"
-    "    strh r0, [r1, #6]\n"
-    "    adds r0, r5, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    movs r1, #1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802A802\n"
-    "    movs r1, #2\n"
-    ".Ljp_0802A802:\n"
-    "    adds r0, r1, #0\n"
-    "    b .Ljp_0802A808\n"
-    ".Ljp_0802A806:\n"
-    "    movs r0, #2\n"
-    ".Ljp_0802A808:\n"
-    "    add sp, #0x34\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
+enum HeldItemPlacement
+{
+    HELD_ITEM_PLACEMENT_THROW,
+    HELD_ITEM_PLACEMENT_SET_DOWN,
+    HELD_ITEM_PLACEMENT_KEEP_HELD,
+    HELD_ITEM_PLACEMENT_THROW_DOG_BALL,
+};
 
+struct HeldItemPlacementFrame
+{
+    Location destination;
+    u8 article_storage[sizeof(Article)] ALIGN(4);
+    Box dog_bounds;
+    Box chicken_bounds;
+    Box basket_bounds;
+};
+
+extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
+{
+    u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
+    HeldItemPlacementFrame frame;
+    HeldItem const * held_item = &player->farmer->held_item;
+    if (IsHeldItemEmpty(held_item))
+        return HELD_ITEM_PLACEMENT_KEEP_HELD;
+    i32 x, y;
+    GameObject * world;
+    u32 map_id;
+    if (IsHeldItemWrapped(held_item))
+        goto throw_item;
+
+    // Keep the water-probe coordinates in the original Thumb registers.
+    register i32 water_x asm("r9");
+    register i32 water_y asm("r10");
+    water_x = player->GetQ16X() >> 16;
+    water_y = player->GetQ16Y() >> 16;
+    x = water_x;
+    y = water_y;
+
+    switch (player->facing) {
+    case FACING_UP:
+        water_y = y - 20;
+        y -= 16;
+        break;
+    case FACING_DOWN:
+        water_y = y + 20;
+        y += 16;
+        break;
+    case FACING_LEFT:
+        water_x = x - 20;
+        x -= 16;
+        break;
+    case FACING_RIGHT:
+        water_x = x + 20;
+        x += 16;
+        break;
+    }
+
+    world = GetGameWorld(*player);
+    map_id = player->location_map;
+    MapTerrainView * terrain;
+    // Preserve the original address of the returned terrain view.
+    THUMB_REGISTER_SCOPE(1, terrain = new (terrain_result) MapTerrainView(world->GetMapTerrain(map_id)));
+
+    Box * bounds;
+    switch (held_item->GetKind()) {
+    case HeldItem::KIND_FOOD:
+        goto throw_item;
+    default:
+        break;
+    case HeldItem::KIND_ARTICLE: {
+        {
+            Article value = held_item->GetArticle();
+            Article * article;
+            // Materialize the returned article in the original one-byte slot.
+            THUMB_REGISTER_SCOPE(1, article = new (frame.article_storage) Article(value));
+            bool can_discard = article->CanBeDiscarded();
+            // Preserve the article slot address allocation in agbcp.
+            article = nullptr;
+            if (!can_discard)
+                break;
+        }
+        Article * article = reinterpret_cast<Article *>(frame.article_storage);
+        switch (article->GetId()) {
+        case ITEM_ARTICLE_STONES:
+            // Prevent reallocating the coordinates before the water check.
+            asm ("" : : "h"(water_x), "h"(water_y));
+            if (!IsMapTerrainFootprintOnWater(*terrain, water_x, water_y))
+                break;
+            goto throw_item;
+        case ITEM_ARTICLE_BALL:
+            return HELD_ITEM_PLACEMENT_THROW_DOG_BALL;
+        case ITEM_ARTICLE_BRANCHES:
+        case ITEM_ARTICLE_LUMBER:
+        case ITEM_ARTICLE_GOLDEN_LUMBER:
+            break;
+        default:
+            goto throw_item;
+        }
+
+        i32 result = world->CheckFarmPlotArticlePlacement(
+            *new (&frame.destination) Location(map_id, x, y), *article);
+        switch (result) {
+        case FARM_PLOT_ARTICLE_BLOCKED:
+            break;
+        case FARM_PLOT_ARTICLE_CAN_PLACE:
+            return HELD_ITEM_PLACEMENT_SET_DOWN;
+        case FARM_PLOT_ARTICLE_OUTSIDE_PLOT:
+            if (article->GetId() != ITEM_ARTICLE_STONES)
+                goto throw_item;
+            break;
+        }
+        break;
+    }
+    throw_item:
+        // Keep a common return for the wrapped, food, and discarded-item paths.
+        return HELD_ITEM_PLACEMENT_THROW;
+    case HeldItem::KIND_DOG:
+        bounds = &frame.dog_bounds;
+        goto check_bounds;
+    case HeldItem::KIND_CHICKEN:
+        bounds = &frame.chicken_bounds;
+        goto check_bounds;
+    case HeldItem::KIND_BASKET:
+        bounds = &frame.basket_bounds;
+    check_bounds:
+        // The three held-entity kinds share the collision test.
+        bounds->x1 = x - 7;
+        bounds->y1 = y - 4;
+        bounds->x2 = x + 7;
+        bounds->y2 = y + 5;
+        return IsMapTerrainBoxBlocked(*terrain, *bounds)
+            ? HELD_ITEM_PLACEMENT_KEEP_HELD : HELD_ITEM_PLACEMENT_SET_DOWN;
+    case HeldItem::KIND_ACTOR_GRAPHIC:
+        break;
+    }
+
+    return HELD_ITEM_PLACEMENT_KEEP_HELD;
+}
 
 u32 PlayerActor::GetMaxWateringCanCapacity() const
 {
