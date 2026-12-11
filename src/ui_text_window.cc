@@ -28,246 +28,206 @@ bool UiTextWindowBorderCommand::Run()
     return false;
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    "    .align 2, 0\n"
-    "    .global __12UiTextWindowiiUiUiUiUiUiUi\n"
-    "    .thumb_func\n"
-    "__12UiTextWindowiiUiUiUiUiUiUi:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #12\n"
-    "    mov\tip, r0\n"
-    "    ldr\tr0, [sp, #44]\t@ 0x2c\n"
-    "    ldr\tr5, [sp, #48]\t@ 0x30\n"
-    "    ldr\tr4, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr6, [sp, #56]\t@ 0x38\n"
-    "    movs\tr7, #0\n"
-    "    mov\tr9, r7\n"
-    "    mov\tr7, ip\n"
-    "    strh\tr1, [r7, #0]\n"
-    "    strh\tr2, [r7, #2]\n"
-    "    strh\tr3, [r7, #4]\n"
-    "    strh\tr0, [r7, #6]\n"
-    "    movs\tr0, #3\n"
-    "    ands\tr5, r0\n"
-    "    ldrb\tr0, [r7, #8]\n"
-    "    movs\tr1, #4\n"
-    "    negs\tr1, r1\n"
-    "    mov\tr8, r1\n"
-    "    mov\tr2, r8\n"
-    "    ands\tr2, r0\n"
-    "    orrs\tr2, r5\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr7, #31\n"
-    "    ands\tr0, r7\n"
-    "    lsls\tr0, r0, #2\n"
-    "    subs\tr1, #121\t@ 0x79\n"
-    "    ands\tr2, r1\n"
-    "    orrs\tr2, r0\n"
-    "    mov\tr8, r2\n"
-    "    mov\tr0, ip\n"
-    "    strb\tr2, [r0, #8]\n"
-    "    lsrs\tr1, r4, #3\n"
-    "    movs\tr0, #3\n"
-    "    ands\tr1, r0\n"
-    "    lsls\tr1, r1, #7\n"
-    "    mov\tr2, ip\n"
-    "    ldrh\tr0, [r2, #8]\n"
-    "    ldr r3, .Ltext_window_0\n"
-    "    ands\tr3, r0\n"
-    "    orrs\tr3, r1\n"
-    "    strh\tr3, [r2, #8]\n"
-    "    movs\tr0, #7\n"
-    "    ands\tr4, r0\n"
-    "    lsls\tr4, r4, #6\n"
-    "    adds\tr4, #20\n"
-    "    ldr r7, .Ltext_window_1\n"
-    "    str\tr7, [sp, #0]\n"
-    "    lsls\tr4, r4, #9\n"
-    "    ldr\tr5, [r2, #8]\n"
-    "    ldr r0, .Ltext_window_2\n"
-    "    ands\tr5, r0\n"
-    "    orrs\tr5, r4\n"
-    "    str\tr5, [r2, #8]\n"
-    "    movs\tr0, #15\n"
-    "    ands\tr6, r0\n"
-    "    lsls\tr6, r6, #3\n"
-    "    ldrb\tr0, [r2, #10]\n"
-    "    movs\tr1, #121\t@ 0x79\n"
-    "    negs\tr1, r1\n"
-    "    mov\tsl, r1\n"
-    "    mov\tr2, sl\n"
-    "    ands\tr2, r0\n"
-    "    orrs\tr2, r6\n"
-    "    mov\tsl, r2\n"
-    "    mov\tr6, ip\n"
-    "    strb\tr2, [r6, #10]\n"
-    "    movs\tr0, #255\t@ 0xff\n"
-    "    ldr\tr1, [sp, #60]\t@ 0x3c\n"
-    "    ands\tr1, r0\n"
-    "    lsls\tr1, r1, #7\n"
-    "    ldrh\tr2, [r6, #10]\n"
-    "    ldr r0, .Ltext_window_3\n"
-    "    ands\tr0, r2\n"
-    "    orrs\tr0, r1\n"
-    "    strh\tr0, [r6, #10]\n"
-    "    ldrb\tr1, [r6, #11]\n"
-    "    movs\tr0, #127\t@ 0x7f\n"
-    "    ands\tr0, r1\n"
-    "    strb\tr0, [r6, #11]\n"
-    "    ldrb\tr1, [r6, #12]\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    strb\tr0, [r6, #12]\n"
-    "    movs\tr7, #0\n"
-    "    strb\tr7, [r6, #13]\n"
-    "    mov\tr2, ip\n"
-    "    adds\tr2, #16\n"
-    "    mov\tr0, r9\n"
-    "    str\tr0, [r6, #16]\n"
-    "    str\tr0, [r2, #4]\n"
-    "    ldr r0, .Ltext_window_4\n"
-    "    str\tr0, [r2, #8]\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr1, #16\n"
-    "    str\tr1, [r2, #12]\n"
-    "    mov\tr6, r9\n"
-    "    str\tr6, [r1, #4]\n"
-    "    ldr r0, .Ltext_window_5\n"
-    "    str\tr0, [r1, #8]\n"
-    "    mov\tr0, ip\n"
-    "    adds\tr0, #28\n"
-    "    str\tr0, [r2, #16]\n"
-    "    str\tr1, [r2, #20]\n"
-    "    lsls\tr3, r3, #23\n"
-    "    lsrs\tr3, r3, #30\n"
-    "    lsls\tr5, r5, #13\n"
-    "    lsrs\tr7, r5, #22\n"
-    "    lsls\tr3, r3, #9\n"
-    "    adds\tr2, r3, r7\n"
-    "    ldr r0, .Ltext_window_6\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    lsrs\tr5, r0, #5\n"
-    "    movs\tr4, #0\n"
-    "    ldr\tr0, [sp, #60]\t@ 0x3c\n"
-    "    cmp\tr0, #1\n"
-    "    bne .Ltext_window_7\n"
-    "    movs\tr4, #1\n"
-    ".Ltext_window_7:\n"
-    "    mov\tr1, ip\n"
-    "    adds\tr1, #44\t@ 0x2c\n"
-    "    ldr r0, .Ltext_window_8\n"
-    "    ldr\tr3, [r0, #0]\n"
-    "    lsls\tr2, r2, #5\n"
-    "    movs\tr0, #192\t@ 0xc0\n"
-    "    lsls\tr0, r0, #19\n"
-    "    adds\tr2, r2, r0\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr0, ip\n"
-    "    str\tr6, [r0, #44]\t@ 0x2c\n"
-    "    str\tr6, [r1, #4]\n"
-    "    ldr r0, .Ltext_window_9\n"
-    "    str\tr0, [r1, #8]\n"
-    "    str\tr3, [r1, #12]\n"
-    "    str\tr2, [r1, #16]\n"
-    "    strb\tr5, [r1, #20]\n"
-    "    strb\tr4, [r1, #21]\n"
-    "    movs\tr2, #0\n"
-    "    strb\tr2, [r1, #22]\n"
-    "    mov\tr6, ip\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr0, [r6, r1]\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Ltext_window_10\n"
-    "    adds\tr0, #7\n"
-    ".Ltext_window_10:\n"
-    "    asrs\tr0, r0, #3\n"
-    "    str\tr0, [sp, #4]\n"
-    "    mov\tr2, ip\n"
-    "    movs\tr0, #2\n"
-    "    ldrsh\tr6, [r2, r0]\n"
-    "    cmp\tr6, #0\n"
-    "    bge .Ltext_window_11\n"
-    "    adds\tr6, #7\n"
-    ".Ltext_window_11:\n"
-    "    asrs\tr6, r6, #3\n"
-    "    str\tr6, [sp, #8]\n"
-    "    mov\tr1, ip\n"
-    "    ldrh\tr4, [r1, #4]\n"
-    "    lsrs\tr4, r4, #3\n"
-    "    ldrh\tr1, [r1, #6]\n"
-    "    lsrs\tr1, r1, #3\n"
-    "    mov\tr2, r8\n"
-    "    lsls\tr3, r2, #25\n"
-    "    lsrs\tr3, r3, #27\n"
-    "    mov\tr6, sl\n"
-    "    lsls\tr5, r6, #25\n"
-    "    mov\tr2, ip\n"
-    "    adds\tr2, #68\t@ 0x44\n"
-    "    mov\tr0, r9\n"
-    "    mov\tr6, ip\n"
-    "    str\tr0, [r6, #68]\t@ 0x44\n"
-    "    str\tr0, [r2, #4]\n"
-    "    ldr r0, .Ltext_window_12\n"
-    "    str\tr0, [r2, #8]\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    str\tr0, [r2, #12]\n"
-    "    ldr\tr6, [sp, #8]\n"
-    "    str\tr6, [r2, #16]\n"
-    "    str\tr4, [r2, #20]\n"
-    "    str\tr1, [r2, #24]\n"
-    "    movs\tr0, #31\n"
-    "    ands\tr3, r0\n"
-    "    ldrb\tr1, [r2, #28]\n"
-    "    subs\tr0, #63\t@ 0x3f\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r3\n"
-    "    strb\tr0, [r2, #28]\n"
-    "    ldr\tr1, [sp, #0]\n"
-    "    ands\tr7, r1\n"
-    "    lsls\tr3, r7, #5\n"
-    "    ldrh\tr1, [r2, #28]\n"
-    "    ldr r0, .Ltext_window_13\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r3\n"
-    "    strh\tr0, [r2, #28]\n"
-    "    lsrs\tr5, r5, #28\n"
-    "    lsls\tr5, r5, #15\n"
-    "    ldr\tr0, [r2, #28]\n"
-    "    ldr r1, .Ltext_window_14\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r5\n"
-    "    str\tr0, [r2, #28]\n"
-    "    mov\tr0, ip\n"
-    "    add\tsp, #12\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-    ".Ltext_window_0: .word 0xFFFFFE7F\n"
-    ".Ltext_window_1: .word 0x000003FF\n"
-    ".Ltext_window_2: .word 0xFFF801FF\n"
-    ".Ltext_window_3: .word 0xFFFF807F\n"
-    ".Ltext_window_4: .word __vt_18HardwareLinkedList\n"
-    ".Ltext_window_5: .word __vt_12HardwareLink\n"
-    ".Ltext_window_6: .word gUiSharedTileByteCount\n"
-    ".Ltext_window_8: .word gUiSharedTiles\n"
-    ".Ltext_window_9: .word __vt_29UiTextWindowTileUploadCommand\n"
-    ".Ltext_window_12: .word __vt_25UiTextWindowBorderCommand\n"
-    ".Ltext_window_13: .word 0xFFFF801F\n"
-    ".Ltext_window_14: .word 0xFFF87FFF\n"
-);
+// The legacy ABI stores the virtual table after the two link pointers.
+struct HardwareCommandLinkRecord {
+    HardwareLinkBase ** previous_slot;
+    HardwareLinkBase * next;
+    void const * vtable;
+};
+
+extern "C" {
+extern u8 const gWindowListVTable[] asm("__vt_18HardwareLinkedList");
+extern u8 const gWindowSentinelVTable[] asm("__vt_12HardwareLink");
+extern u8 const gWindowTileUploadVTable[] asm("__vt_29UiTextWindowTileUploadCommand");
+extern u8 const gWindowBorderVTable[] asm("__vt_25UiTextWindowBorderCommand");
+}
+
+static inline void WriteWindowCommandVTable(HardwareLinkBase & link, void const * table)
+{
+    reinterpret_cast<HardwareCommandLinkRecord &>(link).vtable = table;
+}
+
+static inline void StoreWindowListVTable(HardwareLinkBase & link, u8 const * table)
+{
+    // Write the table relative to the list or sentinel being initialized.
+    asm volatile ("str %1, [%0, %2]"
+        : : "l"(&link), "l"(table), "I"(offsetof(HardwareCommandLinkRecord, vtable))
+        : "memory");
+}
+
+static inline void InitializeWindowTileUpload(UiTextWindowTileUploadCommand * command,
+    u32 empty_link, u32 const * source, u32 * destination, u8 count, u8 dither)
+{
+    command->previous_slot = reinterpret_cast<HardwareLinkBase **>(empty_link);
+    command->next = reinterpret_cast<HardwareLinkBase *>(empty_link);
+    WriteWindowCommandVTable(*command, gWindowTileUploadVTable);
+    command->source = source;
+    command->destination = destination;
+    command->tile_count = count;
+    command->dither = dither;
+}
+
+static inline void InitializeWindowBorder(UiTextWindowBorderCommand * command, u32 empty_link,
+    i32 x, i32 y, u32 width, u32 height, u8 screen, u32 tile, u32 palette)
+{
+    command->previous_slot = reinterpret_cast<HardwareLinkBase **>(empty_link);
+    command->next = reinterpret_cast<HardwareLinkBase *>(empty_link);
+    WriteWindowCommandVTable(*command, gWindowBorderVTable);
+    command->x = x;
+    command->y = y;
+    command->width = width;
+    command->height = height;
+    command->screen_block = screen;
+    command->first_tile = tile;
+    command->palette = palette;
+}
+
+// This is the stack-argument and return convention of the window constructor.
+extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i32 y,
+    u32 width, u32 height, u32 background, u32 screen, u32 palette, u32 mode)
+    asm("__12UiTextWindowiiUiUiUiUiUiUi");
+
+extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i32 y,
+    u32 width, u32 height, u32 background, u32 screen, u32 palette, u32 mode)
+{
+    enum {
+        BackgroundMask = 3,
+        ScreenBlockMask = 31,
+        TileIndexMask = 1023,
+        PaletteMask = 15,
+        ScreenBlockAddressShift = 2,
+        CharacterBlockAddressShift = 7,
+        FirstTileShift = 9,
+        PaletteShift = 3,
+        SharedTileOffset = 20,
+        ConfigurationOffset = offsetof(UiTextWindow, height) + sizeof(window->height),
+    };
+    HardwareLinkedList * list;
+    HardwareLink * sentinel;
+    u32 first_tile, character_configuration, tile_state;
+    u8 dither;
+    u32 tile_width, tile_height, background_and_screen, palette_configuration;
+    u32 empty_link;
+    u16 initial_phase[1];
+    u32 tile_index, character_block;
+    empty_link = 0;
+    initial_phase[0] = 0;
+
+    window->position.x = x;
+    window->position.y = y;
+    window->width = width;
+    window->height = height;
+
+    {
+        u32 background_index;
+        u32 clear_background;
+        u8 configuration;
+        {
+            u32 mask = BackgroundMask;
+            background_index = background & mask;
+            // Retain the original temporary's register allocation for the packed read.
+            mask = 0;
+        }
+        configuration = *(reinterpret_cast<u8 *>(window) + ConfigurationOffset);
+        clear_background = ~static_cast<u32>(BackgroundMask);
+        background_and_screen = clear_background;
+        background_and_screen &= configuration;
+        background_and_screen |= background_index;
+        {
+            u32 screen_index = (screen & ScreenBlockMask) << ScreenBlockAddressShift;
+            background_and_screen &= clear_background
+                - ((ScreenBlockMask << ScreenBlockAddressShift) - BackgroundMask);
+            background_and_screen |= screen_index;
+        }
+        *(reinterpret_cast<u8 *>(window) + ConfigurationOffset) = background_and_screen;
+    }
+
+    {
+        u32 character_bits = ((screen >> 3) & BackgroundMask) << CharacterBlockAddressShift;
+        {
+            u32 configuration = *reinterpret_cast<u16 *>(
+                reinterpret_cast<u8 *>(window) + ConfigurationOffset);
+            character_configuration = ~(static_cast<u32>(BackgroundMask) << CharacterBlockAddressShift);
+            character_configuration &= configuration;
+            character_configuration |= character_bits;
+        }
+        *reinterpret_cast<u16 *>(reinterpret_cast<u8 *>(window) + ConfigurationOffset) = character_configuration;
+    }
+
+    {
+        u32 screen_tile = (((screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset)
+            & TileIndexMask) << FirstTileShift;
+        tile_state = *reinterpret_cast<u32 *>(
+            reinterpret_cast<u8 *>(window) + ConfigurationOffset)
+            & ~(static_cast<u32>(TileIndexMask) << FirstTileShift);
+        tile_state |= screen_tile;
+        *reinterpret_cast<u32 *>(reinterpret_cast<u8 *>(window) + ConfigurationOffset) = tile_state;
+    }
+
+    {
+        u32 mask = PaletteMask;
+        u32 palette_bits = (palette & mask) << PaletteShift;
+        u8 configuration = *(reinterpret_cast<u8 *>(window) + ConfigurationOffset + sizeof(u16));
+        palette_configuration = ~(static_cast<u32>(PaletteMask) << PaletteShift);
+        palette_configuration &= configuration;
+        palette_configuration |= palette_bits;
+        *(reinterpret_cast<u8 *>(window) + ConfigurationOffset + sizeof(u16)) = palette_configuration;
+        // Retain the palette mask's live range through its packed field write.
+        mask = 0;
+    }
+
+    window->mode = mode;
+    window->phase = UiTextWindow::HIDDEN;
+    window->frame = initial_phase[0];
+
+    list = &window->pending_uploads;
+    list->previous_slot = reinterpret_cast<HardwareLinkBase **>(empty_link);
+    list->next = reinterpret_cast<HardwareLinkBase *>(empty_link);
+    StoreWindowListVTable(*list, gWindowListVTable);
+
+    sentinel = &list->sentinel;
+    list->first = sentinel;
+    // Preserve the base link's initial null next pointer before closing the ring.
+    static_cast<volatile HardwareLink *>(sentinel)->next = reinterpret_cast<HardwareLinkBase *>(empty_link);
+    StoreWindowListVTable(*sentinel, gWindowSentinelVTable);
+    sentinel->previous_slot = &list->first;
+    // Address the final link from the list base.
+    asm volatile ("str %1, [%0, %2]"
+        : : "l"(list), "l"(sentinel), "I"(offsetof(HardwareLinkedList, sentinel)
+            + offsetof(HardwareLinkBase, next))
+        : "memory");
+
+    character_block = (character_configuration << 23) >> 30;
+    // Keep the upload tile index separate from the packed window configuration.
+    THUMB_REGISTER_SCOPE(1, tile_state <<= 13; first_tile = tile_state >> 22);
+    tile_index = (character_block << 9) + first_tile;
+    // Reuse the tile temporary for the shared graphics transfer count.
+    tile_state = gUiSharedTileByteCount >> 5;
+    dither = 0;
+    if (mode == 1)
+        dither = 1;
+    {
+        UiTextWindowTileUploadCommand * upload = &window->upload;
+        u32 const * source = gUiSharedTiles;
+        u32 * destination = BG_VRAM_TILES[tile_index];
+        InitializeWindowTileUpload(upload, empty_link, source, destination, tile_state, dither);
+        upload->phase = initial_phase[0];
+    }
+    {
+        i32 tile_x = static_cast<i16>(window->position.x) / 8;
+        i32 tile_y = static_cast<i16>(window->position.y) / 8;
+        tile_width = window->width >> 3;
+        tile_height = window->height >> 3;
+        {
+            u8 screen_block = (background_and_screen << 25) >> 27;
+            u32 palette_bank = (palette_configuration << 25) >> 28;
+            InitializeWindowBorder(&window->border, empty_link, tile_x, tile_y,
+                tile_width, tile_height, screen_block, first_tile, palette_bank);
+        }
+    }
+    return window;
+}
+
 
 static inline void StoreUiTextWindowHalfword(volatile u16 * destination, u32 value)
 {
