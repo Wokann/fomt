@@ -9232,1015 +9232,263 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
     }
 }
 
+// This queue path keeps the native range reload after allocation and the
+// descriptor address used by the final word of the fast-path copy.
+static inline DmaTransferDescriptor * CopyTimeUpDmaDescriptors(
+    DmaTransferDescriptor * first, DmaTransferDescriptor * end, DmaTransferDescriptor * output)
+{
+    for (; first != end; ++first, ++output)
+        std::construct(output, *first);
+    return output;
+}
+
+static inline DmaTransferDescriptor * FillTimeUpDmaDescriptors(
+    u32 count, DmaTransferDescriptor * output, DmaTransferDescriptor const * value)
+{
+    for (; count != 0; --count, ++output)
+        std::construct(output, *value);
+    return output;
+}
+
+static inline void * AllocateTimeUpDmaStorage(u32 size)
+{
+    void * storage = malloc(size);
+    if (storage == nullptr)
+        storage = RetryMemoryAllocation(size);
+    return storage;
+}
+
+static inline DmaTransferDescriptor * AllocateTimeUpDmaDescriptors(u32 count)
+{
+    return count != 0
+        ? static_cast<DmaTransferDescriptor *>(AllocateTimeUpDmaStorage(count * sizeof(DmaTransferDescriptor)))
+        : nullptr;
+}
+
+static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
+    DmaTransferDescriptor * position, u32 count, DmaTransferDescriptor const * value)
+{
+    u32 old_size = queue->last - queue->first;
+    u32 new_size = old_size + std::max(old_size, count);
+    DmaTransferDescriptor * storage = AllocateTimeUpDmaDescriptors(new_size);
+    DmaTransferDescriptor * end;
+    end = storage;
+    end = CopyTimeUpDmaDescriptors(static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
+    if (count == 1) {
+        std::construct(end, *value);
+        ++end;
+    } else {
+        end = FillTimeUpDmaDescriptors(count, end, value);
+    }
+
+    std::destroy(queue->first, queue->last);
+    if (queue->first != nullptr)
+        free(queue->first);
+
+    u32 capacity = new_size * sizeof(DmaTransferDescriptor);
+    capacity += reinterpret_cast<uptr>(storage);
+    queue->first = storage;
+    queue->last = end;
+    queue->allocation.end = reinterpret_cast<DmaTransferDescriptor *>(capacity);
+}
+
+static inline void AppendTimeUpDmaTransfer(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer)
+{
+    DmaTransferDescriptor * value;
+    value = transfer;
+    if (queue->last != queue->allocation.end) {
+        if (queue->last != nullptr) {
+            DmaTransferDescriptor const * source = value;
+            // Keep the final control word addressed through the descriptor.
+            asm ("" : "+l"(source));
+            std::construct(queue->last, *source);
+        }
+        ++queue->last;
+    } else {
+        GrowTimeUpDmaQueue(queue, queue->last, 1, value);
+    }
+}
+
+static inline void SetTimeUpDmaCopy(DmaTransferDescriptor * transfer, void * source,
+    u32 destination, u32 size)
+{
+    transfer->SetCopy(source, reinterpret_cast<void *>(destination), static_cast<u16>(size));
+}
+
+static inline bool IsTimeUpBlendLinked(HarvestSpriteWateringCore * core)
+{
+    uptr slot;
+    // Keep the link read in its own register allocation scope.
+    THUMB_REGISTER_SCOPE(2, slot = reinterpret_cast<uptr>(core->blend.object->previous_slot));
+    return static_cast<i32>((0 - slot) | slot) < 0;
+}
+
+extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
+{
+    enum {
+        Demonstration = 2,
+        TimeUp = 5,
+        Results = 6,
+        TimeUpFrames = 180,
+        RoundSeconds = 25,
+        RoundBannerPalette = 3,
+        PlaybackDelta = 256,
+        BlendStep = 0x889,
+    };
+#if defined(REGION_JP)
+    char text[7];
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    char text[4];
+#endif
+    i32 frame;
+    u32 reset;
+    frame = 0;
+    reset = 0;
+    core->sprite_5F0_handle.value->scroll_delta = frame;
+    core->sprite_5A0_handle.value->scroll_delta = frame;
+    core->sprite_728_handle.value->scroll_delta = PlaybackDelta;
+    IndexedResourceHandle * volatile & animation = core->sprite_728_handle.value;
+    ResolveIndexedResourceHandle(animation, 6);
+    core->unk_8C5 = 0;
+    core->motion_state = 3;
+    core->direction_changed = 1;
+    DrawWateringMinigameFrame(core);
+
+    while (core->phase == TimeUp) {
+        UpdateHardwareFrame(core);
+        if (static_cast<i32>(core->unk_8AC) <= 1) {
+            if (frame == TimeUpFrames) {
+                ++core->unk_8AC;
+                core->phase = Demonstration;
+                core->watering_order_broken = 0;
+                {
+                    void * storage = ::operator new(sizeof(IndexedResourceHandle));
+                    // Keep the scaled member offset and the constructor's archive
+                    // operand in the same low registers as the native Thumb sequence.
+                    register u32 archive_offset asm("r5");
+                    asm ("movs %0, %1\n\tlsl %0, %0, #3"
+                        : "=l"(archive_offset)
+                        : "I"(offsetof(HarvestSpriteWateringCore, pause_banner_archive) / 8)
+                        : "cc");
+                    register WateringMinigameArchiveOwner * archive asm("r1");
+                    asm ("add %0, %1, %2"
+                        : "=l"(archive) : "l"(core), "l"(archive_offset) : "cc");
+                    IndexedResourceHandle * handle = ConstructIndexedResourceHandle(
+                        static_cast<IndexedResourceHandle *>(storage), archive->value, 0, PlaybackDelta);
+                    IndexedResourceHandle ** slot = &core->sprite_550_handle.value;
+                    if (handle != *slot)
+                        ::operator delete(*slot);
+                    *slot = handle;
+                }
+                ResolveIndexedResourceHandle(core->sprite_550_handle.value, 0);
+                core->sprite_550_group = core->sprite_550_handle.value->GetGroupData();
+
+                {
+                    DmaTransferDescriptor transfer;
+                    HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+                    IndexedResourceTileRange const & range = core->sprite_550_group.tiles;
+                    IndexedResourceTileUnit * tiles = range.data;
+                    i32 tile = core->tiles.round_banner.GetTileIndex();
+                    u32 size = range.GetByteCount();
+                    SetTimeUpDmaCopy(&transfer, tiles, OBJ_VRAM0 + tile * TILE_SIZE_4BPP, size);
+                    AppendTimeUpDmaTransfer(queue, &transfer);
+                }
+                {
+                    DmaTransferDescriptor transfer;
+                    HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+                    IndexedResourcePaletteRange const & range = core->sprite_550_group.palettes;
+                    IndexedResourcePaletteBank * data = range.data;
+                    IndexedResourcePaletteBank * palette = data;
+                    u32 size = 0;
+                    if (data != nullptr)
+                        size = range.byte_count;
+                    {
+                        HardwareDmaQueue * destination = queue;
+                        SetTimeUpDmaCopy(&transfer, palette, OBJ_PLTT + RoundBannerPalette * sizeof(OBJ_PLTT_BANKS[0]), size);
+                        AppendTimeUpDmaTransfer(destination, &transfer);
+                    }
+                }
+
+                core->total_watering_attempt_count += core->watering_attempt_count;
+                core->watering_attempt_count = reset;
+                core->watering_frame = reset;
+                core->miss_frame = reset;
+                core->unk_8C5 = reset;
+            }
+            ++frame;
+        } else {
+            core->phase = Results;
+            core->total_watering_attempt_count += core->watering_attempt_count;
+        }
+        DrawWateringMinigameFrame(core);
+    }
+
+    if (core->phase == Demonstration) {
+        {
+            HardwareBlendObject ** slot = &core->blend.object;
+            HardwareBlendObject * blend = *slot;
+            i32 previous_slot = reinterpret_cast<i32>(blend->previous_slot);
+            if (((-previous_slot) | previous_slot) >= 0) {
+                {
+                    i32 step = BlendStep;
+                    EndHardwareBlend(&blend->blend, step, 1, 1);
+                }
+                GetHardwareCommandList(&core->state)->Append(*slot);
+            }
+            {
+                i32 previous_slot = reinterpret_cast<i32>((*slot)->previous_slot);
+                if (((-previous_slot) | previous_slot) < 0) {
+                    do {
+                        UpdateHardwareFrame(core);
+                        DrawWateringMinigameFrame(core);
+                        // Keep the frame context live through the link check.
+                        asm ("" : : "l"(core));
+                    } while (IsTimeUpBlendLinked(core));
+                }
+            }
+        }
+        {
+            HardwareBlendObject ** slot = &core->blend.object;
+            HardwareBlendObject * blend = *slot;
+            {
+                i32 step = BlendStep;
+                BeginHardwareBlend(&blend->blend, step, 1, 1);
+            }
+            GetHardwareCommandList(&core->state)->Append(*slot);
+        }
+        {
+            IndexedResourceHandle * shadow = core->sprite_5F0_handle.value;
+            u32 delta = PlaybackDelta;
+            i32 background = 0;
+            shadow->scroll_delta = delta;
+            core->sprite_5A0_handle.value->scroll_delta = delta;
+            core->sprite_728_handle.value->scroll_delta = delta;
+            core->seconds_remaining = RoundSeconds;
+#if defined(REGION_JP)
+            FormatFullWidthDecimal(RoundSeconds, text, 0);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+            FormatSignedDecimal(RoundSeconds, text, 0);
+#endif
+            core->timer_tiles.Clear();
+            core->timer_tiles.DrawStringExt(0, 0, text, background, 1);
+            {
+                HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+                i32 tile = core->tiles.timer.GetTileIndex();
+                {
+                    DmaTransferDescriptor transfer;
+                    HardwareDmaQueue * destination = queue;
+                    SetTimeUpDmaCopy(&transfer, core->timer_tiles.tiles,
+                        OBJ_VRAM0 + tile * TILE_SIZE_4BPP, delta);
+                    AppendTimeUpDmaTransfer(destination, &transfer);
+                }
+            }
+        }
+    }
+}
+
 asm_unified(
     ".text\n"
     ".align 2, 0\n"
-    "thumb_func_start RunWateringMinigameTimeUp\n"
-    "RunWateringMinigameTimeUp:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-#if defined(REGION_JP)
-    "sub sp, #0x6c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "sub sp, #0x68\n"
-#endif
-    "adds r7, r0, #0\n"
-    "movs r0, #0\n"
-#if defined(REGION_JP)
-    "str r0, [sp, #0x54]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r0, [sp, #0x50]\n"
-#endif
-    "movs r1, #0xbe\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "movs r4, #0\n"
-#if defined(REGION_JP)
-    "add r2, sp, #0x54\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r2, sp, #0x50\n"
-#endif
-    "ldrh r2, [r2]\n"
-    "strh r2, [r0, #0x10]\n"
-    "movs r3, #0xb4\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-#if defined(REGION_JP)
-    "add r5, sp, #0x54\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r5, sp, #0x50\n"
-#endif
-    "ldrh r5, [r5]\n"
-    "strh r5, [r0, #0x10]\n"
-    "movs r6, #0xe5\n"
-    "lsls r6, r6, #3\n"
-    "adds r2, r7, r6\n"
-    "ldr r1, [r2]\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #1\n"
-    "strh r0, [r1, #0x10]\n"
-    "ldr r0, [r2]\n"
-    "movs r1, #6\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, .Lwatering_16_0068\n"
-    "adds r0, r7, r1\n"
-    "strb r4, [r0]\n"
-    "ldr r2, .Lwatering_16_006c\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "ldr r3, .Lwatering_16_0070\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r0, r7, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r4, .Lwatering_16_0074\n"
-    "adds r0, r7, r4\n"
-    "b .Lwatering_16_03d2\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_16_0068: .word 0x8c5\n"
-    ".Lwatering_16_006c: .word 0x8bc\n"
-    ".Lwatering_16_0070: .word 0x8c4\n"
-    ".Lwatering_16_0074: .word 0x89c\n"
-    ".Lwatering_16_0078:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r5, .Lwatering_16_0174\n"
-    "adds r1, r7, r5\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #1\n"
-    "ble .Lwatering_16_008a\n"
-    "b .Lwatering_16_03b0\n"
-    ".Lwatering_16_008a:\n"
-#if defined(REGION_JP)
-    "ldr r6, [sp, #0x54]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r6, [sp, #0x50]\n"
-#endif
-    "adds r6, #1\n"
-#if defined(REGION_JP)
-    "str r6, [sp, #0x5c]\n"
-    "ldr r2, [sp, #0x54]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r6, [sp, #0x58]\n"
-    "ldr r2, [sp, #0x50]\n"
-#endif
-    "cmp r2, #0xb4\n"
-    "beq .Lwatering_16_0098\n"
-    "b .Lwatering_16_0394\n"
-    ".Lwatering_16_0098:\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    "ldr r3, .Lwatering_16_0178\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lwatering_16_017c\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x14\n"
-    "bl __builtin_new\n"
-    "movs r5, #0xa4\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r7, r5\n"
-    "ldr r1, [r1]\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "adds r4, r0, #0\n"
-    "movs r6, #0xaa\n"
-    "lsls r6, r6, #3\n"
-    "adds r5, r7, r6\n"
-    "ldr r0, [r5]\n"
-    "cmp r4, r0\n"
-    "beq .Lwatering_16_00d6\n"
-    "bl __builtin_delete\n"
-    ".Lwatering_16_00d6:\n"
-    "str r4, [r5]\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r0, [r5]\n"
-    "ldr r1, [r0]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r0, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [r0, #4]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x14\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x10\n"
-#endif
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-#if defined(REGION_JP)
-    "add r4, sp, #0x14\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r4, sp, #0x10\n"
-#endif
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "movs r0, #0xab\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r7, r0\n"
-    "adds r0, r4, #0\n"
-    "ldm r0!, {r2, r3, r5}\n"
-    "stm r1!, {r2, r3, r5}\n"
-    "ldm r0!, {r2, r3, r6}\n"
-    "stm r1!, {r2, r3, r6}\n"
-    "ldm r0!, {r5, r6}\n"
-    "stm r1!, {r5, r6}\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r6, r0, #0\n"
-    "movs r0, #0xac\n"
-    "lsls r0, r0, #3\n"
-    "adds r5, r7, r0\n"
-    "ldr r1, [r5]\n"
-    "mov r8, r1\n"
-    "ldr r2, .Lwatering_16_0180\n"
-    "adds r0, r7, r2\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjTileIndex\n"
-    "adds r2, r0, #0\n"
-    "ldr r0, [r5]\n"
-    "movs r3, #0\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x58]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x54]\n"
-#endif
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0142\n"
-    "ldrh r3, [r5, #4]\n"
-    ".Lwatering_16_0142:\n"
-    "lsls r2, r2, #5\n"
-    "ldr r4, .Lwatering_16_0184\n"
-    "adds r2, r2, r4\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x58]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x54]\n"
-#endif
-    "mov r1, r8\n"
-    "bl __21DmaTransferDescriptorPCvPvUi\n"
-#if defined(REGION_JP)
-    "ldr r5, [sp, #0x58]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r5, [sp, #0x54]\n"
-#endif
-    "mov sl, r5\n"
-    "ldr r1, [r6, #4]\n"
-    "ldr r0, [r6, #0xc]\n"
-    "cmp r1, r0\n"
-    "beq .Lwatering_16_0188\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_16_016c\n"
-    "adds r0, r1, #0\n"
-    "adds r1, r5, #0\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_016c:\n"
-    "ldr r0, [r6, #4]\n"
-    "adds r0, #0x10\n"
-    "str r0, [r6, #4]\n"
-    "b .Lwatering_16_0256\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_16_0174: .word 0x8ac\n"
-    ".Lwatering_16_0178: .word 0x89c\n"
-    ".Lwatering_16_017c: .word 0x969\n"
-    ".Lwatering_16_0180: .word 0x844\n"
-#if defined(REGION_JP)
-    ".Lwatering_16_0184: .word 0x6010000\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_16_0184: .word OBJ_VRAM0\n"
-#endif
-    ".Lwatering_16_0188:\n"
-    "mov r8, r1\n"
-    "movs r0, #1\n"
-#if defined(REGION_JP)
-    "str r0, [sp, #0x38]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r0, [sp, #0x34]\n"
-#endif
-    "ldr r0, [r6]\n"
-    "subs r0, r1, r0\n"
-    "asrs r4, r0, #4\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x34]\n"
-    "add r1, sp, #0x38\n"
-    "add r0, sp, #0x34\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x30]\n"
-    "add r1, sp, #0x34\n"
-    "add r0, sp, #0x30\n"
-#endif
-    "cmp r4, #1\n"
-    "bhs .Lwatering_16_01a0\n"
-    "adds r0, r1, #0\n"
-    ".Lwatering_16_01a0:\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r4, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_01be\n"
-    "lsls r4, r0, #4\n"
-    "adds r0, r4, #0\n"
-    "bl malloc\n"
-    "mov sb, r4\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_16_01c2\n"
-    "mov r0, sb\n"
-    "bl RetryMemoryAllocation\n"
-    "b .Lwatering_16_01c2\n"
-    ".Lwatering_16_01be:\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    ".Lwatering_16_01c2:\n"
-    "adds r5, r0, #0\n"
-#if defined(REGION_JP)
-    "str r5, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r5, [sp, #0x60]\n"
-#endif
-    "ldr r2, [r6]\n"
-    "mov ip, r5\n"
-#if defined(REGION_JP)
-    "ldr r5, [sp, #0x54]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r5, [sp, #0x50]\n"
-#endif
-    "adds r5, #1\n"
-#if defined(REGION_JP)
-    "str r5, [sp, #0x5c]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r5, [sp, #0x58]\n"
-#endif
-    "cmp r2, r8\n"
-    "beq .Lwatering_16_01ee\n"
-    ".Lwatering_16_01d4:\n"
-    "mov r0, ip\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_01e4\n"
-    "adds r1, r2, #0\n"
-    "ldm r1!, {r3, r4, r5}\n"
-    "stm r0!, {r3, r4, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_01e4:\n"
-    "adds r2, #0x10\n"
-    "movs r0, #0x10\n"
-    "add ip, r0\n"
-    "cmp r2, r8\n"
-    "bne .Lwatering_16_01d4\n"
-    ".Lwatering_16_01ee:\n"
-    "mov r5, ip\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x38]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x34]\n"
-#endif
-    "cmp r0, #1\n"
-    "bne .Lwatering_16_020a\n"
-    "cmp r5, #0\n"
-    "beq .Lwatering_16_0206\n"
-    "adds r0, r5, #0\n"
-    "mov r1, sl\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_0206:\n"
-    "adds r5, #0x10\n"
-    "b .Lwatering_16_0232\n"
-    ".Lwatering_16_020a:\n"
-    "mov r8, r0\n"
-    "adds r2, r5, #0\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0230\n"
-    ".Lwatering_16_0212:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_16_0222\n"
-    "adds r0, r2, #0\n"
-    "mov r1, sl\n"
-    "ldm r1!, {r3, r4, r5}\n"
-    "stm r0!, {r3, r4, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_0222:\n"
-    "movs r5, #1\n"
-    "rsbs r5, r5, #0\n"
-    "add r8, r5\n"
-    "adds r2, #0x10\n"
-    "mov r0, r8\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_16_0212\n"
-    ".Lwatering_16_0230:\n"
-    "adds r5, r2, #0\n"
-    ".Lwatering_16_0232:\n"
-    "ldr r2, [r6, #4]\n"
-    "ldr r0, [r6]\n"
-    "adds r1, r0, #0\n"
-    "cmp r0, r2\n"
-    "beq .Lwatering_16_0242\n"
-    ".Lwatering_16_023c:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-    "bne .Lwatering_16_023c\n"
-    ".Lwatering_16_0242:\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_024a\n"
-    "bl free\n"
-    ".Lwatering_16_024a:\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x60]\n"
-#endif
-    "add r0, sb\n"
-#if defined(REGION_JP)
-    "ldr r1, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, [sp, #0x60]\n"
-#endif
-    "str r1, [r6]\n"
-    "str r5, [r6, #4]\n"
-    "str r0, [r6, #0xc]\n"
-    ".Lwatering_16_0256:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0\n"
-    "movs r3, #0xad\n"
-    "lsls r3, r3, #3\n"
-    "adds r2, r7, r3\n"
-    "ldr r0, [r2]\n"
-    "adds r1, r0, #0\n"
-    "movs r3, #0\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_16_0270\n"
-    "ldrh r3, [r2, #4]\n"
-    ".Lwatering_16_0270:\n"
-    "adds r6, r4, #0\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x14\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x10\n"
-#endif
-    "ldr r2, .Lwatering_16_02a0\n"
-    "bl __21DmaTransferDescriptorPCvPvUi\n"
-#if defined(REGION_JP)
-    "ldr r4, [sp, #0x58]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r4, [sp, #0x54]\n"
-#endif
-    "mov sl, r4\n"
-    "ldr r1, [r6, #4]\n"
-    "ldr r0, [r6, #0xc]\n"
-    "cmp r1, r0\n"
-    "beq .Lwatering_16_02a4\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_16_0296\n"
-    "adds r0, r1, #0\n"
-    "adds r1, r4, #0\n"
-    "ldm r1!, {r2, r3, r5}\n"
-    "stm r0!, {r2, r3, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_0296:\n"
-    "ldr r0, [r6, #4]\n"
-    "adds r0, #0x10\n"
-    "str r0, [r6, #4]\n"
-    "b .Lwatering_16_036e\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwatering_16_02a0: .word 0x5000260\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_16_02a0: .word OBJ_PLTT + 3 * PLTT_SIZE_4BPP\n"
-#endif
-    ".Lwatering_16_02a4:\n"
-    "mov r8, r1\n"
-    "movs r0, #1\n"
-#if defined(REGION_JP)
-    "str r0, [sp, #0x40]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r0, [sp, #0x3c]\n"
-#endif
-    "ldr r0, [r6]\n"
-    "subs r0, r1, r0\n"
-    "asrs r4, r0, #4\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x3c]\n"
-    "add r1, sp, #0x40\n"
-    "add r0, sp, #0x3c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x38]\n"
-    "add r1, sp, #0x3c\n"
-    "add r0, sp, #0x38\n"
-#endif
-    "cmp r4, #1\n"
-    "bhs .Lwatering_16_02bc\n"
-    "adds r0, r1, #0\n"
-    ".Lwatering_16_02bc:\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r4, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_02da\n"
-    "lsls r4, r0, #4\n"
-    "adds r0, r4, #0\n"
-    "bl malloc\n"
-    "mov sb, r4\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_16_02de\n"
-    "mov r0, sb\n"
-    "bl RetryMemoryAllocation\n"
-    "b .Lwatering_16_02de\n"
-    ".Lwatering_16_02da:\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    ".Lwatering_16_02de:\n"
-    "adds r5, r0, #0\n"
-#if defined(REGION_JP)
-    "str r5, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r5, [sp, #0x60]\n"
-#endif
-    "ldr r2, [r6]\n"
-    "mov ip, r5\n"
-    "cmp r2, r8\n"
-    "beq .Lwatering_16_0306\n"
-    ".Lwatering_16_02ea:\n"
-    "mov r4, ip\n"
-    "cmp r4, #0\n"
-    "beq .Lwatering_16_02fc\n"
-    "mov r0, ip\n"
-    "adds r1, r2, #0\n"
-    "ldm r1!, {r3, r4, r5}\n"
-    "stm r0!, {r3, r4, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_02fc:\n"
-    "adds r2, #0x10\n"
-    "movs r5, #0x10\n"
-    "add ip, r5\n"
-    "cmp r2, r8\n"
-    "bne .Lwatering_16_02ea\n"
-    ".Lwatering_16_0306:\n"
-    "mov r5, ip\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x40]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x3c]\n"
-#endif
-    "cmp r0, #1\n"
-    "bne .Lwatering_16_0322\n"
-    "cmp r5, #0\n"
-    "beq .Lwatering_16_031e\n"
-    "adds r0, r5, #0\n"
-    "mov r1, sl\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_031e:\n"
-    "adds r5, #0x10\n"
-    "b .Lwatering_16_034a\n"
-    ".Lwatering_16_0322:\n"
-    "mov r8, r0\n"
-    "adds r2, r5, #0\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0348\n"
-    ".Lwatering_16_032a:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_16_033a\n"
-    "adds r0, r2, #0\n"
-    "mov r1, sl\n"
-    "ldm r1!, {r3, r4, r5}\n"
-    "stm r0!, {r3, r4, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_033a:\n"
-    "movs r5, #1\n"
-    "rsbs r5, r5, #0\n"
-    "add r8, r5\n"
-    "adds r2, #0x10\n"
-    "mov r0, r8\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_16_032a\n"
-    ".Lwatering_16_0348:\n"
-    "adds r5, r2, #0\n"
-    ".Lwatering_16_034a:\n"
-    "ldr r2, [r6, #4]\n"
-    "ldr r0, [r6]\n"
-    "adds r1, r0, #0\n"
-    "cmp r0, r2\n"
-    "beq .Lwatering_16_035a\n"
-    ".Lwatering_16_0354:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-    "bne .Lwatering_16_0354\n"
-    ".Lwatering_16_035a:\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0362\n"
-    "bl free\n"
-    ".Lwatering_16_0362:\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x60]\n"
-#endif
-    "add r0, sb\n"
-#if defined(REGION_JP)
-    "ldr r1, [sp, #0x64]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, [sp, #0x60]\n"
-#endif
-    "str r1, [r6]\n"
-    "str r5, [r6, #4]\n"
-    "str r0, [r6, #0xc]\n"
-    ".Lwatering_16_036e:\n"
-    "ldr r2, .Lwatering_16_039c\n"
-    "adds r1, r7, r2\n"
-    "ldr r3, .Lwatering_16_03a0\n"
-    "adds r2, r7, r3\n"
-    "ldrb r0, [r2]\n"
-    "ldrb r4, [r1]\n"
-    "adds r0, r0, r4\n"
-    "strb r0, [r1]\n"
-    "movs r5, #0\n"
-    "strb r5, [r2]\n"
-    "ldr r6, .Lwatering_16_03a4\n"
-    "adds r0, r7, r6\n"
-    "strb r5, [r0]\n"
-    "ldr r1, .Lwatering_16_03a8\n"
-    "adds r0, r7, r1\n"
-    "strb r5, [r0]\n"
-    "ldr r2, .Lwatering_16_03ac\n"
-    "adds r0, r7, r2\n"
-    "strb r5, [r0]\n"
-    ".Lwatering_16_0394:\n"
-#if defined(REGION_JP)
-    "ldr r3, [sp, #0x5c]\n"
-    "str r3, [sp, #0x54]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r3, [sp, #0x58]\n"
-    "str r3, [sp, #0x50]\n"
-#endif
-    "b .Lwatering_16_03c8\n"
-    ".align 2, 0\n"
-    ".Lwatering_16_039c: .word 0x96e\n"
-    ".Lwatering_16_03a0: .word 0x96f\n"
-    ".Lwatering_16_03a4: .word 0x979\n"
-    ".Lwatering_16_03a8: .word 0x97a\n"
-    ".Lwatering_16_03ac: .word 0x8c5\n"
-    ".Lwatering_16_03b0:\n"
-    "ldr r4, .Lwatering_16_052c\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #6\n"
-    "str r0, [r1]\n"
-    "ldr r5, .Lwatering_16_0530\n"
-    "adds r1, r7, r5\n"
-    "ldr r6, .Lwatering_16_0534\n"
-    "adds r0, r7, r6\n"
-    "ldrb r0, [r0]\n"
-    "ldrb r2, [r1]\n"
-    "adds r0, r0, r2\n"
-    "strb r0, [r1]\n"
-    ".Lwatering_16_03c8:\n"
-    "adds r0, r7, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r3, .Lwatering_16_052c\n"
-    "adds r0, r7, r3\n"
-    ".Lwatering_16_03d2:\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #5\n"
-    "bne .Lwatering_16_03da\n"
-    "b .Lwatering_16_0078\n"
-    ".Lwatering_16_03da:\n"
-    "ldr r4, .Lwatering_16_052c\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #2\n"
-    "beq .Lwatering_16_03e6\n"
-    "b .Lwatering_16_060e\n"
-    ".Lwatering_16_03e6:\n"
-    "ldr r5, .Lwatering_16_0538\n"
-    "adds r4, r7, r5\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lwatering_16_0414\n"
-    "ldr r1, .Lwatering_16_053c\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lwatering_16_0414:\n"
-    "ldr r0, [r4]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "mov r6, sp\n"
-#if defined(REGION_JP)
-    "adds r6, #0x14\n"
-    "str r6, [sp, #0x58]\n"
-    "add r0, sp, #0x44\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "adds r6, #0x10\n"
-    "str r6, [sp, #0x54]\n"
-    "add r0, sp, #0x40\n"
-#endif
-    "mov sl, r0\n"
-    "movs r2, #0xc\n"
-    "adds r2, r2, r7\n"
-    "mov sb, r2\n"
-    "mov r3, sp\n"
-#if defined(REGION_JP)
-    "adds r3, #0x48\n"
-    "str r3, [sp, #0x60]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "adds r3, #0x44\n"
-    "str r3, [sp, #0x5c]\n"
-#endif
-    "cmp r1, #0\n"
-    "bge .Lwatering_16_0452\n"
-    ".Lwatering_16_0436:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r4, .Lwatering_16_0538\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "ldr r0, [r0]\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "cmp r1, #0\n"
-    "blt .Lwatering_16_0436\n"
-    ".Lwatering_16_0452:\n"
-    "ldr r5, .Lwatering_16_0538\n"
-    "adds r4, r7, r5\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, .Lwatering_16_053c\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r6, #0xbe\n"
-    "lsls r6, r6, #3\n"
-    "adds r0, r7, r6\n"
-    "ldr r0, [r0]\n"
-    "movs r6, #0x80\n"
-    "lsls r6, r6, #1\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    "strh r6, [r0, #0x10]\n"
-    "movs r2, #0xb4\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "strh r6, [r0, #0x10]\n"
-    "movs r3, #0xe5\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "strh r6, [r0, #0x10]\n"
-    "ldr r4, .Lwatering_16_0540\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0x19\n"
-    "strb r0, [r1]\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
-#endif
-    "movs r4, #4\n"
-    "movs r5, #2\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x44\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x40\n"
-#endif
-    "strh r4, [r0]\n"
-    "mov r0, sl\n"
-    "strh r5, [r0, #2]\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x44]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x40]\n"
-#endif
-    "mov r1, sb\n"
-    "movs r2, #0\n"
-    "bl Clear2DGfxBuffer\n"
-    "movs r1, #1\n"
-    "mov sl, r1\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x48\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x44\n"
-#endif
-    "strh r4, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r2, [sp, #0x60]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r2, [sp, #0x5c]\n"
-#endif
-    "strh r5, [r2, #2]\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x48]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x44]\n"
-#endif
-    "add r3, sp, #0xc\n"
-    "str r3, [sp]\n"
-    "mov r4, r8\n"
-    "str r4, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r1, sb\n"
-    "movs r2, #0\n"
-    "movs r3, #0\n"
-    "bl DrawStringTo2DGfxBufferExt\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r0, #0\n"
-    "ldr r5, .Lwatering_16_0544\n"
-    "adds r0, r7, r5\n"
-    "ldr r1, [r0, #4]\n"
-    "bl GetObjTileIndex\n"
-    "adds r2, r0, #0\n"
-    "adds r7, r4, #0\n"
-    "lsls r2, r2, #5\n"
-    "ldr r0, .Lwatering_16_0548\n"
-    "adds r2, r2, r0\n"
-#if defined(REGION_JP)
-    "add r0, sp, #0x14\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add r0, sp, #0x10\n"
-#endif
-    "mov r1, sb\n"
-    "adds r3, r6, #0\n"
-    "bl __21DmaTransferDescriptorPCvPvUi\n"
-#if defined(REGION_JP)
-    "ldr r1, [sp, #0x58]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r1, [sp, #0x54]\n"
-#endif
-    "mov r8, r1\n"
-    "ldr r1, [r7, #4]\n"
-    "ldr r0, [r7, #0xc]\n"
-    "cmp r1, r0\n"
-    "beq .Lwatering_16_054c\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_16_0524\n"
-    "adds r0, r1, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_0524:\n"
-    "ldr r0, [r7, #4]\n"
-    "adds r0, #0x10\n"
-    "str r0, [r7, #4]\n"
-    "b .Lwatering_16_060e\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_16_052c: .word 0x89c\n"
-    ".Lwatering_16_0530: .word 0x96e\n"
-    ".Lwatering_16_0534: .word 0x96f\n"
-    ".Lwatering_16_0538: .word 0x544\n"
-    ".Lwatering_16_053c: .word 0x889\n"
-    ".Lwatering_16_0540: .word 0x97b\n"
-    ".Lwatering_16_0544: .word 0x83c\n"
-#if defined(REGION_JP)
-    ".Lwatering_16_0548: .word 0x6010000\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwatering_16_0548: .word OBJ_VRAM0\n"
-#endif
-    ".Lwatering_16_054c:\n"
-#if defined(REGION_JP)
-    "str r1, [sp, #0x68]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r1, [sp, #0x64]\n"
-#endif
-    "mov r5, sl\n"
-#if defined(REGION_JP)
-    "str r5, [sp, #0x50]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r5, [sp, #0x4c]\n"
-#endif
-    "ldr r0, [r7]\n"
-    "adds r6, r1, #0\n"
-    "subs r0, r6, r0\n"
-    "asrs r4, r0, #4\n"
-#if defined(REGION_JP)
-    "str r4, [sp, #0x4c]\n"
-    "add r1, sp, #0x50\n"
-    "add r0, sp, #0x4c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "str r4, [sp, #0x48]\n"
-    "add r1, sp, #0x4c\n"
-    "add r0, sp, #0x48\n"
-#endif
-    "cmp r4, #1\n"
-    "bhs .Lwatering_16_0566\n"
-    "adds r0, r1, #0\n"
-    ".Lwatering_16_0566:\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r4, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0584\n"
-    "lsls r4, r0, #4\n"
-    "adds r0, r4, #0\n"
-    "bl malloc\n"
-    "mov sb, r4\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_16_0588\n"
-    "mov r0, sb\n"
-    "bl RetryMemoryAllocation\n"
-    "b .Lwatering_16_0588\n"
-    ".Lwatering_16_0584:\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    ".Lwatering_16_0588:\n"
-    "adds r5, r0, #0\n"
-    "mov sl, r5\n"
-    "ldr r2, [r7]\n"
-    "mov r3, sl\n"
-    "b .Lwatering_16_05a6\n"
-    ".Lwatering_16_0592:\n"
-    "cmp r3, #0\n"
-    "beq .Lwatering_16_05a2\n"
-    "adds r0, r3, #0\n"
-    "adds r1, r2, #0\n"
-    "ldm r1!, {r4, r5, r6}\n"
-    "stm r0!, {r4, r5, r6}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_05a2:\n"
-    "adds r2, #0x10\n"
-    "adds r3, #0x10\n"
-    ".Lwatering_16_05a6:\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x68]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x64]\n"
-#endif
-    "cmp r2, r0\n"
-    "bne .Lwatering_16_0592\n"
-    "adds r5, r3, #0\n"
-#if defined(REGION_JP)
-    "ldr r0, [sp, #0x50]\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, [sp, #0x4c]\n"
-#endif
-    "cmp r0, #1\n"
-    "bne .Lwatering_16_05c8\n"
-    "cmp r5, #0\n"
-    "beq .Lwatering_16_05c4\n"
-    "adds r0, r5, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_05c4:\n"
-    "adds r5, #0x10\n"
-    "b .Lwatering_16_05ea\n"
-    ".Lwatering_16_05c8:\n"
-    "adds r3, r0, #0\n"
-    "adds r2, r5, #0\n"
-    "cmp r3, #0\n"
-    "beq .Lwatering_16_05e8\n"
-    ".Lwatering_16_05d0:\n"
-    "cmp r2, #0\n"
-    "beq .Lwatering_16_05e0\n"
-    "adds r0, r2, #0\n"
-    "mov r1, r8\n"
-    "ldm r1!, {r4, r5, r6}\n"
-    "stm r0!, {r4, r5, r6}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwatering_16_05e0:\n"
-    "subs r3, #1\n"
-    "adds r2, #0x10\n"
-    "cmp r3, #0\n"
-    "bne .Lwatering_16_05d0\n"
-    ".Lwatering_16_05e8:\n"
-    "adds r5, r2, #0\n"
-    ".Lwatering_16_05ea:\n"
-    "ldr r2, [r7, #4]\n"
-    "ldr r0, [r7]\n"
-    "adds r1, r0, #0\n"
-    "cmp r0, r2\n"
-    "beq .Lwatering_16_05fa\n"
-    ".Lwatering_16_05f4:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-    "bne .Lwatering_16_05f4\n"
-    ".Lwatering_16_05fa:\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_16_0602\n"
-    "bl free\n"
-    ".Lwatering_16_0602:\n"
-    "mov r0, sb\n"
-    "add r0, sl\n"
-    "mov r6, sl\n"
-    "str r6, [r7]\n"
-    "str r5, [r7, #4]\n"
-    "str r0, [r7, #0xc]\n"
-    ".Lwatering_16_060e:\n"
-#if defined(REGION_JP)
-    "add sp, #0x6c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "add sp, #0x68\n"
-#endif
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    "\n"
     "thumb_func_start ShowWateringMinigameResults\n"
     "ShowWateringMinigameResults:\n"
     "push {r4, r5, r6, r7, lr}\n"
