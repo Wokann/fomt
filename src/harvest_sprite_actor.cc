@@ -1431,741 +1431,215 @@ extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state)
 }
 
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "    .align 2, 0\n"
-    "    .global TryPerformHarvestSpriteWork\n"
-    "    .thumb_func\n"
-    "TryPerformHarvestSpriteWork:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #44\t@ 0x2c\n"
-    "    str\tr0, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    str\tr0, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr3, [sp, #36]\t@ 0x24\n"
-    "    adds\tr3, #48\t@ 0x30\n"
-    "    ldrb\tr1, [r3, #0]\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #56]\t@ 0x38\n"
-    "    lsls\tr1, r1, #3\n"
-    "    mov\tr2, sp\n"
-    "    adds\tr1, r0, r1\n"
-    "    ldmia\tr1!, {r4, r5}\n"
-    "    stmia\tr2!, {r4, r5}\n"
-    "    ldrb\tr1, [r3, #0]\n"
-    "    bl ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi\n"
-    "    ldr\tr0, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr1, [r0, #60]\t@ 0x3c\n"
-    "    mov\tr0, sp\n"
-    "    ldr\tr2, [sp, #40]\t@ 0x28\n"
-    "    bl IsHarvestSpriteWorkTargetAvailable\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ljp_08034140\n"
-    "    b .Ljp_0803468E\n"
-    ".Ljp_08034140:\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr5, [r1, #16]\n"
-    "    cmp\tr5, #0\n"
-    "    beq .Ljp_080341AE\n"
-    "    ldr\tr2, [r1, #60]\t@ 0x3c\n"
-    "    add\tr4, sp, #24\n"
-    "    adds\tr0, r4, #0\n"
-    "    mov\tr1, sp\n"
-    "    ldr\tr3, [sp, #40]\t@ 0x28\n"
-    "    bl GetHarvestSpriteWorkTargetPosition\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #4\n"
-    "    beq .Ljp_08034178\n"
-    "    cmp\tr0, #4\n"
-    "    bgt .Ljp_0803416C\n"
-    "    cmp\tr0, #3\n"
-    "    beq .Ljp_08034172\n"
-    "    b .Ljp_08034198\n"
-    ".Ljp_0803416C:\n"
-    "    cmp\tr0, #5\n"
-    "    beq .Ljp_08034192\n"
-    "    b .Ljp_08034198\n"
-    ".Ljp_08034172:\n"
-    "    ldrh\tr0, [r4, #2]\n"
-    "    subs\tr0, #24\n"
-    "    b .Ljp_08034196\n"
-    ".Ljp_08034178:\n"
-    "    movs\tr0, #2\n"
-    "    ldrsh\tr2, [r4, r0]\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #1]\n"
-    "    movs\tr1, #7\n"
-    "    ands\tr0, r1\n"
-    "    adds\tr1, r2, #0\n"
-    "    adds\tr1, #24\n"
-    "    cmp\tr0, #3\n"
-    "    bhi .Ljp_0803418E\n"
-    "    subs\tr1, #56\t@ 0x38\n"
-    ".Ljp_0803418E:\n"
-    "    strh\tr1, [r4, #2]\n"
-    "    b .Ljp_08034198\n"
-    ".Ljp_08034192:\n"
-    "    ldrh\tr0, [r4, #2]\n"
-    "    subs\tr0, #40\t@ 0x28\n"
-    ".Ljp_08034196:\n"
-    "    strh\tr0, [r4, #2]\n"
-    ".Ljp_08034198:\n"
-    "    ldr\tr0, [sp, #36]\t@ 0x24\n"
-    "    adds\tr0, #48\t@ 0x30\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    movs\tr0, #0\n"
-    "    ldrsh\tr2, [r4, r0]\n"
-    "    add\tr0, sp, #24\n"
-    "    movs\tr4, #2\n"
-    "    ldrsh\tr3, [r0, r4]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl InitializeEntityUiResourceFromTable\n"
-    ".Ljp_080341AE:\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #28\n"
-    "    lsrs\tr0, r0, #28\n"
-    "    cmp\tr0, #8\n"
-    "    bls .Ljp_080341BC\n"
-    "    b .Ljp_0803468E\n"
-    ".Ljp_080341BC:\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Ljp_080341C8\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_080341C8:\n"
-    "    .word .Ljp_080341CC\n"
-    ".Ljp_080341CC:\n"
-    "    .word .Ljp_0803468E\n"
-    "    .word .Ljp_080341F0\n"
-    "    .word .Ljp_08034278\n"
-    "    .word .Ljp_0803437E\n"
-    "    .word .Ljp_080343AA\n"
-    "    .word .Ljp_080343D8\n"
-    "    .word .Ljp_08034414\n"
-    "    .word .Ljp_08034580\n"
-    "    .word .Ljp_080345C8\n"
-    ".Ljp_080341F0:\n"
-    "    ldr\tr5, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr5, [r5, #0]\n"
-    "    mov\tr9, r5\n"
-    "    movs\tr0, #216\t@ 0xd8\n"
-    "    add\tr9, r0\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    movs\tr2, #10\n"
-    "    ldrsh\tr6, [r1, r2]\n"
-    "    movs\tr5, #14\n"
-    "    ldrsh\tr4, [r1, r5]\n"
-    "    mov\tr8, r4\n"
-    "    add\tr4, sp, #8\n"
-    "    movs\tr2, #2\n"
-    "    ldrh\tr1, [r4, #0]\n"
-    "    ldr r3, .Ljp_08034274\n"
-    "    adds\tr0, r3, #0\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r2\n"
-    "    strh\tr0, [r4, #0]\n"
-    "    lsls\tr6, r6, #16\n"
-    "    lsrs\tr1, r6, #16\n"
-    "    movs\tr0, #63\t@ 0x3f\n"
-    "    mov\tsl, r0\n"
-    "    ands\tr1, r0\n"
-    "    lsls\tr1, r1, #2\n"
-    "    ldrb\tr5, [r4, #1]\n"
-    "    movs\tr2, #3\n"
-    "    adds\tr0, r2, #0\n"
-    "    ands\tr0, r5\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r4, #1]\n"
-    "    lsrs\tr6, r6, #22\n"
-    "    ldrh\tr1, [r4, #2]\n"
-    "    adds\tr0, r3, #0\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r6\n"
-    "    strh\tr0, [r4, #2]\n"
-    "    mov\tr1, r8\n"
-    "    lsls\tr1, r1, #16\n"
-    "    mov\tr8, r1\n"
-    "    lsrs\tr0, r1, #16\n"
-    "    mov\tr5, sl\n"
-    "    ands\tr0, r5\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldrb\tr1, [r4, #3]\n"
-    "    ands\tr2, r1\n"
-    "    orrs\tr2, r0\n"
-    "    strb\tr2, [r4, #3]\n"
-    "    mov\tr0, r8\n"
-    "    lsrs\tr0, r0, #22\n"
-    "    mov\tr8, r0\n"
-    "    ldrh\tr0, [r4, #4]\n"
-    "    ands\tr3, r0\n"
-    "    mov\tr1, r8\n"
-    "    orrs\tr3, r1\n"
-    "    strh\tr3, [r4, #4]\n"
-    "    mov\tr5, r9\n"
-    "    ldr\tr2, [r5, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs\tr6, #1\n"
-    "    mov\tr8, r4\n"
-    "    b .Ljp_08034692\n"
-    "    .align 2, 0\n"
-    ".Ljp_08034274:\n"
-    "    .word 0xFFFFFC00\n"
-    ".Ljp_08034278:\n"
-    "    add\tr0, sp, #8\n"
-    "    mov\tr9, r0\n"
-    "    bl __12RucksackItem\n"
-    "    ldr\tr1, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr1, [r1, #0]\n"
-    "    mov\tr8, r1\n"
-    "    movs\tr2, #224\t@ 0xe0\n"
-    "    add\tr8, r2\n"
-    "    ldr\tr4, [sp, #36]\t@ 0x24\n"
-    "    movs\tr0, #10\n"
-    "    ldrsh\tr5, [r4, r0]\n"
-    "    movs\tr1, #14\n"
-    "    ldrsh\tr6, [r4, r1]\n"
-    "    add\tr7, sp, #16\n"
-    "    movs\tr2, #2\n"
-    "    ldrh\tr1, [r7, #0]\n"
-    "    ldr r3, .Ljp_08034314\n"
-    "    adds\tr0, r3, #0\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r2\n"
-    "    strh\tr0, [r7, #0]\n"
-    "    lsls\tr5, r5, #16\n"
-    "    lsrs\tr1, r5, #16\n"
-    "    movs\tr2, #63\t@ 0x3f\n"
-    "    mov\tsl, r2\n"
-    "    ands\tr1, r2\n"
-    "    lsls\tr1, r1, #2\n"
-    "    ldrb\tr4, [r7, #1]\n"
-    "    movs\tr2, #3\n"
-    "    adds\tr0, r2, #0\n"
-    "    ands\tr0, r4\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r7, #1]\n"
-    "    lsrs\tr5, r5, #22\n"
-    "    ldrh\tr1, [r7, #2]\n"
-    "    adds\tr0, r3, #0\n"
-    "    ands\tr0, r1\n"
-    "    orrs\tr0, r5\n"
-    "    strh\tr0, [r7, #2]\n"
-    "    lsls\tr6, r6, #16\n"
-    "    lsrs\tr0, r6, #16\n"
-    "    mov\tr4, sl\n"
-    "    ands\tr0, r4\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldrb\tr1, [r7, #3]\n"
-    "    ands\tr2, r1\n"
-    "    orrs\tr2, r0\n"
-    "    strb\tr2, [r7, #3]\n"
-    "    lsrs\tr6, r6, #22\n"
-    "    ldrh\tr0, [r7, #4]\n"
-    "    ands\tr3, r0\n"
-    "    orrs\tr3, r6\n"
-    "    strh\tr3, [r7, #4]\n"
-    "    mov\tr5, r8\n"
-    "    ldr\tr3, [r5, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r7, #0\n"
-    "    mov\tr2, r9\n"
-    "    bl _call_via_r3\n"
-    "    mov\tr0, r9\n"
-    "    bl IsEmpty__C12RucksackItem\n"
-    "    lsls\tr0, r0, #24\n"
-    "    mov\tr8, r9\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08034302\n"
-    "    b .Ljp_0803468E\n"
-    ".Ljp_08034302:\n"
-    "    mov\tr0, r8\n"
-    "    bl GetKind__C12RucksackItem\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08034318\n"
-    "    cmp\tr0, #1\n"
-    "    beq .Ljp_08034354\n"
-    "    b .Ljp_0803468E\n"
-    "    .align 2, 0\n"
-    ".Ljp_08034314:\n"
-    "    .word 0xFFFFFC00\n"
-    ".Ljp_08034318:\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr4, [r0, #0]\n"
-    "    movs\tr1, #174\t@ 0xae\n"
-    "    lsls\tr1, r1, #1\n"
-    "    adds\tr4, r4, r1\n"
-    "    add\tr5, sp, #28\n"
-    "    adds\tr0, r7, #0\n"
-    "    mov\tr1, r8\n"
-    "    bl GetFood__C12RucksackItem\n"
-    "    ldrb\tr1, [r7, #0]\n"
-    "    mov\tr0, sp\n"
-    "    adds\tr0, #17\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #18\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    lsls\tr1, r1, #16\n"
-    "    orrs\tr1, r0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl __7ProductG4Food\n"
-    "    ldr\tr2, [r4, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    b .Ljp_0803437A\n"
-    ".Ljp_08034354:\n"
-    "    ldr\tr2, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr4, [r2, #0]\n"
-    "    movs\tr5, #174\t@ 0xae\n"
-    "    lsls\tr5, r5, #1\n"
-    "    adds\tr4, r4, r5\n"
-    "    mov\tr5, sp\n"
-    "    adds\tr5, #29\n"
-    "    mov\tr0, r8\n"
-    "    bl GetArticle__C12RucksackItem\n"
-    "    adds\tr1, r0, #0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl __7ProductG7Article\n"
-    "    ldr\tr2, [r4, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    ".Ljp_0803437A:\n"
-    "    movs\tr6, #0\n"
-    "    b .Ljp_08034692\n"
-    ".Ljp_0803437E:\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r1, #60]\t@ 0x3c\n"
-    "    movs\tr4, #255\t@ 0xff\n"
-    "    lsls\tr4, r4, #2\n"
-    "    adds\tr0, r0, r4\n"
-    "    movs\tr1, #1\n"
-    "    bl SubtractStoredBushels__4CoopUi\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #60]\t@ 0x3c\n"
-    "    adds\tr0, r0, r4\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    bl SetEntBushel__4CoopUi\n"
-    "    ldr\tr4, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    adds\tr0, #160\t@ 0xa0\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    b .Ljp_08034402\n"
-    ".Ljp_080343AA:\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r1, #60]\t@ 0x3c\n"
-    "    ldr r4, .Ljp_080343D4\n"
-    "    adds\tr0, r0, r4\n"
-    "    movs\tr1, #1\n"
-    "    bl SubtractStoredBushels__4BarnUi\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #60]\t@ 0x3c\n"
-    "    adds\tr0, r0, r4\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    bl SetBushelForStall__4BarnUi\n"
-    "    ldr\tr4, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    adds\tr0, #156\t@ 0x9c\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    b .Ljp_08034402\n"
-    ".Ljp_080343D4:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_080343D8:\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r1, #60]\t@ 0x3c\n"
-    "    ldr r4, .Ljp_08034410\n"
-    "    adds\tr0, r0, r4\n"
-    "    movs\tr1, #1\n"
-    "    bl SubtractStoredBushels__4BarnUi\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #60]\t@ 0x3c\n"
-    "    adds\tr0, r0, r4\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    bl SetBushelForPregnancyStall__4BarnUi\n"
-    "    ldr\tr4, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr2, [r4, #0]\n"
-    "    adds\tr2, #156\t@ 0x9c\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr1, [r0, #1]\n"
-    "    adds\tr1, #16\n"
-    "    ldr\tr2, [r2, #0]\n"
-    ".Ljp_08034402:\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs\tr6, #2\n"
-    "    add\tr5, sp, #8\n"
-    "    mov\tr8, r5\n"
-    "    b .Ljp_08034692\n"
-    ".Ljp_08034410:\n"
-    "    .word 0x000005DC\n"
-    ".Ljp_08034414:\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr1, [r0, #1]\n"
-    "    adds\tr1, #54\t@ 0x36\n"
-    "    ldr\tr2, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr0, [r2, #0]\n"
-    "    ldr\tr2, [r0, #64]\t@ 0x40\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr7, r0, #0\n"
-    "    cmp\tr7, #0\n"
-    "    bne .Ljp_0803442E\n"
-    "    b .Ljp_0803468E\n"
-    ".Ljp_0803442E:\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #80]\t@ 0x50\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_08034448\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #112]\t@ 0x70\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    ".Ljp_08034448:\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #84]\t@ 0x54\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    add\tr4, sp, #8\n"
-    "    mov\tr8, r4\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080344E8\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #116]\t@ 0x74\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    movs\tr1, #28\n"
-    "    cmp\tr0, #5\n"
-    "    bhi .Ljp_080344AA\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Ljp_08034478\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08034478:\n"
-    "    .word .Ljp_0803447C\n"
-    ".Ljp_0803447C:\n"
-    "    .word .Ljp_08034494\n"
-    "    .word .Ljp_08034498\n"
-    "    .word .Ljp_0803449C\n"
-    "    .word .Ljp_080344A0\n"
-    "    .word .Ljp_080344A4\n"
-    "    .word .Ljp_080344A8\n"
-    ".Ljp_08034494:\n"
-    "    movs\tr1, #28\n"
-    "    b .Ljp_080344AA\n"
-    ".Ljp_08034498:\n"
-    "    movs\tr1, #29\n"
-    "    b .Ljp_080344AA\n"
-    ".Ljp_0803449C:\n"
-    "    movs\tr1, #30\n"
-    "    b .Ljp_080344AA\n"
-    ".Ljp_080344A0:\n"
-    "    movs\tr1, #31\n"
-    "    b .Ljp_080344AA\n"
-    ".Ljp_080344A4:\n"
-    "    movs\tr1, #32\n"
-    "    b .Ljp_080344AA\n"
-    ".Ljp_080344A8:\n"
-    "    movs\tr1, #33\t@ 0x21\n"
-    ".Ljp_080344AA:\n"
-    "    ldr\tr5, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr4, [r5, #0]\n"
-    "    movs\tr0, #174\t@ 0xae\n"
-    "    lsls\tr0, r0, #1\n"
-    "    adds\tr4, r4, r0\n"
-    "    mov\tr6, sp\n"
-    "    adds\tr6, #30\n"
-    "    add\tr5, sp, #8\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl __4FoodUi\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    mov\tr0, sp\n"
-    "    adds\tr0, #9\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #10\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    lsls\tr1, r1, #16\n"
-    "    orrs\tr1, r0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl __7ProductG4Food\n"
-    "    ldr\tr2, [r4, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    mov\tr8, r5\n"
-    ".Ljp_080344E8:\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #88]\t@ 0x58\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_0803456E\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    ldr\tr1, [r0, #120]\t@ 0x78\n"
-    "    adds\tr0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    movs\tr1, #5\n"
-    "    cmp\tr0, #5\n"
-    "    bhi .Ljp_08034546\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Ljp_08034514\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    "    .align 2, 0\n"
-    ".Ljp_08034514:\n"
-    "    .word .Ljp_08034518\n"
-    ".Ljp_08034518:\n"
-    "    .word .Ljp_08034530\n"
-    "    .word .Ljp_08034534\n"
-    "    .word .Ljp_08034538\n"
-    "    .word .Ljp_0803453C\n"
-    "    .word .Ljp_08034540\n"
-    "    .word .Ljp_08034544\n"
-    ".Ljp_08034530:\n"
-    "    movs\tr1, #5\n"
-    "    b .Ljp_08034546\n"
-    ".Ljp_08034534:\n"
-    "    movs\tr1, #6\n"
-    "    b .Ljp_08034546\n"
-    ".Ljp_08034538:\n"
-    "    movs\tr1, #7\n"
-    "    b .Ljp_08034546\n"
-    ".Ljp_0803453C:\n"
-    "    movs\tr1, #8\n"
-    "    b .Ljp_08034546\n"
-    ".Ljp_08034540:\n"
-    "    movs\tr1, #9\n"
-    "    b .Ljp_08034546\n"
-    ".Ljp_08034544:\n"
-    "    movs\tr1, #10\n"
-    ".Ljp_08034546:\n"
-    "    ldr\tr2, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr5, [r2, #0]\n"
-    "    movs\tr4, #174\t@ 0xae\n"
-    "    lsls\tr4, r4, #1\n"
-    "    adds\tr5, r5, r4\n"
-    "    mov\tr6, sp\n"
-    "    adds\tr6, #31\n"
-    "    add\tr4, sp, #32\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb\tr1, [r4, #0]\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl __7ProductG7Article\n"
-    "    ldr\tr2, [r5, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    ".Ljp_0803456E:\n"
-    "    ldr\tr0, [r7, #20]\n"
-    "    adds\tr0, #136\t@ 0x88\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    adds\tr0, r7, #0\n"
-    "    movs\tr1, #60\t@ 0x3c\n"
-    "    bl _call_via_r2\n"
-    "    movs\tr6, #2\n"
-    "    b .Ljp_08034692\n"
-    ".Ljp_08034580:\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr1, [r0, #1]\n"
-    "    adds\tr1, #46\t@ 0x2e\n"
-    "    ldr\tr5, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    ldr\tr2, [r0, #64]\t@ 0x40\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .Ljp_0803468E\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #80]\t@ 0x50\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls\tr0, r0, #24\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_080345B2\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    ldr\tr1, [r0, #112]\t@ 0x70\n"
-    "    adds\tr0, r4, #0\n"
-    "    bl _call_via_r1\n"
-    ".Ljp_080345B2:\n"
-    "    ldr\tr0, [r4, #20]\n"
-    "    adds\tr0, #136\t@ 0x88\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    adds\tr0, r4, #0\n"
-    "    movs\tr1, #60\t@ 0x3c\n"
-    "    bl _call_via_r2\n"
-    "    movs\tr6, #2\n"
-    "    add\tr0, sp, #8\n"
-    "    mov\tr8, r0\n"
-    "    b .Ljp_08034692\n"
-    ".Ljp_080345C8:\n"
-    "    mov\tr0, sp\n"
-    "    ldrb\tr1, [r0, #1]\n"
-    "    adds\tr4, r1, #0\n"
-    "    adds\tr4, #76\t@ 0x4c\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #60]\t@ 0x3c\n"
-    "    movs\tr5, #255\t@ 0xff\n"
-    "    lsls\tr5, r5, #2\n"
-    "    adds\tr0, r0, r5\n"
-    "    bl GetEgg__C4CoopUi\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Ljp_0803468E\n"
-    "    ldrb\tr0, [r0, #6]\n"
-    "    lsls\tr0, r0, #29\n"
-    "    lsrs\tr0, r0, #29\n"
-    "    movs\tr7, #15\n"
-    "    cmp\tr0, #5\n"
-    "    bhi .Ljp_0803462A\n"
-    "    lsls\tr0, r0, #2\n"
-    "    ldr r1, .Ljp_080345F8\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    mov\tpc, r0\n"
-    ".Ljp_080345F8:\n"
-    "    .word .Ljp_080345FC\n"
-    ".Ljp_080345FC:\n"
-    "    .word .Ljp_08034614\n"
-    "    .word .Ljp_08034618\n"
-    "    .word .Ljp_0803461C\n"
-    "    .word .Ljp_08034620\n"
-    "    .word .Ljp_08034624\n"
-    "    .word .Ljp_08034628\n"
-    ".Ljp_08034614:\n"
-    "    movs\tr7, #15\n"
-    "    b .Ljp_0803462A\n"
-    ".Ljp_08034618:\n"
-    "    movs\tr7, #16\n"
-    "    b .Ljp_0803462A\n"
-    ".Ljp_0803461C:\n"
-    "    movs\tr7, #17\n"
-    "    b .Ljp_0803462A\n"
-    ".Ljp_08034620:\n"
-    "    movs\tr7, #18\n"
-    "    b .Ljp_0803462A\n"
-    ".Ljp_08034624:\n"
-    "    movs\tr7, #19\n"
-    "    b .Ljp_0803462A\n"
-    ".Ljp_08034628:\n"
-    "    movs\tr7, #20\n"
-    ".Ljp_0803462A:\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    ldr\tr2, [r1, #60]\t@ 0x3c\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr2, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r2, #60]\t@ 0x3c\n"
-    "    movs\tr4, #255\t@ 0xff\n"
-    "    lsls\tr4, r4, #2\n"
-    "    adds\tr0, r0, r4\n"
-    "    mov\tr1, sp\n"
-    "    ldrb\tr1, [r1, #1]\n"
-    "    bl method_0800C9B8__4CoopUi\n"
-    "    ldr\tr5, [sp, #40]\t@ 0x28\n"
-    "    ldr\tr4, [r5, #0]\n"
-    "    movs\tr0, #174\t@ 0xae\n"
-    "    lsls\tr0, r0, #1\n"
-    "    adds\tr4, r4, r0\n"
-    "    mov\tr6, sp\n"
-    "    adds\tr6, #33\t@ 0x21\n"
-    "    add\tr5, sp, #8\n"
-    "    adds\tr0, r5, #0\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl __4FoodUi\n"
-    "    ldrb\tr1, [r5, #0]\n"
-    "    mov\tr0, sp\n"
-    "    adds\tr0, #9\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #10\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    lsls\tr1, r1, #16\n"
-    "    orrs\tr1, r0\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl __7ProductG4Food\n"
-    "    ldr\tr2, [r4, #0]\n"
-    "    ldr\tr0, [sp, #40]\t@ 0x28\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs\tr6, #2\n"
-    "    mov\tr8, r5\n"
-    "    b .Ljp_08034692\n"
-    ".Ljp_0803468E:\n"
-    "    movs\tr0, #0\n"
-    "    b .Ljp_080346BE\n"
-    ".Ljp_08034692:\n"
-    "    ldr r1, .Ljp_080346D0\n"
-    "    mov\tr0, r8\n"
-    "    movs\tr2, #3\n"
-    "    bl memcpy\n"
-    "    cmp\tr6, #3\n"
-    "    beq .Ljp_080346BC\n"
-    "    movs\tr0, #200\t@ 0xc8\n"
-    "    bl RandomBelow\n"
-    "    mov\tr2, r8\n"
-    "    adds\tr1, r2, r6\n"
-    "    ldrb\tr1, [r1, #0]\n"
-    "    cmp\tr0, r1\n"
-    "    bcs .Ljp_080346BC\n"
-    "    ldr\tr4, [sp, #36]\t@ 0x24\n"
-    "    ldr\tr0, [r4, #52]\t@ 0x34\n"
-    "    adds\tr1, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski\n"
-    ".Ljp_080346BC:\n"
-    "    movs\tr0, #1\n"
-    ".Ljp_080346BE:\n"
-    "    add\tsp, #44\t@ 0x2c\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
-    ".Ljp_080346D0:\n"
-    "    .word gHarvestSpriteWorkExperienceChances\n"
-);
+// Keep the reservation base operand separate from the local copy in agbcp.
+static inline HarvestSpriteWorkTarget const & ReadWorkEntry(HarvestSpriteWorkTarget const * entries, u32 index)
+{
+    return entries[index];
+}
+
+extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
+{
+    GameObject * world = GetGameWorld(*state);
+    HarvestSpriteWorkTarget target = ReadWorkEntry(state->entries, state->entry_index);
+    ClearHarvestSpriteWorkTarget(state->entries, state->entry_index);
+    if (!IsHarvestSpriteWorkTargetAvailable(&target, state->farm, world))
+        goto failure;
+
+    if (HarvestSpriteController * visual = static_cast<HarvestSpriteController *>(state->unk_10.Get()))
+    {
+        Vec2 position = GetHarvestSpriteWorkTargetPosition(&target, state->farm, world);
+        switch (target.kind)
+        {
+            case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
+                position.y -= 24;
+                break;
+            case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH: {
+                i32 original_y = position.y;
+                u32 slot_in_row = target.x_or_index;
+                slot_in_row &= 7;
+                i32 feed_y = original_y + 24;
+                if (slot_in_row <= 3)
+                    feed_y -= 56;
+                position.y = feed_y;
+                break;
+            }
+            case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
+                position.y -= 40;
+                break;
+        }
+        InitializeEntityUiResourceFromTable(visual, state->entry_index, position.x, position.y);
+    }
+
+    HarvestSprite::Task task;
+    switch (target.kind)
+    {
+        case HARVEST_SPRITE_TARGET_NONE:
+            goto failure;
+        case HARVEST_SPRITE_TARGET_WATER_PLOT:
+            world->vfunc_D8(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16));
+            task = HarvestSprite::TASK_WATER;
+            break;
+        case HARVEST_SPRITE_TARGET_HARVEST_PLOT: {
+            RucksackItem item;
+            world->vfunc_E0(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16), item);
+            if (item.IsEmpty())
+                goto failure;
+            switch (item.GetKind())
+            {
+                case RucksackItem::KIND_FOOD:
+                    world->ShipProduct(Product(item.GetFood()));
+                    break;
+                case RucksackItem::KIND_ARTICLE:
+                    world->ShipProduct(Product(item.GetArticle()));
+                    break;
+                default:
+                    goto failure;
+            }
+            task = HarvestSprite::TASK_HARVEST;
+            break;
+        }
+        case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
+            state->farm->coop.SubtractStoredBushels(1);
+            state->farm->coop.SetEntBushel(target.x_or_index);
+            world->RefreshChickenFeedTrough(static_cast<MaryChickenCoopFeedTroughIndex>(target.x_or_index));
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
+            state->farm->barn.SubtractStoredBushels(1);
+            state->farm->barn.SetBushelForStall(target.x_or_index);
+            world->RefreshBarnFeedTrough(static_cast<MaryBarnFeedTroughIndex>(target.x_or_index));
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
+            state->farm->barn.SubtractStoredBushels(1);
+            state->farm->barn.SetBushelForPregnancyStall(target.x_or_index);
+            world->RefreshBarnFeedTrough(
+                static_cast<MaryBarnFeedTroughIndex>(target.x_or_index + Barn::MAX_CAPACITY));
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        case HARVEST_SPRITE_TARGET_BARN_ANIMAL: {
+            u32 entity_id = target.x_or_index + ENTITY_BARN_ANIMAL_SLOT_1;
+            AnimalActor * entity = static_cast<AnimalActor *>(world->GetEntity(entity_id));
+            if (entity == nullptr)
+                goto failure;
+            if (entity->CanBeBrushed())
+                entity->Brush();
+            if (entity->CanBeMilked())
+            {
+                Livestock::ProductRank rank = entity->Milk();
+                u32 food = ITEM_FOOD_MILK_S;
+                switch (rank)
+                {
+                    case Livestock::PRODUCT_RANK_0:
+                        food = ITEM_FOOD_MILK_S;
+                        break;
+                    case Livestock::PRODUCT_RANK_1:
+                        food = ITEM_FOOD_MILK_M;
+                        break;
+                    case Livestock::PRODUCT_RANK_2:
+                        food = ITEM_FOOD_MILK_L;
+                        break;
+                    case Livestock::PRODUCT_RANK_3:
+                        food = ITEM_FOOD_MILK_G;
+                        break;
+                    case Livestock::PRODUCT_RANK_4:
+                        food = ITEM_FOOD_MILK_P;
+                        break;
+                    case Livestock::PRODUCT_RANK_5:
+                        food = ITEM_FOOD_MILK_X;
+                        break;
+                }
+                world->ShipProduct(Product(Food(food)));
+            }
+            if (entity->CanBeSheared())
+            {
+                Livestock::ProductRank rank = entity->Shear();
+                u32 article = ITEM_ARTICLE_WOOL_S;
+                switch (rank)
+                {
+                    case Livestock::PRODUCT_RANK_0:
+                        article = ITEM_ARTICLE_WOOL_S;
+                        break;
+                    case Livestock::PRODUCT_RANK_1:
+                        article = ITEM_ARTICLE_WOOL_M;
+                        break;
+                    case Livestock::PRODUCT_RANK_2:
+                        article = ITEM_ARTICLE_WOOL_L;
+                        break;
+                    case Livestock::PRODUCT_RANK_3:
+                        article = ITEM_ARTICLE_WOOL_G;
+                        break;
+                    case Livestock::PRODUCT_RANK_4:
+                        article = ITEM_ARTICLE_WOOL_P;
+                        break;
+                    case Livestock::PRODUCT_RANK_5:
+                        article = ITEM_ARTICLE_WOOL_X;
+                        break;
+                }
+                world->ShipProduct(Product(Article(article)));
+            }
+            entity->PauseMovement(60);
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        }
+        case HARVEST_SPRITE_TARGET_CHICKEN: {
+            u32 entity_id = target.x_or_index + ENTITY_ANIMAL_CHICKEN_SLOT_1;
+            // Keep the chicken receiver in the same register through brushing and pausing.
+            register AnimalActor * entity asm("r4") = static_cast<AnimalActor *>(world->GetEntity(entity_id));
+            if (entity == nullptr)
+                goto failure;
+            if (entity->CanBeBrushed())
+                entity->Brush();
+            entity->PauseMovement(60);
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        }
+        case HARVEST_SPRITE_TARGET_EGG: {
+            u32 entity_id = target.x_or_index + COOP_EGG_ENTITY_SLOT_1;
+            Coop::Egg const * egg = static_cast<Coop const &>(state->farm->coop).GetEgg(target.x_or_index);
+            if (egg == nullptr)
+                goto failure;
+            u32 rank = egg->quality;
+            u32 food = ITEM_FOOD_REGULAR_QUALITY_EGG;
+            switch (rank)
+            {
+                case Livestock::PRODUCT_RANK_0:
+                    food = ITEM_FOOD_REGULAR_QUALITY_EGG;
+                    break;
+                case Livestock::PRODUCT_RANK_1:
+                    food = ITEM_FOOD_GOOD_QUALITY_EGG;
+                    break;
+                case Livestock::PRODUCT_RANK_2:
+                    food = ITEM_FOOD_HIGH_QUALITY_EGG;
+                    break;
+                case Livestock::PRODUCT_RANK_3:
+                    food = ITEM_FOOD_GOLDEN_EGG;
+                    break;
+                case Livestock::PRODUCT_RANK_4:
+                    food = ITEM_FOOD_P_EGG;
+                    break;
+                case Livestock::PRODUCT_RANK_5:
+                    food = ITEM_FOOD_X_EGG;
+                    break;
+            }
+            GetGameWorld(*state)->RemoveEntity(entity_id);
+            state->farm->coop.method_0800C9B8(target.x_or_index);
+            world->ShipProduct(Product(Food(food)));
+            task = HarvestSprite::TASK_ANIMALS;
+            break;
+        }
+        default:
+        failure:
+            // The target checks share this Thumb return path.
+            return false;
+    }
+
+    u8 experience_chances[HarvestSprite::NUM_TASKS];
+    memcpy(experience_chances, gHarvestSpriteWorkExperienceChances, sizeof(experience_chances));
+    if (task != HarvestSprite::TASK_NONE && RandomBelow(200) < experience_chances[task])
+        state->harvest_sprite->AddTaskExp(task, 1);
+    return true;
+}
 
 extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state)
 {
