@@ -1,5 +1,6 @@
 #include "rucksack.hh"
 #include "prelude.h"
+#include "thumb_register_scope.h"
 #include "game_world.hh"
 #include "time_of_day.hh"
 #include "calendar.hh"
@@ -5945,910 +5946,365 @@ u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
     return ARRAY_COUNT(cache.resources) - 1;
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "\n"
-    "    .global SetWorldSpritePaletteColors\n"
-    "    .thumb_func\n"
-    "SetWorldSpritePaletteColors:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0xc0\n"
-    "    adds r7, r0, #0\n"
-    "    mov r8, r1\n"
-    "    str r2, [sp, #0x90]\n"
-    "    lsls r3, r3, #0x18\n"
-    "    lsrs r3, r3, #0x18\n"
-    "    mov sl, r3\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    bl GetMapData\n"
-    "    adds r0, #0x24 @ MapData::environment\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_game_state_2129_2\n"
-    "    movs r0, #0xde\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r7, r0\n"
-    "    ldr r1, [sp, #0x90]\n"
-    "    lsls r0, r1, #5\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0x20\n"
-    "    bl memcpy\n"
-    "    adds r1, r4, #0\n"
-    "    adds r1, #0x82\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r4, #0x83\n"
-    "    mov r2, sl\n"
-    "    strb r2, [r4]\n"
-    "    b .Lraw_game_state_2242_14\n"
-    ".Lraw_game_state_2129_2:\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r3, .Lraw_game_state_2130_12\n"
-    "    adds r0, r7, r3\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #8\n"
-    "    cmp r1, #0x2e\n"
-    "    beq .Lraw_game_state_2131_8\n"
-    "    cmp r1, #0x2e\n"
-    "    ble .Lraw_game_state_2131_0\n"
-    "    cmp r1, #0x2f\n"
-    "    beq .Lraw_game_state_2131_12\n"
-    "    b .Lraw_game_state_2132_0\n"
-    ".Lraw_game_state_2130_12: .word 0x00001038\n"
-    ".Lraw_game_state_2131_0:\n"
-    "    cmp r1, #0x2c\n"
-    "    blt .Lraw_game_state_2132_0\n"
-    "    movs r3, #0\n"
-    "    b .Lraw_game_state_2132_2\n"
-    ".Lraw_game_state_2131_8:\n"
-    "    movs r3, #1\n"
-    "    b .Lraw_game_state_2132_2\n"
-    ".Lraw_game_state_2131_12:\n"
-    "    movs r3, #2\n"
-    "    b .Lraw_game_state_2132_2\n"
-    ".Lraw_game_state_2132_0:\n"
-    "    ldr r3, [r0]\n"
-    ".Lraw_game_state_2132_2:\n"
-    "    ldr r4, .Lraw_game_state_2140_12\n"
-    "    adds r0, r7, r4\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r2, #0x1e\n"
-    "    movs r5, #0xce\n"
-    "    lsls r5, r5, #1\n"
-    "    adds r5, r5, r7\n"
-    "    mov sb, r5\n"
-    "    ldr r6, .Lraw_game_state_2141_0\n"
-    "    adds r0, r7, r6\n"
-    "    ldr r6, [r0]\n"
-    "    str r1, [sp, #0x94]\n"
-    "    subs r2, r2, r1\n"
-    "    str r2, [sp, #0x98]\n"
-    "    movs r0, #0xde\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r7, r0\n"
-    "    ldr r1, [sp, #0x90]\n"
-    "    lsls r5, r1, #5\n"
-    "    adds r0, r5, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r4, r0\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0x20\n"
-    "    str r3, [sp, #0xbc]\n"
-    "    bl memcpy\n"
-    "    adds r2, r4, #0\n"
-    "    adds r2, #0x82\n"
-    "    movs r0, #1\n"
-    "    mov ip, r0\n"
-    "    mov r1, ip\n"
-    "    strb r1, [r2]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0x83\n"
-    "    mov r1, sl\n"
-    "    strb r1, [r0]\n"
-    "    mov r8, r4\n"
-    "    str r5, [sp, #0xa0]\n"
-    "    ldr r3, [sp, #0xbc]\n"
-    "    mov r4, sl\n"
-    "    cmp r4, #0\n"
-    "    bne .Lraw_game_state_2141_4\n"
-    "    mov r1, r8\n"
-    "    adds r1, #0x20\n"
-    "    mov r0, r8\n"
-    "    ldm r0!, {r3, r5, r6}\n"
-    "    stm r1!, {r3, r5, r6}\n"
-    "    ldm r0!, {r4, r5, r6}\n"
-    "    stm r1!, {r4, r5, r6}\n"
-    "    ldm r0!, {r3, r4}\n"
-    "    stm r1!, {r3, r4}\n"
-    "    mov r1, r8\n"
-    "    adds r1, #0x40\n"
-    "    mov r0, r8\n"
-    "    ldm r0!, {r3, r5, r6}\n"
-    "    stm r1!, {r3, r5, r6}\n"
-    "    ldm r0!, {r4, r5, r6}\n"
-    "    stm r1!, {r4, r5, r6}\n"
-    "    ldm r0!, {r3, r4}\n"
-    "    stm r1!, {r3, r4}\n"
-    "    mov r5, ip\n"
-    "    strb r5, [r2]\n"
-    "    movs r6, #0xde\n"
-    "    lsls r6, r6, #1\n"
-    "    adds r6, r6, r7\n"
-    "    mov sl, r6\n"
-    "    b .Lraw_game_state_2237_2\n"
-    ".Lraw_game_state_2140_12: .word 0x0000104C\n"
-    ".Lraw_game_state_2141_0: .word 0x00001048\n"
-    ".Lraw_game_state_2141_4:\n"
-    "    str r2, [sp, #0xb8]\n"
-    "    movs r0, #0xde\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r0, r0, r7\n"
-    "    mov sl, r0\n"
-    "    cmp r3, #4\n"
-    "    bls .Lraw_game_state_2142_4\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2142_4:\n"
-    "    lsls r0, r3, #2\n"
-    "    ldr r1, .Lraw_game_state_2143_0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2143_0: .word .Lswitch_0801B8B0\n"
-    ".Lswitch_0801B8B0: .word .Lraw_game_state_2144_8\n"
-    "    .word .Lraw_game_state_2188_0\n"
-    "    .word .Lraw_game_state_2188_0\n"
-    "    .word .Lraw_game_state_2144_8\n"
-    "    .word .Lraw_game_state_2144_8\n"
-    ".Lraw_game_state_2144_8:\n"
-    "    cmp r6, #1\n"
-    "    bne .Lraw_game_state_2144_14\n"
-    "    b .Lraw_game_state_2168_0\n"
-    ".Lraw_game_state_2144_14:\n"
-    "    cmp r6, #1\n"
-    "    bgt .Lraw_game_state_2146_4\n"
-    "    cmp r6, #0\n"
-    "    beq .Lraw_game_state_2159_4\n"
-    "    mov r1, r8\n"
-    "    adds r1, #0x82\n"
-    "    str r1, [sp, #0xb8]\n"
-    "    movs r2, #0x20\n"
-    "    add r2, sb\n"
-    "    mov sl, r2\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2146_4:\n"
-    "    cmp r6, #2\n"
-    "    bne .Lraw_game_state_2146_10\n"
-    "    b .Lraw_game_state_2174_8\n"
-    ".Lraw_game_state_2146_10:\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0x82\n"
-    "    str r3, [sp, #0xb8]\n"
-    "    movs r4, #0x20\n"
-    "    add r4, sb\n"
-    "    mov sl, r4\n"
-    "    cmp r6, #3\n"
-    "    beq .Lraw_game_state_2147_12\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2147_12:\n"
-    "    add r2, sp, #0x20\n"
-    "    movs r3, #0xa\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2156_12\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x20\n"
-    "    ldr r3, .Lraw_game_state_2157_0\n"
-    "    str r3, [sp, #0x24]\n"
-    "    mov r1, sp\n"
-    "    adds r6, r2, #0\n"
-    "    adds r5, r0, #0\n"
-    "    add r7, sp, #0x28\n"
-    "    add r4, sp, #0x2c\n"
-    "    mov sb, r4\n"
-    "    adds r4, r2, #0\n"
-    "    cmp sp, r4\n"
-    "    beq .Lraw_game_state_2151_14\n"
-    "    adds r4, r3, #0\n"
-    ".Lraw_game_state_2151_6:\n"
-    "    strh r4, [r1]\n"
-    "    adds r1, #2\n"
-    "    cmp r1, r6\n"
-    "    bne .Lraw_game_state_2151_6\n"
-    ".Lraw_game_state_2151_14:\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2158_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #9\n"
-    "    add r2, sp, #0x28\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa8\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2156_12\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    adds r3, r7, #0\n"
-    "    ldr r0, .Lraw_game_state_2159_0\n"
-    "    str r0, [sp, #0x2c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    cmp sp, r1\n"
-    "    bne .Lraw_game_state_2155_12\n"
-    "    b .Lraw_game_state_2223_8\n"
-    ".Lraw_game_state_2155_12:\n"
-    "    mov r5, sb\n"
-    "    ldr r2, [r5]\n"
-    ".Lraw_game_state_2156_0:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2156_0\n"
-    "    b .Lraw_game_state_2223_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2156_12: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2157_0: .word 0x00002529\n"
-    ".Lraw_game_state_2158_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2159_0: .word 0x00001BAA\n"
-    ".Lraw_game_state_2159_4:\n"
-    "    add r2, sp, #0x30\n"
-    "    movs r3, #9\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa8\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2165_12\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x20\n"
-    "    ldr r6, .Lraw_game_state_2166_0\n"
-    "    str r6, [sp, #0x34]\n"
-    "    mov r1, sp\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r5, r0, #0\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0x82\n"
-    "    str r3, [sp, #0xb8]\n"
-    "    movs r3, #0x20\n"
-    "    add r3, sb\n"
-    "    mov sl, r3\n"
-    "    cmp sp, r4\n"
-    "    beq .Lraw_game_state_2164_0\n"
-    ".Lraw_game_state_2163_8:\n"
-    "    strh r6, [r1]\n"
-    "    adds r1, #2\n"
-    "    cmp r1, r4\n"
-    "    bne .Lraw_game_state_2163_8\n"
-    ".Lraw_game_state_2164_0:\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2167_0\n"
-    "    bl _call_via_r4\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x20\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0x20\n"
-    "    bl memcpy\n"
-    "    b .Lraw_game_state_2236_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2165_12: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2166_0: .word 0x00001BAA\n"
-    ".Lraw_game_state_2167_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2168_0:\n"
-    "    mov r4, r8\n"
-    "    adds r4, #0x20\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0x20\n"
-    "    bl memcpy\n"
-    "    add r2, sp, #0x38\n"
-    "    movs r3, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xd8\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2174_4\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, #0x20\n"
-    "    movs r0, #8\n"
-    "    lsls r6, r0, #5\n"
-    "    movs r1, #0x20\n"
-    "    orrs r6, r1\n"
-    "    lsls r0, r0, #0xa\n"
-    "    orrs r6, r0\n"
-    "    str r6, [sp, #0x3c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    mov r5, r8\n"
-    "    adds r5, #0x82\n"
-    "    str r5, [sp, #0xb8]\n"
-    "    movs r3, #0x20\n"
-    "    add r3, sb\n"
-    "    mov sl, r3\n"
-    "    cmp sp, r1\n"
-    "    beq .Lraw_game_state_2174_0\n"
-    ".Lraw_game_state_2173_8:\n"
-    "    strh r6, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2173_8\n"
-    ".Lraw_game_state_2174_0:\n"
-    "    ldr r3, [r2]\n"
-    "    b .Lraw_game_state_2223_10\n"
-    ".Lraw_game_state_2174_4: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2174_8:\n"
-    "    add r2, sp, #0x40\n"
-    "    movs r3, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xd8\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2185_4\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r7, r8\n"
-    "    adds r7, #0x20\n"
-    "    adds r3, r2, #0\n"
-    "    movs r0, #8\n"
-    "    lsls r2, r0, #5\n"
-    "    movs r1, #0x20\n"
-    "    orrs r2, r1\n"
-    "    lsls r0, r0, #0xa\n"
-    "    orrs r2, r0\n"
-    "    str r2, [sp, #0x44]\n"
-    "    mov r4, sp\n"
-    "    add r6, sp, #0x20\n"
-    "    adds r5, r7, #0\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x48\n"
-    "    str r0, [sp, #0xa4]\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0x4c\n"
-    "    str r1, [sp, #0xa8]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x82\n"
-    "    str r0, [sp, #0xb8]\n"
-    "    movs r1, #0x20\n"
-    "    add r1, sb\n"
-    "    mov sl, r1\n"
-    "    cmp sp, r6\n"
-    "    beq .Lraw_game_state_2180_6\n"
-    "    adds r0, r2, #0\n"
-    ".Lraw_game_state_2179_14:\n"
-    "    strh r0, [r4]\n"
-    "    adds r4, #2\n"
-    "    cmp r4, r6\n"
-    "    bne .Lraw_game_state_2179_14\n"
-    ".Lraw_game_state_2180_6:\n"
-    "    ldr r3, [r3]\n"
-    "    adds r0, r7, #0\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2186_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #0xa\n"
-    "    add r2, sp, #0x48\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2185_4\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldr r3, [sp, #0xa4]\n"
-    "    ldr r0, .Lraw_game_state_2187_0\n"
-    "    str r0, [sp, #0x4c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    cmp sp, r1\n"
-    "    bne .Lraw_game_state_2184_6\n"
-    "    b .Lraw_game_state_2223_8\n"
-    ".Lraw_game_state_2184_6:\n"
-    "    ldr r5, [sp, #0xa8]\n"
-    "    ldr r2, [r5]\n"
-    ".Lraw_game_state_2184_10:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2184_10\n"
-    "    b .Lraw_game_state_2223_8\n"
-    ".Lraw_game_state_2185_4: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2186_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2187_0: .word 0x00002529\n"
-    ".Lraw_game_state_2188_0:\n"
-    "    cmp r6, #1\n"
-    "    bne .Lraw_game_state_2188_6\n"
-    "    b .Lraw_game_state_2214_0\n"
-    ".Lraw_game_state_2188_6:\n"
-    "    cmp r6, #1\n"
-    "    bgt .Lraw_game_state_2189_12\n"
-    "    cmp r6, #0\n"
-    "    beq .Lraw_game_state_2203_0\n"
-    "    mov r6, r8\n"
-    "    adds r6, #0x82\n"
-    "    str r6, [sp, #0xb8]\n"
-    "    movs r0, #0x20\n"
-    "    add r0, sb\n"
-    "    mov sl, r0\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2189_12:\n"
-    "    cmp r6, #2\n"
-    "    bne .Lraw_game_state_2190_2\n"
-    "    b .Lraw_game_state_2226_0\n"
-    ".Lraw_game_state_2190_2:\n"
-    "    mov r1, r8\n"
-    "    adds r1, #0x82\n"
-    "    str r1, [sp, #0xb8]\n"
-    "    movs r2, #0x20\n"
-    "    add r2, sb\n"
-    "    mov sl, r2\n"
-    "    cmp r6, #3\n"
-    "    beq .Lraw_game_state_2191_4\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2191_4:\n"
-    "    add r2, sp, #0x50\n"
-    "    movs r3, #0xa\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2200_0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x20\n"
-    "    ldr r6, .Lraw_game_state_2200_4\n"
-    "    str r6, [sp, #0x54]\n"
-    "    mov r1, sp\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r5, r0, #0\n"
-    "    add r7, sp, #0x58\n"
-    "    add r3, sp, #0x5c\n"
-    "    mov sb, r3\n"
-    "    cmp sp, r4\n"
-    "    beq .Lraw_game_state_2195_2\n"
-    ".Lraw_game_state_2194_10:\n"
-    "    strh r6, [r1]\n"
-    "    adds r1, #2\n"
-    "    cmp r1, r4\n"
-    "    bne .Lraw_game_state_2194_10\n"
-    ".Lraw_game_state_2195_2:\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2201_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #0xa\n"
-    "    add r2, sp, #0x58\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2200_0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    adds r3, r7, #0\n"
-    "    ldr r0, .Lraw_game_state_2202_0\n"
-    "    str r0, [sp, #0x5c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    cmp sp, r1\n"
-    "    bne .Lraw_game_state_2199_0\n"
-    "    b .Lraw_game_state_2223_8\n"
-    ".Lraw_game_state_2199_0:\n"
-    "    mov r5, sb\n"
-    "    ldr r2, [r5]\n"
-    ".Lraw_game_state_2199_4:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2199_4\n"
-    "    b .Lraw_game_state_2223_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2200_0: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2200_4: .word 0x00002529\n"
-    ".Lraw_game_state_2201_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2202_0: .word 0x00006A32\n"
-    ".Lraw_game_state_2203_0:\n"
-    "    add r2, sp, #0x60\n"
-    "    movs r3, #0xa\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2212_8\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x20\n"
-    "    ldr r6, .Lraw_game_state_2212_12\n"
-    "    str r6, [sp, #0x64]\n"
-    "    mov r1, sp\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r5, r0, #0\n"
-    "    add r7, sp, #0x68\n"
-    "    mov r3, sp\n"
-    "    adds r3, #0x6c\n"
-    "    str r3, [sp, #0xac]\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0x82\n"
-    "    str r3, [sp, #0xb8]\n"
-    "    movs r3, #0x20\n"
-    "    add r3, sb\n"
-    "    mov sl, r3\n"
-    "    cmp sp, r4\n"
-    "    beq .Lraw_game_state_2207_12\n"
-    ".Lraw_game_state_2207_4:\n"
-    "    strh r6, [r1]\n"
-    "    adds r1, #2\n"
-    "    cmp r1, r4\n"
-    "    bne .Lraw_game_state_2207_4\n"
-    ".Lraw_game_state_2207_12:\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2213_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #0xa\n"
-    "    add r2, sp, #0x68\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2212_8\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    adds r3, r7, #0\n"
-    "    ldr r0, .Lraw_game_state_2212_12\n"
-    "    str r0, [sp, #0x6c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    cmp sp, r1\n"
-    "    beq .Lraw_game_state_2223_8\n"
-    "    ldr r5, [sp, #0xac]\n"
-    "    ldr r2, [r5]\n"
-    ".Lraw_game_state_2211_12:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2211_12\n"
-    "    b .Lraw_game_state_2223_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2212_8: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2212_12: .word 0x00006A32\n"
-    ".Lraw_game_state_2213_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2214_0:\n"
-    "    add r2, sp, #0x70\n"
-    "    movs r3, #0xa\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2224_8\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r0, r8\n"
-    "    adds r0, #0x20\n"
-    "    ldr r6, .Lraw_game_state_2224_12\n"
-    "    str r6, [sp, #0x74]\n"
-    "    mov r1, sp\n"
-    "    add r4, sp, #0x20\n"
-    "    adds r5, r0, #0\n"
-    "    add r7, sp, #0x78\n"
-    "    mov r3, sp\n"
-    "    adds r3, #0x7c\n"
-    "    str r3, [sp, #0xb0]\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0x82\n"
-    "    str r3, [sp, #0xb8]\n"
-    "    movs r3, #0x20\n"
-    "    add r3, sb\n"
-    "    mov sl, r3\n"
-    "    cmp sp, r4\n"
-    "    beq .Lraw_game_state_2219_0\n"
-    ".Lraw_game_state_2218_8:\n"
-    "    strh r6, [r1]\n"
-    "    adds r1, #2\n"
-    "    cmp r1, r4\n"
-    "    bne .Lraw_game_state_2218_8\n"
-    ".Lraw_game_state_2219_0:\n"
-    "    ldr r3, [r2]\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2225_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #0xa\n"
-    "    add r2, sp, #0x78\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2224_8\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    adds r3, r7, #0\n"
-    "    ldr r0, .Lraw_game_state_2224_12\n"
-    "    str r0, [sp, #0x7c]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    cmp sp, r1\n"
-    "    beq .Lraw_game_state_2223_8\n"
-    "    ldr r5, [sp, #0xb0]\n"
-    "    ldr r2, [r5]\n"
-    ".Lraw_game_state_2223_0:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2223_0\n"
-    ".Lraw_game_state_2223_8:\n"
-    "    ldr r3, [r3]\n"
-    ".Lraw_game_state_2223_10:\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2225_0\n"
-    "    bl _call_via_r4\n"
-    "    b .Lraw_game_state_2236_12\n"
-    ".Lraw_game_state_2224_8: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2224_12: .word 0x00006A32\n"
-    ".Lraw_game_state_2225_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2226_0:\n"
-    "    add r2, sp, #0x80\n"
-    "    movs r3, #0xa\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2244_0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    mov r6, r8\n"
-    "    adds r6, #0x20\n"
-    "    ldr r4, .Lraw_game_state_2244_4\n"
-    "    add r0, sp, #0x84\n"
-    "    str r4, [r0]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    adds r5, r6, #0\n"
-    "    add r7, sp, #0x88\n"
-    "    mov r3, sp\n"
-    "    adds r3, #0x8c\n"
-    "    str r3, [sp, #0xb4]\n"
-    "    mov r3, r8\n"
-    "    adds r3, #0x82\n"
-    "    str r3, [sp, #0xb8]\n"
-    "    movs r3, #0x20\n"
-    "    add r3, sb\n"
-    "    mov sl, r3\n"
-    "    cmp sp, r1\n"
-    "    beq .Lraw_game_state_2231_2\n"
-    ".Lraw_game_state_2230_10:\n"
-    "    strh r4, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2230_10\n"
-    ".Lraw_game_state_2231_2:\n"
-    "    ldr r3, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2245_0\n"
-    "    bl _call_via_r4\n"
-    "    movs r3, #0xa\n"
-    "    add r2, sp, #0x88\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_game_state_2244_0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x20\n"
-    "    adds r3, r7, #0\n"
-    "    ldr r0, .Lraw_game_state_2246_0\n"
-    "    ldr r5, [sp, #0xb4]\n"
-    "    str r0, [r5]\n"
-    "    mov r0, sp\n"
-    "    add r1, sp, #0x20\n"
-    "    add r2, sp, #0x8c\n"
-    "    cmp sp, r1\n"
-    "    beq .Lraw_game_state_2235_14\n"
-    "    ldr r2, [r2]\n"
-    ".Lraw_game_state_2235_6:\n"
-    "    strh r2, [r0]\n"
-    "    adds r0, #2\n"
-    "    cmp r0, r1\n"
-    "    bne .Lraw_game_state_2235_6\n"
-    ".Lraw_game_state_2235_14:\n"
-    "    ldr r3, [r3]\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sp\n"
-    "    mov r2, r8\n"
-    "    ldr r4, .Lraw_game_state_2245_0\n"
-    "    bl _call_via_r4\n"
-    ".Lraw_game_state_2236_12:\n"
-    "    movs r0, #1\n"
-    "    ldr r6, [sp, #0xb8]\n"
-    "    strb r0, [r6]\n"
-    ".Lraw_game_state_2237_2:\n"
-    "    ldr r1, [sp, #0xa0]\n"
-    "    ldr r2, [sp, #0x90]\n"
-    "    adds r0, r1, r2\n"
-    "    lsls r0, r0, #2\n"
-    "    mov r3, sl\n"
-    "    adds r5, r3, r0\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x60\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x20\n"
-    "    adds r2, r5, #0\n"
-    "    adds r2, #0x40\n"
-    "    movs r3, #0x1f\n"
-    "    ldr r4, [sp, #0x94]\n"
-    "    ands r4, r3\n"
-    "    movs r3, #0x20\n"
-    "    rsbs r3, r3, #0\n"
-    "    ldr r6, [sp, #0x9c]\n"
-    "    ands r3, r6\n"
-    "    orrs r3, r4\n"
-    "    lsls r3, r3, #0x18\n"
-    "    lsrs r3, r3, #0x18\n"
-    "    ldr r4, .Lraw_game_state_2247_0\n"
-    "    ands r6, r4\n"
-    "    orrs r6, r3\n"
-    "    movs r3, #0x1f\n"
-    "    ldr r4, [sp, #0x98]\n"
-    "    ands r4, r3\n"
-    "    lsls r4, r4, #5\n"
-    "    ldr r3, .Lraw_game_state_2244_0\n"
-    "    ands r3, r6\n"
-    "    orrs r3, r4\n"
-    "    lsls r3, r3, #0x10\n"
-    "    lsrs r3, r3, #0x10\n"
-    "    ldr r4, .Lraw_game_state_2247_4\n"
-    "    ands r6, r4\n"
-    "    orrs r6, r3\n"
-    "    str r6, [sp, #0x9c]\n"
-    "    adds r3, r6, #0\n"
-    "    ldr r4, .Lraw_game_state_2245_0\n"
-    "    bl _call_via_r4\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x82\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    ".Lraw_game_state_2242_14:\n"
-    "    add sp, #0xc0\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_2244_0: .word 0xFFFFFC1F\n"
-    ".Lraw_game_state_2244_4: .word 0x00006A32\n"
-    ".Lraw_game_state_2245_0: .word BlendRgb5PaletteBank\n"
-    ".Lraw_game_state_2246_0: .word 0x00002529\n"
-    ".Lraw_game_state_2247_0: .word 0xFFFFFF00\n"
-    ".Lraw_game_state_2247_4: .word 0xFFFF0000\n"
-);
+static inline u8 * NextSpritePaletteBank(u8 * bank)
+{
+    return bank + sizeof(IndexedResourcePaletteBank);
+}
+
+extern "C" void CopySpritePaletteBank(void *, void const *, u32) asm("memcpy");
+
+static inline void FillSpritePaletteTint(u16 * first, u16 * last, u32 const * value)
+{
+    for (; first != last; ++first)
+        *first = *value;
+}
+
+static inline void FillSpritePaletteTintWithScopedEnd(u16 * first, u16 * tint_colors, u32 const * value)
+{
+    u16 * last;
+    // Keep the address of the end of the tint bank separate from the running cursor.
+    THUMB_REGISTER_SCOPE(2, last = tint_colors + sizeof(IndexedResourcePaletteBank) / sizeof(u16););
+    for (; first != last; ++first)
+        *first = *value;
+}
+
+static inline Rgb5BlendWeights MakeSpritePaletteBlendWeights(u32 first_weight, u32 second_weight)
+{
+    Rgb5BlendWeights value;
+    Rgb5BlendWeights * fields = &value;
+    fields->first = first_weight;
+    fields->second = second_weight;
+    return value;
+}
+
+// Each call owns a blend-weight slot, keeping the two tint banks separate in agbcp.
+#define TINT_SPRITE_PALETTE_BANK(DST, SRC, TINT_WEIGHT, PALETTE_WEIGHT, TINT) \
+    do \
+    { \
+        Rgb5BlendWeights weights; \
+        u32 color; \
+        u8 * destination; \
+        { \
+            Rgb5BlendWeights * fields = &weights; \
+            { \
+                u32 tint_weight = (TINT_WEIGHT); \
+                fields->first = tint_weight; \
+            } \
+            { \
+                u32 palette_weight = (PALETTE_WEIGHT); \
+                fields->second = palette_weight; \
+            } \
+        } \
+        destination = (DST); \
+        { \
+            Rgb5BlendWeights * packed_weights = &weights; \
+            color = (TINT); \
+            FillSpritePaletteTint(tint_colors, tint_colors + sizeof(IndexedResourcePaletteBank) / sizeof(u16), &color); \
+            BlendRgb5PaletteBank(reinterpret_cast<u16 *>(destination), tint_colors, reinterpret_cast<u16 const *>((SRC)), *packed_weights); \
+        } \
+    } while (0)
+
+// The byte receiver keeps the original ARM ABI's argument setup order.
+extern "C" void SetWorldSpritePaletteColors(u8 * world_bytes, u16 const * colors, u32 palette_resource, u8 apply_environment_tint)
+{
+    u16 tint_colors[sizeof(IndexedResourcePaletteBank) / sizeof(u16)];
+    u8 * resource_bytes;
+    u8 * transition_base;
+    u8 * output_resource;
+    u32 temporary_channel;
+    u32 palette_word;
+    u32 dirty;
+    u32 blend_factor;
+    u32 transition_weight;
+    u32 first_weight;
+    u32 second_weight;
+    u32 weather;
+    i32 period;
+
+    // Interior maps only receive the source bank.
+    if (GetMapData(*reinterpret_cast<i32 const *>(
+            *reinterpret_cast<u8 * const *>(world_bytes + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, map))
+            + offsetof(GameSceneWorldMap, map_data_id)))->environment != MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        u8 * resource = world_bytes + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, palette_cache) + offsetof(GameScenePaletteCache, resources);
+        resource = resource + palette_resource * sizeof(GameScenePaletteResource);
+        CopySpritePaletteBank(resource, colors, sizeof(IndexedResourcePaletteBank));
+        resource[offsetof(GameScenePaletteResource, palette_dirty)] = 1;
+        // Keep the tint flag in its argument register through the copy.
+        THUMB_REGISTER_SCOPE(2, resource[offsetof(GameScenePaletteResource, apply_environment_tint)] = apply_environment_tint;);
+        return;
+    }
+    {
+        i32 map = *reinterpret_cast<i32 const *>(
+            *reinterpret_cast<u8 * const *>(world_bytes + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, map))
+            + offsetof(GameSceneWorldMap, map));
+        u32 const * saved_weather = reinterpret_cast<u32 const *>(
+            *reinterpret_cast<u8 * const *>(world_bytes + offsetof(GameSceneWorld, save))
+            + offsetof(GameStateSaveImage, clock) + offsetof(GameStateClock, weather_today));
+        // The summit maps select their weather independently of the saved weather.
+        switch (static_cast<MaryMapId>(map))
+        {
+            case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+            case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+                weather = WEATHER_SUNNY;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+                weather = WEATHER_RAIN;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+                weather = WEATHER_SNOW;
+                break;
+            default:
+                weather = *saved_weather;
+                break;
+        }
+    }
+    {
+        blend_factor = *reinterpret_cast<u8 const *>(world_bytes + offsetof(GameSceneWorld, time_palette_blend));
+        transition_weight = 30;
+        // Keep the transition-bank base and period in separate registers.
+        THUMB_REGISTER_SCOPE(8,
+                             transition_base = world_bytes + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, palette_cache) +
+                                 offsetof(GameScenePaletteCache, resources) - sizeof(IndexedResourcePaletteBank););
+        THUMB_REGISTER_SCOPE(8, period = *reinterpret_cast<i32 const *>(world_bytes + offsetof(GameSceneWorld, time_of_day_period)););
+        first_weight = static_cast<u8>(blend_factor);
+        second_weight = transition_weight - blend_factor;
+    }
+    {
+        u8 * resource = world_bytes + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, palette_cache) + offsetof(GameScenePaletteCache, resources);
+        resource = resource + palette_resource * sizeof(GameScenePaletteResource);
+        CopySpritePaletteBank(resource, colors, sizeof(IndexedResourcePaletteBank));
+        {
+            u8 * dirty_flag = resource + offsetof(GameScenePaletteResource, palette_dirty);
+            dirty = 1;
+            *dirty_flag = dirty;
+        }
+        resource[offsetof(GameScenePaletteResource, apply_environment_tint)] = apply_environment_tint;
+        resource_bytes = resource;
+    }
+    if (apply_environment_tint == 0)
+    {
+        *reinterpret_cast<IndexedResourcePaletteBank *>(resource_bytes + sizeof(IndexedResourcePaletteBank)) = *reinterpret_cast<IndexedResourcePaletteBank const *>(resource_bytes);
+        *reinterpret_cast<IndexedResourcePaletteBank *>(NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank))) =
+            *reinterpret_cast<IndexedResourcePaletteBank const *>(resource_bytes);
+        resource_bytes[offsetof(GameScenePaletteResource, palette_dirty)] = dirty;
+        goto blend_transitions;
+    }
+    switch (weather)
+    {
+        case WEATHER_SUNNY:
+        case WEATHER_TYPHOON:
+        case WEATHER_SNOWSTORM:
+            switch (period)
+            {
+                case TIME_OF_DAY_PERIOD_NIGHT:
+                    TINT_SPRITE_PALETTE_BANK(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, 10, 20, RGB(9, 9, 9));
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 9, 21, RGB(10, 29, 6));
+                    } while (0);
+                    break;
+                case TIME_OF_DAY_PERIOD_MORNING:
+                {
+                    Rgb5BlendWeights weights;
+                    u32 color;
+                    u8 * destination;
+                    {
+                        Rgb5BlendWeights * fields = &weights;
+                        {
+                            u32 tint_weight = 9;
+                            fields->first = tint_weight;
+                        }
+                        {
+                            u32 palette_weight = 21;
+                            fields->second = palette_weight;
+                        }
+                    }
+                    destination = resource_bytes + sizeof(IndexedResourcePaletteBank);
+                    {
+                        Rgb5BlendWeights * packed_weights = &weights;
+                        color = RGB(10, 29, 6);
+                        FillSpritePaletteTint(tint_colors, tint_colors + sizeof(IndexedResourcePaletteBank) / sizeof(u16), &color);
+                        BlendRgb5PaletteBank(reinterpret_cast<u16 *>(destination), tint_colors, reinterpret_cast<u16 const *>(resource_bytes), *packed_weights);
+                    }
+                    CopySpritePaletteBank(
+                        NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, sizeof(IndexedResourcePaletteBank));
+                    break;
+                }
+                case TIME_OF_DAY_PERIOD_AFTERNOON:
+                {
+                    Rgb5BlendWeights weights;
+                    u32 color;
+                    u8 * destination;
+                    CopySpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, sizeof(IndexedResourcePaletteBank));
+                    {
+                        Rgb5BlendWeights * fields = &weights;
+                        {
+                            u32 tint_weight = 3;
+                            fields->first = tint_weight;
+                        }
+                        {
+                            u32 palette_weight = 27;
+                            fields->second = palette_weight;
+                        }
+                    }
+                    destination = NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank));
+                    {
+                        Rgb5BlendWeights * packed_weights = &weights;
+                        temporary_channel = 8;
+                        color = ((temporary_channel << 5) | (palette_word = 0x20)) | (temporary_channel << 10);
+                        palette_word = reinterpret_cast<uptr>(resource_bytes);
+                        FillSpritePaletteTintWithScopedEnd(tint_colors, tint_colors, &color);
+                        BlendRgb5PaletteBank(reinterpret_cast<u16 *>(destination), tint_colors, reinterpret_cast<u16 const *>(resource_bytes), *packed_weights);
+                    }
+                    break;
+                }
+                case TIME_OF_DAY_PERIOD_EVENING:
+                {
+                    Rgb5BlendWeights weights;
+                    u32 color;
+                    {
+                        u8 * destination;
+                        {
+                            Rgb5BlendWeights * fields = &weights;
+                            {
+                                u32 tint_weight = 3;
+                                fields->first = tint_weight;
+                            }
+                            {
+                                u32 palette_weight = 27;
+                                fields->second = palette_weight;
+                            }
+                        }
+                        destination = resource_bytes + sizeof(IndexedResourcePaletteBank);
+                        {
+                            Rgb5BlendWeights * packed_weights = &weights;
+                            u32 tint_channel;
+                            u32 packed_tint;
+                            u16 * first_color;
+                            u16 * last_color;
+                            u32 const * tint_value;
+                            // Materialize the repeated channel before bringing in the tint pointer.
+                            THUMB_REGISTER_SCOPE(4, tint_channel = 8;);
+                            packed_tint = (tint_channel << 5) | 0x20;
+                            packed_tint |= (tint_channel << 10);
+                            color = packed_tint;
+                            first_color = tint_colors;
+                            last_color = tint_colors + sizeof(IndexedResourcePaletteBank) / sizeof(u16);
+                            tint_value = &color;
+                            for (; first_color != last_color; ++first_color)
+                            {
+                                do
+                                {
+                                    *first_color = *tint_value;
+                                } while (0);
+                            }
+                            // agbcp sees these palette temporaries before folding the always-zero test.
+                            if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
+                            {
+                                u32 first_address;
+                                u32 second_address;
+                                // Keep the alternative palette bases distinct during allocation.
+                                THUMB_REGISTER_SCOPE(8, first_address = reinterpret_cast<uptr>(resource_bytes) + 1;);
+                                THUMB_REGISTER_SCOPE(4, second_address = reinterpret_cast<uptr>(resource_bytes) + 2;);
+                                asm("" : "=m"(*reinterpret_cast<u32 *>(destination)) : "g"(first_address));
+                                THUMB_REGISTER_SCOPE(2, asm("" : "=m"(*reinterpret_cast<u32 *>(destination + 4)) : "g"(second_address)););
+                                asm(""
+                                    : "=m"(*reinterpret_cast<u32 *>(tint_colors + 4))
+                                    : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
+                            }
+                            BlendRgb5PaletteBank(
+                                reinterpret_cast<u16 *>(destination), tint_colors, reinterpret_cast<u16 const *>(resource_bytes), *packed_weights);
+                        }
+                    }
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 10, 20, RGB(9, 9, 9));
+                    } while (0);
+                    break;
+                }
+            }
+            break;
+        case WEATHER_RAIN:
+        case WEATHER_SNOW:
+            switch (period)
+            {
+                case TIME_OF_DAY_PERIOD_NIGHT:
+                    TINT_SPRITE_PALETTE_BANK(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, 10, 20, RGB(9, 9, 9));
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    } while (0);
+                    break;
+                case TIME_OF_DAY_PERIOD_MORNING:
+                    TINT_SPRITE_PALETTE_BANK(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    } while (0);
+                    break;
+                case TIME_OF_DAY_PERIOD_AFTERNOON:
+                    TINT_SPRITE_PALETTE_BANK(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    } while (0);
+                    break;
+                case TIME_OF_DAY_PERIOD_EVENING:
+                    TINT_SPRITE_PALETTE_BANK(resource_bytes + sizeof(IndexedResourcePaletteBank), resource_bytes, 10, 20, RGB(18, 17, 26));
+                    // Keep the second bank separate as agbcp assigns the call registers.
+                    do
+                    {
+                        TINT_SPRITE_PALETTE_BANK(
+                            NextSpritePaletteBank(resource_bytes + sizeof(IndexedResourcePaletteBank)), resource_bytes, 10, 20, RGB(9, 9, 9));
+                    } while (0);
+                    break;
+            }
+            break;
+    }
+    resource_bytes[offsetof(GameScenePaletteResource, palette_dirty)] = 1;
+blend_transitions:
+    {
+        u8 * palette_base = transition_base + sizeof(IndexedResourcePaletteBank);
+        // Both color temporaries must reach register allocation before this test is folded away.
+        // The copies are within the local tint bank and produce no runtime stores.
+        if (((reinterpret_cast<uptr>(palette_base) & (1u << 6)) >> 7))
+        {
+            THUMB_REGISTER_SCOPE(4, temporary_channel = 8;);
+            memcpy(tint_colors + 4, &temporary_channel, sizeof(temporary_channel));
+            asm("" : : "m"(tint_colors[4]));
+            palette_word = 0x20;
+            memcpy(tint_colors + 8, &palette_word, sizeof(palette_word));
+
+        }
+        {
+            i32 resource_offset = palette_resource * sizeof(GameScenePaletteResource);
+            THUMB_REGISTER_SCOPE(8, output_resource = palette_base + resource_offset;);
+        }
+        // Preserve the palette address assignment through the same late dead-code pass.
+        if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7))
+        {
+            THUMB_REGISTER_SCOPE(8, asm("" : "+g"(output_resource) : "g"(palette_base)););
+        }
+    }
+    BlendRgb5PaletteBank(
+        reinterpret_cast<u16 *>(output_resource + 3 * sizeof(IndexedResourcePaletteBank)),
+        reinterpret_cast<u16 const *>(output_resource + sizeof(IndexedResourcePaletteBank)),
+        reinterpret_cast<u16 const *>(output_resource + 2 * sizeof(IndexedResourcePaletteBank)), MakeSpritePaletteBlendWeights(first_weight, second_weight));
+    output_resource[offsetof(GameScenePaletteResource, palette_dirty)] = 1;
+}
+
+#undef TINT_SPRITE_PALETTE_BANK
 
 
 void GameSceneWorld::QueueDogBallRemoval(u8 missing_terrain)
