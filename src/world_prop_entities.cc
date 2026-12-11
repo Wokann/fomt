@@ -4,6 +4,7 @@
 #include "entity_ui.hh"
 #include "entity_auxiliary_sprites.hh"
 #include "animal_actor.hh"
+#include "thumb_register_scope.h"
 #include "event_state.hh"
 #include <stdlib.h>
 
@@ -167,266 +168,183 @@ bool DogBallEntity::IsInFlight() const
     return in_flight;
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdateFlight__13DogBallEntity\n"
-    "UpdateFlight__13DogBallEntity:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, r8\n"
-    "    push\t{r7}\n"
-    "    sub\tsp, #68\t@ 0x44\n"
-    "    adds\tr6, r0, #0\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #37\t@ 0x25\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038126\n"
-    "    b .Lus_080382F4\n"
-    ".Lus_08038126:\n"
-    "    ldr\tr7, [r6, #0]\n"
-    "    ldrh\tr2, [r6, #4]\n"
-    "    ldr\tr1, [r7, #0]\n"
-    "    mov\tr0, sp\n"
-    "    ldr\tr3, [r1, #52]\t@ 0x34\n"
-    "    adds\tr1, r7, #0\n"
-    "    bl _call_via_r3\n"
-    "    mov\tr8, sp\n"
-    "    ldr\tr1, [r6, #32]\n"
-    "    ldr r0, .Lus_080381A0\n"
-    "    adds\tr1, r1, r0\n"
-    "    str\tr1, [r6, #32]\n"
-    "    ldr\tr0, [r6, #28]\n"
-    "    adds\tr0, r0, r1\n"
-    "    str\tr0, [r6, #28]\n"
-    "    cmp\tr0, #0\n"
-    "    bgt .Lus_0803814C\n"
-    "    b .Lus_0803825C\n"
-    ".Lus_0803814C:\n"
-    "    ldr\tr1, [r6, #20]\n"
-    "    add\tr0, sp, #52\t@ 0x34\n"
-    "    ldr\tr2, [r1, #12]\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr1, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr2, [sp, #56]\t@ 0x38\n"
-    "    str\tr1, [sp, #60]\t@ 0x3c\n"
-    "    str\tr2, [sp, #64]\t@ 0x40\n"
-    "    add\tr5, sp, #12\n"
-    "    movs\tr2, #32\n"
-    "    mov\tr8, r2\n"
-    "    movs\tr1, #33\t@ 0x21\n"
-    "    str\tr1, [sp, #12]\n"
-    "    movs\tr0, #33\t@ 0x21\n"
-    "    negs\tr0, r0\n"
-    "    str\tr0, [r5, #4]\n"
-    "    str\tr0, [r5, #8]\n"
-    "    str\tr1, [r5, #12]\n"
-    "    add\tr1, sp, #28\n"
-    "    mov\tr0, sp\n"
-    "    ldmia\tr0!, {r2, r3, r4}\n"
-    "    stmia\tr1!, {r2, r3, r4}\n"
-    "    ldr\tr3, [sp, #60]\t@ 0x3c\n"
-    "    ldr\tr4, [sp, #64]\t@ 0x40\n"
-    "    str\tr3, [sp, #40]\t@ 0x28\n"
-    "    str\tr4, [sp, #44]\t@ 0x2c\n"
-    "    mov\tr4, r8\n"
-    "    str\tr4, [r5, #36]\t@ 0x24\n"
-    "    ldr\tr4, [r6, #8]\n"
-    "    ldr\tr7, [r6, #12]\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #36\t@ 0x24\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    cmp\tr0, #1\n"
-    "    beq .Lus_080381AE\n"
-    "    cmp\tr0, #1\n"
-    "    bgt .Lus_080381A4\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_080381D4\n"
-    "    b .Lus_08038250\n"
-    ".Lus_080381A0: .word 0xFFFFB85D\n"
-    ".Lus_080381A4:\n"
-    "    cmp\tr0, #2\n"
-    "    beq .Lus_08038230\n"
-    "    cmp\tr0, #3\n"
-    "    beq .Lus_08038204\n"
-    "    b .Lus_08038250\n"
-    ".Lus_080381AE:\n"
-    "    ldr\tr1, [sp, #16]\n"
-    "    ldr\tr0, [sp, #48]\t@ 0x30\n"
-    "    cmn\tr1, r0\n"
-    "    bge .Lus_080381C0\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl RefreshUp__21TerrainMovementBounds\n"
-    "    ldr\tr0, [sp, #16]\n"
-    "    b .Lus_080381C2\n"
-    ".Lus_080381C0:\n"
-    "    adds\tr0, r1, #0\n"
-    ".Lus_080381C2:\n"
-    "    lsls\tr1, r0, #16\n"
-    "    ldr r0, .Lus_080381D0\n"
-    "    cmp\tr1, r0\n"
-    "    bgt .Lus_080381F0\n"
-    "    ldr r5, .Lus_080381D0\n"
-    "    adds\tr7, r7, r5\n"
-    "    b .Lus_08038250\n"
-    ".Lus_080381D0: .word 0xFFFE38E4\n"
-    ".Lus_080381D4:\n"
-    "    ldr\tr1, [sp, #12]\n"
-    "    ldr\tr0, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr1, r0\n"
-    "    ble .Lus_080381E6\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl RefreshDown__21TerrainMovementBounds\n"
-    "    ldr\tr0, [sp, #12]\n"
-    "    b .Lus_080381E8\n"
-    ".Lus_080381E6:\n"
-    "    adds\tr0, r1, #0\n"
-    ".Lus_080381E8:\n"
-    "    lsls\tr1, r0, #16\n"
-    "    ldr r0, .Lus_080381F4\n"
-    "    cmp\tr1, r0\n"
-    "    bgt .Lus_080381F8\n"
-    ".Lus_080381F0:\n"
-    "    adds\tr7, r7, r1\n"
-    "    b .Lus_08038250\n"
-    ".Lus_080381F4: .word 0x0001C71B\n"
-    ".Lus_080381F8:\n"
-    "    ldr r0, .Lus_08038200\n"
-    "    adds\tr7, r7, r0\n"
-    "    b .Lus_08038250\n"
-    "    .align 2, 0\n"
-    ".Lus_08038200: .word 0x0001C71C\n"
-    ".Lus_08038204:\n"
-    "    ldr\tr1, [sp, #24]\n"
-    "    ldr\tr0, [sp, #48]\t@ 0x30\n"
-    "    cmp\tr1, r0\n"
-    "    ble .Lus_08038216\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl RefreshRight__21TerrainMovementBounds\n"
-    "    ldr\tr0, [sp, #24]\n"
-    "    b .Lus_08038218\n"
-    ".Lus_08038216:\n"
-    "    adds\tr0, r1, #0\n"
-    ".Lus_08038218:\n"
-    "    lsls\tr1, r0, #16\n"
-    "    ldr r0, .Lus_08038228\n"
-    "    cmp\tr1, r0\n"
-    "    ble .Lus_08038222\n"
-    "    ldr r1, .Lus_0803822C\n"
-    ".Lus_08038222:\n"
-    "    adds\tr4, r4, r1\n"
-    "    b .Lus_08038250\n"
-    "    .align 2, 0\n"
-    ".Lus_08038228: .word 0x0001C71B\n"
-    ".Lus_0803822C: .word 0x0001C71C\n"
-    ".Lus_08038230:\n"
-    "    ldr\tr1, [sp, #20]\n"
-    "    ldr\tr0, [sp, #48]\t@ 0x30\n"
-    "    cmn\tr1, r0\n"
-    "    bge .Lus_08038242\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl RefreshLeft__21TerrainMovementBounds\n"
-    "    ldr\tr0, [sp, #20]\n"
-    "    b .Lus_08038244\n"
-    ".Lus_08038242:\n"
-    "    adds\tr0, r1, #0\n"
-    ".Lus_08038244:\n"
-    "    lsls\tr1, r0, #16\n"
-    "    ldr r0, .Lus_08038258\n"
-    "    cmp\tr1, r0\n"
-    "    bgt .Lus_08038222\n"
-    "    ldr r2, .Lus_08038258\n"
-    "    adds\tr4, r4, r2\n"
-    ".Lus_08038250:\n"
-    "    str\tr4, [r6, #8]\n"
-    "    str\tr7, [r6, #12]\n"
-    "    b .Lus_080382F4\n"
-    "    .align 2, 0\n"
-    ".Lus_08038258: .word 0xFFFE38E4\n"
-    ".Lus_0803825C:\n"
-    "    movs\tr0, #0\n"
-    "    str\tr0, [r6, #28]\n"
-    "    strb\tr0, [r4, #0]\n"
-    "    add\tr4, sp, #12\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    ldr\tr0, [r6, #24]\n"
-    "    adds\tr1, r4, #0\n"
-    "    movs\tr2, #6\n"
-    "    bl memcpy\n"
-    "    ldr\tr0, [r6, #8]\n"
-    "    ldr\tr1, [r6, #12]\n"
-    "    asrs\tr0, r0, #19\n"
-    "    mov\tip, r0\n"
-    "    asrs\tr3, r1, #19\n"
-    "    ldr\tr1, [sp, #0]\n"
-    "    mov\tr5, r8\n"
-    "    ldrh\tr0, [r5, #8]\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_080382A8\n"
-    "    cmp\tip, r0\n"
-    "    bhi .Lus_080382A8\n"
-    "    ldrh\tr2, [r5, #10]\n"
-    "    cmp\tr3, r2\n"
-    "    bhi .Lus_080382A8\n"
-    "    ldr\tr2, [sp, #4]\n"
-    "    muls\tr0, r3\n"
-    "    add\tr0, ip\n"
-    "    cmp\tr2, #0\n"
-    "    beq .Lus_080382A2\n"
-    "    adds\tr0, r2, r0\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    ".Lus_080382A2:\n"
-    "    lsls\tr0, r0, #2\n"
-    "    adds\tr0, r1, r0\n"
-    "    b .Lus_080382AA\n"
-    ".Lus_080382A8:\n"
-    "    movs\tr0, #0\n"
-    ".Lus_080382AA:\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_080382C2\n"
-    "    ldr\tr0, [r7, #0]\n"
-    "    movs\tr3, #158\t@ 0x9e\n"
-    "    lsls\tr3, r3, #1\n"
-    "    adds\tr0, r0, r3\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    adds\tr0, r7, #0\n"
-    "    movs\tr1, #1\n"
-    "    bl _call_via_r2\n"
-    "    b .Lus_080382F4\n"
-    ".Lus_080382C2:\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #30\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_080382DE\n"
-    "    ldr\tr0, [r7, #0]\n"
-    "    movs\tr4, #158\t@ 0x9e\n"
-    "    lsls\tr4, r4, #1\n"
-    "    adds\tr0, r0, r4\n"
-    "    ldr\tr2, [r0, #0]\n"
-    "    adds\tr0, r7, #0\n"
-    "    movs\tr1, #0\n"
-    "    bl _call_via_r2\n"
-    "    b .Lus_080382F4\n"
-    ".Lus_080382DE:\n"
-    "    ldr\tr0, [r6, #0]\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    ldr\tr2, [r1, #64]\t@ 0x40\n"
-    "    movs\tr1, #43\t@ 0x2b\n"
-    "    bl _call_via_r2\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_080382F4\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl NotifyDogActorBallLanded\n"
-    ".Lus_080382F4:\n"
-    "    add\tsp, #68\t@ 0x44\n"
-    "    pop\t{r3}\n"
-    "    mov\tr8, r3\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-);
+namespace
+{
+
+// The hidden result pointer lets the landing position reuse the airborne bounds storage.
+extern "C" void ReadDogBallLandingLocation(Location *, AEntity const *) asm("GetLocation__C7AEntity");
+// Refresh an axis only while its cached distance is outside the probe range.
+static inline i32 GetFlightDownLimit(TerrainMovementBounds * edges)
+{
+    i32 cached = edges->down_limit;
+    if (cached > edges->max_distance)
+    {
+        edges->RefreshDown();
+        return edges->down_limit;
+    }
+    return cached;
+}
+
+static inline i32 GetFlightUpLimit(TerrainMovementBounds * edges)
+{
+    i32 cached = edges->up_limit;
+    if (cached < -edges->max_distance)
+    {
+        edges->RefreshUp();
+        return edges->up_limit;
+    }
+    return cached;
+}
+
+static inline i32 GetFlightLeftLimit(TerrainMovementBounds * edges)
+{
+    i32 cached = edges->left_limit;
+    if (cached < -edges->max_distance)
+    {
+        edges->RefreshLeft();
+        return edges->left_limit;
+    }
+    return cached;
+}
+
+static inline i32 GetFlightRightLimit(TerrainMovementBounds * edges)
+{
+    i32 cached = edges->right_limit;
+    if (cached > edges->max_distance)
+    {
+        edges->RefreshRight();
+        return edges->right_limit;
+    }
+    return cached;
+}
+
+static inline void InitializeFlightBounds(TerrainMovementBounds * edges, MapTerrainView const * map,
+                                          Box const * collision_box, i32 probe_distance)
+{
+    edges->down_limit = probe_distance + 1;
+    edges->up_limit = -probe_distance - 1;
+    edges->left_limit = -probe_distance - 1;
+    edges->right_limit = probe_distance + 1;
+    edges->terrain = *map;
+    edges->box = *collision_box;
+    edges->max_distance = probe_distance;
+}
+
+static inline FieldRenderTileAttributes const * GetDogBallLandingTile(
+    MapTerrainView const * terrain, u32 tile_x, u32 tile_y)
+{
+    FieldRenderTileAttributes const * attributes = terrain->attributes;
+    u32 width = terrain->width;
+    if (attributes && tile_x <= width && tile_y <= terrain->height)
+    {
+        u8 const * indices = terrain->indices;
+        u32 index = width * tile_y + tile_x;
+        if (indices)
+            return attributes + indices[index];
+        return attributes + index;
+    }
+    return nullptr;
+}
+
+enum
+{
+    DogBallGravityQ16 = 18339,
+    DogBallTravelQ16 = 116508,
+    DogBallProbeDistance = 32,
+    DogBallTerrainTileShift = 19,
+};
+} // namespace
+
+void DogBallEntity::UpdateFlight()
+{
+    if (!in_flight)
+        return;
+    GameObject * world = GetGameWorld(*this);
+    u16 map = location_map;
+    MapTerrainView terrain = world->GetMapTerrain(map);
+    MapTerrainView const * landing_terrain = &terrain;
+    // The airborne bounds and landing position have disjoint lifetimes.
+    u8 flight_storage[sizeof(TerrainMovementBounds)] ALIGN(4);
+    vertical_velocity_q16 -= DogBallGravityQ16;
+    height_q16 += vertical_velocity_q16;
+    if (height_q16 > 0)
+    {
+        // Preserve the returned box before initializing the terrain probe.
+        Box box_result;
+        Box collision_box;
+        box_result = GetBox();
+        collision_box = box_result;
+        InitializeFlightBounds(reinterpret_cast<TerrainMovementBounds *>(flight_storage), &terrain,
+                               &collision_box, DogBallProbeDistance);
+        i32 next_x = x_q16;
+        i32 next_y = y_q16;
+        switch (throw_direction)
+        {
+            case FACING_UP: {
+                i32 step_q16 = GetFlightUpLimit(reinterpret_cast<TerrainMovementBounds *>(flight_storage)) * 0x10000;
+                if (step_q16 > -DogBallTravelQ16)
+                    next_y += step_q16;
+                else
+                    next_y -= DogBallTravelQ16;
+                break;
+            }
+            case FACING_DOWN: {
+                i32 step_q16 = GetFlightDownLimit(reinterpret_cast<TerrainMovementBounds *>(flight_storage)) * 0x10000;
+                if (step_q16 < DogBallTravelQ16)
+                    next_y += step_q16;
+                else
+                    next_y += DogBallTravelQ16;
+                break;
+            }
+            case FACING_RIGHT: {
+                i32 step_q16 = GetFlightRightLimit(reinterpret_cast<TerrainMovementBounds *>(flight_storage)) * 0x10000;
+                if (step_q16 < DogBallTravelQ16)
+                    next_x += step_q16;
+                else
+                    next_x += DogBallTravelQ16;
+                break;
+            }
+            case FACING_LEFT: {
+                i32 step_q16 = GetFlightLeftLimit(reinterpret_cast<TerrainMovementBounds *>(flight_storage)) * 0x10000;
+                if (step_q16 > -DogBallTravelQ16)
+                    next_x += step_q16;
+                else
+                    next_x -= DogBallTravelQ16;
+                break;
+            }
+        }
+        x_q16 = next_x;
+        y_q16 = next_y;
+    }
+    else
+    {
+        height_q16 = 0;
+        in_flight = false;
+        Location * landing;
+        // Keep the shared slot address live across the location copy and dog callback.
+        THUMB_REGISTER_SCOPE(2, landing = reinterpret_cast<Location *>(flight_storage));
+        ReadDogBallLandingLocation(landing, this);
+        *saved_location = *landing;
+        i32 landing_x = x_q16;
+        i32 landing_y = y_q16;
+        FieldRenderTileAttributes const * tile = GetDogBallLandingTile(
+            landing_terrain, landing_x >> DogBallTerrainTileShift, landing_y >> DogBallTerrainTileShift);
+        if (tile == nullptr)
+        {
+            world->QueueDogBallRemoval(true);
+        }
+        else if (tile->fields.water)
+        {
+            world->QueueDogBallRemoval(false);
+        }
+        else
+        {
+            DogActor * dog = static_cast<DogActor *>(GetGameWorld(*this)->GetEntity(ENTITY_FARM_DOG));
+            if (dog != nullptr)
+                NotifyDogActorBallLanded(dog, *landing);
+        }
+    }
+}
 
 void DogBallEntity::Update(EntityUpdateContext const & context)
 {
