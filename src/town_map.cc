@@ -9,6 +9,8 @@
 #include "compression.hh"
 #include "hardware_dma.hh"
 #include "hardware_blend.hh"
+#include "hardware_sound.hh"
+#include "ui_text_window_border.hh"
 #include <memory>
 #include <algorithm>
 
@@ -1010,398 +1012,225 @@ TownMapUiScene::~TownMapUiScene()
 }
 
 
-asm_unified(
-    ".text\n"
-    "    .global Run__14TownMapUiScene\n"
-    "    .thumb_func\n"
-    "Run__14TownMapUiScene:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x44\n"
-    "    str r0, [sp, #0x34]\n"
-    "    str r0, [sp, #0x38]\n"
-    "    ldr r7, [r1, #4]\n"
-    "    adds r0, r7, #0\n"
-    "\tbl GetHardwareDisplayState\n"
-    "    adds r2, r0, #0\n"
-    "    adds r5, r2, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    movs r3, #0xe2\n"
-    "    lsls r3, r3, #5\n"
-    "    adds r0, r3, #0\n"
-    "    strh r0, [r1]\n"
-    "    strh r0, [r2]\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r3, .Lraw_code_0803EE94_67358_4\n"
-    "    adds r0, r0, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_code_0803EE94_67332_4\n"
-    "    movs r0, #0xf2\n"
-    "    lsls r0, r0, #5\n"
-    "    strh r0, [r2]\n"
-    ".Lraw_code_0803EE94_67332_4:\n"
-    "    movs r1, #0xf2\n"
-    "    lsls r1, r1, #5\n"
-    "    adds r0, r1, #0\n"
-    "    mov r2, sp\n"
-    "    strh r0, [r2, #0x10]\n"
-    "    strh r0, [r5, #0xe]\n"
-    "    movs r3, #0xea\n"
-    "    lsls r3, r3, #5\n"
-    "    adds r0, r3, #0\n"
-    "    strh r0, [r2, #0x10]\n"
-    "    strh r0, [r5, #0xc]\n"
-    "    adds r0, r7, #0\n"
-    "\tbl LoadTownMapBackground\n"
-    "    ldr r1, .Lraw_code_0803EE94_67358_8\n"
-    "    adds r0, r1, #0\n"
-    "    mov r2, sp\n"
-    "    strh r0, [r2, #0x10]\n"
-    "    strh r0, [r5, #0xa]\n"
-    "    ldr r0, .Lraw_code_0803EE94_67359_0\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .Lraw_code_0803EE94_67360_0\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r1, .Lraw_code_0803EE94_67361_0\n"
-    "\tbl CopyHardwareDma3\n"
-    "    movs r0, #0\n"
-    "    ldr r1, .Lraw_code_0803EE94_67361_4\n"
-    "    movs r2, #0x20\n"
-    "\tbl FillHardwareDma3\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    ldr r1, .Lraw_code_0803EE94_67361_8\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #4\n"
-    "\tbl FillHardwareDma3\n"
-    "    movs r0, #3\n"
-    "    str r0, [sp]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #4]\n"
-    "    movs r0, #0xf\n"
-    "    str r0, [sp, #8]\n"
-    "    ldr r0, .Lraw_code_0803EE94_67361_8\n"
-    "    movs r1, #0x13\n"
-    "    movs r2, #0xa\n"
-    "    movs r3, #0xb\n"
-    "\tbl DrawUiTextWindowBorder\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #0x1c\n"
-    "    ldr r1, [r7, #8]\n"
-    "    adds r1, #0x10\n"
-    "    adds r0, r4, #0\n"
-    "    movs r2, #1\n"
-    "\tbl UpdateMapClockStatusHudCalendar\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r1, [r0, #8]\n"
-    "    adds r0, r4, #0\n"
-    "\tbl SetMapClockStatusHudWeather\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x18\n"
-    "\tbl OpenUiWindowImmediately\n"
-    "    ldrh r0, [r5, #8]\n"
-    "    movs r1, #0x40\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r5, #8]\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0xf0\n"
-    "    lsls r1, r1, #7\n"
-    "    movs r2, #0xc8\n"
-    "    lsls r2, r2, #6\n"
-    "\tbl UpdateTownMapHotspot\n"
-    "    adds r0, r7, #0\n"
-    "\tbl FadeInTownMap\n"
-    "    mov r3, sp\n"
-    "    adds r3, #0x24\n"
-    "    str r3, [sp, #0x3c]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0x2c\n"
-    "    str r0, [sp, #0x40]\n"
-    "    b .Lraw_code_0803EE94_67407_0\n"
-    ".Lraw_code_0803EE94_67358_4: .word 0x00002210\n"
-    ".Lraw_code_0803EE94_67358_8: .word 0x00001C48\n"
-    ".Lraw_code_0803EE94_67359_0: .word gUiSharedTiles\n"
-    ".Lraw_code_0803EE94_67360_0: .word gUiSharedTileByteCount\n"
-    ".Lraw_code_0803EE94_67361_0: .word 0x06008000\n"
-    ".Lraw_code_0803EE94_67361_4: .word 0x0600FFE0\n"
-    ".Lraw_code_0803EE94_67361_8: .word 0x0600E000\n"
-    ".Lraw_code_0803EE94_67362_0:\n"
-    "    movs r4, #1\n"
-    "    movs r0, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67389_0\n"
-    "    ldr r6, [r7, #0x10]\n"
-    "    cmp r6, #1\n"
-    "    bne .Lraw_code_0803EE94_67386_2\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #0x94\n"
-    "    ldr r1, [r5]\n"
-    "    cmp r1, #0x28\n"
-    "    beq .Lraw_code_0803EE94_67384_12\n"
-    "    ldr r2, .Lraw_code_0803EE94_67383_0\n"
-    "    mov r8, r2\n"
-    "    lsls r0, r1, #2\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    mov r1, r8\n"
-    "    adds r1, #8\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .Lraw_code_0803EE94_67384_0\n"
-    "    cmp r1, r0\n"
-    "    bgt .Lraw_code_0803EE94_67384_12\n"
-    "    movs r0, #0xb1\n"
-    "\tbl StartHardwareSong\n"
-    "    add r4, sp, #0x1c\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0\n"
-    "\tbl __23HardwareMusicPlayerSlotUc\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "\tbl FadeOut__23HardwareMusicPlayerSlotUs\n"
-    "    ldr r0, [r5]\n"
-    "    lsls r2, r0, #2\n"
-    "    adds r2, r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    add r2, r8\n"
-    "    ldr r0, [r7, #0xc]\n"
-    "    strb r6, [r0, #4]\n"
-    "    ldr r0, [r7, #0xc]\n"
-    "    adds r0, #6\n"
-    "    movs r3, #0xc\n"
-    "    ldrsh r6, [r2, r3]\n"
-    "    movs r3, #0xe\n"
-    "    ldrsh r1, [r2, r3]\n"
-    "    mov sb, r1\n"
-    "    add r1, sp, #0x14\n"
-    "    ldr r3, [r2, #8]\n"
-    "    ldr r2, .Lraw_code_0803EE94_67384_4\n"
-    "    mov sl, r2\n"
-    "    mov r2, sl\n"
-    "    ands r3, r2\n"
-    "    ldrh r4, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_67384_8\n"
-    "    mov r8, r2\n"
-    "    ands r2, r4\n"
-    "    orrs r2, r3\n"
-    "    strh r2, [r1]\n"
-    "    lsls r6, r6, #0x10\n"
-    "    lsrs r3, r6, #0x10\n"
-    "    movs r2, #0x3f\n"
-    "    mov ip, r2\n"
-    "    ands r3, r2\n"
-    "    lsls r3, r3, #2\n"
-    "    ldrb r5, [r1, #1]\n"
-    "    movs r4, #3\n"
-    "    adds r2, r4, #0\n"
-    "    ands r2, r5\n"
-    "    orrs r2, r3\n"
-    "    strb r2, [r1, #1]\n"
-    "    lsrs r6, r6, #0x16\n"
-    "    mov r3, sl\n"
-    "    ands r6, r3\n"
-    "    ldrh r3, [r1, #2]\n"
-    "    mov r2, r8\n"
-    "    ands r2, r3\n"
-    "    orrs r2, r6\n"
-    "    strh r2, [r1, #2]\n"
-    "    mov r2, sb\n"
-    "    lsls r2, r2, #0x10\n"
-    "    mov sb, r2\n"
-    "    lsrs r2, r2, #0x10\n"
-    "    mov r3, ip\n"
-    "    ands r2, r3\n"
-    "    lsls r2, r2, #2\n"
-    "    ldrb r3, [r1, #3]\n"
-    "    ands r4, r3\n"
-    "    orrs r4, r2\n"
-    "    strb r4, [r1, #3]\n"
-    "    mov r2, sb\n"
-    "    lsrs r2, r2, #0x16\n"
-    "    mov r3, sl\n"
-    "    ands r2, r3\n"
-    "    mov sb, r2\n"
-    "    ldrh r2, [r1, #4]\n"
-    "    mov r3, r8\n"
-    "    ands r3, r2\n"
-    "    mov r2, sb\n"
-    "    orrs r3, r2\n"
-    "    strh r3, [r1, #4]\n"
-    "    movs r2, #6\n"
-    "\tbl memcpy\n"
-    "    b .Lraw_code_0803EE94_67411_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_67383_0: .word gTownMapHotspots\n"
-    ".Lraw_code_0803EE94_67384_0: .word 0x00000233\n"
-    ".Lraw_code_0803EE94_67384_4: .word 0x000003FF\n"
-    ".Lraw_code_0803EE94_67384_8: .word 0xFFFFFC00\n"
-    ".Lraw_code_0803EE94_67384_12:\n"
-    "    movs r0, #0xc7\n"
-    "\tbl StartHardwareSong\n"
-    "    b .Lraw_code_0803EE94_67389_0\n"
-    ".Lraw_code_0803EE94_67386_2:\n"
-    "    movs r0, #0xca\n"
-    "\tbl StartHardwareSong\n"
-    "    ldrb r0, [r7, #0x14]\n"
-    "    eors r0, r4\n"
-    "    strb r0, [r7, #0x14]\n"
-    ".Lraw_code_0803EE94_67389_0:\n"
-    "    adds r0, r7, #0\n"
-    "\tbl GetHardwareHeldKeys\n"
-    "    adds r3, r0, #0\n"
-    "    str r3, [sp, #0x20]\n"
-    "    movs r5, #0\n"
-    "    movs r2, #0\n"
-    "    movs r4, #0\n"
-    "    lsls r1, r3, #0x18\n"
-    "    lsls r0, r3, #0x19\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    cmp r1, r0\n"
-    "    beq .Lraw_code_0803EE94_67393_6\n"
-    "    lsls r1, r3, #0x1a\n"
-    "    lsls r0, r3, #0x1b\n"
-    "    lsrs r4, r1, #0x1f\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    eors r4, r0\n"
-    ".Lraw_code_0803EE94_67393_6:\n"
-    "    movs r3, #0x80\n"
-    "    lsls r3, r3, #2\n"
-    "    cmp r4, #0\n"
-    "    beq .Lraw_code_0803EE94_67394_0\n"
-    "    subs r3, #0x96\n"
-    ".Lraw_code_0803EE94_67394_0:\n"
-    "    add r4, sp, #0x20\n"
-    "    ldrb r1, [r4, #1]\n"
-    "    movs r0, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67394_14\n"
-    "    lsls r3, r3, #1\n"
-    ".Lraw_code_0803EE94_67394_14:\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67395_12\n"
-    "    lsrs r0, r3, #0x1f\n"
-    "    adds r0, r3, r0\n"
-    "    asrs r3, r0, #1\n"
-    ".Lraw_code_0803EE94_67395_12:\n"
-    "    ldrb r1, [r4]\n"
-    "    movs r0, #0x80\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67396_8\n"
-    "    adds r2, r3, #0\n"
-    ".Lraw_code_0803EE94_67396_8:\n"
-    "    movs r0, #0x40\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67397_2\n"
-    "    subs r2, r2, r3\n"
-    ".Lraw_code_0803EE94_67397_2:\n"
-    "    movs r0, #0x20\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67397_12\n"
-    "    rsbs r5, r3, #0\n"
-    ".Lraw_code_0803EE94_67397_12:\n"
-    "    movs r0, #0x10\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_67398_6\n"
-    "    adds r5, r5, r3\n"
-    ".Lraw_code_0803EE94_67398_6:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r5, #0\n"
-    "\tbl UpdateTownMapHotspot\n"
-    "    movs r3, #0xe6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r7, r3\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .Lraw_code_0803EE94_67403_6\n"
-    ".Lraw_code_0803EE94_67401_12:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #8\n"
-    "\tbl UpdateIndexedResourceHandle\n"
-    "    adds r4, #0x1c\n"
-    "    cmp r4, r5\n"
-    "    bne .Lraw_code_0803EE94_67401_12\n"
-    ".Lraw_code_0803EE94_67403_6:\n"
-    "    adds r0, r7, #0\n"
-    "\tbl DrawTownMap\n"
-    "    adds r0, r7, #0\n"
-    "\tbl UpdateHardwareFrame\n"
-    ".Lraw_code_0803EE94_67407_0:\n"
-    "    adds r0, r7, #0\n"
-    "\tbl UpdateHardwareInput\n"
-    "    adds r0, r7, #0\n"
-    "\tbl GetHardwarePressedKeys\n"
-    "    adds r1, r0, #0\n"
-    "    movs r0, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_67411_12\n"
-    "    b .Lraw_code_0803EE94_67362_0\n"
-    ".Lraw_code_0803EE94_67411_12:\n"
-    "    adds r0, r7, #0\n"
-    "\tbl FadeOutTownMap\n"
-    "    ldr r0, [r7, #0xc]\n"
-    "    movs r4, #0\n"
-    "    str r4, [r7, #0xc]\n"
-    "    str r0, [sp, #0x10]\n"
-    "    add r1, sp, #0x10\n"
-    "    str r1, [sp, #0x24]\n"
-    "    ldr r2, [sp, #0x3c]\n"
-    "    str r0, [r2, #4]\n"
-    "    str r4, [sp, #0x10]\n"
-    "    str r0, [sp, #0xc]\n"
-    "    adds r1, r4, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_67417_0\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "\tbl _call_via_r2\n"
-    ".Lraw_code_0803EE94_67417_0:\n"
-    "    ldr r1, [sp, #0xc]\n"
-    "    add r3, sp, #0xc\n"
-    "    str r3, [sp, #0x2c]\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    str r1, [r0, #4]\n"
-    "    ldr r0, [sp, #0x2c]\n"
-    "    str r4, [r0]\n"
-    "    ldr r2, [sp, #0x38]\n"
-    "    str r1, [r2]\n"
-    "    ldr r1, [sp, #0xc]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_67421_0\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "\tbl _call_via_r2\n"
-    ".Lraw_code_0803EE94_67421_0:\n"
-    "    ldr r0, [sp, #0x34]\n"
-    "    add sp, #0x44\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
+// The display staging halfword and continuation pointer occupy the slot in separate phases.
+union TownMapRunSlot {
+    u16 display_flags;
+    SceneTransition * transition;
+};
+
+struct TownMapTransitionHandoff {
+    SceneTransition ** source;
+    SceneTransition * saved;
+};
+
+struct TownMapRunState {
+    SceneTransition * continuation;
+    TownMapRunSlot first_slot;
+    Location location;
+    u8 audio_storage[sizeof(HardwareMusicPlayerSlot)] ALIGN(4);
+    HardwareKeySnapshot keys;
+    TownMapTransitionHandoff first_handoff;
+    TownMapTransitionHandoff final_handoff;
+};
+
+static inline TownMapTransitionHandoff * StageTownMapTransition(
+    TownMapTransitionHandoff * handoff, SceneTransition ** source)
+{
+    SceneTransition * transition = *source;
+    handoff->source = source;
+    handoff->saved = transition;
+    return handoff;
+}
+
+static inline SceneTransition * ReleaseTownMapTransition(TownMapTransitionHandoff * handoff)
+{
+    SceneTransition * transition = handoff->saved;
+    // Read back the source slot before clearing the final temporary owner.
+    *static_cast<TownMapTransitionHandoff volatile *>(handoff)->source = nullptr;
+    return transition;
+}
+
+// Stage each display value as a halfword before copying it to the register shadow.
+#define STORE_TOWN_MAP_DISPLAY(register_shadow, value) \
+    ({ TownMapRunSlot * slot = &state.first_slot; \
+        *(register_shadow) = (static_cast<volatile u16 &>(slot->display_flags) = (value)); })
+
+// Keep the call arguments in the same order as the original register setup.
+static inline void FillTownMapBackground(i32 value, u32 address, u32 length)
+{
+    FillHardwareDma3(value, reinterpret_cast<void *>(address), length);
+}
+
+static inline void DrawTownMapClockBorder(u32 address)
+{
+    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(address), 19, 10, 11, 3, 0, 15);
+}
+
+static inline void SetInitialTownMapHotspot(TownMapUiCore * core, i32 x, i32 y)
+{
+    UpdateTownMapHotspot(core, x, y);
+}
+
+static inline void SetTownMapSelectionLocation(Location * destination,
+    TownMapHotspot const * hotspot, i32 x, i32 y)
+{
+    destination->map = static_cast<MaryMapId>(hotspot->map_id);
+    destination->x = x;
+    destination->y = y;
+}
+
+extern "C" void * CopyTownMapLocationBytes(void *, void const *, u32) asm("memcpy");
+
+// The original virtual entry constructs the continuation in the caller's return slot.
+extern "C" SceneTransitionOwner * RunTownMapScene(SceneTransitionOwner * result,
+    TownMapUiScene * scene) asm("Run__14TownMapUiScene");
+
+extern "C" SceneTransitionOwner * RunTownMapScene(SceneTransitionOwner * result,
+    TownMapUiScene * scene)
+{
+    TownMapRunState state;
+    SceneTransitionOwner * result_slot = result;
+    TownMapUiCore * core = scene->core;
+    HardwareDisplayRegisters * registers = &GetHardwareDisplayState(&core->state)->registers;
+    HardwareDisplayRegisters * background = registers;
+    enum {
+        DisplayControl = DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP,
+        ClockScreenBlock = 28,
+    };
+    STORE_TOWN_MAP_DISPLAY(&registers->control.dispcnt, DisplayControl);
+    GameStateSaveImage * save = core->save;
+    if (save->display_options.show_clock) {
+        u16 control = DisplayControl | DISPCNT_BG1_ON;
+        registers->control.dispcnt = control;
+    }
+    STORE_TOWN_MAP_DISPLAY(&background->background_control[3], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
+    STORE_TOWN_MAP_DISPLAY(&background->background_control[2], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
+    LoadTownMapBackground(core);
+    STORE_TOWN_MAP_DISPLAY(&background->background_control[1],
+        BGCNT_SCREENBASE(ClockScreenBlock) | BGCNT_MOSAIC | BGCNT_CHARBASE(2));
+
+    {
+        u32 const * tiles = gUiSharedTiles;
+        u32 tile_bytes = gUiSharedTileByteCount;
+        CopyHardwareDma3(tiles, BG_CHAR_BLOCKS[2], tile_bytes);
+    }
+    FillTownMapBackground(0, BG_VRAM + BG_VRAM_SIZE - TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+    FillTownMapBackground(-1, BG_SCREEN_ADDR(ClockScreenBlock), BG_SCREEN_SIZE);
+    DrawTownMapClockBorder(BG_SCREEN_ADDR(ClockScreenBlock));
+
+    UpdateMapClockStatusHudCalendar(&core->clock, core->save->clock.calendar, 1);
+    SetMapClockStatusHudWeather(&core->clock, core->save->clock.weather_today);
+    OpenUiWindowImmediately(&core->ui);
+    {
+        u16 * control = &background->background_control[0];
+        *control |= BGCNT_MOSAIC;
+    }
+    SetInitialTownMapHotspot(core, 120 << 8, 50 << 8);
+    FadeInTownMap(core);
+    TownMapRunSlot * first_slot = &state.first_slot;
+
+    for (;;) {
+        UpdateHardwareInput(&core->state);
+        i32 pressed = GetHardwarePressedKeys(&core->state);
+        if (pressed & B_BUTTON)
+            break;
+
+        i32 toggle = A_BUTTON;
+        // Keep the toggle value separate from the A-button test in the Thumb register allocation.
+        asm("" : "+l"(toggle) : "l"(pressed));
+        if (pressed & A_BUTTON) {
+            if (core->allow_teleport == 1) {
+                if (core->current_hotspot != TOWN_MAP_HOTSPOT_COUNT &&
+                    static_cast<i32>(gTownMapHotspots[core->current_hotspot].map_id) <= MAP_LAKE_MINE_FLOOR_255) {
+                    StartHardwareSong(AUDIO_SFX_FIREWORK_LAUNCH);
+                    HardwareMusicPlayerSlot * audio = reinterpret_cast<HardwareMusicPlayerSlot *>(state.audio_storage);
+                    ConstructHardwareMusicPlayerSlot(audio, 0);
+                    audio->FadeOut(2);
+
+                    TownMapHotspot const * hotspot = &gTownMapHotspots[core->current_hotspot];
+                    static_cast<TownMapSelectionTransition *>(core->continuation.get())->has_selection = true;
+                    {
+                        Location * destination =
+                            &static_cast<TownMapSelectionTransition *>(core->continuation.get())->location;
+                        i32 x = static_cast<i16>(hotspot->map_x);
+                        i32 y = static_cast<i16>(hotspot->map_y);
+                        SetTownMapSelectionLocation(&state.location, hotspot, x, y);
+                        CopyTownMapLocationBytes(destination, &state.location, sizeof(Location));
+                    }
+                    break;
+                }
+                StartHardwareSong(AUDIO_SFX_INCORRECT_ANSWER);
+            } else {
+                StartHardwareSong(AUDIO_SEQUENCE_202);
+                u8 show_alternate = core->show_alternate_text;
+                show_alternate ^= toggle;
+                core->show_alternate_text = show_alternate;
+            }
+        }
+
+        state.keys.value = GetHardwareHeldKeys(&core->state);
+        i32 delta_x = 0;
+        i32 delta_y = 0;
+        i32 diagonal = 0;
+        {
+            HardwareKeySnapshot held = state.keys;
+            // Normalize the directional keys one at a time in the original Thumb order.
+            u32 down = held.value << 24;
+            u32 up = held.value << 25;
+            if ((down >> 31) != (up >> 31)) {
+                u32 left = held.value << 26;
+                u32 right = held.value << 27;
+                diagonal = (left >> 31) != (right >> 31);
+            }
+        }
+        i32 speed = 512;
+        if (diagonal)
+            speed = 362;
+        {
+            HardwareKeySnapshot * held = &state.keys;
+            if (held->buttons.r)
+                speed *= 2;
+            if (held->buttons.l)
+                speed /= 2;
+            if (held->buttons.down)
+                delta_y = speed;
+            if (held->buttons.up)
+                delta_y -= speed;
+            if (held->buttons.left)
+                delta_x = -speed;
+            if (held->buttons.right)
+                delta_x += speed;
+        }
+        UpdateTownMapHotspot(core, delta_x, delta_y);
+        TownMapMarkers * markers = &core->markers;
+        TownMapMarker * marker = markers->first;
+        TownMapMarker * end = markers->last;
+        while (marker != end) {
+            UpdateIndexedResourceHandle(&marker->resource);
+            ++marker;
+        }
+        DrawTownMap(core);
+        UpdateHardwareFrame(core);
+    }
+
+    FadeOutTownMap(core);
+    state.first_slot.transition = core->continuation.release();
+    TownMapTransitionHandoff * first_handoff = StageTownMapTransition(&state.first_handoff, &state.first_slot.transition);
+    {
+        SceneTransition * continuation = first_handoff->saved;
+        first_slot->transition = nullptr;
+        state.continuation = continuation;
+    }
+    if (state.first_slot.transition != nullptr)
+        delete state.first_slot.transition;
+
+    StageTownMapTransition(&state.final_handoff, &state.continuation);
+    new (result_slot, TownMapStackPlacement()) SceneTransitionOwner(ReleaseTownMapTransition(&state.final_handoff));
+    delete state.continuation;
+    return result;
+}
+
+#undef STORE_TOWN_MAP_DISPLAY
 
 // TownMapUiScene copies these four IDs then resolves each from the Town Map
 // indexed resource archive before its UI is created.
