@@ -4,6 +4,7 @@
 #include "compression.hh"
 #include "game_state_types.hh"
 #include "hardware_input.hh"
+#include "gbasvc.h"
 #include "obj_tile_collection.hh"
 #include "obj_palette_collection.hh"
 
@@ -1793,2343 +1794,993 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
     }
 }
 
-asm_unified(
-    "    .global UpdateFrisbeeRound\n"
-    "    .thumb_func\n"
-    "UpdateFrisbeeRound:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x58\n"
-    "    adds r6, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x44]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5496_0\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r1, [r0]\n"
-    "    movs r0, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lauto_0805371C\n"
-    "    movs r0, #0\n"
-    "    bl .Lauto_08054A9A\n"
-    "    movs r0, r0\n"
-    ".Lraw_code_0803EE94_5496_0: .word 0x00002321\n"
-    "    .Lauto_0805371C:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5512_0\n"
-    "    adds r0, r6, r2\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r0, r3]\n"
-    "    cmp r0, #9\n"
-    "    bls .Lauto_0805372A\n"
-    "    b .Lauto_08053AD2\n"
-    "    .Lauto_0805372A:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5512_4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_code_0803EE94_5512_0: .word 0x0000232A\n"
-    ".Lraw_code_0803EE94_5512_4: .word .Lswitch_0805373C\n"
-    ".Lswitch_0805373C: .word .Lraw_code_0803EE94_5515_0\n"
-    "    .word .Lauto_08053AD2\n"
-    "    .word .Lraw_code_0803EE94_5518_8\n"
-    "    .word .Lauto_08053AD2\n"
-    "    .word .Lraw_code_0803EE94_5520_2\n"
-    "    .word .Lraw_code_0803EE94_5526_4\n"
-    "    .word .Lauto_08053AD2\n"
-    "    .word .Lraw_code_0803EE94_5540_4\n"
-    "    .word .Lraw_code_0803EE94_5544_8\n"
-    "    .word .Lauto_08053AD2\n"
-    ".Lraw_code_0803EE94_5515_0:\n"
-    "    movs r4, #0x80\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r6, r4\n"
-    "    movs r1, #0x8a\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r5, .Lraw_code_0803EE94_5518_4\n"
-    "    adds r1, r6, r5\n"
-    "    b .Lraw_code_0803EE94_5585_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5518_4: .word 0x0000232A\n"
-    ".Lraw_code_0803EE94_5518_8:\n"
-    "    movs r7, #0x80\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    movs r1, #0x8a\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    b .Lauto_08053AD2\n"
-    ".Lraw_code_0803EE94_5520_2:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5525_4\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #7\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5525_8\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #5\n"
-    "    str r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5525_12\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    movs r4, #0x80\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r6, r4\n"
-    "    movs r1, #0x92\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r5, .Lraw_code_0803EE94_5526_0\n"
-    "    adds r1, r6, r5\n"
-    "    b .Lraw_code_0803EE94_5585_4\n"
-    ".Lraw_code_0803EE94_5525_4: .word 0x000022D0\n"
-    ".Lraw_code_0803EE94_5525_8: .word 0x000022D4\n"
-    ".Lraw_code_0803EE94_5525_12: .word 0x000022DE\n"
-    ".Lraw_code_0803EE94_5526_0: .word 0x0000232A\n"
-    ".Lraw_code_0803EE94_5526_4:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5538_12\n"
-    "    adds r3, r6, r7\n"
-    "    ldrh r0, [r3]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5539_0\n"
-    "    adds r5, r6, r1\n"
-    "    strh r0, [r5]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5539_4\n"
-    "    adds r2, r6, r4\n"
-    "    subs r7, #4\n"
-    "    adds r4, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r4]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    movs r1, #0xc0\n"
-    "    lsls r1, r1, #0xa\n"
-    "    cmp r0, r1\n"
-    "    ble .Lraw_code_0803EE94_5528_10\n"
-    "    str r1, [r2]\n"
-    ".Lraw_code_0803EE94_5528_10:\n"
-    "    movs r0, #2\n"
-    "    ldrsh r1, [r2, r0]\n"
-    "    ldrh r0, [r3]\n"
-    "    subs r0, r0, r1\n"
-    "    strh r0, [r3]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #0x2f\n"
-    "    bgt .Lraw_code_0803EE94_5531_6\n"
-    "    movs r0, #0x8f\n"
-    "    strh r0, [r3]\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #7\n"
-    "    str r0, [r2]\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #5\n"
-    "    str r0, [r4]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5539_8\n"
-    "    adds r1, r6, r2\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_5531_6:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5539_12\n"
-    "    adds r0, r6, r4\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r0, r7]\n"
-    "    cmp r0, #0x10\n"
-    "    beq .Lraw_code_0803EE94_5532_4\n"
-    "    b .Lauto_08053AD2\n"
-    ".Lraw_code_0803EE94_5532_4:\n"
-    "    movs r0, #0\n"
-    "    ldrsh r2, [r5, r0]\n"
-    "    ldrh r1, [r3]\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r3, r4]\n"
-    "    cmp r2, r0\n"
-    "    bge .Lraw_code_0803EE94_5533_4\n"
-    "    movs r1, #0x30\n"
-    ".Lraw_code_0803EE94_5533_4:\n"
-    "    lsls r0, r1, #0x10\n"
-    "    asrs r5, r0, #0x10\n"
-    "    subs r0, r2, r5\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r4, r0, #0x10\n"
-    "    cmp r4, #1\n"
-    "    ble .Lraw_code_0803EE94_5537_12\n"
-    "    bl rand\n"
-    "    asrs r0, r0, #8\n"
-    "    adds r1, r4, #0\n"
-    "    bl __modsi3\n"
-    "    adds r0, r5, r0\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r1, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #0x2f\n"
-    "    bgt .Lraw_code_0803EE94_5537_12\n"
-    "    movs r1, #0x30\n"
-    ".Lraw_code_0803EE94_5537_12:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5538_12\n"
-    "    adds r0, r6, r5\n"
-    "    strh r1, [r0]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5540_0\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #7\n"
-    "    b .Lraw_code_0803EE94_5585_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5538_12: .word 0x000022D8\n"
-    ".Lraw_code_0803EE94_5539_0: .word 0x000022DA\n"
-    ".Lraw_code_0803EE94_5539_4: .word 0x000022D0\n"
-    ".Lraw_code_0803EE94_5539_8: .word 0x000022DE\n"
-    ".Lraw_code_0803EE94_5539_12: .word 0x00002328\n"
-    ".Lraw_code_0803EE94_5540_0: .word 0x0000232A\n"
-    ".Lraw_code_0803EE94_5540_4:\n"
-    "    movs r1, #0x8c\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5541_4\n"
-    "    b .Lauto_08053AD2\n"
-    ".Lraw_code_0803EE94_5541_4:\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    movs r1, #0x96\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r3, .Lraw_code_0803EE94_5544_0\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5544_4\n"
-    "    adds r1, r6, r4\n"
-    "    b .Lraw_code_0803EE94_5585_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5544_0: .word 0x00002320\n"
-    ".Lraw_code_0803EE94_5544_4: .word 0x0000232A\n"
-    ".Lraw_code_0803EE94_5544_8:\n"
-    "    movs r5, #0x8c\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r0, r6, r5\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5545_8\n"
-    "    b .Lraw_code_0803EE94_5582_10\n"
-    ".Lraw_code_0803EE94_5545_8:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5549_8\n"
-    "    adds r1, r6, r7\n"
-    "    ldrb r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r0, r0, #0x18\n"
-    "    cmp r0, #3\n"
-    "    beq .Lraw_code_0803EE94_5546_12\n"
-    "    b .Lraw_code_0803EE94_5582_10\n"
-    ".Lraw_code_0803EE94_5546_12:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5549_12\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0xa0\n"
-    "    lsls r0, r0, #0xf\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5550_0\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x88\n"
-    "    lsls r0, r0, #0xf\n"
-    "    str r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5550_4\n"
-    "    adds r4, r6, r3\n"
-    "    movs r5, #0\n"
-    "    ldrsh r0, [r4, r5]\n"
-    "    cmp r0, #0x30\n"
-    "    bne .Lraw_code_0803EE94_5550_12\n"
-    "    subs r7, #0xb0\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, .Lraw_code_0803EE94_5550_8\n"
-    "    str r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_5554_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5549_8: .word 0x00002320\n"
-    ".Lraw_code_0803EE94_5549_12: .word 0x00002294\n"
-    ".Lraw_code_0803EE94_5550_0: .word 0x00002298\n"
-    ".Lraw_code_0803EE94_5550_4: .word 0x000022D8\n"
-    ".Lraw_code_0803EE94_5550_8: .word 0x000003E7\n"
-    ".Lraw_code_0803EE94_5550_12:\n"
-    "    bl rand\n"
-    "    ldr r1, .Lraw_code_0803EE94_5556_12\n"
-    "    adds r5, r6, r1\n"
-    "    movs r3, #0\n"
-    "    ldrsh r2, [r4, r3]\n"
-    "    movs r1, #0x8f\n"
-    "    subs r1, r1, r2\n"
-    "    lsls r4, r1, #2\n"
-    "    adds r4, r4, r1\n"
-    "    lsls r4, r4, #1\n"
-    "    asrs r0, r0, #8\n"
-    "    movs r1, #0xa\n"
-    "    bl __modsi3\n"
-    "    adds r4, r4, r0\n"
-    "    str r4, [r5]\n"
-    ".Lraw_code_0803EE94_5554_4:\n"
-    "    adds r0, r6, #0\n"
-    "    bl SelectFrisbeeThrowResult\n"
-    "    ldr r4, .Lraw_code_0803EE94_5557_0\n"
-    "    adds r1, r6, r4\n"
-    "    strh r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5556_12\n"
-    "    adds r0, r6, r5\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    bne .Lraw_code_0803EE94_5557_4\n"
-    "    movs r2, #0xa\n"
-    "    rsbs r2, r2, #0\n"
-    "    b .Lraw_code_0803EE94_5558_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5556_12: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5557_0: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_5557_4:\n"
-    "    cmp r1, #0xdb\n"
-    "    bgt .Lraw_code_0803EE94_5557_12\n"
-    "    movs r2, #0x10\n"
-    "    b .Lraw_code_0803EE94_5558_6\n"
-    ".Lraw_code_0803EE94_5557_12:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5565_8\n"
-    "    movs r2, #0x30\n"
-    "    cmp r1, r0\n"
-    "    bgt .Lraw_code_0803EE94_5558_6\n"
-    "    movs r2, #0x20\n"
-    ".Lraw_code_0803EE94_5558_6:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5565_12\n"
-    "    adds r4, r6, r7\n"
-    "    ldr r0, .Lraw_code_0803EE94_5566_0\n"
-    "    adds r1, r6, r0\n"
-    "    adds r2, #0x10\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, r0, r2\n"
-    "    str r0, [r4]\n"
-    "    ldr r0, [r1]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r4]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    str r0, [r4]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5566_4\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #2\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r4]\n"
-    "    asrs r0, r0, #8\n"
-    "    lsls r0, r0, #2\n"
-    "    bl Sqrt\n"
-    "    ldr r3, .Lraw_code_0803EE94_5566_8\n"
-    "    adds r1, r6, r3\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #8\n"
-    "    str r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5566_12\n"
-    "    adds r2, r6, r5\n"
-    "    asrs r0, r0, #3\n"
-    "    lsls r1, r0, #2\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5567_0\n"
-    "    cmp r1, r0\n"
-    "    bgt .Lraw_code_0803EE94_5563_6\n"
-    "    adds r0, #1\n"
-    "    str r0, [r2]\n"
-    ".Lraw_code_0803EE94_5563_6:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5567_4\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5567_8\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, [r4]\n"
-    "    asrs r0, r0, #2\n"
-    "    str r0, [r1]\n"
-    "    ldr r1, [r4]\n"
-    "    movs r0, #0x96\n"
-    "    lsls r0, r0, #0x11\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_5567_12\n"
-    "    movs r7, #0x10\n"
-    "    b .Lraw_code_0803EE94_5568_8\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5565_8: .word 0x000002BB\n"
-    ".Lraw_code_0803EE94_5565_12: .word 0x000022A0\n"
-    ".Lraw_code_0803EE94_5566_0: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5566_4: .word 0x000022A8\n"
-    ".Lraw_code_0803EE94_5566_8: .word 0x000022A4\n"
-    ".Lraw_code_0803EE94_5566_12: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5567_0: .word 0x0000FFFF\n"
-    ".Lraw_code_0803EE94_5567_4: .word 0x00002278\n"
-    ".Lraw_code_0803EE94_5567_8: .word 0x000022B4\n"
-    ".Lraw_code_0803EE94_5567_12:\n"
-    "    movs r0, #0xc8\n"
-    "    lsls r0, r0, #0x10\n"
-    "    movs r7, #8\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_5568_8\n"
-    "    movs r7, #0xc\n"
-    ".Lraw_code_0803EE94_5568_8:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5574_4\n"
-    "    adds r4, r6, r1\n"
-    "    ldr r2, .Lraw_code_0803EE94_5574_8\n"
-    "    adds r5, r6, r2\n"
-    "    ldr r0, [r5]\n"
-    "    adds r1, r7, #0\n"
-    "    bl __divsi3\n"
-    "    str r0, [r4]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5574_12\n"
-    "    adds r1, r6, r3\n"
-    "    str r0, [r1]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5575_0\n"
-    "    adds r2, r6, r4\n"
-    "    ldr r1, [r5]\n"
-    "    lsls r0, r1, #1\n"
-    "    adds r1, r0, r1\n"
-    "    str r1, [r2]\n"
-    "    subs r3, #0x20\n"
-    "    adds r0, r6, r3\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r0, r4]\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_5575_8\n"
-    "    ldr r0, .Lraw_code_0803EE94_5575_4\n"
-    "    adds r4, r6, r0\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xc\n"
-    "    ldr r0, [r5]\n"
-    "    b .Lraw_code_0803EE94_5577_0\n"
-    ".Lraw_code_0803EE94_5574_4: .word 0x000022AC\n"
-    ".Lraw_code_0803EE94_5574_8: .word 0x000022B4\n"
-    ".Lraw_code_0803EE94_5574_12: .word 0x000022B0\n"
-    ".Lraw_code_0803EE94_5575_0: .word 0x000022B8\n"
-    ".Lraw_code_0803EE94_5575_4: .word 0x000022BC\n"
-    ".Lraw_code_0803EE94_5575_8:\n"
-    "    ldr r0, [r5]\n"
-    "    asrs r0, r0, #1\n"
-    "    adds r0, r1, r0\n"
-    "    str r0, [r2]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5601_0\n"
-    "    adds r4, r6, r1\n"
-    "    ldr r0, [r5]\n"
-    "    asrs r1, r0, #1\n"
-    "    subs r0, r0, r1\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xc\n"
-    ".Lraw_code_0803EE94_5577_0:\n"
-    "    bl __divsi3\n"
-    "    str r0, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x1c\n"
-    "    movs r1, #0x95\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    ldr r2, .Lraw_code_0803EE94_5601_4\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    movs r3, #0x8b\n"
-    "    lsls r3, r3, #6\n"
-    "    adds r1, r6, r3\n"
-    "    movs r2, #1\n"
-    "    movs r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    movs r4, #0xd3\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r0, r6, r4\n"
-    "    strb r2, [r0]\n"
-    ".Lraw_code_0803EE94_5582_10:\n"
-    "    movs r5, #0x8c\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r0, r6, r5\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    cmp r0, #0\n"
-    "    bge .Lauto_08053AD2\n"
-    "    movs r7, #0x80\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r1, .Lraw_code_0803EE94_5601_8\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r0, .Lraw_code_0803EE94_5601_12\n"
-    "    adds r1, r6, r0\n"
-    ".Lraw_code_0803EE94_5585_4:\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, #1\n"
-    ".Lraw_code_0803EE94_5585_8:\n"
-    "    strh r0, [r1]\n"
-    "    .Lauto_08053AD2:\n"
-    "    movs r1, #0x8b\n"
-    "    lsls r1, r1, #6\n"
-    "    adds r0, r6, r1\n"
-    "    movs r2, #0\n"
-    "    ldrsh r4, [r0, r2]\n"
-    "    cmp r4, #1\n"
-    "    beq .Lauto_08053B04\n"
-    "    cmp r4, #1\n"
-    "    bgt .Lauto_08053AFC\n"
-    "    cmp r4, #0\n"
-    "    bne .Lauto_08053AEA\n"
-    "    b .Lauto_08053BEC\n"
-    "    .Lauto_08053AEA:\n"
-    "    b .Lauto_08053D36\n"
-    ".Lraw_code_0803EE94_5601_0: .word 0x000022BC\n"
-    ".Lraw_code_0803EE94_5601_4: .word 0x0000229C\n"
-    ".Lraw_code_0803EE94_5601_8: .word 0x00000195\n"
-    ".Lraw_code_0803EE94_5601_12: .word 0x0000232A\n"
-    "    .Lauto_08053AFC:\n"
-    "    cmp r4, #2\n"
-    "    bne .Lauto_08053B02\n"
-    "    b .Lauto_08053BFA\n"
-    "    .Lauto_08053B02:\n"
-    "    b .Lauto_08053D36\n"
-    "    .Lauto_08053B04:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5622_8\n"
-    "    adds r2, r6, r3\n"
-    "    ldr r5, .Lraw_code_0803EE94_5622_12\n"
-    "    adds r1, r6, r5\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5623_0\n"
-    "    adds r1, r6, r7\n"
-    "    movs r5, #0xa0\n"
-    "    lsls r5, r5, #0xf\n"
-    "    adds r0, r0, r5\n"
-    "    str r0, [r1]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5623_4\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r2, [r2]\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r2, r0\n"
-    "    bge .Lraw_code_0803EE94_5624_8\n"
-    "    ldr r4, .Lraw_code_0803EE94_5623_8\n"
-    "    adds r3, r6, r4\n"
-    "    ldr r0, [r3]\n"
-    "    cmp r2, r0\n"
-    "    ble .Lraw_code_0803EE94_5628_12\n"
-    "    ldr r5, .Lraw_code_0803EE94_5623_12\n"
-    "    adds r1, r6, r5\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5624_0\n"
-    "    adds r0, r0, r7\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5624_4\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r3]\n"
-    "    b .Lraw_code_0803EE94_5628_12\n"
-    ".Lraw_code_0803EE94_5622_8: .word 0x0000229C\n"
-    ".Lraw_code_0803EE94_5622_12: .word 0x000022A4\n"
-    ".Lraw_code_0803EE94_5623_0: .word 0x00002294\n"
-    ".Lraw_code_0803EE94_5623_4: .word 0x000022B4\n"
-    ".Lraw_code_0803EE94_5623_8: .word 0x000022B0\n"
-    ".Lraw_code_0803EE94_5623_12: .word 0x00002298\n"
-    ".Lraw_code_0803EE94_5624_0: .word 0xFFFF0000\n"
-    ".Lraw_code_0803EE94_5624_4: .word 0x000022AC\n"
-    ".Lraw_code_0803EE94_5624_8:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5631_0\n"
-    "    adds r3, r6, r1\n"
-    "    ldr r0, [r3]\n"
-    "    cmp r2, r0\n"
-    "    blt .Lraw_code_0803EE94_5628_12\n"
-    "    ldr r7, .Lraw_code_0803EE94_5631_4\n"
-    "    adds r2, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    movs r1, #0x80\n"
-    "    lsls r1, r1, #9\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    adds r7, #0x24\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r3]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r0, [r2, r1]\n"
-    "    cmp r0, #0x50\n"
-    "    ble .Lraw_code_0803EE94_5628_12\n"
-    "    str r5, [r2]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5631_8\n"
-    "    adds r1, r6, r2\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r1, r3]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_5628_12\n"
-    "    movs r5, #0xef\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r0, r6, r5\n"
-    "    strb r4, [r0]\n"
-    "    strh r4, [r1]\n"
-    ".Lraw_code_0803EE94_5628_12:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5631_12\n"
-    "    adds r2, r6, r7\n"
-    "    ldr r1, .Lraw_code_0803EE94_5632_0\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r0, [r0]\n"
-    "    subs r1, r1, r0\n"
-    "    str r1, [r2]\n"
-    "    cmp r1, #0\n"
-    "    blt .Lraw_code_0803EE94_5630_2\n"
-    "    b .Lauto_08053D36\n"
-    ".Lraw_code_0803EE94_5630_2:\n"
-    "    movs r1, #0\n"
-    "    str r1, [r2]\n"
-    "    movs r2, #0x8b\n"
-    "    lsls r2, r2, #6\n"
-    "    adds r0, r6, r2\n"
-    "    strh r1, [r0]\n"
-    "    b .Lauto_08053D36\n"
-    ".Lraw_code_0803EE94_5631_0: .word 0x000022B8\n"
-    ".Lraw_code_0803EE94_5631_4: .word 0x00002298\n"
-    ".Lraw_code_0803EE94_5631_8: .word 0x000022C2\n"
-    ".Lraw_code_0803EE94_5631_12: .word 0x000022A4\n"
-    ".Lraw_code_0803EE94_5632_0: .word 0x000022A8\n"
-    "    .Lauto_08053BEC:\n"
-    "    movs r3, #0xc6\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r6, r3\n"
-    "    movs r1, #0xc9\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    b .Lauto_08053D36\n"
-    "    .Lauto_08053BFA:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5671_0\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r5, .Lraw_code_0803EE94_5671_4\n"
-    "    adds r0, r6, r5\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5671_8\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r2, .Lraw_code_0803EE94_5671_12\n"
-    "    adds r0, r6, r2\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [r1]\n"
-    "    movs r2, #0xb9\n"
-    "    ldr r3, .Lraw_code_0803EE94_5672_0\n"
-    "    adds r1, r6, r3\n"
-    "    ldr r4, .Lraw_code_0803EE94_5672_4\n"
-    "    adds r0, r4, #0\n"
-    "    ldrh r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #0x30\n"
-    "    bls .Lauto_08053C2A\n"
-    "    b .Lauto_08053D2A\n"
-    "    .Lauto_08053C2A:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5672_8\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_code_0803EE94_5671_0: .word 0x00002294\n"
-    ".Lraw_code_0803EE94_5671_4: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5671_8: .word 0x00002298\n"
-    ".Lraw_code_0803EE94_5671_12: .word 0x0000226C\n"
-    ".Lraw_code_0803EE94_5672_0: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5672_4: .word 0xFFFFFCC1\n"
-    ".Lraw_code_0803EE94_5672_8: .word .Lswitch_08053C50\n"
-    ".Lswitch_08053C50: .word .Lraw_code_0803EE94_5685_8\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lraw_code_0803EE94_5685_0\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lraw_code_0803EE94_5685_4\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lraw_code_0803EE94_5685_12\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lraw_code_0803EE94_5686_0\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lauto_08053D2A\n"
-    "    .word .Lraw_code_0803EE94_5686_4\n"
-    ".Lraw_code_0803EE94_5685_0:\n"
-    "    movs r2, #0xb9\n"
-    "    b .Lauto_08053D2A\n"
-    ".Lraw_code_0803EE94_5685_4:\n"
-    "    movs r2, #0xbc\n"
-    "    b .Lauto_08053D2A\n"
-    ".Lraw_code_0803EE94_5685_8:\n"
-    "    movs r2, #0xb0\n"
-    "    b .Lauto_08053D2A\n"
-    ".Lraw_code_0803EE94_5685_12:\n"
-    "    movs r2, #0xc0\n"
-    "    b .Lauto_08053D2A\n"
-    ".Lraw_code_0803EE94_5686_0:\n"
-    "    movs r2, #0xc4\n"
-    "    b .Lauto_08053D2A\n"
-    ".Lraw_code_0803EE94_5686_4:\n"
-    "    movs r2, #0xc8\n"
-    "    .Lauto_08053D2A:\n"
-    "    movs r5, #0xc6\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r0, r6, r5\n"
-    "    adds r1, r2, #0\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    .Lauto_08053D36:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5744_2\n"
-    "    adds r5, r6, r7\n"
-    "    ldr r0, .Lraw_code_0803EE94_5744_6\n"
-    "    adds r4, r6, r0\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r5, r2]\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r4, r3]\n"
-    "    cmp r1, r0\n"
-    "    beq .Lauto_08053D5C\n"
-    "    movs r7, #0x8e\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r4, r2]\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldrh r0, [r4]\n"
-    "    strh r0, [r5]\n"
-    "    .Lauto_08053D5C:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5744_10\n"
-    "    adds r0, r6, r3\n"
-    "    ldrh r0, [r0]\n"
-    "    movs r1, #1\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Lauto_08053E24\n"
-    "    ldr r4, .Lraw_code_0803EE94_5744_14\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r5, .Lraw_code_0803EE94_5745_2\n"
-    "    adds r0, r6, r5\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5745_6\n"
-    "    adds r0, r0, r7\n"
-    "    ldr r1, [r1]\n"
-    "    cmp r1, r0\n"
-    "    ble .Lauto_08053DBC\n"
-    "    ldr r0, .Lraw_code_0803EE94_5745_10\n"
-    "    adds r3, r6, r0\n"
-    "    ldr r1, .Lraw_code_0803EE94_5745_14\n"
-    "    adds r2, r6, r1\n"
-    "    ldr r0, [r2]\n"
-    "    asrs r0, r0, #4\n"
-    "    ldr r1, [r3]\n"
-    "    subs r1, r1, r0\n"
-    "    str r1, [r3]\n"
-    "    ldr r0, [r2]\n"
-    "    asrs r0, r0, #1\n"
-    "    cmp r1, r0\n"
-    "    bge .Lauto_08053DD6\n"
-    "    b .Lauto_08053DD4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5744_2: .word 0x0000228A\n"
-    ".Lraw_code_0803EE94_5744_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5744_10: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5744_14: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5745_2: .word 0x00002294\n"
-    ".Lraw_code_0803EE94_5745_6: .word 0xFFF00000\n"
-    ".Lraw_code_0803EE94_5745_10: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5745_14: .word 0x00002274\n"
-    "    .Lauto_08053DBC:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5792_2\n"
-    "    adds r3, r6, r2\n"
-    "    ldr r4, .Lraw_code_0803EE94_5792_6\n"
-    "    adds r0, r6, r4\n"
-    "    ldr r1, [r0]\n"
-    "    asrs r1, r1, #4\n"
-    "    ldr r2, [r3]\n"
-    "    adds r2, r2, r1\n"
-    "    str r2, [r3]\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r2, r0\n"
-    "    ble .Lauto_08053DD6\n"
-    "    .Lauto_08053DD4:\n"
-    "    str r0, [r3]\n"
-    "    .Lauto_08053DD6:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5792_10\n"
-    "    adds r2, r6, r5\n"
-    "    ldr r7, .Lraw_code_0803EE94_5792_2\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    asrs r0, r0, #0x10\n"
-    "    subs r0, #0x60\n"
-    "    ldr r1, .Lraw_code_0803EE94_5792_14\n"
-    "    adds r2, r6, r1\n"
-    "    strh r0, [r2]\n"
-    "    movs r3, #0\n"
-    "    ldrsh r1, [r2, r3]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5793_2\n"
-    "    adds r0, r6, r4\n"
-    "    movs r5, #2\n"
-    "    ldrsh r0, [r0, r5]\n"
-    "    cmp r1, r0\n"
-    "    ble .Lauto_08053E02\n"
-    "    strh r0, [r2]\n"
-    "    .Lauto_08053E02:\n"
-    "    movs r7, #0xe1\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    b .Lauto_08053E2C\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5792_2: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5792_6: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5792_10: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5792_14: .word 0x000022C4\n"
-    ".Lraw_code_0803EE94_5793_2: .word 0x00002270\n"
-    "    .Lauto_08053E24:\n"
-    "    movs r2, #0xe1\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    strb r1, [r0]\n"
-    "    .Lauto_08053E2C:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5813_2\n"
-    "    adds r0, r6, r3\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r0, r4]\n"
-    "    cmp r0, #0x11\n"
-    "    bls .Lauto_08053E3C\n"
-    "    bl .Lauto_080549DA\n"
-    "    .Lauto_08053E3C:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5813_6\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5813_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5813_6: .word .Lswitch_08053E50\n"
-    ".Lswitch_08053E50: .word .Lraw_code_0803EE94_5818_2\n"
-    "    .word .Lraw_code_0803EE94_5828_2\n"
-    "    .word .Lraw_code_0803EE94_5852_6\n"
-    "    .word .Lraw_code_0803EE94_5860_2\n"
-    "    .word .Lraw_code_0803EE94_5865_2\n"
-    "    .word .Lraw_code_0803EE94_5865_10\n"
-    "    .word .Lraw_code_0803EE94_5873_6\n"
-    "    .word .Lraw_code_0803EE94_5893_2\n"
-    "    .word .Lraw_code_0803EE94_5903_2\n"
-    "    .word .Lraw_code_0803EE94_5912_14\n"
-    "    .word .Lraw_code_0803EE94_5914_10\n"
-    "    .word .Lraw_code_0803EE94_5926_8\n"
-    "    .word .Lraw_code_0803EE94_5931_14\n"
-    "    .word .Lraw_code_0803EE94_5935_2\n"
-    "    .word .Lraw_code_0803EE94_5938_2\n"
-    "    .word .Lraw_code_0803EE94_5942_2\n"
-    "    .word .Lraw_code_0803EE94_5945_6\n"
-    "    .word .Lraw_code_0803EE94_6020_6\n"
-    ".Lraw_code_0803EE94_5818_2:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5820_2\n"
-    "    adds r0, r6, r5\n"
-    "    ldrh r0, [r0]\n"
-    "    subs r0, #1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #7\n"
-    "    bls .Lraw_code_0803EE94_5819_6\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5819_6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5820_6\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5820_2: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_5820_6: .word .Lswitch_08053EC0\n"
-    ".Lswitch_08053EC0: .word .Lraw_code_0803EE94_5822_10\n"
-    "    .word .Lraw_code_0803EE94_5822_10\n"
-    "    .word .Lraw_code_0803EE94_5822_10\n"
-    "    .word .Lraw_code_0803EE94_5822_10\n"
-    "    .word .Lraw_code_0803EE94_5822_10\n"
-    "    .word .Lraw_code_0803EE94_5823_10\n"
-    "    .word .Lraw_code_0803EE94_5826_10\n"
-    "    .word .Lraw_code_0803EE94_5822_10\n"
-    ".Lraw_code_0803EE94_5822_10:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5823_6\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5823_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5823_10:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5825_6\n"
-    "    adds r1, r6, r0\n"
-    "    movs r2, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5825_10\n"
-    "    strh r0, [r1]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5825_14\n"
-    "    adds r0, r6, r1\n"
-    "    strh r2, [r0]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5826_2\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5826_6\n"
-    "    b .Lraw_code_0803EE94_5896_4\n"
-    ".Lraw_code_0803EE94_5825_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5825_10: .word 0x0000033B\n"
-    ".Lraw_code_0803EE94_5825_14: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5826_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5826_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5826_10:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5827_10\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5827_14\n"
-    "    adds r1, r6, r5\n"
-    "    b .Lraw_code_0803EE94_5934_0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5827_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5827_14: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5828_2:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5833_2\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5833_6\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r2, .Lraw_code_0803EE94_5833_10\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r1, [r1]\n"
-    "    cmp r0, r1\n"
-    "    bgt .Lraw_code_0803EE94_5829_10\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5829_10:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5833_14\n"
-    "    adds r1, r6, r3\n"
-    "    movs r2, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5834_2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5834_6\n"
-    "    adds r0, r6, r4\n"
-    "    str r2, [r0]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5834_10\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #3\n"
-    "    strh r0, [r1]\n"
-    "    subs r7, #4\n"
-    "    adds r0, r6, r7\n"
-    "    ldrh r0, [r0]\n"
-    "    subs r0, #1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #7\n"
-    "    bls .Lraw_code_0803EE94_5832_6\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5832_6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5834_14\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5833_2: .word 0x00002294\n"
-    ".Lraw_code_0803EE94_5833_6: .word 0xFFF00000\n"
-    ".Lraw_code_0803EE94_5833_10: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5833_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5834_2: .word 0x00000343\n"
-    ".Lraw_code_0803EE94_5834_6: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5834_10: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5834_14: .word .Lswitch_08053FA8\n"
-    ".Lswitch_08053FA8: .word .Lraw_code_0803EE94_5837_2\n"
-    "    .word .Lraw_code_0803EE94_5838_14\n"
-    "    .word .Lraw_code_0803EE94_5839_14\n"
-    "    .word .Lraw_code_0803EE94_5848_2\n"
-    "    .word .Lraw_code_0803EE94_5851_6\n"
-    "    .word .Lauto_080549DA\n"
-    "    .word .Lauto_080549DA\n"
-    "    .word .Lraw_code_0803EE94_5851_6\n"
-    ".Lraw_code_0803EE94_5837_2:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5838_6\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5838_10\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5838_6: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5838_10: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5838_14:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5839_10\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_5850_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5839_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5839_14:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5841_6\n"
-    "    adds r2, r6, r5\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5841_10\n"
-    "    cmp r1, r0\n"
-    "    bgt .Lraw_code_0803EE94_5842_10\n"
-    "    ldr r0, .Lraw_code_0803EE94_5841_14\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_5842_6\n"
-    "    ldr r7, .Lraw_code_0803EE94_5842_2\n"
-    "    adds r0, r1, r7\n"
-    "    b .Lraw_code_0803EE94_5842_8\n"
-    ".Lraw_code_0803EE94_5841_6: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5841_10: .word 0x00DBFFFF\n"
-    ".Lraw_code_0803EE94_5841_14: .word 0x0013FFFF\n"
-    ".Lraw_code_0803EE94_5842_2: .word 0xFFEC0000\n"
-    ".Lraw_code_0803EE94_5842_6:\n"
-    "    movs r0, #0\n"
-    ".Lraw_code_0803EE94_5842_8:\n"
-    "    str r0, [r2]\n"
-    ".Lraw_code_0803EE94_5842_10:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5844_6\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5844_10\n"
-    "    cmp r1, r0\n"
-    "    bgt .Lraw_code_0803EE94_5845_6\n"
-    "    ldr r3, .Lraw_code_0803EE94_5844_14\n"
-    "    adds r2, r6, r3\n"
-    "    ldr r4, .Lraw_code_0803EE94_5845_2\n"
-    "    adds r0, r6, r4\n"
-    "    ldr r1, [r0]\n"
-    "    asrs r1, r1, #3\n"
-    "    b .Lraw_code_0803EE94_5846_2\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5844_6: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5844_10: .word 0x0013FFFF\n"
-    ".Lraw_code_0803EE94_5844_14: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5845_2: .word 0x000022A4\n"
-    ".Lraw_code_0803EE94_5845_6:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5847_6\n"
-    "    adds r2, r6, r5\n"
-    "    ldr r7, .Lraw_code_0803EE94_5847_10\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r1, [r0]\n"
-    "    asrs r1, r1, #4\n"
-    ".Lraw_code_0803EE94_5846_2:\n"
-    "    ldr r0, [r2]\n"
-    "    subs r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5847_14\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0xa\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5847_6: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5847_10: .word 0x000022A4\n"
-    ".Lraw_code_0803EE94_5847_14: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5848_2:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5849_6\n"
-    "    adds r2, r6, r1\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5849_10\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_5850_2\n"
-    "    ldr r3, .Lraw_code_0803EE94_5849_14\n"
-    "    adds r0, r1, r3\n"
-    "    b .Lraw_code_0803EE94_5850_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5849_6: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5849_10: .word 0x003BFFFF\n"
-    ".Lraw_code_0803EE94_5849_14: .word 0xFFE20000\n"
-    ".Lraw_code_0803EE94_5850_2:\n"
-    "    movs r0, #0\n"
-    ".Lraw_code_0803EE94_5850_4:\n"
-    "    str r0, [r2]\n"
-    ".Lraw_code_0803EE94_5850_6:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5851_2\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #5\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5851_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5851_6:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5852_2\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #7\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5852_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5852_6:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5857_10\n"
-    "    adds r2, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5857_14\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r3, .Lraw_code_0803EE94_5858_2\n"
-    "    adds r1, r6, r3\n"
-    "    ldr r1, [r1]\n"
-    "    cmp r0, r1\n"
-    "    blt .Lraw_code_0803EE94_5859_6\n"
-    "    movs r4, #0xc0\n"
-    "    lsls r4, r4, #0xf\n"
-    "    adds r0, r1, r4\n"
-    "    str r0, [r2]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5858_6\n"
-    "    adds r1, r6, r5\n"
-    "    adds r7, #0xc\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r0, [r0]\n"
-    "    asrs r0, r0, #1\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5858_10\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5858_14\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    adds r3, #0x18\n"
-    "    adds r1, r6, r3\n"
-    "    ldr r0, .Lraw_code_0803EE94_5859_2\n"
-    "    strh r0, [r1]\n"
-    "    movs r4, #0x8b\n"
-    "    lsls r4, r4, #6\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    adds r5, #0x16\n"
-    "    adds r1, r6, r5\n"
-    "    b .Lraw_code_0803EE94_5879_6\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5857_10: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5857_14: .word 0xFFA00000\n"
-    ".Lraw_code_0803EE94_5858_2: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5858_6: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5858_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5858_14: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5859_2: .word 0x0000033F\n"
-    ".Lraw_code_0803EE94_5859_6:\n"
-    "    ldr r7, .Lraw_code_0803EE94_5859_14\n"
-    "    adds r0, r6, r7\n"
-    "    b .Lraw_code_0803EE94_5921_14\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5859_14: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5860_2:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5863_10\n"
-    "    adds r2, r6, r0\n"
-    "    ldr r3, .Lraw_code_0803EE94_5863_14\n"
-    "    adds r1, r6, r3\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5864_2\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5862_4\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5862_4:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5864_6\n"
-    "    adds r1, r6, r5\n"
-    "    ldr r0, .Lraw_code_0803EE94_5864_10\n"
-    "    strh r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5864_14\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #4\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5863_10: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5863_14: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5864_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5864_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5864_10: .word 0x0000034F\n"
-    ".Lraw_code_0803EE94_5864_14: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5865_2:\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x44]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5865_10:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5871_6\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5871_10\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r3, .Lraw_code_0803EE94_5871_14\n"
-    "    adds r0, r6, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5872_2\n"
-    "    adds r0, r0, r4\n"
-    "    cmp r1, r0\n"
-    "    blt .Lraw_code_0803EE94_5872_10\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x1c\n"
-    "    movs r1, #0xa9\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    movs r5, #0x8a\n"
-    "    lsls r5, r5, #6\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #9\n"
-    "    str r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5872_6\n"
-    "    adds r1, r6, r7\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1]\n"
-    "    bl .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5871_6: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5871_10: .word 0xFFA00000\n"
-    ".Lraw_code_0803EE94_5871_14: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5872_2: .word 0xFFF00000\n"
-    ".Lraw_code_0803EE94_5872_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5872_10:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5873_2\n"
-    "    adds r0, r6, r1\n"
-    "    b .Lraw_code_0803EE94_5921_14\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5873_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5873_6:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5879_14\n"
-    "    adds r3, r6, r2\n"
-    "    movs r5, #0x8a\n"
-    "    lsls r5, r5, #6\n"
-    "    adds r4, r6, r5\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r1, [r4]\n"
-    "    subs r0, r0, r1\n"
-    "    str r0, [r3]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5880_2\n"
-    "    adds r2, r0, r7\n"
-    "    str r2, [r4]\n"
-    "    ldr r1, [r3]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5880_6\n"
-    "    cmp r1, r0\n"
-    "    ble .Lraw_code_0803EE94_5885_10\n"
-    "    ldr r1, .Lraw_code_0803EE94_5880_10\n"
-    "    adds r0, r6, r1\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r0, r2]\n"
-    "    cmp r0, #2\n"
-    "    bne .Lraw_code_0803EE94_5882_6\n"
-    "    movs r0, #0xa0\n"
-    "    lsls r0, r0, #0xf\n"
-    "    str r0, [r3]\n"
-    "    movs r2, #0\n"
-    "    str r2, [r4]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5880_14\n"
-    "    adds r1, r6, r3\n"
-    "    ldr r4, .Lraw_code_0803EE94_5881_2\n"
-    "    adds r0, r6, r4\n"
-    "    ldr r0, [r0]\n"
-    "    asrs r0, r0, #1\n"
-    "    str r0, [r1]\n"
-    "    adds r5, #4\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5881_6\n"
-    "    adds r0, r6, r7\n"
-    "    strh r2, [r0]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5881_10\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5881_14\n"
-    "    strh r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5882_2\n"
-    "    adds r1, r6, r2\n"
-    ".Lraw_code_0803EE94_5879_6:\n"
-    "    movs r0, #3\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5879_14: .word 0x0000226C\n"
-    ".Lraw_code_0803EE94_5880_2: .word 0xFFFFF000\n"
-    ".Lraw_code_0803EE94_5880_6: .word 0x004FFFFF\n"
-    ".Lraw_code_0803EE94_5880_10: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_5880_14: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5881_2: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5881_6: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5881_10: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5881_14: .word 0x0000033F\n"
-    ".Lraw_code_0803EE94_5882_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5882_6:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5884_6\n"
-    "    adds r1, r6, r3\n"
-    "    movs r2, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5884_10\n"
-    "    strh r0, [r1]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5884_14\n"
-    "    adds r0, r6, r4\n"
-    "    strh r2, [r0]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5885_2\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5885_6\n"
-    "    adds r1, r6, r7\n"
-    "    b .Lraw_code_0803EE94_5929_14\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5884_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5884_10: .word 0x0000033B\n"
-    ".Lraw_code_0803EE94_5884_14: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5885_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5885_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5885_10:\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #8\n"
-    "    cmp r2, r0\n"
-    "    ble .Lraw_code_0803EE94_5887_6\n"
-    "    ldr r0, .Lraw_code_0803EE94_5886_14\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5887_2\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5886_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5887_2: .word 0x00000367\n"
-    ".Lraw_code_0803EE94_5887_6:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5888_6\n"
-    "    cmp r2, r0\n"
-    "    bge .Lraw_code_0803EE94_5889_2\n"
-    "    ldr r2, .Lraw_code_0803EE94_5888_10\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r0, .Lraw_code_0803EE94_5888_14\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5888_6: .word 0xFFFF8000\n"
-    ".Lraw_code_0803EE94_5888_10: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5888_14: .word 0x0000036F\n"
-    ".Lraw_code_0803EE94_5889_2:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5891_14\n"
-    "    adds r2, r6, r3\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5892_2\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5892_6\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r0, .Lraw_code_0803EE94_5892_10\n"
-    "    strh r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5892_14\n"
-    "    adds r0, r6, r5\n"
-    "    movs r7, #0\n"
-    "    ldrsh r1, [r0, r7]\n"
-    "    cmp r1, #2\n"
-    "    beq .Lraw_code_0803EE94_5891_4\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5891_4:\n"
-    "    movs r2, #0x8b\n"
-    "    lsls r2, r2, #6\n"
-    "    adds r0, r6, r2\n"
-    "    strh r1, [r0]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5891_14: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5892_2: .word 0x0000FFFD\n"
-    ".Lraw_code_0803EE94_5892_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5892_10: .word 0x0000036B\n"
-    ".Lraw_code_0803EE94_5892_14: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_5893_2:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5896_14\n"
-    "    adds r0, r6, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5897_2\n"
-    "    adds r0, r0, r4\n"
-    "    ldr r1, .Lraw_code_0803EE94_5897_6\n"
-    "    cmp r0, r1\n"
-    "    ble .Lraw_code_0803EE94_5902_6\n"
-    "    ldr r5, .Lraw_code_0803EE94_5897_10\n"
-    "    adds r0, r6, r5\n"
-    "    ldr r2, [r0]\n"
-    "    cmp r2, #0\n"
-    "    bne .Lraw_code_0803EE94_5898_14\n"
-    "    ldr r7, .Lraw_code_0803EE94_5897_14\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, .Lraw_code_0803EE94_5898_2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5898_6\n"
-    "    adds r0, r6, r1\n"
-    "    strh r2, [r0]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5898_10\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    adds r3, #0x2a\n"
-    ".Lraw_code_0803EE94_5896_4:\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #8\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5896_14: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5897_2: .word 0xFFA00000\n"
-    ".Lraw_code_0803EE94_5897_6: .word 0x00C7FFFF\n"
-    ".Lraw_code_0803EE94_5897_10: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5897_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5898_2: .word 0x0000033B\n"
-    ".Lraw_code_0803EE94_5898_6: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5898_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5898_14:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5901_6\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r0, .Lraw_code_0803EE94_5901_10\n"
-    "    strh r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5901_14\n"
-    "    adds r2, r6, r5\n"
-    "    ldr r7, .Lraw_code_0803EE94_5902_2\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r1, [r0]\n"
-    "    asrs r1, r1, #6\n"
-    "    ldr r0, [r2]\n"
-    "    subs r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5900_14\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5900_14:\n"
-    "    movs r0, #0\n"
-    "    str r0, [r2]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5901_6: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5901_10: .word 0x0000033F\n"
-    ".Lraw_code_0803EE94_5901_14: .word 0x00002274\n"
-    ".Lraw_code_0803EE94_5902_2: .word 0x00002278\n"
-    ".Lraw_code_0803EE94_5902_6:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5902_14\n"
-    "    adds r0, r6, r1\n"
-    "    b .Lraw_code_0803EE94_5921_14\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5902_14: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5903_2:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5906_6\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5904_2\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5904_2:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5906_10\n"
-    "    adds r0, r6, r3\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r0, r4]\n"
-    "    cmp r0, #8\n"
-    "    beq .Lraw_code_0803EE94_5907_6\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5906_14\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0xce\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5907_2\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #9\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5906_6: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5906_10: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_5906_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5907_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5907_6:\n"
-    "    movs r0, #0x1e\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5912_2\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0xce\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5912_6\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0xe\n"
-    "    strh r0, [r1]\n"
-    "    movs r3, #0xfe\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r6, r3\n"
-    "    movs r1, #2\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r4, .Lraw_code_0803EE94_5912_10\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5912_2: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5912_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5912_10: .word 0x0000042C\n"
-    ".Lraw_code_0803EE94_5912_14:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5914_6\n"
-    "    adds r1, r6, r5\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5913_14\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5913_14:\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_6023_0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5914_6: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5914_10:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5919_6\n"
-    "    adds r0, r6, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5919_10\n"
-    "    adds r0, r0, r2\n"
-    "    ldr r3, .Lraw_code_0803EE94_5919_14\n"
-    "    adds r2, r6, r3\n"
-    "    ldr r1, [r2]\n"
-    "    cmp r0, r1\n"
-    "    blt .Lraw_code_0803EE94_5921_10\n"
-    "    ldr r4, .Lraw_code_0803EE94_5920_2\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #8\n"
-    "    str r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5920_6\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0x1e\n"
-    "    str r0, [r1]\n"
-    "    movs r7, #2\n"
-    "    ldrsh r0, [r2, r7]\n"
-    "    cmp r0, #0x13\n"
-    "    bgt .Lraw_code_0803EE94_5917_12\n"
-    "    movs r0, #0xf\n"
-    "    str r0, [r1]\n"
-    ".Lraw_code_0803EE94_5917_12:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5920_10\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5920_14\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r0, .Lraw_code_0803EE94_5921_2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5921_6\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #0xb\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5919_6: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5919_10: .word 0xFFA00000\n"
-    ".Lraw_code_0803EE94_5919_14: .word 0x00002270\n"
-    ".Lraw_code_0803EE94_5920_2: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5920_6: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5920_10: .word 0x0000228E\n"
-    ".Lraw_code_0803EE94_5920_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5921_2: .word 0x0000033F\n"
-    ".Lraw_code_0803EE94_5921_6: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5921_10:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5926_4\n"
-    "    adds r0, r6, r4\n"
-    ".Lraw_code_0803EE94_5921_14:\n"
-    "    ldr r1, [r0]\n"
-    "    adds r1, #1\n"
-    "    str r1, [r0]\n"
-    "    movs r0, #0x3f\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_5922_14\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5922_14:\n"
-    "    bl rand\n"
-    "    movs r1, #1\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0\n"
-    "    bne .Lraw_code_0803EE94_5923_12\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5923_12:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x1c\n"
-    "    movs r1, #0xa9\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5926_4: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5926_8:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5930_6\n"
-    "    adds r2, r6, r5\n"
-    "    ldr r7, .Lraw_code_0803EE94_5930_10\n"
-    "    adds r1, r6, r7\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r1]\n"
-    "    adds r0, r0, r1\n"
-    "    str r0, [r2]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5930_14\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5928_14\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5928_14:\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5931_2\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r0, .Lraw_code_0803EE94_5931_6\n"
-    "    strh r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5931_10\n"
-    "    adds r1, r6, r3\n"
-    ".Lraw_code_0803EE94_5929_14:\n"
-    "    movs r0, #0xc\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5930_6: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_5930_10: .word 0x0000227C\n"
-    ".Lraw_code_0803EE94_5930_14: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5931_2: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5931_6: .word 0x00000347\n"
-    ".Lraw_code_0803EE94_5931_10: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5931_14:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5934_6\n"
-    "    adds r1, r6, r4\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5932_14\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5932_14:\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r5, .Lraw_code_0803EE94_5934_10\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0xce\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5934_14\n"
-    "    adds r1, r6, r7\n"
-    ".Lraw_code_0803EE94_5934_0:\n"
-    "    movs r0, #0xd\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5934_6: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5934_10: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5934_14: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5935_2:\n"
-    "    ldr r0, .Lraw_code_0803EE94_5937_14\n"
-    "    adds r1, r6, r0\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5936_2\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5936_2:\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    movs r1, #0x8b\n"
-    "    lsls r1, r1, #6\n"
-    "    adds r0, r6, r1\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r0, r2]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_5937_6\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5937_6:\n"
-    "    movs r3, #1\n"
-    "    str r3, [sp, #0x44]\n"
-    "    b .Lauto_080549DA\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5937_14: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5938_2:\n"
-    "    ldr r4, .Lraw_code_0803EE94_5941_2\n"
-    "    adds r2, r6, r4\n"
-    "    ldr r0, [r2]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r2]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5939_2\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5939_2:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5941_6\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    movs r0, #0x1e\n"
-    "    str r0, [r2]\n"
-    "    ldr r7, .Lraw_code_0803EE94_5941_10\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #0xce\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_5941_14\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0xf\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5941_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5941_6: .word 0x0000042C\n"
-    ".Lraw_code_0803EE94_5941_10: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5941_14: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5942_2:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5944_10\n"
-    "    adds r1, r6, r2\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5943_2\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5943_2:\n"
-    "    movs r0, #0x3c\n"
-    "    str r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5944_14\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #0xd1\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r4, .Lraw_code_0803EE94_5945_2\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #0x10\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5944_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5944_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_5945_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_5945_6:\n"
-    "    ldr r5, .Lraw_code_0803EE94_5951_14\n"
-    "    adds r1, r6, r5\n"
-    "    ldr r0, [r1]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    blt .Lraw_code_0803EE94_5946_6\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_5946_6:\n"
-    "    bl rand\n"
-    "    asrs r0, r0, #4\n"
-    "    movs r1, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_5947_6\n"
-    "    b .Lraw_code_0803EE94_6016_6\n"
-    ".Lraw_code_0803EE94_5947_6:\n"
-    "    bl rand\n"
-    "    asrs r0, r0, #4\n"
-    "    movs r1, #0x64\n"
-    "    bl __modsi3\n"
-    "    adds r1, r0, #0\n"
-    "    movs r4, #7\n"
-    "    movs r2, #0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5953_0\n"
-    "    add r7, sp, #0x30\n"
-    "    ldr r3, .Lraw_code_0803EE94_5954_0\n"
-    "    adds r3, r3, r6\n"
-    "    mov sb, r3\n"
-    "    add r5, sp, #0x10\n"
-    "    mov r8, r5\n"
-    "    mov r3, sp\n"
-    "    adds r3, #0x20\n"
-    "    str r3, [sp, #0x4c]\n"
-    "    mov r5, sp\n"
-    "    adds r5, #8\n"
-    "    str r5, [sp, #0x48]\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r1, r0\n"
-    "    bge .Lraw_code_0803EE94_5954_4\n"
-    "    movs r4, #0\n"
-    "    b .Lraw_code_0803EE94_5956_2\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5951_14: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_5953_0: .word gAnimalFestivalRewardChanceWeights\n"
-    ".Lraw_code_0803EE94_5954_0: .word 0x00000434\n"
-    ".Lraw_code_0803EE94_5954_4:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5976_0\n"
-    "    adds r0, r2, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    subs r1, r1, r0\n"
-    "    adds r2, #1\n"
-    "    cmp r2, #7\n"
-    "    bgt .Lraw_code_0803EE94_5956_2\n"
-    "    adds r0, r2, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r1, r0\n"
-    "    bge .Lraw_code_0803EE94_5954_4\n"
-    "    adds r4, r2, #0\n"
-    ".Lraw_code_0803EE94_5956_2:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5977_0\n"
-    "    lsls r0, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5978_0\n"
-    "    adds r0, r6, r1\n"
-    "    strh r4, [r0]\n"
-    "    ldr r0, [r6, #8]\n"
-    "    ldr r2, .Lraw_code_0803EE94_5978_4\n"
-    "    adds r0, r0, r2\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #1\n"
-    "    bl AddAmountOfArticle__8RucksackUiUi\n"
-    "    movs r3, #0x86\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r5, r6, r3\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl __7ArticleUi\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetIconId__C7Article\n"
-    "    adds r1, r0, #0\n"
-    "    lsls r1, r1, #0x10\n"
-    "    lsrs r1, r1, #0x10\n"
-    "    adds r0, r5, #0\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r1, [r5]\n"
-    "    ldr r3, [r1]\n"
-    "    ldrh r2, [r5, #0xc]\n"
-    "    lsls r2, r2, #2\n"
-    "    mov r4, sb\n"
-    "    ldr r0, [r4]\n"
-    "    adds r0, r0, r2\n"
-    "    ldrh r2, [r0]\n"
-    "    mov r0, sp\n"
-    "    ldr r3, [r3, #0x10]\n"
-    "    bl _call_via_r3\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDmaQueue\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r5, [sp, #0x10]\n"
-    "    movs r7, #0x9f\n"
-    "    lsls r7, r7, #3\n"
-    "    adds r0, r6, r7\n"
-    "    ldr r1, [r0, #4]\n"
-    "    bl GetObjPaletteBank\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [sp, #0x10]\n"
-    "    movs r3, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_5969_10\n"
-    "    mov r0, r8\n"
-    "    ldrh r3, [r0, #4]\n"
-    ".Lraw_code_0803EE94_5969_10:\n"
-    "    str r4, [sp, #0x50]\n"
-    "    lsls r2, r2, #5\n"
-    "    ldr r1, .Lraw_code_0803EE94_5979_2\n"
-    "    adds r2, r2, r1\n"
-    "    add r0, sp, #0x20\n"
-    "    adds r1, r5, #0\n"
-    "    bl __21DmaTransferDescriptorPCvPvUi\n"
-    "    ldr r2, [sp, #0x4c]\n"
-    "    mov sl, r2\n"
-    "    ldr r1, [r4, #4]\n"
-    "    ldr r0, [r4, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .Lraw_code_0803EE94_5979_6\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_5974_6\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r3, r4, r5}\n"
-    "    stm r0!, {r3, r4, r5}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_5974_6:\n"
-    "    ldr r7, [sp, #0x50]\n"
-    "    ldr r0, [r7, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r7, #4]\n"
-    "    b .Lraw_code_0803EE94_5992_0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5976_0: .word gAnimalFestivalRewardChanceWeights\n"
-    ".Lraw_code_0803EE94_5977_0: .word gAnimalFestivalRewardArticleIds\n"
-    ".Lraw_code_0803EE94_5978_0: .word 0x000023A4\n"
-    ".Lraw_code_0803EE94_5978_4: .word 0x00001C38\n"
-    ".Lraw_code_0803EE94_5979_2: .word 0x05000200\n"
-    ".Lraw_code_0803EE94_5979_6:\n"
-    "    mov r8, r1\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x38]\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    ldr r0, [r1]\n"
-    "    mov r2, r8\n"
-    "    subs r0, r2, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x34]\n"
-    "    add r1, sp, #0x38\n"
-    "    add r0, sp, #0x34\n"
-    "    cmp r4, #1\n"
-    "    bhs .Lraw_code_0803EE94_5981_2\n"
-    "    adds r0, r1, #0\n"
-    ".Lraw_code_0803EE94_5981_2:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_5983_0\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sb, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_5983_4\n"
-    "    mov r0, sb\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .Lraw_code_0803EE94_5983_4\n"
-    ".Lraw_code_0803EE94_5983_0:\n"
-    "    movs r0, #0\n"
-    "    mov sb, r0\n"
-    ".Lraw_code_0803EE94_5983_4:\n"
-    "    adds r5, r0, #0\n"
-    "    str r5, [sp, #0x54]\n"
-    "    ldr r3, [sp, #0x50]\n"
-    "    ldr r2, [r3]\n"
-    "    adds r3, r5, #0\n"
-    "    cmp r2, r8\n"
-    "    beq .Lraw_code_0803EE94_5985_10\n"
-    ".Lraw_code_0803EE94_5984_2:\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_code_0803EE94_5985_2\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r5, r7}\n"
-    "    stm r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_5985_2:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    cmp r2, r8\n"
-    "    bne .Lraw_code_0803EE94_5984_2\n"
-    ".Lraw_code_0803EE94_5985_10:\n"
-    "    adds r5, r3, #0\n"
-    "    ldr r0, [sp, #0x38]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_5987_6\n"
-    "    cmp r5, #0\n"
-    "    beq .Lraw_code_0803EE94_5987_2\n"
-    "    adds r0, r5, #0\n"
-    "    mov r1, sl\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_5987_2:\n"
-    "    adds r5, #0x10\n"
-    "    b .Lraw_code_0803EE94_5989_8\n"
-    ".Lraw_code_0803EE94_5987_6:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_code_0803EE94_5989_6\n"
-    ".Lraw_code_0803EE94_5987_14:\n"
-    "    cmp r2, #0\n"
-    "    beq .Lraw_code_0803EE94_5988_14\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sl\n"
-    "    ldm r1!, {r4, r5, r7}\n"
-    "    stm r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_5988_14:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .Lraw_code_0803EE94_5987_14\n"
-    ".Lraw_code_0803EE94_5989_6:\n"
-    "    adds r5, r2, #0\n"
-    ".Lraw_code_0803EE94_5989_8:\n"
-    "    ldr r7, [sp, #0x50]\n"
-    "    ldr r2, [r7, #4]\n"
-    "    ldr r0, [r7]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .Lraw_code_0803EE94_5990_10\n"
-    ".Lraw_code_0803EE94_5990_4:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .Lraw_code_0803EE94_5990_4\n"
-    ".Lraw_code_0803EE94_5990_10:\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_5991_2\n"
-    "    bl free\n"
-    ".Lraw_code_0803EE94_5991_2:\n"
-    "    ldr r0, [sp, #0x54]\n"
-    "    add r0, sb\n"
-    "    ldr r1, [sp, #0x54]\n"
-    "    ldr r2, [sp, #0x50]\n"
-    "    str r1, [r2]\n"
-    "    str r5, [r2, #4]\n"
-    "    str r0, [r2, #0xc]\n"
-    ".Lraw_code_0803EE94_5992_0:\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetHardwareDmaQueue\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r5, [sp, #8]\n"
-    "    movs r3, #0x9e\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r6, r3\n"
-    "    ldr r1, [r0, #4]\n"
-    "    bl GetObjTileIndex\n"
-    "    adds r2, r0, #0\n"
-    "    ldr r0, [sp, #8]\n"
-    "    movs r3, #0\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_5998_4\n"
-    "    ldr r7, [sp, #0x48]\n"
-    "    ldrh r3, [r7, #4]\n"
-    ".Lraw_code_0803EE94_5998_4:\n"
-    "    str r4, [sp, #0x50]\n"
-    "    lsls r2, r2, #5\n"
-    "    ldr r0, .Lraw_code_0803EE94_6002_10\n"
-    "    adds r2, r2, r0\n"
-    "    add r0, sp, #0x20\n"
-    "    adds r1, r5, #0\n"
-    "    bl __21DmaTransferDescriptorPCvPvUi\n"
-    "    ldr r1, [sp, #0x4c]\n"
-    "    mov sb, r1\n"
-    "    ldr r1, [r4, #4]\n"
-    "    ldr r0, [r4, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .Lraw_code_0803EE94_6002_14\n"
-    "    cmp r1, #0\n"
-    "    beq .Lraw_code_0803EE94_6002_0\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_6002_0:\n"
-    "    ldr r5, [sp, #0x50]\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    b .Lraw_code_0803EE94_6015_6\n"
-    ".Lraw_code_0803EE94_6002_10: .word 0x06010000\n"
-    ".Lraw_code_0803EE94_6002_14:\n"
-    "    mov r8, r1\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x40]\n"
-    "    ldr r7, [sp, #0x50]\n"
-    "    ldr r0, [r7]\n"
-    "    subs r0, r1, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x3c]\n"
-    "    add r1, sp, #0x40\n"
-    "    add r0, sp, #0x3c\n"
-    "    cmp r4, #1\n"
-    "    bhs .Lraw_code_0803EE94_6004_8\n"
-    "    adds r0, r1, #0\n"
-    ".Lraw_code_0803EE94_6004_8:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_6006_6\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sl, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_6006_10\n"
-    "    mov r0, sl\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .Lraw_code_0803EE94_6006_10\n"
-    ".Lraw_code_0803EE94_6006_6:\n"
-    "    movs r0, #0\n"
-    "    mov sl, r0\n"
-    ".Lraw_code_0803EE94_6006_10:\n"
-    "    adds r5, r0, #0\n"
-    "    str r5, [sp, #0x54]\n"
-    "    ldr r0, [sp, #0x50]\n"
-    "    ldr r2, [r0]\n"
-    "    adds r3, r5, #0\n"
-    "    cmp r2, r8\n"
-    "    beq .Lraw_code_0803EE94_6009_0\n"
-    ".Lraw_code_0803EE94_6007_8:\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_code_0803EE94_6008_8\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r5, r7}\n"
-    "    stm r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_6008_8:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    cmp r2, r8\n"
-    "    bne .Lraw_code_0803EE94_6007_8\n"
-    ".Lraw_code_0803EE94_6009_0:\n"
-    "    adds r5, r3, #0\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_6010_12\n"
-    "    cmp r5, #0\n"
-    "    beq .Lraw_code_0803EE94_6010_8\n"
-    "    adds r0, r5, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_6010_8:\n"
-    "    adds r5, #0x10\n"
-    "    b .Lraw_code_0803EE94_6012_14\n"
-    ".Lraw_code_0803EE94_6010_12:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r5, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_code_0803EE94_6012_12\n"
-    ".Lraw_code_0803EE94_6011_4:\n"
-    "    cmp r2, #0\n"
-    "    beq .Lraw_code_0803EE94_6012_4\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r4, r5, r7}\n"
-    "    stm r0!, {r4, r5, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Lraw_code_0803EE94_6012_4:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .Lraw_code_0803EE94_6011_4\n"
-    ".Lraw_code_0803EE94_6012_12:\n"
-    "    adds r5, r2, #0\n"
-    ".Lraw_code_0803EE94_6012_14:\n"
-    "    ldr r7, [sp, #0x50]\n"
-    "    ldr r2, [r7, #4]\n"
-    "    ldr r0, [r7]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .Lraw_code_0803EE94_6014_0\n"
-    ".Lraw_code_0803EE94_6013_10:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .Lraw_code_0803EE94_6013_10\n"
-    ".Lraw_code_0803EE94_6014_0:\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_6014_8\n"
-    "    bl free\n"
-    ".Lraw_code_0803EE94_6014_8:\n"
-    "    ldr r0, [sp, #0x54]\n"
-    "    add r0, sl\n"
-    "    ldr r1, [sp, #0x54]\n"
-    "    ldr r2, [sp, #0x50]\n"
-    "    str r1, [r2]\n"
-    "    str r5, [r2, #4]\n"
-    "    str r0, [r2, #0xc]\n"
-    ".Lraw_code_0803EE94_6015_6:\n"
-    "    ldr r3, .Lraw_code_0803EE94_6016_2\n"
-    "    adds r1, r6, r3\n"
-    "    movs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_6016_14\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6016_2: .word 0x00000464\n"
-    ".Lraw_code_0803EE94_6016_6:\n"
-    "    ldr r4, .Lraw_code_0803EE94_6019_2\n"
-    "    adds r1, r6, r4\n"
-    "    movs r0, #9\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_6016_14:\n"
-    "    ldr r5, .Lraw_code_0803EE94_6019_6\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    ldr r7, .Lraw_code_0803EE94_6019_10\n"
-    "    adds r1, r6, r7\n"
-    "    movs r0, #0x1e\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, .Lraw_code_0803EE94_6019_14\n"
-    "    adds r1, r6, r0\n"
-    "    movs r0, #0xce\n"
-    "    lsls r0, r0, #2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r2, .Lraw_code_0803EE94_6020_2\n"
-    "    adds r1, r6, r2\n"
-    "    movs r0, #0x11\n"
-    "    strh r0, [r1]\n"
-    "    b .Lauto_080549DA\n"
-    ".Lraw_code_0803EE94_6019_2: .word 0x00002290\n"
-    ".Lraw_code_0803EE94_6019_6: .word 0x0000228C\n"
-    ".Lraw_code_0803EE94_6019_10: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_6019_14: .word 0x00002288\n"
-    ".Lraw_code_0803EE94_6020_2: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_6020_6:\n"
-    "    ldr r3, .Lraw_code_0803EE94_6050_2\n"
-    "    adds r2, r6, r3\n"
-    "    ldr r0, [r2]\n"
-    "    movs r1, #1\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_6021_14\n"
-    "    ldr r4, .Lraw_code_0803EE94_6050_6\n"
-    "    adds r1, r6, r4\n"
-    "    ldrh r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_6021_14:\n"
-    "    ldr r0, [r2]\n"
-    "    subs r0, #1\n"
-    "    str r0, [r2]\n"
-    "    cmp r0, #0\n"
-    "    bge .Lauto_080549DA\n"
-    "    ldr r5, .Lraw_code_0803EE94_6050_10\n"
-    "    adds r1, r6, r5\n"
-    "    movs r0, #4\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_6023_0:\n"
-    "    movs r7, #1\n"
-    "    str r7, [sp, #0x44]\n"
-    "    .Lauto_080549DA:\n"
-    "    ldr r1, .Lraw_code_0803EE94_6050_14\n"
-    "    adds r0, r6, r1\n"
-    "    movs r3, #2\n"
-    "    ldrsh r2, [r0, r3]\n"
-    "    ldr r4, .Lraw_code_0803EE94_6051_2\n"
-    "    adds r1, r6, r4\n"
-    "    ldrh r0, [r1]\n"
-    "    subs r0, r2, r0\n"
-    "    cmp r0, #0x7f\n"
-    "    ble .Lraw_code_0803EE94_6026_10\n"
-    "    adds r0, r2, #0\n"
-    "    subs r0, #0x80\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_6026_10:\n"
-    "    movs r5, #0x8c\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r4, r6, r5\n"
-    "    movs r7, #0x80\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    "    movs r0, #0x9a\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r6, r0\n"
-    "    movs r1, #0x8e\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r6, r1\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    "    movs r2, #0xd3\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r0, r6, r2\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_6036_2\n"
-    "    movs r3, #0xd2\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r6, r3\n"
-    "    adds r5, #0xe8\n"
-    "    adds r0, r6, r5\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    ".Lraw_code_0803EE94_6036_2:\n"
-    "    movs r7, #0xe1\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_6040_2\n"
-    "    movs r0, #0xe0\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r6, r0\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r6, r1\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    ".Lraw_code_0803EE94_6040_2:\n"
-    "    movs r2, #0xef\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r5, r6, r2\n"
-    "    ldrb r0, [r5]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_6044_2\n"
-    "    movs r3, #0xee\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r4, r6, r3\n"
-    "    movs r7, #0xe2\n"
-    "    lsls r7, r7, #2\n"
-    "    adds r0, r6, r7\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    "    ldrb r0, [r4]\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    cmp r0, #0\n"
-    "    bge .Lraw_code_0803EE94_6044_2\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r5]\n"
-    ".Lraw_code_0803EE94_6044_2:\n"
-    "    ldr r1, .Lraw_code_0803EE94_6051_6\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_6047_2\n"
-    "    movs r2, #0x85\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r4, r6, r2\n"
-    "    movs r3, #0xfe\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r6, r3\n"
-    "    bl UpdateIndexedResourceHandle\n"
-    "    str r0, [r4]\n"
-    ".Lraw_code_0803EE94_6047_2:\n"
-    "    ldr r0, [sp, #0x44]\n"
-    "    .Lauto_08054A9A:\n"
-    "    add sp, #0x58\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_6050_2: .word 0x00002284\n"
-    ".Lraw_code_0803EE94_6050_6: .word 0x0000228C\n"
-    ".Lraw_code_0803EE94_6050_10: .word 0x00002292\n"
-    ".Lraw_code_0803EE94_6050_14: .word 0x00002268\n"
-    ".Lraw_code_0803EE94_6051_2: .word 0x00002330\n"
-    ".Lraw_code_0803EE94_6051_6: .word 0x0000042C\n"
-);
+static inline u32 const * LargerDmaQueueCount(u32 const * first, u32 const * second)
+{
+    if (*first < *second)
+        return second;
+    return first;
+}
+
+static inline void * AllocateFrisbeeDmaStorage(u32 bytes)
+{
+    void * storage = malloc(bytes);
+    if (storage == nullptr)
+        storage = RetryMemoryAllocation(bytes);
+    return storage;
+}
+
+static inline DmaTransferDescriptor * AllocateFrisbeeDmaDescriptors(u32 count)
+{
+    return count != 0 ? static_cast<DmaTransferDescriptor *>(AllocateFrisbeeDmaStorage(count * sizeof(DmaTransferDescriptor))) : nullptr;
+}
+
+static inline DmaTransferDescriptor * CopyFrisbeeDmaDescriptors(DmaTransferDescriptor * first, DmaTransferDescriptor * last, DmaTransferDescriptor * result)
+{
+    for (; first != last; first++, result++)
+    {
+        std::construct(result, *first);
+    }
+    return result;
+}
+
+static inline DmaTransferDescriptor * FillFrisbeeDmaDescriptors(u32 count, DmaTransferDescriptor * first, DmaTransferDescriptor const * transfer)
+{
+    for (; count != 0; count--, first++)
+    {
+        std::construct(first, *transfer);
+    }
+    return first;
+}
+
+static inline void FreeFrisbeeDmaStorage(DmaTransferDescriptor * storage)
+{
+    if (storage != nullptr)
+        free(storage);
+}
+
+static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDescriptor * old_end, u32 count, const DmaTransferDescriptor * transfer)
+{
+    u32 old_size = queue->last - queue->first;
+    u32 new_size = old_size + *LargerDmaQueueCount(&old_size, &count);
+    DmaTransferDescriptor * replacement = AllocateFrisbeeDmaDescriptors(new_size);
+    DmaTransferDescriptor * replacement_end;
+    // Keep the new array cursor separate during the legacy allocator copy.
+    do
+    {
+        replacement_end = replacement;
+    } while (0);
+    do
+    {
+        do
+        {
+            replacement_end = CopyFrisbeeDmaDescriptors(queue->first, old_end, replacement_end);
+        } while (0);
+    } while (0);
+    if (count == 1)
+    {
+        std::construct(replacement_end, *transfer);
+        replacement_end++;
+    }
+    else
+    {
+        // Preserve the fill cursor when the grow operation inserts several entries.
+        do
+        {
+            replacement_end = FillFrisbeeDmaDescriptors(count, replacement_end, transfer);
+        } while (0);
+    }
+    {
+        DmaTransferDescriptor * previous_end = queue->last;
+        std::destroy(queue->first, previous_end);
+    }
+    FreeFrisbeeDmaStorage(queue->first);
+    {
+        DmaTransferDescriptor * capacity_end;
+        // Calculate the allocation end before replacing the queue pointers.
+        do
+        {
+            capacity_end = replacement + new_size;
+        } while (0);
+        queue->first = replacement;
+        queue->last = replacement_end;
+        queue->allocation.end = capacity_end;
+    }
+}
+
+static inline void AppendFrisbeeDmaTransfer(HardwareDmaQueue * queue, const DmaTransferDescriptor * transfer)
+{
+    const DmaTransferDescriptor * descriptor = transfer;
+    if (queue->last != queue->allocation.end)
+    {
+        // Keep the appended descriptor live until placement construction completes.
+        do
+        {
+            do
+            {
+                std::construct(queue->last, *descriptor);
+            } while (0);
+        } while (0);
+        queue->last++;
+    }
+    else
+    {
+        GrowFrisbeeDmaQueue(queue, queue->last, 1, descriptor);
+    }
+}
+
+static inline i32 ReadFrisbeeUpdatePaletteIndex(u8 * storage)
+{
+    return GetObjPaletteBank(reinterpret_cast<ObjPaletteCollectionEntry *>(storage),
+        *reinterpret_cast<u32 *>(storage + offsetof(ObjPaletteCollectionEntry, handle)));
+}
+
+static inline i32 ReadFrisbeeUpdateTileIndex(u8 * storage)
+{
+    return GetObjTileIndex(reinterpret_cast<ObjTileCollectionEntry *>(storage),
+        *reinterpret_cast<u32 *>(storage + offsetof(ObjTileCollectionEntry, handle)));
+}
+
+static inline void SetFrisbeeAnimationId(i16 * animation_id, i32 value)
+{
+    *animation_id = value;
+}
+
+static inline void SetFrisbeeFlightDistance(i32 * destination, i32 * distance, i32 margin)
+{
+    *destination = *distance + margin;
+}
+
+static inline void SetFrisbeeDogPoseAndSpeed(u8 * state_bytes, i16 * animation_id, i32 speed, i32 pose)
+{
+    *animation_id = pose;
+    *reinterpret_cast<i32 *>(state_bytes + offsetof(FrisbeeCore, dog_speed)) = speed;
+}
+
+static inline void SetFrisbeeDogPoseAndMovement(u8 * state_bytes, i16 * animation_id, u16 flags, i32 pose)
+{
+    *animation_id = pose;
+    *reinterpret_cast<i16 *>(state_bytes + offsetof(FrisbeeCore, dog_movement_flags)) = flags;
+}
+
+static inline void AdvanceFrisbeeAnimation(i32 * flags, void * resource)
+{
+    *flags = UpdateIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(resource)).value;
+}
+
+typedef void (*FrisbeeRewardGroupEntry)(IndexedResourceGroupResult *, void *, i32);
+extern "C" void ReadFrisbeeRewardGroupViaR3(IndexedResourceGroupResult *, void *, i32, FrisbeeRewardGroupEntry) asm("_call_via_r3");
+static inline void ReadFrisbeeRewardGroup(IndexedResourceGroupResult * out, void * provider, i32 index, FrisbeeRewardGroupEntry const * target)
+{
+    // Set the return address before reading the virtual method entry.
+    register IndexedResourceGroupResult * destination asm("r0") = out;
+    register FrisbeeRewardGroupEntry entry asm("r3");
+    asm("ldr %0, %2" : "=l"(entry) : "l"(destination), "m"(*target));
+    ReadFrisbeeRewardGroupViaR3(destination, provider, index, entry);
+}
+
+extern "C" Article * ConstructFrisbeeRewardArticle(Article *, u32) asm("__7ArticleUi");
+extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore *);
+
+// Loading through byte-based member addresses preserves the legacy compiler's
+// Thumb addressing and access widths. The offsets follow the actual scene layout.
+#define FRISBEE_ROUND_FIELD(type, member) \
+    (*reinterpret_cast<type *>(state_bytes + offsetof(FrisbeeCore, member)))
+
+#define FRISBEE_ROUND_SPRITE_FIELD(type, sprite, member) \
+    (*reinterpret_cast<type *>(state_bytes + offsetof(FrisbeeCore, sprite) + offsetof(FrisbeeSpriteState, member)))
+
+extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
+{
+    u8 * state_bytes = reinterpret_cast<u8 *>(core);
+    // The provider constructs this resource group in the caller-supplied return slot.
+    u8 group_return_storage[sizeof(IndexedResourceGroupResult)] ALIGN(4);
+    DmaTransferDescriptor transfer;
+    u8 article_storage[sizeof(Article)] ALIGN(4);
+    i32 round_finished = 0;
+    if (core->pause_flags & 1)
+    {
+        return 0;
+    }
+    switch (FRISBEE_ROUND_FIELD(i16, round_action_phase))
+    {
+        case 0:
+            ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_200)), 0x8A);
+            FRISBEE_ROUND_FIELD(i16, round_action_phase)++;
+            break;
+        case 2:
+            ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_200)), 0x8A);
+            break;
+        case 4:
+            FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) = 0x4000;
+            FRISBEE_ROUND_FIELD(i32, power_gauge_acceleration) = 0x1000;
+            FRISBEE_ROUND_FIELD(i16, power_gauge_sweep_count) = 0;
+            ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_200)), 0x92);
+            FRISBEE_ROUND_FIELD(i16, round_action_phase)++;
+            break;
+        case 5:
+            {
+                i16 cursor_y = FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y);
+                FRISBEE_ROUND_FIELD(i16, previous_power_gauge_cursor_y) = cursor_y;
+            }
+            FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) +=
+                FRISBEE_ROUND_FIELD(i32, power_gauge_acceleration);
+            if (FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) > 0x30000)
+            {
+                FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) = 0x30000;
+            }
+            FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y) -=
+                (FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) >> 16);
+            if (FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y) < 48)
+            {
+                FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y) = 143;
+                FRISBEE_ROUND_FIELD(i32, power_gauge_velocity) = 0x4000;
+                FRISBEE_ROUND_FIELD(i32, power_gauge_acceleration) = 0x1000;
+                FRISBEE_ROUND_FIELD(i16, power_gauge_sweep_count)++;
+            }
+            if (FRISBEE_ROUND_FIELD(i16, round_phase) == 16)
+            {
+                i16 previous_y = FRISBEE_ROUND_FIELD(i16, previous_power_gauge_cursor_y);
+                i16 new_y = FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y);
+                i16 sweep_distance;
+                if (previous_y < FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y))
+                {
+                    new_y = 48;
+                }
+                sweep_distance = previous_y - new_y;
+                if (sweep_distance > 1)
+                {
+                    new_y = new_y + (rand() >> 8) % sweep_distance;
+                    if (new_y < 48)
+                    {
+                        new_y = 48;
+                    }
+                }
+                FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y) = new_y;
+                FRISBEE_ROUND_FIELD(i16, round_action_phase) = 7;
+            }
+            break;
+        case 7:
+            if ((i8)(FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_200, animation_update) << 5) < 0)
+            {
+                ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_200)), 0x96);
+                FRISBEE_ROUND_FIELD(u8, throw_animation_groups) = 0;
+                FRISBEE_ROUND_FIELD(i16, round_action_phase)++;
+            }
+            break;
+        case 8:
+            if ((i8)(FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_200, animation_update) << 6) < 0)
+            {
+                if (++FRISBEE_ROUND_FIELD(u8, throw_animation_groups) == 3)
+                {
+                    FRISBEE_ROUND_FIELD(i32, disc_x) = 0x500000;
+                    FRISBEE_ROUND_FIELD(i32, disc_y) = 0x440000;
+                    if (FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y) == 48)
+                    {
+                        FRISBEE_ROUND_FIELD(i32, throw_distance) = 999;
+                    }
+                    else
+                    {
+                        FRISBEE_ROUND_FIELD(i32, throw_distance) =
+                            (143 - FRISBEE_ROUND_FIELD(i16, power_gauge_cursor_y)) * 10 + (rand() >> 8) % 10;
+                    }
+                    FRISBEE_ROUND_FIELD(i16, throw_outcome) = static_cast<i16>(SelectFrisbeeThrowResult(reinterpret_cast<FrisbeeCore *>(state_bytes)));
+                    i32 disc_travel_margin;
+                    if (FRISBEE_ROUND_FIELD(i32, throw_distance) == 0)
+                    {
+                        disc_travel_margin = -10;
+                    }
+                    else if (FRISBEE_ROUND_FIELD(i32, throw_distance) <= 219)
+                    {
+                        disc_travel_margin = 16;
+                    }
+                    else if (FRISBEE_ROUND_FIELD(i32, throw_distance) <= 699)
+                    {
+                        disc_travel_margin = 32;
+                    }
+                    else
+                    {
+                        disc_travel_margin = 48;
+                    }
+                    SetFrisbeeFlightDistance(
+                        &FRISBEE_ROUND_FIELD(i32, disc_flight_distance),
+                        &FRISBEE_ROUND_FIELD(i32, throw_distance), disc_travel_margin + 16);
+                    FRISBEE_ROUND_FIELD(i32, throw_distance) <<= 16;
+                    FRISBEE_ROUND_FIELD(i32, disc_flight_distance) <<= 16;
+                    FRISBEE_ROUND_FIELD(i32, disc_progress_decay) = 0x200;
+                    FRISBEE_ROUND_FIELD(i32, disc_progress_step) =
+                        Sqrt((FRISBEE_ROUND_FIELD(i32, disc_flight_distance) >> 8) * 4) << 8;
+                    FRISBEE_ROUND_FIELD(i32, dog_target_speed) =
+                        (FRISBEE_ROUND_FIELD(i32, disc_progress_step) >> 3) * 5;
+                    if (FRISBEE_ROUND_FIELD(i32, dog_target_speed) < 0x10000)
+                    {
+                        FRISBEE_ROUND_FIELD(i32, dog_target_speed) = 0x10000;
+                    }
+                    FRISBEE_ROUND_FIELD(i32, dog_initial_target_speed) =
+                        FRISBEE_ROUND_FIELD(i32, dog_target_speed);
+                    FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) =
+                        FRISBEE_ROUND_FIELD(i32, disc_flight_distance) >> 2;
+                    i32 interval_divisor;
+                    if (FRISBEE_ROUND_FIELD(i32, disc_flight_distance) > 0x12C0000)
+                    {
+                        interval_divisor = 16;
+                    }
+                    else if (FRISBEE_ROUND_FIELD(i32, disc_flight_distance) > 0xC80000)
+                    {
+                        interval_divisor = 12;
+                    }
+                    else
+                    {
+                        interval_divisor = 8;
+                    }
+                    FRISBEE_ROUND_FIELD(i32, disc_descent_interval) =
+                        FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) / interval_divisor;
+                    FRISBEE_ROUND_FIELD(i32, disc_next_descent_progress) =
+                        FRISBEE_ROUND_FIELD(i32, disc_descent_interval);
+                    FRISBEE_ROUND_FIELD(i32, disc_next_rise_progress) =
+                        FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) * 3;
+                    if (FRISBEE_ROUND_FIELD(i16, throw_outcome) != 2)
+                    {
+                        FRISBEE_ROUND_FIELD(i32, disc_rise_interval) =
+                            FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) / (interval_divisor + 12);
+                    }
+                    else
+                    {
+                        FRISBEE_ROUND_FIELD(i32, disc_next_rise_progress) +=
+                            FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) >> 1;
+                        FRISBEE_ROUND_FIELD(i32, disc_rise_interval) =
+                            (FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) -
+                             (FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress) >> 1)) /
+                            (interval_divisor + 12);
+                    }
+                    reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOCTOR_EXAMINATION);
+                    FRISBEE_ROUND_FIELD(i32, disc_flight_progress) = 0;
+                    i16 * phase = &FRISBEE_ROUND_FIELD(i16, disc_phase);
+                    asm("" : : "l"(phase));
+                    register u8 visible asm("r2") = 1;
+                    asm("" : : "l"(visible));
+                    *phase = 1;
+                    FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_318, visible) = visible;
+                }
+            }
+            if ((i8)(FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_200, animation_update) << 5) < 0)
+            {
+                ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_200)), 0x195);
+                FRISBEE_ROUND_FIELD(i16, round_action_phase)++;
+            }
+            break;
+        case 9:
+            break;
+    }
+    switch (FRISBEE_ROUND_FIELD(i16, disc_phase))
+    {
+        case 1:
+            FRISBEE_ROUND_FIELD(i32, disc_flight_progress) +=
+                FRISBEE_ROUND_FIELD(i32, disc_progress_step);
+            FRISBEE_ROUND_FIELD(i32, disc_x) =
+                FRISBEE_ROUND_FIELD(i32, disc_flight_progress) + 0x500000;
+            if (FRISBEE_ROUND_FIELD(i32, disc_flight_progress) <
+                FRISBEE_ROUND_FIELD(i32, disc_descent_end_progress))
+            {
+                if (FRISBEE_ROUND_FIELD(i32, disc_flight_progress) >
+                    FRISBEE_ROUND_FIELD(i32, disc_next_descent_progress))
+                {
+                    FRISBEE_ROUND_FIELD(i32, disc_y) -= 0x10000;
+                    FRISBEE_ROUND_FIELD(i32, disc_next_descent_progress) +=
+                        FRISBEE_ROUND_FIELD(i32, disc_descent_interval);
+                }
+            }
+            else if (
+                FRISBEE_ROUND_FIELD(i32, disc_flight_progress) >=
+                FRISBEE_ROUND_FIELD(i32, disc_next_rise_progress))
+            {
+                FRISBEE_ROUND_FIELD(i32, disc_y) += 0x10000;
+                FRISBEE_ROUND_FIELD(i32, disc_next_rise_progress) +=
+                    FRISBEE_ROUND_FIELD(i32, disc_rise_interval);
+                if ((FRISBEE_ROUND_FIELD(i32, disc_y) >> 16) > 80)
+                {
+                    FRISBEE_ROUND_FIELD(i32, disc_y) = 0x500000;
+                    if (FRISBEE_ROUND_FIELD(i16, disc_landing_effect_started) == 0)
+                    {
+                        FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_388, visible) = 1;
+                        FRISBEE_ROUND_FIELD(i16, disc_landing_effect_started) = 1;
+                    }
+                }
+            }
+            FRISBEE_ROUND_FIELD(i32, disc_progress_step) -=
+                FRISBEE_ROUND_FIELD(i32, disc_progress_decay);
+            if (FRISBEE_ROUND_FIELD(i32, disc_progress_step) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, disc_progress_step) = 0;
+                FRISBEE_ROUND_FIELD(i16, disc_phase) = 0;
+            }
+            break;
+        case 0:
+            ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_318)), 0xC9);
+            break;
+        case 2:
+        {
+            i32 anim;
+            FRISBEE_ROUND_FIELD(i32, disc_x) = FRISBEE_ROUND_FIELD(i32, dog_x);
+            FRISBEE_ROUND_FIELD(i32, disc_y) = FRISBEE_ROUND_FIELD(i32, dog_y);
+            anim = 0xB9;
+            switch (FRISBEE_ROUND_FIELD(i16, dog_animation_id))
+            {
+                case 0x34C:
+                    anim = 0xB9;
+                    break;
+                case 0x34F:
+                    anim = 0xBC;
+                    break;
+                case 0x33F:
+                    anim = 0xB0;
+                    break;
+                case 0x367:
+                    anim = 0xC0;
+                    break;
+                case 0x36B:
+                    anim = 0xC4;
+                    break;
+                case 0x36F:
+                    anim = 0xC8;
+                    break;
+            }
+            ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_318)), anim);
+            break;
+        }
+    }
+    if (FRISBEE_ROUND_FIELD(i16, previous_dog_animation_id) !=
+        FRISBEE_ROUND_FIELD(i16, dog_animation_id))
+    {
+        ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_238)), FRISBEE_ROUND_FIELD(i16, dog_animation_id));
+        FRISBEE_ROUND_FIELD(i16, previous_dog_animation_id) =
+            FRISBEE_ROUND_FIELD(i16, dog_animation_id);
+    }
+    if (FRISBEE_ROUND_FIELD(u16, dog_movement_flags) & 1)
+    {
+        if (FRISBEE_ROUND_FIELD(i32, dog_x) >
+            FRISBEE_ROUND_FIELD(i32, disc_x) - 0x100000)
+        {
+            FRISBEE_ROUND_FIELD(i32, dog_speed) -=
+                FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 4;
+            if (FRISBEE_ROUND_FIELD(i32, dog_speed) <
+                FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 1)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_speed) =
+                    FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 1;
+            }
+        }
+        else
+        {
+            FRISBEE_ROUND_FIELD(i32, dog_speed) +=
+                FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 4;
+            if (FRISBEE_ROUND_FIELD(i32, dog_speed) >
+                FRISBEE_ROUND_FIELD(i32, dog_target_speed))
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_speed) =
+                    FRISBEE_ROUND_FIELD(i32, dog_target_speed);
+            }
+        }
+        FRISBEE_ROUND_FIELD(i32, dog_x) += FRISBEE_ROUND_FIELD(i32, dog_speed);
+        {
+            i16 y = (FRISBEE_ROUND_FIELD(i32, dog_x) >> 16) - 96;
+            FRISBEE_ROUND_FIELD(i16, best_distance) = y;
+        }
+        if (FRISBEE_ROUND_FIELD(i16, best_distance) >
+            (FRISBEE_ROUND_FIELD(i32, throw_distance) >> 16))
+        {
+            FRISBEE_ROUND_FIELD(i16, best_distance) =
+                (FRISBEE_ROUND_FIELD(i32, throw_distance) >> 16);
+        }
+        FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_350, visible) = 1;
+    }
+    else
+    {
+        FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_350, visible) = 0;
+    }
+    switch (FRISBEE_ROUND_FIELD(i16, dog_action_phase))
+    {
+        case 0:
+            switch (FRISBEE_ROUND_FIELD(i16, throw_outcome))
+            {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 8:
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 1;
+                    break;
+                case 6:
+                    SetFrisbeeDogPoseAndMovement(state_bytes, &FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0, 0x33B);
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 8;
+                    break;
+                case 7:
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 13;
+                    break;
+            }
+            break;
+        case 1:
+            if (FRISBEE_ROUND_FIELD(i32, disc_x) - 0x100000 >
+                FRISBEE_ROUND_FIELD(i32, dog_x))
+            {
+                SetFrisbeeDogPoseAndSpeed(state_bytes, &FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0, 0x343);
+                FRISBEE_ROUND_FIELD(i16, dog_movement_flags) = 3;
+                switch (FRISBEE_ROUND_FIELD(i16, throw_outcome))
+                {
+                    case 1:
+                        FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 0;
+                        FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 2;
+                        break;
+                    case 2:
+                        FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 0;
+                        FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 5;
+                        break;
+                    case 3:
+                        if (FRISBEE_ROUND_FIELD(i32, throw_distance) <= 0xDBFFFF)
+                        {
+                            FRISBEE_ROUND_FIELD(i32, throw_distance) =
+                                FRISBEE_ROUND_FIELD(i32, throw_distance) > 0x13FFFF
+                                ? FRISBEE_ROUND_FIELD(i32, throw_distance) - 0x140000
+                                : 0;
+                        }
+                        if (FRISBEE_ROUND_FIELD(i32, throw_distance) <= 0x13FFFF)
+                        {
+                            FRISBEE_ROUND_FIELD(i32, dog_target_speed) -=
+                                FRISBEE_ROUND_FIELD(i32, disc_progress_step) >> 3;
+                        }
+                        else
+                        {
+                            FRISBEE_ROUND_FIELD(i32, dog_target_speed) -=
+                                FRISBEE_ROUND_FIELD(i32, disc_progress_step) >> 4;
+                        }
+                        FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 10;
+                        break;
+                    case 4:
+                        FRISBEE_ROUND_FIELD(i32, throw_distance) =
+                            FRISBEE_ROUND_FIELD(i32, throw_distance) > 0x3BFFFF
+                            ? FRISBEE_ROUND_FIELD(i32, throw_distance) - 0x1E0000
+                            : 0;
+                        FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 5;
+                        break;
+                    case 5:
+                    case 8:
+                        FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 7;
+                        break;
+                }
+            }
+            break;
+        case 2:
+            if (FRISBEE_ROUND_FIELD(i32, dog_x) - 0x600000 >=
+                FRISBEE_ROUND_FIELD(i32, throw_distance))
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_x) =
+                    FRISBEE_ROUND_FIELD(i32, throw_distance) + 0x600000;
+                FRISBEE_ROUND_FIELD(i32, dog_speed) =
+                    FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 1;
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                FRISBEE_ROUND_FIELD(i16, dog_movement_flags) = 0;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x33F);
+                FRISBEE_ROUND_FIELD(i16, disc_phase) = 2;
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 3;
+            }
+            else
+            {
+                if ((++FRISBEE_ROUND_FIELD(i32, dog_action_timer) & 0x3F) == 0 && (rand() & 1))
+                {
+                    reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOG_BARK);
+                }
+            }
+            break;
+        case 3:
+            FRISBEE_ROUND_FIELD(i32, dog_x) +=
+                FRISBEE_ROUND_FIELD(i32, dog_speed);
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x34F);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 4;
+            }
+            break;
+        case 4:
+            round_finished = 1;
+            break;
+        case 5:
+            if (FRISBEE_ROUND_FIELD(i32, dog_x) - 0x600000 >=
+                FRISBEE_ROUND_FIELD(i32, throw_distance) - 0x100000)
+            {
+                reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOG_BARK);
+                FRISBEE_ROUND_FIELD(i32, dog_jump_velocity) = 0x10000;
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase)++;
+            }
+            else
+            {
+                if ((++FRISBEE_ROUND_FIELD(i32, dog_action_timer) & 0x3F) == 0 && (rand() & 1))
+                {
+                    reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOG_BARK);
+                }
+            }
+            break;
+        case 6:
+        {
+            i32 v;
+            FRISBEE_ROUND_FIELD(i32, dog_y) -=
+                FRISBEE_ROUND_FIELD(i32, dog_jump_velocity);
+            v = FRISBEE_ROUND_FIELD(i32, dog_jump_velocity) - 0x1000;
+            FRISBEE_ROUND_FIELD(i32, dog_jump_velocity) = v;
+            if (FRISBEE_ROUND_FIELD(i32, dog_y) > 0x4FFFFF)
+            {
+                if (FRISBEE_ROUND_FIELD(i16, throw_outcome) == 2)
+                {
+                    FRISBEE_ROUND_FIELD(i32, dog_y) = 0x500000;
+                    FRISBEE_ROUND_FIELD(i32, dog_jump_velocity) = 0;
+                    FRISBEE_ROUND_FIELD(i32, dog_speed) =
+                        FRISBEE_ROUND_FIELD(i32, dog_target_speed) >> 1;
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    FRISBEE_ROUND_FIELD(i16, dog_movement_flags) = 0;
+                    SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x33F);
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 3;
+                }
+                else
+                {
+                    SetFrisbeeDogPoseAndMovement(state_bytes, &FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0, 0x33B);
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 12;
+                }
+            }
+            else if (v > 0x8000)
+            {
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x367);
+            }
+            else if (v < -0x8000)
+            {
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x36F);
+            }
+            else
+            {
+                FRISBEE_ROUND_FIELD(u16, dog_movement_flags) &= 0xFFFD;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x36B);
+                if (FRISBEE_ROUND_FIELD(i16, throw_outcome) == 2)
+                {
+                    FRISBEE_ROUND_FIELD(i16, disc_phase) = 2;
+                }
+            }
+            break;
+        }
+        case 7:
+            if (FRISBEE_ROUND_FIELD(i32, dog_x) - 0x600000 > 0xC7FFFF)
+            {
+                if (FRISBEE_ROUND_FIELD(i32, dog_speed) == 0)
+                {
+                    SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x33B);
+                    FRISBEE_ROUND_FIELD(i16, dog_movement_flags) = 0;
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 8;
+                }
+                else
+                {
+                    SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x33F);
+                    FRISBEE_ROUND_FIELD(i32, dog_target_speed) -=
+                        FRISBEE_ROUND_FIELD(i32, dog_initial_target_speed) >> 6;
+                    if (FRISBEE_ROUND_FIELD(i32, dog_target_speed) < 0)
+                    {
+                        FRISBEE_ROUND_FIELD(i32, dog_target_speed) = 0;
+                    }
+                }
+            }
+            else
+            {
+                if ((++FRISBEE_ROUND_FIELD(i32, dog_action_timer) & 0x3F) == 0 && (rand() & 1))
+                {
+                    reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOG_BARK);
+                }
+            }
+            break;
+        case 8:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                if (FRISBEE_ROUND_FIELD(i16, throw_outcome) != 8)
+                {
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                    SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), ANIMATION_FARM_DOG_IDLE);
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 9;
+                }
+                else
+                {
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 30;
+                    SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), ANIMATION_FARM_DOG_IDLE);
+                    FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 14;
+                    ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(state_bytes + offsetof(FrisbeeCore, sprite_3F8)), 2);
+                    FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_3F8, visible) = 1;
+                }
+            }
+            break;
+        case 9:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 0;
+                round_finished = 1;
+            }
+            break;
+        case 10:
+            if (FRISBEE_ROUND_FIELD(i32, dog_x) - 0x600000 >=
+                FRISBEE_ROUND_FIELD(i32, throw_distance))
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_speed) = 0x8000;
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 30;
+                if ((FRISBEE_ROUND_FIELD(i32, throw_distance) >> 16) < 20)
+                {
+                    FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 15;
+                }
+                FRISBEE_ROUND_FIELD(i16, dog_movement_flags) = 0;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x33F);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 11;
+            }
+            else
+            {
+                if ((++FRISBEE_ROUND_FIELD(i32, dog_action_timer) & 0x3F) == 0 && (rand() & 1))
+                {
+                    reinterpret_cast<HardwareMusicPlayerSlot *>(state_bytes + offsetof(FrisbeeCore, music_player_2))->Start(AUDIO_SFX_DOG_BARK);
+                }
+            }
+            break;
+        case 11:
+            FRISBEE_ROUND_FIELD(i32, dog_x) +=
+                FRISBEE_ROUND_FIELD(i32, dog_speed);
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x347);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 12;
+            }
+            break;
+        case 12:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), ANIMATION_FARM_DOG_IDLE);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 13;
+            }
+            break;
+        case 13:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 0;
+                if (FRISBEE_ROUND_FIELD(i16, disc_phase) == 0)
+                {
+                    round_finished = 1;
+                }
+            }
+            break;
+        case 14:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_3F8, visible) = 0;
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 30;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), ANIMATION_FARM_DOG_IDLE);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 15;
+            }
+            break;
+        case 15:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 60;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), 0x344);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 16;
+            }
+            break;
+        case 16:
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                if ((rand() >> 4) & 1)
+                {
+                    // Keep the two DMA pointers in their original stack slots through the icon load.
+                    IndexedResourcePaletteRange * palette_range;
+                    IndexedResourceTileRange * tile_range;
+                    DmaTransferDescriptor * descriptor;
+                    i32 ticket = (rand() >> 4) % 100;
+                    i32 reward_index = ARRAY_COUNT(gAnimalFestivalRewardArticleIds) - 1;
+                    i32 weight_index = 0;
+                    u8 const * weights = gAnimalFestivalRewardChanceWeights;
+                    Article * article = reinterpret_cast<Article *>(article_storage);
+                    IndexedResourceResult * resolved_entries = reinterpret_cast<IndexedResourceResult *>(
+                        state_bytes + offsetof(FrisbeeCore, sprite_430) + offsetof(IndexedResourceHandle, resolved_resource));
+                    // Form the palette range address before the resource group call.
+                    do
+                    {
+                        palette_range = &reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->palettes;
+                    } while (0);
+                    descriptor = &transfer;
+                    tile_range = &reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->tiles;
+                    if (ticket < weights[weight_index])
+                    {
+                        reward_index = weight_index;
+                    }
+                    else
+                    {
+                        // Keep the initial weight check separate from the repeat path.
+                    subtract_reward_weight:
+                        ticket -= gAnimalFestivalRewardChanceWeights[weight_index];
+                        weight_index++;
+                        if (weight_index < static_cast<i32>(ARRAY_COUNT(gAnimalFestivalRewardChanceWeights)))
+                        {
+                            if (ticket >= gAnimalFestivalRewardChanceWeights[weight_index])
+                            {
+                                goto subtract_reward_weight;
+                            }
+                            reward_index = weight_index;
+                        }
+                    }
+                    i32 article_id = gAnimalFestivalRewardArticleIds[reward_index];
+                    (*reinterpret_cast<i16 *>(state_bytes + offsetof(FrisbeeCore, text_variables) + offsetof(FrisbeeTextVariables, article_id))) = article_id;
+                    reinterpret_cast<Rucksack *>(
+                        *reinterpret_cast<u8 **>(state_bytes + offsetof(FrisbeeCore, save)) + offsetof(GameStateSaveImage, farmer) + offsetof(Farmer, rucksack))
+                        ->AddAmountOfArticle(article_id, 1);
+                    u8 * reward_handle = state_bytes + offsetof(FrisbeeCore, sprite_430);
+                    ConstructFrisbeeRewardArticle(article, article_id);
+                    ResolveIndexedResourceHandle(reinterpret_cast<IndexedResourceHandle *>(reward_handle), article->GetIconId());
+                    void ** provider = *reinterpret_cast<void ***>(reward_handle);
+                    FrisbeeRewardGroupEntry const * const vtable = reinterpret_cast<FrisbeeRewardGroupEntry const *>(*provider);
+                    // Read the vtable before computing the resource group index.
+                    asm("" : : "l"(vtable));
+                    ReadFrisbeeRewardGroup(
+                        reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage), provider,
+                        (*resolved_entries)[*reinterpret_cast<u16 *>(
+                            reward_handle + offsetof(IndexedResourceHandle, current_entry_index))].group_index,
+                        &vtable[4]);
+                    HardwareDmaQueue * palette_queue = GetHardwareDmaQueue(reinterpret_cast<HardwareCoreState * const *>(state_bytes));
+                    void const * source = reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->palettes.data;
+                    i32 slot_index = ReadFrisbeeUpdatePaletteIndex(state_bytes + offsetof(FrisbeeCore, palette_4F8));
+                    u16 byte_count = reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->palettes.data != 0 ? palette_range->byte_count : 0;
+                    {
+                        HardwareDmaQueue * active_queue;
+                        i32 destination_address;
+                        // Keep the queue pointer live across the descriptor setup.
+                        do
+                        {
+                            do
+                            {
+                                do
+                                {
+                                    active_queue = palette_queue;
+                                } while (0);
+                            } while (0);
+                        } while (0);
+                        destination_address = (slot_index * TILE_SIZE_4BPP) + OBJ_PLTT;
+                        transfer.SetCopy(source, reinterpret_cast<void *>(destination_address), byte_count);
+                        AppendFrisbeeDmaTransfer(active_queue, descriptor);
+                    }
+                    HardwareDmaQueue * tile_queue = GetHardwareDmaQueue(reinterpret_cast<HardwareCoreState * const *>(state_bytes));
+                    source = reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->tiles.data;
+                    slot_index = ReadFrisbeeUpdateTileIndex(state_bytes + offsetof(FrisbeeCore, tiles_4F0));
+                    byte_count = reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->tiles.data != 0 ? tile_range->byte_count : 0;
+                    {
+                        HardwareDmaQueue * active_queue;
+                        i32 destination_address;
+                        // Keep the queue pointer live across the descriptor setup.
+                        do
+                        {
+                            do
+                            {
+                                do
+                                {
+                                    active_queue = tile_queue;
+                                } while (0);
+                            } while (0);
+                        } while (0);
+                        destination_address = (slot_index * TILE_SIZE_4BPP) + OBJ_VRAM0;
+                        transfer.SetCopy(source, reinterpret_cast<void *>(destination_address), byte_count);
+                        AppendFrisbeeDmaTransfer(active_queue, descriptor);
+                    }
+                    FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_430, visible) = 1;
+                }
+                else
+                {
+                    FRISBEE_ROUND_FIELD(i16, throw_outcome) = 9;
+                }
+                FRISBEE_ROUND_FIELD(i16, reward_icon_rise) = 0;
+                FRISBEE_ROUND_FIELD(i32, dog_action_timer) = 30;
+                SetFrisbeeAnimationId(&FRISBEE_ROUND_FIELD(i16, dog_animation_id), ANIMATION_FARM_DOG_IDLE);
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 17;
+            }
+            break;
+        case 17:
+            if (FRISBEE_ROUND_FIELD(i32, dog_action_timer) & 1)
+            {
+                FRISBEE_ROUND_FIELD(i16, reward_icon_rise)++;
+            }
+            if (--FRISBEE_ROUND_FIELD(i32, dog_action_timer) < 0)
+            {
+                FRISBEE_ROUND_FIELD(i16, dog_action_phase) = 4;
+                round_finished = 1;
+            }
+            break;
+    }
+    {
+        i16 dog_position = (FRISBEE_ROUND_FIELD(i32, dog_x) >> 16);
+        if (dog_position - FRISBEE_ROUND_FIELD(u16, course_scroll_x) > 127)
+        {
+            FRISBEE_ROUND_FIELD(i16, course_scroll_x) = dog_position - 128;
+        }
+    }
+    AdvanceFrisbeeAnimation(
+        &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_200, animation_update),
+        state_bytes + offsetof(FrisbeeCore, sprite_200));
+    AdvanceFrisbeeAnimation(
+        &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_238, animation_update),
+        state_bytes + offsetof(FrisbeeCore, sprite_238));
+    if (FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_318, visible) == 1)
+    {
+        AdvanceFrisbeeAnimation(
+            &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_318, animation_update),
+            state_bytes + offsetof(FrisbeeCore, sprite_318));
+    }
+    if (FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_350, visible) == 1)
+    {
+        AdvanceFrisbeeAnimation(
+            &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_350, animation_update),
+            state_bytes + offsetof(FrisbeeCore, sprite_350));
+    }
+    if (FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_388, visible) == 1)
+    {
+        AdvanceFrisbeeAnimation(
+            &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_388, animation_update),
+            state_bytes + offsetof(FrisbeeCore, sprite_388));
+        if ((i8)(FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_388, animation_update) << 5) < 0)
+        {
+            FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_388, visible) = 0;
+        }
+    }
+    if (FRISBEE_ROUND_SPRITE_FIELD(u8, sprite_3F8, visible) == 1)
+    {
+        AdvanceFrisbeeAnimation(
+            &FRISBEE_ROUND_SPRITE_FIELD(i32, sprite_3F8, animation_update),
+            state_bytes + offsetof(FrisbeeCore, sprite_3F8));
+    }
+    return round_finished;
+}
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
+#undef FRISBEE_ROUND_SPRITE_FIELD
+#undef FRISBEE_ROUND_FIELD
+
+extern "C" int rand();
+extern "C" i32 __modsi3(i32, i32);
+extern "C" i32 __divsi3(i32 dividend, i32 divisor);
 
 extern "C" int rand();
 extern "C" i32 __modsi3(i32, i32);

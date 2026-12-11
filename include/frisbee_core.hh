@@ -172,7 +172,7 @@ struct FrisbeeCore : HardwareContext {
     i32 dog_y;
     i32 throw_distance;
     i32 dog_target_speed;
-    i32 unk_2278;
+    i32 dog_initial_target_speed;
     i32 dog_speed;
     i32 dog_jump_velocity;
     i32 dog_action_timer;
