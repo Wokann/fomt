@@ -243,7 +243,6 @@ struct UnkUiPayloadLowFlags
 // constructor and destructor. Opening and destruction are recovered in C++.
 struct UiStatePayload
 {
-    // Construction follows these owned members; Update remains native.
     UiStatePayload(u32, u32, u32, u32, ObjTileCollection const &, ObjPaletteCollection const &);
     ~UiStatePayload();
     void Open();
