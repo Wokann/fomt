@@ -52,9 +52,8 @@ u32 FishingRecords::GetMaximumSize(u32 index) const {
     return records[index].maximum_size;
 }
 
-// The record-screen caller consumes these six mapped values. Their precise
-// resource meaning remains unverified, so do not give them guessed names.
-u32 FishingRecords::GetUnknownRecordValue(u32 index) const {
+// The fishing records page resolves these icons through the common object archive.
+u32 FishingRecords::GetKingFishIconId(u32 index) const {
     switch (index) {
     default: return 0xFC;
     case FISHING_RECORD_JAPANESE_HUCHEN: return 0xFC;
