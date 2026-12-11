@@ -25,6 +25,8 @@ union FieldRenderTileAttributes
 // This is a borrowed view; it does not own either input buffer.
 struct MapTerrainView
 {
+    MapTerrainView() {}
+
     MapTerrainView(FieldRenderTileAttributes const * attributes, u32 width, u32 height)
         : attributes(attributes), indices(nullptr), width(width), height(height) {}
 

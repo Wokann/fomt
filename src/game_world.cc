@@ -8049,688 +8049,393 @@ asm_unified(
     "    pop {r1}\n"
     "    bx r1\n"
     "\n"
-    "    .global RecoverWorldEntitiesForNewDay\n"
-    "    .thumb_func\n"
-    "RecoverWorldEntitiesForNewDay:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x4c\n"
-    "    str r0, [sp, #0x40]\n"
-    "    bl ClearWeedsUnderFarmEntities\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x44]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #0x48]\n"
-    ".Lraw_game_state_9517_8:\n"
-    "    ldr r2, [sp, #0x48]\n"
-    "    mov sb, r2\n"
-    "    ldr r3, [sp, #0x40]\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r3, #0\n"
-    "    ldr r1, [sp, #0x48]\n"
-    "    bl _call_via_r2\n"
-    "    adds r7, r0, #0\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9520_8\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9520_8:\n"
-    "    movs r0, #0\n"
-    "    mov sl, r0\n"
-    "    ldr r0, [sp, #0x48]\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #0x28\n"
-    "    bls .Lraw_game_state_9521_6\n"
-    "    b .L0801E29C\n"
-    ".Lraw_game_state_9521_6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_game_state_9522_0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_game_state_9522_0: .word .L0801E0D4\n"
-    ".L0801E0D4: .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E29C\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E29C\n"
-    "    .word .L0801E29C\n"
-    "    .word .L0801E29C\n"
-    "    .word .L0801E29C\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E178\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    "    .word .L0801E18A\n"
-    ".L0801E178:\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    ldr r2, .Lraw_game_state_9576_8\n"
-    "    adds r0, r1, r2\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r0, [r0, #8]\n"
-    "    subs r0, #3\n"
-    "    cmp r0, #1\n"
-    "    bhi .L0801E18A\n"
-    "    b .Lraw_game_state_9603_4\n"
-    ".L0801E18A:\n"
-    "    ldrh r2, [r7, #4]\n"
-    "    movs r0, #0x8d\n"
-    "    lsls r0, r0, #2\n"
-    "    cmp r2, r0\n"
-    "    bne .Lraw_game_state_9570_6\n"
-    "    b .Lraw_game_state_9603_4\n"
-    ".Lraw_game_state_9570_6:\n"
-    "    ldr r3, [sp, #0x40]\n"
-    "    ldr r5, [r3, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r2, r0\n"
-    "    bne .Lraw_game_state_9576_12\n"
-    "    ldr r0, [r5, #4]\n"
-    "    bl GetMapData\n"
-    "    ldrh r5, [r0, #0x20]\n"
-    "    ldrh r6, [r0, #0x22]\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    ldr r4, [r0, #4]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    bl GetMapData\n"
-    "    movs r2, #0\n"
-    "    ldr r0, [r4, #0x2c]\n"
-    "    add r1, sp, #4\n"
-    "    str r0, [sp, #4]\n"
-    "    str r2, [sp, #8]\n"
-    "    strh r5, [r1, #8]\n"
-    "    strh r6, [r1, #0xa]\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r4, sp, #0x18\n"
-    "    b .Lraw_game_state_9578_12\n"
-    ".Lraw_game_state_9576_8: .word 0x00001038\n"
-    ".Lraw_game_state_9576_12:\n"
-    "    cmp r2, #2\n"
-    "    bne .Lraw_game_state_9584_12\n"
-    "    add r3, sp, #4\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    ldr r2, .Lraw_game_state_9584_8\n"
-    "    adds r0, r1, r2\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0x80\n"
-    "    movs r2, #0x58\n"
-    "    str r0, [sp, #4]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #8]\n"
-    "    strh r1, [r3, #8]\n"
-    "    strh r2, [r3, #0xa]\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r4, sp, #0x20\n"
-    ".Lraw_game_state_9578_12:\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #4\n"
-    "    adds r1, r4, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801E29C\n"
-    "    b .Lraw_game_state_9603_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_9584_8: .word 0x00001050\n"
-    ".Lraw_game_state_9584_12:\n"
-    "    add r3, sp, #4\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    ldr r1, .Lraw_game_state_9604_8\n"
-    "    adds r0, r1, #0\n"
-    "    ands r2, r0\n"
-    "    ldrh r1, [r3]\n"
-    "    ldr r4, .Lraw_game_state_9604_12\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r2\n"
-    "    strh r0, [r3]\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    movs r2, #3\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r3, #1]\n"
-    "    ldrh r1, [r3, #2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r3, #2]\n"
-    "    ldrb r0, [r3, #3]\n"
-    "    ands r2, r0\n"
-    "    strb r2, [r3, #3]\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    ands r4, r0\n"
-    "    strh r4, [r3, #4]\n"
-    "    movs r0, #0x1e\n"
-    "    str r0, [sp]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r3, #0\n"
-    "    movs r2, #3\n"
-    "    movs r3, #0\n"
-    "    bl SetLocation__17GameSceneWorldMapRC8LocationiUiUi\n"
-    "    movs r2, #1\n"
-    "    str r2, [sp, #0x44]\n"
-    "    ldr r3, [sp, #0x40]\n"
-    "    ldr r0, [r3, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    bl GetMapData\n"
-    "    ldrh r5, [r0, #0x20]\n"
-    "    ldrh r6, [r0, #0x22]\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    ldr r4, [r0, #4]\n"
-    "    ldr r0, [r4, #4]\n"
-    "    bl GetMapData\n"
-    "    ldr r0, [r4, #0x2c]\n"
-    "    add r1, sp, #4\n"
-    "    str r0, [sp, #4]\n"
-    "    mov r2, r8\n"
-    "    str r2, [sp, #8]\n"
-    "    strh r5, [r1, #8]\n"
-    "    strh r6, [r1, #0xa]\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r4, sp, #0x28\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    add r0, sp, #4\n"
-    "    adds r1, r4, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801E29C\n"
-    "    movs r3, #1\n"
-    "    mov sl, r3\n"
-    ".L0801E29C:\n"
-    "    mov r0, sl\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_game_state_9603_4\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9603_4:\n"
-    "    mov r0, sb\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #0x28\n"
-    "    bls .Lraw_game_state_9603_14\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9603_14:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_game_state_9605_0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_game_state_9604_8: .word 0x000003FF\n"
-    ".Lraw_game_state_9604_12: .word 0xFFFFFC00\n"
-    ".Lraw_game_state_9605_0: .word .L0801E2C4\n"
-    ".L0801E2C4: .word .L0801E368\n"
-    "    .word .L0801E3B0\n"
-    "    .word .L0801E630\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E3DC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E4EC\n"
-    "    .word .L0801E630\n"
-    "    .word .L0801E630\n"
-    "    .word .L0801E630\n"
-    "    .word .L0801E630\n"
-    "    .word .L0801E604\n"
-    "    .word .L0801E612\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    "    .word .L0801E4BC\n"
-    ".L0801E368:\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9649_6\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9649_6:\n"
-    "    add r1, sp, #0x10\n"
-    "    movs r3, #2\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r4, .Lraw_game_state_9653_12\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r1]\n"
-    "    movs r5, #0xf8\n"
-    "    ldrb r3, [r1, #1]\n"
-    "    movs r2, #3\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r5\n"
-    "    strb r0, [r1, #1]\n"
-    "    movs r5, #5\n"
-    "    ldrh r3, [r1, #2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r5\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldrb r0, [r1, #3]\n"
-    "    ands r2, r0\n"
-    "    movs r0, #0x48\n"
-    "    orrs r2, r0\n"
-    "    strb r2, [r1, #3]\n"
-    "    movs r2, #1\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r4, r0\n"
-    "    orrs r4, r2\n"
-    "    b .Lraw_game_state_9705_6\n"
-    ".Lraw_game_state_9653_12: .word 0xFFFFFC00\n"
-    ".L0801E3B0:\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9655_6\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9655_6:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r6, #2\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r4, .Lraw_game_state_9657_8\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r6\n"
-    "    strh r0, [r1]\n"
-    "    movs r5, #0xc0\n"
-    "    ldrb r3, [r1, #1]\n"
-    "    movs r2, #3\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r5\n"
-    "    strb r0, [r1, #1]\n"
-    "    movs r5, #0xb\n"
-    "    b .Lraw_game_state_9703_12\n"
-    ".Lraw_game_state_9657_8: .word 0xFFFFFC00\n"
-    ".L0801E3DC:\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9660_2\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9660_2:\n"
-    "    ldrh r1, [r7, #4]\n"
-    "    cmp r1, #0x11\n"
-    "    beq .Lraw_game_state_9661_0\n"
-    "    movs r0, #0x8d\n"
-    "    lsls r0, r0, #2\n"
-    "    cmp r1, r0\n"
-    "    bne .Lraw_game_state_9671_12\n"
-    ".Lraw_game_state_9661_0:\n"
-    "    mov r2, sb\n"
-    "    subs r2, #0x2e\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    ldr r3, .Lraw_game_state_9671_4\n"
-    "    adds r0, r1, r3\n"
-    "    ldr r1, [r0]\n"
-    "    movs r0, #0x82\n"
-    "    lsls r0, r0, #3\n"
-    "    adds r1, r1, r0\n"
-    "    add r0, sp, #0x30\n"
-    "    bl method_0800C6F0__C4CoopUi\n"
-    "    ldr r0, [sp, #0x30]\n"
-    "    str r0, [sp, #0x34]\n"
-    "    add r0, sp, #0x34\n"
-    "    movs r1, #0\n"
-    "    ldrsh r6, [r0, r1]\n"
-    "    movs r3, #2\n"
-    "    ldrsh r2, [r0, r3]\n"
-    "    mov r8, r2\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r3, #0x11\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r5, .Lraw_game_state_9671_8\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r1]\n"
-    "    lsls r6, r6, #0x10\n"
-    "    lsrs r2, r6, #0x10\n"
-    "    movs r0, #0x3f\n"
-    "    mov sb, r0\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    ldrb r4, [r1, #1]\n"
-    "    movs r3, #3\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r4\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r1, #1]\n"
-    "    lsrs r6, r6, #0x16\n"
-    "    ldrh r2, [r1, #2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r6\n"
-    "    strh r0, [r1, #2]\n"
-    "    mov r2, r8\n"
-    "    lsls r2, r2, #0x10\n"
-    "    mov r8, r2\n"
-    "    lsrs r0, r2, #0x10\n"
-    "    mov r2, sb\n"
-    "    ands r0, r2\n"
-    "    lsls r0, r0, #2\n"
-    "    ldrb r2, [r1, #3]\n"
-    "    ands r3, r2\n"
-    "    orrs r3, r0\n"
-    "    strb r3, [r1, #3]\n"
-    "    mov r3, r8\n"
-    "    lsrs r3, r3, #0x16\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r5, r0\n"
-    "    orrs r5, r3\n"
-    "    strh r5, [r1, #4]\n"
-    "    add r5, sp, #4\n"
-    "    movs r4, #1\n"
-    "    b .Lraw_game_state_9705_12\n"
-    ".Lraw_game_state_9671_4: .word 0x00001038\n"
-    ".Lraw_game_state_9671_8: .word 0xFFFFFC00\n"
-    ".Lraw_game_state_9671_12:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r5, #2\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r4, .Lraw_game_state_9675_8\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r5\n"
-    "    strh r0, [r1]\n"
-    "    ldrb r2, [r1, #1]\n"
-    "    movs r3, #3\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r2\n"
-    "    movs r2, #0x3c\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r1, #1]\n"
-    "    ldrh r2, [r1, #2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r5\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldrb r0, [r1, #3]\n"
-    "    ands r3, r0\n"
-    "    movs r0, #0x30\n"
-    "    orrs r3, r0\n"
-    "    strb r3, [r1, #3]\n"
-    "    movs r2, #8\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r4, r0\n"
-    "    orrs r4, r2\n"
-    "    b .Lraw_game_state_9705_6\n"
-    ".Lraw_game_state_9675_8: .word 0xFFFFFC00\n"
-    ".L0801E4BC:\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9678_2\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9678_2:\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x3c]\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    ldr r2, [sp, #0x40]\n"
-    "    ldr r3, .Lraw_game_state_9683_2\n"
-    "    adds r0, r2, r3\n"
-    "    ldr r0, [r0]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    mov r1, sb\n"
-    "    subs r1, #0x4c\n"
-    "    bl method_0800C9B8__4CoopUi\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9683_2: .word 0x00001038\n"
-    ".L0801E4EC:\n"
-    "    cmp r7, #0\n"
-    "    bne .Lraw_game_state_9686_2\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9686_2:\n"
-    "    ldrh r1, [r7, #4]\n"
-    "    cmp r1, #0x25\n"
-    "    beq .Lraw_game_state_9687_0\n"
-    "    movs r0, #0x8d\n"
-    "    lsls r0, r0, #2\n"
-    "    cmp r1, r0\n"
-    "    bne .Lraw_game_state_9701_12\n"
-    ".Lraw_game_state_9687_0:\n"
-    "    movs r2, #0x36\n"
-    "    rsbs r2, r2, #0\n"
-    "    add r2, sb\n"
-    "    mov sl, r2\n"
-    "    ldr r3, [sp, #0x40]\n"
-    "    ldr r1, .Lraw_game_state_9701_4\n"
-    "    adds r0, r3, r1\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xbe\n"
-    "    lsls r2, r2, #3\n"
-    "    adds r1, r1, r2\n"
-    "    add r0, sp, #0x38\n"
-    "    mov r2, sl\n"
-    "    bl method_0800D074__C4BarnUi\n"
-    "    ldr r0, [sp, #0x38]\n"
-    "    str r0, [sp, #0x3c]\n"
-    "    add r0, sp, #0x3c\n"
-    "    movs r3, #0\n"
-    "    ldrsh r6, [r0, r3]\n"
-    "    movs r2, #2\n"
-    "    ldrsh r1, [r0, r2]\n"
-    "    mov r8, r1\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r3, #0x25\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r5, .Lraw_game_state_9701_8\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r3\n"
-    "    strh r0, [r1]\n"
-    "    lsls r6, r6, #0x10\n"
-    "    lsrs r2, r6, #0x10\n"
-    "    movs r3, #0x3f\n"
-    "    mov sb, r3\n"
-    "    ands r2, r3\n"
-    "    lsls r2, r2, #2\n"
-    "    ldrb r4, [r1, #1]\n"
-    "    movs r3, #3\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r4\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r1, #1]\n"
-    "    lsrs r6, r6, #0x16\n"
-    "    ldrh r2, [r1, #2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r6\n"
-    "    strh r0, [r1, #2]\n"
-    "    mov r0, r8\n"
-    "    lsls r0, r0, #0x10\n"
-    "    mov r8, r0\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    mov r2, sb\n"
-    "    ands r0, r2\n"
-    "    lsls r0, r0, #2\n"
-    "    ldrb r2, [r1, #3]\n"
-    "    ands r3, r2\n"
-    "    orrs r3, r0\n"
-    "    strb r3, [r1, #3]\n"
-    "    mov r3, r8\n"
-    "    lsrs r3, r3, #0x16\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r5, r0\n"
-    "    orrs r5, r3\n"
-    "    strh r5, [r1, #4]\n"
-    "    mov r0, sl\n"
-    "    lsrs r0, r0, #2\n"
-    "    mov sl, r0\n"
-    "    movs r0, #1\n"
-    "    mov r2, sl\n"
-    "    ands r2, r0\n"
-    "    mov sl, r2\n"
-    "    add r4, sp, #4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r2, #6\n"
-    "    bl memcpy\n"
-    "    mov r3, sl\n"
-    "    strb r3, [r4, #6]\n"
-    "    b .Lraw_game_state_9707_2\n"
-    "    .align 2, 0\n"
-    ".Lraw_game_state_9701_4: .word 0x00001038\n"
-    ".Lraw_game_state_9701_8: .word 0xFFFFFC00\n"
-    ".Lraw_game_state_9701_12:\n"
-    "    add r1, sp, #0xc\n"
-    "    movs r6, #2\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r4, .Lraw_game_state_9710_0\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r6\n"
-    "    strh r0, [r1]\n"
-    "    movs r5, #0xe0\n"
-    "    ldrb r3, [r1, #1]\n"
-    "    movs r2, #3\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r5\n"
-    "    strb r0, [r1, #1]\n"
-    "    movs r5, #7\n"
-    ".Lraw_game_state_9703_12:\n"
-    "    ldrh r3, [r1, #2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r5\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldrb r0, [r1, #3]\n"
-    "    ands r2, r0\n"
-    "    movs r0, #0x10\n"
-    "    orrs r2, r0\n"
-    "    strb r2, [r1, #3]\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    ands r4, r0\n"
-    "    orrs r4, r6\n"
-    ".Lraw_game_state_9705_6:\n"
-    "    strh r4, [r1, #4]\n"
-    "    add r5, sp, #4\n"
-    "    movs r4, #0\n"
-    ".Lraw_game_state_9705_12:\n"
-    "    adds r0, r5, #0\n"
-    "    movs r2, #6\n"
-    "    bl memcpy\n"
-    "    strb r4, [r5, #6]\n"
-    ".Lraw_game_state_9707_2:\n"
-    "    adds r0, r7, #0\n"
-    "    add r1, sp, #4\n"
-    "    bl SetLocation__12AActorEntityRC13ActorLocation\n"
-    "    b .L0801E630\n"
-    ".Lraw_game_state_9710_0: .word 0xFFFFFC00\n"
-    ".L0801E604:\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #2\n"
-    "    movs r2, #0xe0\n"
-    "    movs r3, #0xa8\n"
-    "    bl SetLocation__7AEntityUiii\n"
-    "    b .L0801E630\n"
-    ".L0801E612:\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x3c]\n"
-    "    adds r0, r1, #0\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r2\n"
-    "    ldr r2, [sp, #0x40]\n"
-    "    ldr r3, .Lraw_game_state_9728_4\n"
-    "    adds r0, r2, r3\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .Lraw_game_state_9728_8\n"
-    "    adds r0, r0, r1\n"
-    "    bl ClearDogBallOwnership__6Farmer\n"
-    ".L0801E630:\n"
-    "    ldr r2, [sp, #0x48]\n"
-    "    adds r2, #1\n"
-    "    str r2, [sp, #0x48]\n"
-    "    cmp r2, #0x63\n"
-    "    bgt .Lraw_game_state_9721_12\n"
-    "    b .Lraw_game_state_9517_8\n"
-    ".Lraw_game_state_9721_12:\n"
-    "    ldr r3, [sp, #0x44]\n"
-    "    cmp r3, #0\n"
-    "    beq .Lraw_game_state_9727_0\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    ldr r4, [r0]\n"
-    "    adds r4, #0xb4\n"
-    "    ldr r1, .Lraw_game_state_9728_4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, .Lraw_game_state_9728_8\n"
-    "    adds r1, r1, r2\n"
-    "    add r0, sp, #4\n"
-    "    bl GetLocation__C6Farmer\n"
-    "    ldr r3, [r4]\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    add r1, sp, #4\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    ".Lraw_game_state_9727_0:\n"
-    "    add sp, #0x4c\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".Lraw_game_state_9728_4: .word 0x00001038\n"
-    ".Lraw_game_state_9728_8: .word 0x00001BD8\n"
-    "\n"
 );
+
+extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world);
+
+// Use the library copy for the six-byte location prefix of an actor location.
+extern "C" void CopyRecoveryLocationBytes(void *, void const *, size_t) asm("memcpy");
+
+// The packed location starts with the map ID, followed by two signed coordinates.
+struct RecoveryLocationBits
+{
+    u32 map : 10;
+    u32 x_low : 6;
+    u32 x_high : 10;
+    u32 y_low : 6;
+    u32 y_high : 10;
+    u32 padding : 6;
+};
+
+typedef void (*RecoveryBoxEntry)(Box *, AEntity const *);
+extern "C" void ReadRecoveryBoxViaR2(Box *, AEntity const *, RecoveryBoxEntry) asm("_call_via_r2");
+
+static inline void GetRecoveryBox(Box * result, u8 * entity, u8 * vtable)
+{
+    register Box * target asm("r0") = result;
+    register RecoveryBoxEntry method asm("r2");
+    // Load the legacy hidden Box-return entry into its Thumb call register.
+    asm("ldr %0, %2" : "=l"(method) : "l"(target), "m"(*reinterpret_cast<RecoveryBoxEntry *>(vtable + 0x0C)));
+    ReadRecoveryBoxViaR2(target, reinterpret_cast<AEntity const *>(entity), method);
+}
+
+// This call passes the return storage before the Farmer receiver.
+extern "C" void ReadRecoveryPlayerLocation(void *, void *) asm("GetLocation__C6Farmer");
+
+static inline void InitializeRecoveryTerrain(MapTerrainView * out, u8 * world)
+{
+    u16 width;
+    u16 height;
+    u8 * map_bytes;
+    FieldRenderTileAttributes const * attributes;
+    MapTerrainView * destination;
+    u8 ** map_slot = reinterpret_cast<u8 **>(world + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, map));
+    MapData const * descriptor = GetMapData(*reinterpret_cast<i32 *>(*map_slot + offsetof(GameSceneWorldMap, map_data_id)));
+    width = descriptor->width;
+    height = descriptor->height;
+    map_bytes = *map_slot;
+    // The original refreshes the map lookup before borrowing its tile attributes.
+    GetMapData(*reinterpret_cast<i32 *>(map_bytes + offsetof(GameSceneWorldMap, map_data_id)));
+    u8 const * indices = nullptr;
+    attributes = *reinterpret_cast<FieldRenderTileAttributes const **>(map_bytes + offsetof(GameSceneWorldMap, tile_attributes));
+    destination = out;
+    new (destination) MapTerrainView(attributes, indices, width, height);
+}
+
+static inline void InitializeFarmRecoveryTerrain(MapTerrainView * terrain, FieldRenderTileAttributes const * attributes, u16 width, u16 height)
+{
+    new (terrain) MapTerrainView;
+    terrain->attributes = attributes;
+    terrain->indices = nullptr;
+    terrain->width = width;
+    terrain->height = height;
+}
+
+static inline void CopyRecoveryActorLocation(ActorLocation * out, RecoveryLocationBits * encoded, u8 flag)
+{
+    new (out) ActorLocation;
+    CopyRecoveryLocationBytes(out, encoded, sizeof(Location));
+    out->facing = flag;
+}
+
+static inline void PackRecoveryLocation(RecoveryLocationBits * encoded, u32 map, i16 x, i16 y)
+{
+    u32 coordinate_bits = map;
+    new (encoded) RecoveryLocationBits;
+    encoded->map = coordinate_bits;
+    coordinate_bits = static_cast<u16>(x);
+    coordinate_bits &= 63;
+    encoded->x_low = coordinate_bits;
+    coordinate_bits = static_cast<u16>(x) >> 6;
+    encoded->x_high = coordinate_bits;
+    coordinate_bits = static_cast<u16>(y);
+    coordinate_bits &= 63;
+    encoded->y_low = coordinate_bits;
+    coordinate_bits = static_cast<u16>(y) >> 6;
+    encoded->y_high = coordinate_bits;
+}
+
+static inline void SetRecoveryMapOrigin(Location * position, u32 map, u32 zero)
+{
+    position->map = static_cast<MaryMapId>(map);
+    position->x = zero;
+    position->y = zero;
+}
+// Stall coordinates use separate temporaries for the original halfword write order.
+static inline void PackRecoveryLocationFromStall(RecoveryLocationBits * encoded, u32 map, i16 x, i16 y)
+{
+    new (encoded) RecoveryLocationBits;
+    encoded->map = map;
+    {
+        u32 coordinate_bits = static_cast<u16>(x);
+        coordinate_bits &= 63;
+        encoded->x_low = coordinate_bits;
+    }
+    {
+        u32 coordinate_bits = static_cast<u16>(x) >> 6;
+        encoded->x_high = coordinate_bits;
+    }
+    {
+        u32 coordinate_bits = static_cast<u16>(y);
+        coordinate_bits &= 63;
+        encoded->y_low = coordinate_bits;
+    }
+    {
+        u32 coordinate_bits = static_cast<u16>(y) >> 6;
+        encoded->y_high = coordinate_bits;
+    }
+}
+
+static inline void CopyRecoveryLocationFacingDown(ActorLocation * out, RecoveryLocationBits * encoded)
+{
+    u8 facing = 0;
+    new (out) ActorLocation;
+    CopyRecoveryLocationBytes(out, encoded, sizeof(Location));
+    out->facing = facing;
+}
+
+void GameSceneWorld::RecoverWorldEntitiesForNewDay()
+{
+    // Byte-based member addressing preserves the legacy world pointer's register allocation.
+    u8 * world = reinterpret_cast<u8 *>(this);
+    enum
+    {
+        RemoveEntityEntry = 0x3C,
+        GetEntityEntry = 0x40,
+        ChangeMapEntry = 0xB4,
+    };
+    // The terrain view and relocation data occupy the same stack storage in separate phases.
+    u8 recovery_storage[sizeof(MapTerrainView) + sizeof(ActorLocation)] ALIGN(4);
+    Box current_map_box;
+    Box farm_box;
+    Box other_map_box;
+    Box * local_box;
+    u8 * entity_vtable;
+    u8 * map_storage;
+    u32 entity_map;
+    ClearWeedsUnderFarmEntities(*this);
+    i32 map_changed = 0;
+    for (i32 slot = 0; slot < static_cast<i32>(ARRAY_COUNT(data.entities)); slot++)
+    {
+        i32 slot_id = slot;
+        u8 * entity = (*reinterpret_cast<u8 * (**)(void *, i32)>(*reinterpret_cast<u8 **>(world) + GetEntityEntry))(world, slot);
+        if (!entity)
+            continue;
+        i32 needs_recovery = 0;
+        switch (slot)
+        {
+            case ENTITY_BALL:
+                // Storms remove the ball without consulting the terrain.
+                if ((u32)(*reinterpret_cast<i32 *>(
+                              *reinterpret_cast<u8 **>(world + offsetof(GameSceneWorld, save)) + offsetof(GameStateSaveImage, clock) +
+                              offsetof(GameStateClock, weather_today)) -
+                          WEATHER_TYPHOON) <= WEATHER_SNOWSTORM - WEATHER_TYPHOON)
+                    goto RepositionEntity;
+                // Fall through to the same terrain test as the animals.
+            case ENTITY_FARM_DOG:
+            case ENTITY_FARM_HORSE:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_1:
+            case ENTITY_BARN_ANIMAL_SLOT_2:
+            case ENTITY_BARN_ANIMAL_SLOT_3:
+            case ENTITY_BARN_ANIMAL_SLOT_4:
+            case ENTITY_BARN_ANIMAL_SLOT_5:
+            case ENTITY_BARN_ANIMAL_SLOT_6:
+            case ENTITY_BARN_ANIMAL_SLOT_7:
+            case ENTITY_BARN_ANIMAL_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_9:
+            case ENTITY_BARN_ANIMAL_SLOT_10:
+            case ENTITY_BARN_ANIMAL_SLOT_11:
+            case ENTITY_BARN_ANIMAL_SLOT_12:
+            case ENTITY_BARN_ANIMAL_SLOT_13:
+            case ENTITY_BARN_ANIMAL_SLOT_14:
+            case ENTITY_BARN_ANIMAL_SLOT_15:
+            case ENTITY_BARN_ANIMAL_SLOT_16:
+            case ENTITY_BASKET:
+            case COOP_EGG_ENTITY_SLOT_1:
+            case COOP_EGG_ENTITY_SLOT_2:
+            case COOP_EGG_ENTITY_SLOT_3:
+            case COOP_EGG_ENTITY_SLOT_4:
+            case COOP_EGG_ENTITY_SLOT_5:
+            case COOP_EGG_ENTITY_SLOT_6:
+            case COOP_EGG_ENTITY_SLOT_7:
+            case COOP_EGG_ENTITY_SLOT_8:
+                entity_map = reinterpret_cast<AEntity const *>(entity)->location_map;
+                if (entity_map == MAP_NONE)
+                    goto RepositionEntity;
+                map_storage = *reinterpret_cast<u8 **>(world + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, map));
+                if (entity_map == *reinterpret_cast<i32 *>(map_storage + offsetof(GameSceneWorldMap, map)))
+                {
+                    InitializeRecoveryTerrain(reinterpret_cast<MapTerrainView *>(recovery_storage), world);
+                    entity_vtable = *reinterpret_cast<u8 **>(entity + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>));
+                    local_box = &current_map_box;
+                    // Both loaded terrain paths use this collision test.
+                    goto TestCurrentTerrain;
+                }
+                else if (entity_map == MAP_FARM)
+                {
+                    {
+                        MapTerrainView * terrain = reinterpret_cast<MapTerrainView *>(recovery_storage);
+                        InitializeFarmRecoveryTerrain(
+                            terrain, *reinterpret_cast<FieldRenderTileAttributes **>(world + offsetof(GameSceneWorld, farm_tile_attributes)), 128, 88);
+                    }
+
+                    entity_vtable = *reinterpret_cast<u8 **>(entity + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>));
+                    local_box = &farm_box;
+                TestCurrentTerrain:
+                    GetRecoveryBox(local_box, entity, entity_vtable);
+                    if (!IsMapTerrainBoxBlocked(*reinterpret_cast<MapTerrainView *>(recovery_storage), *local_box))
+                        break;
+                    goto RepositionEntity;
+                }
+                else
+                {
+                    // Temporarily open the entity map so its terrain can be tested.
+                    new (recovery_storage) Location;
+                    SetRecoveryMapOrigin(reinterpret_cast<Location *>(recovery_storage), entity_map, 0);
+                    reinterpret_cast<GameSceneWorldMap *>(map_storage)->SetLocation(*reinterpret_cast<Location *>(recovery_storage), 3, 0, 30);
+                    map_changed = 1;
+                    InitializeRecoveryTerrain(reinterpret_cast<MapTerrainView *>(recovery_storage), world);
+                    {
+                        u8 * other_entity_vtable = *reinterpret_cast<u8 **>(entity + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>));
+                        GetRecoveryBox(&other_map_box, entity, other_entity_vtable);
+                    }
+                    if (IsMapTerrainBoxBlocked(*reinterpret_cast<MapTerrainView *>(recovery_storage), other_map_box))
+                        needs_recovery = 1;
+                }
+                break;
+        }
+        if (!needs_recovery)
+            continue;
+        // Missing map assignments and blocked terrain share the relocation cases.
+    RepositionEntity:
+        switch (slot_id)
+        {
+            case ENTITY_FARM_DOG:
+                if (entity)
+                {
+                    PackRecoveryLocation(reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(MapTerrainView)), MAP_FARM, 382, 82);
+                    CopyRecoveryLocationFacingDown(
+                        reinterpret_cast<ActorLocation *>(recovery_storage),
+                        reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(MapTerrainView)));
+                    reinterpret_cast<AActorEntity *>(entity)->SetLocation(*reinterpret_cast<ActorLocation *>(recovery_storage));
+                }
+                break;
+            case ENTITY_FARM_HORSE:
+                if (entity)
+                {
+                    PackRecoveryLocation(reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), MAP_FARM, 752, 132);
+                    CopyRecoveryLocationFacingDown(
+                        reinterpret_cast<ActorLocation *>(recovery_storage),
+                        reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)));
+                    reinterpret_cast<AActorEntity *>(entity)->SetLocation(*reinterpret_cast<ActorLocation *>(recovery_storage));
+                }
+                break;
+            case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+                if (entity)
+                {
+                    if (reinterpret_cast<AEntity const *>(entity)->location_map == MAP_CHICKEN_COOP ||
+                        reinterpret_cast<AEntity const *>(entity)->location_map == MAP_NONE)
+                    {
+                        Vec2 stall_location;
+                    Vec2 location_copy;
+                        i32 stall_index = slot_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
+                        stall_location =
+                            (*reinterpret_cast<GameStateSaveImage **>(world + offsetof(GameSceneWorld, save)))->farm.coop.method_0800C6F0(stall_index);
+                        location_copy = stall_location;
+                        {
+                            Vec2 * position = &location_copy;
+                            PackRecoveryLocationFromStall(
+                                reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), MAP_CHICKEN_COOP, position->x, position->y);
+                        }
+                        CopyRecoveryActorLocation(
+                            reinterpret_cast<ActorLocation *>(recovery_storage),
+                            reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), 1);
+                    }
+                    else
+                    {
+                        PackRecoveryLocation(reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), MAP_FARM, 143, 524);
+                        CopyRecoveryLocationFacingDown(
+                            reinterpret_cast<ActorLocation *>(recovery_storage),
+                            reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)));
+                    }
+                    reinterpret_cast<AActorEntity *>(entity)->SetLocation(*reinterpret_cast<ActorLocation *>(recovery_storage));
+                }
+                break;
+            case COOP_EGG_ENTITY_SLOT_1:
+            case COOP_EGG_ENTITY_SLOT_2:
+            case COOP_EGG_ENTITY_SLOT_3:
+            case COOP_EGG_ENTITY_SLOT_4:
+            case COOP_EGG_ENTITY_SLOT_5:
+            case COOP_EGG_ENTITY_SLOT_6:
+            case COOP_EGG_ENTITY_SLOT_7:
+            case COOP_EGG_ENTITY_SLOT_8:
+                if (entity)
+                {
+                    (*reinterpret_cast<void (**)(void *, i32)>(*reinterpret_cast<u8 **>(world) + RemoveEntityEntry))(world, slot_id);
+                    (*reinterpret_cast<GameStateSaveImage **>(world + offsetof(GameSceneWorld, save)))
+                        ->farm.coop.method_0800C9B8(slot_id - COOP_EGG_ENTITY_SLOT_1);
+                }
+                break;
+            case ENTITY_BARN_ANIMAL_SLOT_1:
+            case ENTITY_BARN_ANIMAL_SLOT_2:
+            case ENTITY_BARN_ANIMAL_SLOT_3:
+            case ENTITY_BARN_ANIMAL_SLOT_4:
+            case ENTITY_BARN_ANIMAL_SLOT_5:
+            case ENTITY_BARN_ANIMAL_SLOT_6:
+            case ENTITY_BARN_ANIMAL_SLOT_7:
+            case ENTITY_BARN_ANIMAL_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_9:
+            case ENTITY_BARN_ANIMAL_SLOT_10:
+            case ENTITY_BARN_ANIMAL_SLOT_11:
+            case ENTITY_BARN_ANIMAL_SLOT_12:
+            case ENTITY_BARN_ANIMAL_SLOT_13:
+            case ENTITY_BARN_ANIMAL_SLOT_14:
+            case ENTITY_BARN_ANIMAL_SLOT_15:
+            case ENTITY_BARN_ANIMAL_SLOT_16:
+                if (entity)
+                {
+                    if (reinterpret_cast<AEntity const *>(entity)->location_map == MAP_BARN ||
+                        reinterpret_cast<AEntity const *>(entity)->location_map == MAP_NONE)
+                    {
+                        Vec2 stall_location;
+                    Vec2 location_copy;
+                        i32 stall_index = slot_id - ENTITY_BARN_ANIMAL_SLOT_1;
+                        stall_location =
+                            (*reinterpret_cast<GameStateSaveImage **>(world + offsetof(GameSceneWorld, save)))->farm.barn.method_0800D074(stall_index);
+                        location_copy = stall_location;
+                        {
+                            Vec2 * position = &location_copy;
+                            PackRecoveryLocationFromStall(
+                                reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), MAP_BARN, position->x, position->y);
+                        }
+                        stall_index = (u32)stall_index >> 2;
+                        stall_index &= 1;
+                        CopyRecoveryActorLocation(
+                            reinterpret_cast<ActorLocation *>(recovery_storage),
+                            reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), stall_index);
+                    }
+                    else
+                    {
+                        PackRecoveryLocation(reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)), MAP_FARM, 504, 132);
+                        CopyRecoveryLocationFacingDown(
+                            reinterpret_cast<ActorLocation *>(recovery_storage),
+                            reinterpret_cast<RecoveryLocationBits *>(recovery_storage + sizeof(ActorLocation)));
+                    }
+                    reinterpret_cast<AActorEntity *>(entity)->SetLocation(*reinterpret_cast<ActorLocation *>(recovery_storage));
+                }
+                break;
+            case ENTITY_BASKET:
+                reinterpret_cast<AEntity *>(entity)->SetLocation(MAP_FARM, 224, 168);
+                break;
+            case ENTITY_BALL:
+                (*reinterpret_cast<void (**)(void *, i32)>(*reinterpret_cast<u8 **>(world) + RemoveEntityEntry))(world, slot_id);
+                (*reinterpret_cast<GameStateSaveImage **>(world + offsetof(GameSceneWorld, save)))->farmer.ClearDogBallOwnership();
+                break;
+        }
+    }
+    if (map_changed)
+    {
+        // Return to the saved player map after inspecting any off-map entities.
+        u8 * callback = *reinterpret_cast<u8 **>(world) + ChangeMapEntry;
+        ReadRecoveryPlayerLocation(recovery_storage, *reinterpret_cast<u8 **>(world + offsetof(GameSceneWorld, save)) + offsetof(GameStateSaveImage, farmer));
+        (*reinterpret_cast<void (**)(void *, void *, i32)>(callback))(world, recovery_storage, 0);
+    }
+}
 
 
 static inline void RelocateFarmHouseEntity(AEntity * entity,
