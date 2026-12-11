@@ -1,5 +1,6 @@
 #include "prelude.h"
 #include "gbaio.h"
+#include "thumb_register_scope.h"
 #include "ui_state.hh"
 #pragma implementation "ui_text_window.hh"
 #include "ui_text_window.hh"
@@ -266,312 +267,223 @@ asm_unified(
     ".Ltext_window_12: .word __vt_25UiTextWindowBorderCommand\n"
     ".Ltext_window_13: .word 0xFFFF801F\n"
     ".Ltext_window_14: .word 0xFFF87FFF\n"
-    "    .global Update__12UiTextWindowP20HardwareDisplayStateP18HardwareLinkedListT2\n"
-    "    .thumb_func\n"
-    "Update__12UiTextWindowP20HardwareDisplayStateP18HardwareLinkedListT2:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #8\n"
-    "    adds\tr7, r0, #0\n"
-    "    mov\tr9, r1\n"
-    "    adds\tr4, r2, #0\n"
-    "    mov\tsl, r3\n"
-    "    ldrb\tr2, [r7, #11]\n"
-    "    lsrs\tr1, r2, #7\n"
-    "    ldrb\tr0, [r7, #12]\n"
-    "    movs\tr3, #127\t@ 0x7f\n"
-    "    ands\tr0, r3\n"
-    "    lsls\tr0, r0, #1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #1\n"
-    "    beq .Ltext_window_15\n"
-    "    cmp\tr0, #1\n"
-    "    ble .Ltext_window_16\n"
-    "    cmp\tr0, #2\n"
-    "    beq .Ltext_window_17\n"
-    "    b .Ltext_window_16\n"
-    ".Ltext_window_15:\n"
-    "    ldrb\tr0, [r7, #13]\n"
-    "    cmp\tr0, #8\n"
-    "    bls .Ltext_window_18\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    orrs\tr0, r2\n"
-    "    strb\tr0, [r7, #11]\n"
-    "    ldrb\tr1, [r7, #12]\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    movs\tr1, #1\n"
-    "    orrs\tr0, r1\n"
-    "    strb\tr0, [r7, #12]\n"
-    "    b .Ltext_window_16\n"
-    ".Ltext_window_18:\n"
-    "    adds\tr0, #1\n"
-    "    b .Ltext_window_19\n"
-    ".Ltext_window_17:\n"
-    "    ldrb\tr0, [r7, #13]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Ltext_window_20\n"
-    "    adds\tr0, r3, #0\n"
-    "    ands\tr0, r2\n"
-    "    strb\tr0, [r7, #11]\n"
-    "    ldrb\tr1, [r7, #12]\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    negs\tr0, r0\n"
-    "    ands\tr0, r1\n"
-    "    strb\tr0, [r7, #12]\n"
-    "    b .Ltext_window_16\n"
-    ".Ltext_window_20:\n"
-    "    subs\tr0, #1\n"
-    ".Ltext_window_19:\n"
-    "    strb\tr0, [r7, #13]\n"
-    ".Ltext_window_16:\n"
-    "    adds\tr3, r7, #0\n"
-    "    adds\tr3, #16\n"
-    "    movs\tr2, #0\n"
-    "    adds\tr1, r3, #0\n"
-    "    adds\tr1, #16\n"
-    "    ldr\tr0, [r3, #12]\n"
-    "    cmp\tr0, r1\n"
-    "    bne .Ltext_window_21\n"
-    "    movs\tr2, #1\n"
-    ".Ltext_window_21:\n"
-    "    cmp\tr2, #0\n"
-    "    bne .Ltext_window_22\n"
-    "    ldr\tr0, [r4, #8]\n"
-    "    ldr\tr2, [r0, #28]\n"
-    "    adds\tr0, r4, #0\n"
-    "    adds\tr1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    ".Ltext_window_22:\n"
-    "    ldrb\tr0, [r7, #11]\n"
-    "    lsrs\tr0, r0, #7\n"
-    "    ldrb\tr1, [r7, #12]\n"
-    "    movs\tr2, #127\t@ 0x7f\n"
-    "    ands\tr1, r2\n"
-    "    lsls\tr1, r1, #1\n"
-    "    orrs\tr1, r0\n"
-    "    cmp\tr1, #0\n"
-    "    bne .Ltext_window_23\n"
-    "    b .Ltext_window_24\n"
-    ".Ltext_window_23:\n"
-    "    movs\tr0, #0\n"
-    "    mov\tr8, r0\n"
-    "    ldrb\tr4, [r7, #8]\n"
-    "    lsls\tr2, r4, #30\n"
-    "    lsrs\tr2, r2, #30\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    lsls\tr0, r0, #1\n"
-    "    lsls\tr0, r2\n"
-    "    movs\tr3, #128\t@ 0x80\n"
-    "    lsls\tr3, r3, #6\n"
-    "    adds\tr1, r3, #0\n"
-    "    orrs\tr0, r1\n"
-    "    mov\tr5, r9\n"
-    "    ldrh\tr1, [r5, #0]\n"
-    "    orrs\tr0, r1\n"
-    "    strh\tr0, [r5, #0]\n"
-    "    lsls\tr3, r2, #1\n"
-    "    lsls\tr2, r2, #2\n"
-    "    mov\tr5, sp\n"
-    "    ldrh\tr1, [r7, #8]\n"
-    "    lsls\tr1, r1, #23\n"
-    "    lsrs\tr1, r1, #30\n"
-    "    lsls\tr1, r1, #2\n"
-    "    lsls\tr0, r4, #25\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    lsls\tr0, r0, #8\n"
-    "    orrs\tr1, r0\n"
-    "    movs\tr0, #64\t@ 0x40\n"
-    "    orrs\tr1, r0\n"
-    "    strh\tr1, [r5, #0]\n"
-    "    adds\tr3, #8\n"
-    "    add\tr3, r9\n"
-    "    strh\tr1, [r3, #0]\n"
-    "    mov\tr0, sp\n"
-    "    mov\tr1, r8\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    adds\tr0, r2, #0\n"
-    "    adds\tr0, #16\n"
-    "    add\tr0, r9\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    mov\tr1, sp\n"
-    "    ldrh\tr5, [r7, #2]\n"
-    "    negs\tr0, r5\n"
-    "    strh\tr0, [r1, #0]\n"
-    "    adds\tr2, #18\n"
-    "    add\tr2, r9\n"
-    "    strh\tr0, [r2, #0]\n"
-    "    ldrb\tr6, [r7, #13]\n"
-    "    strb\tr4, [r1, #4]\n"
-    "    cmp\tr6, #8\n"
-    "    bls .Ltext_window_25\n"
-    "    mov\tr3, sp\n"
-    "    ldrh\tr0, [r7, #0]\n"
-    "    lsls\tr2, r0, #8\n"
-    "    ldrh\tr1, [r7, #4]\n"
-    "    adds\tr0, r0, r1\n"
-    "    orrs\tr2, r0\n"
-    "    strh\tr2, [r3, #0]\n"
-    "    mov\tr0, r9\n"
-    "    adds\tr0, #64\t@ 0x40\n"
-    "    strh\tr2, [r0, #0]\n"
-    "    mov\tr2, sp\n"
-    "    lsls\tr1, r5, #8\n"
-    "    ldrh\tr0, [r7, #6]\n"
-    "    adds\tr0, r5, r0\n"
-    "    orrs\tr1, r0\n"
-    "    strh\tr1, [r2, #0]\n"
-    "    mov\tr0, r9\n"
-    "    adds\tr0, #68\t@ 0x44\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    b .Ltext_window_26\n"
-    ".Ltext_window_25:\n"
-    "    ldrh\tr4, [r7, #6]\n"
-    "    adds\tr0, r4, #0\n"
-    "    muls\tr0, r6\n"
-    "    movs\tr1, #9\n"
-    "    bl __udivsi3\n"
-    "    mov\tr8, r0\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr5, [r7, r2]\n"
-    "    adds\tr4, r5, r4\n"
-    "    adds\tr5, r5, r4\n"
-    "    lsrs\tr0, r5, #31\n"
-    "    adds\tr5, r5, r0\n"
-    "    asrs\tr5, r5, #1\n"
-    "    mov\tr3, r8\n"
-    "    lsrs\tr0, r3, #31\n"
-    "    add\tr0, r8\n"
-    "    asrs\tr0, r0, #1\n"
-    "    subs\tr5, r5, r0\n"
-    "    ldrh\tr4, [r7, #4]\n"
-    "    adds\tr0, r4, #0\n"
-    "    muls\tr0, r6\n"
-    "    movs\tr1, #9\n"
-    "    bl __udivsi3\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr2, [r7, r1]\n"
-    "    adds\tr4, r2, r4\n"
-    "    adds\tr2, r2, r4\n"
-    "    lsrs\tr1, r2, #31\n"
-    "    adds\tr2, r2, r1\n"
-    "    asrs\tr2, r2, #1\n"
-    "    lsrs\tr1, r0, #31\n"
-    "    adds\tr1, r0, r1\n"
-    "    asrs\tr1, r1, #1\n"
-    "    subs\tr2, r2, r1\n"
-    "    mov\tr3, sp\n"
-    "    lsls\tr1, r2, #8\n"
-    "    adds\tr2, r2, r0\n"
-    "    orrs\tr1, r2\n"
-    "    strh\tr1, [r3, #0]\n"
-    "    mov\tr0, r9\n"
-    "    adds\tr0, #64\t@ 0x40\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    mov\tr1, sp\n"
-    "    lsls\tr0, r5, #8\n"
-    "    add\tr5, r8\n"
-    "    orrs\tr0, r5\n"
-    "    strh\tr0, [r1, #0]\n"
-    "    mov\tr1, r9\n"
-    "    adds\tr1, #68\t@ 0x44\n"
-    "    strh\tr0, [r1, #0]\n"
-    ".Ltext_window_26:\n"
-    "    mov\tr0, sp\n"
-    "    movs\tr1, #63\t@ 0x3f\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    mov\tr3, r9\n"
-    "    adds\tr3, #72\t@ 0x48\n"
-    "    strh\tr1, [r3, #0]\n"
-    "    mov\tr2, sp\n"
-    "    ldrb\tr4, [r2, #4]\n"
-    "    lsls\tr0, r4, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    movs\tr4, #1\n"
-    "    lsls\tr4, r0\n"
-    "    bics\tr1, r4\n"
-    "    strh\tr1, [r2, #0]\n"
-    "    mov\tr0, r9\n"
-    "    adds\tr0, #74\t@ 0x4a\n"
-    "    strh\tr1, [r0, #0]\n"
-    "    ldrh\tr0, [r7, #10]\n"
-    "    lsls\tr0, r0, #17\n"
-    "    lsrs\tr2, r0, #24\n"
-    "    cmp\tr2, #2\n"
-    "    bne .Ltext_window_27\n"
-    "    ldrh\tr0, [r3, #0]\n"
-    "    movs\tr1, #32\n"
-    "    orrs\tr0, r1\n"
-    "    strh\tr0, [r3, #0]\n"
-    "    ldr r0, .Ltext_window_28\n"
-    "    orrs\tr4, r0\n"
-    "    mov\tr5, r9\n"
-    "    str\tr4, [r5, #80]\t@ 0x50\n"
-    ".Ltext_window_27:\n"
-    "    cmp\tr2, #1\n"
-    "    bne .Ltext_window_29\n"
-    "    adds\tr3, r7, #0\n"
-    "    adds\tr3, #44\t@ 0x2c\n"
-    "    ldr\tr1, [r7, #44]\t@ 0x2c\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    blt .Ltext_window_29\n"
-    "    mov\tr1, sl\n"
-    "    ldr\tr0, [r1, #8]\n"
-    "    ldr\tr2, [r0, #16]\n"
-    "    mov\tr0, sl\n"
-    "    adds\tr1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    "    b .Ltext_window_29\n"
-    "    .align 2, 0\n"
-    ".Ltext_window_28: .hword BLD_MODE_ALPHA | BLD_TARGET2_BG0 | BLD_TARGET2_BG1 | BLD_TARGET2_BG2 | BLD_TARGET2_BG3 | BLD_TARGET2_OBJ | BLD_TARGET2_BD, 8 | (8 << 8)\n"
-    ".Ltext_window_24:\n"
-    "    ldrb\tr0, [r7, #8]\n"
-    "    lsls\tr0, r0, #30\n"
-    "    lsrs\tr0, r0, #30\n"
-    "    movs\tr1, #128\t@ 0x80\n"
-    "    lsls\tr1, r1, #1\n"
-    "    lsls\tr1, r0\n"
-    "    mov\tr2, r9\n"
-    "    ldrh\tr0, [r2, #0]\n"
-    "    bics\tr0, r1\n"
-    "    strh\tr0, [r2, #0]\n"
-    "    adds\tr3, r7, #0\n"
-    "    adds\tr3, #44\t@ 0x2c\n"
-    "    ldr\tr1, [r7, #44]\t@ 0x2c\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Ltext_window_29\n"
-    "    mov\tr4, sl\n"
-    "    ldr\tr0, [r4, #8]\n"
-    "    ldr\tr2, [r0, #20]\n"
-    "    mov\tr0, sl\n"
-    "    adds\tr1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    ".Ltext_window_29:\n"
-    "    ldrb\tr1, [r7, #11]\n"
-    "    lsrs\tr1, r1, #7\n"
-    "    ldrb\tr0, [r7, #12]\n"
-    "    movs\tr2, #127\t@ 0x7f\n"
-    "    ands\tr0, r2\n"
-    "    lsls\tr0, r0, #1\n"
-    "    orrs\tr0, r1\n"
-    "    add\tsp, #8\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r1}\n"
-    "    bx\tr1\n"
-    "    .align 2, 0\n"
 );
+
+static inline void StoreUiTextWindowHalfword(volatile u16 * destination, u32 value)
+{
+    *destination = value;
+}
+
+static inline void StoreUiTextWindowBackgroundRegister(HardwareDisplayState * display,
+    u32 layer_offset, u32 register_offset, u32 value)
+{
+    // Calculate the indexed register offset before adding the display-shadow base.
+    *reinterpret_cast<u16 *>((layer_offset + register_offset) + reinterpret_cast<uptr>(display)) = value;
+}
+
+// The original also writes the halfword to its local staging slot.
+#define STAGE_UI_WINDOW_BG(staging, display, layer, reg, value) ({ \
+    volatile u16 * slot = (staging); \
+    u32 flags = (value); \
+    StoreUiTextWindowHalfword(slot, flags); \
+    StoreUiTextWindowBackgroundRegister(display, layer, reg, flags); \
+    0; \
+})
+#define STAGE_UI_WINDOW_REG(staging, destination, value) ({ \
+    volatile u16 * slot = (staging); \
+    u32 flags = (value); \
+    StoreUiTextWindowHalfword(slot, flags); \
+    (destination) = flags; \
+    0; \
+})
+
+struct UiTextWindowRegisterStaging {
+    HardwareDisplayRegisterValue value;
+    u8 background_configuration;
+};
+
+u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * uploads,
+    HardwareLinkedList * commands)
+{
+    enum { EnableWindow0 = 1 << 13, WindowAllLayers = 63, WindowBlend = 1 << 5 };
+    UiTextWindowRegisterStaging staging;
+    i32 layer, open_height, open_width, y, x;
+    i32 upload_mode, empty;
+    u32 opening_frame;
+    u16 previous_y;
+    u8 configuration;
+    i32 background_mask;
+    u16 * window_inside;
+
+    switch (phase) {
+    case HIDDEN:
+        break;
+    case OPENING:
+        if (frame > 8)
+            phase = VISIBLE;
+        else
+            frame++;
+        break;
+    case CLOSING:
+        if (!frame)
+            phase = HIDDEN;
+        else
+            frame--;
+        break;
+    }
+
+    HardwareLinkedList * pending = &pending_uploads;
+    empty = 0;
+    if (pending->first == &pending->sentinel)
+        empty = 1;
+    if (!empty)
+        uploads->Splice(pending);
+
+    if (phase) {
+        // Preserve the allocation of the value shared by scroll setup and height calculation.
+        THUMB_REGISTER_SCOPE(4, open_height = 0);
+        // This packed byte supplies both the background index and the screen block.
+        configuration = *(reinterpret_cast<u8 const *>(this)
+            + offsetof(UiTextWindow, height) + sizeof(height));
+        layer = background;
+        {
+            register u32 flags asm("r0") = DISPCNT_BG0_ON << layer;
+            register u32 window asm("r3") = EnableWindow0;
+            // Update DISPCNT with the original halfword access and scratch registers.
+            asm volatile(
+                "add r1, %2, #0\n\t"
+                "orr %0, r1\n\t"
+                "mov r5, %1\n\t"
+                "ldrh r1, [r5, %3]\n\t"
+                "orr %0, r1\n\t"
+                "strh %0, [r5, %3]"
+                : "+l"(flags)
+                : "h"(display), "l"(window), "I"(offsetof(HardwareDisplayState, registers)
+                    + offsetof(HardwareDisplayRegisters, control))
+                : "r1", "r5", "cc", "memory");
+        }
+        {
+            u32 control_offset = layer * 2;
+            u32 scroll_offset = layer * 4;
+            STAGE_UI_WINDOW_BG(&staging.value.value, display, control_offset,
+                offsetof(HardwareDisplayRegisters, background_control),
+                BGCNT_CHARBASE(character_block)
+                    | BGCNT_SCREENBASE(((static_cast<u32>(configuration) << 25) >> 27))
+                    | BGCNT_MOSAIC);
+            STAGE_UI_WINDOW_BG(&staging.value.value, display, scroll_offset,
+                offsetof(HardwareDisplayRegisters, background_scroll), open_height);
+            {
+                UiTextWindowRegisterStaging * saved = &staging;
+                u32 y_scroll = -static_cast<i32>(previous_y = position.y);
+                saved->value.value = y_scroll;
+                StoreUiTextWindowBackgroundRegister(display, scroll_offset,
+                    offsetof(HardwareDisplayRegisters, background_scroll) + sizeof(u16), y_scroll);
+                // Retain the frame register used by both open-size calculations.
+                THUMB_REGISTER_SCOPE(4, opening_frame = frame);
+                saved->background_configuration = configuration;
+            }
+        }
+
+        if (opening_frame > 8) {
+            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_horizontal[0],
+                (position.x << 8) | (position.x + width));
+            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_vertical[0],
+                (previous_y << 8) | (previous_y + height));
+        } else {
+            open_height = (height * opening_frame) / 9;
+            {
+                i32 y_coordinate = static_cast<i16>(position.y);
+                register i32 center asm("r5") = y_coordinate + (y_coordinate + height);
+                // Divide both signed values by two with truncation toward zero.
+                // Keep the height and center in the registers used by the original.
+                asm (
+                    "lsr r0, %0, #31\n\t"
+                    "add %0, %0, r0\n\t"
+                    "asr %0, %0, #1\n\t"
+                    "mov r3, %1\n\t"
+                    "lsr r0, r3, #31\n\t"
+                    "add r0, %1\n\t"
+                    "asr r0, r0, #1\n\t"
+                    "sub %0, %0, r0"
+                    : "+l"(center)
+                    : "h"(open_height)
+                    : "r0", "r3", "cc");
+                y = center;
+            }
+            open_width = (width * opening_frame) / 9;
+            x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
+                - open_width / 2;
+            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_horizontal[0],
+                (static_cast<u32>(x) << 8) | (x + open_width));
+            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_vertical[0],
+                (static_cast<u32>(y) << 8) | (y + open_height));
+        }
+
+        {
+            volatile u16 * value = &staging.value.value;
+            StoreUiTextWindowHalfword(value, WindowAllLayers);
+            window_inside = &display->registers.window_inside;
+            *window_inside = WindowAllLayers;
+        }
+        {
+            UiTextWindowRegisterStaging * saved = &staging;
+            background_mask = saved->background_configuration;
+            background_mask = 1 << ((static_cast<u32>(background_mask) << 30) >> 30);
+            u32 visible_layers = WindowAllLayers & ~background_mask;
+            saved->value.value = visible_layers;
+            display->registers.window_outside = visible_layers;
+        }
+        upload_mode = mode;
+        if (upload_mode == 2) {
+            // Keep the inside mask in its original register through the blend write.
+            THUMB_REGISTER_SCOPE(5, *window_inside |= WindowBlend);
+            {
+                register u32 blend asm("r4") = background_mask | (1u << 6)
+                    | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
+                // Update BLDCNT and BLDALPHA in one aligned word write.
+                asm volatile(
+                    "mov r5, %1\n\t"
+                    "str %0, [r5, %2]"
+                    :
+                    : "l"(blend), "h"(display), "I"(offsetof(HardwareDisplayState, registers)
+                        + offsetof(HardwareDisplayRegisters, blend_control))
+                    : "r5", "memory");
+            }
+        }
+        if (upload_mode == 1) {
+            UiTextWindowTileUploadCommand * tile_upload = &upload;
+            if (!tile_upload->IsLinked()) {
+                register HardwareLinkedListVTable const * vtable asm("r0");
+                // Load the append dispatch table with the original scratch register.
+                asm (
+                    "mov r1, %1\n\t"
+                    "ldr %0, [r1, %2]"
+                    : "=l"(vtable)
+                    : "h"(commands), "I"(offsetof(HardwareLinkedList, first) - sizeof(vtable))
+                    : "r1");
+                vtable->append(commands, tile_upload);
+            }
+        }
+    } else {
+        display->registers.control.dispcnt &= ~(DISPCNT_BG0_ON << background);
+        UiTextWindowTileUploadCommand * tile_upload = &upload;
+        if (tile_upload->IsLinked()) {
+            register HardwareLinkedListVTable const * vtable asm("r0");
+            // The hidden path reads the same dispatch table through a different register.
+            asm (
+                "mov r4, %1\n\t"
+                "ldr %0, [r4, %2]"
+                : "=l"(vtable)
+                : "h"(commands), "I"(offsetof(HardwareLinkedList, first) - sizeof(vtable))
+                : "r4");
+            vtable->remove(commands, tile_upload);
+        }
+    }
+    return phase;
+}
+
+#undef STAGE_UI_WINDOW_REG
+#undef STAGE_UI_WINDOW_BG
 
 
 void UiTextWindow::Open()
