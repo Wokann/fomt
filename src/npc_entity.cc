@@ -798,769 +798,257 @@ NAKED void ANpcEntity::UpdateSchedule(i32 refresh_kind)
     ");
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "    .align 2, 0\n"
-    "\n"
-    "    thumb_func_start AdvanceNpcPath\n"
-    "AdvanceNpcPath:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #188\t@ 0xbc\n"
-    "    adds\tr6, r0, #0\n"
-    "    ldr\tr5, [r6, #0]\n"
-    "    ldr\tr1, [r6, #56]\t@ 0x38\n"
-    "    cmp\tr1, #0\n"
-    "    bne .LadvanceNpcPath_0\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_0:\n"
-    "    adds\tr0, #60\t@ 0x3c\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    ldr\tr1, [r1, #8]\n"
-    "    lsls\tr0, r0, #2\n"
-    "    adds\tr0, r0, r1\n"
-    "    ldr\tr0, [r0, #0]\n"
-    "    str\tr0, [sp, #112]\t@ 0x70\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_2\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_2:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #61\t@ 0x3d\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    str\tr0, [sp, #176]\t@ 0xb0\n"
-    "    ldr\tr0, [sp, #112]\t@ 0x70\n"
-    "    ldrh\tr0, [r0, #0]\n"
-    "    cmp\tr1, r0\n"
-    "    bcc .LadvanceNpcPath_3\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_3:\n"
-    "    lsls\tr1, r1, #3\n"
-    "    ldr\tr2, [sp, #112]\t@ 0x70\n"
-    "    ldr\tr0, [r2, #4]\n"
-    "    adds\tr7, r0, r1\n"
-    "    ldr\tr3, [r7, #4]\n"
-    "    str\tr3, [sp, #116]\t@ 0x74\n"
-    "    cmp\tr3, #0\n"
-    "    bne .LadvanceNpcPath_4\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_4:\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    movs\tr4, #162\t@ 0xa2\n"
-    "    lsls\tr4, r4, #1\n"
-    "    adds\tr0, r0, r4\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    "    ldrh\tr3, [r0, #10]\n"
-    "    lsls\tr0, r3, #27\n"
-    "    lsrs\tr0, r0, #27\n"
-    "    subs\tr2, r0, #6\n"
-    "    cmp\tr2, #0\n"
-    "    bge .LadvanceNpcPath_5\n"
-    "    adds\tr2, #24\n"
-    ".LadvanceNpcPath_5:\n"
-    "    lsls\tr1, r2, #4\n"
-    "    subs\tr1, r1, r2\n"
-    "    lsls\tr1, r1, #2\n"
-    "    lsls\tr0, r3, #21\n"
-    "    lsrs\tr0, r0, #26\n"
-    "    adds\tr1, r1, r0\n"
-    "    movs\tr0, #0\n"
-    "    str\tr0, [sp, #120]\t@ 0x78\n"
-    "    ldr\tr2, [sp, #116]\t@ 0x74\n"
-    "    ldr\tr3, [r2, #0]\n"
-    "    cmp\tr3, #0\n"
-    "    bne .LadvanceNpcPath_6\n"
-    "    b .LadvanceNpcPath_7\n"
-    ".LadvanceNpcPath_6:\n"
-    "    ldrh\tr4, [r2, #4]\n"
-    "    cmp\tr4, #0\n"
-    "    bne .LadvanceNpcPath_8\n"
-    "    b .LadvanceNpcPath_7\n"
-    ".LadvanceNpcPath_8:\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #62\t@ 0x3e\n"
-    "    ldrb\tr2, [r0, #0]\n"
-    "    str\tr0, [sp, #180]\t@ 0xb4\n"
-    "    cmp\tr2, r4\n"
-    "    bcc .LadvanceNpcPath_9\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_9:\n"
-    "    ldr\tr4, [sp, #116]\t@ 0x74\n"
-    "    ldrb\tr0, [r4, #11]\n"
-    "    lsls\tr0, r0, #27\n"
-    "    cmp\tr0, #0\n"
-    "    bge .LadvanceNpcPath_10\n"
-    "    b .LadvanceNpcPath_11\n"
-    ".LadvanceNpcPath_10:\n"
-    "    lsls\tr0, r2, #3\n"
-    "    adds\tr3, r3, r0\n"
-    "    str\tr3, [sp, #124]\t@ 0x7c\n"
-    "    movs\tr1, #0\n"
-    "    ldrb\tr0, [r3, #4]\n"
-    "    lsls\tr0, r0, #31\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_12\n"
-    "    movs\tr1, #1\n"
-    ".LadvanceNpcPath_12:\n"
-    "    mov\tr8, r1\n"
-    "    ldr\tr0, [r6, #8]\n"
-    "    str\tr0, [sp, #0]\n"
-    "    ldr\tr0, [r6, #12]\n"
-    "    str\tr0, [sp, #8]\n"
-    "    ldr\tr0, [r6, #24]\n"
-    "    str\tr0, [sp, #4]\n"
-    "    ldr\tr0, [r6, #28]\n"
-    "    str\tr0, [sp, #12]\n"
-    "    cmp\tr1, #0\n"
-    "    beq .LadvanceNpcPath_13\n"
-    "    mov\tsl, sp\n"
-    "    mov\tr7, sp\n"
-    "    adds\tr7, #4\n"
-    "    str\tr7, [sp, #128]\t@ 0x80\n"
-    "    b .LadvanceNpcPath_14\n"
-    ".LadvanceNpcPath_13:\n"
-    "    add\tr0, sp, #8\n"
-    "    mov\tsl, r0\n"
-    "    mov\tr1, sp\n"
-    "    adds\tr1, #12\n"
-    "    str\tr1, [sp, #128]\t@ 0x80\n"
-    ".LadvanceNpcPath_14:\n"
-    "    mov\tr2, sl\n"
-    "    ldr\tr1, [r2, #0]\n"
-    "    asrs\tr3, r1, #16\n"
-    "    str\tr3, [sp, #132]\t@ 0x84\n"
-    "    ldr\tr4, [sp, #128]\t@ 0x80\n"
-    "    ldr\tr0, [r4, #0]\n"
-    "    adds\tr1, r1, r0\n"
-    "    str\tr1, [sp, #136]\t@ 0x88\n"
-    "    asrs\tr7, r1, #16\n"
-    "    str\tr7, [sp, #140]\t@ 0x8c\n"
-    "    subs\tr7, r7, r3\n"
-    "    movs\tr3, #0\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #64\t@ 0x40\n"
-    "    ldrh\tr2, [r0, #0]\n"
-    "    ldr r1, .LadvanceNpcPath_15\n"
-    "    str\tr0, [sp, #184]\t@ 0xb8\n"
-    "    cmp\tr2, r1\n"
-    "    blt .LadvanceNpcPath_16\n"
-    "    movs\tr3, #1\n"
-    ".LadvanceNpcPath_16:\n"
-    "    movs\tr0, #1\n"
-    "    str\tr0, [sp, #144]\t@ 0x90\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #63\t@ 0x3f\n"
-    "    ldrb\tr2, [r0, #0]\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr2, #0\n"
-    "    beq .LadvanceNpcPath_17\n"
-    "    movs\tr4, #0\n"
-    "    str\tr4, [sp, #144]\t@ 0x90\n"
-    "    cmp\tr3, #0\n"
-    "    beq .LadvanceNpcPath_18\n"
-    "    strb\tr4, [r1, #0]\n"
-    "    b .LadvanceNpcPath_19\n"
-    "    .align 2, 0\n"
-    ".LadvanceNpcPath_15:\n"
-    "    .word 0x000002EE\n"
-    ".LadvanceNpcPath_18:\n"
-    "    subs\tr0, r2, #1\n"
-    "    strb\tr0, [r1, #0]\n"
-    ".LadvanceNpcPath_19:\n"
-    "    ldrb\tr0, [r1, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_17\n"
-    "    movs\tr1, #1\n"
-    "    str\tr1, [sp, #120]\t@ 0x78\n"
-    ".LadvanceNpcPath_17:\n"
-    "    cmp\tr3, #0\n"
-    "    bne .LadvanceNpcPath_20\n"
-    "    cmp\tr7, #0\n"
-    "    beq .LadvanceNpcPath_20\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    ldr\tr2, [r0, #64]\t@ 0x40\n"
-    "    adds\tr0, r5, #0\n"
-    "    movs\tr1, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .LadvanceNpcPath_20\n"
-    "    ldrh\tr0, [r4, #4]\n"
-    "    ldrh\tr2, [r6, #4]\n"
-    "    cmp\tr0, r2\n"
-    "    bne .LadvanceNpcPath_20\n"
-    "    ldr\tr1, [r6, #20]\n"
-    "    add\tr0, sp, #16\n"
-    "    ldr\tr2, [r1, #12]\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr0, [sp, #16]\n"
-    "    ldr\tr1, [sp, #20]\n"
-    "    str\tr0, [sp, #24]\n"
-    "    str\tr1, [sp, #28]\n"
-    "    add\tr5, sp, #24\n"
-    "    ldr\tr1, [r4, #20]\n"
-    "    add\tr0, sp, #32\n"
-    "    ldr\tr2, [r1, #12]\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr0, [sp, #32]\n"
-    "    ldr\tr1, [sp, #36]\t@ 0x24\n"
-    "    str\tr0, [sp, #40]\t@ 0x28\n"
-    "    str\tr1, [sp, #44]\t@ 0x2c\n"
-    "    add\tr4, sp, #40\t@ 0x28\n"
-    "    mov\tr3, r8\n"
-    "    cmp\tr3, #0\n"
-    "    beq .LadvanceNpcPath_21\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr7, #0\n"
-    "    b .LadvanceNpcPath_22\n"
-    ".LadvanceNpcPath_21:\n"
-    "    movs\tr2, #0\n"
-    ".LadvanceNpcPath_22:\n"
-    "    mov\tr9, r7\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr0, [r5, r1]\n"
-    "    mov\tip, r0\n"
-    "    movs\tr3, #4\n"
-    "    ldrsh\tr1, [r4, r3]\n"
-    "    subs\tr1, r0, r1\n"
-    "    movs\tr7, #0\n"
-    "    ldrsh\tr0, [r4, r7]\n"
-    "    movs\tr7, #4\n"
-    "    ldrsh\tr3, [r5, r7]\n"
-    "    mov\tr8, r3\n"
-    "    subs\tr0, r0, r3\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr0, #2\n"
-    "    ldrsh\tr7, [r5, r0]\n"
-    "    movs\tr3, #6\n"
-    "    ldrsh\tr0, [r4, r3]\n"
-    "    subs\tr0, r7, r0\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr3, #2\n"
-    "    ldrsh\tr0, [r4, r3]\n"
-    "    movs\tr3, #6\n"
-    "    ldrsh\tr5, [r5, r3]\n"
-    "    subs\tr0, r0, r5\n"
-    "    ands\tr1, r0\n"
-    "    cmp\tr1, #0\n"
-    "    blt .LadvanceNpcPath_20\n"
-    "    add\tr3, sp, #48\t@ 0x30\n"
-    "    mov\tr1, ip\n"
-    "    adds\tr0, r2, r1\n"
-    "    strh\tr0, [r3, #0]\n"
-    "    mov\tr1, r9\n"
-    "    adds\tr0, r1, r7\n"
-    "    strh\tr0, [r3, #2]\n"
-    "    mov\tr7, r8\n"
-    "    adds\tr0, r2, r7\n"
-    "    strh\tr0, [r3, #4]\n"
-    "    adds\tr0, r1, r5\n"
-    "    strh\tr0, [r3, #6]\n"
-    "    movs\tr0, #0\n"
-    "    ldrsh\tr1, [r3, r0]\n"
-    "    movs\tr2, #4\n"
-    "    ldrsh\tr0, [r4, r2]\n"
-    "    subs\tr1, r1, r0\n"
-    "    movs\tr5, #0\n"
-    "    ldrsh\tr0, [r4, r5]\n"
-    "    movs\tr7, #4\n"
-    "    ldrsh\tr2, [r3, r7]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r3, r2]\n"
-    "    movs\tr5, #6\n"
-    "    ldrsh\tr2, [r4, r5]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr7, #2\n"
-    "    ldrsh\tr0, [r4, r7]\n"
-    "    movs\tr4, #6\n"
-    "    ldrsh\tr2, [r3, r4]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    cmp\tr1, #0\n"
-    "    bge .LadvanceNpcPath_20\n"
-    "    movs\tr5, #0\n"
-    "    str\tr5, [sp, #144]\t@ 0x90\n"
-    ".LadvanceNpcPath_20:\n"
-    "    ldr\tr7, [sp, #144]\t@ 0x90\n"
-    "    cmp\tr7, #0\n"
-    "    beq .LadvanceNpcPath_23\n"
-    "    ldr\tr1, [sp, #124]\t@ 0x7c\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r1, r2]\n"
-    "    ldr\tr3, [sp, #132]\t@ 0x84\n"
-    "    cmp\tr3, r0\n"
-    "    beq .LadvanceNpcPath_24\n"
-    "    ldr\tr4, [sp, #140]\t@ 0x8c\n"
-    "    cmp\tr4, r0\n"
-    "    beq .LadvanceNpcPath_24\n"
-    "    movs\tr1, #0\n"
-    "    cmp\tr0, r3\n"
-    "    bge .LadvanceNpcPath_25\n"
-    "    movs\tr1, #1\n"
-    ".LadvanceNpcPath_25:\n"
-    "    ldr\tr5, [sp, #140]\t@ 0x8c\n"
-    "    cmp\tr0, r5\n"
-    "    bge .LadvanceNpcPath_26\n"
-    "    cmp\tr1, #0\n"
-    "    beq .LadvanceNpcPath_24\n"
-    "    b .LadvanceNpcPath_27\n"
-    ".LadvanceNpcPath_26:\n"
-    "    cmp\tr1, #0\n"
-    "    beq .LadvanceNpcPath_27\n"
-    ".LadvanceNpcPath_24:\n"
-    "    lsls\tr0, r0, #16\n"
-    "    mov\tr7, sl\n"
-    "    str\tr0, [r7, #0]\n"
-    "    movs\tr1, #0\n"
-    "    ldr\tr0, [sp, #128]\t@ 0x80\n"
-    "    str\tr1, [r0, #0]\n"
-    "    ldr\tr2, [sp, #180]\t@ 0xb4\n"
-    "    ldrb\tr0, [r2, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r2, #0]\n"
-    "    lsls\tr0, r0, #24\n"
-    "    lsrs\tr0, r0, #24\n"
-    "    ldr\tr3, [sp, #116]\t@ 0x74\n"
-    "    ldrh\tr3, [r3, #4]\n"
-    "    cmp\tr0, r3\n"
-    "    bcs .LadvanceNpcPath_28\n"
-    "    movs\tr4, #1\n"
-    "    str\tr4, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_29\n"
-    ".LadvanceNpcPath_28:\n"
-    "    ldr\tr5, [sp, #176]\t@ 0xb0\n"
-    "    ldrb\tr0, [r5, #0]\n"
-    "    adds\tr0, #1\n"
-    "    ldr\tr7, [sp, #112]\t@ 0x70\n"
-    "    ldrh\tr7, [r7, #0]\n"
-    "    cmp\tr0, r7\n"
-    "    blt .LadvanceNpcPath_30\n"
-    "    b .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_30:\n"
-    "    ldr\tr0, [sp, #180]\t@ 0xb4\n"
-    "    strb\tr1, [r0, #0]\n"
-    "    ldrb\tr0, [r5, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    movs\tr1, #2\n"
-    "    str\tr1, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_29\n"
-    ".LadvanceNpcPath_27:\n"
-    "    ldr\tr2, [sp, #136]\t@ 0x88\n"
-    "    mov\tr3, sl\n"
-    "    str\tr2, [r3, #0]\n"
-    ".LadvanceNpcPath_29:\n"
-    "    ldr\tr0, [sp, #0]\n"
-    "    str\tr0, [r6, #8]\n"
-    "    ldr\tr0, [sp, #8]\n"
-    "    str\tr0, [r6, #12]\n"
-    "    ldr\tr0, [sp, #4]\n"
-    "    str\tr0, [r6, #24]\n"
-    "    ldr\tr0, [sp, #12]\n"
-    "    str\tr0, [r6, #28]\n"
-    "    b .LadvanceNpcPath_31\n"
-    ".LadvanceNpcPath_23:\n"
-    "    ldr\tr4, [sp, #184]\t@ 0xb8\n"
-    "    ldrh\tr0, [r4, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strh\tr0, [r4, #0]\n"
-    "    b .LadvanceNpcPath_31\n"
-    ".LadvanceNpcPath_11:\n"
-    "    lsls\tr0, r2, #3\n"
-    "    adds\tr3, r3, r0\n"
-    "    str\tr3, [sp, #148]\t@ 0x94\n"
-    "    movs\tr2, #0\n"
-    "    ldrb\tr0, [r3, #6]\n"
-    "    lsls\tr0, r0, #29\n"
-    "    cmp\tr0, #0\n"
-    "    blt .LadvanceNpcPath_32\n"
-    "    movs\tr2, #1\n"
-    ".LadvanceNpcPath_32:\n"
-    "    mov\tr8, r2\n"
-    "    movs\tr2, #0\n"
-    "    ldr\tr3, [sp, #176]\t@ 0xb0\n"
-    "    ldrb\tr0, [r3, #0]\n"
-    "    adds\tr0, #1\n"
-    "    ldr\tr4, [sp, #112]\t@ 0x70\n"
-    "    ldrh\tr4, [r4, #0]\n"
-    "    cmp\tr0, r4\n"
-    "    bge .LadvanceNpcPath_33\n"
-    "    ldrh\tr7, [r7, #8]\n"
-    "    cmp\tr1, r7\n"
-    "    bcc .LadvanceNpcPath_33\n"
-    "    movs\tr2, #1\n"
-    ".LadvanceNpcPath_33:\n"
-    "    mov\tsl, r2\n"
-    "    cmp\tr2, #0\n"
-    "    beq .LadvanceNpcPath_34\n"
-    "    ldrh\tr4, [r6, #4]\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    ldr\tr1, [r0, #20]\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    "    cmp\tr4, r0\n"
-    "    beq .LadvanceNpcPath_34\n"
-    "    movs\tr0, #0\n"
-    "    ldr\tr5, [sp, #180]\t@ 0xb4\n"
-    "    strb\tr0, [r5, #0]\n"
-    "    b .LadvanceNpcPath_35\n"
-    ".LadvanceNpcPath_34:\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr1, #64\t@ 0x40\n"
-    "    ldrh\tr0, [r1, #0]\n"
-    "    str\tr1, [sp, #184]\t@ 0xb8\n"
-    "    cmp\tr0, #0\n"
-    "    beq .LadvanceNpcPath_36\n"
-    "    b .LadvanceNpcPath_37\n"
-    ".LadvanceNpcPath_36:\n"
-    "    ldr\tr0, [r6, #8]\n"
-    "    str\tr0, [sp, #56]\t@ 0x38\n"
-    "    ldr\tr0, [r6, #12]\n"
-    "    str\tr0, [sp, #64]\t@ 0x40\n"
-    "    ldr\tr0, [r6, #24]\n"
-    "    str\tr0, [sp, #60]\t@ 0x3c\n"
-    "    ldr\tr0, [r6, #28]\n"
-    "    str\tr0, [sp, #68]\t@ 0x44\n"
-    "    mov\tr1, r8\n"
-    "    cmp\tr1, #0\n"
-    "    beq .LadvanceNpcPath_38\n"
-    "    mov\tr2, sp\n"
-    "    adds\tr2, #56\t@ 0x38\n"
-    "    str\tr2, [sp, #152]\t@ 0x98\n"
-    "    mov\tr3, sp\n"
-    "    adds\tr3, #60\t@ 0x3c\n"
-    "    str\tr3, [sp, #156]\t@ 0x9c\n"
-    "    b .LadvanceNpcPath_39\n"
-    ".LadvanceNpcPath_38:\n"
-    "    mov\tr4, sp\n"
-    "    adds\tr4, #64\t@ 0x40\n"
-    "    str\tr4, [sp, #152]\t@ 0x98\n"
-    "    mov\tr7, sp\n"
-    "    adds\tr7, #68\t@ 0x44\n"
-    "    str\tr7, [sp, #156]\t@ 0x9c\n"
-    ".LadvanceNpcPath_39:\n"
-    "    ldr\tr1, [sp, #152]\t@ 0x98\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    asrs\tr2, r0, #16\n"
-    "    str\tr2, [sp, #160]\t@ 0xa0\n"
-    "    ldr\tr3, [sp, #156]\t@ 0x9c\n"
-    "    ldr\tr1, [r3, #0]\n"
-    "    adds\tr0, r0, r1\n"
-    "    str\tr0, [sp, #164]\t@ 0xa4\n"
-    "    asrs\tr4, r0, #16\n"
-    "    str\tr4, [sp, #168]\t@ 0xa8\n"
-    "    subs\tr7, r4, r2\n"
-    "    movs\tr0, #1\n"
-    "    str\tr0, [sp, #172]\t@ 0xac\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #63\t@ 0x3f\n"
-    "    ldrb\tr2, [r0, #0]\n"
-    "    adds\tr1, r0, #0\n"
-    "    cmp\tr2, #0\n"
-    "    beq .LadvanceNpcPath_40\n"
-    "    movs\tr3, #0\n"
-    "    str\tr3, [sp, #172]\t@ 0xac\n"
-    "    mov\tr4, sl\n"
-    "    cmp\tr4, #0\n"
-    "    beq .LadvanceNpcPath_41\n"
-    "    strb\tr3, [r1, #0]\n"
-    "    b .LadvanceNpcPath_42\n"
-    ".LadvanceNpcPath_41:\n"
-    "    subs\tr0, r2, #1\n"
-    "    strb\tr0, [r1, #0]\n"
-    ".LadvanceNpcPath_42:\n"
-    "    ldrb\tr0, [r1, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_40\n"
-    "    movs\tr1, #1\n"
-    "    str\tr1, [sp, #120]\t@ 0x78\n"
-    ".LadvanceNpcPath_40:\n"
-    "    mov\tr2, sl\n"
-    "    cmp\tr2, #0\n"
-    "    bne .LadvanceNpcPath_43\n"
-    "    cmp\tr7, #0\n"
-    "    beq .LadvanceNpcPath_43\n"
-    "    ldr\tr0, [r5, #0]\n"
-    "    ldr\tr2, [r0, #64]\t@ 0x40\n"
-    "    adds\tr0, r5, #0\n"
-    "    movs\tr1, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds\tr4, r0, #0\n"
-    "    cmp\tr4, #0\n"
-    "    beq .LadvanceNpcPath_43\n"
-    "    ldrh\tr0, [r4, #4]\n"
-    "    ldrh\tr3, [r6, #4]\n"
-    "    cmp\tr0, r3\n"
-    "    bne .LadvanceNpcPath_43\n"
-    "    ldr\tr1, [r6, #20]\n"
-    "    add\tr0, sp, #72\t@ 0x48\n"
-    "    ldr\tr2, [r1, #12]\n"
-    "    adds\tr1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr0, [sp, #72]\t@ 0x48\n"
-    "    ldr\tr1, [sp, #76]\t@ 0x4c\n"
-    "    str\tr0, [sp, #80]\t@ 0x50\n"
-    "    str\tr1, [sp, #84]\t@ 0x54\n"
-    "    add\tr5, sp, #80\t@ 0x50\n"
-    "    ldr\tr1, [r4, #20]\n"
-    "    add\tr0, sp, #88\t@ 0x58\n"
-    "    ldr\tr2, [r1, #12]\n"
-    "    adds\tr1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr\tr0, [sp, #88]\t@ 0x58\n"
-    "    ldr\tr1, [sp, #92]\t@ 0x5c\n"
-    "    str\tr0, [sp, #96]\t@ 0x60\n"
-    "    str\tr1, [sp, #100]\t@ 0x64\n"
-    "    add\tr4, sp, #96\t@ 0x60\n"
-    "    mov\tr0, r8\n"
-    "    cmp\tr0, #0\n"
-    "    beq .LadvanceNpcPath_44\n"
-    "    adds\tr2, r7, #0\n"
-    "    movs\tr1, #0\n"
-    "    mov\tr9, r1\n"
-    "    b .LadvanceNpcPath_45\n"
-    ".LadvanceNpcPath_44:\n"
-    "    movs\tr2, #0\n"
-    "    mov\tr9, r7\n"
-    ".LadvanceNpcPath_45:\n"
-    "    movs\tr7, #0\n"
-    "    ldrsh\tr3, [r5, r7]\n"
-    "    mov\tr8, r3\n"
-    "    movs\tr0, #4\n"
-    "    ldrsh\tr1, [r4, r0]\n"
-    "    subs\tr1, r3, r1\n"
-    "    movs\tr3, #0\n"
-    "    ldrsh\tr0, [r4, r3]\n"
-    "    movs\tr3, #4\n"
-    "    ldrsh\tr7, [r5, r3]\n"
-    "    mov\tip, r7\n"
-    "    subs\tr0, r0, r7\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr0, #2\n"
-    "    ldrsh\tr7, [r5, r0]\n"
-    "    movs\tr3, #6\n"
-    "    ldrsh\tr0, [r4, r3]\n"
-    "    subs\tr0, r7, r0\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr3, #2\n"
-    "    ldrsh\tr0, [r4, r3]\n"
-    "    movs\tr3, #6\n"
-    "    ldrsh\tr5, [r5, r3]\n"
-    "    subs\tr0, r0, r5\n"
-    "    ands\tr1, r0\n"
-    "    cmp\tr1, #0\n"
-    "    blt .LadvanceNpcPath_43\n"
-    "    add\tr3, sp, #104\t@ 0x68\n"
-    "    mov\tr1, r8\n"
-    "    adds\tr0, r2, r1\n"
-    "    strh\tr0, [r3, #0]\n"
-    "    mov\tr1, r9\n"
-    "    adds\tr0, r1, r7\n"
-    "    strh\tr0, [r3, #2]\n"
-    "    mov\tr7, ip\n"
-    "    adds\tr0, r2, r7\n"
-    "    strh\tr0, [r3, #4]\n"
-    "    adds\tr0, r1, r5\n"
-    "    strh\tr0, [r3, #6]\n"
-    "    movs\tr0, #0\n"
-    "    ldrsh\tr1, [r3, r0]\n"
-    "    movs\tr2, #4\n"
-    "    ldrsh\tr0, [r4, r2]\n"
-    "    subs\tr1, r1, r0\n"
-    "    movs\tr5, #0\n"
-    "    ldrsh\tr0, [r4, r5]\n"
-    "    movs\tr7, #4\n"
-    "    ldrsh\tr2, [r3, r7]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr2, #2\n"
-    "    ldrsh\tr0, [r3, r2]\n"
-    "    movs\tr5, #6\n"
-    "    ldrsh\tr2, [r4, r5]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    movs\tr7, #2\n"
-    "    ldrsh\tr0, [r4, r7]\n"
-    "    movs\tr4, #6\n"
-    "    ldrsh\tr2, [r3, r4]\n"
-    "    subs\tr0, r0, r2\n"
-    "    ands\tr1, r0\n"
-    "    cmp\tr1, #0\n"
-    "    bge .LadvanceNpcPath_43\n"
-    "    movs\tr5, #0\n"
-    "    str\tr5, [sp, #172]\t@ 0xac\n"
-    ".LadvanceNpcPath_43:\n"
-    "    ldr\tr7, [sp, #172]\t@ 0xac\n"
-    "    cmp\tr7, #0\n"
-    "    beq .LadvanceNpcPath_31\n"
-    "    ldr\tr0, [sp, #148]\t@ 0x94\n"
-    "    movs\tr1, #0\n"
-    "    ldrsh\tr2, [r0, r1]\n"
-    "    ldr\tr3, [sp, #168]\t@ 0xa8\n"
-    "    cmp\tr3, r2\n"
-    "    beq .LadvanceNpcPath_46\n"
-    "    ldr\tr4, [sp, #160]\t@ 0xa0\n"
-    "    subs\tr0, r2, r4\n"
-    "    subs\tr1, r2, r3\n"
-    "    eors\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .LadvanceNpcPath_47\n"
-    ".LadvanceNpcPath_46:\n"
-    "    lsls\tr0, r2, #16\n"
-    "    ldr\tr5, [sp, #152]\t@ 0x98\n"
-    "    str\tr0, [r5, #0]\n"
-    "    movs\tr1, #0\n"
-    "    ldr\tr7, [sp, #156]\t@ 0x9c\n"
-    "    str\tr1, [r7, #0]\n"
-    "    mov\tr0, sl\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_48\n"
-    "    ldr\tr2, [sp, #148]\t@ 0x94\n"
-    "    ldrh\tr0, [r2, #4]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .LadvanceNpcPath_49\n"
-    ".LadvanceNpcPath_48:\n"
-    "    ldr\tr3, [sp, #180]\t@ 0xb4\n"
-    "    ldrb\tr0, [r3, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r3, #0]\n"
-    "    lsls\tr0, r0, #24\n"
-    "    lsrs\tr0, r0, #24\n"
-    "    ldr\tr4, [sp, #116]\t@ 0x74\n"
-    "    ldrh\tr4, [r4, #4]\n"
-    "    cmp\tr0, r4\n"
-    "    bcc .LadvanceNpcPath_50\n"
-    "    strb\tr1, [r3, #0]\n"
-    "    mov\tr5, sl\n"
-    "    cmp\tr5, #0\n"
-    "    beq .LadvanceNpcPath_51\n"
-    "    ldr\tr7, [sp, #176]\t@ 0xb0\n"
-    "    ldrb\tr0, [r7, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r7, #0]\n"
-    ".LadvanceNpcPath_51:\n"
-    "    movs\tr0, #2\n"
-    "    str\tr0, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_52\n"
-    ".LadvanceNpcPath_50:\n"
-    "    movs\tr1, #1\n"
-    "    str\tr1, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_52\n"
-    ".LadvanceNpcPath_49:\n"
-    "    movs\tr0, #1\n"
-    "    ldr\tr2, [sp, #184]\t@ 0xb8\n"
-    "    strh\tr0, [r2, #0]\n"
-    "    movs\tr3, #1\n"
-    "    str\tr3, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_52\n"
-    ".LadvanceNpcPath_47:\n"
-    "    ldr\tr4, [sp, #164]\t@ 0xa4\n"
-    "    ldr\tr5, [sp, #152]\t@ 0x98\n"
-    "    str\tr4, [r5, #0]\n"
-    ".LadvanceNpcPath_52:\n"
-    "    ldr\tr0, [sp, #56]\t@ 0x38\n"
-    "    str\tr0, [r6, #8]\n"
-    "    ldr\tr0, [sp, #64]\t@ 0x40\n"
-    "    str\tr0, [r6, #12]\n"
-    "    ldr\tr0, [sp, #60]\t@ 0x3c\n"
-    "    str\tr0, [r6, #24]\n"
-    "    ldr\tr0, [sp, #68]\t@ 0x44\n"
-    "    str\tr0, [r6, #28]\n"
-    "    b .LadvanceNpcPath_31\n"
-    ".LadvanceNpcPath_37:\n"
-    "    mov\tr7, sl\n"
-    "    cmp\tr7, #0\n"
-    "    bne .LadvanceNpcPath_53\n"
-    "    adds\tr0, #1\n"
-    "    strh\tr0, [r1, #0]\n"
-    "    lsls\tr0, r0, #16\n"
-    "    lsrs\tr0, r0, #16\n"
-    "    ldr\tr2, [sp, #148]\t@ 0x94\n"
-    "    ldrh\tr2, [r2, #4]\n"
-    "    cmp\tr0, r2\n"
-    "    bls .LadvanceNpcPath_31\n"
-    ".LadvanceNpcPath_53:\n"
-    "    movs\tr0, #0\n"
-    "    strh\tr0, [r1, #0]\n"
-    "    ldr\tr3, [sp, #180]\t@ 0xb4\n"
-    "    ldrb\tr0, [r3, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r3, #0]\n"
-    "    lsls\tr0, r0, #24\n"
-    "    lsrs\tr0, r0, #24\n"
-    "    ldr\tr4, [sp, #116]\t@ 0x74\n"
-    "    ldrh\tr4, [r4, #4]\n"
-    "    cmp\tr0, r4\n"
-    "    bcc .LadvanceNpcPath_54\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r3, #0]\n"
-    "    mov\tr5, sl\n"
-    "    cmp\tr5, #0\n"
-    "    beq .LadvanceNpcPath_55\n"
-    ".LadvanceNpcPath_35:\n"
-    "    ldr\tr7, [sp, #176]\t@ 0xb0\n"
-    "    ldrb\tr0, [r7, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r7, #0]\n"
-    ".LadvanceNpcPath_55:\n"
-    "    movs\tr0, #2\n"
-    "    str\tr0, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_56\n"
-    ".LadvanceNpcPath_54:\n"
-    "    movs\tr1, #1\n"
-    "    str\tr1, [sp, #120]\t@ 0x78\n"
-    "    b .LadvanceNpcPath_56\n"
-    ".LadvanceNpcPath_7:\n"
-    "    ldr\tr2, [sp, #176]\t@ 0xb0\n"
-    "    ldrb\tr0, [r2, #0]\n"
-    "    adds\tr0, #1\n"
-    "    ldr\tr3, [sp, #112]\t@ 0x70\n"
-    "    ldrh\tr3, [r3, #0]\n"
-    "    cmp\tr0, r3\n"
-    "    bge .LadvanceNpcPath_31\n"
-    "    ldrh\tr7, [r7, #8]\n"
-    "    cmp\tr1, r7\n"
-    "    bcc .LadvanceNpcPath_31\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr1, #62\t@ 0x3e\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r1, #0]\n"
-    "    ldrb\tr0, [r2, #0]\n"
-    "    adds\tr0, #1\n"
-    "    strb\tr0, [r2, #0]\n"
-    "    movs\tr4, #2\n"
-    "    str\tr4, [sp, #120]\t@ 0x78\n"
-    ".LadvanceNpcPath_31:\n"
-    "    ldr\tr5, [sp, #120]\t@ 0x78\n"
-    "    cmp\tr5, #0\n"
-    "    ble .LadvanceNpcPath_1\n"
-    ".LadvanceNpcPath_56:\n"
-    "    ldr\tr0, [r6, #20]\n"
-    "    ldr\tr2, [r0, #60]\t@ 0x3c\n"
-    "    adds\tr0, r6, #0\n"
-    "    ldr\tr1, [sp, #120]\t@ 0x78\n"
-    "    bl _call_via_r2\n"
-    ".LadvanceNpcPath_1:\n"
-    "    add\tsp, #188\t@ 0xbc\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-);
+static inline i32 NpcPathOverlapMask(Box const & first, Box const & second)
+{
+    return (first.x1 - second.x2) & (second.x1 - first.x2)
+        & (first.y1 - second.y2) & (second.y1 - first.y2);
+}
+
+static inline bool ShouldAdvanceScheduleEntry(
+    ANpcEntity const * npc, Schedule const * schedule, ScheduleEntry const * entry, u32 minute)
+{
+    i32 next_entry_due = 0;
+    if (npc->schedule_entry_index + 1 < schedule->num_time_entries && minute >= entry[1].time)
+        next_entry_due = 1;
+    return next_entry_due;
+}
+
+extern "C" void AdvanceNpcPath(ANpcEntity & self)
+{
+    GameObject * world = GetGameWorld(self);
+    if (!self.schedule_info)
+        return;
+
+    Schedule const * schedule = self.schedule_info->schedules[self.schedule_index];
+    if (!schedule || self.schedule_entry_index >= schedule->num_time_entries)
+        return;
+
+    ScheduleEntry const * entry = schedule->time_entries + self.schedule_entry_index;
+    PathInfo const * path = entry->path;
+    if (!path)
+        return;
+
+    GameTime const & clock = world->GetClock()->calendar.time;
+    i32 hour = clock.clock_hour - 6;
+    if (hour < 0)
+        hour += 24;
+    u32 minute = hour * 60 + clock.clock_minute;
+    i32 refresh_kind = 0;
+
+    // Keep the path point base in the original Thumb register across the count check.
+    register void const * points asm ("r3") = path->points;
+    asm ("" : "+l"(points));
+    if (points && path->num_points) {
+        if (self.path_point_index >= path->num_points)
+            return;
+
+        if (!path->uses_speed_points) {
+            PathPointA const * point = static_cast<PathPointA const *>(points) + self.path_point_index;
+            i32 use_x = 0;
+            if (!point->is_y_coord)
+                use_x = 1;
+            // Keep the collision axis live while selecting the two movement addresses.
+            i32 horizontal = use_x;
+
+            i32 x_position = self.x_q16;
+            i32 y_position = self.y_q16;
+            i32 x_speed = self.x_speed_q16;
+            i32 y_speed = self.y_speed_q16;
+            i32 * position;
+            i32 * speed;
+            if (use_x) {
+                position = &x_position;
+                speed = &x_speed;
+            } else {
+                position = &y_position;
+                speed = &y_speed;
+            }
+
+            i32 old_pixel = *position >> 16;
+            i32 next_position = *position + *speed;
+            i32 next_pixel = next_position >> 16;
+            i32 pixel_step = next_pixel - old_pixel;
+            i32 stuck = 0;
+            {
+                i32 wait_frames = self.path_wait_frames;
+                i32 wait_limit = 750;
+                if (wait_frames >= wait_limit)
+                    stuck = 1;
+            }
+            i32 can_move = 1;
+            if (self.movement_pause_frames) {
+                can_move = 0;
+                if (stuck)
+                    self.movement_pause_frames = 0;
+                else
+                    --self.movement_pause_frames;
+                if (!self.movement_pause_frames)
+                    refresh_kind = 1;
+            }
+            if (!stuck && pixel_step) {
+                AEntity * player = world->GetEntity(ENTITY_PLAYER);
+                if (player && player->GetMap() == self.GetMap()) {
+                    Box const & bounds = self.GetBox();
+                    Box const & player_bounds = player->GetBox();
+                    i32 dx, dy;
+                    if (horizontal) {
+                        dx = pixel_step;
+                        dy = 0;
+                    } else {
+                        dx = 0;
+                        dy = pixel_step;
+                    }
+                    if (NpcPathOverlapMask(bounds, player_bounds) >= 0) {
+                        if (NpcPathOverlapMask(bounds.Moved(dx, dy), player_bounds) < 0)
+                            can_move = 0;
+                    }
+                }
+            }
+            if (can_move) {
+                i32 target = point->coord;
+                i32 target_before_old;
+                if (old_pixel == target || next_pixel == target
+                    || (target_before_old = (target < old_pixel),
+                        (target < next_pixel && !target_before_old)
+                            || (target >= next_pixel && target_before_old))) {
+                    *position = target * 0x10000;
+                    *speed = 0;
+                    if (++self.path_point_index < path->num_points) {
+                        refresh_kind = 1;
+                    } else {
+                        if (self.schedule_entry_index + 1 >= schedule->num_time_entries)
+                            return;
+                        self.path_point_index = 0;
+                        ++self.schedule_entry_index;
+                        refresh_kind = 2;
+                    }
+                } else {
+                    *position = next_position;
+                }
+                self.x_q16 = x_position;
+                self.y_q16 = y_position;
+                self.x_speed_q16 = x_speed;
+                self.y_speed_q16 = y_speed;
+            } else {
+                ++self.path_wait_frames;
+            }
+        } else {
+            PathPointB const * point = static_cast<PathPointB const *>(points) + self.path_point_index;
+            i32 use_x = 0;
+            if (!point->is_y_coord)
+                use_x = 1;
+            // Keep the collision axis live while selecting the two movement addresses.
+            i32 horizontal = use_x;
+
+            i32 next_entry_due = ShouldAdvanceScheduleEntry(&self, schedule, entry, minute);
+            if (next_entry_due && self.GetMap() != world->vfunc_14()) {
+                self.path_point_index = 0;
+                ++self.schedule_entry_index;
+                refresh_kind = 2;
+                // Advance the schedule immediately when the NPC is off the current map.
+                goto refresh_schedule;
+            }
+
+            if (!self.path_wait_frames) {
+                i32 x_position = self.x_q16;
+                i32 y_position = self.y_q16;
+                i32 x_speed = self.x_speed_q16;
+                i32 y_speed = self.y_speed_q16;
+                i32 * position;
+                i32 * speed;
+                if (horizontal) {
+                    position = &x_position;
+                    speed = &x_speed;
+                } else {
+                    position = &y_position;
+                    speed = &y_speed;
+                }
+
+                i32 old_pixel = *position >> 16;
+                i32 next_position = *position + *speed;
+                i32 next_pixel = next_position >> 16;
+                i32 pixel_step = next_pixel - old_pixel;
+                i32 can_move = 1;
+                if (self.movement_pause_frames) {
+                    can_move = 0;
+                    if (next_entry_due)
+                        self.movement_pause_frames = 0;
+                    else
+                        --self.movement_pause_frames;
+                    if (!self.movement_pause_frames)
+                        refresh_kind = 1;
+                }
+                if (!next_entry_due && pixel_step) {
+                    AEntity * player = world->GetEntity(ENTITY_PLAYER);
+                    if (player && player->GetMap() == self.GetMap()) {
+                        Box const & bounds = self.GetBox();
+                        Box const & player_bounds = player->GetBox();
+                        i32 dx, dy;
+                        if (horizontal) {
+                            dx = pixel_step;
+                            dy = 0;
+                        } else {
+                            dx = 0;
+                            dy = pixel_step;
+                        }
+                        if (NpcPathOverlapMask(bounds, player_bounds) >= 0) {
+                            if (NpcPathOverlapMask(bounds.Moved(dx, dy), player_bounds) < 0)
+                                can_move = 0;
+                        }
+                    }
+                }
+                if (can_move) {
+                    i32 target = point->coord;
+                    if (next_pixel == target || ((target - old_pixel) ^ (target - next_pixel)) < 0) {
+                        *position = target * 0x10000;
+                        *speed = 0;
+                        if (next_entry_due || !point->wait_frames) {
+                            if (++self.path_point_index >= path->num_points) {
+                                self.path_point_index = 0;
+                                if (next_entry_due)
+                                    ++self.schedule_entry_index;
+                                refresh_kind = 2;
+                            } else {
+                                refresh_kind = 1;
+                            }
+                        } else {
+                            self.path_wait_frames = 1;
+                            refresh_kind = 1;
+                        }
+                    } else {
+                        *position = next_position;
+                    }
+                    self.x_q16 = x_position;
+                    self.y_q16 = y_position;
+                    self.x_speed_q16 = x_speed;
+                    self.y_speed_q16 = y_speed;
+                }
+            } else if (next_entry_due || ++self.path_wait_frames > point->wait_frames) {
+                self.path_wait_frames = 0;
+                if (++self.path_point_index >= path->num_points) {
+                    self.path_point_index = 0;
+                    if (next_entry_due)
+                        ++self.schedule_entry_index;
+                    refresh_kind = 2;
+                } else {
+                    refresh_kind = 1;
+                }
+                // Reaching the end of a wait takes the same refresh path as an off-map advance.
+                goto refresh_schedule;
+            }
+        }
+    } else if (self.schedule_entry_index + 1 < schedule->num_time_entries && minute >= entry[1].time) {
+        self.path_point_index = 0;
+        ++self.schedule_entry_index;
+        refresh_kind = 2;
+    }
+
+    if (refresh_kind <= 0)
+        return;
+
+refresh_schedule:
+    self.UpdateSchedule(refresh_kind);
+}
 
 EC void SetNpcIdleAnimation(ANpcEntity & self, u32 animation)
 {
