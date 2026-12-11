@@ -210,7 +210,7 @@ struct FrisbeeCore : HardwareContext {
     u8 daily_throw_count;
     u8 unk_2327;
     i16 round_phase;
-    u8 unk_232A[2];
+    i16 round_action_phase;
     i16 dialogue_phase;
     i16 dialogue_choice;
     u16 course_scroll_x;
