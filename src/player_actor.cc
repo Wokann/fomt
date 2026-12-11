@@ -4649,374 +4649,157 @@ u32 PlayerActor::SelectActionAnimation()
     return SelectPlayerActionAnimation(*this);
 }
 
-asm_unified(
-    ".text\n"
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdateMountedPlayerInput\n"
-    "UpdateMountedPlayerInput:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x20\n"
-    "    adds r6, r0, #0\n"
-    "    movs r2, #0\n"
-    "    str r2, [sp, #0x1c]\n"
-    "    mov r8, r2\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_0802D350\n"
-    "    ldrh r0, [r1]\n"
-    "    str r0, [sp, #0x1c]\n"
-    "    ldrh r1, [r1, #4]\n"
-    "    mov r8, r1\n"
-    ".Ljp_0802D350:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x3e\n"
-    "    strb r2, [r0]\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0xc3\n"
-    "    ldrb r2, [r1]\n"
-    "    adds r7, r0, #0\n"
-    "    mov sl, r1\n"
-    "    movs r0, #0x20\n"
-    "    adds r0, r0, r6\n"
-    "    mov sb, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_0802D36C\n"
-    "    b .Ljp_0802D4B0\n"
-    ".Ljp_0802D36C:\n"
-    "    movs r0, #1\n"
-    "    mov r1, r8\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802D378\n"
-    "    b .Ljp_0802D4B0\n"
-    ".Ljp_0802D378:\n"
-    "    mov r0, sp\n"
-    "    adds r1, r6, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    mov r2, sb\n"
-    "    ldrb r0, [r2]\n"
-    "    cmp r0, #1\n"
-    "    beq .Ljp_0802D39C\n"
-    "    cmp r0, #1\n"
-    "    bgt .Ljp_0802D392\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D3C0\n"
-    "    b .Ljp_0802D422\n"
-    ".Ljp_0802D392:\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_0802D404\n"
-    "    cmp r0, #3\n"
-    "    beq .Ljp_0802D40E\n"
-    "    b .Ljp_0802D422\n"
-    ".Ljp_0802D39C:\n"
-    "    mov r3, sp\n"
-    "    mov r0, sp\n"
-    "    ldrb r4, [r0, #3]\n"
-    "    lsrs r2, r4, #2\n"
-    "    ldrh r1, [r0, #4]\n"
-    "    ldr r5, .Ljp_0802D3B8 @ =0x000003FF\n"
-    "    ands r1, r5\n"
-    "    lsls r1, r1, #6\n"
-    "    orrs r1, r2\n"
-    "    lsls r1, r1, #0x10\n"
-    "    ldr r0, .Ljp_0802D3BC @ =0xFFF00000\n"
-    "    adds r1, r1, r0\n"
-    "    b .Ljp_0802D3DA\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802D3B8: .word 0x000003FF\n"
-    ".Ljp_0802D3BC: .word 0xFFF00000\n"
-    ".Ljp_0802D3C0:\n"
-    "    mov r3, sp\n"
-    "    mov r0, sp\n"
-    "    ldrb r4, [r0, #3]\n"
-    "    lsrs r2, r4, #2\n"
-    "    ldrh r1, [r0, #4]\n"
-    "    ldr r5, .Ljp_0802D3FC @ =0x000003FF\n"
-    "    ands r1, r5\n"
-    "    lsls r1, r1, #6\n"
-    "    orrs r1, r2\n"
-    "    lsls r1, r1, #0x10\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #0xd\n"
-    "    adds r1, r1, r2\n"
-    ".Ljp_0802D3DA:\n"
-    "    lsrs r2, r1, #0x10\n"
-    "    movs r0, #0x3f\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    movs r0, #3\n"
-    "    ands r0, r4\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r3, #3]\n"
-    "    lsrs r1, r1, #0x16\n"
-    "    ands r1, r5\n"
-    "    ldrh r2, [r3, #4]\n"
-    "    ldr r0, .Ljp_0802D400 @ =0xFFFFFC00\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r3, #4]\n"
-    "    b .Ljp_0802D422\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802D3FC: .word 0x000003FF\n"
-    ".Ljp_0802D400: .word 0xFFFFFC00\n"
-    ".Ljp_0802D404:\n"
-    "    ldr r0, [sp]\n"
-    "    lsls r1, r0, #6\n"
-    "    asrs r1, r1, #0x10\n"
-    "    subs r1, #0x10\n"
-    "    b .Ljp_0802D416\n"
-    ".Ljp_0802D40E:\n"
-    "    ldr r0, [sp]\n"
-    "    lsls r1, r0, #6\n"
-    "    asrs r1, r1, #0x10\n"
-    "    adds r1, #0x10\n"
-    ".Ljp_0802D416:\n"
-    "    lsls r1, r1, #0x10\n"
-    "    lsrs r1, r1, #6\n"
-    "    ldr r2, .Ljp_0802D474 @ =0xFC0003FF\n"
-    "    ands r2, r0\n"
-    "    orrs r2, r1\n"
-    "    str r2, [sp]\n"
-    ".Ljp_0802D422:\n"
-    "    ldrh r2, [r6, #4]\n"
-    "    ldr r1, [r6]\n"
-    "    add r4, sp, #8\n"
-    "    ldr r3, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r3, [r3, #0x34]\n"
-    "    bl _call_via_r3\n"
-    "    ldr r0, [sp]\n"
-    "    lsls r0, r0, #6\n"
-    "    asrs r5, r0, #0x13\n"
-    "    mov r0, sp\n"
-    "    ldrb r2, [r0, #3]\n"
-    "    lsrs r2, r2, #2\n"
-    "    ldrh r0, [r0, #4]\n"
-    "    ldr r1, .Ljp_0802D478 @ =0x000003FF\n"
-    "    ands r0, r1\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r3, r0, #0x13\n"
-    "    ldr r2, [sp, #8]\n"
-    "    ldrh r0, [r4, #8]\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_0802D47C\n"
-    "    cmp r5, r0\n"
-    "    bhi .Ljp_0802D47C\n"
-    "    ldrh r1, [r4, #0xa]\n"
-    "    cmp r3, r1\n"
-    "    bhi .Ljp_0802D47C\n"
-    "    ldr r1, [r4, #4]\n"
-    "    muls r0, r3, r0\n"
-    "    adds r0, r0, r5\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_0802D46C\n"
-    "    adds r0, r1, r0\n"
-    "    ldrb r0, [r0]\n"
-    ".Ljp_0802D46C:\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r2, r0\n"
-    "    adds r2, r0, #0\n"
-    "    b .Ljp_0802D47E\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802D474: .word 0xFC0003FF\n"
-    ".Ljp_0802D478: .word 0x000003FF\n"
-    ".Ljp_0802D47C:\n"
-    "    movs r2, #0\n"
-    ".Ljp_0802D47E:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_0802D4B0\n"
-    "    ldrh r1, [r2, #2]\n"
-    "    ldr r0, .Ljp_0802D4AC @ =0x0000FFFE\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D4B0\n"
-    "    ldr r0, [r6]\n"
-    "    ldr r3, [r0]\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r3, r3, r1\n"
-    "    ldr r2, [r2]\n"
-    "    lsrs r2, r2, #0x11\n"
-    "    add r1, sp, #0x14\n"
-    "    movs r4, #0\n"
-    "    str r2, [sp, #0x14]\n"
-    "    str r4, [r1, #4]\n"
-    "    ldr r3, [r3]\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    b .Ljp_0802D5C6\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802D4AC: .word 0x0000FFFE\n"
-    ".Ljp_0802D4B0:\n"
-    "    movs r3, #0\n"
-    "    movs r5, #0\n"
-    "    mov r2, sb\n"
-    "    ldrb r4, [r2]\n"
-    "    mov r1, sl\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802D4CA\n"
-    "    movs r0, #3\n"
-    "    mov r2, r8\n"
-    "    ands r2, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_0802D4D4\n"
-    ".Ljp_0802D4CA:\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0x23\n"
-    "    strb r0, [r1]\n"
-    "    b .Ljp_0802D58C\n"
-    ".Ljp_0802D4D4:\n"
-    "    ldr r1, [sp, #0x1c]\n"
-    "    lsls r2, r1, #0x19\n"
-    "    lsrs r2, r2, #0x1f\n"
-    "    lsls r0, r1, #0x18\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    lsls r0, r1, #0x1a\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r0, r2\n"
-    "    lsls r2, r1, #0x1b\n"
-    "    lsrs r2, r2, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    lsls r1, r1, #0x17\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    orrs r1, r2\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_0802D58C\n"
-    "    add r1, sp, #0x1c\n"
-    "    ldrb r2, [r1]\n"
-    "    movs r0, #0x20\n"
-    "    ands r0, r2\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D506\n"
-    "    movs r4, #2\n"
-    "    b .Ljp_0802D528\n"
-    ".Ljp_0802D506:\n"
-    "    movs r0, #0x10\n"
-    "    ands r0, r2\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D512\n"
-    "    movs r4, #3\n"
-    "    b .Ljp_0802D528\n"
-    ".Ljp_0802D512:\n"
-    "    movs r0, #0x40\n"
-    "    ands r0, r2\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D51E\n"
-    "    movs r4, #1\n"
-    "    b .Ljp_0802D528\n"
-    ".Ljp_0802D51E:\n"
-    "    movs r0, #0x80\n"
-    "    ands r0, r2\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D528\n"
-    "    movs r4, #0\n"
-    ".Ljp_0802D528:\n"
-    "    cmp r4, #1\n"
-    "    beq .Ljp_0802D548\n"
-    "    cmp r4, #1\n"
-    "    bgt .Ljp_0802D536\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_0802D54C\n"
-    "    b .Ljp_0802D54E\n"
-    ".Ljp_0802D536:\n"
-    "    cmp r4, #2\n"
-    "    beq .Ljp_0802D540\n"
-    "    cmp r4, #3\n"
-    "    beq .Ljp_0802D544\n"
-    "    b .Ljp_0802D54E\n"
-    ".Ljp_0802D540:\n"
-    "    movs r3, #0xfe\n"
-    "    b .Ljp_0802D54E\n"
-    ".Ljp_0802D544:\n"
-    "    movs r3, #2\n"
-    "    b .Ljp_0802D54E\n"
-    ".Ljp_0802D548:\n"
-    "    movs r5, #0xfe\n"
-    "    b .Ljp_0802D54E\n"
-    ".Ljp_0802D54C:\n"
-    "    movs r5, #2\n"
-    ".Ljp_0802D54E:\n"
-    "    ldr r0, [r6, #0x34]\n"
-    "    ldr r2, .Ljp_0802D56C @ =0x00002210\n"
-    "    adds r0, r0, r2\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1f\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802D570\n"
-    "    ldrb r1, [r1, #1]\n"
-    "    movs r2, #1\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802D58A\n"
-    "    b .Ljp_0802D57C\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802D56C: .word 0x00002210\n"
-    ".Ljp_0802D570:\n"
-    "    ldrb r1, [r1, #1]\n"
-    "    movs r2, #1\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802D58A\n"
-    ".Ljp_0802D57C:\n"
-    "    movs r0, #2\n"
-    "    strb r0, [r7]\n"
-    "    lsls r0, r3, #0x19\n"
-    "    lsrs r3, r0, #0x18\n"
-    "    lsls r0, r5, #0x19\n"
-    "    lsrs r5, r0, #0x18\n"
-    "    b .Ljp_0802D58C\n"
-    ".Ljp_0802D58A:\n"
-    "    strb r2, [r7]\n"
-    ".Ljp_0802D58C:\n"
-    "    lsls r0, r3, #0x18\n"
-    "    asrs r0, r0, #8\n"
-    "    str r0, [r6, #0x18]\n"
-    "    lsls r0, r5, #0x18\n"
-    "    asrs r0, r0, #8\n"
-    "    str r0, [r6, #0x1c]\n"
-    "    mov r1, sb\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, r4\n"
-    "    beq .Ljp_0802D5A8\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Ljp_0802D5A8:\n"
-    "    ldr r0, [r6]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    adds r1, r0, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, r4\n"
-    "    beq .Ljp_0802D5C6\n"
-    "    adds r0, r1, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".Ljp_0802D5C6:\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    "\n"
-);
+struct MountedInputFrame {
+    Location target;
+    u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
+    GameSceneScriptRequest request;
+    HardwareKeySnapshot held;
+};
+
+
+static inline FieldRenderTileAttributes const * FindMountedInteractionTile(
+    MapTerrainView const & terrain, u32 x, u32 y)
+{
+    FieldRenderTileAttributes const * attributes = terrain.attributes;
+    u32 width = terrain.width;
+    if (attributes && x <= width && y <= terrain.height) {
+        u8 const * indices = terrain.indices;
+        u32 index = width * y + x;
+        FieldRenderTileAttributes const * tile;
+        if (indices)
+            tile = attributes + indices[index];
+        else
+            tile = attributes + index;
+        return tile;
+    }
+    return nullptr;
+}
+
+extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputState * input)
+{
+    // Keep both returned objects ahead of the script request and key snapshot.
+    MountedInputFrame frame;
+
+    frame.held.value = 0;
+    u16 pressed = 0;
+    if (input) {
+        frame.held.value = input->held;
+        pressed = input->pressed;
+    }
+
+    player->movement_mode = 0;
+    if (!player->condition_action && (pressed & A_BUTTON)) {
+        new (&frame.target) Location(player->AEntity::GetLocation());
+        switch (player->facing) {
+        case FACING_UP:
+            frame.target.y = (static_cast<u32>(frame.target.y) * 0x10000 - 0x100000) >> 16;
+            break;
+        case FACING_DOWN:
+            frame.target.y = (static_cast<u32>(frame.target.y) * 0x10000 + 0x100000) >> 16;
+            break;
+        case FACING_LEFT:
+            frame.target.x = static_cast<i16>(frame.target.x - 16);
+            break;
+        case FACING_RIGHT:
+            frame.target.x = static_cast<i16>(frame.target.x + 16);
+            break;
+        }
+
+        u32 map_id = player->location_map;
+        GameObject * world = GetGameWorld(*player);
+        MapTerrainView * terrain = new (frame.terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
+        u32 x = frame.target.x >> 3;
+        u32 y = static_cast<i16>(frame.target.y) >> 3;
+        FieldRenderTileAttributes const * tile;
+        // Keep the resolved attributes in the register used by the script check.
+        THUMB_REGISTER_SCOPE(2, tile = FindMountedInteractionTile(*terrain, x, y));
+        if (tile && tile->fields.interaction_script_id) {
+            GetGameWorld(*player)->QueueScript(
+                frame.request.Assign(tile->fields.interaction_script_id, 0), 0);
+            return;
+        }
+    }
+
+    u8 dx;
+    // The single scope retains the horizontal step in the original register.
+    THUMB_REGISTER_SCOPE(1, dx = 0);
+    u8 dy = 0;
+    u8 direction = player->facing;
+    if (player->condition_action || (pressed & (A_BUTTON | B_BUTTON))) {
+        player->action_state = 0x23;
+    } else if (({
+        HardwareKeySnapshot captured;
+        captured.value = frame.held.value;
+        ({
+            u32 vertical = captured.buttons.up | captured.buttons.down;
+            u32 left_or_vertical = captured.buttons.left | vertical;
+            u32 dpad = captured.buttons.right | left_or_vertical;
+            captured.buttons.r | dpad;
+        });
+    })) {
+        HardwareKeySnapshot * held = &frame.held;
+        // Keep the selected facing in the same register across the movement switch.
+        if (held->buttons.left)
+            THUMB_REGISTER_SCOPE(1, direction = FACING_LEFT);
+        else if (held->buttons.right)
+            THUMB_REGISTER_SCOPE(1, direction = FACING_RIGHT);
+        else if (held->buttons.up)
+            THUMB_REGISTER_SCOPE(1, direction = FACING_UP);
+        else if (held->buttons.down)
+            THUMB_REGISTER_SCOPE(1, direction = FACING_DOWN);
+
+        switch (direction) {
+        case FACING_LEFT:
+            // Keep the horizontal step in the same register in both directions.
+            THUMB_REGISTER_SCOPE(1, dx = static_cast<u8>(-2));
+            break;
+        case FACING_RIGHT:
+            // Keep the horizontal step in the same register in both directions.
+            THUMB_REGISTER_SCOPE(1, dx = 2);
+            break;
+        case FACING_UP:
+            dy = static_cast<u8>(-2);
+            break;
+        case FACING_DOWN:
+            dy = 2;
+            break;
+        }
+
+        // Keep the pressed shoulder and speed values in the original Thumb registers.
+        THUMB_REGISTER_SCOPE(3, {
+            u8 const control_bits = *reinterpret_cast<u8 const *>(&player->save_image->display_options);
+            if (!(static_cast<u32>(control_bits) << 31)) {
+                if ((held->bytes[1] & (R_BUTTON >> 8)) == 0) {
+                    player->movement_mode = 1;
+                } else {
+                    player->movement_mode = 2;
+                    // Preserve the horizontal step across the scale operation.
+                    THUMB_REGISTER_SCOPE(1, dx *= 2);
+                    dy *= 2;
+                }
+            } else {
+                if ((held->bytes[1] & (R_BUTTON >> 8)) == 0) {
+                    player->movement_mode = 2;
+                    // Preserve the horizontal step across the scale operation.
+                    THUMB_REGISTER_SCOPE(1, dx *= 2);
+                    dy *= 2;
+                } else {
+                    player->movement_mode = 1;
+                }
+            }
+        });
+    }
+
+    // Preserve the original register when writing the horizontal speed.
+    THUMB_REGISTER_SCOPE(1, player->x_speed_q16 = static_cast<i8>(dx) * 0x10000);
+    player->y_speed_q16 = static_cast<i8>(dy) * 0x10000;
+    if (player->facing != direction)
+        player->SetAnimFacing(direction);
+
+    AActorEntity * horse = static_cast<AActorEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_FARM_HORSE));
+    if (horse->facing != direction)
+        horse->SetAnimFacing(direction);
+}
 
 void PlayerActor::UpdateEmoteInput(HardwareInputState * input)
 {
