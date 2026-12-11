@@ -1602,7 +1602,7 @@ asm_unified(
     "    str r0, [r6, #0xc]\n"
     ".Lraw_code_0803EE94_5384_2:\n"
     "    adds r0, r5, #0\n"
-    "    bl .Lraw_code_0803EE94_5391_4\n"
+    "    bl UpdateFrisbeeDialogue\n"
     "    adds r0, r5, #0\n"
     "    bl func_080558C4\n"
     "    .Lauto_08053370:\n"
@@ -1648,359 +1648,152 @@ asm_unified(
     "    pop {r1}\n"
     "    bx r1\n"
     "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5391_4:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    sub sp, #0xc\n"
-    "    adds r7, r0, #0\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    mov sb, r0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareCoreState\n"
-    "    mov r8, r0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareSpriteBuffer\n"
-    "    adds r6, r0, #0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    adds r5, r0, #0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    adds r4, r0, #0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareInterruptList\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x14\n"
-    "    str r4, [sp]\n"
-    "    str r0, [sp, #4]\n"
-    "    str r1, [sp, #8]\n"
-    "    mov r0, sb\n"
-    "    mov r1, r8\n"
-    "    adds r2, r6, #0\n"
-    "    adds r3, r5, #0\n"
-    "    bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "    cmp r0, #6\n"
-    "    bls .Lraw_code_0803EE94_5405_6\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5405_6:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5406_0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".Lraw_code_0803EE94_5406_0: .word .Lswitch_08053424\n"
-    ".Lswitch_08053424: .word .Lraw_code_0803EE94_5408_0\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5410_2\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5408_0:\n"
-    "    ldr r1, .Lraw_code_0803EE94_5409_8\n"
-    "    adds r4, r7, r1\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r4, r3]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lraw_code_0803EE94_5409_12\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    bl OpenUiWindow\n"
-    "    movs r0, #3\n"
-    "    strh r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5409_8: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5409_12:\n"
-    "    movs r0, #2\n"
-    "    strh r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5410_2:\n"
-    "    ldr r6, .Lraw_code_0803EE94_5411_12\n"
-    "    adds r4, r7, r6\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r4, r1]\n"
-    "    cmp r0, #5\n"
-    "    bne .Lraw_code_0803EE94_5412_0\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    bl CloseUiWindow\n"
-    "    movs r0, #1\n"
-    "    strh r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5411_12: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5412_0:\n"
-    "    cmp r0, #4\n"
-    "    bne .Lraw_code_0803EE94_5423_4\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    bl GetChoiceResult__C12UiStateOwner\n"
-    "    movs r3, #0\n"
-    "    movs r5, #3\n"
-    "    strh r5, [r4]\n"
-    "    ldr r6, .Lraw_code_0803EE94_5416_8\n"
-    "    adds r2, r7, r6\n"
-    "    movs r6, #0\n"
-    "    ldrsh r1, [r2, r6]\n"
-    "    cmp r1, #9\n"
-    "    beq .Lraw_code_0803EE94_5419_12\n"
-    "    cmp r1, #9\n"
-    "    bgt .Lraw_code_0803EE94_5416_12\n"
-    "    cmp r1, #2\n"
-    "    beq .Lraw_code_0803EE94_5417_2\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5416_8: .word 0x00002328\n"
-    ".Lraw_code_0803EE94_5416_12:\n"
-    "    cmp r1, #0x17\n"
-    "    beq .Lraw_code_0803EE94_5420_2\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5417_2:\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_5418_4\n"
-    "    ldr r1, .Lraw_code_0803EE94_5418_0\n"
-    "    adds r0, r7, r1\n"
-    "    strh r3, [r0]\n"
-    "    strh r5, [r2]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5418_0: .word 0x0000232E\n"
-    ".Lraw_code_0803EE94_5418_4:\n"
-    "    cmp r0, #2\n"
-    "    beq .Lraw_code_0803EE94_5418_10\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5418_10:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5419_8\n"
-    "    adds r0, r7, r3\n"
-    "    movs r1, #1\n"
-    "    strh r1, [r0]\n"
-    "    movs r0, #5\n"
-    "    strh r0, [r4]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5419_8: .word 0x0000232E\n"
-    ".Lraw_code_0803EE94_5419_12:\n"
-    "    cmp r0, #1\n"
-    "    beq .Lraw_code_0803EE94_5420_6\n"
-    "    b .Lraw_code_0803EE94_5421_4\n"
-    ".Lraw_code_0803EE94_5420_2:\n"
-    "    cmp r0, #1\n"
-    "    bne .Lraw_code_0803EE94_5421_4\n"
-    ".Lraw_code_0803EE94_5420_6:\n"
-    "    ldr r6, .Lraw_code_0803EE94_5421_0\n"
-    "    adds r0, r7, r6\n"
-    "    strh r3, [r0]\n"
-    "    b .Lraw_code_0803EE94_5422_0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5421_0: .word 0x0000232E\n"
-    ".Lraw_code_0803EE94_5421_4:\n"
-    "    cmp r0, #2\n"
-    "    bne .Lraw_code_0803EE94_5422_0\n"
-    "    ldr r0, .Lraw_code_0803EE94_5422_12\n"
-    "    adds r1, r7, r0\n"
-    "    movs r0, #1\n"
-    "    strh r0, [r1]\n"
-    ".Lraw_code_0803EE94_5422_0:\n"
-    "    ldr r3, .Lraw_code_0803EE94_5423_0\n"
-    "    adds r1, r7, r3\n"
-    "    movs r0, #5\n"
-    "    strh r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5422_12: .word 0x0000232E\n"
-    ".Lraw_code_0803EE94_5423_0: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5423_4:\n"
-    "    cmp r0, #3\n"
-    "    beq .Lraw_code_0803EE94_5423_10\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5423_10:\n"
-    "    movs r0, #5\n"
-    "    strh r0, [r4]\n"
-    "    ldr r6, .Lraw_code_0803EE94_5425_12\n"
-    "    adds r0, r7, r6\n"
-    "    ldrh r0, [r0]\n"
-    "    subs r0, #2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r0, r0, #0x10\n"
-    "    cmp r0, #0x18\n"
-    "    bls .Lraw_code_0803EE94_5425_0\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    ".Lraw_code_0803EE94_5425_0:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .Lraw_code_0803EE94_5426_0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5425_12: .word 0x00002328\n"
-    ".Lraw_code_0803EE94_5426_0: .word .Lswitch_08053544\n"
-    ".Lswitch_08053544: .word .Lraw_code_0803EE94_5432_8\n"
-    "    .word .Lraw_code_0803EE94_5434_0\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5436_0\n"
-    "    .word .Lraw_code_0803EE94_5438_0\n"
-    "    .word .Lraw_code_0803EE94_5440_0\n"
-    "    .word .Lraw_code_0803EE94_5443_8\n"
-    "    .word .Lraw_code_0803EE94_5448_0\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5468_0\n"
-    "    .word .Lraw_code_0803EE94_5471_4\n"
-    "    .word .Lraw_code_0803EE94_5471_12\n"
-    "    .word .Lraw_code_0803EE94_5459_0\n"
-    "    .word .Lraw_code_0803EE94_5453_4\n"
-    "    .word .Lraw_code_0803EE94_5456_0\n"
-    "    .word .Lraw_code_0803EE94_5465_4\n"
-    ".Lraw_code_0803EE94_5432_8:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5433_0\n"
-    "    b .Lraw_code_0803EE94_5460_0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5433_0: .word gText_Frisbee_ExplanationQuestion\n"
-    ".Lraw_code_0803EE94_5434_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5435_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5435_0: .word gText_Frisbee_ExplanationCursorTiming\n"
-    ".Lraw_code_0803EE94_5436_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5437_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5437_0: .word gText_Frisbee_ExplanationGreenZone\n"
-    ".Lraw_code_0803EE94_5438_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5439_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5439_0: .word gText_Frisbee_ExplanationRedZone\n"
-    ".Lraw_code_0803EE94_5440_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5442_0\n"
-    "    bl SetUiWindowText\n"
-    "    ldr r3, .Lraw_code_0803EE94_5443_0\n"
-    "    adds r1, r7, r3\n"
-    "    movs r0, #9\n"
-    "    strh r0, [r1]\n"
-    "    ldr r6, .Lraw_code_0803EE94_5443_4\n"
-    "    adds r1, r7, r6\n"
-    "    b .Lraw_code_0803EE94_5444_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5442_0: .word gText_Frisbee_ExplanationPractice\n"
-    ".Lraw_code_0803EE94_5443_0: .word 0x00002328\n"
-    ".Lraw_code_0803EE94_5443_4: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5443_8:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5446_0\n"
-    "    bl SetUiWindowText\n"
-    "    ldr r0, .Lraw_code_0803EE94_5447_0\n"
-    "    adds r1, r7, r0\n"
-    "    movs r0, #9\n"
-    "    strh r0, [r1]\n"
-    "    ldr r3, .Lraw_code_0803EE94_5447_4\n"
-    "    adds r1, r7, r3\n"
-    ".Lraw_code_0803EE94_5444_12:\n"
-    "    movs r0, #3\n"
-    "    strh r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5446_0: .word gText_Frisbee_ExplanationTournament\n"
-    ".Lraw_code_0803EE94_5447_0: .word 0x00002328\n"
-    ".Lraw_code_0803EE94_5447_4: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5448_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5450_0\n"
-    "    ldr r2, .Lraw_code_0803EE94_5451_0\n"
-    "    ldr r3, .Lraw_code_0803EE94_5452_0\n"
-    "    movs r4, #0\n"
-    "    str r4, [sp]\n"
-    "    str r4, [sp, #4]\n"
-    "    str r4, [sp, #8]\n"
-    "    bl SetUiWindowPromptChoices\n"
-    "    ldr r6, .Lraw_code_0803EE94_5453_0\n"
-    "    adds r1, r7, r6\n"
-    "    b .Lraw_code_0803EE94_5461_4\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5450_0: .word gText_Frisbee_ExplainAgain\n"
-    ".Lraw_code_0803EE94_5451_0: .word gText_Frisbee_No\n"
-    ".Lraw_code_0803EE94_5452_0: .word gText_Frisbee_Yes\n"
-    ".Lraw_code_0803EE94_5453_0: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5453_4:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5455_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5455_0: .word gText_Frisbee_ThrowAgain\n"
-    ".Lraw_code_0803EE94_5456_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5458_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5458_0: .word gText_Frisbee_TournamentFinished\n"
-    ".Lraw_code_0803EE94_5459_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5462_0\n"
-    ".Lraw_code_0803EE94_5460_0:\n"
-    "    ldr r2, .Lraw_code_0803EE94_5463_0\n"
-    "    ldr r3, .Lraw_code_0803EE94_5464_0\n"
-    "    movs r4, #0\n"
-    "    str r4, [sp]\n"
-    "    str r4, [sp, #4]\n"
-    "    str r4, [sp, #8]\n"
-    "    bl SetUiWindowPromptChoices\n"
-    "    ldr r0, .Lraw_code_0803EE94_5465_0\n"
-    "    adds r1, r7, r0\n"
-    ".Lraw_code_0803EE94_5461_4:\n"
-    "    movs r0, #4\n"
-    "    strh r0, [r1]\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5462_0: .word gText_Frisbee_PlayAgain\n"
-    ".Lraw_code_0803EE94_5463_0: .word gText_Frisbee_Yes\n"
-    ".Lraw_code_0803EE94_5464_0: .word gText_Frisbee_No\n"
-    ".Lraw_code_0803EE94_5465_0: .word 0x0000232C\n"
-    ".Lraw_code_0803EE94_5465_4:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5467_0\n"
-    "    bl SetUiWindowText\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5467_0: .word gText_Frisbee_DogNoLongerWantsToPlay\n"
-    ".Lraw_code_0803EE94_5468_0:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5470_0\n"
-    "    ldr r3, .Lraw_code_0803EE94_5471_0\n"
-    "    adds r2, r7, r3\n"
-    "    bl SetUiWindowTextWithVariables\n"
-    "    b .Lraw_code_0803EE94_5471_12\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5470_0: .word gText_Frisbee_FoundItem\n"
-    ".Lraw_code_0803EE94_5471_0: .word 0x000023A0\n"
-    ".Lraw_code_0803EE94_5471_4:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    ldr r1, .Lraw_code_0803EE94_5473_0\n"
-    "    bl SetUiWindowText\n"
-    ".Lraw_code_0803EE94_5471_12:\n"
-    "    add sp, #0xc\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lraw_code_0803EE94_5473_0: .word gText_Frisbee_FoundNothing\n"
+);
+
+enum FrisbeeRoundDialogue {
+    ROUND_ASK_FOR_EXPLANATION = 2,
+    ROUND_DESCRIBE_TIMING = 3,
+    ROUND_DESCRIBE_GREEN_ZONE = 5,
+    ROUND_DESCRIBE_RED_ZONE = 6,
+    ROUND_DESCRIBE_PRACTICE = 7,
+    ROUND_DESCRIBE_TOURNAMENT = 8,
+    ROUND_REPEAT_EXPLANATION = 9,
+    ROUND_FOUND_ITEM = 20,
+    ROUND_FOUND_NOTHING = 21,
+    ROUND_ASK_TO_PLAY_AGAIN = 23,
+    ROUND_ANNOUNCE_NEXT_THROW = 24,
+    ROUND_ANNOUNCE_TOURNAMENT_END = 25,
+    ROUND_ANNOUNCE_DOG_REFUSAL = 26
+};
+
+enum FrisbeeDialoguePhase {
+    DIALOGUE_REQUEST_WINDOW = 0,
+    DIALOGUE_CLOSE_WINDOW = 1,
+    DIALOGUE_FINISHED = 2,
+    DIALOGUE_QUEUE_MESSAGE = 3,
+    DIALOGUE_WAIT_FOR_CHOICE = 4,
+    DIALOGUE_MESSAGE_COMPLETE = 5
+};
+
+static void UpdateFrisbeeDialogue(FrisbeeCore * core) asm("UpdateFrisbeeDialogue");
+
+void UpdateFrisbeeDialogue(FrisbeeCore * core)
+{
+    UiStateOwner const * window = core->ui_state.Get();
+    HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;
+    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+    HardwareLinkedList * links = GetHardwareCommandList(&core->state);
+    HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+
+    HardwareMusicPlayerSlot * const music = &core->music_player_1;
+    switch (window->Update(input, sprites, display, links, interrupts, music)) {
+    case 0:
+        if (core->dialogue_phase == DIALOGUE_REQUEST_WINDOW) {
+            OpenUiWindow(core->ui_state.Get());
+            core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+        } else {
+            core->dialogue_phase = DIALOGUE_FINISHED;
+        }
+        break;
+    case 3:
+        if (core->dialogue_phase == DIALOGUE_MESSAGE_COMPLETE) {
+            CloseUiWindow(core->ui_state.Get());
+            core->dialogue_phase = DIALOGUE_CLOSE_WINDOW;
+        } else if (core->dialogue_phase == DIALOGUE_WAIT_FOR_CHOICE) {
+            u32 choice = core->ui_state->GetChoiceResult();
+            i16 first_option = 0;
+            core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+            switch (core->round_phase) {
+            case ROUND_ASK_FOR_EXPLANATION:
+                if (choice == 1) {
+                    core->dialogue_choice = first_option;
+                    core->round_phase = ROUND_DESCRIBE_TIMING;
+                } else if (choice == 2) {
+                    core->dialogue_choice = 1;
+                    core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                }
+                break;
+            case ROUND_REPEAT_EXPLANATION:
+                if (choice == 1)
+                    core->dialogue_choice = first_option;
+                else if (choice == 2)
+                    core->dialogue_choice = 1;
+                core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                break;
+            case ROUND_ASK_TO_PLAY_AGAIN:
+                if (choice == 1)
+                    core->dialogue_choice = first_option;
+                else if (choice == 2)
+                    core->dialogue_choice = 1;
+                core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                break;
+            }
+        } else if (core->dialogue_phase == DIALOGUE_QUEUE_MESSAGE) {
+            core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+            switch (core->round_phase) {
+            case ROUND_ASK_FOR_EXPLANATION:
+                SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_ExplanationQuestion,
+                    gText_Frisbee_Yes, gText_Frisbee_No, nullptr, nullptr, nullptr);
+                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                break;
+            case ROUND_DESCRIBE_TIMING:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationCursorTiming);
+                break;
+            case ROUND_DESCRIBE_GREEN_ZONE:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationGreenZone);
+                break;
+            case ROUND_DESCRIBE_RED_ZONE:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationRedZone);
+                break;
+            case ROUND_DESCRIBE_PRACTICE:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationPractice);
+                core->round_phase = ROUND_REPEAT_EXPLANATION;
+                core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+                break;
+            case ROUND_DESCRIBE_TOURNAMENT:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationTournament);
+                core->round_phase = ROUND_REPEAT_EXPLANATION;
+                core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+                break;
+            case ROUND_REPEAT_EXPLANATION:
+                SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_ExplainAgain,
+                    gText_Frisbee_No, gText_Frisbee_Yes, nullptr, nullptr, nullptr);
+                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                break;
+            case ROUND_ANNOUNCE_NEXT_THROW:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ThrowAgain);
+                break;
+            case ROUND_ANNOUNCE_TOURNAMENT_END:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_TournamentFinished);
+                break;
+            case ROUND_ASK_TO_PLAY_AGAIN:
+                SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_PlayAgain,
+                    gText_Frisbee_Yes, gText_Frisbee_No, nullptr, nullptr, nullptr);
+                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                break;
+            case ROUND_ANNOUNCE_DOG_REFUSAL:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_DogNoLongerWantsToPlay);
+                break;
+            case ROUND_FOUND_ITEM:
+                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_Frisbee_FoundItem, &core->text_variables);
+                break;
+            case ROUND_FOUND_NOTHING:
+                SetUiWindowText(core->ui_state.Get(), gText_Frisbee_FoundNothing);
+                break;
+            }
+        }
+        break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+        break;
+    }
+}
+
+asm_unified(
     "    .global func_08053960\n"
     "    .thumb_func\n"
     "func_08053960:\n"
