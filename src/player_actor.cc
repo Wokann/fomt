@@ -1,4 +1,5 @@
 #include "entity_auxiliary_sprites.hh"
+#include "world_prop_entities.hh"
 
 #include "money_account.hh"
 #include "rucksack.hh"
@@ -3994,1360 +3995,493 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
     }
 }
 
-asm_unified(
-    ".text\n"
-    ".align 2, 0\n"
-    "    thumb_func_start UpdatePlayerPrimaryActionInput\n"
-    "UpdatePlayerPrimaryActionInput:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x84\n"
-    "    adds r7, r0, #0\n"
-    "    movs r2, #0\n"
-    "    str r2, [sp, #0x28]\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2DEAC\n"
-    "    ldrh r2, [r1]\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    str r0, [sp, #0x28]\n"
-    ".LPlayerAction_2DEAC:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xc3\n"
-    "    ldrb r4, [r0]\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2DEC2\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    bl .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2DEC2:\n"
-    "    movs r5, #1\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2DF4E\n"
-    "    add r2, sp, #0x28\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r3, #2\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2DF04\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r3, [r0]\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r3, r3, r1\n"
-    "    add r1, sp, #0x20\n"
-    "    ldr r2, .LPlayerAction_2DF00\n"
-    "    str r2, [sp, #0x20]\n"
-    "    str r4, [r1, #4]\n"
-    "    ldr r3, [r3]\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r4, [r0]\n"
-    "    bl .LPlayerAction_2E97A\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2DF00: .word 0x000003CE\n"
-    ".LPlayerAction_2DF04:\n"
-    "    ldrb r1, [r2, #1]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2DF38\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2DF2C\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    bl CycleRucksackWhileHolding__11PlayerActorb\n"
-    "    bl .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2DF2C:\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0\n"
-    "    bl CycleRucksackWhileEmptyHanded__11PlayerActorb\n"
-    "    bl .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2DF38:\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2DF44\n"
-    "    bl .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2DF44:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r2, [r0]\n"
-    "    bl .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2DF4E:\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #0x3c\n"
-    "    strb r0, [r5]\n"
-    "    ldr r2, [r7]\n"
-    "    mov sb, r2\n"
-    "    mov r0, sp\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    mov r3, sp\n"
-    "    str r3, [sp, #0x68]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #0x20\n"
-    "    ldrb r2, [r4]\n"
-    "    add r0, sp, #0x2c\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetActorInteractionBounds\n"
-    "    ldr r0, [sp, #0x2c]\n"
-    "    ldr r1, [sp, #0x30]\n"
-    "    str r0, [sp, #0x34]\n"
-    "    str r1, [sp, #0x38]\n"
-    "    add r2, sp, #0x34\n"
-    "    mov r1, sb\n"
-    "    ldr r0, [r1]\n"
-    "    movs r3, #0x9a\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    ldr r3, [r0]\n"
-    "    mov r0, sb\n"
-    "    mov r1, sp\n"
-    "    bl _call_via_r3\n"
-    "    adds r6, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x6c]\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #0x70]\n"
-    "    adds r0, r6, #0\n"
-    "    subs r0, #0x2b\n"
-    "    str r5, [sp, #0x7c]\n"
-    "    str r4, [sp, #0x78]\n"
-    "    cmp r0, #0x39\n"
-    "    bls .LPlayerAction_2DFA8\n"
-    "    b .LPlayerAction_2E526\n"
-    ".LPlayerAction_2DFA8:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LPlayerAction_2DFB4\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2DFB4: .word .LPlayerAction_2DFB8\n"
-    ".LPlayerAction_2DFB8: @ jump table\n"
-    "    .word .LPlayerAction_2E2AA @ case 0\n"
-    "    .word .LPlayerAction_2E0A0 @ case 1\n"
-    "    .word .LPlayerAction_2E526 @ case 2\n"
-    "    .word .LPlayerAction_2E3A0 @ case 3\n"
-    "    .word .LPlayerAction_2E3A0 @ case 4\n"
-    "    .word .LPlayerAction_2E3A0 @ case 5\n"
-    "    .word .LPlayerAction_2E3A0 @ case 6\n"
-    "    .word .LPlayerAction_2E3A0 @ case 7\n"
-    "    .word .LPlayerAction_2E3A0 @ case 8\n"
-    "    .word .LPlayerAction_2E3A0 @ case 9\n"
-    "    .word .LPlayerAction_2E3A0 @ case 10\n"
-    "    .word .LPlayerAction_2E3EE @ case 11\n"
-    "    .word .LPlayerAction_2E3EE @ case 12\n"
-    "    .word .LPlayerAction_2E3EE @ case 13\n"
-    "    .word .LPlayerAction_2E3EE @ case 14\n"
-    "    .word .LPlayerAction_2E3EE @ case 15\n"
-    "    .word .LPlayerAction_2E3EE @ case 16\n"
-    "    .word .LPlayerAction_2E3EE @ case 17\n"
-    "    .word .LPlayerAction_2E3EE @ case 18\n"
-    "    .word .LPlayerAction_2E3EE @ case 19\n"
-    "    .word .LPlayerAction_2E3EE @ case 20\n"
-    "    .word .LPlayerAction_2E3EE @ case 21\n"
-    "    .word .LPlayerAction_2E3EE @ case 22\n"
-    "    .word .LPlayerAction_2E3EE @ case 23\n"
-    "    .word .LPlayerAction_2E3EE @ case 24\n"
-    "    .word .LPlayerAction_2E3EE @ case 25\n"
-    "    .word .LPlayerAction_2E3EE @ case 26\n"
-    "    .word .LPlayerAction_2E526 @ case 27\n"
-    "    .word .LPlayerAction_2E526 @ case 28\n"
-    "    .word .LPlayerAction_2E526 @ case 29\n"
-    "    .word .LPlayerAction_2E526 @ case 30\n"
-    "    .word .LPlayerAction_2E2F0 @ case 31\n"
-    "    .word .LPlayerAction_2E4D4 @ case 32\n"
-    "    .word .LPlayerAction_2E414 @ case 33\n"
-    "    .word .LPlayerAction_2E414 @ case 34\n"
-    "    .word .LPlayerAction_2E414 @ case 35\n"
-    "    .word .LPlayerAction_2E414 @ case 36\n"
-    "    .word .LPlayerAction_2E414 @ case 37\n"
-    "    .word .LPlayerAction_2E414 @ case 38\n"
-    "    .word .LPlayerAction_2E414 @ case 39\n"
-    "    .word .LPlayerAction_2E414 @ case 40\n"
-    "    .word .LPlayerAction_2E526 @ case 41\n"
-    "    .word .LPlayerAction_2E526 @ case 42\n"
-    "    .word .LPlayerAction_2E526 @ case 43\n"
-    "    .word .LPlayerAction_2E526 @ case 44\n"
-    "    .word .LPlayerAction_2E526 @ case 45\n"
-    "    .word .LPlayerAction_2E526 @ case 46\n"
-    "    .word .LPlayerAction_2E526 @ case 47\n"
-    "    .word .LPlayerAction_2E526 @ case 48\n"
-    "    .word .LPlayerAction_2E526 @ case 49\n"
-    "    .word .LPlayerAction_2E526 @ case 50\n"
-    "    .word .LPlayerAction_2E526 @ case 51\n"
-    "    .word .LPlayerAction_2E526 @ case 52\n"
-    "    .word .LPlayerAction_2E526 @ case 53\n"
-    "    .word .LPlayerAction_2E526 @ case 54\n"
-    "    .word .LPlayerAction_2E526 @ case 55\n"
-    "    .word .LPlayerAction_2E526 @ case 56\n"
-    "    .word .LPlayerAction_2E54E @ case 57\n"
-    ".LPlayerAction_2E0A0:\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    adds r0, #0x14\n"
-    "    bl GetHorse__4Farm\n"
-    "    bl GetGrowthStage__C5Horse\n"
-    "    cmp r0, #1\n"
-    "    beq .LPlayerAction_2E0B2\n"
-    "    b .LPlayerAction_2E2A4\n"
-    ".LPlayerAction_2E0B2:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E0C2\n"
-    "    b .LPlayerAction_2E21A\n"
-    ".LPlayerAction_2E0C2:\n"
-    "    ldrh r2, [r7, #4]\n"
-    "    add r3, sp, #8\n"
-    "    mov r8, r3\n"
-    "    mov r5, sb\n"
-    "    ldr r1, [r5]\n"
-    "    mov r0, r8\n"
-    "    ldr r3, [r1, #0x34]\n"
-    "    mov r1, sb\n"
-    "    bl _call_via_r3\n"
-    "    movs r0, #0xa\n"
-    "    ldrsh r5, [r7, r0]\n"
-    "    movs r1, #0xe\n"
-    "    ldrsh r4, [r7, r1]\n"
-    "    add r1, sp, #0x3c\n"
-    "    subs r0, r5, #7\n"
-    "    strh r0, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    subs r0, #9\n"
-    "    strh r0, [r1, #2]\n"
-    "    adds r0, r5, #7\n"
-    "    strh r0, [r1, #4]\n"
-    "    adds r0, r4, #5\n"
-    "    strh r0, [r1, #6]\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    str r0, [sp, #0x44]\n"
-    "    str r1, [sp, #0x48]\n"
-    "    add r6, sp, #0x44\n"
-    "    mov r0, r8\n"
-    "    adds r1, r6, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r2, #1\n"
-    "    mov sl, r2\n"
-    "    mov r3, sl\n"
-    "    eors r0, r3\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E154\n"
-    "    add r0, sp, #0x4c\n"
-    "    mov r1, r8\n"
-    "    adds r2, r6, #0\n"
-    "    bl GetTerrainEscapeOffset\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    str r0, [sp, #0x50]\n"
-    "    add r1, sp, #0x50\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    adds r5, r5, r0\n"
-    "    movs r3, #2\n"
-    "    ldrsh r0, [r1, r3]\n"
-    "    adds r4, r4, r0\n"
-    "    add r1, sp, #0x54\n"
-    "    subs r0, r5, #7\n"
-    "    strh r0, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    subs r0, #9\n"
-    "    strh r0, [r1, #2]\n"
-    "    adds r0, r5, #7\n"
-    "    strh r0, [r1, #4]\n"
-    "    adds r0, r4, #5\n"
-    "    strh r0, [r1, #6]\n"
-    "    mov r0, r8\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    mov r1, sl\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E154\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E154:\n"
-    "    lsls r6, r5, #0x10\n"
-    "    lsls r4, r4, #0x10\n"
-    "    mov r8, r4\n"
-    "    mov r2, sb\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    mov r0, sb\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    adds r4, r0, #0\n"
-    "    bl BeginRiding__10HorseActor\n"
-    "    str r6, [r4, #8]\n"
-    "    mov r3, r8\n"
-    "    str r3, [r4, #0xc]\n"
-    "    movs r5, #0\n"
-    "    str r5, [r4, #0x18]\n"
-    "    str r5, [r4, #0x1c]\n"
-    "    ldr r1, [sp, #0x78]\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #1\n"
-    "    beq .LPlayerAction_2E196\n"
-    "    cmp r0, #1\n"
-    "    bgt .LPlayerAction_2E18C\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E1AA\n"
-    "    b .LPlayerAction_2E1E4\n"
-    ".LPlayerAction_2E18C:\n"
-    "    cmp r0, #2\n"
-    "    beq .LPlayerAction_2E1BE\n"
-    "    cmp r0, #3\n"
-    "    beq .LPlayerAction_2E1D2\n"
-    "    b .LPlayerAction_2E1E4\n"
-    ".LPlayerAction_2E196:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #3\n"
-    "    beq .LPlayerAction_2E1E4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #3\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    "    b .LPlayerAction_2E1E4\n"
-    ".LPlayerAction_2E1AA:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #2\n"
-    "    beq .LPlayerAction_2E1E4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #2\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    "    b .LPlayerAction_2E1E4\n"
-    ".LPlayerAction_2E1BE:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #1\n"
-    "    beq .LPlayerAction_2E1E4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #1\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    "    b .LPlayerAction_2E1E4\n"
-    ".LPlayerAction_2E1D2:\n"
-    "    adds r0, r4, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E1E4\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".LPlayerAction_2E1E4:\n"
-    "    ldr r0, [r7, #8]\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #0xb8\n"
-    "    subs r0, r6, r0\n"
-    "    movs r1, #0x18\n"
-    "    bl __divsi3\n"
-    "    str r0, [r5]\n"
-    "    ldr r0, [r7, #0xc]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #0xbc\n"
-    "    mov r2, r8\n"
-    "    subs r0, r2, r0\n"
-    "    movs r1, #0x18\n"
-    "    bl __divsi3\n"
-    "    str r0, [r4]\n"
-    "    ldr r0, [r5]\n"
-    "    str r0, [r7, #0x18]\n"
-    "    ldr r0, [r4]\n"
-    "    str r0, [r7, #0x1c]\n"
-    "    movs r3, #1\n"
-    "    str r3, [sp, #0x70]\n"
-    "    movs r0, #0x22\n"
-    "    ldr r5, [sp, #0x7c]\n"
-    "    strb r0, [r5]\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E21A:\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHeldProduct__C11PlayerActor\n"
-    "    add r4, sp, #0x5c\n"
-    "    strb r0, [r4]\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetPrice__C7Product\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E230\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E230:\n"
-    "    ldr r5, [r7]\n"
-    "    ldr r0, [r5]\n"
-    "    movs r1, #0xae\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r2, [r0]\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    movs r0, #0xe\n"
-    "    ldr r2, [sp, #0x7c]\n"
-    "    strb r0, [r2]\n"
-    "    movs r3, #1\n"
-    "    str r3, [sp, #0x70]\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r5, #0\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    adds r4, r0, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2E278\n"
-    "    ldr r0, [r4, #0x14]\n"
-    "    adds r0, #0x88\n"
-    "    ldr r2, [r0]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x3c\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #5\n"
-    "    movs r2, #0\n"
-    "    bl StartActorSpriteEffect\n"
-    ".LPlayerAction_2E278:\n"
-    "    ldr r0, [r5]\n"
-    "    movs r1, #0xa6\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r5, #0\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2E38A\n"
-    ".LPlayerAction_2E290:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E312\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E290\n"
-    "    b .LPlayerAction_2E38A\n"
-    ".LPlayerAction_2E2A4:\n"
-    "    movs r2, #9\n"
-    "    str r2, [sp, #0x6c]\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E2AA:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E2BA\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E2BA:\n"
-    "    ldr r4, [r7]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2E2DC\n"
-    "    ldr r0, [r1, #0x14]\n"
-    "    adds r0, #0x88\n"
-    "    ldr r2, [r0]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #0x3c\n"
-    "    bl _call_via_r2\n"
-    ".LPlayerAction_2E2DC:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x3c]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r7, #0\n"
-    "    bl PickUpDog__11PlayerActor\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E2F0:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E316\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x3c]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r0, r7, #0\n"
-    "    bl PickUpBasket__11PlayerActor\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E312:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2E38E\n"
-    ".LPlayerAction_2E316:\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHeldProduct__C11PlayerActor\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x5d\n"
-    "    strb r0, [r4]\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetPrice__C7Product\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E32E\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E32E:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x4a\n"
-    "    bl _call_via_r2\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r0, [r5, #0x18]\n"
-    "    bl GetSize__C22ShippingBasketContents\n"
-    "    movs r1, #0\n"
-    "    cmp r0, #0x1e\n"
-    "    bne .LPlayerAction_2E34A\n"
-    "    movs r1, #1\n"
-    ".LPlayerAction_2E34A:\n"
-    "    cmp r1, #0\n"
-    "    bne .LPlayerAction_2E396\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl AppendItem__20ShippingBasketEntityRC7Product\n"
-    "    movs r0, #0xe\n"
-    "    ldr r3, [sp, #0x7c]\n"
-    "    strb r0, [r3]\n"
-    "    movs r5, #1\n"
-    "    str r5, [sp, #0x70]\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2E38A\n"
-    ".LPlayerAction_2E378:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E312\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E378\n"
-    ".LPlayerAction_2E38A:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2E38E:\n"
-    "    movs r1, #0x6e\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E396:\n"
-    "    ldr r3, .LPlayerAction_2E39C\n"
-    "    str r3, [sp, #0x6c]\n"
-    "    b .LPlayerAction_2E54E\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E39C: .word 0x000003CD\n"
-    ".LPlayerAction_2E3A0:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E3B0\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E3B0:\n"
-    "    ldr r4, [r7]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2E3D2\n"
-    "    ldr r0, [r1, #0x14]\n"
-    "    adds r0, #0x88\n"
-    "    ldr r2, [r0]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #0x3c\n"
-    "    bl _call_via_r2\n"
-    ".LPlayerAction_2E3D2:\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x3c]\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r1, r6, #0\n"
-    "    subs r1, #0x2e\n"
-    "    lsls r1, r1, #0x18\n"
-    "    lsrs r1, r1, #0x18\n"
-    "    adds r0, r7, #0\n"
-    "    bl PickUpChicken__11PlayerActorUc\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E3EE:\n"
-    "    adds r1, r6, #0\n"
-    "    subs r1, #0x36\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xb1\n"
-    "    strb r1, [r0]\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    movs r5, #0xbe\n"
-    "    lsls r5, r5, #3\n"
-    "    adds r0, r0, r5\n"
-    "    bl GetCow__4BarnUi\n"
-    "    movs r1, #0xd\n"
-    "    str r1, [sp, #0x6c]\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E40E\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E40E:\n"
-    "    movs r2, #8\n"
-    "    str r2, [sp, #0x6c]\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E414:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E424\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E424:\n"
-    "    adds r4, r6, #0\n"
-    "    subs r4, #0x4c\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    movs r3, #0x82\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r0, r3\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetEgg__C4CoopUi\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E43C\n"
-    "    b .LPlayerAction_2E54E\n"
-    ".LPlayerAction_2E43C:\n"
-    "    ldrb r0, [r0, #6]\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    lsrs r0, r0, #0x1d\n"
-    "    movs r5, #0xf\n"
-    "    mov r8, r5\n"
-    "    cmp r0, #5\n"
-    "    bhi .LPlayerAction_2E490\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LPlayerAction_2E454\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E454: .word .LPlayerAction_2E458\n"
-    ".LPlayerAction_2E458: @ jump table\n"
-    "    .word .LPlayerAction_2E470 @ case 0\n"
-    "    .word .LPlayerAction_2E474 @ case 1\n"
-    "    .word .LPlayerAction_2E47A @ case 2\n"
-    "    .word .LPlayerAction_2E480 @ case 3\n"
-    "    .word .LPlayerAction_2E486 @ case 4\n"
-    "    .word .LPlayerAction_2E48C @ case 5\n"
-    ".LPlayerAction_2E470:\n"
-    "    movs r0, #0xf\n"
-    "    b .LPlayerAction_2E48E\n"
-    ".LPlayerAction_2E474:\n"
-    "    movs r1, #0x10\n"
-    "    mov r8, r1\n"
-    "    b .LPlayerAction_2E490\n"
-    ".LPlayerAction_2E47A:\n"
-    "    movs r2, #0x11\n"
-    "    mov r8, r2\n"
-    "    b .LPlayerAction_2E490\n"
-    ".LPlayerAction_2E480:\n"
-    "    movs r3, #0x12\n"
-    "    mov r8, r3\n"
-    "    b .LPlayerAction_2E490\n"
-    ".LPlayerAction_2E486:\n"
-    "    movs r5, #0x13\n"
-    "    mov r8, r5\n"
-    "    b .LPlayerAction_2E490\n"
-    ".LPlayerAction_2E48C:\n"
-    "    movs r0, #0x14\n"
-    ".LPlayerAction_2E48E:\n"
-    "    mov r8, r0\n"
-    ".LPlayerAction_2E490:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x3c]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #3\n"
-    "    adds r0, r0, r1\n"
-    "    adds r1, r4, #0\n"
-    "    bl method_0800C9B8__4CoopUi\n"
-    "    add r5, sp, #8\n"
-    "    add r4, sp, #0xc\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, r8\n"
-    "    bl __4FoodUi\n"
-    "    ldrb r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    adds r0, #0xd\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #8\n"
-    "    orrs r0, r1\n"
-    "    mov r1, sp\n"
-    "    adds r1, #0xe\n"
-    "    ldrb r1, [r1]\n"
-    "    lsls r1, r1, #0x10\n"
-    "    orrs r1, r0\n"
-    "    adds r0, r5, #0\n"
-    "    bl __12RucksackItemG4Food\n"
-    "    b .LPlayerAction_2E51A\n"
-    ".LPlayerAction_2E4D4:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E54E\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    bl IsInFlight__C13DogBallEntity\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E54E\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x3c]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    add r5, sp, #8\n"
-    "    mov r4, sp\n"
-    "    adds r4, #0x5e\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x35\n"
-    "    bl __7ArticleUi\n"
-    "    ldrb r1, [r4]\n"
-    "    adds r0, r5, #0\n"
-    "    bl __12RucksackItemG7Article\n"
-    ".LPlayerAction_2E51A:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r5, #0\n"
-    "    movs r2, #0\n"
-    "    bl PickUpRucksackItem__11PlayerActorRC12RucksackItemb\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E526:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0x96\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r2, [r1]\n"
-    "    adds r1, r6, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2E54E\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x34]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    str r0, [sp, #0x6c]\n"
-    ".LPlayerAction_2E54E:\n"
-    "    ldr r3, [sp, #0x70]\n"
-    "    cmp r3, #0\n"
-    "    beq .LPlayerAction_2E556\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E556:\n"
-    "    ldr r5, [sp, #0x6c]\n"
-    "    cmp r5, #0\n"
-    "    beq .LPlayerAction_2E55E\n"
-    "    b .LPlayerAction_2E69A\n"
-    ".LPlayerAction_2E55E:\n"
-    "    add r4, sp, #8\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r1, [sp, #0x68]\n"
-    "    movs r2, #6\n"
-    "    bl memcpy\n"
-    "    ldr r1, [sp, #0x78]\n"
-    "    ldrb r0, [r1]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, #1\n"
-    "    beq .LPlayerAction_2E588\n"
-    "    cmp r0, #1\n"
-    "    bgt .LPlayerAction_2E57E\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E5D0\n"
-    "    b .LPlayerAction_2E62E\n"
-    ".LPlayerAction_2E57E:\n"
-    "    cmp r1, #2\n"
-    "    beq .LPlayerAction_2E610\n"
-    "    cmp r1, #3\n"
-    "    beq .LPlayerAction_2E61A\n"
-    "    b .LPlayerAction_2E62E\n"
-    ".LPlayerAction_2E588:\n"
-    "    mov r2, sp\n"
-    "    ldrb r3, [r2, #0xb]\n"
-    "    lsrs r0, r3, #2\n"
-    "    ldrh r1, [r2, #0xc]\n"
-    "    ldr r4, .LPlayerAction_2E5C4\n"
-    "    ands r1, r4\n"
-    "    lsls r1, r1, #6\n"
-    "    orrs r1, r0\n"
-    "    lsls r1, r1, #0x10\n"
-    "    ldr r5, .LPlayerAction_2E5C8\n"
-    "    adds r1, r1, r5\n"
-    "    lsrs r2, r1, #0x10\n"
-    "    movs r0, #0x3f\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    movs r0, #3\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r2\n"
-    "    mov r2, sp\n"
-    "    strb r0, [r2, #0xb]\n"
-    "    lsrs r1, r1, #0x16\n"
-    "    ands r1, r4\n"
-    "    ldrh r2, [r2, #0xc]\n"
-    "    ldr r0, .LPlayerAction_2E5CC\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    mov r3, sp\n"
-    "    strh r0, [r3, #0xc]\n"
-    "    b .LPlayerAction_2E62E\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E5C4: .word 0x000003FF\n"
-    ".LPlayerAction_2E5C8: .word 0xFFF00000\n"
-    ".LPlayerAction_2E5CC: .word 0xFFFFFC00\n"
-    ".LPlayerAction_2E5D0:\n"
-    "    mov r5, sp\n"
-    "    ldrb r3, [r5, #0xb]\n"
-    "    lsrs r0, r3, #2\n"
-    "    ldrh r1, [r5, #0xc]\n"
-    "    ldr r4, .LPlayerAction_2E608\n"
-    "    ands r1, r4\n"
-    "    lsls r1, r1, #6\n"
-    "    orrs r1, r0\n"
-    "    lsls r1, r1, #0x10\n"
-    "    movs r0, #0x80\n"
-    "    lsls r0, r0, #0xd\n"
-    "    adds r1, r1, r0\n"
-    "    lsrs r2, r1, #0x10\n"
-    "    movs r0, #0x3f\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #2\n"
-    "    movs r0, #3\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r5, #0xb]\n"
-    "    lsrs r1, r1, #0x16\n"
-    "    ands r1, r4\n"
-    "    ldrh r2, [r5, #0xc]\n"
-    "    ldr r0, .LPlayerAction_2E60C\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strh r0, [r5, #0xc]\n"
-    "    b .LPlayerAction_2E62E\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E608: .word 0x000003FF\n"
-    ".LPlayerAction_2E60C: .word 0xFFFFFC00\n"
-    ".LPlayerAction_2E610:\n"
-    "    ldr r0, [sp, #8]\n"
-    "    lsls r1, r0, #6\n"
-    "    asrs r1, r1, #0x10\n"
-    "    subs r1, #0x10\n"
-    "    b .LPlayerAction_2E622\n"
-    ".LPlayerAction_2E61A:\n"
-    "    ldr r0, [sp, #8]\n"
-    "    lsls r1, r0, #6\n"
-    "    asrs r1, r1, #0x10\n"
-    "    adds r1, #0x10\n"
-    ".LPlayerAction_2E622:\n"
-    "    lsls r1, r1, #0x10\n"
-    "    lsrs r1, r1, #6\n"
-    "    ldr r2, .LPlayerAction_2E680\n"
-    "    ands r2, r0\n"
-    "    orrs r2, r1\n"
-    "    str r2, [sp, #8]\n"
-    ".LPlayerAction_2E62E:\n"
-    "    ldrh r2, [r7, #4]\n"
-    "    ldr r1, [r7]\n"
-    "    add r4, sp, #0x14\n"
-    "    ldr r3, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r3, [r3, #0x34]\n"
-    "    bl _call_via_r3\n"
-    "    ldr r0, [sp, #8]\n"
-    "    lsls r0, r0, #6\n"
-    "    asrs r5, r0, #0x13\n"
-    "    mov r1, sp\n"
-    "    ldrb r2, [r1, #0xb]\n"
-    "    lsrs r2, r2, #2\n"
-    "    ldrh r0, [r1, #0xc]\n"
-    "    ldr r1, .LPlayerAction_2E684\n"
-    "    ands r0, r1\n"
-    "    lsls r0, r0, #6\n"
-    "    orrs r0, r2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    asrs r3, r0, #0x13\n"
-    "    ldr r2, [sp, #0x14]\n"
-    "    ldrh r0, [r4, #8]\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2E688\n"
-    "    cmp r5, r0\n"
-    "    bhi .LPlayerAction_2E688\n"
-    "    ldrh r1, [r4, #0xa]\n"
-    "    cmp r3, r1\n"
-    "    bhi .LPlayerAction_2E688\n"
-    "    ldr r1, [r4, #4]\n"
-    "    muls r0, r3, r0\n"
-    "    adds r0, r0, r5\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2E678\n"
-    "    adds r0, r1, r0\n"
-    "    ldrb r0, [r0]\n"
-    ".LPlayerAction_2E678:\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r2, r0\n"
-    "    b .LPlayerAction_2E68A\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E680: .word 0xFC0003FF\n"
-    ".LPlayerAction_2E684: .word 0x000003FF\n"
-    ".LPlayerAction_2E688:\n"
-    "    movs r0, #0\n"
-    ".LPlayerAction_2E68A:\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E694\n"
-    "    ldr r0, [r0]\n"
-    "    lsrs r0, r0, #0x11\n"
-    "    str r0, [sp, #0x6c]\n"
-    ".LPlayerAction_2E694:\n"
-    "    ldr r2, [sp, #0x6c]\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2E6BC\n"
-    ".LPlayerAction_2E69A:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, [r0]\n"
-    "    movs r3, #0xa0\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r2, r2, r3\n"
-    "    add r1, sp, #0x60\n"
-    "    movs r4, #0\n"
-    "    ldr r5, [sp, #0x6c]\n"
-    "    str r5, [sp, #0x60]\n"
-    "    str r4, [r1, #4]\n"
-    "    ldr r3, [r2]\n"
-    "    movs r2, #0\n"
-    "    bl _call_via_r3\n"
-    "    ldr r0, [sp, #0x7c]\n"
-    "    strb r4, [r0]\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E6BC:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r5, r0, #0x18\n"
-    "    cmp r5, #0\n"
-    "    beq .LPlayerAction_2E6CE\n"
-    "    b .LPlayerAction_2E8A8\n"
-    ".LPlayerAction_2E6CE:\n"
-    "    adds r0, r7, #0\n"
-    "    bl CheckHeldItemPlacement\n"
-    "    cmp r0, #1\n"
-    "    beq .LPlayerAction_2E77C\n"
-    "    cmp r0, #1\n"
-    "    bgt .LPlayerAction_2E6E2\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E6F0\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E6E2:\n"
-    "    cmp r0, #2\n"
-    "    bne .LPlayerAction_2E6E8\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E6E8:\n"
-    "    cmp r0, #3\n"
-    "    bne .LPlayerAction_2E6EE\n"
-    "    b .LPlayerAction_2E81A\n"
-    ".LPlayerAction_2E6EE:\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E6F0:\n"
-    "    movs r0, #0xb\n"
-    "    ldr r1, [sp, #0x7c]\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x88\n"
-    "    movs r0, #0xa8\n"
-    "    lsls r0, r0, #0xd\n"
-    "    str r5, [r1, #4]\n"
-    "    str r5, [r1, #8]\n"
-    "    str r0, [r1, #0x14]\n"
-    "    ldr r2, [sp, #0x78]\n"
-    "    ldrb r4, [r2]\n"
-    "    cmp r4, #1\n"
-    "    beq .LPlayerAction_2E738\n"
-    "    cmp r4, #1\n"
-    "    bgt .LPlayerAction_2E716\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2E740\n"
-    "    b .LPlayerAction_2E748\n"
-    ".LPlayerAction_2E716:\n"
-    "    cmp r4, #2\n"
-    "    beq .LPlayerAction_2E720\n"
-    "    cmp r4, #3\n"
-    "    beq .LPlayerAction_2E72C\n"
-    "    b .LPlayerAction_2E748\n"
-    ".LPlayerAction_2E720:\n"
-    "    ldr r0, .LPlayerAction_2E728\n"
-    "    str r0, [r1, #0xc]\n"
-    "    str r5, [r1, #0x10]\n"
-    "    b .LPlayerAction_2E746\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E728: .word 0xFFFE5556\n"
-    ".LPlayerAction_2E72C:\n"
-    "    ldr r0, .LPlayerAction_2E734\n"
-    "    str r0, [r1, #0xc]\n"
-    "    str r5, [r1, #0x10]\n"
-    "    b .LPlayerAction_2E746\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E734: .word 0x0001AAAA\n"
-    ".LPlayerAction_2E738:\n"
-    "    ldr r0, .LPlayerAction_2E73C\n"
-    "    b .LPlayerAction_2E742\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E73C: .word 0xFFFE5556\n"
-    ".LPlayerAction_2E740:\n"
-    "    ldr r0, .LPlayerAction_2E778\n"
-    ".LPlayerAction_2E742:\n"
-    "    str r5, [r1, #0xc]\n"
-    "    str r0, [r1, #0x10]\n"
-    ".LPlayerAction_2E746:\n"
-    "    str r5, [r1, #0x18]\n"
-    ".LPlayerAction_2E748:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r3, #0xa6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E762\n"
-    "    b .LPlayerAction_2E896\n"
-    ".LPlayerAction_2E762:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E816\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E762\n"
-    "    b .LPlayerAction_2E896\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E778: .word 0x0001AAAA\n"
-    ".LPlayerAction_2E77C:\n"
-    "    movs r0, #0xd\n"
-    "    ldr r1, [sp, #0x7c]\n"
-    "    strb r0, [r1]\n"
-    "    ldr r2, [sp, #0x78]\n"
-    "    ldrb r4, [r2]\n"
-    "    cmp r4, #1\n"
-    "    beq .LPlayerAction_2E7C6\n"
-    "    cmp r4, #1\n"
-    "    bgt .LPlayerAction_2E794\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2E7D8\n"
-    "    b .LPlayerAction_2E7EA\n"
-    ".LPlayerAction_2E794:\n"
-    "    cmp r4, #2\n"
-    "    beq .LPlayerAction_2E79E\n"
-    "    cmp r4, #3\n"
-    "    beq .LPlayerAction_2E7B4\n"
-    "    b .LPlayerAction_2E7EA\n"
-    ".LPlayerAction_2E79E:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x88\n"
-    "    ldr r1, .LPlayerAction_2E7B0\n"
-    "    movs r2, #0xc0\n"
-    "    lsls r2, r2, #0xc\n"
-    "    str r1, [r0, #4]\n"
-    "    str r5, [r0, #8]\n"
-    "    b .LPlayerAction_2E7E8\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E7B0: .word 0xFFF60000\n"
-    ".LPlayerAction_2E7B4:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x88\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #0xc\n"
-    "    movs r2, #0xc0\n"
-    "    lsls r2, r2, #0xc\n"
-    "    str r1, [r0, #4]\n"
-    "    str r5, [r0, #8]\n"
-    "    b .LPlayerAction_2E7E8\n"
-    ".LPlayerAction_2E7C6:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x88\n"
-    "    ldr r1, .LPlayerAction_2E7D4\n"
-    "    movs r2, #0xc0\n"
-    "    lsls r2, r2, #0xc\n"
-    "    str r5, [r0, #4]\n"
-    "    b .LPlayerAction_2E7E6\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E7D4: .word 0xFFF60000\n"
-    ".LPlayerAction_2E7D8:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x88\n"
-    "    movs r1, #0xa0\n"
-    "    lsls r1, r1, #0xc\n"
-    "    movs r2, #0xc0\n"
-    "    lsls r2, r2, #0xc\n"
-    "    str r4, [r0, #4]\n"
-    ".LPlayerAction_2E7E6:\n"
-    "    str r1, [r0, #8]\n"
-    ".LPlayerAction_2E7E8:\n"
-    "    str r2, [r0, #0x14]\n"
-    ".LPlayerAction_2E7EA:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r3, #0xa6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2E896\n"
-    ".LPlayerAction_2E802:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E816\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E802\n"
-    "    b .LPlayerAction_2E896\n"
-    ".LPlayerAction_2E816:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2E89A\n"
-    ".LPlayerAction_2E81A:\n"
-    "    movs r0, #0xc\n"
-    "    ldr r5, [sp, #0x7c]\n"
-    "    strb r0, [r5]\n"
-    "    adds r0, r7, #0\n"
-    "    bl HideHeldGraphic__11PlayerActor\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl ClearHeldItem\n"
-    "    ldr r4, [r7, #0x34]\n"
-    "    ldr r0, .LPlayerAction_2E8A4\n"
-    "    adds r4, r4, r0\n"
-    "    add r0, sp, #8\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    adds r0, r4, #0\n"
-    "    add r1, sp, #8\n"
-    "    movs r2, #6\n"
-    "    bl memcpy\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x38]\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    movs r1, #0x4b\n"
-    "    bl _call_via_r2\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E864\n"
-    "    b .LPlayerAction_2E97A\n"
-    ".LPlayerAction_2E864:\n"
-    "    ldr r2, [sp, #0x78]\n"
-    "    ldrb r1, [r2]\n"
-    "    bl Throw__13DogBallEntityUi\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r3, #0xa6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2E896\n"
-    ".LPlayerAction_2E884:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E816\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2E884\n"
-    ".LPlayerAction_2E896:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2E89A:\n"
-    "    movs r1, #0x6c\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .LPlayerAction_2E97A\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E8A4: .word 0x00001CCC\n"
-    ".LPlayerAction_2E8A8:\n"
-    "    movs r0, #0xa\n"
-    "    ldrsh r5, [r7, r0]\n"
-    "    movs r2, #0xe\n"
-    "    ldrsh r1, [r7, r2]\n"
-    "    mov sl, r1\n"
-    "    ldr r3, [sp, #0x78]\n"
-    "    ldrb r4, [r3]\n"
-    "    cmp r4, #1\n"
-    "    beq .LPlayerAction_2E8CE\n"
-    "    cmp r4, #1\n"
-    "    bgt .LPlayerAction_2E8C4\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2E8D6\n"
-    "    b .LPlayerAction_2E8E2\n"
-    ".LPlayerAction_2E8C4:\n"
-    "    cmp r4, #2\n"
-    "    beq .LPlayerAction_2E8DC\n"
-    "    cmp r4, #3\n"
-    "    beq .LPlayerAction_2E8E0\n"
-    "    b .LPlayerAction_2E8E2\n"
-    ".LPlayerAction_2E8CE:\n"
-    "    movs r0, #0x10\n"
-    "    rsbs r0, r0, #0\n"
-    "    add sl, r0\n"
-    "    b .LPlayerAction_2E8E2\n"
-    ".LPlayerAction_2E8D6:\n"
-    "    movs r1, #0x10\n"
-    "    add sl, r1\n"
-    "    b .LPlayerAction_2E8E2\n"
-    ".LPlayerAction_2E8DC:\n"
-    "    subs r5, #0x10\n"
-    "    b .LPlayerAction_2E8E2\n"
-    ".LPlayerAction_2E8E0:\n"
-    "    adds r5, #0x10\n"
-    ".LPlayerAction_2E8E2:\n"
-    "    add r0, sp, #8\n"
-    "    bl __12RucksackItem\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r2, [r0]\n"
-    "    adds r2, #0xe0\n"
-    "    str r2, [sp, #0x74]\n"
-    "    ldrh r3, [r7, #4]\n"
-    "    add r1, sp, #0xc\n"
-    "    ldr r2, .LPlayerAction_2E98C\n"
-    "    mov sb, r2\n"
-    "    mov r2, sb\n"
-    "    ands r3, r2\n"
-    "    ldrh r4, [r1]\n"
-    "    ldr r6, .LPlayerAction_2E990\n"
-    "    adds r2, r6, #0\n"
-    "    ands r2, r4\n"
-    "    orrs r2, r3\n"
-    "    strh r2, [r1]\n"
-    "    lsls r5, r5, #0x10\n"
-    "    lsrs r3, r5, #0x10\n"
-    "    movs r2, #0x3f\n"
-    "    mov ip, r2\n"
-    "    ands r3, r2\n"
-    "    lsls r3, r3, #2\n"
-    "    str r3, [sp, #0x80]\n"
-    "    ldrb r3, [r1, #1]\n"
-    "    mov r8, r3\n"
-    "    movs r4, #3\n"
-    "    adds r2, r4, #0\n"
-    "    mov r3, r8\n"
-    "    ands r2, r3\n"
-    "    ldr r3, [sp, #0x80]\n"
-    "    orrs r2, r3\n"
-    "    strb r2, [r1, #1]\n"
-    "    lsrs r5, r5, #0x16\n"
-    "    mov r2, sb\n"
-    "    ands r5, r2\n"
-    "    ldrh r3, [r1, #2]\n"
-    "    adds r2, r6, #0\n"
-    "    ands r2, r3\n"
-    "    orrs r2, r5\n"
-    "    strh r2, [r1, #2]\n"
-    "    mov r5, sl\n"
-    "    lsls r3, r5, #0x10\n"
-    "    lsrs r2, r3, #0x10\n"
-    "    mov r5, ip\n"
-    "    ands r2, r5\n"
-    "    lsls r2, r2, #2\n"
-    "    ldrb r5, [r1, #3]\n"
-    "    ands r4, r5\n"
-    "    orrs r4, r2\n"
-    "    strb r4, [r1, #3]\n"
-    "    lsrs r3, r3, #0x16\n"
-    "    mov r2, sb\n"
-    "    ands r3, r2\n"
-    "    ldrh r2, [r1, #4]\n"
-    "    ands r6, r2\n"
-    "    orrs r6, r3\n"
-    "    strh r6, [r1, #4]\n"
-    "    ldr r5, [sp, #0x74]\n"
-    "    ldr r3, [r5]\n"
-    "    add r2, sp, #8\n"
-    "    bl _call_via_r3\n"
-    "    add r0, sp, #8\n"
-    "    bl IsEmpty__C12RucksackItem\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2E97A\n"
-    "    adds r0, r7, #0\n"
-    "    add r1, sp, #8\n"
-    "    movs r2, #0\n"
-    "    bl PickUpRucksackItem__11PlayerActorRC12RucksackItemb\n"
-    ".LPlayerAction_2E97A:\n"
-    "    add sp, #0x84\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2E98C: .word 0x000003FF\n"
-    ".LPlayerAction_2E990: .word 0xFFFFFC00\n"
-    "\n"
-);
+// The native constructor receives a packed Food in one argument word.
+extern "C" void ConstructPickupRucksackItem(RucksackItem * item, u32 packed_food)
+    asm("__12RucksackItemG4Food");
+
+struct PrimaryActionFieldPickup {
+    RucksackItem item;
+    Location location;
+};
+
+// The interaction target uses a word-aligned copy of the packed position.
+typedef Location PrimaryActionLocation ALIGN(4);
+
+struct PrimaryActionInputFrame {
+    Location position;
+    // The action uses this slot for only one returned view or pickup at a time.
+    u8 pickup_storage[sizeof(MapTerrainView)] ALIGN(4);
+    u8 terrain_storage[sizeof(MapTerrainView)] ALIGN(4);
+    GameSceneScriptRequest keyboard;
+    HardwareKeySnapshot pressed;
+    Box front;
+    Box front_query;
+    Box mount_bounds;
+    Box mount_query;
+    Vec2 escape;
+    Vec2 escape_step;
+    Box adjusted_mount_bounds;
+    u8 horse_product_storage[sizeof(Product)];
+    u8 basket_product_storage[sizeof(Product)];
+    u8 ball_article_storage[sizeof(Article)];
+    GameSceneScriptRequest interaction;
+};
+
+static inline void RemovePickedUpAnimal(GameObject & world, u32 slot)
+{
+    AnimalActor * animal = static_cast<AnimalActor *>(world.GetEntity(slot));
+    if (animal)
+        animal->PauseMovement(60);
+    world.RemoveEntity(slot);
+}
+
+extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInputState * input)
+{
+    enum {
+        FirstEggSlot = 76,
+        LastEggSlot = FirstEggSlot + Coop::MAX_CAPACITY - 1,
+        NoOverlappingEntity = 100,
+        MountingFrames = 24,
+        InteractionDistance = 16,
+    };
+    PrimaryActionInputFrame frame;
+
+    u32 held = 0;
+    frame.pressed.value = held;
+    if (input != nullptr) {
+        held = input->held;
+        frame.pressed.value = input->pressed;
+    }
+    if (player->condition_action) {
+        player->action_state = 0;
+        return;
+    }
+    if (held & A_BUTTON) {
+        u8 const * pressed = frame.pressed.bytes;
+        if (pressed[0] & B_BUTTON) {
+            GetGameWorld(*player)->QueueScript(
+                frame.keyboard.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+            player->action_state = 0;
+            return;
+        }
+        if (pressed[1] & (L_BUTTON >> 8)) {
+            if (!IsHeldItemEmpty(&player->farmer->held_item))
+                player->CycleRucksackWhileHolding(true);
+            else
+                player->CycleRucksackWhileEmptyHanded(false);
+            return;
+        }
+        if (pressed[1] & (R_BUTTON >> 8))
+            player->action_state = 0;
+        return;
+    }
+
+    player->action_state = 0;
+    GameObject * world = GetGameWorld(*player);
+    new (&frame.position) Location(player->AEntity::GetLocation());
+    // Borrow the same return slot through the later tile query.
+    Location const * location;
+    THUMB_REGISTER_SCOPE(1, location = &frame.position);
+    u32 facing = player->facing;
+    new (&frame.front) Box(GetActorInteractionBounds(*player, facing));
+    frame.front_query = frame.front;
+    // Prepare the bounds argument before resolving the virtual call.
+    Box const * front_query;
+    THUMB_REGISTER_SCOPE(1, front_query = &frame.front_query);
+    u32 slot = world->FindNearestOverlappingEntitySlot(frame.position, *front_query);
+    i32 script_id = EventScript_None;
+    i32 handled = 0;
+    switch (slot) {
+    case ENTITY_FARM_HORSE:
+        if (player->save_image->farm.GetHorse()->GetGrowthStage() == Horse::STAGE_1) {
+            if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                u32 map_id = player->location_map;
+                MapTerrainView * terrain =
+                    new (frame.pickup_storage) MapTerrainView(world->GetMapTerrain(map_id));
+                i32 x = player->x_q16 >> 16;
+                i32 y = player->y_q16 >> 16;
+                Box * bounds = &frame.mount_bounds;
+                bounds->x1 = x - 7;
+                bounds->y1 = y - 9;
+                bounds->x2 = x + 7;
+                bounds->y2 = y + 5;
+                frame.mount_query = frame.mount_bounds;
+                if (static_cast<u8>(IsMapTerrainBoxBlocked(*terrain, frame.mount_query) ^ 1) == 0) {
+                    new (&frame.escape) Vec2(GetTerrainEscapeOffset(*terrain, frame.mount_query));
+                    frame.escape_step = frame.escape;
+                    Vec2 const * step = &frame.escape_step;
+                    x += step->x;
+                    y += step->y;
+                    Box * bounds = &frame.adjusted_mount_bounds;
+                    bounds->x1 = x - 7;
+                    bounds->y1 = y - 9;
+                    bounds->x2 = x + 7;
+                    bounds->y2 = y + 5;
+                    if (static_cast<u8>(IsMapTerrainBoxBlocked(*terrain, frame.adjusted_mount_bounds) ^ 1) == 0)
+                        break;
+                }
+
+                i32 horse_x = static_cast<u32>(x) << 16;
+                i32 horse_y = static_cast<u32>(y) << 16;
+                HorseActor * horse = static_cast<HorseActor *>(world->GetEntity(ENTITY_FARM_HORSE));
+                horse->BeginRiding();
+                horse->x_q16 = horse_x;
+                horse->y_q16 = horse_y;
+                horse->x_speed_q16 = 0;
+                horse->y_speed_q16 = 0;
+                switch (player->facing) {
+                case FACING_UP:
+                    if (horse->facing != FACING_RIGHT)
+                        horse->SetAnimFacing(FACING_RIGHT);
+                    break;
+                case FACING_DOWN:
+                    if (horse->facing != FACING_LEFT)
+                        horse->SetAnimFacing(FACING_LEFT);
+                    break;
+                case FACING_LEFT:
+                    if (horse->facing != FACING_UP)
+                        horse->SetAnimFacing(FACING_UP);
+                    break;
+                case FACING_RIGHT:
+                    if (horse->facing != FACING_DOWN)
+                        horse->SetAnimFacing(FACING_DOWN);
+                    break;
+                }
+                i32 player_x = player->x_q16;
+                player->mounting_velocity_x_q16 = (horse_x - player_x) / MountingFrames;
+                i32 player_y = player->y_q16;
+                player->mounting_velocity_y_q16 = (horse_y - player_y) / MountingFrames;
+                player->x_speed_q16 = player->mounting_velocity_x_q16;
+                player->y_speed_q16 = player->mounting_velocity_y_q16;
+                handled = 1;
+                player->action_state = 0x22;
+            } else {
+                Product value = player->GetHeldProduct();
+                Product * product = new (frame.horse_product_storage) Product(value);
+                if (!product->GetPrice())
+                    break;
+                GameObject * current_world = GetGameWorld(*player);
+                current_world->ShipProduct(*product);
+                player->action_state = 14;
+                handled = 1;
+                HorseActor * horse = static_cast<HorseActor *>(current_world->GetEntity(ENTITY_FARM_HORSE));
+                if (horse != nullptr) {
+                    horse->PauseMovement(60);
+                    StartActorSpriteEffect(*horse, 5, false);
+                }
+                FindActorSoundPlayer(current_world->GetSongPlayerPool())->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+            }
+        } else {
+            script_id = EventScript_0009_FarmEvent_Foal_Talk;
+        }
+        break;
+
+    case ENTITY_FARM_DOG:
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        RemovePickedUpAnimal(*GetGameWorld(*player), slot);
+        player->PickUpDog();
+        return;
+
+    case ENTITY_BASKET:
+        if (IsHeldItemEmpty(&player->farmer->held_item)) {
+            GetGameWorld(*player)->RemoveEntity(slot);
+            player->PickUpBasket();
+            return;
+        } else {
+            Product value = player->GetHeldProduct();
+            Product * product = new (frame.basket_product_storage) Product(value);
+            if (!product->GetPrice())
+                break;
+            ShippingBasketEntity * basket = static_cast<ShippingBasketEntity *>(
+                GetGameWorld(*player)->GetEntity(ENTITY_BASKET));
+            u32 size = basket->contents->GetSize();
+            u32 full = 0;
+            if (size == ARRAY_COUNT(basket->contents->product_ids))
+                full = 1;
+            if (!full) {
+                basket->AppendItem(*product);
+                player->action_state = 14;
+                handled = 1;
+                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+            } else {
+                script_id = EventScript_0973_SystemEvent_BasketFull;
+            }
+        }
+        break;
+
+    case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        RemovePickedUpAnimal(*GetGameWorld(*player), slot);
+        player->PickUpChicken(static_cast<u8>(slot - ENTITY_ANIMAL_CHICKEN_SLOT_1));
+        return;
+
+    case ENTITY_BARN_ANIMAL_SLOT_1:
+    case ENTITY_BARN_ANIMAL_SLOT_2:
+    case ENTITY_BARN_ANIMAL_SLOT_3:
+    case ENTITY_BARN_ANIMAL_SLOT_4:
+    case ENTITY_BARN_ANIMAL_SLOT_5:
+    case ENTITY_BARN_ANIMAL_SLOT_6:
+    case ENTITY_BARN_ANIMAL_SLOT_7:
+    case ENTITY_BARN_ANIMAL_SLOT_8:
+    case ENTITY_BARN_ANIMAL_SLOT_9:
+    case ENTITY_BARN_ANIMAL_SLOT_10:
+    case ENTITY_BARN_ANIMAL_SLOT_11:
+    case ENTITY_BARN_ANIMAL_SLOT_12:
+    case ENTITY_BARN_ANIMAL_SLOT_13:
+    case ENTITY_BARN_ANIMAL_SLOT_14:
+    case ENTITY_BARN_ANIMAL_SLOT_15:
+    case ENTITY_BARN_ANIMAL_SLOT_16:
+    {
+        u32 barn_slot = slot - ENTITY_BARN_ANIMAL_SLOT_1;
+        player->interacting_animal_index = barn_slot;
+        Cow * cow = player->save_image->farm.barn.GetCow(barn_slot);
+        script_id = EventScript_0013_FarmEvent_Sheep_InteractionStatus;
+        if (cow != nullptr)
+            script_id = EventScript_0008_FarmEvent_Cow_InteractionStatus;
+        break;
+    }
+
+    case FirstEggSlot:
+    case FirstEggSlot + 1:
+    case FirstEggSlot + 2:
+    case FirstEggSlot + 3:
+    case FirstEggSlot + 4:
+    case FirstEggSlot + 5:
+    case FirstEggSlot + 6:
+    case LastEggSlot:
+    {
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        u32 egg_slot = slot - FirstEggSlot;
+        Coop::Egg const * egg = player->save_image->farm.coop.GetEgg(egg_slot);
+        if (egg == nullptr)
+            break;
+        u32 quality = egg->quality;
+        MaryItemFoodId food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
+        switch (quality) {
+        case 0:
+            food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
+            break;
+        case 1:
+            food_id = ITEM_FOOD_GOOD_QUALITY_EGG;
+            break;
+        case 2:
+            food_id = ITEM_FOOD_HIGH_QUALITY_EGG;
+            break;
+        case 3:
+            food_id = ITEM_FOOD_GOLDEN_EGG;
+            break;
+        case 4:
+            food_id = ITEM_FOOD_P_EGG;
+            break;
+        case 5:
+            food_id = ITEM_FOOD_X_EGG;
+            break;
+        }
+        GetGameWorld(*player)->RemoveEntity(slot);
+        player->save_image->farm.coop.method_0800C9B8(egg_slot);
+        RucksackItem * item = reinterpret_cast<RucksackItem *>(frame.pickup_storage);
+        Food * food = reinterpret_cast<Food *>(frame.pickup_storage + sizeof(*item));
+        new (food) Food(food_id);
+        u32 id = food->id;
+        u8 const * stamina_bonus = &frame.pickup_storage[sizeof(*item) + offsetof(Food, stamina_bonus)];
+        u32 stamina = *stamina_bonus << 8;
+        stamina |= id;
+        u8 const * fatigue_bonus = &frame.pickup_storage[sizeof(*item) + offsetof(Food, fatigue_bonus)];
+        u32 packed_food = *fatigue_bonus << 16;
+        packed_food |= stamina;
+        ConstructPickupRucksackItem(item, packed_food);
+        player->PickUpRucksackItem(*item, false);
+        return;
+    }
+
+    case ENTITY_BALL:
+    {
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
+        if (ball->IsInFlight())
+            break;
+        GetGameWorld(*player)->RemoveEntity(slot);
+        RucksackItem * item = reinterpret_cast<RucksackItem *>(frame.pickup_storage);
+        Article * article = reinterpret_cast<Article *>(frame.ball_article_storage);
+        new (article) Article(ITEM_ARTICLE_BALL);
+        new (item) RucksackItem(*article);
+        player->PickUpRucksackItem(*item, false);
+        return;
+    }
+
+    case NoOverlappingEntity:
+        break;
+    default:
+    {
+        GameObject * current_world = GetGameWorld(*player);
+        AActorEntity * target = static_cast<AActorEntity *>(current_world->vfunc_12C(slot));
+        if (target != nullptr)
+            script_id = static_cast<u16>(target->vfunc_34());
+        break;
+    }
+    }
+
+    if (handled)
+        return;
+    if (!script_id) {
+        PrimaryActionLocation * target = reinterpret_cast<PrimaryActionLocation *>(frame.pickup_storage);
+        new (target) PrimaryActionLocation(*location);
+        // The decision tree keeps separate Thumb registers for the two axes.
+        register u32 direction asm("r0") = player->facing;
+        register u32 horizontal asm("r1") = direction;
+        asm("" : "+l"(horizontal) : "l"(direction));
+        if (direction == FACING_UP)
+            goto tile_up;
+        if (static_cast<i32>(direction) > FACING_UP)
+            goto tile_horizontal;
+        if (direction == FACING_DOWN)
+            goto tile_down;
+        goto tile_ready;
+tile_horizontal:
+        if (horizontal == FACING_LEFT)
+            goto tile_left;
+        if (horizontal == FACING_RIGHT)
+            goto tile_right;
+        goto tile_ready;
+tile_up:
+        target->y -= InteractionDistance;
+        goto tile_ready;
+tile_down:
+        target->y += InteractionDistance;
+        goto tile_ready;
+tile_left:
+        target->x -= InteractionDistance;
+        goto tile_ready;
+tile_right:
+        target->x += InteractionDistance;
+tile_ready:
+        u32 map_id = player->location_map;
+        GameObject * current_world = GetGameWorld(*player);
+        MapTerrainView * terrain =
+            new (frame.terrain_storage) MapTerrainView(current_world->GetMapTerrain(map_id));
+        // Location packs a 10-bit map followed by signed 16-bit X and Y coordinates.
+        enum { MapBits = 10, CoordinateBits = 16, TileShift = 3 };
+        u32 packed_x = *reinterpret_cast<u32 const *>(frame.pickup_storage);
+        i32 x = static_cast<i32>(packed_x << (32 - MapBits - CoordinateBits)) >> (16 + TileShift);
+        // Keep the byte and halfword portions of Y in separate low registers.
+        register PrimaryActionInputFrame const * source asm("r1") = &frame;
+        asm("" : "+l"(source));
+        register u32 low_y asm("r2") = source->pickup_storage[3] >> 2;
+        register u32 high_y asm("r0") = *reinterpret_cast<u16 const *>(source->pickup_storage + 4)
+            & ((1u << MapBits) - 1);
+        asm("" : "+l"(low_y), "+l"(high_y));
+        u32 packed_y = (high_y << 6) | low_y;
+        i32 y = static_cast<i32>(packed_y << (32 - CoordinateBits)) >> (16 + TileShift);
+        FieldRenderTileAttributes const * tile = FindMountedInteractionTile(*terrain, x, y);
+        if (tile != nullptr)
+            script_id = tile->fields.interaction_script_id;
+    }
+    if (script_id) {
+        GetGameWorld(*player)->QueueScript(frame.interaction.Assign(script_id, 0), 0);
+        player->action_state = 0;
+        return;
+    }
+
+    if (!IsHeldItemEmpty(&player->farmer->held_item)) {
+        switch (CheckHeldItemPlacement(player)) {
+        case HELD_ITEM_PLACEMENT_THROW:
+            player->action_state = 11;
+            player->held_graphic.SetPosition(0, 0, 21 * 0x10000);
+            switch (player->facing) {
+            case FACING_LEFT:
+                player->held_graphic.SetVelocity(-0x1AAAA, 0, 0);
+                break;
+            case FACING_RIGHT:
+                player->held_graphic.SetVelocity(0x1AAAA, 0, 0);
+                break;
+            case FACING_UP:
+                player->held_graphic.SetVelocity(0, -0x1AAAA, 0);
+                break;
+            case FACING_DOWN:
+                player->held_graphic.SetVelocity(0, 0x1AAAA, 0);
+                break;
+            }
+            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        case HELD_ITEM_PLACEMENT_SET_DOWN:
+            player->action_state = 13;
+            switch (player->facing) {
+            case FACING_LEFT:
+                player->held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_RIGHT:
+                player->held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_UP:
+                player->held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+                break;
+            case FACING_DOWN:
+                player->held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+                break;
+            }
+            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        case HELD_ITEM_PLACEMENT_KEEP_HELD:
+            break;
+        case HELD_ITEM_PLACEMENT_THROW_DOG_BALL:
+        {
+            player->action_state = 12;
+            player->HideHeldGraphic();
+            ::ClearHeldItem(&player->farmer->held_item);
+            Location * saved = &player->save_image->ball_location;
+            Location * position = new (frame.pickup_storage) Location(player->AEntity::GetLocation());
+            *saved = *position;
+            GetGameWorld(*player)->vfunc_38(ENTITY_BALL);
+            DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
+            if (ball == nullptr)
+                return;
+            ball->Throw(player->facing);
+            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        }
+        }
+    } else {
+        i32 x = player->x_q16 >> 16;
+        i32 y = player->y_q16 >> 16;
+        switch (player->facing) {
+        case FACING_UP:
+            y -= InteractionDistance;
+            break;
+        case FACING_DOWN:
+            y += InteractionDistance;
+            break;
+        case FACING_LEFT:
+            x -= InteractionDistance;
+            break;
+        case FACING_RIGHT:
+            x += InteractionDistance;
+            break;
+        }
+        PrimaryActionFieldPickup * pickup = new (frame.pickup_storage) PrimaryActionFieldPickup;
+        GameObject * current_world = GetGameWorld(*player);
+        current_world->vfunc_E0(*({
+            // Read the map before taking the destination address and reuse it for the packed writes.
+            u32 map_id;
+            THUMB_REGISTER_SCOPE(1, map_id = player->location_map);
+            Location * position;
+            THUMB_REGISTER_SCOPE(1, position = &pickup->location);
+            new (position) Location(map_id, x, y);
+        }), pickup->item);
+        if (!pickup->item.IsEmpty())
+            player->PickUpRucksackItem(pickup->item, false);
+    }
+}
 
 static inline u8 PendingPlayerCondition(PlayerActor const & player)
 {
