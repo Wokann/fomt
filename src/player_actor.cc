@@ -3370,474 +3370,152 @@ void PlayerActor::InitializeToolCharge()
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "    thumb_func_start UpdatePlayerMovementAndCollision\n"
-    "UpdatePlayerMovementAndCollision:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x80\n"
-    "    adds r7, r0, #0\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xb3\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802CBB6\n"
-    "    subs r0, #1\n"
-    "    strb r0, [r1]\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802CBA8\n"
-    "    movs r4, #0x2b\n"
-    ".Ljp_0802CB84:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_0802CBA0\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x40]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".Ljp_0802CBA0:\n"
-    "    adds r4, #1\n"
-    "    cmp r4, #0x45\n"
-    "    bls .Ljp_0802CB84\n"
-    "    b .Ljp_0802CBC4\n"
-    ".Ljp_0802CBA8:\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xb4\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0x59\n"
-    "    bhi .Ljp_0802CBC4\n"
-    "    adds r0, #1\n"
-    "    b .Ljp_0802CBC2\n"
-    ".Ljp_0802CBB6:\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xb4\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802CBC4\n"
-    "    subs r0, #1\n"
-    ".Ljp_0802CBC2:\n"
-    "    strb r0, [r1]\n"
-    ".Ljp_0802CBC4:\n"
-    "    ldr r0, [r7]\n"
-    "    str r0, [sp, #0x54]\n"
-    "    ldrh r1, [r7, #4]\n"
-    "    str r1, [sp, #0x58]\n"
-    "    ldr r0, [r7, #0x18]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802CBDA\n"
-    "    ldr r1, [r7, #0x1c]\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_0802CBDA\n"
-    "    b .Ljp_0802CD7E\n"
-    ".Ljp_0802CBDA:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0x2c\n"
-    "    bne .Ljp_0802CBE6\n"
-    "    b .Ljp_0802CD7E\n"
-    ".Ljp_0802CBE6:\n"
-    "    cmp r0, #0x35\n"
-    "    bne .Ljp_0802CBEC\n"
-    "    b .Ljp_0802CD7E\n"
-    ".Ljp_0802CBEC:\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r0, sp, #0xc\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    ldr r1, [sp, #0x10]\n"
-    "    str r0, [sp, #0x14]\n"
-    "    str r1, [sp, #0x18]\n"
-    "    add r2, sp, #0x14\n"
-    "    mov sb, r2\n"
-    "    ldr r0, [r7, #0x14]\n"
-    "    ldr r1, [r0, #0x40]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r0, r0, #0x18\n"
-    "    str r0, [sp, #0x5c]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x20\n"
-    "    ldrb r0, [r0]\n"
-    "    str r0, [sp, #0x60]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xb4\n"
-    "    ldrb r0, [r0]\n"
-    "    str r0, [sp, #0x64]\n"
-    "    movs r4, #0x1a\n"
-    "    ldrsh r3, [r7, r4]\n"
-    "    movs r5, #0x1e\n"
-    "    ldrsh r4, [r7, r5]\n"
-    "    mov r6, sb\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r6, r1]\n"
-    "    movs r5, #2\n"
-    "    ldrsh r2, [r6, r5]\n"
-    "    movs r1, #4\n"
-    "    ldrsh r5, [r6, r1]\n"
-    "    movs r1, #6\n"
-    "    ldrsh r6, [r6, r1]\n"
-    "    mov r8, r6\n"
-    "    add r1, sp, #0x1c\n"
-    "    adds r0, r3, r0\n"
-    "    strh r0, [r1]\n"
-    "    adds r2, r4, r2\n"
-    "    strh r2, [r1, #2]\n"
-    "    adds r3, r3, r5\n"
-    "    strh r3, [r1, #4]\n"
-    "    add r4, r8\n"
-    "    strh r4, [r1, #6]\n"
-    "    ldr r0, [sp, #0x1c]\n"
-    "    ldr r1, [sp, #0x20]\n"
-    "    str r0, [sp, #0x24]\n"
-    "    str r1, [sp, #0x28]\n"
-    "    add r2, sp, #0x24\n"
-    "    mov sl, r2\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3e\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #2\n"
-    "    beq .Ljp_0802CC7C\n"
-    "    movs r3, #0x3c\n"
-    "    str r3, [sp, #0x68]\n"
-    "    ldr r4, .Ljp_0802CC78 @ =gPlayerCollisionEntitySlots\n"
-    "    str r4, [sp, #0x6c]\n"
-    "    b .Ljp_0802CC84\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802CC78: .word gPlayerCollisionEntitySlots\n"
-    ".Ljp_0802CC7C:\n"
-    "    movs r5, #0x15\n"
-    "    str r5, [sp, #0x68]\n"
-    "    ldr r6, .Ljp_0802CDA4 @ =gRunningPlayerCollisionEntitySlots\n"
-    "    str r6, [sp, #0x6c]\n"
-    ".Ljp_0802CC84:\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0x70]\n"
-    "    ldr r1, [sp, #0x68]\n"
-    "    cmp r0, r1\n"
-    "    bhs .Ljp_0802CD7E\n"
-    "    add r2, sp, #0x34\n"
-    "    mov r8, r2\n"
-    ".Ljp_0802CC92:\n"
-    "    ldr r3, [sp, #0x70]\n"
-    "    lsls r0, r3, #2\n"
-    "    ldr r4, [sp, #0x6c]\n"
-    "    adds r0, r0, r4\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [sp, #0x74]\n"
-    "    ldr r5, [sp, #0x54]\n"
-    "    ldr r0, [r5]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r5, #0\n"
-    "    ldr r1, [sp, #0x74]\n"
-    "    bl _call_via_r2\n"
-    "    adds r3, r0, #0\n"
-    "    str r3, [sp, #0x78]\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_0802CD72\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    ldr r6, [sp, #0x58]\n"
-    "    cmp r0, r6\n"
-    "    bne .Ljp_0802CD72\n"
-    "    ldr r1, [r3, #0x14]\n"
-    "    add r0, sp, #0x2c\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r3, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #0x2c]\n"
-    "    ldr r1, [sp, #0x30]\n"
-    "    str r0, [sp, #0x34]\n"
-    "    str r1, [sp, #0x38]\n"
-    "    mov r0, r8\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r0, r1]\n"
-    "    mov ip, r0\n"
-    "    mov r2, sb\n"
-    "    movs r3, #4\n"
-    "    ldrsh r1, [r2, r3]\n"
-    "    subs r1, r0, r1\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r2, r4]\n"
-    "    mov r5, r8\n"
-    "    movs r6, #4\n"
-    "    ldrsh r4, [r5, r6]\n"
-    "    subs r0, r0, r4\n"
-    "    ands r1, r0\n"
-    "    movs r2, #2\n"
-    "    ldrsh r0, [r5, r2]\n"
-    "    str r0, [sp, #0x7c]\n"
-    "    mov r3, sb\n"
-    "    movs r5, #6\n"
-    "    ldrsh r0, [r3, r5]\n"
-    "    ldr r6, [sp, #0x7c]\n"
-    "    subs r0, r6, r0\n"
-    "    ands r1, r0\n"
-    "    movs r2, #2\n"
-    "    ldrsh r0, [r3, r2]\n"
-    "    mov r5, r8\n"
-    "    movs r6, #6\n"
-    "    ldrsh r3, [r5, r6]\n"
-    "    subs r0, r0, r3\n"
-    "    ands r1, r0\n"
-    "    lsrs r2, r1, #0x1f\n"
-    "    cmp r2, #0\n"
-    "    bne .Ljp_0802CD72\n"
-    "    mov r0, sl\n"
-    "    movs r5, #4\n"
-    "    ldrsh r1, [r0, r5]\n"
-    "    mov r6, ip\n"
-    "    subs r1, r6, r1\n"
-    "    movs r5, #0\n"
-    "    ldrsh r0, [r0, r5]\n"
-    "    subs r0, r0, r4\n"
-    "    ands r1, r0\n"
-    "    mov r6, sl\n"
-    "    movs r4, #6\n"
-    "    ldrsh r0, [r6, r4]\n"
-    "    ldr r5, [sp, #0x7c]\n"
-    "    subs r0, r5, r0\n"
-    "    ands r1, r0\n"
-    "    movs r4, #2\n"
-    "    ldrsh r0, [r6, r4]\n"
-    "    subs r0, r0, r3\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0\n"
-    "    bge .Ljp_0802CD72\n"
-    "    str r2, [r7, #0x18]\n"
-    "    str r2, [r7, #0x1c]\n"
-    "    ldr r5, [sp, #0x5c]\n"
-    "    cmp r5, #0\n"
-    "    beq .Ljp_0802CD72\n"
-    "    movs r1, #0\n"
-    "    ldr r0, [sp, #0x74]\n"
-    "    subs r0, #0x2b\n"
-    "    cmp r0, #0x1a\n"
-    "    bhi .Ljp_0802CD54\n"
-    "    movs r1, #1\n"
-    ".Ljp_0802CD54:\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_0802CD72\n"
-    "    ldr r6, [sp, #0x78]\n"
-    "    ldr r0, [r6, #0x14]\n"
-    "    adds r0, #0x84\n"
-    "    ldr r3, [r0]\n"
-    "    adds r0, r6, #0\n"
-    "    ldr r1, [sp, #0x60]\n"
-    "    ldr r2, [sp, #0x64]\n"
-    "    bl _call_via_r3\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xb3\n"
-    "    movs r0, #8\n"
-    "    strb r0, [r1]\n"
-    ".Ljp_0802CD72:\n"
-    "    ldr r0, [sp, #0x70]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp, #0x70]\n"
-    "    ldr r1, [sp, #0x68]\n"
-    "    cmp r0, r1\n"
-    "    blo .Ljp_0802CC92\n"
-    ".Ljp_0802CD7E:\n"
-    "    ldr r0, [r7, #0x18]\n"
-    "    ldr r1, [r7, #0x1c]\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_0802CD8C\n"
-    "    cmp r1, #0\n"
-    "    bne .Ljp_0802CD8C\n"
-    "    b .Ljp_0802CEDC\n"
-    ".Ljp_0802CD8C:\n"
-    "    ldr r5, [r7, #8]\n"
-    "    ldr r6, [r7, #0xc]\n"
-    "    adds r0, r0, r5\n"
-    "    mov r8, r0\n"
-    "    adds r1, r1, r6\n"
-    "    mov sb, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .Ljp_0802CDA8\n"
-    "    movs r2, #0\n"
-    "    mov r8, r2\n"
-    "    b .Ljp_0802CDBE\n"
-    "    .align 2, 0\n"
-    ".Ljp_0802CDA4: .word gRunningPlayerCollisionEntitySlots\n"
-    ".Ljp_0802CDA8:\n"
-    "    ldr r3, [sp, #0x54]\n"
-    "    ldr r0, [r3]\n"
-    "    ldr r2, [r0, #0x2c]\n"
-    "    adds r0, r3, #0\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    bl _call_via_r2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    cmp r8, r0\n"
-    "    ble .Ljp_0802CDBE\n"
-    "    mov r8, r0\n"
-    ".Ljp_0802CDBE:\n"
-    "    mov r4, sb\n"
-    "    cmp r4, #0\n"
-    "    bge .Ljp_0802CDC8\n"
-    "    movs r0, #0\n"
-    "    b .Ljp_0802CDDC\n"
-    ".Ljp_0802CDC8:\n"
-    "    ldr r1, [sp, #0x54]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r2, [r0, #0x30]\n"
-    "    adds r0, r1, #0\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    bl _call_via_r2\n"
-    "    lsls r0, r0, #0x10\n"
-    "    cmp sb, r0\n"
-    "    ble .Ljp_0802CDDE\n"
-    ".Ljp_0802CDDC:\n"
-    "    mov sb, r0\n"
-    ".Ljp_0802CDDE:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    ldrb r0, [r0]\n"
-    "    subs r0, #0x2c\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r0, r0, #0x18\n"
-    "    cmp r0, #1\n"
-    "    bls .Ljp_0802CE6E\n"
-    "    ldr r4, [sp, #0x54]\n"
-    "    ldr r1, [r4]\n"
-    "    mov r0, sp\n"
-    "    ldr r3, [r1, #0x34]\n"
-    "    adds r1, r4, #0\n"
-    "    ldr r2, [sp, #0x58]\n"
-    "    bl _call_via_r3\n"
-    "    ldr r1, [r7, #0x14]\n"
-    "    add r0, sp, #0x3c\n"
-    "    ldr r2, [r1, #0xc]\n"
-    "    adds r1, r7, #0\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    ldr r1, [sp, #0x40]\n"
-    "    str r0, [sp, #0x44]\n"
-    "    str r1, [sp, #0x48]\n"
-    "    add r4, sp, #0x44\n"
-    "    mov r0, sp\n"
-    "    adds r1, r4, #0\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802CE2C\n"
-    "    mov r5, r8\n"
-    "    str r5, [r7, #8]\n"
-    "    mov r6, sb\n"
-    "    str r6, [r7, #0xc]\n"
-    "    b .Ljp_0802CEB6\n"
-    ".Ljp_0802CE2C:\n"
-    "    mov r0, r8\n"
-    "    asrs r1, r0, #0x10\n"
-    "    asrs r0, r5, #0x10\n"
-    "    subs r5, r1, r0\n"
-    "    mov r2, sb\n"
-    "    asrs r1, r2, #0x10\n"
-    "    asrs r0, r6, #0x10\n"
-    "    subs r6, r1, r0\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r4, r3]\n"
-    "    movs r1, #2\n"
-    "    ldrsh r2, [r4, r1]\n"
-    "    movs r1, #4\n"
-    "    ldrsh r3, [r4, r1]\n"
-    "    movs r1, #6\n"
-    "    ldrsh r4, [r4, r1]\n"
-    "    add r1, sp, #0x4c\n"
-    "    adds r0, r5, r0\n"
-    "    strh r0, [r1]\n"
-    "    adds r2, r6, r2\n"
-    "    strh r2, [r1, #2]\n"
-    "    adds r3, r5, r3\n"
-    "    strh r3, [r1, #4]\n"
-    "    adds r4, r6, r4\n"
-    "    strh r4, [r1, #6]\n"
-    "    mov r0, sp\n"
-    "    bl IsMapTerrainBoxBlocked\n"
-    "    movs r1, #1\n"
-    "    eors r0, r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802CE78\n"
-    ".Ljp_0802CE6E:\n"
-    "    mov r2, r8\n"
-    "    str r2, [r7, #8]\n"
-    "    mov r3, sb\n"
-    "    str r3, [r7, #0xc]\n"
-    "    b .Ljp_0802CEB6\n"
-    ".Ljp_0802CE78:\n"
-    "    cmp r5, #0\n"
-    "    ble .Ljp_0802CE88\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #3\n"
-    "    adds r2, r5, #0\n"
-    "    bl ResolvePlayerTerrainMovement\n"
-    "    b .Ljp_0802CEB6\n"
-    ".Ljp_0802CE88:\n"
-    "    cmp r5, #0\n"
-    "    bge .Ljp_0802CE98\n"
-    "    rsbs r2, r5, #0\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #2\n"
-    "    bl ResolvePlayerTerrainMovement\n"
-    "    b .Ljp_0802CEB6\n"
-    ".Ljp_0802CE98:\n"
-    "    cmp r6, #0\n"
-    "    ble .Ljp_0802CEA8\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0\n"
-    "    adds r2, r6, #0\n"
-    "    bl ResolvePlayerTerrainMovement\n"
-    "    b .Ljp_0802CEB6\n"
-    ".Ljp_0802CEA8:\n"
-    "    cmp r6, #0\n"
-    "    bge .Ljp_0802CEB6\n"
-    "    rsbs r2, r6, #0\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    bl ResolvePlayerTerrainMovement\n"
-    ".Ljp_0802CEB6:\n"
-    "    ldr r0, [r7, #0x14]\n"
-    "    ldr r1, [r0, #0x40]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_0802CEDC\n"
-    "    ldr r4, [sp, #0x54]\n"
-    "    ldr r0, [r4]\n"
-    "    ldr r2, [r0, #0x40]\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #0x2c\n"
-    "    bl _call_via_r2\n"
-    "    ldr r1, [r7, #8]\n"
-    "    str r1, [r0, #8]\n"
-    "    ldr r1, [r7, #0xc]\n"
-    "    str r1, [r0, #0xc]\n"
-    ".Ljp_0802CEDC:\n"
-    "    add sp, #0x80\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
-);
+// Keep the unsigned slot-range check inlined into the collision loop.
+static inline u8 IsPushableAnimalSlot(u32 slot)
+{
+    return slot - ENTITY_FARM_DOG <= ENTITY_BARN_ANIMAL_SLOT_16 - ENTITY_FARM_DOG;
+}
+
+extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
+{
+    enum { MaxPushFrames = 90, PushTimeout = 8 };
+    u8 terrain_storage[sizeof(MapTerrainView)] ALIGN(4);
+    GameObject * world;
+    u32 map_id, can_push, facing, push_duration, slot_count;
+    u32 const * collision_slots;
+    u32 index, slot;
+    // Keep the entity result and bounds in the collision loop's original stack slots.
+    AEntity * nearby[1];
+    Box current_bounds, moved_bounds, entity_bounds, terrain_bounds;
+    i32 y_speed;
+
+    if (player->animal_push_timeout) {
+        if (--player->animal_push_timeout == 0) {
+            for (u32 animal_slot = ENTITY_FARM_DOG; animal_slot <= ENTITY_BARN_ANIMAL_SLOT_16; animal_slot++) {
+                AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(animal_slot));
+                if (animal)
+                    animal->vfunc_40();
+            }
+        } else if (player->animal_push_duration < MaxPushFrames) {
+            player->animal_push_duration++;
+        }
+    } else if (player->animal_push_duration) {
+        player->animal_push_duration--;
+    }
+
+    world = GetGameWorld(*player);
+    map_id = player->location_map;
+    if ((player->x_speed_q16 || (y_speed = player->y_speed_q16)) &&
+        player->action_state != 0x2C && player->action_state != 0x35) {
+        current_bounds = player->GetBox();
+        Box * bounds = &current_bounds;
+        can_push = static_cast<u8>(player->IsRidingHorse() ^ 1);
+        facing = player->facing;
+        push_duration = player->animal_push_duration;
+        moved_bounds = bounds->Moved(static_cast<i32>(player->x_speed_q16) >> 16,
+            static_cast<i32>(player->y_speed_q16) >> 16);
+        Box * next_bounds = &moved_bounds;
+
+        if (player->movement_mode != 2) {
+            slot_count = ARRAY_COUNT(gPlayerCollisionEntitySlots);
+            collision_slots = gPlayerCollisionEntitySlots;
+        } else {
+            slot_count = ARRAY_COUNT(gRunningPlayerCollisionEntitySlots);
+            collision_slots = gRunningPlayerCollisionEntitySlots;
+        }
+        for (index = 0; index < slot_count; index++) {
+            slot = collision_slots[index];
+            nearby[0] = world->GetEntity(slot);
+            if (nearby[0] && nearby[0]->location_map == map_id) {
+                entity_bounds = nearby[0]->GetBox();
+                Box * obstacle = &entity_bounds;
+                u32 already_overlaps = BoxesOverlap(*obstacle, *bounds);
+                if (!already_overlaps && BoxesOverlap(*obstacle, *next_bounds)) {
+                    player->x_speed_q16 = 0;
+                    player->y_speed_q16 = 0;
+                    if (can_push && IsPushableAnimalSlot(slot)) {
+                        static_cast<AnimalActor *>(nearby[0])->RespondToPush(facing, push_duration);
+                        player->animal_push_timeout = PushTimeout;
+                    }
+                }
+            }
+        }
+    }
+
+    i32 x_speed = player->x_speed_q16;
+    y_speed = player->y_speed_q16;
+    if (x_speed == 0 && y_speed == 0)
+        return;
+
+    i32 old_x = player->x_q16;
+    i32 old_y = player->y_q16;
+    i32 x = x_speed + old_x;
+    i32 y = y_speed + old_y;
+    if (x < 0) {
+        x = 0;
+    } else {
+        i32 limit = world->GetMapPixelWidth(map_id) << 16;
+        if (x > limit)
+            x = limit;
+    }
+    if (y < 0) {
+        y = 0;
+    } else {
+        i32 limit = world->GetMapPixelHeight(map_id) << 16;
+        if (y > limit)
+            y = limit;
+    }
+
+    if (static_cast<u8>(player->action_state - 0x2C) <= 1) {
+        player->x_q16 = x;
+        player->y_q16 = y;
+    } else {
+        MapTerrainView * terrain = new (terrain_storage) MapTerrainView(world->GetMapTerrain(map_id));
+        terrain_bounds = player->GetBox();
+        if (IsMapTerrainBoxBlocked(*terrain, terrain_bounds)) {
+            player->x_q16 = x;
+            player->y_q16 = y;
+        } else {
+            // Preserve the evaluation order of the translated terrain bounds.
+            Box next;
+            i32 dx, dy;
+            dx = (x >> 16) - (old_x >> 16);
+            dy = (y >> 16) - (old_y >> 16);
+            {
+                i32 x1 = terrain_bounds.x1;
+                i32 y1 = terrain_bounds.y1;
+                i32 x2 = terrain_bounds.x2;
+                i32 y2 = terrain_bounds.y2;
+                Box * destination = &next;
+                destination->x1 = dx + x1;
+                destination->y1 = dy + y1;
+                destination->x2 = dx + x2;
+                destination->y2 = dy + y2;
+            }
+            {
+                bool can_move = !IsMapTerrainBoxBlocked(*terrain, next);
+                if (can_move) {
+                    player->x_q16 = x;
+                    player->y_q16 = y;
+                } else if (dx > 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_RIGHT, dx);
+                } else if (dx < 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_LEFT, -dx);
+                } else if (dy > 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_DOWN, dy);
+                } else if (dy < 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_UP, -dy);
+                }
+            }
+        }
+    }
+
+    if (static_cast<u8>(player->IsRidingHorse())) {
+        AEntity * horse = world->GetEntity(ENTITY_FARM_HORSE);
+        horse->x_q16 = player->x_q16;
+        horse->y_q16 = player->y_q16;
+    }
+}
 
 u32 PlayerActor::SelectActionAnimation()
 {
