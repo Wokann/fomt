@@ -8272,23 +8272,51 @@ asm_unified(
     "\n"
 );
 
-#if defined(REGION_US) || defined(REGION_EU)
 extern "C" void CopyWateringScorePrefix(void *, void const *, u32) asm("memcpy");
 
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
-    char digits[4];
-    char prefix_copy[8];
-    char lead_copy[16];
-    char suffix_copy[12];
+#if defined(REGION_JP)
+    enum {
+        DigitCapacity = 8,
+        PrefixBytes = 10, PrefixCapacity = 12,
+        SuffixBytes = 18, SuffixCapacity = 20,
+    };
+#elif defined(REGION_US) || defined(REGION_EU)
+    enum {
+        DigitCapacity = 4,
+        PrefixBytes = 6, PrefixCapacity = 8,
+        LeadBytes = 15, LeadCapacity = 16,
+        SuffixBytes = 10, SuffixCapacity = 12,
+    };
+#elif defined(REGION_DE)
+    enum {
+        DigitCapacity = 4,
+        PrefixBytes = 8, PrefixCapacity = 8,
+        SuffixBytes = 16, SuffixCapacity = 16,
+    };
+#endif
+
+    char digits[DigitCapacity];
+    char prefix_copy[PrefixCapacity];
+#if defined(REGION_US) || defined(REGION_EU)
+    char lead_copy[LeadCapacity];
+#endif
+    char suffix_copy[SuffixCapacity];
     char message[36] ALIGN(4);
     u16 display_flags;
 
+#if defined(REGION_JP)
+    FormatFullWidthDecimal(core->target_score, digits, 0);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     FormatSignedDecimal(core->target_score, digits, 0);
+#endif
+
+#if defined(REGION_US) || defined(REGION_EU)
     // The original copies the six-byte command prefix through the library.
-    CopyWateringScorePrefix(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, 6);
-    memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, 15);
-    memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, 10);
+    CopyWateringScorePrefix(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, PrefixBytes);
+    memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, LeadBytes);
+    memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, SuffixBytes);
 
     char const * score_prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
     char * building_message = message;
@@ -8302,10 +8330,59 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
     strcat(building_message, digits);
     strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+#elif defined(REGION_JP) || defined(REGION_DE)
+    // The score follows the translated prefix directly in JP and DE.
+    {
+        // Form the stack-buffer arguments before loading the text symbols.
+        register char * prefix_buffer asm("r0") = prefix_copy;
+        asm("" : "+l"(prefix_buffer));
+        register char const * prefix asm("r4") = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
+        asm("" : : "l"(prefix));
+        CopyWateringScorePrefix(prefix_buffer, prefix, PrefixBytes);
+        register char * suffix_buffer asm("r0") = suffix_copy;
+        asm("" : "+l"(suffix_buffer));
+        char const * suffix = gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix;
+        asm("" : : "l"(suffix));
+        CopyWateringScorePrefix(suffix_buffer, suffix, SuffixBytes);
+        // Both original copies use word pairs and a trailing halfword in JP.
+        char * destination = message;
+        asm(
+            "add r1, %0, #0\n"
+            "add r0, %1, #0\n"
+            "ldmia r0!, {r2, r3}\n"
+            "stmia r1!, {r2, r3}\n"
+#if defined(REGION_JP)
+            "ldrh r0, [r0]\n"
+            "strh r0, [r1]\n"
+#endif
+            "add r0, %0, #0\n"
+            "ldmia %1!, {r1, r2}\n"
+            "stmia r0!, {r1, r2}\n"
+#if defined(REGION_JP)
+            "ldrh r1, [%1]\n"
+            "strh r1, [r0]\n"
+#endif
+            : "+l"(destination), "+l"(prefix)
+            :
+            : "r0", "r1", "r2", "r3", "cc", "memory");
+        strcat(destination, digits);
+        strcat(destination, suffix);
+    }
+#endif
 
+#if defined(REGION_US) || defined(REGION_EU)
     i32 elapsed_frames = 0;
+#elif defined(REGION_JP) || defined(REGION_DE)
+    // Keep the frame counter zero separate from the cell reset value.
+    register i32 first_tick asm("r3") = 0;
+    asm("" : "+l"(first_tick));
+    i32 elapsed_frames = first_tick;
+#endif
     u16 * flags = &display_flags;
     i32 clear = 0;
+#if defined(REGION_JP) || defined(REGION_DE)
+    asm("" : "+l"(clear));
+#endif
     WateringMinigameCellAnimationState * cell = core->cell_animations;
     for (i32 index = ARRAY_COUNT(core->cell_animations) - 1; index >= 0; --index)
     {
@@ -8316,7 +8393,18 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     i32 pending_score = 1;
     {
         u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
-        u16 const value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        enum {
+            DisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
+                         | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
+        };
+#if defined(REGION_US) || defined(REGION_EU)
+        u16 const value = DisplayFlags;
+#elif defined(REGION_JP) || defined(REGION_DE)
+        // Preserve the Thumb immediate expansion used with the two halfword writes.
+        register u16 value asm("r1");
+        asm("mov r3, %1\n\tlsl r3, r3, #5\n\tadd %0, r3, #0"
+            : "=l"(value) : "I"(DisplayFlags >> 5) : "r3", "cc");
+#endif
         *flags = value;
         *shadow = value;
     }
@@ -8332,6 +8420,8 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         window->Update(&hardware->input, sprites, display, commands, interrupts, music);
     }
+
+#if defined(REGION_US) || defined(REGION_EU)
     DrawWateringMinigameFrame(core);
 
     if (core->phase == 1) do
@@ -8378,594 +8468,94 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         }
         DrawWateringMinigameFrame(core);
     } while (core->phase == 1);
-}
 #elif defined(REGION_JP) || defined(REGION_DE)
-asm_unified(
-    "thumb_func_start ShowWateringMinigameTargetScore\n"
-    "ShowWateringMinigameTargetScore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-#if defined(REGION_DE)
-    "sub sp, #0x58\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "sub sp, #0x64\n"
+    i32 phase;
+    // The first frame and subsequent frames share the draw and phase check.
+    goto draw_frame;
+    do
+    {
+        {
+            UpdateHardwareFrame(core);
+            i32 previous_state;
+            GameSceneTalkWindowOwner * owner;
+            {
+                // Keep the owner slot address in the original register across both window calls.
+                register u32 owner_offset asm("r0") = offsetof(HarvestSpriteWateringCore, ui_state);
+                register GameSceneTalkWindowOwner * window_owner asm("r4");
+                asm("add %0, %1, %2" : "=l"(window_owner) : "l"(core), "l"(owner_offset));
+                owner = window_owner;
+                previous_state = owner->Get()->GetState();
+            }
+            {
+                UiStateOwner * window = owner->Get();
+                HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+                HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+                HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+                HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+                HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+                HardwareMusicPlayerSlot * music = &core->music_player_1;
+                u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+                switch (next_state)
+                {
+                case 0:
+                {
+                    register i32 score_pending asm("r3") = pending_score;
+                    asm("" : "+l"(score_pending));
+                    if (score_pending == 0)
+                        core->phase = 2;
+                    else
+                        OpenUiWindow(core->ui_state.Get());
+                    break;
+                }
+                case 3:
+                    if (previous_state == 1)
+                    {
+                        // Retain the same owner slot across both calls using the native scratch register.
+                        register u32 owner_offset asm("r3") = offsetof(HarvestSpriteWateringCore, ui_state);
+                        register GameSceneTalkWindowOwner * window_owner asm("r4");
+                        asm("add %0, %1, %2" : "=l"(window_owner) : "l"(core), "l"(owner_offset));
+                        SetUiWindowText(window_owner->Get(), message);
+                        window_owner->Get()->DisableResume();
+                        pending_score = 0;
+                    }
+                    // Fall through to the window timeout.
+                case 1:
+                case 2:
+                case 4:
+                case 5:
+                case 6:
+                {
+                    // Retain the native load, increment and save of the frame count.
+                    register i32 current_frame asm("r1");
+                    asm("ldr %0, %1\n\tadd %0, #1\n\tstr %0, %1"
+                        : "=&l"(current_frame), "+m"(elapsed_frames) : : "cc");
+                    if (current_frame > 120)
+                    {
+                        // Use the timeout scratch register for the owner slot.
+                        register u32 owner_offset asm("r2") = offsetof(HarvestSpriteWateringCore, ui_state);
+                        register GameSceneTalkWindowOwner * window_owner asm("r4");
+                        asm("add %0, %1, %2" : "=l"(window_owner) : "l"(core), "l"(owner_offset));
+                        window_owner->Get()->EnableResume();
+                        CloseUiWindow(window_owner->Get());
+                    }
+                    break;
+                }
+                }
+            }
+        }
+draw_frame:
+        DrawWateringMinigameFrame(core);
+        {
+            // Preserve the scratch register used for the phase field load.
+            register u32 phase_offset asm("r3") = offsetof(HarvestSpriteWateringCore, phase);
+            register i32 current_phase asm("r0");
+            asm("add %0, %1, %2\n\tldr %0, [%0]"
+                : "=l"(current_phase) : "l"(core), "l"(phase_offset) : "memory", "cc");
+            phase = current_phase;
+        }
+    } while (phase == 1);
 #endif
-    "adds r7, r0, #0\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lwatering_12_00d8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r1, .Lwatering_12_00d0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r1, .Lwatering_12_00e4\n"
-#endif
-#endif
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "add r1, sp, #0xc\n"
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
-    "add r0, sp, #0x14\n"
-    "ldr r4, .Lwatering_12_00dc\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0xa\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x20\n"
-    "ldr r6, .Lwatering_12_00e0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x12\n"
-    "bl memcpy\n"
-    "add r5, sp, #0x34\n"
-    "adds r1, r5, #0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
-    "add r0, sp, #0x10\n"
-    "ldr r4, .Lwatering_12_00d4\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #8\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x18\n"
-    "ldr r6, .Lwatering_12_00d8\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0x10\n"
-    "bl memcpy\n"
-    "add r5, sp, #0x28\n"
-    "adds r1, r5, #0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "bl FormatSignedDecimal\n"
-    "add r0, sp, #0x10\n"
-    "ldr r5, .Lwatering_12_00e8\n"
-    "adds r1, r5, #0\n"
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x18\n"
-    "ldr r6, .Lwatering_12_00ec\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0xf\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x28\n"
-    "ldr r2, .Lwatering_12_00f0\n"
-    "mov r8, r2\n"
-    "mov r1, r8\n"
-    "movs r2, #0xa\n"
-    "bl memcpy\n"
-    "add r4, sp, #0x34\n"
-    "ldr r1, [r5]\n"
-    "str r1, [sp, #0x34]\n"
-    "ldrh r0, [r5, #4]\n"
-    "strh r0, [r4, #4]\n"
-    "str r1, [sp, #0x34]\n"
-    "strh r0, [r4, #4]\n"
-#endif
-#endif
-    "adds r0, r4, #0\n"
-#if defined(REGION_JP)
-    "ldm r0!, {r2, r3}\n"
-    "stm r1!, {r2, r3}\n"
-    "ldrh r0, [r0]\n"
-    "strh r0, [r1]\n"
-    "adds r0, r5, #0\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldrh r1, [r4]\n"
-    "strh r1, [r0]\n"
-    "adds r0, r5, #0\n"
-    "add r1, sp, #0xc\n"
-    "bl strcat\n"
-    "adds r0, r5, #0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldmia r0!, {r2, r3}\n"
-    "stmia r1!, {r2, r3}\n"
-    "adds r0, r5, #0\n"
-    "ldmia r4!, {r1, r2}\n"
-    "stmia r0!, {r1, r2}\n"
-    "adds r0, r5, #0\n"
-    "add r1, sp, #0xc\n"
-    "bl strcat\n"
-    "adds r0, r5, #0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-#endif
-#endif
-    "adds r1, r6, #0\n"
-    "bl strcat\n"
-#if defined(REGION_JP)
-    "movs r3, #0\n"
-    "str r3, [sp, #0x5c]\n"
-    "add r4, sp, #0x58\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "movs r3, #0\n"
-    "str r3, [sp, #0x50]\n"
-    "add r4, sp, #0x4c\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "adds r0, r4, #0\n"
-    "add r1, sp, #0xc\n"
-    "bl strcat\n"
-    "adds r0, r4, #0\n"
-    "mov r1, r8\n"
-    "bl strcat\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x5c]\n"
-    "add r4, sp, #0x58\n"
-#endif
-#endif
-    "movs r2, #0\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lwatering_12_00e4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r1, .Lwatering_12_00dc\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r1, .Lwatering_12_00f4\n"
-#endif
-#endif
-    "adds r0, r7, r1\n"
-    "movs r1, #0x18\n"
-#if defined(REGION_JP)
-    ".Lwatering_12_006a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".Lwatering_12_0062:\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".Lwatering_12_0076:\n"
-#endif
-#endif
-    "strb r2, [r0]\n"
-    "strb r2, [r0, #1]\n"
-    "adds r0, #4\n"
-    "subs r1, #1\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "bge .Lwatering_12_006a\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "bge .Lwatering_12_0062\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "bge .Lwatering_12_0076\n"
-#endif
-#endif
-    "movs r2, #1\n"
-#if defined(REGION_DE)
-    "str r2, [sp, #0x54]\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "str r2, [sp, #0x60]\n"
-#endif
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-#if defined(REGION_US)
-    "movs r2, #0xba\n"
-    "lsls r2, r2, #5\n"
-    "adds r1, r2, #0\n"
-#elif defined(REGION_JP) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_EU)
-    "movs r2, #0xba\n"
-    "lsls r2, r2, #5\n"
-    "adds r1, r2, #0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_DE)
-    "movs r3, #0xba\n"
-    "lsls r3, r3, #5\n"
-    "adds r1, r3, #0\n"
-#endif
-#endif
-    "strh r1, [r4]\n"
-    "strh r1, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lwatering_12_00e8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r0, .Lwatering_12_00e0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r0, .Lwatering_12_00f8\n"
-#endif
-#endif
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r4, [r4]\n"
-    "mov sb, r4\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-#if defined(REGION_JP)
-    "ldr r2, .Lwatering_12_00ec\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r2, .Lwatering_12_00e4\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r2, .Lwatering_12_00fc\n"
-#endif
-#endif
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-#if defined(REGION_JP)
-    "b .Lwatering_12_01d2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "b .Lwatering_12_01ca\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "b .Lwatering_12_01e2\n"
-#endif
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwatering_12_00d8: .word 0x97c\n"
-    ".Lwatering_12_00dc: .word gText_HarvestSpriteMiniGame_Watering_ScorePrefix\n"
-    ".Lwatering_12_00e0: .word gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix\n"
-    ".Lwatering_12_00e4: .word 0x904\n"
-    ".Lwatering_12_00e8: .word 0x51c\n"
-    ".Lwatering_12_00ec: .word 0x814\n"
-    ".Lwatering_12_00f0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".Lwatering_12_00d0: .word 0x97c\n"
-    ".Lwatering_12_00d4: .word gText_HarvestSpriteMiniGame_Watering_ScorePrefix\n"
-    ".Lwatering_12_00d8: .word gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix\n"
-    ".Lwatering_12_00dc: .word 0x904\n"
-    ".Lwatering_12_00e0: .word 0x51c\n"
-    ".Lwatering_12_00e4: .word 0x814\n"
-    ".Lwatering_12_00e8:\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".Lwatering_12_00e4: .word 0x97c\n"
-    ".Lwatering_12_00e8: .word gText_HarvestSpriteMiniGame_Watering_ScorePrefix\n"
-    ".Lwatering_12_00ec: .word gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix\n"
-    ".Lwatering_12_00f0: .word gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix\n"
-    ".Lwatering_12_00f4: .word 0x904\n"
-    ".Lwatering_12_00f8: .word 0x51c\n"
-    ".Lwatering_12_00fc: .word 0x814\n"
-    ".Lwatering_12_0100:\n"
-#endif
-#endif
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lwatering_12_0150\n"
-    "adds r4, r7, r0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r0, .Lwatering_12_0148\n"
-    "adds r4, r7, r0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r2, .Lwatering_12_0160\n"
-    "adds r4, r7, r2\n"
-#endif
-#endif
-    "ldr r0, [r4]\n"
-    "bl GetState__C12UiStateOwner\n"
-    "mov sl, r0\n"
-    "ldr r4, [r4]\n"
-    "mov sb, r4\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCoreState\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareSpriteBuffer\n"
-    "adds r6, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareInterruptList\n"
-#if defined(REGION_JP)
-    "ldr r2, .Lwatering_12_0154\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r2, .Lwatering_12_014c\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r2, .Lwatering_12_0164\n"
-#endif
-#endif
-    "adds r1, r7, r2\n"
-    "str r4, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r1, [sp, #8]\n"
-    "mov r0, sb\n"
-    "mov r1, r8\n"
-    "adds r2, r6, #0\n"
-    "adds r3, r5, #0\n"
-    "bl Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot\n"
-    "cmp r0, #6\n"
-#if defined(REGION_JP)
-    "bhi .Lwatering_12_01d2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "bhi .Lwatering_12_01ca\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "bhi .Lwatering_12_01e2\n"
-#endif
-#endif
-    "lsls r0, r0, #2\n"
-#if defined(REGION_JP)
-    "ldr r1, .Lwatering_12_0158\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r1, .Lwatering_12_0150\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r1, .Lwatering_12_0168\n"
-#endif
-#endif
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-#if defined(REGION_JP)
-    ".Lwatering_12_0150: .word 0x51c\n"
-    ".Lwatering_12_0154: .word 0x814\n"
-    ".Lwatering_12_0158: .word .Lwatering_12_015c\n"
-    ".Lwatering_12_015c: .word .Lwatering_12_0178\n"
-    ".word .Lwatering_12_01b8\n"
-    ".word .Lwatering_12_01b8\n"
-    ".word .Lwatering_12_019c\n"
-    ".word .Lwatering_12_01b8\n"
-    ".word .Lwatering_12_01b8\n"
-    ".word .Lwatering_12_01b8\n"
-    ".Lwatering_12_0178:\n"
-    "ldr r3, [sp, #0x60]\n"
-    "cmp r3, #0\n"
-    "bne .Lwatering_12_018c\n"
-    "ldr r0, .Lwatering_12_0188\n"
-    "adds r1, r7, r0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lwatering_12_0148: .word 0x51c\n"
-    ".Lwatering_12_014c: .word 0x814\n"
-    ".Lwatering_12_0150: .word .Lwatering_12_0154\n"
-    ".Lwatering_12_0154:\n"
-    ".word .Lwatering_12_0170\n"
-    ".word .Lwatering_12_01b0\n"
-    ".word .Lwatering_12_01b0\n"
-    ".word .Lwatering_12_0194\n"
-    ".word .Lwatering_12_01b0\n"
-    ".word .Lwatering_12_01b0\n"
-    ".word .Lwatering_12_01b0\n"
-    ".Lwatering_12_0170:\n"
-    "ldr r3, [sp, #0x54]\n"
-    "cmp r3, #0\n"
-    "bne .Lwatering_12_0184\n"
-    "ldr r0, .Lwatering_12_0180\n"
-    "adds r1, r7, r0\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".align 2, 0\n"
-    ".Lwatering_12_0160: .word 0x51c\n"
-    ".Lwatering_12_0164: .word 0x814\n"
-    ".Lwatering_12_0168: .word .Lwatering_12_016c\n"
-    ".Lwatering_12_016c:\n"
-    ".word .Lwatering_12_0188\n"
-    ".word .Lwatering_12_01c8\n"
-    ".word .Lwatering_12_01c8\n"
-    ".word .Lwatering_12_01ac\n"
-    ".word .Lwatering_12_01c8\n"
-    ".word .Lwatering_12_01c8\n"
-    ".word .Lwatering_12_01c8\n"
-    ".Lwatering_12_0188:\n"
-    "ldr r0, [sp, #0x60]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_12_019c\n"
-    "ldr r2, .Lwatering_12_0198\n"
-    "adds r1, r7, r2\n"
-#endif
-#endif
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lwatering_12_01d2\n"
-    ".Lwatering_12_0188: .word 0x89c\n"
-    ".Lwatering_12_018c:\n"
-    "ldr r1, .Lwatering_12_0198\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "b .Lwatering_12_01ca\n"
-    ".align 2, 0\n"
-    ".Lwatering_12_0180: .word 0x89c\n"
-    ".Lwatering_12_0184:\n"
-    "ldr r1, .Lwatering_12_0190\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "b .Lwatering_12_01e2\n"
-    ".align 2, 0\n"
-    ".Lwatering_12_0198: .word 0x89c\n"
-    ".Lwatering_12_019c:\n"
-    "ldr r1, .Lwatering_12_01a8\n"
-#endif
-#endif
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "bl OpenUiWindow\n"
-#if defined(REGION_JP)
-    "b .Lwatering_12_01d2\n"
-    ".Lwatering_12_0198: .word 0x51c\n"
-    ".Lwatering_12_019c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "b .Lwatering_12_01ca\n"
-    ".align 2, 0\n"
-    ".Lwatering_12_0190: .word 0x51c\n"
-    ".Lwatering_12_0194:\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "b .Lwatering_12_01e2\n"
-    ".align 2, 0\n"
-    ".Lwatering_12_01a8: .word 0x51c\n"
-    ".Lwatering_12_01ac:\n"
-#endif
-#endif
-    "mov r2, sl\n"
-    "cmp r2, #1\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_12_01b8\n"
-    "ldr r3, .Lwatering_12_01f4\n"
-    "adds r4, r7, r3\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "bne .Lwatering_12_01b0\n"
-    "ldr r3, .Lwatering_12_01ec\n"
-    "adds r4, r7, r3\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "bne .Lwatering_12_01c8\n"
-    "ldr r0, .Lwatering_12_0204\n"
-    "adds r4, r7, r0\n"
-#endif
-#endif
-    "ldr r0, [r4]\n"
-#if defined(REGION_DE)
-    "add r1, sp, #0x28\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "add r1, sp, #0x34\n"
-#endif
-    "bl SetUiWindowText\n"
-    "ldr r0, [r4]\n"
-    "bl DisableResume__C12UiStateOwner\n"
-#if defined(REGION_JP)
-    "movs r0, #0\n"
-    "str r0, [sp, #0x60]\n"
-    ".Lwatering_12_01b8:\n"
-    "ldr r1, [sp, #0x5c]\n"
-    "adds r1, #1\n"
-    "str r1, [sp, #0x5c]\n"
-    "cmp r1, #0x78\n"
-    "ble .Lwatering_12_01d2\n"
-    "ldr r2, .Lwatering_12_01f4\n"
-    "adds r4, r7, r2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "movs r0, #0\n"
-    "str r0, [sp, #0x54]\n"
-    ".Lwatering_12_01b0:\n"
-    "ldr r1, [sp, #0x50]\n"
-    "adds r1, #1\n"
-    "str r1, [sp, #0x50]\n"
-    "cmp r1, #0x78\n"
-    "ble .Lwatering_12_01ca\n"
-    "ldr r2, .Lwatering_12_01ec\n"
-    "adds r4, r7, r2\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "movs r1, #0\n"
-    "str r1, [sp, #0x60]\n"
-    ".Lwatering_12_01c8:\n"
-    "ldr r2, [sp, #0x5c]\n"
-    "adds r2, #1\n"
-    "str r2, [sp, #0x5c]\n"
-    "cmp r2, #0x78\n"
-    "ble .Lwatering_12_01e2\n"
-    "ldr r0, .Lwatering_12_0204\n"
-    "adds r4, r7, r0\n"
-#endif
-#endif
-    "ldr r0, [r4]\n"
-    "bl EnableResume__C12UiStateOwner\n"
-    "ldr r0, [r4]\n"
-    "bl CloseUiWindow\n"
-#if defined(REGION_JP)
-    ".Lwatering_12_01d2:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".Lwatering_12_01ca:\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".Lwatering_12_01e2:\n"
-#endif
-#endif
-    "adds r0, r7, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-#if defined(REGION_JP)
-    "ldr r3, .Lwatering_12_01f8\n"
-    "adds r0, r7, r3\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "ldr r3, .Lwatering_12_01f0\n"
-    "adds r0, r7, r3\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "ldr r1, .Lwatering_12_0208\n"
-    "adds r0, r7, r1\n"
-#endif
-#endif
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-#if defined(REGION_JP)
-    "bne .Lwatering_12_01e4\n"
-    "b .Lwatering_12_00f0\n"
-    ".Lwatering_12_01e4:\n"
-    "add sp, #0x64\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    "bne .Lwatering_12_01dc\n"
-    "b .Lwatering_12_00e8\n"
-    ".Lwatering_12_01dc:\n"
-    "add sp, #0x58\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    "bne .Lwatering_12_01f4\n"
-    "b .Lwatering_12_0100\n"
-    ".Lwatering_12_01f4:\n"
-    "add sp, #0x64\n"
-#endif
-#endif
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-#if defined(REGION_JP)
-    ".Lwatering_12_01f4: .word 0x51c\n"
-    ".Lwatering_12_01f8: .word 0x89c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_DE)
-    ".align 2, 0\n"
-    ".Lwatering_12_01ec: .word 0x51c\n"
-    ".Lwatering_12_01f0: .word 0x89c\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    ".align 2, 0\n"
-    ".Lwatering_12_0204: .word 0x51c\n"
-    ".Lwatering_12_0208: .word 0x89c\n"
-#endif
-#endif
-    "\n"
-);
-#endif
+}
 
 extern "C" void ReadWateringDemoCellPosition(u32 *, HarvestSpriteWateringCore *, u8)
     asm("GetCellPosition__25HarvestSpriteWateringCoreUc");
