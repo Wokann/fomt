@@ -7511,7 +7511,7 @@ asm_unified(
     "    str r0, [sp]\n"
     "    adds r0, r6, #0\n"
     "    add r3, sp, #4\n"
-    "    bl .Lauto_08057744\n"
+    "    bl DrawFrisbeePaletteMappedSprites\n"
     "    .Lauto_080568AA:\n"
     "    movs r5, #0xe1\n"
     "    lsls r5, r5, #2\n"
@@ -9395,237 +9395,80 @@ asm_unified(
     ".Lraw_code_0803EE94_9891_0: .word 0x0000091A\n"
     ".Lraw_code_0803EE94_9891_4: .word 0x00002268\n"
     ".Lraw_code_0803EE94_9891_8: .word 0x00002294\n"
-    "    .Lauto_08057744:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x10\n"
-    "    str r0, [sp, #8]\n"
-    "    mov r8, r3\n"
-    "    mov sb, r1\n"
-    "    lsls r2, r2, #3\n"
-    "    add r2, sb\n"
-    "    str r2, [sp, #0xc]\n"
-    "    cmp sb, r2\n"
-    "    bne .Lraw_code_0803EE94_9894_14\n"
-    "    b .Lraw_code_0803EE94_9921_8\n"
-    ".Lraw_code_0803EE94_9894_14:\n"
-    "    mov r2, sb\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, [r2, #4]\n"
-    "    str r0, [sp]\n"
-    "    str r1, [sp, #4]\n"
-    "    ldr r1, [sp]\n"
-    "    lsls r0, r1, #7\n"
-    "    asrs r3, r0, #0x17\n"
-    "    mov r0, sp\n"
-    "    movs r5, #0\n"
-    "    ldrsb r5, [r0, r5]\n"
-    "    lsls r0, r1, #0x10\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    adds r4, r0, #0\n"
-    "    lsrs r1, r1, #0x1e\n"
-    "    cmp r4, #0\n"
-    "    bne .Lraw_code_0803EE94_9897_8\n"
-    "    movs r6, #8\n"
-    "    lsls r6, r1\n"
-    "    adds r4, r6, #0\n"
-    "    b .Lraw_code_0803EE94_9899_8\n"
-    ".Lraw_code_0803EE94_9897_8:\n"
-    "    adds r0, r1, #1\n"
-    "    lsrs r0, r0, #1\n"
-    "    adds r0, #1\n"
-    "    movs r2, #8\n"
-    "    lsls r2, r0\n"
-    "    movs r0, #8\n"
-    "    cmp r1, #1\n"
-    "    beq .Lraw_code_0803EE94_9898_10\n"
-    "    lsrs r0, r2, #1\n"
-    ".Lraw_code_0803EE94_9898_10:\n"
-    "    cmp r4, #1\n"
-    "    beq .Lraw_code_0803EE94_9899_4\n"
-    "    adds r6, r2, #0\n"
-    "    adds r4, r0, #0\n"
-    "    b .Lraw_code_0803EE94_9899_8\n"
-    ".Lraw_code_0803EE94_9899_4:\n"
-    "    adds r6, r0, #0\n"
-    "    adds r4, r2, #0\n"
-    ".Lraw_code_0803EE94_9899_8:\n"
-    "    mov r0, r8\n"
-    "    ldrb r7, [r0, #0x10]\n"
-    "    movs r1, #1\n"
-    "    mov sl, r1\n"
-    "    mov r0, sl\n"
-    "    ands r0, r7\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_9902_2\n"
-    "    adds r0, r3, r4\n"
-    "    rsbs r3, r0, #0\n"
-    "    ldr r2, [sp]\n"
-    "    lsls r1, r2, #3\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    mov r0, sl\n"
-    "    eors r1, r0\n"
-    "    ands r1, r0\n"
-    "    lsls r1, r1, #0x1c\n"
-    "    ldr r0, .Lraw_code_0803EE94_9922_8\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    str r0, [sp]\n"
-    ".Lraw_code_0803EE94_9902_2:\n"
-    "    movs r0, #2\n"
-    "    ands r0, r7\n"
-    "    cmp r0, #0\n"
-    "    beq .Lraw_code_0803EE94_9904_4\n"
-    "    adds r0, r5, r6\n"
-    "    rsbs r5, r0, #0\n"
-    "    ldr r2, [sp]\n"
-    "    lsls r1, r2, #2\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    mov r0, sl\n"
-    "    eors r1, r0\n"
-    "    ands r1, r0\n"
-    "    lsls r1, r1, #0x1d\n"
-    "    ldr r0, .Lraw_code_0803EE94_9922_12\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    str r0, [sp]\n"
-    ".Lraw_code_0803EE94_9904_4:\n"
-    "    mov r1, r8\n"
-    "    movs r2, #0\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    adds r3, r3, r0\n"
-    "    movs r2, #2\n"
-    "    ldrsh r0, [r1, r2]\n"
-    "    adds r5, r5, r0\n"
-    "    adds r0, r3, r4\n"
-    "    cmp r0, #0\n"
-    "    ble .Lraw_code_0803EE94_9920_12\n"
-    "    cmp r3, #0xef\n"
-    "    bgt .Lraw_code_0803EE94_9920_12\n"
-    "    adds r0, r5, r6\n"
-    "    cmp r0, #0\n"
-    "    ble .Lraw_code_0803EE94_9920_12\n"
-    "    cmp r5, #0x9f\n"
-    "    bgt .Lraw_code_0803EE94_9920_12\n"
-    "    ldr r0, .Lraw_code_0803EE94_9923_0\n"
-    "    ands r3, r0\n"
-    "    lsls r2, r3, #0x10\n"
-    "    ldr r1, .Lraw_code_0803EE94_9923_4\n"
-    "    ldr r0, [sp]\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r2\n"
-    "    lsls r2, r5, #0x18\n"
-    "    lsrs r2, r2, #0x18\n"
-    "    ldr r1, .Lraw_code_0803EE94_9923_8\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r2\n"
-    "    str r0, [sp]\n"
-    "    mov r4, sp\n"
-    "    ldr r0, [sp, #4]\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x1c\n"
-    "    lsls r0, r0, #3\n"
-    "    ldr r3, [sp, #0x30]\n"
-    "    adds r0, r0, r3\n"
-    "    adds r0, #8\n"
-    "    ldr r1, [r0, #4]\n"
-    "    bl GetObjPaletteBank\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    movs r1, #0xf\n"
-    "    ands r0, r1\n"
-    "    lsls r0, r0, #0xc\n"
-    "    ldr r1, .Lraw_code_0803EE94_9923_12\n"
-    "    ldr r2, [sp, #4]\n"
-    "    ands r2, r1\n"
-    "    orrs r2, r0\n"
-    "    lsls r0, r2, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    mov r1, r8\n"
-    "    ldrh r1, [r1, #6]\n"
-    "    adds r0, r0, r1\n"
-    "    lsls r0, r0, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    ldr r1, .Lraw_code_0803EE94_9924_0\n"
-    "    ands r1, r2\n"
-    "    orrs r1, r0\n"
-    "    mov r2, r8\n"
-    "    ldrh r0, [r2, #8]\n"
-    "    movs r3, #3\n"
-    "    ands r0, r3\n"
-    "    lsls r0, r0, #0xa\n"
-    "    ldr r2, .Lraw_code_0803EE94_9924_4\n"
-    "    ands r1, r2\n"
-    "    orrs r1, r0\n"
-    "    str r1, [sp, #4]\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1, #0xc]\n"
-    "    ands r0, r3\n"
-    "    lsls r0, r0, #0xa\n"
-    "    ldr r1, [sp]\n"
-    "    ands r1, r2\n"
-    "    orrs r1, r0\n"
-    "    mov r3, r8\n"
-    "    ldr r2, [r3, #0x14]\n"
-    "    movs r0, #3\n"
-    "    ands r2, r0\n"
-    "    lsls r2, r2, #8\n"
-    "    ldr r0, .Lraw_code_0803EE94_9924_8\n"
-    "    ands r1, r0\n"
-    "    orrs r1, r2\n"
-    "    ldrb r2, [r3, #0x18]\n"
-    "    mov r3, sl\n"
-    "    ands r2, r3\n"
-    "    lsls r2, r2, #0xc\n"
-    "    ldr r0, .Lraw_code_0803EE94_9924_12\n"
-    "    ands r1, r0\n"
-    "    orrs r1, r2\n"
-    "    str r1, [sp]\n"
-    "    ldr r0, [sp, #8]\n"
-    "    bl GetHardwareSpriteBuffer\n"
-    "    adds r3, r0, #0\n"
-    "    ldrb r2, [r3]\n"
-    "    cmp r2, #0x7f\n"
-    "    bhi .Lraw_code_0803EE94_9920_12\n"
-    "    lsls r1, r2, #3\n"
-    "    adds r1, #4\n"
-    "    adds r1, r3, r1\n"
-    "    ldr r0, [sp]\n"
-    "    str r0, [r1]\n"
-    "    ldrh r0, [r4, #4]\n"
-    "    strh r0, [r1, #4]\n"
-    "    adds r0, r2, #1\n"
-    "    strb r0, [r3]\n"
-    ".Lraw_code_0803EE94_9920_12:\n"
-    "    movs r0, #8\n"
-    "    add sb, r0\n"
-    "    ldr r1, [sp, #0xc]\n"
-    "    cmp sb, r1\n"
-    "    beq .Lraw_code_0803EE94_9921_8\n"
-    "    b .Lraw_code_0803EE94_9894_14\n"
-    ".Lraw_code_0803EE94_9921_8:\n"
-    "    add sp, #0x10\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".Lraw_code_0803EE94_9922_8: .word 0xEFFFFFFF\n"
-    ".Lraw_code_0803EE94_9922_12: .word 0xDFFFFFFF\n"
-    ".Lraw_code_0803EE94_9923_0: .word 0x000001FF\n"
-    ".Lraw_code_0803EE94_9923_4: .word 0xFE00FFFF\n"
-    ".Lraw_code_0803EE94_9923_8: .word 0xFFFFFF00\n"
-    ".Lraw_code_0803EE94_9923_12: .word 0xFFFF0FFF\n"
-    ".Lraw_code_0803EE94_9924_0: .word 0xFFFFFC00\n"
-    ".Lraw_code_0803EE94_9924_4: .word 0xFFFFF3FF\n"
-    ".Lraw_code_0803EE94_9924_8: .word 0xFFFFFCFF\n"
-    ".Lraw_code_0803EE94_9924_12: .word 0xFFFFEFFF\n"
 );
+
+static void DrawFrisbeePaletteMappedSprites(FrisbeeCore * core, HardwareSpriteOamRecord const * sprites,
+    u32 count, IndexedResourceSpriteParameters const * parameters, FrisbeePalettePairTiles * resources)
+    asm("DrawFrisbeePaletteMappedSprites");
+
+void DrawFrisbeePaletteMappedSprites(FrisbeeCore * core, HardwareSpriteOamRecord const * sprites,
+    u32 count, IndexedResourceSpriteParameters const * parameters, FrisbeePalettePairTiles * resources)
+{
+    HardwareSpriteOamRecord const * cursor = sprites;
+    HardwareSpriteOamRecord const * end = cursor + count;
+    for (; cursor != end; ++cursor)
+    {
+        HardwareSpriteOamRecord sprite = *cursor;
+        i32 x = static_cast<i16>(sprite.x);
+        i32 y = static_cast<i16>(sprite.y);
+        u32 const shape = sprite.shape;
+        u32 const size = sprite.size;
+        i32 width, height;
+        if (shape == ST_OAM_SQUARE)
+        {
+            height = 8 << size;
+            width = height;
+        }
+        else
+        {
+            u32 const long_side = 8 << (((size + 1) >> 1) + 1);
+            u32 const short_side = size == ST_OAM_SIZE_1 ? 8 : long_side >> 1;
+            if (shape != ST_OAM_H_RECTANGLE)
+            {
+                height = long_side;
+                width = short_side;
+            }
+            else
+            {
+                height = short_side;
+                width = long_side;
+            }
+        }
+        if (parameters->flips & 1)
+        {
+            x = -(x + width);
+            sprite.horizontal_flip ^= 1;
+        }
+        if (parameters->flips & 2)
+        {
+            y = -(y + height);
+            sprite.vertical_flip ^= 1;
+        }
+        x += parameters->x;
+        y += parameters->y;
+        if (x + width <= 0 || x > 239 || y + height <= 0 || y > 159)
+            continue;
+
+        sprite.x = x;
+        sprite.y = y;
+        sprite.palette_bank = resources->palettes[sprite.palette_bank].GetIndex();
+        sprite.tile_index += parameters->tile_offset;
+        sprite.priority = parameters->priority;
+        sprite.object_mode = parameters->object_mode;
+        sprite.affine_mode = parameters->affine_mode;
+        sprite.mosaic = parameters->mosaic;
+
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
+        u32 sprite_index = buffer->sprite_count;
+        if (sprite_index < ARRAY_COUNT(buffer->sprites))
+        {
+            HardwareSpriteOamSlot * destination = &buffer->sprites[sprite_index];
+            // Leave the affine coefficient stored in the hardware slot intact.
+            memcpy(destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
+            buffer->sprite_count = sprite_index + 1;
+        }
+    }
+}
 
 EC void DrawFrisbeeInterfaceSprite(FrisbeeCore * core, i32 x, i32 y, u32 index);
 EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 compact);
