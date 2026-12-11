@@ -6,6 +6,7 @@
 // The UI scene allocates its concrete minigame core.
 #include <new>
 #include <string.h>
+#include <stddef.h>
 #include "gbaio.h"
 #include "compression.hh"
 #include "hardware_dma.hh"
@@ -13,6 +14,7 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
+#include "thumb_register_scope.h"
 
 extern u8 const gActorIndexedResourceArchive[];
 extern HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder;
@@ -8965,373 +8967,171 @@ asm_unified(
 );
 #endif
 
-asm_unified(
-    "thumb_func_start RunWateringMinigameDemonstration\n"
-    "RunWateringMinigameDemonstration:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x38\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, .Lwatering_13_0168\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #0x78\n"
-    "strb r0, [r1]\n"
-    "ldr r2, .Lwatering_13_016c\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #0x98\n"
-    "strb r0, [r1]\n"
-    "ldr r3, .Lwatering_13_0170\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r0, .Lwatering_13_0174\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r1, #0\n"
-    "mov sl, r1\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #0x28]\n"
-    "ldr r1, .Lwatering_13_0178\n"
-    "subs r3, #0xc\n"
-    "adds r0, r6, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r1\n"
-    "ldrb r1, [r0]\n"
-    "str r1, [sp, #0x2c]\n"
-    "ldrb r2, [r0, #1]\n"
-    "mov r8, r2\n"
-    "ldrb r0, [r0, #2]\n"
-    "str r0, [sp, #0x30]\n"
-    "mov r3, sp\n"
-    "adds r3, #0x1c\n"
-    "str r3, [sp, #0x34]\n"
-    "movs r1, #0\n"
-    "ldr r2, .Lwatering_13_017c\n"
-    "adds r0, r6, r2\n"
-    "movs r5, #0x18\n"
-    ".Lwatering_13_005c:\n"
-    "strb r1, [r0]\n"
-    "strb r1, [r0, #1]\n"
-    "adds r0, #4\n"
-    "subs r5, #1\n"
-    "cmp r5, #0\n"
-    "bge .Lwatering_13_005c\n"
-    "movs r3, #1\n"
-    "rsbs r3, r3, #0\n"
-    "add r3, r8\n"
-    "mov sb, r3\n"
-    "movs r1, #0\n"
-    "ldr r2, .Lwatering_13_0180\n"
-    "adds r0, r6, r2\n"
-    "movs r5, #0xe\n"
-    ".Lwatering_13_0078:\n"
-    "strb r1, [r0]\n"
-    "strb r1, [r0, #1]\n"
-    "adds r0, #4\n"
-    "subs r5, #1\n"
-    "cmp r5, #0\n"
-    "bge .Lwatering_13_0078\n"
-    "movs r1, #0\n"
-    "add r0, sp, #0x18\n"
-    ".Lwatering_13_0088:\n"
-    "strb r1, [r0]\n"
-    "subs r0, #1\n"
-    "cmp r0, sp\n"
-    "bge .Lwatering_13_0088\n"
-    "movs r5, #0\n"
-    "cmp r5, r8\n"
-    "bge .Lwatering_13_00b8\n"
-    "ldr r3, .Lwatering_13_0184\n"
-    "adds r7, r6, r3\n"
-    ".Lwatering_13_009a:\n"
-    "movs r4, #0x19\n"
-    "subs r4, r4, r5\n"
-    "lsls r4, r4, #0x10\n"
-    "lsrs r4, r4, #0x10\n"
-    "bl rand\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "muls r0, r4, r0\n"
-    "lsrs r0, r0, #0x10\n"
-    "strb r0, [r7]\n"
-    "adds r7, #4\n"
-    "adds r5, #1\n"
-    "cmp r5, r8\n"
-    "blt .Lwatering_13_009a\n"
-    ".Lwatering_13_00b8:\n"
-    "ldr r2, .Lwatering_13_0184\n"
-    "adds r0, r6, r2\n"
-    "ldrb r0, [r0]\n"
-    "mov r3, sp\n"
-    "adds r1, r3, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "movs r5, #0\n"
-    "cmp r5, sb\n"
-    "bge .Lwatering_13_0110\n"
-    "adds r7, r2, #0\n"
-    ".Lwatering_13_00ce:\n"
-    "adds r2, r5, #1\n"
-    "lsls r0, r2, #2\n"
-    "adds r4, r6, r0\n"
-    "adds r1, r4, r7\n"
-    "ldrb r3, [r1]\n"
-    "movs r0, #0xff\n"
-    "strb r0, [r1]\n"
-    "cmp r3, #0\n"
-    "blt .Lwatering_13_00fa\n"
-    "ldr r0, .Lwatering_13_0184\n"
-    "adds r1, r4, r0\n"
-    ".Lwatering_13_00e4:\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldrb r0, [r1]\n"
-    "add r0, sp\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_13_00f6\n"
-    "subs r3, #1\n"
-    ".Lwatering_13_00f6:\n"
-    "cmp r3, #0\n"
-    "bge .Lwatering_13_00e4\n"
-    ".Lwatering_13_00fa:\n"
-    "lsls r0, r2, #2\n"
-    "adds r0, r6, r0\n"
-    "adds r0, r0, r7\n"
-    "ldrb r0, [r0]\n"
-    "mov r3, sp\n"
-    "adds r1, r3, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r5, r2, #0\n"
-    "cmp r5, sb\n"
-    "blt .Lwatering_13_00ce\n"
-    ".Lwatering_13_0110:\n"
-    "mov r0, r8\n"
-    "cmp r0, #0xe\n"
-    "bgt .Lwatering_13_0122\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r6, r0\n"
-    "ldr r1, .Lwatering_13_0180\n"
-    "adds r0, r0, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    ".Lwatering_13_0122:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r2, #0xb2\n"
-    "lsls r2, r2, #5\n"
-    "adds r1, r2, #0\n"
-    "ldr r3, [sp, #0x34]\n"
-    "strh r1, [r3]\n"
-    "strh r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r1, .Lwatering_13_0188\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #2\n"
-    "beq .Lwatering_13_0146\n"
-    "b .Lwatering_13_02b6\n"
-    ".Lwatering_13_0146:\n"
-    "movs r2, #0x8a\n"
-    "lsls r2, r2, #4\n"
-    "adds r7, r6, r2\n"
-    "mov r8, r6\n"
-    "ldr r3, .Lwatering_13_0180\n"
-    "adds r5, r6, r3\n"
-    ".Lwatering_13_0152:\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "ldr r1, [r7]\n"
-    "cmp r1, #1\n"
-    "beq .Lwatering_13_023c\n"
-    "cmp r1, #1\n"
-    "bgt .Lwatering_13_018c\n"
-    "cmp r1, #0\n"
-    "beq .Lwatering_13_0194\n"
-    "b .Lwatering_13_02a4\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_13_0168: .word 0x8b4\n"
-    ".Lwatering_13_016c: .word 0x8b5\n"
-    ".Lwatering_13_0170: .word 0x8bc\n"
-    ".Lwatering_13_0174: .word 0x8c4\n"
-    ".Lwatering_13_0178: .word gWateringMinigameDifficulties\n"
-    ".Lwatering_13_017c: .word 0x904\n"
-    ".Lwatering_13_0180: .word 0x8c8\n"
-    ".Lwatering_13_0184: .word 0x8ca\n"
-    ".Lwatering_13_0188: .word 0x89c\n"
-    ".Lwatering_13_018c:\n"
-    "cmp r1, #2\n"
-    "bne .Lwatering_13_0192\n"
-    "b .Lwatering_13_0288\n"
-    ".Lwatering_13_0192:\n"
-    "b .Lwatering_13_02a4\n"
-    ".Lwatering_13_0194:\n"
-    "mov r0, sl\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_13_01fc\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #0\n"
-    "beq .Lwatering_13_01a6\n"
-    "movs r0, #1\n"
-    "str r0, [r7]\n"
-    "b .Lwatering_13_02a4\n"
-    ".Lwatering_13_01a6:\n"
-    "ldr r2, .Lwatering_13_01e8\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "ldr r3, .Lwatering_13_01ec\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0xbe\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "ldr r4, .Lwatering_13_01f0\n"
-    "add r4, r8\n"
-    "ldrb r2, [r4]\n"
-    "add r0, sp, #0x20\n"
-    "adds r1, r6, #0\n"
-    "bl GetCellPosition__25HarvestSpriteWateringCoreUc\n"
-    "ldr r0, [sp, #0x20]\n"
-    "adds r0, #8\n"
-    "ldr r2, .Lwatering_13_01f4\n"
-    "adds r1, r6, r2\n"
-    "strb r0, [r1]\n"
-    "ldrb r2, [r4]\n"
-    "add r0, sp, #0x24\n"
-    "adds r1, r6, #0\n"
-    "bl GetCellPosition__25HarvestSpriteWateringCoreUc\n"
-    "ldr r0, [sp, #0x24]\n"
-    "lsrs r0, r0, #8\n"
-    "adds r0, #0x18\n"
-    "ldr r3, .Lwatering_13_01f8\n"
-    "adds r1, r6, r3\n"
-    "strb r0, [r1]\n"
-    "b .Lwatering_13_0230\n"
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".align 2, 0\n"
-#endif
-    ".Lwatering_13_01e8: .word 0x8c5\n"
-    ".Lwatering_13_01ec: .word 0x818\n"
-    ".Lwatering_13_01f0: .word 0x8ca\n"
-    ".Lwatering_13_01f4: .word 0x97d\n"
-    ".Lwatering_13_01f8: .word 0x97e\n"
-    ".Lwatering_13_01fc:\n"
-    "mov r0, sl\n"
-    "cmp r0, #0x14\n"
-    "bne .Lwatering_13_0218\n"
-    "ldrb r0, [r5, #2]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r6, r0\n"
-    "ldr r1, .Lwatering_13_0214\n"
-    "adds r0, r0, r1\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "b .Lwatering_13_0230\n"
-    ".align 2, 0\n"
-    ".Lwatering_13_0214: .word 0x904\n"
-    ".Lwatering_13_0218:\n"
-    "ldr r2, [sp, #0x2c]\n"
-    "cmp sl, r2\n"
-    "bne .Lwatering_13_0230\n"
-    "movs r3, #1\n"
-    "rsbs r3, r3, #0\n"
-    "mov sl, r3\n"
-    "ldr r2, .Lwatering_13_0238\n"
-    "adds r0, r6, r2\n"
-    "strb r1, [r0]\n"
-    "movs r3, #4\n"
-    "add r8, r3\n"
-    "adds r5, #4\n"
-    ".Lwatering_13_0230:\n"
-    "movs r0, #1\n"
-    "add sl, r0\n"
-    "b .Lwatering_13_02a4\n"
-    ".align 2, 0\n"
-    ".Lwatering_13_0238: .word 0x8c5\n"
-    ".Lwatering_13_023c:\n"
-    "ldr r1, [sp, #0x28]\n"
-    "ldr r2, [sp, #0x30]\n"
-    "cmp r1, r2\n"
-    "bne .Lwatering_13_0276\n"
-    "movs r0, #2\n"
-    "str r0, [r7]\n"
-    "ldr r3, .Lwatering_13_0280\n"
-    "adds r4, r6, r3\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lwatering_13_0276\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Lwatering_13_0284\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lwatering_13_0276:\n"
-    "ldr r0, [sp, #0x28]\n"
-    "adds r0, #1\n"
-    "str r0, [sp, #0x28]\n"
-    "b .Lwatering_13_02a4\n"
-    ".align 2, 0\n"
-    ".Lwatering_13_0280: .word 0x544\n"
-    ".Lwatering_13_0284: .word 0x889\n"
-    ".Lwatering_13_0288:\n"
-    "ldr r1, .Lwatering_13_02c8\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, [r0]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "lsrs r0, r0, #0x1f\n"
-    "cmp r0, #0\n"
-    "bne .Lwatering_13_02a4\n"
-    "str r0, [r7]\n"
-    "ldr r2, .Lwatering_13_02cc\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    ".Lwatering_13_02a4:\n"
-    "adds r0, r6, #0\n"
-    "bl DrawWateringMinigameFrame\n"
-    "ldr r3, .Lwatering_13_02cc\n"
-    "adds r0, r6, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #2\n"
-    "bne .Lwatering_13_02b6\n"
-    "b .Lwatering_13_0152\n"
-    ".Lwatering_13_02b6:\n"
-    "add sp, #0x38\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lwatering_13_02c8: .word 0x544\n"
-    ".Lwatering_13_02cc: .word 0x89c\n"
-    "\n"
-);
+extern "C" void ReadWateringDemoCellPosition(u32 *, HarvestSpriteWateringCore *, u8)
+    asm("GetCellPosition__25HarvestSpriteWateringCoreUc");
+
+extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * core)
+{
+    enum {
+        BOARD_CELL_COUNT = HarvestSpriteWateringCore::GRID_WIDTH * HarvestSpriteWateringCore::GRID_WIDTH,
+        CELL_INDEX_OFFSET = offsetof(HarvestSpriteWateringCore, plants)
+            + offsetof(WateringMinigamePlant, cell_index),
+    };
+
+    u8 reserved_cells[BOARD_CELL_COUNT];
+    u16 display_flags;
+    // The native ABI writes a full word for the two-byte coordinate result.
+    u32 horizontal_cell, vertical_cell;
+
+    core->sprite_x = 120;
+    core->sprite_y = 152;
+    core->motion_state = 2;
+    core->direction_changed = 1;
+    i32 reveal_frame = 0;
+    i32 wait_frame = 0;
+    WateringMinigameDifficulty const * difficulty;
+    {
+        WateringMinigameDifficulty const * difficulties = gWateringMinigameDifficulties;
+        u32 difficulty_index = core->difficulty_index;
+        difficulty = difficulties + difficulty_index;
+    }
+    i32 const reveal_interval = difficulty->unk_00;
+    i32 const plant_count = difficulty->plant_count;
+    i32 const finish_wait = static_cast<u8>(difficulty->unk_02);
+    u16 * flags = &display_flags;
+
+    i32 index;
+    for (index = 0; index < BOARD_CELL_COUNT; ++index)
+    {
+        core->cell_animations[index].watered = 0;
+        core->cell_animations[index].sparkling = 0;
+    }
+    i32 const last_plant = plant_count - 1;
+    for (index = 0; index < HarvestSpriteWateringCore::NUM_PLANT_SLOTS; ++index)
+    {
+        core->plants[index].end_of_list = 0;
+        core->plants[index].watered = 0;
+    }
+    for (index = 0; index < BOARD_CELL_COUNT; ++index)
+        reserved_cells[index] = 0;
+
+    {
+        index = 0;
+        if (index < plant_count)
+        {
+            // The random draw walks the cell bytes with the plant-record stride.
+            u8 * cell = reinterpret_cast<u8 *>(&core->plants)
+                + offsetof(WateringMinigamePlant, cell_index);
+            do
+            {
+                u16 range = BOARD_CELL_COUNT - index;
+                *cell = (static_cast<u32>(static_cast<u16>(rand())) * range) >> 16;
+                cell += sizeof(WateringMinigamePlant);
+                ++index;
+            } while (index < plant_count);
+        }
+    }
+    reserved_cells[core->plants[0].cell_index] = 1;
+    i32 next;
+    for (index = 0; index < last_plant; index = next)
+    {
+        // Keep the next record's index live separately through the search.
+        THUMB_REGISTER_SCOPE(4, next = index + 1);
+        u8 * plant = reinterpret_cast<u8 *>(core) + next * sizeof(WateringMinigamePlant);
+        i32 remaining = plant[CELL_INDEX_OFFSET];
+        plant[CELL_INDEX_OFFSET] = 255;
+        while (remaining >= 0)
+        {
+            ++plant[CELL_INDEX_OFFSET];
+            if (!reserved_cells[plant[CELL_INDEX_OFFSET]])
+                --remaining;
+        }
+        {
+            u8 * chosen;
+            // Preserve the selected cell's separate address after the scan.
+            THUMB_REGISTER_SCOPE(4, chosen = reinterpret_cast<u8 *>(core) + next * sizeof(WateringMinigamePlant));
+            reserved_cells[chosen[CELL_INDEX_OFFSET]] = 1;
+        }
+    }
+    if (plant_count < HarvestSpriteWateringCore::NUM_PLANT_SLOTS)
+        core->plants[plant_count].end_of_list = 1;
+
+    {
+        u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
+        u16 const visible_layers = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        *flags = visible_layers;
+        *shadow = visible_layers;
+    }
+    DrawWateringMinigameFrame(core);
+
+    i32 plant_index = 0;
+    while (core->phase == 2)
+    {
+        UpdateHardwareFrame(core);
+        i32 demonstration_state = core->unk_8A0;
+        switch (demonstration_state)
+        {
+        case 0:
+            if (reveal_frame == 0)
+            {
+                if (core->plants[plant_index].end_of_list)
+                {
+                    core->unk_8A0 = 1;
+                    break;
+                }
+                core->unk_8C5 = 1;
+                core->music_player_2.Start(AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+                ReadWateringDemoCellPosition(&horizontal_cell, core, core->plants[plant_index].cell_index);
+                {
+                    u8 const x = horizontal_cell + 8;
+                    core->cell_effect_x = x;
+                }
+                ReadWateringDemoCellPosition(&vertical_cell, core, core->plants[plant_index].cell_index);
+                {
+                    u8 const y = (vertical_cell >> 8) + 24;
+                    core->cell_effect_y = y;
+                }
+            }
+            else if (reveal_frame == 20)
+            {
+                core->cell_animations[core->plants[plant_index].cell_index].watered = 1;
+            }
+            else if (reveal_frame == reveal_interval)
+            {
+                reveal_frame = -1;
+                core->unk_8C5 = demonstration_state;
+                ++plant_index;
+            }
+            ++reveal_frame;
+            break;
+        case 1:
+            if (wait_frame == finish_wait)
+            {
+                core->unk_8A0 = 2;
+                HardwareBlendObject * blend = core->blend.object;
+                if (!core->blend.IsQueued())
+                {
+                    blend->blend.End(0x889, 1, 1);
+                    HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+                    commands->Append(core->blend.object);
+                }
+            }
+            ++wait_frame;
+            break;
+        case 2:
+        {
+            if (!core->blend.IsQueued())
+            {
+                core->unk_8A0 = 0;
+                core->phase = 3;
+            }
+            break;
+        }
+        }
+        DrawWateringMinigameFrame(core);
+    }
+}
+
 
 extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore *);
 
