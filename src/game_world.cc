@@ -3920,412 +3920,202 @@ void GameSceneWorld::RefreshMapTimeOfDayPalette()
     }
 }
 
-asm_unified(
-    ".text\n"
-    "thumb_func_start ChangeMap__14GameSceneWorldRC8Locationb\n"
-    "ChangeMap__14GameSceneWorldRC8Locationb:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x24\n"
-    "    adds r7, r0, #0\n"
-    "    mov r8, r1\n"
-    "    lsls r2, r2, #0x18\n"
-    "    lsrs r2, r2, #0x18\n"
-    "    str r2, [sp, #0xc]\n"
-    "    adds r4, r7, #0\n"
-    "    adds r4, #8\n"
-    "    movs r0, #0xcc\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r5, r7, r0\n"
-    "    cmp r4, r5\n"
-    "    beq .L08019C26\n"
-    ".L08019C10:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0\n"
-    "    beq .L08019C20\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".L08019C20:\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .L08019C10\n"
-    ".L08019C26:\n"
-    "    ldr r0, .L08019DF8 @ =gCurrentGameSceneScriptController\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .L08019DFC @ =0x000004DC\n"
-    "    adds r1, r1, r0\n"
-    "    mov sl, r1\n"
-    "    movs r5, #0\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #8\n"
-    "    str r2, [sp, #0x18]\n"
-    "    movs r3, #0xcc\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r3, r7, r3\n"
-    "    str r3, [sp, #0x1c]\n"
-    "    ldr r0, .L08019E00 @ =0x0000107C\n"
-    "    adds r0, r0, r7\n"
-    "    mov sb, r0\n"
-    "    movs r6, #0\n"
-    "    ldr r1, .L08019E04 @ =0x000010B0\n"
-    "    adds r4, r7, r1\n"
-    ".L08019C4C:\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r6, r1\n"
-    "    beq .L08019C62\n"
-    "    cmp r1, #0\n"
-    "    beq .L08019C62\n"
-    "    ldr r0, [r1, #0x24]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".L08019C62:\n"
-    "    stm r4!, {r6}\n"
-    "    adds r5, #1\n"
-    "    cmp r5, #6\n"
-    "    blo .L08019C4C\n"
-    "    mov r2, r8\n"
-    "    ldrh r0, [r2]\n"
-    "    lsls r0, r0, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    cmp r0, #2\n"
-    "    beq .L08019C92\n"
-    "    ldr r2, [r7, #4]\n"
-    "    ldr r0, [r2]\n"
-    "    cmp r0, #2\n"
-    "    bne .L08019C92\n"
-    "    ldr r3, .L08019E08 @ =0x00001050\n"
-    "    adds r0, r7, r3\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .L08019C92\n"
-    "    ldr r0, [r2, #0x2c]\n"
-    "    movs r2, #0xb0\n"
-    "    lsls r2, r2, #8\n"
-    "    bl CopyHardwareDma3\n"
-    ".L08019C92:\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r2, .L08019E0C @ =0x00001048\n"
-    "    adds r1, r7, r2\n"
-    "    ldr r2, [r1]\n"
-    "    ldr r3, .L08019E10 @ =0x0000104C\n"
-    "    adds r1, r7, r3\n"
-    "    ldrb r3, [r1]\n"
-    "    movs r1, #0x1e\n"
-    "    subs r1, r1, r3\n"
-    "    str r1, [sp]\n"
-    "    mov r1, r8\n"
-    "    bl SetLocation__17GameSceneWorldMapRC8LocationiUiUi\n"
-    "    ldr r0, .L08019E14 @ =0x00001024\n"
-    "    adds r4, r7, r0\n"
-    "    movs r5, #0\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r5, r0\n"
-    "    beq .L08019CC2\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019CC2\n"
-    "    movs r1, #3\n"
-    "    bl _._22EntityAuxiliarySprites\n"
-    ".L08019CC2:\n"
-    "    str r5, [r4]\n"
-    "    mov r4, sb\n"
-    "    movs r5, #0\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r5, r0\n"
-    "    beq .L08019CD8\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019CD8\n"
-    "    movs r1, #3\n"
-    "    bl _._22GameSceneWeatherEffect\n"
-    ".L08019CD8:\n"
-    "    str r5, [r4]\n"
-    "    ldr r1, .L08019E18 @ =0x00001028\n"
-    "    adds r4, r7, r1\n"
-    "    movs r5, #0\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r5, r0\n"
-    "    beq .L08019CF0\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019CF0\n"
-    "    movs r1, #3\n"
-    "    bl _._18WorldSpriteEffects\n"
-    ".L08019CF0:\n"
-    "    str r5, [r4]\n"
-    "    movs r2, #0\n"
-    "    str r2, [sp, #0x10]\n"
-    "    mov r3, sl\n"
-    "    str r3, [sp, #0x20]\n"
-    ".L08019CFA:\n"
-    "    ldr r1, [sp, #0x20]\n"
-    "    ldrb r0, [r1]\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    str r0, [sp, #0x14]\n"
-    "    cmp r0, #1\n"
-    "    bne .L08019D98\n"
-    "    ldrh r4, [r1, #2]\n"
-    "    lsls r4, r4, #0x16\n"
-    "    lsrs r4, r4, #0x16\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    cmp r4, r0\n"
-    "    bne .L08019D98\n"
-    "    ldr r2, .L08019E04 @ =0x000010B0\n"
-    "    adds r2, r2, r7\n"
-    "    mov sb, r2\n"
-    "    ldr r3, [sp, #0x10]\n"
-    "    lsls r0, r3, #2\n"
-    "    add sb, r0\n"
-    "    movs r0, #0x4c\n"
-    "    bl __builtin_new\n"
-    "    adds r6, r0, #0\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0, #0x64]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r0, [sp, #0x20]\n"
-    "    ldrh r0, [r0, #8]\n"
-    "    mov sl, r0\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r7, #0\n"
-    "    movs r2, #2\n"
-    "    movs r3, #0x1b\n"
-    "    bl __19GameSceneSpriteBaseP14GameObjectBaseUii\n"
-    "    ldr r0, .L08019E1C @ =__vt_20GameSceneGroupSprite\n"
-    "    str r0, [r6, #0x24]\n"
-    "    movs r1, #0x28\n"
-    "    adds r1, r1, r6\n"
-    "    mov r8, r1\n"
-    "    ldr r4, [r5]\n"
-    "    add r0, sp, #4\n"
-    "    ldr r3, [r4, #0xc]\n"
-    "    adds r1, r5, #0\n"
-    "    mov r2, sl\n"
-    "    bl _call_via_r3\n"
-    "    ldr r0, [sp, #4]\n"
-    "    ldrh r2, [r0]\n"
-    "    mov r0, r8\n"
-    "    ldr r3, [r4, #0x10]\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r3\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x48\n"
-    "    mov r2, sp\n"
-    "    ldrb r2, [r2, #0x14]\n"
-    "    strb r2, [r0]\n"
-    "    mov r4, sb\n"
-    "    ldr r1, [r4]\n"
-    "    cmp r6, r1\n"
-    "    beq .L08019D96\n"
-    "    cmp r1, #0\n"
-    "    beq .L08019D96\n"
-    "    ldr r0, [r1, #0x24]\n"
-    "    ldr r2, [r0, #8]\n"
-    "    adds r0, r1, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    ".L08019D96:\n"
-    "    str r6, [r4]\n"
-    ".L08019D98:\n"
-    "    ldr r3, [sp, #0x20]\n"
-    "    adds r3, #0xc\n"
-    "    str r3, [sp, #0x20]\n"
-    "    ldr r0, [sp, #0x10]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp, #0x10]\n"
-    "    cmp r0, #6\n"
-    "    blo .L08019CFA\n"
-    "    movs r0, #0xa0\n"
-    "    bl __builtin_new\n"
-    "    adds r1, r7, #0\n"
-    "    bl __22EntityAuxiliarySpritesP10GameObject\n"
-    "    ldr r1, .L08019E14 @ =0x00001024\n"
-    "    adds r5, r7, r1\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r4, r0\n"
-    "    beq .L08019DCA\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019DCA\n"
-    "    movs r1, #3\n"
-    "    bl _._22EntityAuxiliarySprites\n"
-    ".L08019DCA:\n"
-    "    str r4, [r5]\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    bl GetMapData\n"
-    "    adds r0, #0x24 @ MapData::environment\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .L08019E52\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, .L08019E20 @ =0x00001038\n"
-    "    adds r0, r7, r2\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #8\n"
-    "    cmp r1, #0x2e\n"
-    "    beq .L08019E2C\n"
-    "    cmp r1, #0x2e\n"
-    "    ble .L08019E24\n"
-    "    cmp r1, #0x2f\n"
-    "    beq .L08019E30\n"
-    "    b .L08019E34\n"
-    "    .align 2, 0\n"
-    ".L08019DF8: .word gCurrentGameSceneScriptController\n"
-    ".L08019DFC: .word 0x000004DC\n"
-    ".L08019E00: .word 0x0000107C\n"
-    ".L08019E04: .word 0x000010B0\n"
-    ".L08019E08: .word 0x00001050\n"
-    ".L08019E0C: .word 0x00001048\n"
-    ".L08019E10: .word 0x0000104C\n"
-    ".L08019E14: .word 0x00001024\n"
-    ".L08019E18: .word 0x00001028\n"
-    ".L08019E1C: .word __vt_20GameSceneGroupSprite\n"
-    ".L08019E20: .word 0x00001038\n"
-    ".L08019E24:\n"
-    "    cmp r1, #0x2c\n"
-    "    blt .L08019E34\n"
-    "    movs r0, #0\n"
-    "    b .L08019E36\n"
-    ".L08019E2C:\n"
-    "    movs r0, #1\n"
-    "    b .L08019E36\n"
-    ".L08019E30:\n"
-    "    movs r0, #2\n"
-    "    b .L08019E36\n"
-    ".L08019E34:\n"
-    "    ldr r0, [r0]\n"
-    ".L08019E36:\n"
-    "    cmp r0, #1\n"
-    "    beq .L08019E40\n"
-    "    cmp r0, #2\n"
-    "    beq .L08019E4A\n"
-    "    b .L08019E52\n"
-    ".L08019E40:\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #1\n"
-    "    bl SetWorldWeatherEffect\n"
-    "    b .L08019E52\n"
-    ".L08019E4A:\n"
-    "    adds r0, r7, #0\n"
-    "    movs r1, #0\n"
-    "    bl SetWorldWeatherEffect\n"
-    ".L08019E52:\n"
-    "    movs r0, #4\n"
-    "    bl __builtin_new\n"
-    "    ldr r1, [r7, #4]\n"
-    "    ldr r2, [r1, #4]\n"
-    "    adds r1, r7, #0\n"
-    "    bl __18WorldSpriteEffectsP10GameObjecti\n"
-    "    ldr r3, .L08019F28 @ =0x00001028\n"
-    "    adds r5, r7, r3\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r0, [r5]\n"
-    "    cmp r4, r0\n"
-    "    beq .L08019E78\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019E78\n"
-    "    movs r1, #3\n"
-    "    bl _._18WorldSpriteEffects\n"
-    ".L08019E78:\n"
-    "    str r4, [r5]\n"
-    "    adds r0, r7, #0\n"
-    "    bl RefreshWorldFireplaceSprite\n"
-    "    adds r0, r7, #0\n"
-    "    bl RefreshWorldVase\n"
-    "    adds r0, r7, #0\n"
-    "    bl RefreshWorldBeachHouseSprite\n"
-    "    adds r0, r7, #0\n"
-    "    bl RefreshWorldHillSeasonalSprites\n"
-    "    adds r0, r7, #0\n"
-    "    bl RefreshWorldWinterAndFireplaceSprites\n"
-    "    adds r0, r7, #0\n"
-    "    bl RepositionBlockedFarmHouseEntities\n"
-    "    ldr r4, [sp, #0x18]\n"
-    "    ldr r5, [sp, #0x1c]\n"
-    "    cmp r4, r5\n"
-    "    beq .L08019EBC\n"
-    ".L08019EA6:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0\n"
-    "    beq .L08019EB6\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x10]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".L08019EB6:\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .L08019EA6\n"
-    ".L08019EBC:\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019EEC\n"
-    "    ldr r1, .L08019F2C @ =0x00001038\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L08019F30 @ =0x0000214C\n"
-    "    adds r0, r0, r2\n"
-    "    bl HasRegisteredEvents__C14GameEventState\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .L08019EE6\n"
-    "    ldr r3, .L08019F34 @ =0x00001054\n"
-    "    adds r0, r7, r3\n"
-    "    ldr r0, [r0]\n"
-    "    bl IsBackgroundMusicActive__9GameScene\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .L08019EEC\n"
-    ".L08019EE6:\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateWorldBackgroundAudio\n"
-    ".L08019EEC:\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    bl GetMapData\n"
-    "    adds r0, #0x24 @ MapData::environment\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .L08019F16\n"
-    "    movs r1, #0x82\n"
-    "    lsls r1, r1, #5\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, [r0]\n"
-    "    lsls r1, r2, #0xb\n"
-    "    lsrs r1, r1, #0x1b\n"
-    "    lsls r2, r2, #5\n"
-    "    lsrs r2, r2, #0x1a\n"
-    "    adds r0, r7, #0\n"
-    "    movs r3, #1\n"
-    "    bl UpdateWorldTimeOfDayPalettes\n"
-    ".L08019F16:\n"
-    "    add sp, #0x24\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".L08019F28: .word 0x00001028\n"
-    ".L08019F2C: .word 0x00001038\n"
-    ".L08019F30: .word 0x0000214C\n"
-    ".L08019F34: .word 0x00001054\n"
-);
+extern "C" void RepositionBlockedFarmHouseEntities(GameSceneWorld & world);
 
+typedef void (*DestroyChangeMapIconEntry)(GameSceneGroupSprite *, i32);
+
+// The legacy sprite ABI places its vtable pointer after the base fields.
+enum
+{
+    GroupSpriteVtableOffset = sizeof(GameSceneSpriteBase) - sizeof(void *),
+    DeletingDestructorOffset = 8,
+    DestroyAndReleaseSprite = 3,
+};
+static inline void DestroyChangeMapIcon(GameSceneGroupSprite * sprite)
+{
+    u8 * const vtable = *reinterpret_cast<u8 **>(reinterpret_cast<u8 *>(sprite) + GroupSpriteVtableOffset);
+    DestroyChangeMapIconEntry const destroy = *reinterpret_cast<DestroyChangeMapIconEntry *>(vtable + DeletingDestructorOffset);
+    destroy(sprite, DestroyAndReleaseSprite);
+}
+
+static inline void ClearChangeMapIcon(SmartPtr<GameSceneGroupSprite> * slot, GameSceneGroupSprite * replacement)
+{
+    GameSceneGroupSprite * previous = slot->Get();
+    if (replacement != previous && previous)
+        DestroyChangeMapIcon(previous);
+    // SmartPtr stores only the owned pointer. Keep the legacy destructor dispatch above.
+    *reinterpret_cast<GameSceneGroupSprite **>(slot) = replacement;
+}
+
+static inline void ReplaceChangeMapIcon(SmartPtr<GameSceneGroupSprite> * owner, GameSceneGroupSprite * replacement)
+{
+    SmartPtr<GameSceneGroupSprite> * slot = owner;
+    GameSceneGroupSprite * previous = slot->Get();
+    if (replacement != previous && previous)
+        DestroyChangeMapIcon(previous);
+    // SmartPtr stores only the owned pointer. Keep the legacy destructor dispatch above.
+    *reinterpret_cast<GameSceneGroupSprite **>(slot) = replacement;
+    // This dead assignment keeps the native Thumb register allocation.
+    owner = nullptr;
+}
+
+// Keep the original Thumb entry and its byte-sized audio flag.
+extern "C" void ChangeWorldMap(GameSceneWorld * world, Location const * location, u8 update_audio) asm(
+    "ChangeMap__14GameSceneWorldRC8Locationb");
+void ChangeWorldMap(GameSceneWorld * world, Location const * location, u8 update_audio)
+{
+    AEntity ** entity;
+    AEntity ** entity_end;
+    GameSceneEventIconRecord const * icon_records;
+    u32 icon_index;
+    u32 icon_count;
+    u32 icon_state;
+    void ** weather_slot;
+    AEntity ** first_entity;
+    AEntity ** end_entity;
+    {
+        entity = world->data.entities;
+        entity_end = world->data.EntitiesEnd();
+        if (entity != entity_end)
+            do
+            {
+                AEntity * current_entity = *entity;
+                if (current_entity)
+                    current_entity->vfunc_14();
+                entity++;
+            } while (entity != entity_end);
+    }
+    icon_records = gCurrentGameSceneScriptController->event_icon_records;
+
+    {
+        u32 slot_index = 0;
+        first_entity = world->data.entities;
+        end_entity = world->data.EntitiesEnd();
+        weather_slot = reinterpret_cast<void **>(&world->weather_effect);
+        u32 slot_count;
+        do
+        {
+            ClearChangeMapIcon(world->event_icon_sprites.Begin() + slot_index, nullptr);
+            slot_index++;
+            slot_count = ARRAY_COUNT(((GameSceneWorldEventIconSprites *)nullptr)->slots);
+        } while (slot_index < slot_count);
+    }
+    if (location->map != MAP_FARM)
+    {
+        GameSceneWorldMap * map = world->data.map.value;
+        if (map->map == MAP_FARM)
+        {
+            void * farm_tiles = world->farm_tile_attributes;
+            if (farm_tiles)
+                CopyHardwareDma3(map->tile_attributes, farm_tiles, 128 * 88 * sizeof(FieldRenderTileAttributes));
+        }
+    }
+    {
+        GameSceneWorldMap * map = world->data.map.value;
+        map->SetLocation(
+            *location, world->time_of_day_period, world->time_palette_blend,
+            30 - world->time_palette_blend);
+    }
+    world->data.entity_auxiliary_sprites = nullptr;
+    {
+        SmartPtr<GameSceneWeatherEffect> * weather = reinterpret_cast<SmartPtr<GameSceneWeatherEffect> *>(weather_slot);
+        *weather = nullptr;
+    }
+    world->data.sprite_effects = nullptr;
+    icon_index = 0;
+    do
+    {
+        GameSceneEventIconRecord const * entry = &icon_records[icon_index];
+        icon_state = entry->state;
+        if (icon_state == 1)
+        {
+            u32 icon_map = entry->location.map;
+            if (icon_map == world->vfunc_14())
+            {
+                SmartPtr<GameSceneGroupSprite> * slot;
+                slot = world->event_icon_sprites.Begin();
+                slot += icon_index;
+                // These scopes keep the owning slot live across the sprite construction.
+                do
+                {
+                    do
+                    {
+                        ReplaceChangeMapIcon(
+                            slot,
+                            new GameSceneGroupSprite(
+                                world->GetObjectIconArchive(), entry->icon_id,
+                                world, 2, 0x1B));
+                    } while (0);
+                } while (0);
+            }
+        }
+
+        icon_index++;
+        icon_count = ARRAY_COUNT(((GameSceneWorldEventIconSprites *)nullptr)->slots);
+    } while (icon_index < icon_count);
+    world->data.entity_auxiliary_sprites =
+        new EntityAuxiliarySprites(world);
+    if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        i32 map_id = world->data.map->map;
+        u32 const * saved_weather = &world->save->clock.weather_today;
+        i32 weather;
+        switch (static_cast<MaryMapId>(map_id))
+        {
+            case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+            case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+                weather = WEATHER_SUNNY;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+                weather = WEATHER_RAIN;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+                weather = WEATHER_SNOW;
+                break;
+            default:
+                weather = *saved_weather;
+                break;
+        }
+        switch (weather)
+        {
+            case WEATHER_RAIN:
+                SetWorldWeatherEffect(*world, GameSceneWeatherEffect::RAIN);
+                break;
+            case WEATHER_SNOW:
+                SetWorldWeatherEffect(*world, GameSceneWeatherEffect::SNOW);
+                break;
+        }
+    }
+    world->data.sprite_effects =
+        new WorldSpriteEffects(world, world->data.map->map_data_id);
+    RefreshWorldFireplaceSprite(*world);
+    RefreshWorldVase(*world);
+    RefreshWorldBeachHouseSprite(*world);
+    RefreshWorldHillSeasonalSprites(*world);
+    RefreshWorldWinterAndFireplaceSprites(*world);
+    RepositionBlockedFarmHouseEntities(*world);
+    {
+        AEntity ** entity = first_entity;
+        AEntity ** entity_end = end_entity;
+        if (entity != entity_end)
+            do
+            {
+                AEntity * current_entity = *entity;
+                if (current_entity)
+                    current_entity->vfunc_10();
+                entity++;
+            } while (entity != entity_end);
+    }
+    if (update_audio &&
+        (!world->save->event_state.HasRegisteredEvents() ||
+         !world->scene->IsBackgroundMusicActive()))
+        UpdateWorldBackgroundAudio(*world);
+    if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        GameCalendar const & calendar = *world->calendar;
+        UpdateWorldTimeOfDayPalettes(*world, calendar.time.clock_hour, calendar.time.clock_minute, 1);
+    }
+}
 
 bool GameSceneWorld::CanLeaveFootprints(Location const & location)
 {
