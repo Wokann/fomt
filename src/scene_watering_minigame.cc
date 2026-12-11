@@ -5,6 +5,7 @@
 #include "hardware_input.hh"
 // The UI scene allocates its concrete minigame core.
 #include <new>
+#include <string.h>
 #include "gbaio.h"
 #include "compression.hh"
 #include "hardware_dma.hh"
@@ -8266,6 +8267,118 @@ asm_unified(
     ".Lwatering_11_1460: .word 0x8c4\n"
     ".Lwatering_11_1464: .word 0x89c\n"
     "\n"
+    "\n"
+);
+
+#if defined(REGION_US) || defined(REGION_EU)
+extern "C" void CopyWateringScorePrefix(void *, void const *, u32) asm("memcpy");
+
+extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
+{
+    char digits[4];
+    char prefix_copy[8];
+    char lead_copy[16];
+    char suffix_copy[12];
+    char message[36] ALIGN(4);
+    u16 display_flags;
+
+    FormatSignedDecimal(core->target_score, digits, 0);
+    // The original copies the six-byte command prefix through the library.
+    CopyWateringScorePrefix(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, 6);
+    memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, 15);
+    memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, 10);
+
+    char const * score_prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
+    char * building_message = message;
+    asm("" : "+l"(building_message));
+    u32 const control = *reinterpret_cast<u32 const *>(score_prefix);
+    *reinterpret_cast<volatile u32 *>(message) = control;
+    u16 const tail = *reinterpret_cast<u16 const *>(score_prefix + sizeof(control));
+    *reinterpret_cast<volatile u16 *>(building_message + 4) = tail;
+    *reinterpret_cast<volatile u32 *>(message) = control;
+    *reinterpret_cast<volatile u16 *>(building_message + 4) = tail;
+    strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
+    strcat(building_message, digits);
+    strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+
+    i32 elapsed_frames = 0;
+    u16 * flags = &display_flags;
+    i32 clear = 0;
+    WateringMinigameCellAnimationState * cell = core->cell_animations;
+    for (i32 index = ARRAY_COUNT(core->cell_animations) - 1; index >= 0; --index)
+    {
+        cell->watered = clear;
+        cell->sparkling = clear;
+        ++cell;
+    }
+    i32 pending_score = 1;
+    {
+        u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
+        u16 const value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        *flags = value;
+        *shadow = value;
+    }
+
+    HideUiWindowPortrait(core->ui_state.Get());
+    {
+        UiStateOwner * window = core->ui_state.Get();
+        HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+        window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+    }
+    DrawWateringMinigameFrame(core);
+
+    if (core->phase == 1) do
+    {
+        UpdateHardwareFrame(core);
+        i32 previous_state = core->ui_state.Get()->GetState();
+        {
+            UiStateOwner * window = core->ui_state.Get();
+            HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+            HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+            HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+            HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+            HardwareMusicPlayerSlot * music = &core->music_player_1;
+            u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+            switch (next_state)
+            {
+            case 0:
+                if (pending_score == 0)
+                    core->phase = 2;
+                else
+                    OpenUiWindow(core->ui_state.Get());
+                break;
+            case 3:
+                if (previous_state == 1)
+                {
+                    SetUiWindowText(core->ui_state.Get(), message);
+                    core->ui_state.Get()->DisableResume();
+                    pending_score = 0;
+                }
+                // Fall through to the window timeout.
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+                if (++elapsed_frames > 120)
+                {
+                    core->ui_state.Get()->EnableResume();
+                    CloseUiWindow(core->ui_state.Get());
+                }
+                break;
+            }
+        }
+        DrawWateringMinigameFrame(core);
+    } while (core->phase == 1);
+}
+#elif defined(REGION_JP) || defined(REGION_DE)
+asm_unified(
     "thumb_func_start ShowWateringMinigameTargetScore\n"
     "ShowWateringMinigameTargetScore:\n"
     "push {r4, r5, r6, r7, lr}\n"
@@ -8849,6 +8962,10 @@ asm_unified(
 #endif
 #endif
     "\n"
+);
+#endif
+
+asm_unified(
     "thumb_func_start RunWateringMinigameDemonstration\n"
     "RunWateringMinigameDemonstration:\n"
     "push {r4, r5, r6, r7, lr}\n"
