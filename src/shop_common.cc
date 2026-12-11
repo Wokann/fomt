@@ -2984,1912 +2984,516 @@ asm_unified(
     "pop {r0}\n"
     "bx r0\n"
     ".align 2, 0\n"
-#if defined(REGION_JP)
+);
+
+extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
+{
+    enum {
+        FirstRowY = 40,
+        SecondRowY = 56,
+        ThirdRowY = 72,
+        FourthRowY = 88,
+        AboveFirstRowY = 24,
+        RowHeight = 16,
+        ScrollStep = 4,
+        ViewportHeight = 160,
+    };
+
+    i32 last_row_y = FirstRowY;
+    switch (row_count) {
+    case 0:
+        last_row_y = FirstRowY;
+        break;
+    case 1:
+        break;
+    case 2:
+        last_row_y = SecondRowY;
+        break;
+    case 3:
+        last_row_y = ThirdRowY;
+        break;
+    default:
+        last_row_y = FourthRowY;
+        break;
+    }
+
+    // A new press and an acknowledged press share the final byte store.
+    {
+        u8 * latch = &shop->confirm_ready;
+        u8 level;
+        if (shop->confirm_ready == 0 || (level = shop->confirm_pending, level != 0)) {
+            if (static_cast<i16>(GetHardwarePressedKeys(&shop->state)) & A_BUTTON) {
+                latch = &shop->confirm_pending;
+                level = 1;
+                goto store_confirm;
+            }
+        } else {
+        store_confirm:
+            *latch = level;
+        }
+    }
+
+    {
+        u8 * latch = &shop->cancel_ready;
+        u8 level;
+        if (shop->cancel_ready == 0 || (level = shop->cancel_pending, level != 0)) {
+            if (static_cast<i16>(GetHardwarePressedKeys(&shop->state)) & B_BUTTON) {
+                latch = &shop->cancel_pending;
+                level = 1;
+                goto store_cancel;
+            }
+        } else {
+        store_cancel:
+            *latch = level;
+        }
+    }
+
+    // Only a single held direction or shoulder button drives the list.
+    u16 held_keys = GetHardwareHeldKeys(&shop->state);
+    {
+        i32 & scroll_frames = shop->cursor.scroll_frames;
+        if (scroll_frames) {
+            i32 remaining;
+            if (scroll_frames > 0) {
+                shop->scroll_y += ScrollStep;
+                remaining = scroll_frames - 1;
+            } else {
+                shop->scroll_y -= ScrollStep;
+                remaining = scroll_frames + 1;
+            }
+            scroll_frames = remaining;
+            goto publish_scroll;
+        }
+    }
+
+    {
+        i32 move_up = 0;
+        if ((static_cast<i16>(GetHardwareRepeatedKeys(&shop->state)) & DPAD_UP)
+            && !(held_keys & (KEYS_MASK & ~DPAD_UP)))
+            move_up = 1;
+
+        if (move_up) {
+            if (shop->confirm_pending) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = 0;
+            if (shop->cancel_pending) {
+                shop->cancel_ready = 1;
+                shop->cancel_pending = 0;
+                return;
+            }
+            shop->cancel_ready = 0;
+
+            if (shop->cursor.y.value > FirstRowY) {
+                switch (shop->cursor.y.value) {
+                case AboveFirstRowY:
+                case FirstRowY:
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = FirstRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case FourthRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                }
+                --shop->selected_row;
+                shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            } else if (shop->scroll_y > 0) {
+                shop->cursor.scroll_frames = -ScrollStep;
+                --shop->selected_row;
+                goto scroll_with_sound;
+            } else {
+                shop->scroll_y = 0;
+            }
+            goto publish_scroll;
+        }
+    }
+
+    // Vertical moves share the sound and scroll tails with ongoing scrolls.
+    {
+        i32 move_down;
+        move_down = 0;
+        if ((static_cast<i16>(GetHardwareRepeatedKeys(&shop->state)) & DPAD_DOWN)
+            && !(held_keys & (KEYS_MASK & ~DPAD_DOWN)))
+            move_down = 1;
+
+        if (move_down) {
+            u32 confirm;
+            confirm = shop->confirm_pending;
+            if (confirm) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = confirm;
+            {
+                u32 cancel = shop->cancel_pending;
+                if (cancel) {
+                    shop->cancel_ready = 1;
+                    shop->cancel_pending = confirm;
+                    return;
+                }
+                shop->cancel_ready = cancel;
+            }
+
+            i16 scroll_limit;
+            scroll_limit = shop->scroll.value->bottom_limit;
+            i16 bottom;
+            bottom = scroll_limit - ViewportHeight;
+            if (shop->cursor.y.value < last_row_y) {
+                switch (shop->cursor.y.value) {
+                case FirstRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = FourthRowY;
+                    break;
+                }
+                ++shop->selected_row;
+                shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            } else if (shop->scroll_y >= bottom) {
+                shop->scroll_y = bottom;
+            } else {
+                shop->cursor.scroll_frames = ScrollStep;
+                ++shop->selected_row;
+            scroll_with_sound:
+                shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            }
+        publish_scroll:
+            SetScrollPosition(shop->scroll.value, shop->scroll_y);
+            return;
+        }
+    }
+
+    {
+        i32 page_right = 0;
+        if ((static_cast<i16>(GetHardwareRepeatedKeys(&shop->state)) & DPAD_RIGHT)
+            && !(held_keys & (KEYS_MASK & ~DPAD_RIGHT)))
+            page_right = 1;
+
+        if (page_right) {
+            u32 confirm = shop->confirm_pending;
+            if (confirm) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = confirm;
+            {
+                u32 cancel = shop->cancel_pending;
+                if (cancel) {
+                    shop->cancel_ready = 1;
+                    shop->cancel_pending = confirm;
+                    return;
+                }
+                shop->cancel_ready = cancel;
+            }
+
+            i16 scroll_limit = shop->scroll.value->bottom_limit;
+            i16 bottom = scroll_limit - ViewportHeight;
+            i32 cursor_y = shop->cursor.y.value;
+            if (cursor_y < ThirdRowY) {
+                switch (cursor_y) {
+                case FirstRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = FourthRowY;
+                    break;
+                }
+
+                cursor_y = shop->cursor.y.value;
+                if (cursor_y > last_row_y) {
+                    switch (cursor_y) {
+                    case AboveFirstRowY:
+                    case FirstRowY:
+                        break;
+                    case SecondRowY:
+                        shop->cursor.y.value = FirstRowY;
+                        break;
+                    case ThirdRowY:
+                        shop->cursor.y.value = SecondRowY;
+                        break;
+                    case FourthRowY:
+                        shop->cursor.y.value = ThirdRowY;
+                        break;
+                    }
+                    return;
+                }
+
+                ++shop->selected_row;
+                switch (cursor_y) {
+                case FirstRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = FourthRowY;
+                    break;
+                }
+                {
+                    i32 next_row_y = shop->cursor.y.value;
+                    if (next_row_y > last_row_y) {
+                        switch (next_row_y) {
+                        case AboveFirstRowY:
+                        case FirstRowY:
+                            break;
+                        case SecondRowY:
+                            shop->cursor.y.value = FirstRowY;
+                            break;
+                        case ThirdRowY:
+                            shop->cursor.y.value = SecondRowY;
+                            break;
+                        case FourthRowY:
+                            shop->cursor.y.value = ThirdRowY;
+                            break;
+                        }
+                    } else {
+                        ++shop->selected_row;
+                        shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+                    return;
+                    }
+                }
+            } else if (cursor_y == ThirdRowY) {
+                shop->cursor.y.value = FourthRowY;
+                if (shop->cursor.y.value > last_row_y) {
+                    shop->cursor.y.value = ThirdRowY;
+                } else if (shop->scroll_y >= bottom) {
+                    shop->scroll_y = bottom;
+                    ++shop->selected_row;
+                    shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+                    return;
+                } else {
+                    shop->cursor.scroll_frames = ScrollStep;
+                    shop->selected_row += 2;
+                    shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+                    return;
+                }
+            } else if (shop->scroll_y >= bottom) {
+                shop->scroll_y = bottom;
+                return;
+            } else if (shop->scroll_y >= bottom - RowHeight) {
+                shop->cursor.scroll_frames = ScrollStep;
+                ++shop->selected_row;
+                shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+                    return;
+            } else {
+                shop->cursor.scroll_frames = 2 * ScrollStep;
+                shop->selected_row += 2;
+                shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+                    return;
+            }
+            shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            return;
+        }
+    }
+
+    {
+        i32 page_left = 0;
+        if ((static_cast<i16>(GetHardwareRepeatedKeys(&shop->state)) & DPAD_LEFT)
+            && !(held_keys & (KEYS_MASK & ~DPAD_LEFT)))
+            page_left = 1;
+
+        if (page_left) {
+            u32 confirm = shop->confirm_pending;
+            if (confirm) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = confirm;
+            {
+                u32 cancel = shop->cancel_pending;
+                if (cancel) {
+                    shop->cancel_ready = 1;
+                    shop->cancel_pending = confirm;
+                    return;
+                }
+                shop->cancel_ready = cancel;
+            }
+
+            if (shop->cursor.y.value > SecondRowY) {
+                switch (shop->cursor.y.value) {
+                case ThirdRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case FourthRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                }
+                switch (shop->cursor.y.value) {
+                case AboveFirstRowY:
+                case FirstRowY:
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = FirstRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case FourthRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                }
+                shop->selected_row -= 2;
+            } else if (shop->cursor.y.value == SecondRowY) {
+                shop->cursor.y.value = FirstRowY;
+                if (shop->scroll_y <= 0) {
+                    --shop->selected_row;
+                } else {
+                    shop->cursor.scroll_frames = -ScrollStep;
+                    shop->selected_row -= 2;
+                }
+            } else if (shop->scroll_y <= 0) {
+                shop->scroll_y = 0;
+                return;
+            } else if (shop->scroll_y <= RowHeight) {
+                shop->cursor.scroll_frames = -ScrollStep;
+                --shop->selected_row;
+            } else {
+                shop->cursor.scroll_frames = -2 * ScrollStep;
+                shop->selected_row -= 2;
+            }
+            shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            return;
+        }
+    }
+
+    {
+        i32 scroll_down = 0;
+        i32 shoulder_keys = GetHardwareRepeatedKeys(&shop->state) >> 8;
+        i32 shoulder_mask = R_BUTTON >> 8;
+        shoulder_mask &= shoulder_keys;
+        if (shoulder_mask && !(held_keys & (KEYS_MASK & ~R_BUTTON)))
+            scroll_down = 1;
+
+        if (scroll_down) {
+            u32 confirm = shop->confirm_pending;
+            if (confirm) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = confirm;
+            {
+                u32 cancel = shop->cancel_pending;
+                if (cancel) {
+                    shop->cancel_ready = 1;
+                    shop->cancel_pending = confirm;
+                    return;
+                }
+                shop->cancel_ready = cancel;
+            }
+
+            i16 scroll_limit = shop->scroll.value->bottom_limit;
+            i16 bottom = scroll_limit - ViewportHeight;
+            if (shop->scroll_y >= bottom) {
+                shop->scroll_y = bottom;
+                return;
+            }
+
+            shop->cursor.scroll_frames = ScrollStep;
+            shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            if (shop->cursor.y.value > FirstRowY) {
+                switch (shop->cursor.y.value) {
+                case AboveFirstRowY:
+                case FirstRowY:
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = FirstRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case FourthRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                }
+            } else {
+                ++shop->selected_row;
+            }
+            return;
+        }
+    }
+
+    {
+        i16 scroll_up = 0;
+        i32 shoulder_keys = GetHardwareRepeatedKeys(&shop->state) >> 8;
+        i32 shoulder_mask = L_BUTTON >> 8;
+        shoulder_mask &= shoulder_keys;
+        if (shoulder_mask && !(held_keys & (KEYS_MASK & ~L_BUTTON)))
+            scroll_up = 1;
+
+        if (scroll_up) {
+            u32 confirm = shop->confirm_pending;
+            if (confirm) {
+                shop->confirm_ready = 1;
+                shop->confirm_pending = 0;
+                return;
+            }
+            shop->confirm_ready = confirm;
+            {
+                u32 cancel = shop->cancel_pending;
+                if (cancel) {
+                    shop->cancel_ready = 1;
+                    shop->cancel_pending = confirm;
+                    return;
+                }
+                shop->cancel_ready = cancel;
+            }
+
+            if (shop->scroll_y <= 0) {
+                shop->scroll_y = 0;
+                return;
+            }
+
+            shop->cursor.scroll_frames = -ScrollStep;
+            shop->music.Start(AUDIO_SFX_MENU_CURSOR);
+            if (shop->cursor.y.value < FourthRowY) {
+                switch (shop->cursor.y.value) {
+                case FirstRowY:
+                    shop->cursor.y.value = SecondRowY;
+                    break;
+                case SecondRowY:
+                    shop->cursor.y.value = ThirdRowY;
+                    break;
+                case ThirdRowY:
+                    shop->cursor.y.value = FourthRowY;
+                    break;
+                }
+            } else {
+                --shop->selected_row;
+            }
+            return;
+        }
+    }
+
+    if (shop->confirm_pending) {
+        shop->confirm_ready = 1;
+        shop->confirm_pending = 0;
+        return;
+    }
+    if (shop->cancel_pending) {
+        shop->cancel_ready = 1;
+        shop->cancel_pending = 0;
+    }
+}
+
+asm_unified(
     ".align 2, 0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-    "thumb_func_start UpdateShopInputState\n"
-    "UpdateShopInputState:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r4, r0, #0\n"
-    "movs r7, #0x28\n"
-    "cmp r1, #1\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10d0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_10e8\n"
-#endif
-    "cmp r1, #1\n"
-#if defined(REGION_JP)
-    "blo .Lshop_common_10d0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "blo .Lshop_common_10e8\n"
-#endif
-    "cmp r1, #2\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10ca\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_10e2\n"
-#endif
-    "cmp r1, #3\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10ce\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_10e6\n"
-#endif
-    "movs r7, #0x58\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_10d0\n"
-    ".Lshop_common_10ca:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_10e8\n"
-    ".Lshop_common_10e2:\n"
-#endif
-    "movs r7, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_10d0\n"
-    ".Lshop_common_10ce:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_10e8\n"
-    ".Lshop_common_10e6:\n"
-#endif
-    "movs r7, #0x48\n"
-#if defined(REGION_JP)
-    ".Lshop_common_10d0:\n"
-    "ldr r0, .Lshop_common_1150\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_10e8:\n"
-    "ldr r0, .Lshop_common_1168\n"
-#endif
-    "adds r1, r4, r0\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10e6\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_10fe\n"
-#endif
-    "movs r2, #0xd4\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r4, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10fc\n"
-    ".Lshop_common_10e6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1114\n"
-    ".Lshop_common_10fe:\n"
-#endif
-    "adds r0, r4, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #1\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_10fe\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1116\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_10fc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1114:\n"
-#endif
-    "strb r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_10fe:\n"
-    "ldr r2, .Lshop_common_1154\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1116:\n"
-    "ldr r2, .Lshop_common_116c\n"
-#endif
-    "adds r1, r4, r2\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1112\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_112a\n"
-#endif
-    "subs r2, #1\n"
-    "adds r0, r4, r2\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1126\n"
-    ".Lshop_common_1112:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_113e\n"
-    ".Lshop_common_112a:\n"
-#endif
-    "adds r0, r4, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1128\n"
-    "ldr r0, .Lshop_common_1158\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1140\n"
-    "ldr r0, .Lshop_common_1170\n"
-#endif
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1126:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_113e:\n"
-#endif
-    "strb r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1128:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1140:\n"
-#endif
-    "adds r0, r4, #0\n"
-    "bl GetHardwareHeldKeys\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r5, r0, #0x10\n"
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_116a\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1182\n"
-#endif
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_115c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1174\n"
-#endif
-    "ldrh r0, [r4, #0xc]\n"
-    "adds r0, #4\n"
-    "strh r0, [r4, #0xc]\n"
-    "ldr r0, [r1]\n"
-    "subs r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1166\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_117e\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1150: .word 0x6a1\n"
-    ".Lshop_common_1154: .word 0x6a3\n"
-    ".Lshop_common_1158: .word 0x6a2\n"
-    ".Lshop_common_115c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1168: .word 0x6a1\n"
-    ".Lshop_common_116c: .word 0x6a3\n"
-    ".Lshop_common_1170: .word 0x6a2\n"
-    ".Lshop_common_1174:\n"
-#endif
-    "ldrh r0, [r4, #0xc]\n"
-    "subs r0, #4\n"
-    "strh r0, [r4, #0xc]\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1166:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_117e:\n"
-#endif
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12f2\n"
-    ".Lshop_common_116a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_130a\n"
-    ".Lshop_common_1182:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x40\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1184\n"
-    "ldr r0, .Lshop_common_11a4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_119c\n"
-    "ldr r0, .Lshop_common_11bc\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_1184\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_119c\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1184:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_119c:\n"
-#endif
-    "cmp r6, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1228\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1240\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r5, r4, r0\n"
-    "ldrb r3, [r5]\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_11ac\n"
-    "ldr r1, .Lshop_common_11a8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_11c4\n"
-    "ldr r1, .Lshop_common_11c0\n"
-#endif
-    "adds r0, r4, r1\n"
-    "movs r2, #0\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "strb r2, [r5]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_11a4: .word 0x3bf\n"
-    ".Lshop_common_11a8: .word 0x6a1\n"
-    ".Lshop_common_11ac:\n"
-    "ldr r2, .Lshop_common_11c8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_11bc: .word 0x3bf\n"
-    ".Lshop_common_11c0: .word 0x6a1\n"
-    ".Lshop_common_11c4:\n"
-    "ldr r2, .Lshop_common_11e0\n"
-#endif
-    "adds r0, r4, r2\n"
-    "strb r3, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_11cc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_11e4\n"
-#endif
-    "adds r5, r4, r0\n"
-    "ldrb r2, [r5]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_11d4\n"
-    "ldr r2, .Lshop_common_11d0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_11ec\n"
-    "ldr r2, .Lshop_common_11e8\n"
-#endif
-    "adds r1, r4, r2\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "strb r3, [r5]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_11c8: .word 0x6a1\n"
-    ".Lshop_common_11cc: .word 0x6a2\n"
-    ".Lshop_common_11d0: .word 0x6a3\n"
-    ".Lshop_common_11d4:\n"
-    "ldr r1, .Lshop_common_11f8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_11e0: .word 0x6a1\n"
-    ".Lshop_common_11e4: .word 0x6a2\n"
-    ".Lshop_common_11e8: .word 0x6a3\n"
-    ".Lshop_common_11ec:\n"
-    "ldr r1, .Lshop_common_1210\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x28\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_120e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1226\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_11fc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1214\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_1208\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1220\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1200\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1218\n"
-#endif
-    "cmp r0, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1204\n"
-    "b .Lshop_common_1208\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_121c\n"
-    "b .Lshop_common_1220\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_11f8: .word 0x6a3\n"
-    ".Lshop_common_11fc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1210: .word 0x6a3\n"
-    ".Lshop_common_1214:\n"
-#endif
-    "movs r0, #0x28\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1206\n"
-    ".Lshop_common_1200:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_121e\n"
-    ".Lshop_common_1218:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1206\n"
-    ".Lshop_common_1204:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_121e\n"
-    ".Lshop_common_121c:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1206:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_121e:\n"
-#endif
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1208:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1220:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12ba\n"
-    ".Lshop_common_120e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_12d2\n"
-    ".Lshop_common_1226:\n"
-#endif
-    "movs r1, #0xc\n"
-    "ldrsh r0, [r4, r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_12d4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_12ec\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #4\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12e6\n"
-    ".Lshop_common_1228:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_12fe\n"
-    ".Lshop_common_1240:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x80\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1242\n"
-    "ldr r0, .Lshop_common_1294\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_125a\n"
-    "ldr r0, .Lshop_common_12ac\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_1242\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_125a\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1242:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_125a:\n"
-#endif
-    "cmp r6, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_12fe\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1316\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r3, r4, r0\n"
-    "ldrb r2, [r3]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1254\n"
-    "b .Lshop_common_1674\n"
-    ".Lshop_common_1254:\n"
-    "ldr r1, .Lshop_common_1298\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_126c\n"
-    "b .Lshop_common_168c\n"
-    ".Lshop_common_126c:\n"
-    "ldr r1, .Lshop_common_12b0\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_129c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_12b4\n"
-#endif
-    "adds r3, r4, r0\n"
-    "ldrb r1, [r3]\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1266\n"
-    "b .Lshop_common_169c\n"
-    ".Lshop_common_1266:\n"
-    "ldr r2, .Lshop_common_12a0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_127e\n"
-    "b .Lshop_common_16b4\n"
-    ".Lshop_common_127e:\n"
-    "ldr r2, .Lshop_common_12b8\n"
-#endif
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "ldr r0, [r4, #0x1c]\n"
-    "movs r1, #0xe\n"
-    "ldrsh r0, [r0, r1]\n"
-    "subs r0, #0xa0\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r2, r0, #0x10\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, r7\n"
-#if defined(REGION_JP)
-    "bge .Lshop_common_12c8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bge .Lshop_common_12e0\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_12ae\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_12c6\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_12a4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_12bc\n"
-#endif
-    "cmp r0, #0x28\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_12aa\n"
-    "b .Lshop_common_12b6\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_12c2\n"
-    "b .Lshop_common_12ce\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1294: .word 0x37f\n"
-    ".Lshop_common_1298: .word 0x6a1\n"
-    ".Lshop_common_129c: .word 0x6a2\n"
-    ".Lshop_common_12a0: .word 0x6a3\n"
-    ".Lshop_common_12a4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_12ac: .word 0x37f\n"
-    ".Lshop_common_12b0: .word 0x6a1\n"
-    ".Lshop_common_12b4: .word 0x6a2\n"
-    ".Lshop_common_12b8: .word 0x6a3\n"
-    ".Lshop_common_12bc:\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_12b2\n"
-    "b .Lshop_common_12b6\n"
-    ".Lshop_common_12aa:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_12ca\n"
-    "b .Lshop_common_12ce\n"
-    ".Lshop_common_12c2:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12b4\n"
-    ".Lshop_common_12ae:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_12cc\n"
-    ".Lshop_common_12c6:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12b4\n"
-    ".Lshop_common_12b2:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_12cc\n"
-    ".Lshop_common_12ca:\n"
-#endif
-    "movs r0, #0x58\n"
-#if defined(REGION_JP)
-    ".Lshop_common_12b4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_12cc:\n"
-#endif
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_12b6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_12ce:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_12ba:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_12d2:\n"
-#endif
-    "str r0, [r4, #0x10]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x18\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12f2\n"
-    ".Lshop_common_12c8:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_130a\n"
-    ".Lshop_common_12e0:\n"
-#endif
-    "movs r0, #0xc\n"
-    "ldrsh r1, [r4, r0]\n"
-    "lsls r0, r2, #0x10\n"
-    "asrs r0, r0, #0x10\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "blt .Lshop_common_12d8\n"
-    ".Lshop_common_12d4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "blt .Lshop_common_12f0\n"
-    ".Lshop_common_12ec:\n"
-#endif
-    "strh r2, [r4, #0xc]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_12f2\n"
-    ".Lshop_common_12d8:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_130a\n"
-    ".Lshop_common_12f0:\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #4\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_12e6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_12fe:\n"
-#endif
-    "str r0, [r4, #0x10]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x18\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-#if defined(REGION_JP)
-    ".Lshop_common_12f2:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_130a:\n"
-#endif
-    "ldr r0, [r4, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r4, r2]\n"
-    "bl SetScrollPosition\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_12fe:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1316:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x10\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1318\n"
-    "ldr r0, .Lshop_common_136c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1330\n"
-    "ldr r0, .Lshop_common_1384\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_1318\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_1330\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1318:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1330:\n"
-#endif
-    "cmp r6, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_131e\n"
-    "b .Lshop_common_1488\n"
-    ".Lshop_common_131e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_1336\n"
-    "b .Lshop_common_14a0\n"
-    ".Lshop_common_1336:\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r3, r4, r0\n"
-    "ldrb r2, [r3]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_132c\n"
-    "b .Lshop_common_1674\n"
-    ".Lshop_common_132c:\n"
-    "ldr r1, .Lshop_common_1370\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1344\n"
-    "b .Lshop_common_168c\n"
-    ".Lshop_common_1344:\n"
-    "ldr r1, .Lshop_common_1388\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_1374\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_138c\n"
-#endif
-    "adds r3, r4, r0\n"
-    "ldrb r1, [r3]\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_133e\n"
-    "b .Lshop_common_169c\n"
-    ".Lshop_common_133e:\n"
-    "ldr r2, .Lshop_common_1378\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1356\n"
-    "b .Lshop_common_16b4\n"
-    ".Lshop_common_1356:\n"
-    "ldr r2, .Lshop_common_1390\n"
-#endif
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "ldr r0, [r4, #0x1c]\n"
-    "movs r1, #0xe\n"
-    "ldrsh r0, [r0, r1]\n"
-    "subs r0, #0xa0\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r3, r0, #0x10\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r2, r4, r0\n"
-    "ldr r1, [r2]\n"
-    "cmp r1, #0x47\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_141e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1436\n"
-#endif
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1386\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_139e\n"
-#endif
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_137c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1394\n"
-#endif
-    "cmp r1, #0x28\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1382\n"
-    "b .Lshop_common_138e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_139a\n"
-    "b .Lshop_common_13a6\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_136c: .word 0x3ef\n"
-    ".Lshop_common_1370: .word 0x6a1\n"
-    ".Lshop_common_1374: .word 0x6a2\n"
-    ".Lshop_common_1378: .word 0x6a3\n"
-    ".Lshop_common_137c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1384: .word 0x3ef\n"
-    ".Lshop_common_1388: .word 0x6a1\n"
-    ".Lshop_common_138c: .word 0x6a2\n"
-    ".Lshop_common_1390: .word 0x6a3\n"
-    ".Lshop_common_1394:\n"
-#endif
-    "cmp r1, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_138a\n"
-    "b .Lshop_common_138e\n"
-    ".Lshop_common_1382:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13a2\n"
-    "b .Lshop_common_13a6\n"
-    ".Lshop_common_139a:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_138c\n"
-    ".Lshop_common_1386:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_13a4\n"
-    ".Lshop_common_139e:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_138c\n"
-    ".Lshop_common_138a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_13a4\n"
-    ".Lshop_common_13a2:\n"
-#endif
-    "movs r0, #0x58\n"
-#if defined(REGION_JP)
-    ".Lshop_common_138c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_13a4:\n"
-#endif
-    "str r0, [r2]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_138e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_13a6:\n"
-#endif
-    "movs r1, #0xc9\n"
-    "lsls r1, r1, #3\n"
-    "adds r2, r4, r1\n"
-    "ldr r1, [r2]\n"
-    "cmp r1, r7\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_13c0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_13d8\n"
-#endif
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13ae\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13c6\n"
-#endif
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_13a4\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_13a4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_13bc\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_13bc:\n"
-#endif
-    "cmp r1, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13b4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13cc\n"
-#endif
-    "cmp r1, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13ba\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_13ae:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13d2\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_13c6:\n"
-#endif
-    "movs r0, #0x28\n"
-    "str r0, [r2]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_13b4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_13cc:\n"
-#endif
-    "movs r0, #0x38\n"
-    "str r0, [r2]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_13ba:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_13d2:\n"
-#endif
-    "movs r0, #0x48\n"
-    "str r0, [r2]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_13c0:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_13d8:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-    "str r0, [r4, #0x10]\n"
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13de\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13f6\n"
-#endif
-    "cmp r1, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_13d4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_13ec\n"
-#endif
-    "cmp r1, #0x28\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13da\n"
-    "b .Lshop_common_13e6\n"
-    ".Lshop_common_13d4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13f2\n"
-    "b .Lshop_common_13fe\n"
-    ".Lshop_common_13ec:\n"
-#endif
-    "cmp r1, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_13e2\n"
-    "b .Lshop_common_13e6\n"
-    ".Lshop_common_13da:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_13fa\n"
-    "b .Lshop_common_13fe\n"
-    ".Lshop_common_13f2:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_13e4\n"
-    ".Lshop_common_13de:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_13fc\n"
-    ".Lshop_common_13f6:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_13e4\n"
-    ".Lshop_common_13e2:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_13fc\n"
-    ".Lshop_common_13fa:\n"
-#endif
-    "movs r0, #0x58\n"
-#if defined(REGION_JP)
-    ".Lshop_common_13e4:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_13fc:\n"
-#endif
-    "str r0, [r2]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_13e6:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_13fe:\n"
-#endif
-    "movs r2, #0xc9\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, r7\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_1418\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1430\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1406\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_141e\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_13fc\n"
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_13fc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1414\n"
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_1414:\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_140c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1424\n"
-#endif
-    "cmp r0, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1412\n"
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_1406:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_142a\n"
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_141e:\n"
-#endif
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_140c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_1424:\n"
-#endif
-    "movs r0, #0x38\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_1412:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_142a:\n"
-#endif
-    "movs r0, #0x48\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_1418:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_1430:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_141e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_1436:\n"
-#endif
-    "cmp r1, #0x48\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_1452\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_146a\n"
-#endif
-    "movs r0, #0x58\n"
-    "str r0, [r2]\n"
-    "cmp r0, r7\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_142e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1446\n"
-#endif
-    "str r1, [r2]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1580\n"
-    ".Lshop_common_142e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1598\n"
-    ".Lshop_common_1446:\n"
-#endif
-    "movs r0, #0xc\n"
-    "ldrsh r1, [r4, r0]\n"
-    "lsls r0, r3, #0x10\n"
-    "asrs r0, r0, #0x10\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "blt .Lshop_common_1442\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "blt .Lshop_common_145a\n"
-#endif
-    "strh r3, [r4, #0xc]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_1442:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_145a:\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #4\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #2\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_1452:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_146a:\n"
-#endif
-    "movs r0, #0xc\n"
-    "ldrsh r1, [r4, r0]\n"
-    "lsls r0, r3, #0x10\n"
-    "asrs r0, r0, #0x10\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "bge .Lshop_common_1554\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bge .Lshop_common_156c\n"
-#endif
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r4, r2]\n"
-    "subs r0, #0x10\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "blt .Lshop_common_1478\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "blt .Lshop_common_1490\n"
-#endif
-    "movs r0, #0xd0\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #4\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_1478:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_1490:\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #8\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #2\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_1488:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_14a0:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "movs r1, #0x20\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_14a2\n"
-    "ldr r0, .Lshop_common_14d0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_14ba\n"
-    "ldr r0, .Lshop_common_14e8\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_14a2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_14ba\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_14a2:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_14ba:\n"
-#endif
-    "cmp r6, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_158c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_15a4\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r3, r4, r0\n"
-    "ldrb r2, [r3]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_14b4\n"
-    "b .Lshop_common_1674\n"
-    ".Lshop_common_14b4:\n"
-    "ldr r1, .Lshop_common_14d4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_14cc\n"
-    "b .Lshop_common_168c\n"
-    ".Lshop_common_14cc:\n"
-    "ldr r1, .Lshop_common_14ec\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_14d8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_14f0\n"
-#endif
-    "adds r5, r4, r0\n"
-    "ldrb r3, [r5]\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_14dc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_14f4\n"
-#endif
-    "adds r0, #1\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "strb r2, [r5]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_14d0: .word 0x3df\n"
-    ".Lshop_common_14d4: .word 0x6a1\n"
-    ".Lshop_common_14d8: .word 0x6a2\n"
-    ".Lshop_common_14dc:\n"
-    "ldr r1, .Lshop_common_14f8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_14e8: .word 0x3df\n"
-    ".Lshop_common_14ec: .word 0x6a1\n"
-    ".Lshop_common_14f0: .word 0x6a2\n"
-    ".Lshop_common_14f4:\n"
-    "ldr r1, .Lshop_common_1510\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r3, [r0]\n"
-    "movs r2, #0xc9\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_152a\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1542\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_14fc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1514\n"
-#endif
-    "cmp r0, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1500\n"
-    "b .Lshop_common_1504\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1518\n"
-    "b .Lshop_common_151c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_14f8: .word 0x6a3\n"
-    ".Lshop_common_14fc:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1510: .word 0x6a3\n"
-    ".Lshop_common_1514:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1502\n"
-    ".Lshop_common_1500:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_151a\n"
-    ".Lshop_common_1518:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1502:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_151a:\n"
-#endif
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1504:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_151c:\n"
-#endif
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_151e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1536\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_157a\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1592\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1522\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_153a\n"
-#endif
-    "cmp r0, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1526\n"
-    "b .Lshop_common_157a\n"
-    ".Lshop_common_151e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_153e\n"
-    "b .Lshop_common_1592\n"
-    ".Lshop_common_1536:\n"
-#endif
-    "movs r0, #0x28\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1578\n"
-    ".Lshop_common_1522:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1590\n"
-    ".Lshop_common_153a:\n"
-#endif
-    "movs r0, #0x38\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1578\n"
-    ".Lshop_common_1526:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1590\n"
-    ".Lshop_common_153e:\n"
-#endif
-    "movs r0, #0x48\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1578\n"
-    ".Lshop_common_152a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1590\n"
-    ".Lshop_common_1542:\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_154c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_1564\n"
-#endif
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "movs r1, #0xc\n"
-    "ldrsh r0, [r4, r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_1540\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1558\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_1540:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_1558:\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #4\n"
-    "rsbs r0, r0, #0\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1578\n"
-    ".Lshop_common_154c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1590\n"
-    ".Lshop_common_1564:\n"
-#endif
-    "movs r1, #0xc\n"
-    "ldrsh r0, [r4, r1]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_1558\n"
-    ".Lshop_common_1554:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1570\n"
-    ".Lshop_common_156c:\n"
-#endif
-    "strh r3, [r4, #0xc]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1558:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1570:\n"
-#endif
-    "cmp r0, #0x10\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_156e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1586\n"
-#endif
-    "movs r2, #0xd0\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "movs r0, #4\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #1\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_157e\n"
-    ".Lshop_common_156e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1596\n"
-    ".Lshop_common_1586:\n"
-#endif
-    "movs r0, #0xd0\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #8\n"
-    "rsbs r0, r0, #0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1578:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1590:\n"
-#endif
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_157a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1592:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #2\n"
-#if defined(REGION_JP)
-    ".Lshop_common_157e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1596:\n"
-#endif
-    "str r0, [r4, #0x10]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1580:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1598:\n"
-#endif
-    "adds r0, r4, #0\n"
-    "adds r0, #0x18\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_158c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_15a4:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #1\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_15a8\n"
-    "ldr r0, .Lshop_common_15c0\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_15c0\n"
-    "ldr r0, .Lshop_common_15d8\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_15a8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_15c0\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_15a8:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_15c0:\n"
-#endif
-    "cmp r6, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1646\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_165e\n"
-#endif
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #3\n"
-    "adds r3, r4, r1\n"
-    "ldrb r2, [r3]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_15c8\n"
-    "ldr r2, .Lshop_common_15c4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_15e0\n"
-    "ldr r2, .Lshop_common_15dc\n"
-#endif
-    "adds r0, r4, r2\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1678\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_1690\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_15c0: .word 0x2ff\n"
-    ".Lshop_common_15c4: .word 0x6a1\n"
-    ".Lshop_common_15c8:\n"
-    "ldr r1, .Lshop_common_15f8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_15d8: .word 0x2ff\n"
-    ".Lshop_common_15dc: .word 0x6a1\n"
-    ".Lshop_common_15e0:\n"
-    "ldr r1, .Lshop_common_1610\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_15fc\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_1614\n"
-#endif
-    "adds r3, r4, r0\n"
-    "ldrb r1, [r3]\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_169c\n"
-    "ldr r2, .Lshop_common_1600\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_16b4\n"
-    "ldr r2, .Lshop_common_1618\n"
-#endif
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "ldr r0, [r4, #0x1c]\n"
-    "movs r1, #0xe\n"
-    "ldrsh r0, [r0, r1]\n"
-    "subs r0, #0xa0\n"
-    "lsls r0, r0, #0x10\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r4, r2]\n"
-    "lsrs r2, r0, #0x10\n"
-    "asrs r0, r0, #0x10\n"
-    "cmp r1, r0\n"
-#if defined(REGION_JP)
-    "blt .Lshop_common_1604\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "blt .Lshop_common_161c\n"
-#endif
-    "strh r2, [r4, #0xc]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_15f8: .word 0x6a1\n"
-    ".Lshop_common_15fc: .word 0x6a2\n"
-    ".Lshop_common_1600: .word 0x6a3\n"
-    ".Lshop_common_1604:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1610: .word 0x6a1\n"
-    ".Lshop_common_1614: .word 0x6a2\n"
-    ".Lshop_common_1618: .word 0x6a3\n"
-    ".Lshop_common_161c:\n"
-#endif
-    "movs r1, #0xd0\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #4\n"
-    "str r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x18\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "movs r2, #0xc9\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x28\n"
-#if defined(REGION_JP)
-    "ble .Lshop_common_163e\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ble .Lshop_common_1656\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1638\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1650\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_162e\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_162e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1646\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1646:\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_16fe\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1716\n"
-#endif
-    "cmp r0, #0x58\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1704\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1638:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_171c\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1650:\n"
-#endif
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_163e:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1656:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "adds r0, #1\n"
-    "str r0, [r4, #0x10]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1646:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_165e:\n"
-#endif
-    "movs r6, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetHardwareRepeatedKeys\n"
-    "lsrs r0, r0, #8\n"
-    "movs r1, #2\n"
-    "ands r1, r0\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1662\n"
-    "ldr r0, .Lshop_common_1684\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_167a\n"
-    "ldr r0, .Lshop_common_169c\n"
-#endif
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bne .Lshop_common_1662\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bne .Lshop_common_167a\n"
-#endif
-    "movs r6, #1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1662:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_167a:\n"
-#endif
-    "adds r3, r6, #0\n"
-    "cmp r3, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1718\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1730\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r3, r4, r0\n"
-    "ldrb r2, [r3]\n"
-    "cmp r2, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_168c\n"
-    ".Lshop_common_1674:\n"
-    "ldr r1, .Lshop_common_1688\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_16a4\n"
-    ".Lshop_common_168c:\n"
-    "ldr r1, .Lshop_common_16a0\n"
-#endif
-    "adds r0, r4, r1\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1678:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1690:\n"
-#endif
-    "movs r2, #0\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "strb r2, [r3]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1684: .word 0x1ff\n"
-    ".Lshop_common_1688: .word 0x6a1\n"
-    ".Lshop_common_168c:\n"
-    "ldr r1, .Lshop_common_16a8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_169c: .word 0x1ff\n"
-    ".Lshop_common_16a0: .word 0x6a1\n"
-    ".Lshop_common_16a4:\n"
-    "ldr r1, .Lshop_common_16c0\n"
-#endif
-    "adds r0, r4, r1\n"
-    "strb r2, [r0]\n"
-#if defined(REGION_JP)
-    "ldr r0, .Lshop_common_16ac\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "ldr r0, .Lshop_common_16c4\n"
-#endif
-    "adds r3, r4, r0\n"
-    "ldrb r1, [r3]\n"
-    "cmp r1, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_16b0\n"
-    ".Lshop_common_169c:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_16c8\n"
-    ".Lshop_common_16b4:\n"
-#endif
-    "adds r0, #1\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "strb r2, [r3]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_16a8: .word 0x6a1\n"
-    ".Lshop_common_16ac: .word 0x6a2\n"
-    ".Lshop_common_16b0:\n"
-    "ldr r2, .Lshop_common_16c4\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_16c0: .word 0x6a1\n"
-    ".Lshop_common_16c4: .word 0x6a2\n"
-    ".Lshop_common_16c8:\n"
-    "ldr r2, .Lshop_common_16dc\n"
-#endif
-    "adds r0, r4, r2\n"
-    "strb r1, [r0]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r0, [r4, r2]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_16c8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_16e0\n"
-#endif
-    "strh r1, [r4, #0xc]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-#endif
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_16c4: .word 0x6a3\n"
-    ".Lshop_common_16c8:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_16dc: .word 0x6a3\n"
-    ".Lshop_common_16e0:\n"
-#endif
-    "movs r1, #0xd0\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r4, r1\n"
-    "movs r1, #4\n"
-    "rsbs r1, r1, #0\n"
-    "str r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x18\n"
-    "movs r1, #0xcb\n"
-    "bl Start__23HardwareMusicPlayerSlotUs\n"
-    "movs r2, #0xc9\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r4, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x57\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_1710\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1728\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1704\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_171c\n"
-#endif
-    "cmp r0, #0x38\n"
-#if defined(REGION_JP)
-    "bgt .Lshop_common_16f8\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bgt .Lshop_common_1710\n"
-#endif
-    "cmp r0, #0x28\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_16fe\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_16f8:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1716\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1710:\n"
-#endif
-    "cmp r0, #0x48\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_170a\n"
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_16fe:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1722\n"
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1716:\n"
-#endif
-    "movs r0, #0x38\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1704:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_171c:\n"
-#endif
-    "movs r0, #0x48\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_170a:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1722:\n"
-#endif
-    "movs r0, #0x58\n"
-    "str r0, [r1]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1710:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1728:\n"
-#endif
-    "ldr r0, [r4, #0x10]\n"
-    "subs r0, #1\n"
-    "str r0, [r4, #0x10]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1718:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1730:\n"
-#endif
-    "movs r0, #0xd4\n"
-    "lsls r0, r0, #3\n"
-    "adds r2, r4, r0\n"
-    "ldrb r5, [r2]\n"
-    "cmp r5, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1730\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_1748\n"
-#endif
-    "adds r0, #1\n"
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "strb r3, [r2]\n"
-#if defined(REGION_JP)
-    "b .Lshop_common_1744\n"
-    ".Lshop_common_1730:\n"
-    "ldr r1, .Lshop_common_174c\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "b .Lshop_common_175c\n"
-    ".Lshop_common_1748:\n"
-    "ldr r1, .Lshop_common_1764\n"
-#endif
-    "adds r2, r4, r1\n"
-    "ldrb r0, [r2]\n"
-    "cmp r0, #0\n"
-#if defined(REGION_JP)
-    "beq .Lshop_common_1744\n"
-    "ldr r0, .Lshop_common_1750\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "beq .Lshop_common_175c\n"
-    "ldr r0, .Lshop_common_1768\n"
-#endif
-    "adds r1, r4, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "strb r5, [r2]\n"
-#if defined(REGION_JP)
-    ".Lshop_common_1744:\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_175c:\n"
-#endif
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lshop_common_174c: .word 0x6a2\n"
-    ".Lshop_common_1750: .word 0x6a3\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lshop_common_1764: .word 0x6a2\n"
-    ".Lshop_common_1768: .word 0x6a3\n"
-#endif
     "thumb_func_start UpdateShopScreenDisplay\n"
     "UpdateShopScreenDisplay:\n"
     "push {r4, r5, r6, r7, lr}\n"
