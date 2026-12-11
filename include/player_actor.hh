@@ -192,8 +192,9 @@ struct PlayerActor : PlayerActorBase {
         struct {
             i8 first_column;
             i8 first_row;
-            u8 column;
-            u8 row;
+            // The sweep advances these counters within the packed coordinate word.
+            u8 column : 8;
+            u8 row : 8;
             u8 columns;
             u8 rows;
         } rectangle;
@@ -210,7 +211,7 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_56[2];
     FishingAttemptParameters fishing_attempt;
     FishingCatchResult caught_fish;
-    u8 action_had_effect;
+    bool action_had_effect;
     u8 whistle_targets;
     bool holding_tool;
     u16 tool_icon_override;
