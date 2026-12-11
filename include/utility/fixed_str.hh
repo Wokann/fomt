@@ -42,6 +42,29 @@ struct FixedStr
         return *this;
     }
 
+    void Clear() { m_data[0] = '\0'; }
+
+    void AppendClipped(char const * source)
+    {
+        AppendClipped(source, source);
+    }
+
+    // Both pointers refer to the same string. Keep its length and copy
+    // operands separate when the caller needs independent pointer lifetimes.
+    void AppendClipped(char const * source, char const * source_for_length)
+    {
+        u32 length = strlen(m_data);
+        char * end = m_data + length;
+        u32 room = MaxLen - length;
+        if (room != 0) {
+            u32 count = strlen(source_for_length);
+            if (count > room)
+                count = room;
+            memcpy(end, source, count);
+            end[count] = '\0';
+        }
+    }
+
     bool IsEmpty() const { return m_data[0] == '\0'; }
 
     FixedStr & operator+=(char const * cstr)
