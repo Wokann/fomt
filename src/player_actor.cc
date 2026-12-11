@@ -22,6 +22,7 @@
 #include "game_scene_actions.hh"
 #include "game_scene_script_queue.hh"
 #include "farmer.hh"
+#include "thumb_register_scope.h"
 #include <new>
 
 #include "data/scripts/fomt_scripts.mary.h"
@@ -6690,672 +6691,290 @@ asm_unified(
     ".LPlayerAction_2E98C: .word 0x000003FF\n"
     ".LPlayerAction_2E990: .word 0xFFFFFC00\n"
     "\n"
-    "    thumb_func_start UpdateIdlePlayerInput\n"
-    "UpdateIdlePlayerInput:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x14\n"
-    "    adds r7, r0, #0\n"
-    "    mov sb, r1\n"
-    "    adds r0, #0xc0\n"
-    "    movs r2, #0\n"
-    "    strb r2, [r0]\n"
-    "    subs r0, #0x46\n"
-    "    strb r2, [r0]\n"
-    "    adds r3, r7, #0\n"
-    "    adds r3, #0xc3\n"
-    "    ldrb r1, [r3]\n"
-    "    adds r4, r1, #0\n"
-    "    cmp r4, #0\n"
-    "    beq .LPlayerAction_2E9D4\n"
-    "    subs r0, #0x3e\n"
-    "    strb r1, [r0]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xa6\n"
-    "    movs r0, #0\n"
-    "    strh r2, [r1]\n"
-    "    strb r0, [r3]\n"
-    "    ldr r0, [r7, #0x14]\n"
-    "    ldr r1, [r0, #0x6c]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    "    b .LPlayerAction_2EE70\n"
-    ".LPlayerAction_2E9D4:\n"
-    "    adds r0, r7, #0\n"
-    "    bl IsActorTerrainBlocked\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2E9EE\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    movs r1, #0x35\n"
-    "    strb r1, [r0]\n"
-    "    adds r0, #0x6a\n"
-    "    strh r4, [r0]\n"
-    "    b .LPlayerAction_2EE70\n"
-    ".LPlayerAction_2E9EE:\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r4, r0, #0\n"
-    "    adds r4, #0x54\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EA02\n"
-    "    b .LPlayerAction_2EB36\n"
-    ".LPlayerAction_2EA02:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetKind__C8HeldItem\n"
-    "    cmp r0, #5\n"
-    "    beq .LPlayerAction_2EA0E\n"
-    "    b .LPlayerAction_2EB36\n"
-    ".LPlayerAction_2EA0E:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetHeldActorGraphicIndex\n"
-    "    adds r1, r0, #0\n"
-    "    ldr r0, .LPlayerAction_2EA34\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, r0\n"
-    "    bgt .LPlayerAction_2EA4C\n"
-    "    cmp r1, #0x6b\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, #0x6b\n"
-    "    bgt .LPlayerAction_2EA38\n"
-    "    cmp r1, #0xb\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, #0x62\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    b .LPlayerAction_2EB36\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2EA34: .word 0x00000155\n"
-    ".LPlayerAction_2EA38:\n"
-    "    cmp r1, #0xf7\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, #0xf7\n"
-    "    bgt .LPlayerAction_2EA46\n"
-    "    cmp r1, #0xd6\n"
-    "    beq .LPlayerAction_2EB16\n"
-    "    b .LPlayerAction_2EB36\n"
-    ".LPlayerAction_2EA46:\n"
-    "    movs r0, #0x91\n"
-    "    lsls r0, r0, #1\n"
-    "    b .LPlayerAction_2EA86\n"
-    ".LPlayerAction_2EA4C:\n"
-    "    movs r0, #0xc6\n"
-    "    lsls r0, r0, #1\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, r0\n"
-    "    bgt .LPlayerAction_2EA70\n"
-    "    subs r0, #0x25\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB16\n"
-    "    cmp r1, r0\n"
-    "    bgt .LPlayerAction_2EA6A\n"
-    "    subs r0, #8\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EA94\n"
-    "    b .LPlayerAction_2EB36\n"
-    ".LPlayerAction_2EA6A:\n"
-    "    movs r0, #0xc0\n"
-    "    lsls r0, r0, #1\n"
-    "    b .LPlayerAction_2EA7E\n"
-    ".LPlayerAction_2EA70:\n"
-    "    movs r0, #0xd3\n"
-    "    lsls r0, r0, #1\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    cmp r1, r0\n"
-    "    bgt .LPlayerAction_2EA84\n"
-    "    subs r0, #0x15\n"
-    ".LPlayerAction_2EA7E:\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB0C\n"
-    "    b .LPlayerAction_2EB36\n"
-    ".LPlayerAction_2EA84:\n"
-    "    ldr r0, .LPlayerAction_2EA8C\n"
-    ".LPlayerAction_2EA86:\n"
-    "    cmp r1, r0\n"
-    "    beq .LPlayerAction_2EB16\n"
-    "    b .LPlayerAction_2EB36\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2EA8C: .word 0x000001CD\n"
-    ".LPlayerAction_2EA90:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2EAD8\n"
-    ".LPlayerAction_2EA94:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    movs r3, #0x3c\n"
-    "    adds r3, r3, r7\n"
-    "    mov sb, r3\n"
-    "    adds r6, r7, #0\n"
-    "    adds r6, #0xa6\n"
-    "    movs r0, #0x88\n"
-    "    adds r0, r0, r7\n"
-    "    mov r8, r0\n"
-    "    movs r1, #0x3d\n"
-    "    adds r1, r1, r7\n"
-    "    mov sl, r1\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2EAD4\n"
-    ".LPlayerAction_2EAC2:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EA90\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2EAC2\n"
-    ".LPlayerAction_2EAD4:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2EAD8:\n"
-    "    movs r1, #0xb6\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl ClearHeldItem\n"
-    "    ldr r0, .LPlayerAction_2EB08\n"
-    "    movs r2, #0\n"
-    "    movs r1, #0x88\n"
-    "    lsls r1, r1, #0xd\n"
-    "    mov r3, r8\n"
-    "    str r0, [r3, #4]\n"
-    "    str r2, [r3, #8]\n"
-    "    str r1, [r3, #0x14]\n"
-    "    movs r0, #0x2f\n"
-    "    mov r1, sb\n"
-    "    strb r0, [r1]\n"
-    "    strh r2, [r6]\n"
-    "    movs r0, #0x78\n"
-    "    mov r2, sl\n"
-    "    strb r0, [r2]\n"
-    "    b .LPlayerAction_2EE70\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2EB08: .word 0xFFF80000\n"
-    ".LPlayerAction_2EB0C:\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r2, #0\n"
-    "    movs r0, #0x38\n"
-    "    b .LPlayerAction_2EB1E\n"
-    ".LPlayerAction_2EB16:\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r2, #0\n"
-    "    movs r0, #0x39\n"
-    ".LPlayerAction_2EB1E:\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xa6\n"
-    "    strh r2, [r0]\n"
-    "    adds r1, #1\n"
-    "    movs r0, #0x1e\n"
-    "    strb r0, [r1]\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl ClearHeldItem\n"
-    "    b .LPlayerAction_2EE70\n"
-    ".LPlayerAction_2EB36:\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3e\n"
-    "    ldrb r5, [r0]\n"
-    "    mov r8, r0\n"
-    "    cmp r5, #0\n"
-    "    bne .LPlayerAction_2EB70\n"
-    "    adds r0, r4, #0\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EB70\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xa6\n"
-    "    ldrh r2, [r0]\n"
-    "    movs r1, #0x96\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r6, r0, #0\n"
-    "    cmp r2, r1\n"
-    "    bls .LPlayerAction_2EB6A\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #0x17\n"
-    "    strb r0, [r1]\n"
-    "    strh r5, [r6]\n"
-    "    b .LPlayerAction_2EE70\n"
-    ".LPlayerAction_2EB6A:\n"
-    "    adds r0, r2, #1\n"
-    "    strh r0, [r6]\n"
-    "    b .LPlayerAction_2EB7A\n"
-    ".LPlayerAction_2EB70:\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xa6\n"
-    "    movs r0, #0\n"
-    "    strh r0, [r1]\n"
-    "    adds r6, r1, #0\n"
-    ".LPlayerAction_2EB7A:\n"
-    "    mov r3, r8\n"
-    "    ldrb r1, [r3]\n"
-    "    cmp r1, #0\n"
-    "    bne .LPlayerAction_2EB8A\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0xc4\n"
-    "    strb r1, [r0]\n"
-    "    b .LPlayerAction_2EB9C\n"
-    ".LPlayerAction_2EB8A:\n"
-    "    cmp r1, #0\n"
-    "    blt .LPlayerAction_2EB9C\n"
-    "    cmp r1, #2\n"
-    "    bgt .LPlayerAction_2EB9C\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xc4\n"
-    "    ldrb r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    strb r0, [r1]\n"
-    ".LPlayerAction_2EB9C:\n"
-    "    movs r2, #0\n"
-    "    str r2, [sp, #0x10]\n"
-    "    str r2, [sp, #0xc]\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EBB2\n"
-    "    ldrh r0, [r0]\n"
-    "    str r0, [sp, #0x10]\n"
-    "    mov r1, sb\n"
-    "    ldrh r0, [r1, #4]\n"
-    "    str r0, [sp, #0xc]\n"
-    ".LPlayerAction_2EBB2:\n"
-    "    mov r3, r8\n"
-    "    strb r2, [r3]\n"
-    "    add r4, sp, #0xc\n"
-    "    ldrb r3, [r4]\n"
-    "    movs r5, #1\n"
-    "    adds r1, r5, #0\n"
-    "    ands r1, r3\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2EBCE\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r5, [r0]\n"
-    "    strh r2, [r6]\n"
-    "    b .LPlayerAction_2ED36\n"
-    ".LPlayerAction_2EBCE:\n"
-    "    movs r2, #2\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r3\n"
-    "    lsls r0, r0, #0x18\n"
-    "    lsrs r3, r0, #0x18\n"
-    "    cmp r3, #0\n"
-    "    beq .LPlayerAction_2EBFC\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x3c\n"
-    "    strb r2, [r0]\n"
-    "    strh r1, [r6]\n"
-    "    ldr r0, [r7, #0x38]\n"
-    "    adds r0, #0x54\n"
-    "    bl IsHeldItemEmpty\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2EBF4\n"
-    "    b .LPlayerAction_2ED36\n"
-    ".LPlayerAction_2EBF4:\n"
-    "    adds r0, r7, #0\n"
-    "    bl InitializeToolCharge__11PlayerActor\n"
-    "    b .LPlayerAction_2ED36\n"
-    ".LPlayerAction_2EBFC:\n"
-    "    ldrb r1, [r4, #1]\n"
-    "    adds r0, r2, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EC12\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3c\n"
-    "    movs r0, #3\n"
-    "    strb r0, [r1]\n"
-    "    strh r3, [r6]\n"
-    "    b .LPlayerAction_2ED36\n"
-    ".LPlayerAction_2EC12:\n"
-    "    ldr r1, [sp, #0x10]\n"
-    "    lsls r2, r1, #0x19\n"
-    "    lsrs r2, r2, #0x1f\n"
-    "    lsls r0, r1, #0x18\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    lsls r0, r1, #0x1a\n"
-    "    lsrs r0, r0, #0x1f\n"
-    "    orrs r0, r2\n"
-    "    lsls r2, r1, #0x1b\n"
-    "    lsrs r2, r2, #0x1f\n"
-    "    orrs r2, r0\n"
-    "    lsls r1, r1, #0x17\n"
-    "    lsrs r1, r1, #0x1f\n"
-    "    orrs r1, r2\n"
-    "    cmp r1, #0\n"
-    "    bne .LPlayerAction_2EC36\n"
-    "    b .LPlayerAction_2ED36\n"
-    ".LPlayerAction_2EC36:\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x20\n"
-    "    ldrb r5, [r2]\n"
-    "    adds r4, r5, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    ldrb r3, [r1]\n"
-    "    movs r0, #0x20\n"
-    "    ands r0, r3\n"
-    "    adds r6, r2, #0\n"
-    "    mov sb, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EC52\n"
-    "    movs r5, #2\n"
-    "    b .LPlayerAction_2EC74\n"
-    ".LPlayerAction_2EC52:\n"
-    "    movs r0, #0x10\n"
-    "    ands r0, r3\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EC5E\n"
-    "    movs r5, #3\n"
-    "    b .LPlayerAction_2EC74\n"
-    ".LPlayerAction_2EC5E:\n"
-    "    movs r0, #0x40\n"
-    "    ands r0, r3\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EC6A\n"
-    "    movs r5, #1\n"
-    "    b .LPlayerAction_2EC74\n"
-    ".LPlayerAction_2EC6A:\n"
-    "    movs r0, #0x80\n"
-    "    ands r0, r3\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EC74\n"
-    "    movs r5, #0\n"
-    ".LPlayerAction_2EC74:\n"
-    "    cmp r5, r4\n"
-    "    beq .LPlayerAction_2ECA4\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0xb3\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    movs r4, #0x2b\n"
-    ".LPlayerAction_2EC82:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r2, [r1, #0x40]\n"
-    "    adds r1, r4, #0\n"
-    "    bl _call_via_r2\n"
-    "    adds r2, r0, #0\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2EC9E\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x40]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".LPlayerAction_2EC9E:\n"
-    "    adds r4, #1\n"
-    "    cmp r4, #0x45\n"
-    "    bls .LPlayerAction_2EC82\n"
-    ".LPlayerAction_2ECA4:\n"
-    "    ldrb r0, [r6]\n"
-    "    cmp r0, r5\n"
-    "    beq .LPlayerAction_2ECB2\n"
-    "    adds r0, r7, #0\n"
-    "    adds r1, r5, #0\n"
-    "    bl SetAnimFacing__12AActorEntityUi\n"
-    ".LPlayerAction_2ECB2:\n"
-    "    ldrb r2, [r6]\n"
-    "    cmp r2, #1\n"
-    "    beq .LPlayerAction_2ECD6\n"
-    "    cmp r2, #1\n"
-    "    bgt .LPlayerAction_2ECC2\n"
-    "    cmp r2, #0\n"
-    "    beq .LPlayerAction_2ECDC\n"
-    "    b .LPlayerAction_2ECCA\n"
-    ".LPlayerAction_2ECC2:\n"
-    "    cmp r2, #2\n"
-    "    beq .LPlayerAction_2ECCA\n"
-    "    cmp r2, #3\n"
-    "    beq .LPlayerAction_2ECD0\n"
-    ".LPlayerAction_2ECCA:\n"
-    "    movs r2, #0xff\n"
-    "    movs r4, #0\n"
-    "    b .LPlayerAction_2ECE0\n"
-    ".LPlayerAction_2ECD0:\n"
-    "    movs r2, #1\n"
-    "    movs r4, #0\n"
-    "    b .LPlayerAction_2ECE0\n"
-    ".LPlayerAction_2ECD6:\n"
-    "    movs r2, #0\n"
-    "    movs r4, #0xff\n"
-    "    b .LPlayerAction_2ECE0\n"
-    ".LPlayerAction_2ECDC:\n"
-    "    movs r2, #0\n"
-    "    movs r4, #1\n"
-    ".LPlayerAction_2ECE0:\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    ldr r1, .LPlayerAction_2ED00\n"
-    "    adds r0, r0, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1f\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2ED04\n"
-    "    mov r3, sb\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    movs r3, #1\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2ED26\n"
-    "    b .LPlayerAction_2ED12\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2ED00: .word 0x00002210\n"
-    ".LPlayerAction_2ED04:\n"
-    "    mov r3, sb\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    movs r3, #1\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2ED26\n"
-    ".LPlayerAction_2ED12:\n"
-    "    movs r0, #2\n"
-    "    mov r1, r8\n"
-    "    strb r0, [r1]\n"
-    "    lsls r0, r2, #0x19\n"
-    "    lsrs r2, r0, #0x18\n"
-    "    lsls r0, r4, #0x19\n"
-    "    lsrs r4, r0, #0x18\n"
-    "    b .LPlayerAction_2ED2A\n"
-    ".LPlayerAction_2ED22:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2EDC2\n"
-    ".LPlayerAction_2ED26:\n"
-    "    mov r0, r8\n"
-    "    strb r3, [r0]\n"
-    ".LPlayerAction_2ED2A:\n"
-    "    lsls r0, r2, #0x18\n"
-    "    asrs r0, r0, #8\n"
-    "    str r0, [r7, #0x18]\n"
-    "    lsls r0, r4, #0x18\n"
-    "    asrs r0, r0, #8\n"
-    "    str r0, [r7, #0x1c]\n"
-    ".LPlayerAction_2ED36:\n"
-    "    ldr r1, .LPlayerAction_2EDCC\n"
-    "    mov r0, sp\n"
-    "    movs r2, #3\n"
-    "    bl memcpy\n"
-    "    mov r1, r8\n"
-    "    ldrb r0, [r1]\n"
-    "    add r0, sp\n"
-    "    ldrb r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2EE42\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0xc4\n"
-    "    ldrb r0, [r2]\n"
-    "    cmp r0, r1\n"
-    "    blo .LPlayerAction_2EE42\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r2]\n"
-    "    ldr r6, [r7]\n"
-    "    ldr r4, [r6]\n"
-    "    movs r2, #0x90 @ GameObject::CanLeaveFootprints\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r4, r4, r2\n"
-    "    add r5, sp, #4\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl GetLocation__C7AEntity\n"
-    "    ldr r2, [r4]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r5, #0\n"
-    "    bl _call_via_r2\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EE0E\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2ED88\n"
-    "    bl UpdatePlayerFootstepEffect\n"
-    ".LPlayerAction_2ED88:\n"
-    "    ldr r0, [r7, #0x34]\n"
-    "    adds r0, #0x10\n"
-    "    bl GetCalendarEffectiveSeason\n"
-    "    cmp r0, #3\n"
-    "    beq .LPlayerAction_2EDD4\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r3, #0xa6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2EDBE\n"
-    ".LPlayerAction_2EDAC:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2ED22\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2EDAC\n"
-    ".LPlayerAction_2EDBE:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2EDC2:\n"
-    "    movs r1, #0xd0\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .LPlayerAction_2EE42\n"
-    "    .align 2, 0\n"
-    ".LPlayerAction_2EDCC: .word gPlayerFootstepIntervalsByMovementMode\n"
-    ".LPlayerAction_2EDD0:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2EE02\n"
-    ".LPlayerAction_2EDD4:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0xa6\n"
-    "    lsls r2, r2, #1\n"
-    "    adds r1, r1, r2\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2EDFE\n"
-    ".LPlayerAction_2EDEC:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EDD0\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2EDEC\n"
-    ".LPlayerAction_2EDFE:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2EE02:\n"
-    "    movs r1, #0xd1\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    "    b .LPlayerAction_2EE42\n"
-    ".LPlayerAction_2EE0A:\n"
-    "    ldr r0, [r4]\n"
-    "    b .LPlayerAction_2EE3C\n"
-    ".LPlayerAction_2EE0E:\n"
-    "    ldr r0, [r7]\n"
-    "    ldr r1, [r0]\n"
-    "    movs r3, #0xa6\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r1, r1, r3\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r4, [r0]\n"
-    "    ldr r5, [r0, #4]\n"
-    "    cmp r4, r5\n"
-    "    beq .LPlayerAction_2EE38\n"
-    ".LPlayerAction_2EE26:\n"
-    "    ldr r0, [r4]\n"
-    "    bl IsUnpaused__C23HardwareMusicPlayerSlot\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LPlayerAction_2EE0A\n"
-    "    adds r4, #4\n"
-    "    cmp r4, r5\n"
-    "    bne .LPlayerAction_2EE26\n"
-    ".LPlayerAction_2EE38:\n"
-    "    subs r0, r5, #4\n"
-    "    ldr r0, [r0]\n"
-    ".LPlayerAction_2EE3C:\n"
-    "    movs r1, #0xd0\n"
-    "    bl Start__23HardwareMusicPlayerSlotUs\n"
-    ".LPlayerAction_2EE42:\n"
-    "    movs r1, #0\n"
-    "    ldrh r0, [r7, #0x24]\n"
-    "    cmp r0, #0\n"
-    "    bne .LPlayerAction_2EE4C\n"
-    "    movs r1, #1\n"
-    ".LPlayerAction_2EE4C:\n"
-    "    cmp r1, #0\n"
-    "    beq .LPlayerAction_2EE70\n"
-    "    mov r1, r8\n"
-    "    ldrb r0, [r1]\n"
-    "    cmp r0, #1\n"
-    "    bne .LPlayerAction_2EE60\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdatePlayerPedometer\n"
-    "    b .LPlayerAction_2EE70\n"
-    ".LPlayerAction_2EE60:\n"
-    "    cmp r0, #2\n"
-    "    bne .LPlayerAction_2EE70\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdatePlayerPedometer\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdatePlayerPedometer\n"
-    ".LPlayerAction_2EE70:\n"
-    "    add sp, #0x14\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "\n"
+);
+
+static inline u8 PendingPlayerCondition(PlayerActor const & player)
+{
+    return player.condition_action;
+}
+
+extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState * input)
+{
+    u8 footstep_intervals[3];
+    HardwareKeySnapshot pressed;
+    HardwareKeySnapshot held;
+    HeldItem * held_item;
+    u16 * idle_frames;
+
+    u8 & active = player->action_active;
+    u32 reset = 0;
+    active = reset;
+    player->holding_tool = false;
+    u32 pending_action = PendingPlayerCondition(*player);
+    if (pending_action) {
+        player->action_state = PendingPlayerCondition(*player);
+        player->empty_handed_idle_frames = reset;
+        player->condition_action = reset;
+        player->PrepareForScriptedAnimation();
+        return;
+    }
+    if (IsActorTerrainBlocked(*player)) {
+        player->action_state = 0x35;
+        player->empty_handed_idle_frames = 0;
+        return;
+    }
+
+    // Keep the held-item address in the original Thumb register.
+    THUMB_REGISTER_SCOPE(1, held_item = &player->farmer->held_item);
+    if (!static_cast<u8>(IsHeldItemEmpty(held_item)) &&
+        held_item->GetKind() == HeldItem::KIND_ACTOR_GRAPHIC) {
+        i32 graphic_index = GetHeldActorGraphicIndex(held_item);
+        switch (graphic_index) {
+        case 0x15F: {
+            HardwareMusicPlayerSlot ** song_slot;
+            HardwareMusicPlayerSlot ** song_end;
+            {
+                GameSceneSongPlayerPool const & pool = GetGameWorld(*player)->GetSongPlayerPool();
+                song_slot = pool.begin;
+                song_end = pool.end;
+            }
+
+            u8 * action_state = &player->action_state;
+            idle_frames = &player->empty_handed_idle_frames;
+            PlayerHeldGraphic * graphic = &player->held_graphic;
+            u8 * action_timer = &player->action_timer;
+            HardwareMusicPlayerSlot * sound;
+            // Keep the first available slot and fallback on the same call path.
+            while (song_slot != song_end) {
+                if (!(*song_slot)->IsUnpaused()) {
+                    sound = *song_slot;
+                    goto play_item_sound;
+                }
+                song_slot++;
+            }
+            sound = song_end[-1];
+
+        play_item_sound:
+            sound->Start(AUDIO_SFX_ITEM_OBTAINED);
+            ClearHeldItem(&player->farmer->held_item);
+            graphic->SetPosition(-8 * 0x10000, 0, 17 * 0x10000);
+            *action_state = 0x2F;
+            *idle_frames = 0;
+            *action_timer = 120;
+            return;
+        }
+        case 0x00B:
+        case 0x062:
+        case 0x06B:
+        case 0x0F7:
+        case 0x155:
+        case 0x180:
+        case 0x18C:
+        case 0x191:
+        case 0x1A6: {
+            u8 * state_field = &player->action_state;
+            u32 reset_idle = 0;
+            *state_field = 0x38;
+            player->empty_handed_idle_frames = reset_idle;
+            player->action_timer = 30;
+            ClearHeldItem(&player->farmer->held_item);
+            return;
+        }
+        case 0x0D6:
+        case 0x122:
+        case 0x167:
+        case 0x1CD: {
+            u8 * state_field = &player->action_state;
+            u32 reset_idle = 0;
+            *state_field = 0x39;
+            player->empty_handed_idle_frames = reset_idle;
+            player->action_timer = 30;
+            ClearHeldItem(&player->farmer->held_item);
+            return;
+        }
+        }
+    }
+
+    if (player->movement_mode == 0 && static_cast<u8>(IsHeldItemEmpty(held_item))) {
+        {
+            u16 elapsed = player->empty_handed_idle_frames;
+            u32 idle_limit = 600;
+            idle_frames = &player->empty_handed_idle_frames;
+            if (elapsed > idle_limit) {
+                player->action_state = 0x17;
+                *idle_frames = 0;
+                return;
+            }
+            ++*idle_frames;
+        }
+    } else {
+        player->empty_handed_idle_frames = 0;
+        idle_frames = &player->empty_handed_idle_frames;
+    }
+
+    u8 movement_or_interval = player->movement_mode;
+    switch (movement_or_interval) {
+    case 0:
+        player->footstep_frames = 0;
+        break;
+    case 1:
+    case 2:
+        player->footstep_frames++;
+        break;
+    }
+
+    held.value = 0;
+    pressed.value = 0;
+    if (input) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+    }
+    // Keep the captured key words in their original Thumb stack order.
+    asm ("" : : "m"(pressed), "m"(held));
+
+    player->movement_mode = 0;
+    if (pressed.bytes[0] & A_BUTTON) {
+        player->action_state = 1;
+        *idle_frames = 0;
+    } else if (pressed.bytes[0] & B_BUTTON) {
+        player->action_state = 2;
+        *idle_frames = 0;
+        if (static_cast<u8>(IsHeldItemEmpty(&player->farmer->held_item)))
+            player->InitializeToolCharge();
+    } else if (pressed.bytes[1] & (L_BUTTON >> 8)) {
+        player->action_state = 3;
+        *idle_frames = 0;
+    } else if (({
+        u32 vertical = held.buttons.up | held.buttons.down;
+        u32 left_or_vertical = held.buttons.left | vertical;
+        u32 dpad = held.buttons.right | left_or_vertical;
+        held.buttons.r | dpad;
+    })) {
+        u8 direction = player->facing;
+        u8 previous_direction = direction;
+        if (held.bytes[0] & DPAD_LEFT)
+            direction = FACING_LEFT;
+        else if (held.bytes[0] & DPAD_RIGHT)
+            direction = FACING_RIGHT;
+        else if (held.bytes[0] & DPAD_UP)
+            direction = FACING_UP;
+        else if (held.bytes[0] & DPAD_DOWN)
+            direction = FACING_DOWN;
+
+        if (direction != previous_direction) {
+            player->animal_push_timeout = 0;
+            for (u32 entity_id = ENTITY_FARM_DOG; entity_id <= ENTITY_BARN_ANIMAL_SLOT_16; entity_id++) {
+                AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(entity_id));
+                if (animal)
+                    animal->vfunc_40();
+            }
+        }
+        if (player->facing != direction)
+            player->SetAnimFacing(direction);
+
+        u8 horizontal_step;
+        u8 vertical_step;
+        // Keep the horizontal step in the original Thumb register in each case.
+        switch (player->facing) {
+        default:
+        case FACING_LEFT:
+            THUMB_REGISTER_SCOPE(2, horizontal_step = static_cast<u8>(-1));
+            vertical_step = 0;
+            break;
+        case FACING_RIGHT:
+            THUMB_REGISTER_SCOPE(2, horizontal_step = 1);
+            vertical_step = 0;
+            break;
+        case FACING_UP:
+            THUMB_REGISTER_SCOPE(2, horizontal_step = 0);
+            vertical_step = static_cast<u8>(-1);
+            break;
+        case FACING_DOWN:
+            THUMB_REGISTER_SCOPE(2, horizontal_step = 0);
+            vertical_step = 1;
+            break;
+        }
+
+        u8 walk_mode;
+        u8 shoulder_byte;
+        u8 const control_bits = *reinterpret_cast<u8 const *>(&player->save_image->display_options);
+        if (!(static_cast<u32>(control_bits) << 31)) {
+            shoulder_byte = held.bytes[1];
+            // The zero term keeps the shoulder mask in the original Thumb register.
+            walk_mode = (R_BUTTON >> 8) + (static_cast<u32>(shoulder_byte) >> 16);
+            if (!(walk_mode & shoulder_byte))
+                goto walk;
+            goto run;
+        } else {
+            // This condition folds to zero after register weighting.
+            if (static_cast<u32>(static_cast<u16>(reinterpret_cast<uptr>(player))) >> 16)
+                player->movement_mode = horizontal_step;
+            shoulder_byte = held.bytes[1];
+            // Keep the shoulder mask in the same register in this branch.
+            walk_mode = (R_BUTTON >> 8) + (static_cast<u32>(shoulder_byte) >> 16);
+            if (walk_mode & shoulder_byte)
+                goto walk;
+        }
+
+    run:
+        {
+            player->movement_mode = 2;
+            // Keep the doubled horizontal step in the original Thumb register.
+            THUMB_REGISTER_SCOPE(2, horizontal_step *= 2);
+            vertical_step *= 2;
+        }
+        goto set_speed;
+
+    walk:
+        // Keep the walk mode in the mask register through the common writeback.
+        player->movement_mode = walk_mode + (static_cast<u32>(shoulder_byte) >> 16);
+
+    set_speed:
+        player->x_speed_q16 = static_cast<i8>(horizontal_step) * 0x10000;
+        player->y_speed_q16 = static_cast<i8>(vertical_step) * 0x10000;
+    }
+
+    memcpy(footstep_intervals, gPlayerFootstepIntervalsByMovementMode, 3);
+    // Reuse the movement byte local for its footstep interval, as in the Thumb code.
+    movement_or_interval = footstep_intervals[player->movement_mode];
+    if (movement_or_interval && player->footstep_frames >= movement_or_interval) {
+        player->footstep_frames = 0;
+        GameObject * world = GetGameWorld(*player);
+        // Resolve the virtual slot address before requesting the location.
+        typedef bool (*FootprintQuery)(GameObject *, Location const &);
+        enum { CanLeaveFootprintsSlot = 0x120 / sizeof(FootprintQuery) };
+        FootprintQuery const * entry =
+            *reinterpret_cast<FootprintQuery const * const *>(world) + CanLeaveFootprintsSlot;
+        Location position = player->AEntity::GetLocation();
+        if ((*entry)(world, position)) {
+            if (player->unk_10.Get())
+                UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->unk_10.Get()));
+
+            if (GetCalendarEffectiveSeason(player->save_image->clock.calendar) != SEASON_WINTER)
+                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_208);
+            else
+                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_209);
+        } else {
+            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_208);
+        }
+    }
+
+    i32 advance_pedometer = 0;
+    if (player->animation_countdown == 0)
+        advance_pedometer = 1;
+    if (advance_pedometer) {
+        if (player->movement_mode == 1) {
+            UpdatePlayerPedometer(*player);
+            return;
+        } else if (player->movement_mode == 2) {
+            UpdatePlayerPedometer(*player);
+            UpdatePlayerPedometer(*player);
+        }
+    }
+}
+
+asm_unified(
+    ".text\n"
     "    thumb_func_start UpdateAction__11PlayerActorP18HardwareInputStateb\n"
     "UpdateAction__11PlayerActorP18HardwareInputStateb: @ 0x0802EE80\n"
     "    push {r4, r5, r6, r7, lr}\n"
