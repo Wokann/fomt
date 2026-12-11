@@ -1,9 +1,9 @@
 #include "hardware_blend.hh"
 #include "scroll_menu.hh"
-// Native menu/page drawing contains the same real descriptor queue expansion.
 #include "hardware_dma_queue.hh"
 
 #include "new_game_ui.hh"
+#include "sprite_oam.h"
 #include "ui_state.hh"
 #include "ui_text_window_border.hh"
 
@@ -242,719 +242,193 @@ ScrollMenuPage::~ScrollMenuPage()
 {
 }
 
-asm_unified(
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-    ".text\n"
-    "    .global Draw__14ScrollMenuPage\n"
-    "    .thumb_func\n"
-    "Draw__14ScrollMenuPage: @ 0x08076AE0\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x74\n"
-    "    mov sl, r0\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    "    ldr r1, .Ljp_08076B10\n"
-    "    add r1, sl\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r2, [r1]\n"
-    "    subs r0, r0, r2\n"
-    "    asrs r4, r0, #4\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08076B2C\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r2, r1]\n"
-    "    adds r0, #0x30\n"
-    "    movs r3, #0xb2\n"
-    "    lsls r3, r3, #3\n"
-    "    add r3, sl\n"
-    "    b .Ljp_08076B24\n"
-    "    .align 2, 0\n"
-    ".Ljp_08076B10: .word 0x00000594\n"
-    ".Ljp_08076B14:\n"
-    "    adds r2, #0x10\n"
-    "    movs r6, #1\n"
-    "    add r8, r6\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08076B2C\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r2, r7]\n"
-    "    adds r0, #0x30\n"
-    ".Ljp_08076B24:\n"
-    "    movs r5, #0\n"
-    "    ldrsh r1, [r3, r5]\n"
-    "    cmp r0, r1\n"
-    "    blt .Ljp_08076B14\n"
-    ".Ljp_08076B2C:\n"
-    "    movs r6, #0\n"
-    "    str r6, [sp, #0x40]\n"
-    "    ldr r0, .Ljp_08076BD8\n"
-    "    add r0, sl\n"
-    "    ldr r1, [r0, #4]\n"
-    "    ldr r0, [r0]\n"
-    "    subs r1, r1, r0\n"
-    "    asrs r1, r1, #4\n"
-    "    cmp r8, r1\n"
-    "    blo .Ljp_08076B42\n"
-    "    b .Ljp_08076E36\n"
-    ".Ljp_08076B42:\n"
-    "    ldr r7, .Ljp_08076BD8\n"
-    "    add r7, sl\n"
-    "    str r7, [sp, #0x44]\n"
-    ".Ljp_08076B48:\n"
-    "    ldr r1, [sp, #0x44]\n"
-    "    ldr r0, [r1]\n"
-    "    mov r2, r8\n"
-    "    lsls r1, r2, #4\n"
-    "    adds r0, r0, r1\n"
-    "    movs r3, #0\n"
-    "    ldrsh r2, [r0, r3]\n"
-    "    movs r0, #0xb2\n"
-    "    lsls r0, r0, #3\n"
-    "    add r0, sl\n"
-    "    movs r4, #0\n"
-    "    ldrsh r0, [r0, r4]\n"
-    "    adds r0, #0xa0\n"
-    "    mov r5, r8\n"
-    "    adds r5, #1\n"
-    "    str r5, [sp, #0x5c]\n"
-    "    str r1, [sp, #0x60]\n"
-    "    cmp r2, r0\n"
-    "    ble .Ljp_08076B70\n"
-    "    b .Ljp_08076E22\n"
-    ".Ljp_08076B70:\n"
-    "    ldr r6, [sp, #0x40]\n"
-    "    lsls r0, r6, #2\n"
-    "    adds r0, #0x20\n"
-    "    str r0, [sp, #0x48]\n"
-    "    adds r6, #2\n"
-    "    str r6, [sp, #0x4c]\n"
-    "    mov r7, sl\n"
-    "    ldr r0, [r7]\n"
-    "    bl GetHardwareDmaQueue\n"
-    "    ldr r2, [sp, #0x44]\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r3, [sp, #0x60]\n"
-    "    adds r1, r1, r3\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r1, [r1, #8]\n"
-    "    ldr r4, [sp, #0x48]\n"
-    "    lsls r2, r4, #5\n"
-    "    ldr r6, .Ljp_08076BDC\n"
-    "    adds r2, r2, r6\n"
-    "    add r0, sp, #0x10\n"
-    "    movs r3, #0x80\n"
-    "    bl __21DmaTransferDescriptorPCvPvUi\n"
-    "    mov r7, sp\n"
-    "    adds r7, #0x10\n"
-    "    str r7, [sp, #0x50]\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljp_08076BE0\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08076BBE\n"
-    "    adds r0, r1, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076BBE:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    ldr r5, [sp, #0x4c]\n"
-    "    lsls r5, r5, #5\n"
-    "    mov r8, r5\n"
-    "    mov r6, sp\n"
-    "    adds r6, #0x30\n"
-    "    str r6, [sp, #0x64]\n"
-    "    ldr r7, [sp, #0x40]\n"
-    "    adds r7, #1\n"
-    "    str r7, [sp, #0x68]\n"
-    "    b .Ljp_08076CBC\n"
-    "    .align 2, 0\n"
-    ".Ljp_08076BD8: .word 0x00000594\n"
-    ".Ljp_08076BDC: .word OBJ_VRAM0\n"
-    ".Ljp_08076BE0:\n"
-    "    str r1, [sp, #0x6c]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x24]\n"
-    "    ldr r0, [r5]\n"
-    "    subs r0, r1, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x20]\n"
-    "    add r1, sp, #0x24\n"
-    "    add r0, sp, #0x20\n"
-    "    cmp r4, #1\n"
-    "    bhs .Ljp_08076BF8\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_08076BF8:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076C16\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sb, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08076C1A\n"
-    "    mov r0, sb\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .Ljp_08076C1A\n"
-    ".Ljp_08076C16:\n"
-    "    movs r0, #0\n"
-    "    mov sb, r0\n"
-    ".Ljp_08076C1A:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x70]\n"
-    "    ldr r2, [r5]\n"
-    "    adds r3, r4, #0\n"
-    "    mov r4, r8\n"
-    "    adds r4, #1\n"
-    "    str r4, [sp, #0x5c]\n"
-    "    ldr r6, [sp, #0x4c]\n"
-    "    lsls r6, r6, #5\n"
-    "    mov r8, r6\n"
-    "    mov r7, sp\n"
-    "    adds r7, #0x30\n"
-    "    str r7, [sp, #0x64]\n"
-    "    ldr r0, [sp, #0x40]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp, #0x68]\n"
-    "    ldr r1, [sp, #0x6c]\n"
-    "    cmp r2, r1\n"
-    "    beq .Ljp_08076C5A\n"
-    ".Ljp_08076C40:\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076C50\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076C50:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    ldr r0, [sp, #0x6c]\n"
-    "    cmp r2, r0\n"
-    "    bne .Ljp_08076C40\n"
-    ".Ljp_08076C5A:\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x24]\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljp_08076C76\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08076C72\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    ldm r1!, {r2, r3, r6}\n"
-    "    stm r0!, {r2, r3, r6}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076C72:\n"
-    "    adds r4, #0x10\n"
-    "    b .Ljp_08076C98\n"
-    ".Ljp_08076C76:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076C96\n"
-    ".Ljp_08076C7E:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08076C8E\n"
-    "    adds r0, r2, #0\n"
-    "    ldr r1, [sp, #0x50]\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076C8E:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .Ljp_08076C7E\n"
-    ".Ljp_08076C96:\n"
-    "    adds r4, r2, #0\n"
-    ".Ljp_08076C98:\n"
-    "    ldr r2, [r5, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .Ljp_08076CA8\n"
-    ".Ljp_08076CA2:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .Ljp_08076CA2\n"
-    ".Ljp_08076CA8:\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076CB0\n"
-    "    bl free\n"
-    ".Ljp_08076CB0:\n"
-    "    ldr r0, [sp, #0x70]\n"
-    "    add r0, sb\n"
-    "    ldr r7, [sp, #0x70]\n"
-    "    str r7, [r5]\n"
-    "    str r4, [r5, #4]\n"
-    "    str r0, [r5, #0xc]\n"
-    ".Ljp_08076CBC:\n"
-    "    mov r1, sl\n"
-    "    ldr r0, [r1]\n"
-    "    bl GetHardwareDmaQueue\n"
-    "    ldr r2, [sp, #0x44]\n"
-    "    ldr r1, [r2]\n"
-    "    ldr r3, [sp, #0x60]\n"
-    "    adds r1, r1, r3\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r1, [r1, #0xc]\n"
-    "    ldr r2, .Ljp_08076D00\n"
-    "    add r2, r8\n"
-    "    add r0, sp, #0x10\n"
-    "    movs r3, #0x20\n"
-    "    bl __21DmaTransferDescriptorPCvPvUi\n"
-    "    add r4, sp, #0x10\n"
-    "    mov sb, r4\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljp_08076D04\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08076CF8\n"
-    "    adds r0, r1, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    ldm r1!, {r2, r6, r7}\n"
-    "    stm r0!, {r2, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076CF8:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    b .Ljp_08076DCA\n"
-    "    .align 2, 0\n"
-    ".Ljp_08076D00: .word OBJ_PLTT\n"
-    ".Ljp_08076D04:\n"
-    "    str r1, [sp, #0x6c]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x2c]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r3, r1, #0\n"
-    "    subs r0, r3, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x28]\n"
-    "    add r1, sp, #0x2c\n"
-    "    add r0, sp, #0x28\n"
-    "    cmp r4, #1\n"
-    "    bhs .Ljp_08076D1E\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_08076D1E:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076D3C\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov r8, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08076D40\n"
-    "    mov r0, r8\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .Ljp_08076D40\n"
-    ".Ljp_08076D3C:\n"
-    "    movs r0, #0\n"
-    "    mov r8, r0\n"
-    ".Ljp_08076D40:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x70]\n"
-    "    ldr r2, [r5]\n"
-    "    adds r3, r4, #0\n"
-    "    ldr r4, [sp, #0x6c]\n"
-    "    cmp r2, r4\n"
-    "    beq .Ljp_08076D68\n"
-    ".Ljp_08076D4E:\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076D5E\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076D5E:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    "    ldr r6, [sp, #0x6c]\n"
-    "    cmp r2, r6\n"
-    "    bne .Ljp_08076D4E\n"
-    ".Ljp_08076D68:\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x2c]\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljp_08076D84\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08076D80\n"
-    "    adds r0, r4, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r2, r3, r7}\n"
-    "    stm r0!, {r2, r3, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076D80:\n"
-    "    adds r4, #0x10\n"
-    "    b .Ljp_08076DA6\n"
-    ".Ljp_08076D84:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076DA4\n"
-    ".Ljp_08076D8C:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08076D9C\n"
-    "    adds r0, r2, #0\n"
-    "    mov r1, sb\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076D9C:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .Ljp_08076D8C\n"
-    ".Ljp_08076DA4:\n"
-    "    adds r4, r2, #0\n"
-    ".Ljp_08076DA6:\n"
-    "    ldr r2, [r5, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .Ljp_08076DB6\n"
-    ".Ljp_08076DB0:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .Ljp_08076DB0\n"
-    ".Ljp_08076DB6:\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076DBE\n"
-    "    bl free\n"
-    ".Ljp_08076DBE:\n"
-    "    ldr r0, [sp, #0x70]\n"
-    "    add r0, r8\n"
-    "    ldr r1, [sp, #0x70]\n"
-    "    str r1, [r5]\n"
-    "    str r4, [r5, #4]\n"
-    "    str r0, [r5, #0xc]\n"
-    ".Ljp_08076DCA:\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2]\n"
-    "    bl GetHardwareSpriteBuffer\n"
-    "    adds r4, r0, #0\n"
-    "    ldr r3, [sp, #0x44]\n"
-    "    ldr r1, [r3]\n"
-    "    ldr r5, [sp, #0x60]\n"
-    "    adds r1, r1, r5\n"
-    "    movs r6, #0\n"
-    "    ldrsh r2, [r1, r6]\n"
-    "    movs r0, #0xb2\n"
-    "    lsls r0, r0, #3\n"
-    "    add r0, sl\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r0, r7]\n"
-    "    subs r2, r2, r0\n"
-    "    ldr r1, [r1, #4]\n"
-    "    ldr r0, [sp, #0x4c]\n"
-    "    str r0, [sp]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #4]\n"
-    "    str r0, [sp, #8]\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #0xc]\n"
-    "    ldr r0, [sp, #0x64]\n"
-    "    ldr r3, [sp, #0x48]\n"
-    "    bl InitializeMosaicSpriteOam\n"
-    "    ldrb r2, [r4]\n"
-    "    cmp r2, #0x7f\n"
-    "    bhi .Ljp_08076E1E\n"
-    "    lsls r1, r2, #3\n"
-    "    adds r1, #4\n"
-    "    adds r1, r4, r1\n"
-    "    ldr r0, [sp, #0x30]\n"
-    "    str r0, [r1]\n"
-    "    ldr r3, [sp, #0x64]\n"
-    "    ldrh r0, [r3, #4]\n"
-    "    strh r0, [r1, #4]\n"
-    "    adds r0, r2, #1\n"
-    "    strb r0, [r4]\n"
-    ".Ljp_08076E1E:\n"
-    "    ldr r4, [sp, #0x68]\n"
-    "    str r4, [sp, #0x40]\n"
-    ".Ljp_08076E22:\n"
-    "    ldr r5, [sp, #0x5c]\n"
-    "    mov r8, r5\n"
-    "    ldr r6, [sp, #0x44]\n"
-    "    ldr r0, [r6, #4]\n"
-    "    ldr r1, [r6]\n"
-    "    subs r0, r0, r1\n"
-    "    asrs r0, r0, #4\n"
-    "    cmp r8, r0\n"
-    "    bhs .Ljp_08076E36\n"
-    "    b .Ljp_08076B48\n"
-    ".Ljp_08076E36:\n"
-    "    movs r7, #0\n"
-    "    mov r8, r7\n"
-    "    ldr r1, .Ljp_08076E5C\n"
-    "    add r1, sl\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r2, [r1]\n"
-    "    subs r0, r0, r2\n"
-    "    asrs r4, r0, #4\n"
-    "    cmp r8, r4\n"
-    "    blo .Ljp_08076E4C\n"
-    "    b .Ljp_08076FD8\n"
-    ".Ljp_08076E4C:\n"
-    "    movs r1, #0\n"
-    "    ldrsh r0, [r2, r1]\n"
-    "    adds r0, #0x30\n"
-    "    movs r3, #0xb2\n"
-    "    lsls r3, r3, #3\n"
-    "    add r3, sl\n"
-    "    b .Ljp_08076E70\n"
-    "    .align 2, 0\n"
-    ".Ljp_08076E5C: .word 0x000005A4\n"
-    ".Ljp_08076E60:\n"
-    "    adds r2, #0x10\n"
-    "    movs r6, #1\n"
-    "    add r8, r6\n"
-    "    cmp r8, r4\n"
-    "    bhs .Ljp_08076E78\n"
-    "    movs r7, #0\n"
-    "    ldrsh r0, [r2, r7]\n"
-    "    adds r0, #0x30\n"
-    ".Ljp_08076E70:\n"
-    "    movs r5, #0\n"
-    "    ldrsh r1, [r3, r5]\n"
-    "    cmp r0, r1\n"
-    "    blt .Ljp_08076E60\n"
-    ".Ljp_08076E78:\n"
-    "    ldr r0, .Ljp_08076EF8\n"
-    "    add r0, sl\n"
-    "    ldr r1, [r0, #4]\n"
-    "    ldr r0, [r0]\n"
-    "    subs r1, r1, r0\n"
-    "    asrs r1, r1, #4\n"
-    "    cmp r8, r1\n"
-    "    blo .Ljp_08076E8A\n"
-    "    b .Ljp_08076FD8\n"
-    ".Ljp_08076E8A:\n"
-    "    ldr r6, .Ljp_08076EF8\n"
-    "    add r6, sl\n"
-    "    str r6, [sp, #0x54]\n"
-    ".Ljp_08076E90:\n"
-    "    ldr r7, [sp, #0x54]\n"
-    "    ldr r0, [r7]\n"
-    "    mov r1, r8\n"
-    "    lsls r4, r1, #4\n"
-    "    adds r0, r0, r4\n"
-    "    movs r2, #0\n"
-    "    ldrsh r1, [r0, r2]\n"
-    "    movs r0, #0xb2\n"
-    "    lsls r0, r0, #3\n"
-    "    add r0, sl\n"
-    "    movs r3, #0\n"
-    "    ldrsh r0, [r0, r3]\n"
-    "    adds r0, #0xa0\n"
-    "    mov r5, r8\n"
-    "    adds r5, #1\n"
-    "    str r5, [sp, #0x5c]\n"
-    "    cmp r1, r0\n"
-    "    ble .Ljp_08076EB6\n"
-    "    b .Ljp_08076FC4\n"
-    ".Ljp_08076EB6:\n"
-    "    mov r6, sl\n"
-    "    ldr r0, [r6]\n"
-    "    bl GetHardwareDmaQueue\n"
-    "    ldr r3, [r7]\n"
-    "    adds r3, r3, r4\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r1, [r3, #4]\n"
-    "    ldr r2, [r3, #8]\n"
-    "    ldr r3, [r3, #0xc]\n"
-    "    add r0, sp, #0x10\n"
-    "    bl __21DmaTransferDescriptorPCvPvUi\n"
-    "    mov r7, sp\n"
-    "    adds r7, #0x10\n"
-    "    str r7, [sp, #0x58]\n"
-    "    ldr r1, [r5, #4]\n"
-    "    ldr r0, [r5, #0xc]\n"
-    "    cmp r1, r0\n"
-    "    beq .Ljp_08076EFC\n"
-    "    cmp r1, #0\n"
-    "    beq .Ljp_08076EEE\n"
-    "    adds r0, r1, #0\n"
-    "    add r1, sp, #0x10\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076EEE:\n"
-    "    ldr r0, [r5, #4]\n"
-    "    adds r0, #0x10\n"
-    "    str r0, [r5, #4]\n"
-    "    b .Ljp_08076FC4\n"
-    "    .align 2, 0\n"
-    ".Ljp_08076EF8: .word 0x000005A4\n"
-    ".Ljp_08076EFC:\n"
-    "    str r1, [sp, #0x6c]\n"
-    "    movs r0, #1\n"
-    "    str r0, [sp, #0x3c]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r6, r1, #0\n"
-    "    subs r0, r6, r0\n"
-    "    asrs r4, r0, #4\n"
-    "    str r4, [sp, #0x38]\n"
-    "    add r1, sp, #0x3c\n"
-    "    add r0, sp, #0x38\n"
-    "    cmp r4, #1\n"
-    "    bhs .Ljp_08076F16\n"
-    "    adds r0, r1, #0\n"
-    ".Ljp_08076F16:\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, r4, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076F34\n"
-    "    lsls r4, r0, #4\n"
-    "    adds r0, r4, #0\n"
-    "    bl malloc\n"
-    "    mov sb, r4\n"
-    "    cmp r0, #0\n"
-    "    bne .Ljp_08076F38\n"
-    "    mov r0, sb\n"
-    "    bl RetryMemoryAllocation\n"
-    "    b .Ljp_08076F38\n"
-    ".Ljp_08076F34:\n"
-    "    movs r0, #0\n"
-    "    mov sb, r0\n"
-    ".Ljp_08076F38:\n"
-    "    adds r4, r0, #0\n"
-    "    str r4, [sp, #0x70]\n"
-    "    ldr r2, [r5]\n"
-    "    adds r3, r4, #0\n"
-    "    mov r7, r8\n"
-    "    adds r7, #1\n"
-    "    str r7, [sp, #0x5c]\n"
-    "    b .Ljp_08076F5C\n"
-    ".Ljp_08076F48:\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076F58\n"
-    "    adds r0, r3, #0\n"
-    "    adds r1, r2, #0\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076F58:\n"
-    "    adds r2, #0x10\n"
-    "    adds r3, #0x10\n"
-    ".Ljp_08076F5C:\n"
-    "    ldr r0, [sp, #0x6c]\n"
-    "    cmp r2, r0\n"
-    "    bne .Ljp_08076F48\n"
-    "    adds r4, r3, #0\n"
-    "    ldr r0, [sp, #0x3c]\n"
-    "    cmp r0, #1\n"
-    "    bne .Ljp_08076F7E\n"
-    "    cmp r4, #0\n"
-    "    beq .Ljp_08076F7A\n"
-    "    adds r0, r4, #0\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    ldm r1!, {r2, r3, r6}\n"
-    "    stm r0!, {r2, r3, r6}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076F7A:\n"
-    "    adds r4, #0x10\n"
-    "    b .Ljp_08076FA0\n"
-    ".Ljp_08076F7E:\n"
-    "    adds r3, r0, #0\n"
-    "    adds r2, r4, #0\n"
-    "    cmp r3, #0\n"
-    "    beq .Ljp_08076F9E\n"
-    ".Ljp_08076F86:\n"
-    "    cmp r2, #0\n"
-    "    beq .Ljp_08076F96\n"
-    "    adds r0, r2, #0\n"
-    "    ldr r1, [sp, #0x58]\n"
-    "    ldm r1!, {r4, r6, r7}\n"
-    "    stm r0!, {r4, r6, r7}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".Ljp_08076F96:\n"
-    "    subs r3, #1\n"
-    "    adds r2, #0x10\n"
-    "    cmp r3, #0\n"
-    "    bne .Ljp_08076F86\n"
-    ".Ljp_08076F9E:\n"
-    "    adds r4, r2, #0\n"
-    ".Ljp_08076FA0:\n"
-    "    ldr r2, [r5, #4]\n"
-    "    ldr r0, [r5]\n"
-    "    adds r1, r0, #0\n"
-    "    cmp r0, r2\n"
-    "    beq .Ljp_08076FB0\n"
-    ".Ljp_08076FAA:\n"
-    "    adds r1, #0x10\n"
-    "    cmp r1, r2\n"
-    "    bne .Ljp_08076FAA\n"
-    ".Ljp_08076FB0:\n"
-    "    cmp r0, #0\n"
-    "    beq .Ljp_08076FB8\n"
-    "    bl free\n"
-    ".Ljp_08076FB8:\n"
-    "    ldr r0, [sp, #0x70]\n"
-    "    add r0, sb\n"
-    "    ldr r7, [sp, #0x70]\n"
-    "    str r7, [r5]\n"
-    "    str r4, [r5, #4]\n"
-    "    str r0, [r5, #0xc]\n"
-    ".Ljp_08076FC4:\n"
-    "    ldr r0, [sp, #0x5c]\n"
-    "    mov r8, r0\n"
-    "    ldr r1, [sp, #0x54]\n"
-    "    ldr r0, [r1, #4]\n"
-    "    ldr r1, [r1]\n"
-    "    subs r0, r0, r1\n"
-    "    asrs r0, r0, #4\n"
-    "    cmp r8, r0\n"
-    "    bhs .Ljp_08076FD8\n"
-    "    b .Ljp_08076E90\n"
-    ".Ljp_08076FD8:\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #4]\n"
-    "    movs r1, #0xb2\n"
-    "    lsls r1, r1, #3\n"
-    "    add r1, sl\n"
-    "    movs r3, #0\n"
-    "    ldrsh r1, [r1, r3]\n"
-    "    bl SetScrollPosition\n"
-    "    movs r0, #1\n"
-    "    add sp, #0x74\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
+
+static inline void * AllocateScrollTransferStorage(u32 byte_count)
+{
+    void * storage = malloc(byte_count);
+    if (storage == nullptr)
+        storage = RetryMemoryAllocation(byte_count);
+    return storage;
+}
+
+static inline DmaTransferDescriptor * AllocateScrollTransfers(u32 count)
+{
+    return count != 0
+        ? static_cast<DmaTransferDescriptor *>(AllocateScrollTransferStorage(count * sizeof(DmaTransferDescriptor)))
+        : nullptr;
+}
+
+static inline DmaTransferDescriptor * CopyScrollTransfers(DmaTransferDescriptor * first,
+    DmaTransferDescriptor * last, DmaTransferDescriptor * destination)
+{
+    for (; first != last; first++, destination++) {
+        std::construct(destination, *first);
+    }
+    return destination;
+}
+
+static inline DmaTransferDescriptor * FillScrollTransfers(u32 count,
+    DmaTransferDescriptor * destination, DmaTransferDescriptor const * value)
+{
+    for (; count != 0; count--, destination++) {
+        std::construct(destination, *value);
+    }
+    return destination;
+}
+
+// Keep the old end while appending through the two descriptor construction paths.
+static inline void GrowScrollTransfers(HardwareDmaQueue * queue, DmaTransferDescriptor * old_end,
+    u32 count, DmaTransferDescriptor const * value)
+{
+    u32 size = queue->last - queue->first;
+    u32 capacity = size + std::max(size, count);
+    DmaTransferDescriptor * replacement = AllocateScrollTransfers(capacity);
+    DmaTransferDescriptor * end;
+    end = replacement;
+    end = CopyScrollTransfers(queue->first, old_end, end);
+    if (count == 1) {
+        std::construct(end, *value);
+        end++;
+    } else {
+        end = FillScrollTransfers(count, end, value);
+    }
+    {
+        DmaTransferDescriptor * last = queue->last;
+        for (DmaTransferDescriptor * descriptor = queue->first; descriptor != last; ++descriptor)
+            descriptor->~DmaTransferDescriptor();
+    }
+    if (queue->first != nullptr)
+        free(queue->first);
+    {
+        DmaTransferDescriptor * capacity_end = replacement + capacity;
+        queue->first = replacement;
+        queue->last = end;
+        queue->allocation.end = capacity_end;
+    }
+}
+
+static inline void QueueScrollTransfer(HardwareDmaQueue * queue, DmaTransferDescriptor * value)
+{
+    if (queue->last != queue->allocation.end) {
+        std::construct(queue->last, *value);
+        queue->last++;
+    } else {
+        GrowScrollTransfers(queue, queue->last, 1, value);
+    }
+}
+
+template <typename Rows>
+static inline u32 GetScrollRowCount(Rows * rows)
+{
+    return static_cast<u32>(rows->last - rows->first);
+}
+
+u32 ScrollMenuPage::Draw()
+{
+    enum { RowStrideShift = 4 }; // Both row types occupy 16 bytes.
+    DmaTransferDescriptor transfer;
+
+    u32 index;
+    HardwareDmaQueue * queue;
+    HardwareSpriteBufferState * buffer;
+
+    index = 0;
+    {
+        ScrollMenuSpriteRows * rows = &sprites;
+        ScrollMenuSpriteRow * last = rows->last;
+        u32 count;
+        ScrollMenuSpriteRow * sprite_row = rows->first;
+        count = last - sprite_row;
+        while (count != 0 && sprite_row->y + 48 < scroll_position) {
+            sprite_row++;
+            index++;
+        }
+    }
+
+    i32 visible = 0;
+    for (; index < GetScrollRowCount(&sprites); index++) {
+        ScrollMenuSpriteRows * rows = &sprites;
+        {
+            ScrollMenuSpriteRow * first = rows->first;
+            // Keep the byte offset of the row's Y field live across both DMA uploads.
+            if (*reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
+                    + (index << RowStrideShift)) > scroll_position + 160)
+                continue;
+        }
+
+        i32 const tile = visible * 4 + 32;
+        i32 const palette = visible + 2;
+        {
+            HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
+            ScrollMenuSpriteRow * row = rows->first + index;
+            queue = destination;
+            transfer.SetCopy(row->tiles, reinterpret_cast<void *>(OBJ_VRAM0 + tile * TILE_SIZE_4BPP),
+                4 * TILE_SIZE_4BPP);
+            QueueScrollTransfer(queue, &transfer);
+        }
+        {
+            HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
+            ScrollMenuSpriteRow * row = rows->first + index;
+            queue = destination;
+            transfer.SetCopy(row->palette, reinterpret_cast<void *>(OBJ_PLTT + palette * PLTT_SIZE_4BPP),
+                PLTT_SIZE_4BPP);
+            QueueScrollTransfer(queue, &transfer);
+        }
+
+        buffer = GetHardwareSpriteBuffer(&menu->state);
+        {
+            ScrollMenuSpriteRow * first = rows->first;
+            i32 y = *reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
+                + (index << RowStrideShift)) - scroll_position;
+            HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
+                rows->first[index].x, y, tile, palette, 1, ST_OAM_SIZE_1, ST_OAM_SQUARE);
+            u32 position = buffer->sprite_count;
+            if (position < ARRAY_COUNT(buffer->sprites)) {
+                // Leave the affine coefficient in the destination slot untouched.
+                HardwareSpriteOamWords & destination = buffer->sprites[position].words;
+                HardwareSpriteOamWords const & source = reinterpret_cast<HardwareSpriteOamWords const &>(sprite);
+                destination.position_and_mode = source.position_and_mode;
+                destination.tile_palette = source.tile_palette;
+                buffer->sprite_count = position + 1;
+            }
+        }
+        visible++;
+    }
+
+    index = 0;
+    {
+        ScrollMenuTransferRows * rows = &transfers;
+        ScrollMenuTransferRow * last = rows->last;
+        u32 count;
+        ScrollMenuTransferRow * transfer_row = rows->first;
+        count = last - transfer_row;
+        if (index < count) {
+            while (index < count && transfer_row->y + 48 < scroll_position) {
+                transfer_row++;
+                index++;
+            }
+            for (; index < GetScrollRowCount(&transfers); index++) {
+                ScrollMenuTransferRows * rows = &transfers;
+                {
+                    ScrollMenuTransferRow * first = rows->first;
+                    if (*reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
+                            + (index << RowStrideShift)) > scroll_position + 160)
+                        continue;
+                }
+                {
+                    HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
+                    ScrollMenuTransferRow * row = rows->first + index;
+                    queue = destination;
+                    transfer.SetCopy(row->source, row->destination, row->size);
+                    QueueScrollTransfer(queue, &transfer);
+                }
+            }
+        }
+    }
+    SetScrollPosition(scroll.value, scroll_position);
+    return 1;
+}
+
 
 void ScrollMenuPage::SetPosition(i16 position)
 {
