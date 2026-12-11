@@ -15,12 +15,8 @@ struct PoultryShopChickenSaleEntry {
     u32 price;
 };
 
-// Native 12 x 2 4bpp label storage; the first word is not initialized/read.
-struct PoultryShopNameTiles {
-    PoultryShopNameTiles() {}
-    u32 unk_00;
-    u32 tiles[12 * 2 * 8];
-};
+// The name labels use the shared 12 x 2 4bpp text buffer.
+typedef NewGameTextTileBuffer<12> PoultryShopNameTiles;
 
 #pragma interface "scene_poultry_farm_shop.hh"
 struct PoultryFarmShopSceneCore;
