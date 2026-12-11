@@ -8886,453 +8886,246 @@ extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
     }
 }
 
-asm_unified(
-    ".text\n"
-    "    thumb_func_start AdvanceWorldClockTo\n"
-    "AdvanceWorldClockTo:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    ldr r4, .Lworld_clock_ebb0 @ =0xFFFFFCB0\n"
-    "    add sp, r4\n"
-    "    adds r7, r0, #0\n"
-    "    str r1, [sp, #0x330]\n"
-    "    ldr r1, .Lworld_clock_ebb4 @ =0x00001038\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    adds r0, #0x12\n"
-    "    str r0, [sp, #0x334]\n"
-    "    ldr r3, .Lworld_clock_ebb8 @ =0x0000103C\n"
-    "    adds r0, r7, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    str r0, [sp, #0x338]\n"
-    "    cmp r0, #0\n"
-    "    beq .Lworld_clock_ead8\n"
-    "    ldr r0, [r7]\n"
-    "    movs r4, #0x94\n"
-    "    lsls r4, r4, #1\n"
-    "    adds r0, r0, r4\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    ".Lworld_clock_ead8:\n"
-    "    adds r5, r7, #0\n"
-    "    adds r5, #8\n"
-    "    str r5, [sp, #0x33c]\n"
-    "    movs r0, #0xcc\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r0, r7, r0\n"
-    "    str r0, [sp, #0x340]\n"
-    "    adds r4, r5, #0\n"
-    "    adds r6, r4, #0\n"
-    "    movs r3, #0xca\n"
-    "    lsls r3, r3, #2\n"
-    "    add r3, sp\n"
-    "    mov r8, r3\n"
-    "    cmp r6, r0\n"
-    "    beq .Lworld_clock_eb0e\n"
-    ".Lworld_clock_eaf6:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0\n"
-    "    beq .Lworld_clock_eb06\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".Lworld_clock_eb06:\n"
-    "    adds r4, #4\n"
-    "    ldr r0, [sp, #0x340]\n"
-    "    cmp r4, r0\n"
-    "    bne .Lworld_clock_eaf6\n"
-    ".Lworld_clock_eb0e:\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp]\n"
-    "    movs r3, #0\n"
-    "    adds r4, r6, #0\n"
-    "    ldr r2, .Lworld_clock_ebbc @ =gWorldSubminuteTickEntitySlots\n"
-    ".Lworld_clock_eb18:\n"
-    "    ldr r0, [r2]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r4, r0\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lworld_clock_eb3c\n"
-    "    ldr r0, [sp]\n"
-    "    cmp r0, #0x63\n"
-    "    bhi .Lworld_clock_eb3c\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    add r0, sp\n"
-    "    cmp r0, #0\n"
-    "    beq .Lworld_clock_eb36\n"
-    "    str r1, [r0]\n"
-    ".Lworld_clock_eb36:\n"
-    "    ldr r0, [sp]\n"
-    "    adds r0, #1\n"
-    "    str r0, [sp]\n"
-    ".Lworld_clock_eb3c:\n"
-    "    adds r2, #4\n"
-    "    adds r3, #1\n"
-    "    cmp r3, #9\n"
-    "    bls .Lworld_clock_eb18\n"
-    "    ldr r0, [sp]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    add r0, sp\n"
-    "    mov sb, r0\n"
-    "    movs r2, #0xca\n"
-    "    lsls r2, r2, #1\n"
-    "    mov r3, sp\n"
-    "    adds r1, r3, r2\n"
-    "    movs r0, #0\n"
-    "    str r0, [r1]\n"
-    "    movs r5, #0\n"
-    "    ldr r4, .Lworld_clock_ebc0 @ =gWorldMinuteTickEntitySlots\n"
-    ".Lworld_clock_eb5e:\n"
-    "    ldr r0, [r4]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, r6, r0\n"
-    "    ldr r3, [r0]\n"
-    "    cmp r3, #0\n"
-    "    beq .Lworld_clock_eb86\n"
-    "    mov r0, sp\n"
-    "    adds r1, r0, r2\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x63\n"
-    "    bhi .Lworld_clock_eb86\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .Lworld_clock_eb80\n"
-    "    str r3, [r0]\n"
-    ".Lworld_clock_eb80:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".Lworld_clock_eb86:\n"
-    "    adds r4, #4\n"
-    "    adds r5, #1\n"
-    "    cmp r5, #0x23\n"
-    "    bls .Lworld_clock_eb5e\n"
-    "    add r1, sp, #0x194\n"
-    "    ldr r0, [r1]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r1, r1, r0\n"
-    "    str r1, [sp, #0x344]\n"
-    "    movs r1, #0\n"
-    "    add r0, sp, #0x328\n"
-    "    str r1, [r0]\n"
-    "    mov r3, r8\n"
-    "    strb r1, [r3, #4]\n"
-    "    movs r4, #0x82\n"
-    "    lsls r4, r4, #5\n"
-    "    adds r6, r7, r4\n"
-    "    movs r5, #3\n"
-    "    mov sl, r5\n"
-    "    b .Lworld_clock_ebe2\n"
-    "    .align 2, 0\n"
-    ".Lworld_clock_ebb0: .word 0xFFFFFCB0\n"
-    ".Lworld_clock_ebb4: .word 0x00001038\n"
-    ".Lworld_clock_ebb8: .word 0x0000103C\n"
-    ".Lworld_clock_ebbc: .word gWorldSubminuteTickEntitySlots\n"
-    ".Lworld_clock_ebc0: .word gWorldMinuteTickEntitySlots\n"
-    ".Lworld_clock_ebc4:\n"
-    "    movs r0, #0\n"
-    "    mov r1, r8\n"
-    "    strb r0, [r1, #4]\n"
-    "    b .Lworld_clock_ebe2\n"
-    ".Lworld_clock_ebcc:\n"
-    "    add r4, sp, #4\n"
-    "    cmp r4, sb\n"
-    "    beq .Lworld_clock_ebe2\n"
-    ".Lworld_clock_ebd2:\n"
-    "    ldm r4!, {r0}\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    ldr r2, [r1, #0x18]\n"
-    "    mov r1, r8\n"
-    "    bl _call_via_r2\n"
-    "    cmp r4, sb\n"
-    "    bne .Lworld_clock_ebd2\n"
-    ".Lworld_clock_ebe2:\n"
-    "    ldrb r0, [r6, #4]\n"
-    "    adds r0, #1\n"
-    "    cmp r0, #0x19\n"
-    "    bhs .Lworld_clock_ebf0\n"
-    "    strb r0, [r6, #4]\n"
-    "    movs r0, #0\n"
-    "    b .Lworld_clock_ed06\n"
-    ".Lworld_clock_ebf0:\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r6, #4]\n"
-    "    ldr r4, [r6]\n"
-    "    ldr r1, [r4]\n"
-    "    lsls r1, r1, #5\n"
-    "    lsrs r1, r1, #0x1a\n"
-    "    adds r1, #1\n"
-    "    movs r2, #0x3f\n"
-    "    ands r2, r1\n"
-    "    lsls r2, r2, #5\n"
-    "    ldrh r3, [r4, #2]\n"
-    "    ldr r5, .Lworld_clock_edec @ =0xFFFFF81F\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r2\n"
-    "    strh r0, [r4, #2]\n"
-    "    movs r0, #0x3f\n"
-    "    ands r1, r0\n"
-    "    cmp r1, #0x3b\n"
-    "    bls .Lworld_clock_ed04\n"
-    "    ldr r1, [r6]\n"
-    "    ldrh r2, [r1, #2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r2\n"
-    "    strh r0, [r1, #2]\n"
-    "    ldr r3, [r6]\n"
-    "    ldr r1, [r3]\n"
-    "    lsls r1, r1, #0xb\n"
-    "    lsrs r1, r1, #0x1b\n"
-    "    adds r1, #1\n"
-    "    movs r4, #0x1f\n"
-    "    mov ip, r4\n"
-    "    mov r5, ip\n"
-    "    ands r1, r5\n"
-    "    ldrb r2, [r3, #2]\n"
-    "    movs r4, #0x20\n"
-    "    rsbs r4, r4, #0\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r3, #2]\n"
-    "    cmp r1, #0x17\n"
-    "    bls .Lworld_clock_ed04\n"
-    "    ldr r1, [r6]\n"
-    "    ldrb r2, [r1, #2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r1, #2]\n"
-    "    ldr r3, [r6]\n"
-    "    ldrb r2, [r3, #1]\n"
-    "    lsls r0, r2, #0x19\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    adds r0, #1\n"
-    "    cmp r0, #0x1e\n"
-    "    bne .Lworld_clock_ec96\n"
-    "    lsls r0, r2, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    mov r1, sl\n"
-    "    ands r0, r1\n"
-    "    movs r1, #4\n"
-    "    rsbs r1, r1, #0\n"
-    "    add r4, sp, #0x348\n"
-    "    ldrb r4, [r4]\n"
-    "    ands r1, r4\n"
-    "    orrs r1, r0\n"
-    "    adds r0, #1\n"
-    "    mov r5, sl\n"
-    "    ands r0, r5\n"
-    "    movs r4, #4\n"
-    "    rsbs r4, r4, #0\n"
-    "    ands r1, r4\n"
-    "    orrs r1, r0\n"
-    "    add r5, sp, #0x348\n"
-    "    strb r1, [r5]\n"
-    "    lsls r1, r1, #0x1e\n"
-    "    lsrs r1, r1, #0x1e\n"
-    "    mov r0, sl\n"
-    "    ands r1, r0\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r3, #1]\n"
-    "    movs r0, #0\n"
-    ".Lworld_clock_ec96:\n"
-    "    mov r1, ip\n"
-    "    ands r0, r1\n"
-    "    lsls r2, r0, #2\n"
-    "    ldrb r1, [r3, #1]\n"
-    "    movs r0, #0x7d\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r3, #1]\n"
-    "    add r3, sp, #0x34c\n"
-    "    ldrb r0, [r3]\n"
-    "    movs r3, #4\n"
-    "    rsbs r3, r3, #0\n"
-    "    ands r0, r3\n"
-    "    movs r4, #0x7d\n"
-    "    rsbs r4, r4, #0\n"
-    "    ands r0, r4\n"
-    "    add r5, sp, #0x34c\n"
-    "    strb r0, [r5]\n"
-    "    ldr r2, [r6]\n"
-    "    movs r3, #0\n"
-    "    ldrb r1, [r2, #1]\n"
-    "    movs r0, #0x7f\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bne .Lworld_clock_eccc\n"
-    "    movs r3, #1\n"
-    ".Lworld_clock_eccc:\n"
-    "    cmp r3, #0\n"
-    "    beq .Lworld_clock_ed04\n"
-    "    adds r4, r2, #0\n"
-    "    ldrb r3, [r4]\n"
-    "    lsls r0, r3, #0x1d\n"
-    "    lsrs r0, r0, #0x1d\n"
-    "    adds r2, r0, #1\n"
-    "    cmp r2, #6\n"
-    "    bls .Lworld_clock_ecf2\n"
-    "    movs r2, #0\n"
-    "    lsrs r1, r3, #3\n"
-    "    cmp r1, #0x1c\n"
-    "    bhi .Lworld_clock_ecf2\n"
-    "    adds r1, #1\n"
-    "    lsls r1, r1, #3\n"
-    "    movs r0, #7\n"
-    "    ands r0, r3\n"
-    "    orrs r0, r1\n"
-    "    strb r0, [r4]\n"
-    ".Lworld_clock_ecf2:\n"
-    "    movs r0, #7\n"
-    "    ands r2, r0\n"
-    "    ldrb r0, [r4]\n"
-    "    movs r3, #8\n"
-    "    rsbs r3, r3, #0\n"
-    "    adds r1, r3, #0\n"
-    "    ands r0, r1\n"
-    "    orrs r0, r2\n"
-    "    strb r0, [r4]\n"
-    ".Lworld_clock_ed04:\n"
-    "    movs r0, #1\n"
-    ".Lworld_clock_ed06:\n"
-    "    cmp r0, #0\n"
-    "    bne .Lworld_clock_ed0c\n"
-    "    b .Lworld_clock_ebcc\n"
-    ".Lworld_clock_ed0c:\n"
-    "    movs r0, #1\n"
-    "    mov r4, r8\n"
-    "    strb r0, [r4, #4]\n"
-    "    add r4, sp, #0x198\n"
-    "    ldr r5, [sp, #0x344]\n"
-    "    cmp r4, r5\n"
-    "    beq .Lworld_clock_ed2c\n"
-    ".Lworld_clock_ed1a:\n"
-    "    ldm r4!, {r0}\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    ldr r2, [r1, #0x18]\n"
-    "    mov r1, r8\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, [sp, #0x344]\n"
-    "    cmp r4, r0\n"
-    "    bne .Lworld_clock_ed1a\n"
-    ".Lworld_clock_ed2c:\n"
-    "    ldr r1, [sp, #0x330]\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r0, .Lworld_clock_edf0 @ =0x000007FF\n"
-    "    ldr r4, [sp, #0x334]\n"
-    "    ldrh r3, [r4]\n"
-    "    adds r1, r0, #0\n"
-    "    ands r1, r2\n"
-    "    ands r0, r3\n"
-    "    cmp r1, r0\n"
-    "    beq .Lworld_clock_ed42\n"
-    "    b .Lworld_clock_ebc4\n"
-    ".Lworld_clock_ed42:\n"
-    "    ldr r4, [sp, #0x33c]\n"
-    "    ldr r5, [sp, #0x340]\n"
-    "    cmp r4, r5\n"
-    "    beq .Lworld_clock_ed62\n"
-    ".Lworld_clock_ed4a:\n"
-    "    ldr r2, [r4]\n"
-    "    cmp r2, #0\n"
-    "    beq .Lworld_clock_ed5a\n"
-    "    ldr r0, [r2, #0x14]\n"
-    "    ldr r1, [r0, #0x10]\n"
-    "    adds r0, r2, #0\n"
-    "    bl _call_via_r1\n"
-    ".Lworld_clock_ed5a:\n"
-    "    adds r4, #4\n"
-    "    ldr r0, [sp, #0x340]\n"
-    "    cmp r4, r0\n"
-    "    bne .Lworld_clock_ed4a\n"
-    ".Lworld_clock_ed62:\n"
-    "    ldr r1, [sp, #0x338]\n"
-    "    cmp r1, #0\n"
-    "    beq .Lworld_clock_ed78\n"
-    "    ldr r0, [r7]\n"
-    "    movs r3, #0x92\n"
-    "    lsls r3, r3, #1\n"
-    "    adds r0, r0, r3\n"
-    "    ldr r1, [r0]\n"
-    "    adds r0, r7, #0\n"
-    "    bl _call_via_r1\n"
-    ".Lworld_clock_ed78:\n"
-    "    ldr r0, [r7, #4]\n"
-    "    ldr r0, [r0, #4]\n"
-    "    bl GetMapData\n"
-    "    adds r0, #0x24 @ MapData::environment\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    bne .Lworld_clock_eda2\n"
-    "    movs r4, #0x82\n"
-    "    lsls r4, r4, #5\n"
-    "    adds r0, r7, r4\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, [r0]\n"
-    "    lsls r1, r2, #0xb\n"
-    "    lsrs r1, r1, #0x1b\n"
-    "    lsls r2, r2, #5\n"
-    "    lsrs r2, r2, #0x1a\n"
-    "    adds r0, r7, #0\n"
-    "    movs r3, #0\n"
-    "    bl UpdateWorldTimeOfDayPalettes\n"
-    ".Lworld_clock_eda2:\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    adds r1, #0xa4\n"
-    "    ldr r1, [r1]\n"
-    "    bl _call_via_r1\n"
-    "    ldr r5, .Lworld_clock_edf4 @ =0x00001054\n"
-    "    adds r0, r7, r5\n"
-    "    ldr r0, [r0]\n"
-    "    bl IsBackgroundMusicActive__9GameScene\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .Lworld_clock_edd8\n"
-    "    ldr r1, .Lworld_clock_edf8 @ =0x00001038\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .Lworld_clock_edfc @ =0x0000214C\n"
-    "    adds r0, r0, r3\n"
-    "    bl HasRegisteredEvents__C14GameEventState\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    bne .Lworld_clock_edd8\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateWorldBackgroundAudio\n"
-    ".Lworld_clock_edd8:\n"
-    "    movs r3, #0xd4\n"
-    "    lsls r3, r3, #2\n"
-    "    add sp, r3\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    .align 2, 0\n"
-    ".Lworld_clock_edec: .word 0xFFFFF81F\n"
-    ".Lworld_clock_edf0: .word 0x000007FF\n"
-    ".Lworld_clock_edf4: .word 0x00001054\n"
-    ".Lworld_clock_edf8: .word 0x00001038\n"
-    ".Lworld_clock_edfc: .word 0x0000214C\n"
-);
+extern "C" void * DispatchClockEntityMethod(void *, void *) asm("_call_via_r1");
+extern "C" void DispatchClockEntityUpdate(void *, void *, void *) asm("_call_via_r2");
+extern "C" u8 GetClockBackgroundMusicActive(void *) asm("IsBackgroundMusicActive__9GameScene");
+extern "C" u8 ClockHasActiveEvents(void *) asm("HasRegisteredEvents__C14GameEventState");
+struct WorldClockEntityList
+{
+    u32 count;
+    void * entities[100];
+};
+// The native entity dispatcher takes the input pointer and minute flag by reference.
+struct WorldClockEntityUpdate
+{
+    HardwareInputState * input;
+    bool minute_advanced;
+};
+static inline void AppendClockCatchupEntity(WorldClockEntityList * list, void * entity)
+{
+    if (list->count < ARRAY_COUNT(list->entities))
+    {
+        void ** slot = &list->entities[list->count];
+        if (slot != nullptr)
+            *slot = entity;
+        ++list->count;
+    }
+}
+static inline void ** ClockCatchupEntityEnd(WorldClockEntityList * list)
+{
+    return &list->entities[list->count];
+}
+static inline u32 IsClockCatchupDay(GameCalendar * calendar, GameDate const * reference)
+{
+    return (*reinterpret_cast<u8 *>(&calendar->date) & 127) == (*reinterpret_cast<u8 const *>(reference) & 127);
+}
+static inline bool AdvanceCatchupClockTick(WorldCalendarSource * clock)
+{
+    // Keep the season and year-boundary date in separate native carry slots.
+    GameDate next_season;
+    u32 ticks_per_minute = 25;
+    {
+        u32 elapsed = clock->tick_count + 1;
+        if (elapsed < ticks_per_minute)
+        {
+            clock->tick_count = elapsed;
+            return false;
+        }
+    }
+
+    clock->tick_count = 0;
+    u32 updated_field;
+    {
+        u32 minute = clock->source->time.clock_minute + 1;
+        {
+            u32 minute_field_mask = 63;
+            minute_field_mask &= minute;
+            clock->source->time.clock_minute = minute_field_mask;
+        }
+        updated_field = minute;
+    }
+    if (static_cast<u8>(updated_field & 63u) > 59)
+    {
+        clock->source->time.clock_minute = 0;
+        {
+            u32 hour = clock->source->time.clock_hour + 1;
+            clock->source->time.clock_hour = hour;
+            updated_field = static_cast<u8>(hour) & 31;
+        }
+        if (updated_field > 23)
+        {
+            clock->source->time.clock_hour = 0;
+            {
+                GameDate * date = &clock->source->date;
+                u32 day = date->day + 1;
+                if (day == 30)
+                {
+                    next_season.season = date->season;
+                    next_season.season = static_cast<Season>(next_season.season + 1);
+                    date->season = next_season.season;
+                    day = 0;
+                }
+                date->day = day;
+            }
+            GameDate first_day;
+            first_day.season = SEASON_SPRING;
+            first_day.day = 0;
+            {
+                GameCalendar * calendar = clock->source;
+                if (IsClockCatchupDay(calendar, &first_day))
+                {
+                    EncodedGameYear * year = &calendar->year;
+                    u32 remainder = year->digits.remainder + 1;
+                    if (remainder > 6)
+                    {
+                        remainder = 0;
+                        if ((year->encoded >> 3) <= 28)
+                            year->digits.quotient++;
+                    }
+                    year->digits.remainder = remainder;
+                }
+            }
+        }
+    }
+
+    return true;
+}
+
+void GameSceneWorld::AdvanceClockTo(GameTime const & time)
+{
+    u8 * world_storage = reinterpret_cast<u8 *>(this);
+    u16 const * target_time = reinterpret_cast<u16 const *>(&time);
+    struct
+    {
+        WorldClockEntityList subminute;
+        WorldClockEntityList minute;
+        WorldClockEntityUpdate input;
+    } frame;
+    u16 const * saved_time;
+    u32 restore_suspension;
+    void ** begin;
+    void ** end;
+    void ** cursor;
+    void ** subminute_end;
+    void ** minute_end;
+    WorldClockEntityUpdate * context;
+    void ** entity_slots;
+    void * minute_entity;
+    u32 target_time_bits;
+    WorldCalendarSource * clock;
+
+    saved_time = reinterpret_cast<u16 const *>(&save->clock.calendar.time);
+    restore_suspension = updates_suspended;
+    if (restore_suspension)
+        ResumeUpdates();
+    begin = reinterpret_cast<void **>(data.entities);
+    end = reinterpret_cast<void **>(data.EntitiesEnd());
+    cursor = begin;
+    minute_entity = nullptr;
+    entity_slots = cursor;
+    target_time_bits = *target_time;
+    context = &frame.input;
+
+    for (; cursor != end; ++cursor)
+    {
+        void * entity = *cursor;
+        if (entity != nullptr)
+        {
+            // The zero displacement keeps the first entity cursor distinct during register allocation.
+            u32 const address_adjustment = static_cast<u16>(target_time_bits + reinterpret_cast<uptr>(entity)) >> 16;
+            void ** entries = *reinterpret_cast<void ***>(
+                static_cast<u8 *>(entity) + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>) + address_adjustment);
+            DispatchClockEntityMethod(entity, entries[5]);
+        }
+    }
+
+    frame.subminute.count = 0;
+    {
+        u32 slot_index;
+        u32 const * slots;
+        void ** entities;
+        for (slot_index = 0, entities = entity_slots, slots = gWorldSubminuteTickEntitySlots; slot_index <= 9; ++slots, ++slot_index)
+        {
+            void * entity = *reinterpret_cast<void **>(reinterpret_cast<uptr>(entities) + (*slots << 2));
+            if (entity)
+                AppendClockCatchupEntity(&frame.subminute, entity);
+        }
+    }
+    subminute_end = ClockCatchupEntityEnd(&frame.subminute);
+    frame.minute.count = 0;
+    {
+        u32 slot_index;
+        for (slot_index = 0; slot_index <= 35; ++slot_index)
+        {
+            minute_entity = *reinterpret_cast<void **>(reinterpret_cast<uptr>(entity_slots) + (gWorldMinuteTickEntitySlots[slot_index] << 2));
+            if (minute_entity)
+                AppendClockCatchupEntity(&frame.minute, minute_entity);
+        }
+    }
+    minute_end = ClockCatchupEntityEnd(&frame.minute);
+    {
+        u32 reset = 0;
+        frame.input.input = nullptr;
+        context->minute_advanced = reset;
+    }
+
+    clock = reinterpret_cast<WorldCalendarSource *>(world_storage + offsetof(GameSceneWorld, calendar));
+    for (;;)
+    {
+        while (!AdvanceCatchupClockTick(clock))
+        {
+            for (cursor = frame.subminute.entities; cursor != subminute_end; ++cursor)
+            {
+                void * entity = *cursor;
+                DispatchClockEntityUpdate(
+                    entity, context,
+                    (*reinterpret_cast<void ***>(static_cast<u8 *>(entity) + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>)))[6]);
+            }
+        }
+        context->minute_advanced = true;
+        for (cursor = frame.minute.entities; cursor != minute_end; ++cursor)
+        {
+            void * entity = *cursor;
+            DispatchClockEntityUpdate(
+                entity, context,
+                (*reinterpret_cast<void ***>(static_cast<u8 *>(entity) + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>)))[6]);
+        }
+        if ((*target_time & 0x07FF) == (*saved_time & 0x07FF))
+            break;
+        context->minute_advanced = false;
+    }
+
+    for (cursor = begin; cursor != end; ++cursor)
+    {
+        void * entity;
+        entity = *cursor;
+        if (entity)
+            static_cast<AEntity *>(entity)->vfunc_10();
+    }
+    if (restore_suspension)
+        DispatchClockEntityMethod(world_storage, (*reinterpret_cast<void ***>(world_storage))[0x124 / sizeof(void *)]);
+    if (GetMapData(reinterpret_cast<GameSceneWorld *>(world_storage)->data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        UpdateWorldTimeOfDayPalettes(
+            *reinterpret_cast<GameSceneWorld *>(world_storage),
+            reinterpret_cast<WorldCalendarSource *>(world_storage + offsetof(GameSceneWorld, calendar))->source->time.clock_hour,
+            reinterpret_cast<WorldCalendarSource *>(world_storage + offsetof(GameSceneWorld, calendar))->source->time.clock_minute, 0);
+    }
+    {
+        void * player = *reinterpret_cast<void **>(world_storage + offsetof(GameSceneWorld, data) + offsetof(GameSceneWorldData, entities));
+        DispatchClockEntityMethod(
+            player,
+            (*reinterpret_cast<void ***>(
+                static_cast<u8 *>(player) + offsetof(AEntity, unk_10) + sizeof(SmartPtr<EntityVisualController>)))[0xA4 / sizeof(void *)]);
+    }
+    if (GetClockBackgroundMusicActive(*reinterpret_cast<void **>(world_storage + offsetof(GameSceneWorld, scene))) &&
+        !ClockHasActiveEvents(*reinterpret_cast<u8 **>(world_storage + offsetof(GameSceneWorld, save)) + offsetof(GameStateSaveImage, event_state)))
+    {
+        UpdateWorldBackgroundAudio(*reinterpret_cast<GameSceneWorld *>(world_storage));
+    }
+    // Keep the initial range comparison on the preserved entity-list cursor.
+    minute_entity = entity_slots;
+}
 
 u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem const & item)
 {
