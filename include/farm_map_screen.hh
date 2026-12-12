@@ -14,6 +14,9 @@ struct GameStateSaveImage;
 // resource handle, while the list owns the 28-byte entry allocation.
 struct FarmMapScreenMarker
 {
+    FarmMapScreenMarker(i32 x, i32 y, IndexedResourceHandle const & resource)
+        : x(x), y(y), resource(resource) {}
+
     i32 x;
     i32 y;
     IndexedResourceHandle resource;
@@ -49,6 +52,16 @@ struct FarmMapScreenIndoorMarkerRow
     {
         if (first != nullptr)
             free(first);
+    }
+
+    u32 const * Begin() const { return first; }
+    u32 const * End() const { return last; }
+    bool Empty() const
+    {
+        bool empty = false;
+        if (Begin() == End())
+            empty = true;
+        return empty;
     }
 
     u32 * first;
