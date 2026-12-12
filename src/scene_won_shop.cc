@@ -5,18 +5,18 @@
 #include "scene_won_shop.hh"
 #include "item.hh"
 #include "shop_ui.hh"
+#include "font_decimal.hh"
+#include "game_state_types.hh"
+#include "time_of_day.hh"
+#include "hardware_blend_owner.hh"
+#include "gbaio.h"
+#include "decimal_text.hh"
 
 #define WON_SHOP_PHASE_BROWSE                 0
 #define WON_SHOP_PHASE_AFTER_PURCHASE         1
 #define WON_SHOP_PHASE_RETURN_AFTER_MESSAGE   2
 #define WON_SHOP_PHASE_CHOOSE_QUANTITY        3
 #define WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE    4
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
 
 WonShopSceneCore::WonShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
@@ -47,1682 +47,411 @@ void WonShopSceneCore::UpdateDescription(u32 selection)
     SetShopDescriptionText(this, text);
 }
 
-asm_unified(
-    "thumb_func_start DrawCatalog__16WonShopSceneCore\n"
-    "DrawCatalog__16WonShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xd0\n"
-    "adds r7, r0, #0\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r0, #4\n"
-    "mov sl, r0\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lwon_shop_3_00fc\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0x88\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0x90\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x20\n"
-    "movs r4, #0x24\n"
-    "adds r4, r4, r7\n"
-    "mov ip, r4\n"
-    "ldr r0, [r7, #0x20]\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r6, r0\n"
-    "adds r4, r0, #0\n"
-    "mov r5, ip\n"
-    "adds r1, r5, #0\n"
-    "ldr r2, [r6]\n"
-    "ldr r3, [r7, #0x1c]\n"
-    "cmp r1, r4\n"
-    "beq .Lwon_shop_3_0090\n"
-    ".Lwon_shop_3_008a:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r4\n"
-    "bne .Lwon_shop_3_008a\n"
-    ".Lwon_shop_3_0090:\n"
-    "mov r1, ip\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #4\n"
-    "subs r0, r2, r0\n"
-    "str r0, [r6]\n"
-    "adds r0, r3, #0\n"
-    "bl ClearScrollBuffer\n"
-    "movs r2, #0\n"
-    "mov r8, r2\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r8, r0\n"
-    "blo .Lwon_shop_3_00b2\n"
-    "b .Lwon_shop_3_01c6\n"
-    ".Lwon_shop_3_00b2:\n"
-    "adds r4, r3, #0\n"
-    "adds r4, r7, r4\n"
-    "str r4, [sp, #0xcc]\n"
-    "add r5, sp, #0xc4\n"
-    "movs r0, #0xaa\n"
-    "lsls r0, r0, #2\n"
-    "adds r6, r7, r0\n"
-    "add r1, sp, #0x4c\n"
-    "mov sb, r1\n"
-    ".Lwon_shop_3_00c4:\n"
-    "add r1, sp, #8\n"
-    "mov r2, sl\n"
-    "lsls r0, r2, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r2, [r6]\n"
-    "lsls r0, r2, #3\n"
-    "ldr r1, .Lwon_shop_3_0100\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r5]\n"
-    "str r1, [r5, #4]\n"
-    "movs r0, #0\n"
-    "cmp r2, #2\n"
-    "bgt .Lwon_shop_3_00e4\n"
-    "movs r0, #1\n"
-    ".Lwon_shop_3_00e4:\n"
-    "cmp r0, #0\n"
-    "bne .Lwon_shop_3_0104\n"
-    "add r4, sp, #0xc0\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r4, #0\n"
-    "bl __4ToolUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C4Tool\n"
-    "b .Lwon_shop_3_0116\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_3_00fc: .word gCommonIndexedResourceArchive\n"
-    ".Lwon_shop_3_0100: .word gWonShopCatalog\n"
-    ".Lwon_shop_3_0104:\n"
-    "mov r4, sp\n"
-    "adds r4, #0xc1\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r4, #0\n"
-    "bl __7ArticleUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C7Article\n"
-    ".Lwon_shop_3_0116:\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "mov r0, sb\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "mov r4, sb\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa0\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xa0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x80\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_3_017e\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_3_0178\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwon_shop_3_0178:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lwon_shop_3_017e:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "mov r3, sl\n"
-    "lsls r4, r3, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "ldr r0, [r5, #4]\n"
-    "movs r2, #0x20\n"
-    "str r2, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+extern "C" u8 const gCommonIndexedResourceArchive[];
+
+// Pass the entry index by reference so the Thumb load uses the resolved handle.
+static inline IndexedResourceGroupResult ReadShopIcon(IndexedResourceHandle const & handle, u16 const & index)
+{
+    return handle.resource->GetGroupData(handle.resolved_resource[index].group_index);
+}
+
+i32 WonShopSceneCore::DrawCatalog()
+{
+    ShopScreenRow row;
+    row.x = 16;
+    i32 tile_row = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite icon(&archive);
+    IndexedResourceGroupResult group;
+
+    // Keep the list base in r6 while the erase cursor advances.
+    register ShopScreenList<ShopScreenRow, 40> * list asm("r6") = &rows;
+    ShopScreenRow * first = rows.Begin();
+    ShopScreenRow * end = list->entries + rows.count;
+    ShopScreenRow * finish = end;
+    // Keep the loop bound separate from the end pointer used to update the count.
+    asm("" : "+l"(finish));
+    ShopScreenRow * begin = first;
+    // This folded test shortens the live ranges of the four resource pointers in agbcp.
+    if (static_cast<u16>(rows.count) >> 16)
+        begin = list->entries;
+    ShopScreenRow * current = begin;
+    u32 count = list->count;
+    ScrollState * scroll_buffer = scroll.value;
+    while (current != finish)
+        ++current;
+    // Reuse the cursor for the start of the erased range.
+    current = first;
+    list->count = count - (end - current);
+    ClearScrollBuffer(scroll_buffer);
+
+    u32 index = 0;
+    u32 const * limit = &catalog.count;
+    if (index < *limit) {
+        // Rebind the count inside the loop so agbcp keeps the group return slot local to the lookup.
+        limit = nullptr;
+        u32 const * catalog_count = &catalog.count;
+        u8 tool_storage[sizeof(Tool)];
+        u8 article_storage[sizeof(Article)];
+        // Take both addresses before the catalog copy to place the byte-sized previews first on the stack.
+        void * preview = tool_storage;
+        preview = article_storage;
+        preview = nullptr;
+        WonShopCatalogEntry entry;
+        WonShopCatalogEntry * current_entry = &entry;
+        u32 const * item_index = catalog.Begin();
+        IndexedResourceHandle * handle = &icon.handle;
+
+        do {
+            limit = &catalog.count;
+            row.y = tile_row * 8;
+            i32 kind = *item_index;
+            *current_entry = gWonShopCatalog[kind];
+            bool const is_article = (kind <= 2);
+            u16 icon_id;
+            if (!is_article) {
+                preview = tool_storage;
+                u32 const id = current_entry->item_id;
+                new (preview) Tool(id);
+                icon_id = static_cast<Tool *>(preview)->GetIconId();
+            } else {
+                preview = article_storage;
+                u32 const id = current_entry->item_id;
+                new (preview) Article(id);
+                icon_id = static_cast<Article *>(preview)->GetIconId();
+            }
+            // The identity test folds away after preventing early hoisting of the icon lookup address.
+            if (limit == &catalog.count) {
+                ResolveIndexedResourceHandle(handle, icon_id);
+                group = ReadShopIcon(icon.handle, handle->current_entry_index);
+                row.tiles = group.tiles.GetData();
+                row.palette = group.palettes.GetData();
+                rows.PushBack(row);
+            }
+
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(current_entry->price, &scroll.value->rows[tile_row][25], 160, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(current_entry->price, &scroll.value->rows[tile_row][25], 160, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "movs r4, #2\n"
-    "add sl, r4\n"
-    "adds r6, #4\n"
-    "movs r0, #1\n"
-    "add r8, r0\n"
-    "ldr r1, [sp, #0xcc]\n"
-    "ldr r0, [r1]\n"
-    "cmp r8, r0\n"
-    "bhs .Lwon_shop_3_01c6\n"
-    "b .Lwon_shop_3_00c4\n"
-    ".Lwon_shop_3_01c6:\n"
-    "ldr r0, .Lwon_shop_3_01dc\n"
-    "str r0, [sp, #0x18]\n"
-    "mov r0, sl\n"
-    "add sp, #0xd0\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_3_01dc: .word __vt_23IndexedResourceProvider\n"
-    "\n"
-    "thumb_func_start Run__16WonShopSceneCore\n"
-    "Run__16WonShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x44\n"
-    "adds r6, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r6, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r5, #1\n"
-    "ldr r4, [r6, #8]\n"
-    "movs r3, #0xc8\n"
-    "str r3, [sp, #0x18]\n"
-    "ldrb r0, [r4, #0x10]\n"
-    "lsrs r2, r0, #3\n"
-    "lsls r1, r2, #3\n"
-    "subs r1, r1, r2\n"
-    "lsls r0, r0, #0x1d\n"
-    "lsrs r0, r0, #0x1d\n"
-    "adds r1, r1, r0\n"
-    "str r1, [sp, #0x1c]\n"
-    "add r2, sp, #0x1c\n"
-    "add r0, sp, #0x18\n"
-    "cmp r3, r1\n"
-    "bls .Lwon_shop_4_003a\n"
-    "adds r0, r2, #0\n"
-    ".Lwon_shop_4_003a:\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .Lwon_shop_4_004c\n"
-    "ldrb r0, [r4, #0x11]\n"
-    "lsls r0, r0, #0x1e\n"
-    "lsrs r0, r0, #0x1e\n"
-    "cmp r0, #1\n"
-    "bgt .Lwon_shop_4_004c\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_004c:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_0334\n"
-    "adds r0, r0, r1\n"
-    "bl HasDogBall__C6Farmer\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_005e\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_005e:\n"
-    "cmp r5, #0\n"
-    "beq .Lwon_shop_4_0082\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r6, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0082\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_007c\n"
-    "movs r0, #0\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_007c:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0082:\n"
-    "movs r5, #1\n"
-    "ldr r4, [r6, #8]\n"
-    "movs r3, #0xc8\n"
-    "str r3, [sp, #0x20]\n"
-    "ldrb r0, [r4, #0x10]\n"
-    "lsrs r2, r0, #3\n"
-    "lsls r1, r2, #3\n"
-    "subs r1, r1, r2\n"
-    "lsls r0, r0, #0x1d\n"
-    "lsrs r0, r0, #0x1d\n"
-    "adds r1, r1, r0\n"
-    "str r1, [sp, #0x24]\n"
-    "add r2, sp, #0x24\n"
-    "add r0, sp, #0x20\n"
-    "cmp r3, r1\n"
-    "bls .Lwon_shop_4_00a4\n"
-    "adds r0, r2, #0\n"
-    ".Lwon_shop_4_00a4:\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .Lwon_shop_4_00b6\n"
-    "ldrb r0, [r4, #0x11]\n"
-    "lsls r0, r0, #0x1e\n"
-    "lsrs r0, r0, #0x1e\n"
-    "cmp r0, #1\n"
-    "bgt .Lwon_shop_4_00b6\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_00b6:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lwon_shop_4_0338\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lwon_shop_4_00ea\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #1\n"
-    "bne .Lwon_shop_4_00ea\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl GetArticle__C8HeldItem\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0x28\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x5e\n"
-    "bne .Lwon_shop_4_00ea\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_00ea:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r3, .Lwon_shop_4_033c\n"
-    "adds r0, r0, r3\n"
-    "movs r1, #0x5e\n"
-    "bl GetFirstSlotWithArticle__C8RucksackUi\n"
-    "movs r4, #1\n"
-    "rsbs r4, r4, #0\n"
-    "cmp r0, r4\n"
-    "beq .Lwon_shop_4_0100\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_0100:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetShelf__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_0128\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "movs r1, #0x5e\n"
-    "bl GetFirstSlotWith__C5ShelfUi\n"
-    "cmp r0, r4\n"
-    "beq .Lwon_shop_4_0128\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_0128:\n"
-    "cmp r5, #0\n"
-    "beq .Lwon_shop_4_014c\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r6, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_014c\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0146\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_0146:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_014c:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r4, #0xfa\n"
-    "lsls r4, r4, #1\n"
-    "adds r0, r0, r4\n"
-    "bl GetShelf__9FarmHouse\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "lsrs r2, r1, #0x1f\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_0340\n"
-    "adds r0, r0, r5\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #8\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_0170\n"
-    "movs r2, #0\n"
-    ".Lwon_shop_4_0170:\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0194\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r6, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0194\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_018e\n"
-    "movs r0, #2\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_018e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0194:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r6, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_01b4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_01ae\n"
-    "movs r0, #3\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_01ae:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_01b4:\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r6, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_01d4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_01ce\n"
-    "movs r0, #4\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_01ce:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_01d4:\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r6, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_01f4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_01ee\n"
-    "movs r0, #5\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_01ee:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_01f4:\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r1, r6, r5\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0214\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_020e\n"
-    "movs r0, #6\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_020e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0214:\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r6, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0234\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_022e\n"
-    "movs r0, #7\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_022e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0234:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r6, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0254\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_024e\n"
-    "movs r0, #8\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_024e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0254:\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r6, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwon_shop_4_0274\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_026e\n"
-    "movs r0, #9\n"
-    "str r0, [r2]\n"
-    ".Lwon_shop_4_026e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0274:\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__16WonShopSceneCore\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r5, #0xc\n"
-    "ldrsh r1, [r6, r5]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r1, [r6, #0x10]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__16WonShopSceneCoreUi\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "mov r1, sp\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lwon_shop_4_0344\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #4]\n"
-    "ldr r1, .Lwon_shop_4_0348\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0x3c]\n"
-    ".Lwon_shop_frame_loop:\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r3, [sp, #4]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lwon_shop_4_030e\n"
-    "bl .Lwon_shop_update_display\n"
-    ".Lwon_shop_4_030e:\n"
-    "ldr r1, [sp, #0x3c]\n"
-    "cmp r1, #0\n"
-    "beq .Lwon_shop_dispatch_phase\n"
-    "bl .Lwon_shop_destroy_blend\n"
-    ".Lwon_shop_dispatch_phase:\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r6, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #" STRINGIFY(WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE) "\n"
-    "bls .Lwon_shop_jump_to_phase\n"
-    "bl .Lwon_shop_update_display\n"
-    ".Lwon_shop_jump_to_phase:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lwon_shop_phase_table_address\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0334: .word 0x1bd8\n"
-    ".Lwon_shop_4_0338: .word 0x1c2c\n"
-    ".Lwon_shop_4_033c: .word 0x1c38\n"
-    ".Lwon_shop_4_0340: .word 0x21c7\n"
-    ".Lwon_shop_4_0344: .word __vt_19HardwareBlendObject\n"
-    ".Lwon_shop_4_0348: .word 0x889\n"
-    ".Lwon_shop_phase_table_address: .word .Lwon_shop_phase_table\n"
-    ".Lwon_shop_phase_table: .word .Lwon_shop_browse\n"
-    ".word .Lwon_shop_after_purchase\n"
-    ".word .Lwon_shop_return_after_message\n"
-    ".word .Lwon_shop_choose_quantity\n"
-    ".word .Lwon_shop_leave_after_message\n"
-    ".Lwon_shop_browse:\n"
-    "ldr r0, [r6, #0x14]\n"
-    "ldr r1, [r6, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Lwon_shop_4_0372\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__16WonShopSceneCoreUi\n"
-    ".Lwon_shop_4_0372:\n"
-    "ldr r3, .Lwon_shop_4_03ec\n"
-    "adds r0, r6, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwon_shop_4_037e\n"
-    "b .Lwon_shop_check_leave_request\n"
-    ".Lwon_shop_4_037e:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r4, #0xaa\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r0, r4\n"
-    "ldr r2, [r0]\n"
-    "lsls r0, r2, #3\n"
-    "ldr r1, .Lwon_shop_4_03f0\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "str r0, [sp, #0x2c]\n"
-    "str r1, [sp, #0x30]\n"
-    "add r1, sp, #0x2c\n"
-    "ldr r5, [r1, #4]\n"
-    "str r5, [sp, #0x40]\n"
-    "movs r7, #0\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "movs r5, #0\n"
-    "mov sb, r5\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r3, .Lwon_shop_4_03f4\n"
-    "adds r0, r0, r3\n"
-    "movs r3, #0\n"
-    "mov sl, r1\n"
-    "cmp r2, #2\n"
-    "bgt .Lwon_shop_4_03ba\n"
-    "movs r3, #1\n"
-    ".Lwon_shop_4_03ba:\n"
-    "cmp r3, #0\n"
-    "beq .Lwon_shop_4_03c0\n"
-    "b .Lwon_shop_4_04cc\n"
-    ".Lwon_shop_4_03c0:\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl GetAvailableSpaceForTool__C8RucksackUi\n"
-    "mov r8, r0\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r4, #0xe0\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r0, r4\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl GetAvailableSpaceFor__C9ToolChestUi\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_03f8\n"
-    "adds r0, r0, r5\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_03fc\n"
-    "movs r7, #0x63\n"
-    "b .Lwon_shop_4_042a\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_03ec: .word 0x6a1\n"
-    ".Lwon_shop_4_03f0: .word gWonShopCatalog\n"
-    ".Lwon_shop_4_03f4: .word 0x1c38\n"
-    ".Lwon_shop_4_03f8: .word 0x1c34\n"
-    ".Lwon_shop_4_03fc:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_04c0\n"
-    "adds r0, r0, r1\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0x34\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C4Tool\n"
-    "movs r2, #0\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "cmp r0, r1\n"
-    "bne .Lwon_shop_4_041a\n"
-    "movs r2, #1\n"
-    ".Lwon_shop_4_041a:\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_042a\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetAmount__C9ToolStack\n"
-    "movs r1, #0x63\n"
-    "subs r7, r1, r0\n"
-    ".Lwon_shop_4_042a:\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r4\n"
-    "adds r4, r0, r7\n"
-    "cmp r4, #0\n"
-    "bne .Lwon_shop_4_0452\n"
-    "ldr r1, .Lwon_shop_4_04c4\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0x74\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r6, r5\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_RETURN_AFTER_MESSAGE) "\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0452:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_04c8\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl GetAmountOfTool__C8RucksackUi\n"
-    "mov r8, r0\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xe0\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r0, r2\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl GetAmountOf__C9ToolChestUi\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r7, .Lwon_shop_4_04c0\n"
-    "adds r0, r0, r7\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lwon_shop_4_04ae\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r3, r7, #0\n"
-    "adds r0, r0, r3\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "mov r0, sp\n"
-    "adds r0, #0x35\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C4Tool\n"
-    "movs r2, #0\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "cmp r0, r1\n"
-    "bne .Lwon_shop_4_04a0\n"
-    "movs r2, #1\n"
-    ".Lwon_shop_4_04a0:\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_04ae\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r7\n"
-    "bl GetAmount__C9ToolStack\n"
-    "mov sb, r0\n"
-    ".Lwon_shop_4_04ae:\n"
-    "mov r0, r8\n"
-    "add r0, sb\n"
-    "adds r0, r0, r5\n"
-    "add r1, sp, #8\n"
-    "movs r2, #7\n"
+            Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, 32);
+            tile_row += 2;
+            ++item_index;
+            ++index;
+        } while (index < *catalog_count);
+    }
+    return tile_row;
+}
+
+void WonShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+
+    bool sell_ball = true;
+    if (save->clock.calendar.GetYear(200) == 1) {
+        i32 const season = save->clock.calendar.date.GetSeason();
+        if (season <= SEASON_SUMMER)
+            sell_ball = false;
+    }
+    if (save->farmer.HasDogBall())
+        sell_ball = false;
+    if (sell_ball)
+        catalog.PushBack(0);
+
+    bool sell_frisbee = true;
+    if (save->clock.calendar.GetYear(200) == 1) {
+        i32 const season = save->clock.calendar.date.GetSeason();
+        if (season <= SEASON_SUMMER)
+            sell_frisbee = false;
+    }
+    if (!IsHeldItemEmpty(&save->farmer.held_item)
+        && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+        && save->farmer.held_item.GetArticle().GetId() == ITEM_ARTICLE_FRISBEE)
+        sell_frisbee = false;
+    if (save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_FRISBEE) != -1)
+        sell_frisbee = false;
+    if (save->farm.farm_house.GetShelf() != nullptr
+        && save->farm.farm_house.GetShelf()->GetFirstSlotWith(ITEM_ARTICLE_FRISBEE) != -1)
+        sell_frisbee = false;
+    if (sell_frisbee)
+        catalog.PushBack(1);
+
+    bool sell_jewel = save->farm.farm_house.GetShelf() != nullptr;
+    if (save->event_state.jewel_of_truth_purchased_from_won)
+        sell_jewel = false;
+    if (sell_jewel)
+        catalog.PushBack(2);
+    catalog.PushBack(3);
+    catalog.PushBack(4);
+    catalog.PushBack(5);
+    catalog.PushBack(6);
+    catalog.PushBack(7);
+    catalog.PushBack(8);
+    catalog.PushBack(9);
+
+    i32 rows_end = DrawCatalog();
+    SetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, (rows_end + 8) * 8);
+    UpdateDescription(selected_row);
+
+    {
+        HardwareDisplayRegisterValue control;
+        GetHardwareDisplayState(&state)->SetBlendControl(control = BLDCNT_TGT1_ALL);
+    }
+    HardwareBlendOwner fade(new HardwareBlendObject(
+        GetHardwareDisplayState(&state)));
+    const i16 fade_step = 0x889;
+    fade.Begin(fade_step, 1, 1);
+    GetHardwareCommandList(&state)->Append(fade.object);
+
+    bool leaving = false;
+    WonShopCatalogEntry entry;
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        if (!fade.IsQueued()) {
+            if (leaving)
+                return;
+            switch (phase) {
+            case WON_SHOP_PHASE_BROWSE: {
+                if (previous_selected_row != static_cast<i32>(selected_row))
+                    UpdateDescription(selected_row);
+                if (confirm_ready) {
+                    i32 index = catalog[selected_row];
+                    entry = gWonShopCatalog[index];
+                    u32 price = entry.price;
+                    u32 available;
+                    u32 hand_tool_available = 0;
+                    u32 hand_article_available = 0;
+                    u32 shelf_available = 0;
+                    u32 hand_amount = 0;
+                    char owned[16];
+                    Rucksack * const bag = &save->farmer.rucksack;
+                    bool const article_selected = (index <= 2);
+                    if (!article_selected) {
+                        u32 bag_available = bag->GetAvailableSpaceForTool(entry.item_id);
+                        available = save->farm.farm_house.tool_chest.GetAvailableSpaceFor(entry.item_id);
+                        if (save->farmer.held_tool.IsEmpty())
+                            hand_tool_available = ToolStack::MAX_AMOUNT;
+                        else {
+                            Tool tool = save->farmer.held_tool.GetTool();
+                            bool const same_tool = (tool.GetId() == static_cast<i32>(entry.item_id));
+                            if (same_tool)
+                                hand_tool_available = ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
+                        }
+                        available = bag_available + available + hand_tool_available;
+                        if (available == 0) {
+                            SetShopMessageText(this, gText_WonShop_ToolCapacityFull);
+                            dialog.ShowPortrait(TALK_PORTRAIT_WON_ANGRY);
+                            phase = WON_SHOP_PHASE_RETURN_AFTER_MESSAGE;
+                        }
+                        u32 bag_amount = save->farmer.rucksack.GetAmountOfTool(entry.item_id);
+                        u32 chest_amount = save->farm.farm_house.tool_chest.GetAmountOf(entry.item_id);
+                        if (!save->farmer.held_tool.IsEmpty()
+                            && save->farmer.held_tool.GetTool().GetId() == static_cast<i32>(entry.item_id))
+                            hand_amount = save->farmer.held_tool.GetAmount();
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+                        FormatFullWidthDecimal(bag_amount + hand_amount + chest_amount, owned, 7);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+                        FormatSignedDecimal(bag_amount + hand_amount + chest_amount, owned, 7);
 #endif
-    "b .Lwon_shop_4_0532\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_04c0: .word 0x1c34\n"
-    ".Lwon_shop_4_04c4: .word gText_WonShop_ToolCapacityFull\n"
-    ".Lwon_shop_4_04c8: .word 0x1c38\n"
-    ".Lwon_shop_4_04cc:\n"
-    "bl GetEmptyItemSlotCount__C8Rucksack\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetShelf__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_04f6\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl GetAvailableSpaceFor__C5ShelfUi\n"
-    "adds r5, r0, #0\n"
-    ".Lwon_shop_4_04f6:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r3, .Lwon_shop_4_06c0\n"
-    "adds r0, r0, r3\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_050a\n"
-    "movs r0, #1\n"
-    "mov r8, r0\n"
-    ".Lwon_shop_4_050a:\n"
-    "adds r0, r4, r5\n"
-    "mov r1, r8\n"
-    "adds r4, r0, r1\n"
-    "cmp r4, #0\n"
-    "bne .Lwon_shop_4_0532\n"
-    "ldr r1, .Lwon_shop_4_06c4\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r6, r2\n"
-    "movs r1, #0x74\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_RETURN_AFTER_MESSAGE) "\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_0532:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_06c8\n"
-    "adds r3, r0, r5\n"
-    "ldr r0, [r3]\n"
-    "movs r2, #0\n"
-    "mov r5, sl\n"
-    "ldr r1, [r5, #4]\n"
-    "cmp r0, r1\n"
-    "blo .Lwon_shop_4_0546\n"
-    "movs r2, #1\n"
-    ".Lwon_shop_4_0546:\n"
-    "cmp r2, #0\n"
-    "bne .Lwon_shop_4_054c\n"
-    "b .Lwon_shop_insufficient_gold\n"
-    ".Lwon_shop_4_054c:\n"
-    "cmp r4, #0\n"
-    "bne .Lwon_shop_4_0552\n"
-    "b .Lwon_shop_4_08ee\n"
-    ".Lwon_shop_4_0552:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r2, #0xaa\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r0, r2\n"
-    "ldr r0, [r0]\n"
-    "movs r5, #0\n"
-    "mov sl, r5\n"
-    "cmp r0, #2\n"
-    "bgt .Lwon_shop_4_056c\n"
-    "movs r0, #1\n"
-    "mov sl, r0\n"
-    ".Lwon_shop_4_056c:\n"
-    "mov r2, sl\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0574\n"
-    "b .Lwon_shop_4_06e0\n"
-    ".Lwon_shop_4_0574:\n"
-    "ldr r3, .Lwon_shop_4_06cc\n"
-    "adds r0, r6, r3\n"
-    "ldr r1, [sp, #0x40]\n"
-    "adds r2, r4, #0\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_CHOOSE_QUANTITY) "\n"
-    "str r0, [r1]\n"
-    "mov r5, sp\n"
-    "adds r5, #0x36\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r0, r5, #0\n"
-    "bl __4ToolUi\n"
-    "ldr r0, .Lwon_shop_4_06d0\n"
-    "adds r4, r6, r0\n"
-    "mov r1, sl\n"
-    "strb r1, [r4]\n"
-    "adds r0, r5, #0\n"
-    "bl GetName__C4Tool\n"
-    "mov sb, r0\n"
-    "adds r7, r4, #0\n"
-    "mov r5, sb\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r2, r7, r0\n"
-    "mov r8, r2\n"
-    "movs r1, #0x63\n"
-    "subs r4, r1, r0\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_05de\n"
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r4\n"
-    "bls .Lwon_shop_4_05cc\n"
-    "adds r5, r4, #0\n"
-    ".Lwon_shop_4_05cc:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r3, r8\n"
-    "adds r0, r3, r5\n"
-    "mov r4, sl\n"
-    "strb r4, [r0]\n"
-    ".Lwon_shop_4_05de:\n"
-    "ldr r5, .Lwon_shop_4_06d4\n"
-    "mov sb, r5\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r1, r7, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r4, r1, r0\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_0614\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r4\n"
-    "bls .Lwon_shop_4_0602\n"
-    "adds r5, r4, #0\n"
-    ".Lwon_shop_4_0602:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwon_shop_4_0614:\n"
-    "ldr r0, .Lwon_shop_4_06d8\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r3, r7, r0\n"
-    "mov r8, r3\n"
-    "movs r1, #0x63\n"
-    "subs r4, r1, r0\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_064c\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r4\n"
-    "bls .Lwon_shop_4_063a\n"
-    "adds r5, r4, #0\n"
-    ".Lwon_shop_4_063a:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r4, r8\n"
-    "adds r1, r4, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwon_shop_4_064c:\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r5, r7, r0\n"
-    "mov r8, r5\n"
-    "movs r1, #0x63\n"
-    "subs r4, r1, r0\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_067e\n"
-    "add r0, sp, #8\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r4\n"
-    "bls .Lwon_shop_4_066c\n"
-    "adds r5, r4, #0\n"
-    ".Lwon_shop_4_066c:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #8\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwon_shop_4_067e:\n"
-    "ldr r0, .Lwon_shop_4_06dc\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r7, r7, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lwon_shop_4_06b2\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lwon_shop_4_06a2\n"
-    "adds r4, r5, #0\n"
-    ".Lwon_shop_4_06a2:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwon_shop_4_06b2:\n"
-    "ldr r2, .Lwon_shop_4_06d0\n"
-    "adds r1, r6, r2\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopDescriptionText\n"
-    "b .Lwon_shop_4_08ee\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_06c0: .word 0x1c2c\n"
-    ".Lwon_shop_4_06c4: .word gText_WonShop_ItemCapacityFull\n"
-    ".Lwon_shop_4_06c8: .word 0x1aa8\n"
-    ".Lwon_shop_4_06cc: .word 0x684\n"
-    ".Lwon_shop_4_06d0: .word 0x6a4\n"
-    ".Lwon_shop_4_06d4: .word gText_WonShop_BlankLinePair\n"
-    ".Lwon_shop_4_06d8: .word gShopCommonOwnedQuantityLabelTextRef\n"
-    ".Lwon_shop_4_06dc: .word gShopCommonQuantitySuffixTextRef\n"
-    ".Lwon_shop_4_06e0:\n"
-    "movs r7, #1\n"
-    "movs r5, #1\n"
-    "adds r0, r3, #0\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r6, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [sp, #0x2c]\n"
-    "cmp r0, #0x35\n"
-    "bne .Lwon_shop_4_0700\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r3, .Lwon_shop_4_0768\n"
-    "adds r0, r0, r3\n"
-    "bl MarkDogBallOwned__6Farmer\n"
-    ".Lwon_shop_4_0700:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lwon_shop_4_076c\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_072e\n"
-    "movs r7, #0\n"
-    "ldr r4, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_076c\n"
-    "adds r4, r4, r5\n"
-    "mov r5, sp\n"
-    "adds r5, #0x37\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r0, r5, #0\n"
-    "bl __7ArticleUi\n"
-    "ldrb r1, [r5]\n"
-    "adds r0, r4, #0\n"
-    "bl SetHeldArticle\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_072e:\n"
-    "cmp r7, #0\n"
-    "beq .Lwon_shop_4_0788\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_0770\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r2, r7, #0\n"
-    "bl AddAmountOfArticle__8RucksackUiUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r7, r4\n"
-    "bls .Lwon_shop_4_0748\n"
-    "movs r5, #0\n"
-    ".Lwon_shop_4_0748:\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_0788\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r2, r4, #0\n"
-    "bl AddAmountOf__5ShelfUiUi\n"
-    "cmp r5, #0\n"
-    "beq .Lwon_shop_4_0778\n"
-    "ldr r1, .Lwon_shop_4_0774\n"
-    "b .Lwon_shop_4_077a\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0768: .word 0x1bd8\n"
-    ".Lwon_shop_4_076c: .word 0x1c2c\n"
-    ".Lwon_shop_4_0770: .word 0x1c38\n"
-    ".Lwon_shop_4_0774: .word gText_WonShop_Delivery\n"
-    ".Lwon_shop_4_0778:\n"
-    "ldr r1, .Lwon_shop_4_0784\n"
-    ".Lwon_shop_4_077a:\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwon_shop_4_0790\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0784: .word gText_WonShop_DeliveryMultiple\n"
-    ".Lwon_shop_4_0788:\n"
-    "ldr r1, .Lwon_shop_4_085c\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lwon_shop_4_0790:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0x73\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_AFTER_PURCHASE) "\n"
-    "str r0, [r1]\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r4, r6, r5\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r4, r0\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #2\n"
-    "bne .Lwon_shop_4_07e4\n"
-    "ldr r2, [r6, #8]\n"
-    "ldr r0, .Lwon_shop_4_0860\n"
-    "adds r2, r2, r0\n"
-    "ldr r3, [r2]\n"
-    "lsls r1, r3, #0xf\n"
-    "lsrs r1, r1, #0x1c\n"
-    "adds r1, #1\n"
-    "movs r0, #0xf\n"
-    "ands r1, r0\n"
-    "lsls r1, r1, #0xd\n"
-    "ldr r0, .Lwon_shop_4_0864\n"
-    "ands r0, r3\n"
-    "orrs r0, r1\n"
-    "str r0, [r2]\n"
-    "ldr r2, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_0868\n"
-    "adds r2, r2, r1\n"
-    "ldrb r0, [r2]\n"
-    "movs r1, #8\n"
-    "orrs r0, r1\n"
-    "strb r0, [r2]\n"
-    ".Lwon_shop_4_07e4:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r3, r4, r0\n"
-    "ldr r0, [r3]\n"
-    "cmp r0, #2\n"
-    "bhi .Lwon_shop_4_0850\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_0816\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r4, r0\n"
-    "adds r1, r3, #4\n"
-    "cmp r1, r0\n"
-    "beq .Lwon_shop_4_0810\n"
-    "cmp r0, r1\n"
-    "beq .Lwon_shop_4_0810\n"
-    "subs r2, r0, r1\n"
-    "adds r0, r3, #0\n"
-    "bl memmove\n"
-    ".Lwon_shop_4_0810:\n"
-    "ldr r0, [r4]\n"
-    "subs r0, #1\n"
-    "str r0, [r4]\n"
-    ".Lwon_shop_4_0816:\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__16WonShopSceneCore\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r3, [r0, r2]\n"
-    "adds r1, r3, #0\n"
-    "cmp r3, #0\n"
-    "bge .Lwon_shop_4_083a\n"
-    "adds r1, r3, #7\n"
-    ".Lwon_shop_4_083a:\n"
-    "asrs r1, r1, #3\n"
-    "movs r4, #0x80\n"
-    "lsls r4, r4, #1\n"
-    "adds r2, r3, r4\n"
-    "cmp r2, #0\n"
-    "bge .Lwon_shop_4_084a\n"
-    "ldr r5, .Lwon_shop_4_086c\n"
-    "adds r2, r3, r5\n"
-    ".Lwon_shop_4_084a:\n"
-    "asrs r2, r2, #3\n"
-    "bl UploadScrollBufferRows\n"
-    ".Lwon_shop_4_0850:\n"
-    "ldr r0, .Lwon_shop_4_0870\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lwon_shop_4_08ee\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_085c: .word gText_WonShop_PurchaseComplete\n"
-    ".Lwon_shop_4_0860: .word 0x218c\n"
-    ".Lwon_shop_4_0864: .word 0xfffe1fff\n"
-    ".Lwon_shop_4_0868: .word 0x21c7\n"
-    ".Lwon_shop_4_086c: .word 0x107\n"
-    ".Lwon_shop_4_0870: .word 0x70c\n"
-    ".Lwon_shop_insufficient_gold:\n"
-    "ldr r1, .Lwon_shop_4_0894\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "movs r1, #0x74\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_RETURN_AFTER_MESSAGE) "\n"
-    "b .Lwon_shop_4_08ec\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0894: .word gText_WonShop_InsufficientGold\n"
-    ".Lwon_shop_check_leave_request:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_08ee\n"
-    "ldr r3, .Lwon_shop_4_08c8\n"
-    "adds r0, r6, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_08d0\n"
-    "ldr r1, .Lwon_shop_4_08cc\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0x73\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "b .Lwon_shop_4_08e4\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_08c8: .word 0x70c\n"
-    ".Lwon_shop_4_08cc: .word gText_WonShop_PurchaseMorePrompt\n"
-    ".Lwon_shop_4_08d0:\n"
-    "ldr r1, .Lwon_shop_4_0904\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0x74\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    ".Lwon_shop_4_08e4:\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE) "\n"
-    ".Lwon_shop_4_08ec:\n"
-    "str r0, [r1]\n"
-    ".Lwon_shop_4_08ee:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateShopInputState\n"
-    "b .Lwon_shop_update_display\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0904: .word gText_WonShop_NoPurchase\n"
-    ".Lwon_shop_after_purchase:\n"
-    "movs r2, #0xd4\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r6, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lwon_shop_4_0916\n"
-    "b .Lwon_shop_update_display\n"
-    ".Lwon_shop_4_0916:\n"
-    "ldr r1, .Lwon_shop_4_0938\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0x72\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_RETURN_AFTER_MESSAGE) "\n"
-    "str r0, [r1]\n"
-    "b .Lwon_shop_update_display\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0938: .word gText_WonShop_NoAdditionalPurchase\n"
-    ".Lwon_shop_return_after_message:\n"
-    "movs r5, #0xd4\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lwon_shop_4_094a\n"
-    "b .Lwon_shop_update_display\n"
-    ".Lwon_shop_4_094a:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "bl HideUiWindowPortrait\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #" STRINGIFY(WON_SHOP_PHASE_BROWSE) "\n"
-    "str r0, [r1]\n"
-    "subs r0, #1\n"
-    "str r0, [r6, #0x14]\n"
-    "b .Lwon_shop_update_display\n"
-    ".Lwon_shop_choose_quantity:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "adds r4, r0, #0\n"
-    "movs r0, #1\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .Lwon_shop_4_0976\n"
-    "b .Lwon_shop_cancel_or_update_quantity\n"
-    ".Lwon_shop_4_0976:\n"
-    "ldr r3, .Lwon_shop_4_09f4\n"
-    "adds r0, r6, r3\n"
-    "ldr r7, [r0, #0x14]\n"
-    "movs r4, #1\n"
-    "mov r8, r4\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "ldr r1, [r6, #0x10]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__16WonShopSceneCoreUi\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r5, #0xaa\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r0, r5\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lwon_shop_4_09f8\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "str r0, [sp, #0x2c]\n"
-    "str r1, [sp, #0x30]\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lwon_shop_4_09fc\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [sp, #0x30]\n"
-    "muls r1, r7, r1\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r6, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_0a00\n"
-    "adds r0, r0, r5\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_0a04\n"
-    "ldr r5, [r6, #8]\n"
-    "ldr r2, .Lwon_shop_4_0a00\n"
-    "adds r5, r5, r2\n"
-    "add r4, sp, #0x38\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r0, r4, #0\n"
-    "bl __4ToolUi\n"
-    "ldrb r1, [r4]\n"
-    "mov r0, sp\n"
-    "adds r2, r7, #0\n"
-    "bl __9ToolStackG4ToolUi\n"
-    "adds r0, r5, #0\n"
-    "mov r1, sp\n"
-    "movs r2, #2\n"
-    "bl memcpy\n"
-    "b .Lwon_shop_4_0ab0\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_09f4: .word 0x684\n"
-    ".Lwon_shop_4_09f8: .word gWonShopCatalog\n"
-    ".Lwon_shop_4_09fc: .word 0x1aa8\n"
-    ".Lwon_shop_4_0a00: .word 0x1c34\n"
-    ".Lwon_shop_4_0a04:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r3, .Lwon_shop_4_0a50\n"
-    "adds r0, r0, r3\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "mov r0, sp\n"
-    "adds r0, #0x39\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C4Tool\n"
-    "movs r2, #0\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "cmp r0, r1\n"
-    "bne .Lwon_shop_4_0a24\n"
-    "movs r2, #1\n"
-    ".Lwon_shop_4_0a24:\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0a60\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetAmount__C9ToolStack\n"
-    "movs r1, #0x63\n"
-    "subs r4, r1, r0\n"
-    "cmp r7, r4\n"
-    "bls .Lwon_shop_4_0a54\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r5\n"
-    "adds r1, r4, #0\n"
-    "bl AddAmount__9ToolStackUi\n"
-    "subs r7, r7, r4\n"
-    "cmp r4, #0\n"
-    "beq .Lwon_shop_4_0a60\n"
-    "movs r4, #0\n"
-    "mov r8, r4\n"
-    "b .Lwon_shop_4_0a60\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0a50: .word 0x1c34\n"
-    ".Lwon_shop_4_0a54:\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r5\n"
-    "adds r1, r7, #0\n"
-    "bl AddAmount__9ToolStackUi\n"
-    "movs r7, #0\n"
-    ".Lwon_shop_4_0a60:\n"
-    "cmp r7, #0\n"
-    "beq .Lwon_shop_4_0ab0\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lwon_shop_4_0a98\n"
-    "adds r0, r0, r5\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "adds r2, r7, #0\n"
-    "bl AddAmountOfTool__8RucksackUiUi\n"
-    "adds r2, r0, #0\n"
-    "cmp r7, r2\n"
-    "bls .Lwon_shop_4_0a7c\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    ".Lwon_shop_4_0a7c:\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0ab0\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xe0\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [sp, #0x2c]\n"
-    "bl AddAmountOf__9ToolChestUiUi\n"
-    "mov r2, r8\n"
-    "cmp r2, #0\n"
-    "beq .Lwon_shop_4_0aa0\n"
-    "ldr r1, .Lwon_shop_4_0a9c\n"
-    "b .Lwon_shop_4_0aa2\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0a98: .word 0x1c38\n"
+                    } else {
+                        u32 bag_available = bag->GetEmptyItemSlotCount();
+                        if (save->farm.farm_house.GetShelf() != nullptr)
+                            shelf_available = save->farm.farm_house.GetShelf()->GetAvailableSpaceFor(entry.item_id);
+                        if (IsHeldItemEmpty(&save->farmer.held_item))
+                            hand_article_available = 1;
+                        available = bag_available + shelf_available + hand_article_available;
+                        if (available == 0) {
+                            SetShopMessageText(this, gText_WonShop_ItemCapacityFull);
+                            dialog.ShowPortrait(TALK_PORTRAIT_WON_ANGRY);
+                            phase = WON_SHOP_PHASE_RETURN_AFTER_MESSAGE;
+                        }
+                    }
+                    MoneyAccount * account = &save->money_account;
+                    u32 const balance = account->GetBalance();
+                    bool const can_afford = (balance >= entry.price);
+                    if (can_afford) {
+                        if (available != 0) {
+                            i32 current_index = catalog[selected_row];
+                            bool const is_article = (current_index <= 2);
+                            if (!is_article) {
+                                quantity_selector.Configure(price, available, 5);
+                                phase = WON_SHOP_PHASE_CHOOSE_QUANTITY;
+                                Tool tool(entry.item_id);
+                                description[0] = '\0';
+                                char const * name = tool.GetName();
+                                FixedStr<99> & text = description;
+                                // Keep the name in r5 across the first length check.
+                                register char const * length_source asm("r5") = name;
+                                u32 used = strlen(text);
+                                char * end = &text[used];
+                                u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+                                if (remaining != 0) {
+                                    u32 length = min_inl<u32>(strlen(length_source), remaining);
+                                    memcpy(end, name, length);
+                                    end[length] = '\0';
+                                }
+                                text += gText_WonShop_BlankLinePair;
+                                text += gShopCommonOwnedQuantityLabelTextRef;
+                                text += owned;
+                                text += gShopCommonQuantitySuffixTextRef;
+                                SetShopDescriptionText(this, description);
+                            } else {
+                                u32 quantity = 1;
+                                bool all_delivered = true;
+                                SubtractMoneyFromAccount(account, entry.price);
+                                DrawShopMoney(this);
+                                if (entry.item_id == ITEM_ARTICLE_BALL)
+                                    save->farmer.MarkDogBallOwned();
+                                if (IsHeldItemEmpty(&save->farmer.held_item)) {
+                                    quantity = 0;
+                                    SetHeldArticle(&save->farmer.held_item, Article(entry.item_id));
+                                    all_delivered = false;
+                                }
+                                if (quantity != 0) {
+                                    u32 unplaced = save->farmer.rucksack.AddAmountOfArticle(entry.item_id, quantity);
+                                    if (quantity > unplaced)
+                                        all_delivered = false;
+                                    quantity = unplaced;
+                                }
+                                if (quantity != 0) {
+                                    save->farm.farm_house.GetShelf()->AddAmountOf(entry.item_id, quantity);
+                                    if (all_delivered)
+                                        SetShopMessageText(this, gText_WonShop_Delivery);
+                                    else
+                                        SetShopMessageText(this, gText_WonShop_DeliveryMultiple);
+
+                                } else {
+                                    SetShopMessageText(this, gText_WonShop_PurchaseComplete);
+                                }
+                                dialog.ShowPortrait(TALK_PORTRAIT_WON_HAPPY);
+                                phase = WON_SHOP_PHASE_AFTER_PURCHASE;
+                                if (catalog[selected_row] == 2) {
+                                    ++save->event_state.jewels_of_truth_found_count;
+                                    save->event_state.jewel_of_truth_purchased_from_won = 1;
+                                }
+                                if (catalog[selected_row] <= 2) {
+                                    catalog.Erase(&catalog[selected_row]);
+                                    rows_end = DrawCatalog();
+                                    SetScrollBottomLimit(scroll.value, (rows_end + 8) * 8);
+                                    i16 position = scroll.value->position;
+                                    UploadScrollBufferRows(scroll.value, position / 8, (position + 256) / 8);
+                                }
+                                has_purchased = true;
+                            }
+                        }
+                    } else {
+                        SetShopMessageText(this, gText_WonShop_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_WON_ANGRY);
+                        phase = WON_SHOP_PHASE_RETURN_AFTER_MESSAGE;
+                    }
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    if (has_purchased) {
+                        SetShopMessageText(this, gText_WonShop_PurchaseMorePrompt);
+                        dialog.ShowPortrait(TALK_PORTRAIT_WON_HAPPY);
+                    } else {
+                        SetShopMessageText(this, gText_WonShop_NoPurchase);
+                        dialog.ShowPortrait(TALK_PORTRAIT_WON_ANGRY);
+                    }
+                    phase = WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE;
+                }
+                previous_selected_row = selected_row;
+                UpdateShopInputState(this, catalog.Size());
+                break;
+            }
+            case WON_SHOP_PHASE_AFTER_PURCHASE:
+                if (dialog_state == 3) {
+                    SetShopMessageText(this, gText_WonShop_NoAdditionalPurchase);
+                    dialog.ShowPortrait(TALK_PORTRAIT_WON_NORMAL);
+                    phase = WON_SHOP_PHASE_RETURN_AFTER_MESSAGE;
+                }
+                break;
+            case WON_SHOP_PHASE_RETURN_AFTER_MESSAGE:
+                if (dialog_state == 3) {
+                    HideUiWindowPortrait(&dialog);
+                    phase = WON_SHOP_PHASE_BROWSE;
+                    previous_selected_row = -1;
+                }
+                break;
+            case WON_SHOP_PHASE_CHOOSE_QUANTITY: {
+                if (GetHardwarePressedKeys(&state) & A_BUTTON) {
+                    u32 quantity = quantity_selector.GetQuantity();
+                    bool all_delivered = true;
+                    quantity_selector.Hide();
+                    UpdateDescription(selected_row);
+                    entry = gWonShopCatalog[catalog[selected_row]];
+                    MoneyAccount * const account = &save->money_account;
+                    SubtractMoneyFromAccount(account, entry.price * quantity);
+                    DrawShopMoney(this);
+                    if (save->farmer.held_tool.IsEmpty()) {
+                        save->farmer.held_tool = ToolStack(Tool(entry.item_id), quantity);
+                        quantity = 0;
+                    } else if (save->farmer.held_tool.GetTool().GetId() == static_cast<i32>(entry.item_id)) {
+                        u32 available = ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
+                        if (quantity > available) {
+                            save->farmer.held_tool.AddAmount(available);
+                            quantity -= available;
+                            if (available != 0)
+                                all_delivered = false;
+                        } else {
+                            save->farmer.held_tool.AddAmount(quantity);
+                            quantity = 0;
+                        }
+                    }
+                    if (quantity != 0) {
+                        u32 unplaced = save->farmer.rucksack.AddAmountOfTool(entry.item_id, quantity);
+                        if (quantity > unplaced)
+                            all_delivered = false;
+                        quantity = unplaced;
+                    }
+                    if (quantity != 0) {
+                        save->farm.farm_house.tool_chest.AddAmountOf(entry.item_id, quantity);
 #if defined(REGION_JP)
-    ".Lwon_shop_4_0a9c: .word gText_WonShop_Delivery_2\n"
+                        if (all_delivered)
+                            SetShopMessageText(this, gText_WonShop_Delivery_2);
+                        else
+                            SetShopMessageText(this, gText_WonShop_DeliveryMultiple_2);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwon_shop_4_0a9c: .word gText_WonShop_Delivery\n"
+                        if (all_delivered)
+                            SetShopMessageText(this, gText_WonShop_Delivery);
+                        else
+                            SetShopMessageText(this, gText_WonShop_DeliveryMultiple);
 #endif
-    ".Lwon_shop_4_0aa0:\n"
-    "ldr r1, .Lwon_shop_4_0aac\n"
-    ".Lwon_shop_4_0aa2:\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwon_shop_4_0ab8\n"
-    ".align 2, 0\n"
-#if defined(REGION_JP)
-    ".Lwon_shop_4_0aac: .word gText_WonShop_DeliveryMultiple_2\n"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lwon_shop_4_0aac: .word gText_WonShop_DeliveryMultiple\n"
-#endif
-    ".Lwon_shop_4_0ab0:\n"
-    "ldr r1, .Lwon_shop_4_0ad8\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lwon_shop_4_0ab8:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0x73\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #" STRINGIFY(WON_SHOP_PHASE_AFTER_PURCHASE) "\n"
-    "str r1, [r0]\n"
-    "ldr r5, .Lwon_shop_4_0adc\n"
-    "adds r0, r6, r5\n"
-    "strb r1, [r0]\n"
-    "b .Lwon_shop_update_display\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0ad8: .word gText_WonShop_PurchaseComplete\n"
-    ".Lwon_shop_4_0adc: .word 0x70c\n"
-    ".Lwon_shop_cancel_or_update_quantity:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_4_0b0c\n"
-    "ldr r1, .Lwon_shop_4_0b08\n"
-    "adds r0, r6, r1\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r6, r2\n"
-    "str r4, [r0]\n"
-    "ldr r1, [r6, #0x10]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__16WonShopSceneCoreUi\n"
-    "b .Lwon_shop_update_display\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0b08: .word 0x684\n"
-    ".Lwon_shop_4_0b0c:\n"
-    "ldr r3, .Lwon_shop_4_0b20\n"
-    "adds r1, r6, r3\n"
-    "ldrb r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "beq .Lwon_shop_update_display\n"
-    "adds r0, r1, #0\n"
-    "bl Update__26UiPurchaseQuantitySelector\n"
-    "b .Lwon_shop_update_display\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0b20: .word 0x684\n"
-    ".Lwon_shop_leave_after_message:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lwon_shop_update_display\n"
-    "ldr r2, [sp, #4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "lsrs r1, r0, #0x1f\n"
-    "cmp r1, #0\n"
-    "bne .Lwon_shop_update_display\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r0, r6, r5\n"
-    "str r1, [r0]\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0x3c]\n"
-    "ldr r1, .Lwon_shop_4_0b74\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lwon_shop_update_display:\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "bl .Lwon_shop_frame_loop\n"
-    ".align 2, 0\n"
-    ".Lwon_shop_4_0b74: .word 0x889\n"
-    ".Lwon_shop_destroy_blend:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "add sp, #0x44\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-);
+                    } else {
+                        SetShopMessageText(this, gText_WonShop_PurchaseComplete);
+                    }
+                    dialog.ShowPortrait(TALK_PORTRAIT_WON_HAPPY);
+                    phase = WON_SHOP_PHASE_AFTER_PURCHASE;
+                    has_purchased = true;
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    quantity_selector.Hide();
+                    phase = WON_SHOP_PHASE_BROWSE;
+                    UpdateDescription(selected_row);
+                } else if (quantity_selector.IsActive()) {
+                    quantity_selector.Update();
+                }
+                break;
+            }
+            case WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE:
+                if (dialog_state == 3 && !fade.IsQueued()) {
+                    phase = WON_SHOP_PHASE_BROWSE;
+                    leaving = true;
+                    fade.End(fade_step, 1, 1);
+                    GetHardwareCommandList(&state)->Append(fade.object);
+                }
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 WonShopScene::WonShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new WonShopSceneCore(image)), continuation(next)
 {
 }
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/gba.inc\"\n"
-);
 
 WonShopScene::~WonShopScene()
 {
@@ -1733,12 +462,6 @@ SceneTransitionOwner WonShopScene::Run()
     core->Run();
     return continuation;
 }
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/gba.inc\"\n"
-);
-
 
 bool WonShopSceneCore::IsArticle(i32 index) const
 {
