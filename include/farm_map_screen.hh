@@ -24,13 +24,23 @@ struct FarmMapScreenMarker
 
 struct FarmMapScreenMarkers
 {
-    FarmMapScreenMarkers() : first(nullptr), last(nullptr), capacity_end(nullptr) {}
+    struct Allocator {
+        Allocator() {}
+        Allocator(Allocator const &) {}
+    };
+    struct Allocation {
+        Allocator allocator;
+        FarmMapScreenMarker * end;
+        Allocation(Allocator const & value) : allocator(value), end(nullptr) {}
+    };
+
+    FarmMapScreenMarkers(Allocator const & value = Allocator())
+        : first(nullptr), last(nullptr), allocation(value) {}
     inline ~FarmMapScreenMarkers();
 
     FarmMapScreenMarker * first;
     FarmMapScreenMarker * last;
-    u32 unk_08;
-    FarmMapScreenMarker * capacity_end;
+    Allocation allocation;
 };
 
 // Each row owns a range; its stateless allocator and capacity form the final subobject.
@@ -122,11 +132,6 @@ struct FarmMapScreenCore : HardwareContext
     // Farmhouse, chicken coop, barn, then horse stable; see AddLocationMarker.
     FarmMapScreenIndoorMarkers indoor_markers[4];
 };
-
-
-// The scene owns the complete map core; its native construction is inlined
-// into this scene constructor in all four regional ROMs.
-
 
 struct FarmMapScreenIndoorMarkerOrigin
 {
