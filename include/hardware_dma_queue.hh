@@ -42,6 +42,7 @@ inline DmaTransferDescriptor * HardwareDmaQueue::FillDmaDescriptors(DmaTransferD
     return current;
 }
 
+template<bool KeepBuffer>
 inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     DmaTransferDescriptor const & value)
 {
@@ -56,9 +57,13 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     } else {
         end = FillDmaDescriptors(end, count, value);
     }
-    std::destroy(first, last);
-    if (first != nullptr)
-        free(first);
+    // Keeping the old range through destruction lets agbcp free the saved base directly.
+    DmaTransferDescriptor * old_last = last;
+    DmaTransferDescriptor * old_first = first;
+    std::destroy(old_first, old_last);
+    DmaTransferDescriptor * storage = KeepBuffer ? old_first : first;
+    if (storage != nullptr)
+        free(storage);
     // The raw allocator supplies a byte extent; retain that same boundary.
     DmaTransferDescriptor * capacity_end = reinterpret_cast<DmaTransferDescriptor *>(
         new_size * sizeof(DmaTransferDescriptor) + reinterpret_cast<uptr>(replacement));
@@ -67,14 +72,20 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     allocation.end = capacity_end;
 }
 
-inline void HardwareDmaQueue::PushBack(DmaTransferDescriptor const & value)
+template<bool KeepBuffer>
+inline void HardwareDmaQueue::Append(DmaTransferDescriptor const & value)
 {
     if (last != allocation.end) {
         std::construct(last, value);
         ++last;
     } else {
-        Grow(last, 1, value);
+        Grow<KeepBuffer>(last, 1, value);
     }
+}
+
+inline void HardwareDmaQueue::PushBack(DmaTransferDescriptor const & value)
+{
+    Append<false>(value);
 }
 
 inline void QueueHardwareDmaTransfer(HardwareDmaQueue * queue, void const * source,

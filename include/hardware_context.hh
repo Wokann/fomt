@@ -222,11 +222,15 @@ private:
         DmaTransferDescriptor const * last, DmaTransferDescriptor * result);
     static DmaTransferDescriptor * FillDmaDescriptors(DmaTransferDescriptor * first,
         u32 count, DmaTransferDescriptor const & value);
+    template<bool KeepBuffer>
     void Grow(DmaTransferDescriptor * old_end, u32 count,
         DmaTransferDescriptor const & value);
 
 public:
     void PushBack(DmaTransferDescriptor const & value);
+
+    template<bool KeepBuffer>
+    void Append(DmaTransferDescriptor const & value);
 
     ~HardwareDmaQueue()
     {
