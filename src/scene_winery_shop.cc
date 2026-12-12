@@ -1,17 +1,28 @@
+#include "decimal_text.hh"
+#include "font_decimal.hh"
+#include "font_draw.hh"
+#include "game_menu_panels.hh"
+#include "game_state_types.hh"
+#include "hardware_blend.hh"
+#include "item.hh"
 #include "money_account.hh"
-#include "rucksack.hh"
 #include "prelude.h"
 #include "scene_winery_shop.hh"
-#include "item.hh"
+#include "shop_ui.hh"
+#include "thumb_register_scope.h"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
+enum WineryShopPhase {
+    BrowseCatalog,
+    ReturnAfterMessage,
+    AfterPurchase,
+    ChooseQuantity,
+    LeaveAfterMessage,
+};
+
+enum { WineryFadeStep = 0x889 };
 
 WineryShopSceneCore::WineryShopSceneCore(GameStateSaveImage * image)
-    : ShopScreenCore(image), phase(0), has_purchased(false), description()
+    : ShopScreenCore(image), phase(BrowseCatalog), has_purchased(false), description()
 {
 }
 
@@ -19,1036 +30,280 @@ WineryShopSceneCore::~WineryShopSceneCore()
 {
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__19WineryShopSceneCore\n"
-    "Run__19WineryShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xec\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwinery_2_0038\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwinery_2_0032\n"
-    "movs r0, #0\n"
-    "str r0, [r2]\n"
-    ".Lwinery_2_0032:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwinery_2_0038:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwinery_2_0058\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lwinery_2_0052\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lwinery_2_0052:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lwinery_2_0058:\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r3, #4\n"
-    "mov sl, r3\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lwinery_2_028c\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0x88\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0x90\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "movs r6, #0\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "adds r1, #0x10\n"
-    "str r1, [sp, #0xe8]\n"
-    "cmp r6, r0\n"
-    "bhs .Lwinery_2_01b6\n"
-    "adds r2, r4, #0\n"
-    "adds r2, r7, r2\n"
-    "str r2, [sp, #0xcc]\n"
-    "adds r3, r7, #0\n"
-    "adds r3, #0x20\n"
-    "str r3, [sp, #0xd0]\n"
-    "add r4, sp, #0xc4\n"
-    "mov r8, r4\n"
-    "movs r0, #0xaa\n"
-    "lsls r0, r0, #2\n"
-    "adds r5, r7, r0\n"
-    "add r1, sp, #0x4c\n"
-    "mov sb, r1\n"
-    ".Lwinery_2_00e0:\n"
-    "add r1, sp, #8\n"
-    "mov r2, sl\n"
-    "lsls r0, r2, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r0, [r5]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lwinery_2_0290\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r2, sp, #0xc4\n"
-    "str r0, [r2]\n"
-    "str r1, [r2, #4]\n"
-    "ldr r1, [r2]\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl __4FoodUi\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl GetIconId__C4Food\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "mov r0, sb\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "mov r4, sb\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa4\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xa4\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x80\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lwinery_2_0170\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "ldr r3, [sp, #0xd0]\n"
-    "adds r0, r3, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_016a\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lwinery_2_016a:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lwinery_2_0170:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "mov r0, sl\n"
-    "lsls r4, r0, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+void WineryShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+    catalog.PushBack(0);
+    catalog.PushBack(1);
+
+    ShopScreenRow row;
+    row.x = 16;
+    u32 tile_y = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite sprite(&archive);
+    IndexedResourceGroupResult group;
+
+    // The food preview, display halfword and fade pointer occupy the same slot in turn.
+    typedef HardwareBlendObject * BlendPointer;
+    u8 storage[sizeof(BlendPointer)] ALIGN(4);
+    WineryShopCatalogEntry entry;
+
+    u32 i = 0;
+    if (i < catalog.Size()) {
+        u32 const * count;
+        ShopScreenList<ShopScreenRow, 40> * list;
+        WineryShopCatalogEntry * selected;
+        do {
+            count = &catalog.count;
+            list = &rows;
+            row.y = tile_y * 8;
+
+            WineryShopCatalogEntry const offer = gWineryShopCatalog[catalog[i]];
+            // Keep the address of the catalog copy in r2, separate from the later price lookup.
+            register WineryShopCatalogEntry * destination asm("r2") = &entry;
+            *destination = offer;
+            selected = &entry;
+
+            IndexedResourceHandle * handle = &sprite.handle;
+            u32 const food_id = destination->food_id;
+            // Reload the preview from its slot after construction to preserve the call sequence.
+            new (storage) Food(food_id);
+            Food const * preview = reinterpret_cast<Food *>(storage);
+            ResolveIndexedResourceHandle(handle, preview->GetIconId());
+            group = handle->GetGroupData();
+            row.tiles = group.tiles.GetData();
+            row.palette = group.palettes.GetData();
+            list->PushBack(row);
+
+            u16 * price_tile = &scroll.value->rows[tile_y][25];
+            u32 price;
+            // Keep the offer address live across icon resolution.
+            THUMB_REGISTER_SCOPE(3, price = selected->price);
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(price, price_tile, 160, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "movs r0, #2\n"
-    "add sl, r0\n"
-    "adds r5, #4\n"
-    "adds r6, #1\n"
-    "ldr r1, [sp, #0xcc]\n"
-    "ldr r0, [r1]\n"
-    "cmp r6, r0\n"
-    "blo .Lwinery_2_00e0\n"
-    ".Lwinery_2_01b6:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r7, r2]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "mov r1, sl\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r1, .Lwinery_2_0290\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r3, #0xaa\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0]\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl __4FoodUi\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl GetDesc__C4Food\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r1, #0x3f\n"
-    "ldr r4, [sp, #0xe8]\n"
-    "strh r1, [r4]\n"
-    "adds r0, #0x50\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lwinery_2_0294\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "str r4, [r0]\n"
-    "ldr r1, .Lwinery_2_0298\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0xe8]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xd4]\n"
-    ".Lwinery_2_0252:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "ldr r3, [r0]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lwinery_2_026e\n"
-    "b .Lwinery_2_0824\n"
-    ".Lwinery_2_026e:\n"
-    "ldr r1, [sp, #0xd4]\n"
-    "cmp r1, #0\n"
-    "beq .Lwinery_2_0276\n"
-    "b .Lwinery_2_0830\n"
-    ".Lwinery_2_0276:\n"
-    "ldr r2, .Lwinery_2_029c\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bls .Lwinery_2_0282\n"
-    "b .Lwinery_2_0824\n"
-    ".Lwinery_2_0282:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lwinery_2_02a0\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_028c: .word gCommonIndexedResourceArchive\n"
-    ".Lwinery_2_0290: .word gWineryShopCatalog\n"
-    ".Lwinery_2_0294: .word __vt_19HardwareBlendObject\n"
-    ".Lwinery_2_0298: .word 0x889\n"
-    ".Lwinery_2_029c: .word 0x6a4\n"
-    ".Lwinery_2_02a0: .word .Lwinery_2_02a4\n"
-    ".Lwinery_2_02a4: .word .Lwinery_2_02b8\n"
-    ".word .Lwinery_2_0630\n"
-    ".word .Lwinery_2_07b4\n"
-    ".word .Lwinery_2_065c\n"
-    ".word .Lwinery_2_07e8\n"
-    ".Lwinery_2_02b8:\n"
-    "ldr r0, [r7, #0x14]\n"
-    "ldr r2, [r7, #0x10]\n"
-    "cmp r0, r2\n"
-    "beq .Lwinery_2_02ea\n"
-    "add r4, sp, #0xa4\n"
-    "ldr r1, .Lwinery_2_03ac\n"
-    "lsls r0, r2, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r3, #0xaa\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetDesc__C4Food\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    ".Lwinery_2_02ea:\n"
-    "ldr r4, .Lwinery_2_03b0\n"
-    "adds r0, r7, r4\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lwinery_2_02f6\n"
-    "b .Lwinery_2_05d0\n"
-    ".Lwinery_2_02f6:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r1, #0xaa\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lwinery_2_03ac\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r4, sp, #0xc4\n"
-    "str r0, [r4]\n"
-    "str r1, [r4, #4]\n"
-    "ldr r2, [r4, #4]\n"
-    "str r2, [sp, #0xd8]\n"
-    "movs r3, #0\n"
-    "str r3, [sp, #0xe0]\n"
-    "mov sb, r3\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lwinery_2_03b4\n"
-    "adds r0, r0, r1\n"
-    "bl GetEmptyItemSlotCount__C8Rucksack\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "mov sl, r2\n"
-    "add r0, sl\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r8, r4\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_0352\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetFridge__9FarmHouse\n"
-    "ldr r1, [r4]\n"
-    "bl GetAvailableSpaceFor__C6FridgeUi\n"
-    "mov sb, r0\n"
-    ".Lwinery_2_0352:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r6, .Lwinery_2_03b8\n"
-    "adds r0, r0, r6\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_0366\n"
-    "movs r4, #1\n"
-    "str r4, [sp, #0xe0]\n"
-    ".Lwinery_2_0366:\n"
-    "ldr r1, [sp, #0xe0]\n"
-    "adds r0, r5, r1\n"
-    "add r0, sb\n"
-    "str r0, [sp, #0xdc]\n"
-    "ldr r3, [r7, #8]\n"
-    "ldr r2, .Lwinery_2_03bc\n"
-    "adds r0, r3, r2\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0\n"
-    "mov r4, r8\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r1, r0\n"
-    "blo .Lwinery_2_0382\n"
-    "movs r2, #1\n"
-    ".Lwinery_2_0382:\n"
-    "cmp r2, #0\n"
-    "bne .Lwinery_2_0388\n"
-    "b .Lwinery_2_05ac\n"
-    ".Lwinery_2_0388:\n"
-    "ldr r0, [sp, #0xdc]\n"
-    "cmp r0, #0\n"
-    "bne .Lwinery_2_03c8\n"
-    "ldr r1, .Lwinery_2_03c0\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x8c\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r2, .Lwinery_2_03c4\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "b .Lwinery_2_0612\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_03ac: .word gWineryShopCatalog\n"
-    ".Lwinery_2_03b0: .word 0x6a1\n"
-    ".Lwinery_2_03b4: .word 0x1c38\n"
-    ".Lwinery_2_03b8: .word 0x1c2c\n"
-    ".Lwinery_2_03bc: .word 0x1aa8\n"
-    ".Lwinery_2_03c0: .word gText_WineryShop_InventoryFull\n"
-    ".Lwinery_2_03c4: .word 0x6a4\n"
-    ".Lwinery_2_03c8:\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xe4]\n"
-    "mov sb, r4\n"
-    "ldr r1, .Lwinery_2_0590\n"
-    "adds r0, r3, r1\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "bl GetAmountOfFood__C8RucksackUi\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "add r0, sl\n"
-    "bl GetFridge__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_03fa\n"
-    "ldr r0, [r7, #8]\n"
-    "add r0, sl\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r3, r8\n"
-    "ldr r1, [r3]\n"
-    "bl GetAmountOf__C6FridgeUi\n"
-    "mov sb, r0\n"
-    ".Lwinery_2_03fa:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r6\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "add r4, sp, #0xa4\n"
-    "cmp r0, #0\n"
-    "bne .Lwinery_2_043a\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r6\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #0\n"
-    "bne .Lwinery_2_043a\n"
-    "ldr r1, [r7, #8]\n"
-    "adds r1, r1, r6\n"
-    "adds r0, r4, #0\n"
-    "bl GetHeldFood\n"
-    "adds r0, r4, #0\n"
-    "bl GetId__C4Food\n"
-    "movs r2, #0\n"
-    "mov r3, r8\n"
-    "ldr r1, [r3]\n"
-    "cmp r0, r1\n"
-    "bne .Lwinery_2_0432\n"
-    "movs r2, #1\n"
-    ".Lwinery_2_0432:\n"
-    "cmp r2, #0\n"
-    "beq .Lwinery_2_043a\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0xe4]\n"
-    ".Lwinery_2_043a:\n"
-    "ldr r1, [sp, #0xe4]\n"
-    "adds r0, r5, r1\n"
-    "add r0, sb\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #7\n"
+            Fill2DGfxTilemapRect(&scroll.value->rows[tile_y][26], 32, 2, 2, 0, 32);
+            tile_y += 2;
+            // Keep the index in a low register alongside the catalog cursor.
+            THUMB_REGISTER_SCOPE(1, ++i);
+        } while (i < *count);
+    }
+
+    SetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, (tile_y + 8) * 8);
+    {
+        new (storage) Food(gWineryShopCatalog[catalog[selected_row]].food_id);
+        SetShopDescriptionText(this, reinterpret_cast<Food *>(storage)->GetDesc());
+    }
+
+    HardwareDisplayState * display = GetHardwareDisplayState(&state);
+    HardwareDisplayRegisterValue * control = new (storage) HardwareDisplayRegisterValue;
+    display->SetBlendControl(*control = BLDCNT_TGT1_ALL);
+
+    HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
+    BlendPointer * owner = new (storage) BlendPointer(fade);
+    fade->blend.Begin(WineryFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(*owner);
+
+    bool exiting = false;
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        // Reload the owner from the shared slot after each frame update.
+        HardwareBlendObject * active = *reinterpret_cast<BlendPointer *>(storage);
+        if (!active->IsLinked()) {
+            if (exiting) {
+                delete active;
+                return;
+            }
+
+            switch (phase) {
+            case BrowseCatalog:
+                if (previous_selected_row != selected_row) {
+                    SetShopDescriptionText(this,
+                        Food(gWineryShopCatalog[catalog[selected_row]].food_id).GetDesc());
+                }
+
+                if (confirm_ready) {
+                    WineryShopCatalogEntry const product = gWineryShopCatalog[catalog[selected_row]];
+                    WineryShopCatalogEntry * chosen = &entry;
+                    // Keep the catalog copy address in a low register until the fridge check.
+                    asm("" : "+l"(chosen));
+                    *chosen = product;
+
+                    u32 price = chosen->price;
+                    u32 available;
+                    u32 held_space = 0;
+                    u32 fridge_space = 0;
+                    u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
+
+                    Fridge * fridge = save->farm.farm_house.GetFridge();
+                    WineryShopCatalogEntry * offer = chosen;
+                    // Keep r6 free for the held item while the offer survives both inventory queries.
+                    asm("" : "+r"(offer) : : "r6");
+                    if (fridge != nullptr)
+                        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(chosen->food_id);
+                    if (IsHeldItemEmpty(&save->farmer.held_item))
+                        held_space = 1;
+                    available = bag_space + held_space + fridge_space;
+
+                    bool const affordable = (save->money_account.GetBalance() >= offer->price);
+                    if (affordable) {
+                        if (available == 0) {
+                            SetShopMessageText(this, gText_WineryShop_InventoryFull);
+                            dialog.ShowPortrait(TALK_PORTRAIT_MANNA_AFRAID);
+                            phase = ReturnAfterMessage;
+                        } else {
+                            u32 held_amount = 0;
+                            u32 fridge_amount = 0;
+                            u32 bag_amount = save->farmer.rucksack.GetAmountOfFood(offer->food_id);
+                            if (save->farm.farm_house.GetFridge() != nullptr)
+                                fridge_amount = save->farm.farm_house.GetFridge()->GetAmountOf(offer->food_id);
+                            if (!IsHeldItemEmpty(&save->farmer.held_item)
+                                && save->farmer.held_item.GetKind() == HeldItem::KIND_FOOD
+                                && GetHeldFood(&save->farmer.held_item).GetId() == offer->food_id)
+                                held_amount = 1;
+
+                            char amount[16];
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+                            FormatFullWidthDecimal(bag_amount + held_amount + fridge_amount, amount, 7);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+                            FormatSignedDecimal(bag_amount + held_amount + fridge_amount, amount, 7);
 #endif
-    "add r5, sp, #0xb4\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "adds r0, r5, #0\n"
-    "bl __4FoodUi\n"
-    "ldr r3, .Lwinery_2_0594\n"
-    "adds r4, r7, r3\n"
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-    "mov r1, sl\n"
-    "strb r1, [r4]\n"
-    "adds r0, r5, #0\n"
-    "bl GetName__C4Food\n"
-    "mov sb, r0\n"
-    "mov r5, sb\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r2, r4, r0\n"
-    "mov r8, r2\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lwinery_2_049c\n"
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lwinery_2_048a\n"
-    "adds r5, r6, #0\n"
-    ".Lwinery_2_048a:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r3, r8\n"
-    "adds r0, r3, r5\n"
-    "mov r1, sl\n"
-    "strb r1, [r0]\n"
-    ".Lwinery_2_049c:\n"
-    "ldr r2, .Lwinery_2_0598\n"
-    "mov sb, r2\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r3, r4, r0\n"
-    "mov r8, r3\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lwinery_2_04d2\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lwinery_2_04c0\n"
-    "adds r5, r6, #0\n"
-    ".Lwinery_2_04c0:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwinery_2_04d2:\n"
-    "ldr r0, .Lwinery_2_059c\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lwinery_2_050a\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lwinery_2_04f8\n"
-    "adds r5, r6, #0\n"
-    ".Lwinery_2_04f8:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwinery_2_050a:\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r3, r4, r0\n"
-    "mov r8, r3\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lwinery_2_053c\n"
-    "add r0, sp, #0xa4\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lwinery_2_052a\n"
-    "adds r5, r6, #0\n"
-    ".Lwinery_2_052a:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #0xa4\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwinery_2_053c:\n"
-    "ldr r0, .Lwinery_2_05a0\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r6, r4, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lwinery_2_0570\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lwinery_2_0560\n"
-    "adds r4, r5, #0\n"
-    ".Lwinery_2_0560:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lwinery_2_0570:\n"
-    "ldr r2, .Lwinery_2_0594\n"
-    "adds r1, r7, r2\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    "ldr r3, .Lwinery_2_05a4\n"
-    "adds r0, r7, r3\n"
-    "ldr r1, [sp, #0xd8]\n"
-    "ldr r2, [sp, #0xdc]\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "ldr r4, .Lwinery_2_05a8\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #3\n"
-    "b .Lwinery_2_0612\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0590: .word 0x1c38\n"
-    ".Lwinery_2_0594: .word 0x6ac\n"
-    ".Lwinery_2_0598: .word gText_WineryShop_BlankLinePair\n"
-    ".Lwinery_2_059c: .word gShopCommonOwnedQuantityLabelTextRef\n"
-    ".Lwinery_2_05a0: .word gShopCommonQuantitySuffixTextRef\n"
-    ".Lwinery_2_05a4: .word 0x684\n"
-    ".Lwinery_2_05a8: .word 0x6a4\n"
-    ".Lwinery_2_05ac:\n"
-    "ldr r1, .Lwinery_2_05c8\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x8a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r2, .Lwinery_2_05cc\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "b .Lwinery_2_0612\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_05c8: .word gText_WineryShop_InsufficientGold\n"
-    ".Lwinery_2_05cc: .word 0x6a4\n"
-    ".Lwinery_2_05d0:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_0614\n"
-    "movs r3, #0xd5\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_05f8\n"
-    "ldr r1, .Lwinery_2_05f4\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwinery_2_0600\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_05f4: .word gText_WineryShop_ReturnCustomer\n"
-    ".Lwinery_2_05f8:\n"
-    "ldr r1, .Lwinery_2_0628\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lwinery_2_0600:\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "movs r1, #0x8a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r0, .Lwinery_2_062c\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #4\n"
-    ".Lwinery_2_0612:\n"
-    "str r0, [r1]\n"
-    ".Lwinery_2_0614:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "str r0, [r7, #0x14]\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopInputState\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0628: .word gText_WineryShop_NoPurchase\n"
-    ".Lwinery_2_062c: .word 0x6a4\n"
-    ".Lwinery_2_0630:\n"
-    "movs r2, #0xd4\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lwinery_2_063e\n"
-    "b .Lwinery_2_0824\n"
-    ".Lwinery_2_063e:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r4, .Lwinery_2_0658\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "subs r0, #1\n"
-    "str r0, [r7, #0x14]\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0658: .word 0x6a4\n"
-    ".Lwinery_2_065c:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "adds r4, r0, #0\n"
-    "movs r0, #1\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .Lwinery_2_066e\n"
-    "b .Lwinery_2_0770\n"
-    ".Lwinery_2_066e:\n"
-    "ldr r1, .Lwinery_2_0728\n"
-    "adds r0, r7, r1\n"
-    "ldr r6, [r0, #0x14]\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r2, #0xaa\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r0, r2\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lwinery_2_072c\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r4, sp, #0xc4\n"
-    "str r0, [r4]\n"
-    "str r1, [r4, #4]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r3, .Lwinery_2_0730\n"
-    "adds r0, r0, r3\n"
-    "ldr r1, [r4, #4]\n"
-    "muls r1, r6, r1\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r7, #0\n"
-    "bl DrawShopMoney\n"
-    "movs r5, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lwinery_2_0734\n"
-    "adds r0, r0, r1\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "mov r8, r4\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_06e8\n"
-    "subs r6, #1\n"
-    "ldr r5, [r7, #8]\n"
-    "ldr r2, .Lwinery_2_0734\n"
-    "adds r5, r5, r2\n"
-    "add r4, sp, #0xa4\n"
-    "mov r3, r8\n"
-    "ldr r1, [r3]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "ldrb r1, [r4]\n"
-    "ldrb r0, [r4, #1]\n"
-    "lsls r0, r0, #8\n"
-    "orrs r0, r1\n"
-    "ldrb r1, [r4, #2]\n"
-    "lsls r1, r1, #0x10\n"
-    "orrs r1, r0\n"
-    "adds r0, r5, #0\n"
-    "bl SetHeldFood\n"
-    "movs r5, #1\n"
-    ".Lwinery_2_06e8:\n"
-    "cmp r6, #0\n"
-    "beq .Lwinery_2_0740\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r4, .Lwinery_2_0738\n"
-    "adds r0, r0, r4\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r6, #0\n"
-    "bl AddAmountOfFood__8RucksackUiUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r6, r4\n"
-    "beq .Lwinery_2_0704\n"
-    "movs r5, #1\n"
-    ".Lwinery_2_0704:\n"
-    "cmp r4, #0\n"
-    "beq .Lwinery_2_0740\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r4, #0\n"
-    "bl AddAmountOf__6FridgeUiUi\n"
-#if defined(REGION_US)
-#elif defined(REGION_JP) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_EU)
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_DE)
-    "cmp r5, #0\n"
-    "beq .Lwinery_delivery_all\n"
+
+                            Food selected(offer->food_id);
+                            char & first = description[0];
+                            u32 terminator = '\0';
+                            first = terminator;
+                            char const * name = selected.GetName();
+                            FixedStr<99> & text = description;
+                            // Keep the name in r5 across the first length check.
+                            register char const * length_source asm("r5") = name;
+                            u32 used = strlen(text);
+                            char * end = &text[used];
+                            u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+                            if (remaining != 0) {
+                                u32 length = min_inl<u32>(strlen(length_source), remaining);
+                                memcpy(end, name, length);
+                                end[length] = terminator;
+                            }
+
+                            text += gText_WineryShop_BlankLinePair;
+                            text += gShopCommonOwnedQuantityLabelTextRef;
+                            text += amount;
+                            text += gShopCommonQuantitySuffixTextRef;
+                            SetShopDescriptionText(this, description);
+
+                            quantity_selector.Configure(price, available, 5);
+                            phase = ChooseQuantity;
+                        }
+                    } else {
+                        SetShopMessageText(this, gText_WineryShop_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
+                        phase = ReturnAfterMessage;
+                    }
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    if (has_purchased)
+                        SetShopMessageText(this, gText_WineryShop_ReturnCustomer);
+                    else
+                        SetShopMessageText(this, gText_WineryShop_NoPurchase);
+                    dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
+                    phase = LeaveAfterMessage;
+                }
+                previous_selected_row = selected_row;
+                UpdateShopInputState(this, catalog.Size());
+                break;
+
+            case ReturnAfterMessage:
+                if (dialog_state == 3) {
+                    HideUiWindowPortrait(&dialog);
+                    phase = BrowseCatalog;
+                    previous_selected_row = -1;
+                }
+                break;
+
+            case ChooseQuantity:
+                if (GetHardwarePressedKeys(&state) & A_BUTTON) {
+                    u32 quantity = quantity_selector.GetQuantity();
+                    quantity_selector.Hide();
+                    entry = gWineryShopCatalog[catalog[selected_row]];
+                    SubtractMoneyFromAccount(&save->money_account, entry.price * quantity);
+                    DrawShopMoney(this);
+
+                    bool carried = false;
+                    if (IsHeldItemEmpty(&save->farmer.held_item)) {
+                        --quantity;
+                        SetHeldFood(&save->farmer.held_item, Food(entry.food_id));
+                        carried = true;
+                    }
+
+                    if (quantity != 0) {
+                        u32 remainder = save->farmer.rucksack.AddAmountOfFood(entry.food_id, quantity);
+                        if (quantity != remainder)
+                            carried = true;
+                        if (remainder != 0) {
+                            save->farm.farm_house.GetFridge()->AddAmountOf(entry.food_id, remainder);
+#if defined(REGION_US) || defined(REGION_EU)
+                            SetShopMessageText(this, gText_WineryShop_Delivery);
+#elif defined(REGION_JP) || defined(REGION_DE)
+                            if (carried)
+                                SetShopMessageText(this, gText_WineryShop_Delivery);
+                            else
+                                SetShopMessageText(this, gText_WineryShop_Delivery_2);
 #endif
+                            // Share one portrait update without moving the delivery branch past the message pool.
+                            goto show_purchase;
+                        }
+                    }
+                    SetShopMessageText(this, gText_WineryShop_PurchaseComplete);
+
+                show_purchase:
+                    dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
+                    phase = AfterPurchase;
+#if defined(REGION_US) || defined(REGION_EU)
+                    // Both deliveries use one line here, but still track items received in person.
+                    asm("" : : "l"(carried));
 #endif
-    "ldr r1, .Lwinery_2_073c\n"
-#if defined(REGION_US)
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwinery_2_0748\n"
-#elif defined(REGION_JP) || defined(REGION_EU) || defined(REGION_DE)
-#if defined(REGION_EU)
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwinery_2_0748\n"
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_DE)
-    "b .Lwinery_show_delivery\n"
-#endif
-#endif
-    ".align 2, 0\n"
-    ".Lwinery_2_0728: .word 0x684\n"
-    ".Lwinery_2_072c: .word gWineryShopCatalog\n"
-    ".Lwinery_2_0730: .word 0x1aa8\n"
-    ".Lwinery_2_0734: .word 0x1c2c\n"
-    ".Lwinery_2_0738: .word 0x1c38\n"
-    ".Lwinery_2_073c: .word gText_WineryShop_Delivery\n"
-#if defined(REGION_JP) || defined(REGION_DE)
-    ".Lwinery_delivery_all:\n"
-    "ldr r1, .Lwinery_delivery_all_text\n"
-    ".Lwinery_show_delivery:\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lwinery_2_0748\n"
-    ".align 2, 0\n"
-    ".Lwinery_delivery_all_text: .word gText_WineryShop_Delivery_2\n"
-#endif
-    ".Lwinery_2_0740:\n"
-    "ldr r1, .Lwinery_2_0768\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lwinery_2_0748:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x8a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r4, .Lwinery_2_076c\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "movs r0, #0xd5\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0768: .word gText_WineryShop_PurchaseComplete\n"
-    ".Lwinery_2_076c: .word 0x6a4\n"
-    ".Lwinery_2_0770:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_079c\n"
-    "ldr r1, .Lwinery_2_0794\n"
-    "adds r0, r7, r1\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "ldr r2, .Lwinery_2_0798\n"
-    "adds r0, r7, r2\n"
-    "str r4, [r0]\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r7, #0x14]\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0794: .word 0x684\n"
-    ".Lwinery_2_0798: .word 0x6a4\n"
-    ".Lwinery_2_079c:\n"
-    "ldr r3, .Lwinery_2_07b0\n"
-    "adds r1, r7, r3\n"
-    "ldrb r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "beq .Lwinery_2_0824\n"
-    "adds r0, r1, #0\n"
-    "bl Update__26UiPurchaseQuantitySelector\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_07b0: .word 0x684\n"
-    ".Lwinery_2_07b4:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lwinery_2_0824\n"
-    "ldr r1, .Lwinery_2_07e0\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x8a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r2, .Lwinery_2_07e4\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "b .Lwinery_2_0824\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_07e0: .word gText_WineryShop_PurchaseMorePrompt\n"
-    ".Lwinery_2_07e4: .word 0x6a4\n"
-    ".Lwinery_2_07e8:\n"
-    "movs r3, #0xd4\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lwinery_2_0824\n"
-    "ldr r4, [sp, #0xe8]\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "blt .Lwinery_2_0824\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0xd4]\n"
-    "ldr r1, .Lwinery_2_082c\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r4]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lwinery_2_0824:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "b .Lwinery_2_0252\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_082c: .word 0x889\n"
-    ".Lwinery_2_0830:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "ldr r0, .Lwinery_2_0850\n"
-    "str r0, [sp, #0x18]\n"
-    "add sp, #0xec\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lwinery_2_0850: .word __vt_23IndexedResourceProvider\n"
-);
+                    has_purchased = true;
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    quantity_selector.Hide();
+                    phase = BrowseCatalog;
+                    previous_selected_row = -1;
+                } else if (quantity_selector.IsActive())
+                    quantity_selector.Update();
+                break;
+
+            case AfterPurchase:
+                if (dialog_state == 3) {
+                    SetShopMessageText(this, gText_WineryShop_PurchaseMorePrompt);
+                    dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
+                    phase = ReturnAfterMessage;
+                }
+                break;
+
+            case LeaveAfterMessage:
+                if (dialog_state == 3) {
+                    // Keep the slot address across the final fade and queue calls.
+                    BlendPointer * slot = reinterpret_cast<BlendPointer *>(storage);
+                    HardwareBlendObject * closing = *slot;
+                    if (closing->IsLinked())
+                        break;
+
+                    exiting = true;
+                    // Load the fade step before preparing the two mode arguments.
+                    u32 step = WineryFadeStep;
+                    closing->blend.End(step, 1, 1);
+                    GetHardwareCommandList(&state)->Append(*slot);
+                }
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 WineryShopScene::WineryShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new WineryShopSceneCore(image)), continuation(next)
