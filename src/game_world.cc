@@ -163,504 +163,200 @@ failure:
     return false;
 }
 
-// Shared native constructor for JP/US/EU/DE. Keep the complete body
-// while the recovered C++ temporary lifetimes remain unmatched.
-// Calls, vtables and external data use real relocatable symbols.
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    "thumb_func_start __14GameSceneWorldP18GameStateSaveImageP9GameSceneG22GameSceneWorldMapOwnerb\n"
-    "__14GameSceneWorldP18GameStateSaveImageP9GameSceneG22GameSceneWorldMapOwnerb:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, r9\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #48\n"
-    "adds r7, r0, #0\n"
-    "str r1, [sp, #24]\n"
-    "mov sl, r2\n"
-    "str r3, [sp, #28]\n"
-    "add r0, sp, #80\n"
-    "ldrb r0, [r0, #0]\n"
-    "str r0, [sp, #32]\n"
-    "ldr r0, .Lgame_world_ctor_280\n"
-    "str r0, [r7, #0]\n"
-    "ldr r1, .Lgame_world_ctor_284\n"
-    "adds r0, r7, #0\n"
-    "stmia r0!, {r1}\n"
-    "ldr r2, [sp, #28]\n"
-    "ldr r1, [r2, #0]\n"
-    "movs r3, #0\n"
-    "str r3, [r2, #0]\n"
-    "str r1, [sp, #4]\n"
-    "add r1, sp, #4\n"
-    "bl __18GameSceneWorldDataG22GameSceneWorldMapOwner\n"
-    "ldr r0, .Lgame_world_ctor_288\n"
-    "adds r0, r0, r7\n"
-    "mov r8, r0\n"
-    "ldr r1, [sp, #24]\n"
-    "str r1, [r0, #0]\n"
-    "ldr r2, .Lgame_world_ctor_28C\n"
-    "adds r0, r7, r2\n"
-    "movs r3, #0\n"
-    "strb r3, [r0, #0]\n"
-    "movs r0, #130\n"
-    "lsls r0, r0, #5\n"
-    "adds r4, r7, r0\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2, #0]\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #16\n"
-    "str r0, [r4, #0]\n"
-    "strb r3, [r4, #4]\n"
-    "ldr r3, .Lgame_world_ctor_290\n"
-    "adds r3, r3, r7\n"
-    "mov r9, r3\n"
-    "ldr r1, [r1, #16]\n"
-    "lsls r1, r1, #11\n"
-    "lsrs r1, r1, #27\n"
-    "adds r0, r7, #0\n"
-    "bl GetWorldTimeOfDayPeriod\n"
-    "mov r1, r9\n"
-    "str r0, [r1, #0]\n"
-    "ldr r0, [r4, #0]\n"
-    "ldr r4, [r0, #0]\n"
-    "lsls r5, r4, #11\n"
-    "lsrs r5, r5, #27\n"
-    "lsls r4, r4, #5\n"
-    "lsrs r4, r4, #26\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2, #0]\n"
-    "adds r0, #16\n"
-    "bl GetCalendarEffectiveSeason\n"
-    "adds r2, r0, #0\n"
-    "mov r0, r9\n"
-    "ldr r3, [r0, #0]\n"
-    "adds r0, r5, #0\n"
-    "adds r1, r4, #0\n"
-    "bl GetTimeOfDayTransitionValue\n"
-    "ldr r2, .Lgame_world_ctor_294\n"
-    "adds r1, r7, r2\n"
-    "strb r0, [r1, #0]\n"
-    "ldr r3, .Lgame_world_ctor_298\n"
-    "adds r4, r7, r3\n"
-    "movs r0, #176\n"
-    "lsls r0, r0, #8\n"
-    "bl __builtin_vec_new\n"
-    "str r0, [r4, #0]\n"
-    "ldr r1, .Lgame_world_ctor_29C\n"
-    "adds r0, r7, r1\n"
-    "mov r2, sl\n"
-    "str r2, [r0, #0]\n"
-    "ldr r3, .Lgame_world_ctor_2A0\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0\n"
-    "str r1, [r0, #0]\n"
-    "ldr r2, .Lgame_world_ctor_2A4\n"
-    "adds r0, r7, r2\n"
-    "str r1, [r0, #0]\n"
-    "adds r3, #12\n"
-    "adds r0, r7, r3\n"
-    "str r1, [r0, #0]\n"
-    "ldr r1, .Lgame_world_ctor_2A8\n"
-    "adds r0, r7, r1\n"
-    "movs r2, #0\n"
-    "str r2, [r0, #0]\n"
-    "adds r3, #8\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #1\n"
-    "add r2, sp, #8\n"
-    "mov r8, r2\n"
-    "movs r3, #0\n"
-    "movs r2, #1\n"
-    "negs r2, r2\n"
-    ".Lgame_world_ctor_DA:\n"
-    "stmia r1!, {r3}\n"
-    "subs r0, #1\n"
-    "cmp r0, r2\n"
-    "bne .Lgame_world_ctor_DA\n"
-    "ldr r3, .Lgame_world_ctor_2AC\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #1\n"
-    "ldr r2, .Lgame_world_ctor_2B0\n"
-    "adds r2, r2, r7\n"
-    "mov r9, r2\n"
-    "movs r3, #0\n"
-    "movs r2, #1\n"
-    "negs r2, r2\n"
-    ".Lgame_world_ctor_F4:\n"
-    "stmia r1!, {r3}\n"
-    "subs r0, #1\n"
-    "cmp r0, r2\n"
-    "bne .Lgame_world_ctor_F4\n"
-    "ldr r3, .Lgame_world_ctor_2B0\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #0\n"
-    "str r0, [r1, #0]\n"
-    "movs r0, #132\n"
-    "lsls r0, r0, #5\n"
-    "adds r2, r7, r0\n"
-    "movs r3, #3\n"
-    "movs r6, #4\n"
-    "negs r6, r6\n"
-    "movs r5, #0\n"
-    "movs r4, #1\n"
-    "negs r4, r4\n"
-    ".Lgame_world_ctor_116:\n"
-    "ldrb r1, [r2, #1]\n"
-    "adds r0, r6, #0\n"
-    "ands r0, r1\n"
-    "strb r0, [r2, #1]\n"
-    "str r5, [r2, #8]\n"
-    "adds r2, #12\n"
-    "subs r3, #1\n"
-    "cmp r3, r4\n"
-    "bne .Lgame_world_ctor_116\n"
-    "ldr r2, .Lgame_world_ctor_2B4\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #5\n"
-    "movs r3, #0\n"
-    "movs r2, #1\n"
-    "negs r2, r2\n"
-    ".Lgame_world_ctor_134:\n"
-    "stmia r1!, {r3}\n"
-    "subs r0, #1\n"
-    "cmp r0, r2\n"
-    "bne .Lgame_world_ctor_134\n"
-    "ldr r3, .Lgame_world_ctor_2B8\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #0\n"
-    "strb r0, [r1, #0]\n"
-    "ldr r4, [r7, #4]\n"
-    "ldr r0, .Lgame_world_ctor_288\n"
-    "adds r6, r7, r0\n"
-    "ldr r1, [r6, #0]\n"
-    "ldr r2, .Lgame_world_ctor_2BC\n"
-    "adds r1, r1, r2\n"
-    "mov r0, r8\n"
-    "bl GetLocation__C6Farmer\n"
-    "ldr r3, .Lgame_world_ctor_290\n"
-    "adds r0, r7, r3\n"
-    "ldr r2, [r0, #0]\n"
-    "ldr r1, .Lgame_world_ctor_294\n"
-    "adds r0, r7, r1\n"
-    "ldrb r3, [r0, #0]\n"
-    "movs r0, #30\n"
-    "subs r0, r0, r3\n"
-    "str r0, [sp, #0]\n"
-    "adds r0, r4, #0\n"
-    "mov r1, r8\n"
-    "bl SetLocation__17GameSceneWorldMapRC8LocationiUiUi\n"
-    "ldr r0, [r7, #4]\n"
-    "ldr r0, [r0, #0]\n"
-    "cmp r0, #2\n"
-    "beq .Lgame_world_ctor_19A\n"
-    "ldr r2, .Lgame_world_ctor_298\n"
-    "adds r0, r7, r2\n"
-    "ldr r5, [r0, #0]\n"
-    "ldr r0, [r6, #0]\n"
-    "adds r4, r0, #0\n"
-    "adds r4, #20\n"
-    "adds r0, #16\n"
-    "bl GetCalendarEffectiveSeason\n"
-    "movs r2, #0\n"
-    "cmp r0, #3\n"
-    "bne .Lgame_world_ctor_192\n"
-    "movs r2, #1\n"
-    ".Lgame_world_ctor_192:\n"
-    "adds r0, r5, #0\n"
-    "adds r1, r4, #0\n"
-    "bl InitializeFarmTerrain\n"
-    ".Lgame_world_ctor_19A:\n"
-    "ldr r3, [sp, #32]\n"
-    "cmp r3, #0\n"
-    "beq .Lgame_world_ctor_1CA\n"
-    "ldr r1, .Lgame_world_ctor_288\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0, #0]\n"
-    "ldr r2, .Lgame_world_ctor_2C0\n"
-    "adds r0, r0, r2\n"
-    "bl HasRegisteredEvents__C14GameEventState\n"
-    "lsls r0, r0, #24\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_1C4\n"
-    "ldr r3, .Lgame_world_ctor_29C\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0, #0]\n"
-    "bl IsBackgroundMusicActive__9GameScene\n"
-    "lsls r0, r0, #24\n"
-    "cmp r0, #0\n"
-    "bne .Lgame_world_ctor_1CA\n"
-    ".Lgame_world_ctor_1C4:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateWorldBackgroundAudio\n"
-    ".Lgame_world_ctor_1CA:\n"
-    "movs r0, #160\n"
-    "bl __builtin_new\n"
-    "adds r1, r7, #0\n"
-    "bl __22EntityAuxiliarySpritesP10GameObject\n"
-    "ldr r1, .Lgame_world_ctor_2C4\n"
-    "adds r5, r7, r1\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r5, #0]\n"
-    "cmp r4, r0\n"
-    "beq .Lgame_world_ctor_1EC\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_1EC\n"
-    "movs r1, #3\n"
-    "bl _._22EntityAuxiliarySprites\n"
-    ".Lgame_world_ctor_1EC:\n"
-    "str r4, [r5, #0]\n"
-    "ldr r2, .Lgame_world_ctor_2C8\n"
-    "adds r4, r7, r2\n"
-    "movs r5, #0\n"
-    "ldr r0, [r4, #0]\n"
-    "cmp r5, r0\n"
-    "beq .Lgame_world_ctor_204\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_204\n"
-    "movs r1, #3\n"
-    "bl _._18WorldSpriteEffects\n"
-    ".Lgame_world_ctor_204:\n"
-    "str r5, [r4, #0]\n"
-    "movs r0, #4\n"
-    "bl __builtin_new\n"
-    "ldr r1, [r7, #4]\n"
-    "ldr r2, [r1, #4]\n"
-    "adds r1, r7, #0\n"
-    "bl __18WorldSpriteEffectsP10GameObjecti\n"
-    "ldr r3, .Lgame_world_ctor_2C8\n"
-    "adds r5, r7, r3\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r5, #0]\n"
-    "cmp r4, r0\n"
-    "beq .Lgame_world_ctor_22C\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_22C\n"
-    "movs r1, #3\n"
-    "bl _._18WorldSpriteEffects\n"
-    ".Lgame_world_ctor_22C:\n"
-    "str r4, [r5, #0]\n"
-    "movs r4, #0\n"
-    ".Lgame_world_ctor_230:\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r4, #0\n"
-    "bl RefreshWorldEntitySlot\n"
-    "adds r4, #1\n"
-    "cmp r4, #99\n"
-    "bls .Lgame_world_ctor_230\n"
-    "mov r4, r9\n"
-    "movs r5, #0\n"
-    "ldr r0, [r4, #0]\n"
-    "cmp r5, r0\n"
-    "beq .Lgame_world_ctor_252\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_252\n"
-    "movs r1, #3\n"
-    "bl _._22GameSceneWeatherEffect\n"
-    ".Lgame_world_ctor_252:\n"
-    "str r5, [r4, #0]\n"
-    "ldr r0, [r7, #4]\n"
-    "ldr r0, [r0, #4]\n"
-    "bl GetMapData\n"
-    "adds r0, #36 @ MapData::environment\n"
-    "ldrb r0, [r0, #0]\n"
-    "cmp r0, #0\n"
-    "bne .Lgame_world_ctor_2FA\n"
-    "ldr r0, [r7, #4]\n"
-    "ldr r1, [r0, #0]\n"
-    "ldr r2, .Lgame_world_ctor_288\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0, #0]\n"
-    "adds r0, #8\n"
-    "cmp r1, #46\n"
-    "beq .Lgame_world_ctor_2D4\n"
-    "cmp r1, #46\n"
-    "ble .Lgame_world_ctor_2CC\n"
-    "cmp r1, #47\n"
-    "beq .Lgame_world_ctor_2D8\n"
-    "b .Lgame_world_ctor_2DC\n"
-    ".align 2, 0\n"
-    ".Lgame_world_ctor_280: .word __vt_10GameObject\n"
-    ".Lgame_world_ctor_284: .word __vt_14GameSceneWorld\n"
-    ".Lgame_world_ctor_288: .word 0x1038\n"
-    ".Lgame_world_ctor_28C: .word 0x103C\n"
-    ".Lgame_world_ctor_290: .word 0x1048\n"
-    ".Lgame_world_ctor_294: .word 0x104C\n"
-    ".Lgame_world_ctor_298: .word 0x1050\n"
-    ".Lgame_world_ctor_29C: .word 0x1054\n"
-    ".Lgame_world_ctor_2A0: .word 0x1058\n"
-    ".Lgame_world_ctor_2A4: .word 0x105C\n"
-    ".Lgame_world_ctor_2A8: .word 0x1068\n"
-    ".Lgame_world_ctor_2AC: .word 0x1074\n"
-    ".Lgame_world_ctor_2B0: .word 0x107C\n"
-    ".Lgame_world_ctor_2B4: .word 0x10B0\n"
-    ".Lgame_world_ctor_2B8: .word 0x10C8\n"
-    ".Lgame_world_ctor_2BC: .word 0x1BD8\n"
-    ".Lgame_world_ctor_2C0: .word 0x214C\n"
-    ".Lgame_world_ctor_2C4: .word 0x1024\n"
-    ".Lgame_world_ctor_2C8: .word 0x1028\n"
-    ".Lgame_world_ctor_2CC:\n"
-    "cmp r1, #44\n"
-    "blt .Lgame_world_ctor_2DC\n"
-    "movs r0, #0\n"
-    "b .Lgame_world_ctor_2DE\n"
-    ".Lgame_world_ctor_2D4:\n"
-    "movs r0, #1\n"
-    "b .Lgame_world_ctor_2DE\n"
-    ".Lgame_world_ctor_2D8:\n"
-    "movs r0, #2\n"
-    "b .Lgame_world_ctor_2DE\n"
-    ".Lgame_world_ctor_2DC:\n"
-    "ldr r0, [r0, #0]\n"
-    ".Lgame_world_ctor_2DE:\n"
-    "cmp r0, #1\n"
-    "beq .Lgame_world_ctor_2E8\n"
-    "cmp r0, #2\n"
-    "beq .Lgame_world_ctor_2F2\n"
-    "b .Lgame_world_ctor_2FA\n"
-    ".Lgame_world_ctor_2E8:\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #1\n"
-    "bl SetWorldWeatherEffect\n"
-    "b .Lgame_world_ctor_2FA\n"
-    ".Lgame_world_ctor_2F2:\n"
-    "adds r0, r7, #0\n"
-    "movs r1, #0\n"
-    "bl SetWorldWeatherEffect\n"
-    ".Lgame_world_ctor_2FA:\n"
-    "adds r0, r7, #0\n"
-    "bl RefreshWorldFireplaceSprite\n"
-    "adds r0, r7, #0\n"
-    "bl RefreshWorldVase\n"
-    "adds r0, r7, #0\n"
-    "bl RefreshWorldBeachHouseSprite\n"
-    "adds r0, r7, #0\n"
-    "bl RefreshWorldHillSeasonalSprites\n"
-    "adds r0, r7, #0\n"
-    "bl RefreshWorldWinterAndFireplaceSprites\n"
-    "ldr r0, .Lgame_world_ctor_400\n"
-    "ldr r0, [r0, #0]\n"
-    "movs r3, #0\n"
-    "str r3, [sp, #36]\n"
-    "ldr r1, .Lgame_world_ctor_404\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #40]\n"
-    "ldr r2, .Lgame_world_ctor_408\n"
-    "adds r6, r0, r2\n"
-    ".Lgame_world_ctor_32A:\n"
-    "ldrb r0, [r6, #0]\n"
-    "lsls r0, r0, #30\n"
-    "lsrs r0, r0, #30\n"
-    "mov sl, r0\n"
-    "cmp r0, #1\n"
-    "bne .Lgame_world_ctor_3B0\n"
-    "ldrh r0, [r6, #2]\n"
-    "lsls r0, r0, #22\n"
-    "lsrs r0, r0, #22\n"
-    "ldr r1, [r7, #4]\n"
-    "ldr r1, [r1, #0]\n"
-    "cmp r0, r1\n"
-    "bne .Lgame_world_ctor_3B0\n"
-    "ldr r3, .Lgame_world_ctor_40C\n"
-    "adds r3, r3, r7\n"
-    "mov r8, r3\n"
-    "ldr r1, [sp, #36]\n"
-    "lsls r0, r1, #2\n"
-    "add r8, r0\n"
-    "movs r0, #76\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "ldrh r2, [r6, #8]\n"
-    "mov r9, r2\n"
-    "adds r1, r7, #0\n"
-    "movs r2, #2\n"
-    "movs r3, #27\n"
-    "bl __19GameSceneSpriteBaseP14GameObjectBaseUii\n"
-    "ldr r0, .Lgame_world_ctor_410\n"
-    "str r0, [r4, #36]\n"
-    "adds r3, r4, #0\n"
-    "adds r3, #40\n"
-    "str r3, [sp, #44]\n"
-    "ldr r0, [sp, #40]\n"
-    "ldr r5, [r0, #0]\n"
-    "add r0, sp, #16\n"
-    "ldr r3, [r5, #12]\n"
-    "ldr r1, [sp, #40]\n"
-    "mov r2, r9\n"
-    "bl _call_via_r3\n"
-    "ldr r0, [sp, #16]\n"
-    "ldrh r2, [r0, #0]\n"
-    "ldr r0, [sp, #44]\n"
-    "ldr r3, [r5, #16]\n"
-    "ldr r1, [sp, #40]\n"
-    "bl _call_via_r3\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #72\n"
-    "mov r1, sl\n"
-    "strb r1, [r0, #0]\n"
-    "mov r5, r8\n"
-    "ldr r1, [r5, #0]\n"
-    "cmp r4, r1\n"
-    "beq .Lgame_world_ctor_3AE\n"
-    "cmp r1, #0\n"
-    "beq .Lgame_world_ctor_3AE\n"
-    "ldr r0, [r1, #36]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lgame_world_ctor_3AE:\n"
-    "str r4, [r5, #0]\n"
-    ".Lgame_world_ctor_3B0:\n"
-    "adds r6, #12\n"
-    "ldr r2, [sp, #36]\n"
-    "adds r2, #1\n"
-    "str r2, [sp, #36]\n"
-    "cmp r2, #6\n"
-    "bcc .Lgame_world_ctor_32A\n"
-    "ldr r3, [sp, #24]\n"
-    "ldr r1, .Lgame_world_ctor_414\n"
-    "adds r0, r3, r1\n"
-    "ldrb r0, [r0, #0]\n"
-    "cmp r0, #0\n"
-    "beq .Lgame_world_ctor_3D4\n"
-    "adds r0, r7, #0\n"
-    "bl SuspendWorldUpdates\n"
-    "adds r0, r7, #0\n"
-    "bl ResumeWorldUpdates\n"
-    ".Lgame_world_ctor_3D4:\n"
-    "ldr r2, [sp, #28]\n"
-    "ldr r1, [r2, #0]\n"
-    "cmp r1, #0\n"
-    "beq .Lgame_world_ctor_3EC\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #144\n"
-    "ldr r0, [r0, #0]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".Lgame_world_ctor_3EC:\n"
-    "adds r0, r7, #0\n"
-    "add sp, #48\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov r9, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lgame_world_ctor_400: .word gCurrentGameSceneScriptController\n"
-    ".Lgame_world_ctor_404: .word 0xDE4\n"
-    ".Lgame_world_ctor_408: .word 0x4DC\n"
-    ".Lgame_world_ctor_40C: .word 0x10B0\n"
-    ".Lgame_world_ctor_410: .word __vt_20GameSceneGroupSprite\n"
-    ".Lgame_world_ctor_414: .word 0x34C4\n"
-    ".align 2, 0\n"
-);
+typedef void (*DestroyChangeMapIconEntry)(GameSceneGroupSprite *, i32);
+
+// The legacy sprite ABI places its vtable pointer after the base fields.
+enum
+{
+    GroupSpriteVtableOffset = sizeof(GameSceneSpriteBase) - sizeof(void *),
+    DeletingDestructorOffset = 8,
+    DestroyAndReleaseSprite = 3,
+};
+static inline void DestroyChangeMapIcon(GameSceneGroupSprite * sprite)
+{
+    u8 * const vtable = *reinterpret_cast<u8 **>(reinterpret_cast<u8 *>(sprite) + GroupSpriteVtableOffset);
+    DestroyChangeMapIconEntry const destroy = *reinterpret_cast<DestroyChangeMapIconEntry *>(vtable + DeletingDestructorOffset);
+    destroy(sprite, DestroyAndReleaseSprite);
+}
+
+static inline void ReplaceChangeMapIcon(SmartPtr<GameSceneGroupSprite> * owner, GameSceneGroupSprite * replacement)
+{
+    SmartPtr<GameSceneGroupSprite> * slot = owner;
+    GameSceneGroupSprite * previous = slot->Get();
+    if (replacement != previous && previous)
+        DestroyChangeMapIcon(previous);
+    // SmartPtr stores only the owned pointer. Keep the legacy destructor dispatch above.
+    *reinterpret_cast<GameSceneGroupSprite **>(slot) = replacement;
+    // This dead assignment keeps the native Thumb register allocation.
+    owner = nullptr;
+}
+
+// The world already owns this storage. The ordinary placement overload
+// makes agbcp check each member for a null address before construction.
+enum WorldPlacement { WorldMember };
+
+inline void * operator new(size_t, WorldPlacement, void * storage)
+{
+    return storage;
+}
+
+extern "C" {
+extern char const gBaseObjectVtable[] asm("__vt_10GameObject");
+extern char const gWorldVtable[] asm("__vt_14GameSceneWorld");
+GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld *, GameStateSaveImage *, GameScene *,
+    GameSceneWorldMapOwner *, bool) asm("__14GameSceneWorldP18GameStateSaveImageP9GameSceneG22GameSceneWorldMapOwnerb");
+}
+
+// The constructor receives the map owner indirectly and releases it on return.
+// Construct members in place so the weather slot is available before the winter sprites.
+GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveImage * save,
+    GameScene * scene, GameSceneWorldMapOwner * map, bool update_audio)
+{
+    // The base and derived constructors install their vtables in the same word.
+    void const ** table = reinterpret_cast<void const **>(world);
+    *table = gBaseObjectVtable;
+    *table = gWorldVtable;
+    new (WorldMember, &world->data) GameSceneWorldData(*map);
+    world->save = save;
+    world->updates_suspended = 0;
+
+    new (WorldMember, &world->calendar) WorldCalendarSource(world->save->clock.calendar);
+    // Take the destination before the call so agbcp keeps it through both time lookups.
+    i32 * period = &world->time_of_day_period;
+    *period = GetWorldTimeOfDayPeriod(*world, world->calendar.Value().time.clock_hour);
+    world->time_palette_blend = GetTimeOfDayTransitionValue(world->calendar.Value().time.clock_hour,
+        world->calendar.Value().time.clock_minute, GetCalendarEffectiveSeason(world->save->clock.calendar),
+        static_cast<TimeOfDayPeriod>(*period));
+
+    world->farm_tile_attributes = new FieldRenderTileAttributes[128 * 88];
+    world->scene = scene;
+
+    typedef SmartPtr<GameSceneIndexedSprite> SpriteOwner;
+    new (WorldMember, &world->television_sprite) SpriteOwner;
+    new (WorldMember, &world->fireplace_sprite) SpriteOwner;
+    new (WorldMember, &world->beach_house_sprite) SpriteOwner;
+    new (WorldMember, &world->vase_sprite) SmartPtr<GameSceneGroupSprite>;
+
+    // The array constructors count down while advancing through the slots.
+    {
+        SpriteOwner * sprite = world->hill_seasonal_sprites;
+        i32 last = ARRAY_COUNT(world->hill_seasonal_sprites) - 1;
+        do {
+            new (WorldMember, sprite) SpriteOwner;
+            ++sprite;
+        } while (--last != -1);
+    }
+
+    SmartPtr<GameSceneWeatherEffect> * weather_slot;
+    {
+        SpriteOwner * seasonal = world->winter_and_fireplace_sprites;
+        i32 last = ARRAY_COUNT(world->winter_and_fireplace_sprites) - 1;
+        // Keep this address live until all entity slots have been refreshed.
+        weather_slot = &world->weather_effect;
+        do {
+            new (WorldMember, seasonal) SpriteOwner;
+            ++seasonal;
+        } while (--last != -1);
+    }
+    new (WorldMember, &world->weather_effect) SmartPtr<GameSceneWeatherEffect>;
+
+    {
+        FarmMoleState * mole = world->farm_moles;
+        i32 last = ARRAY_COUNT(world->farm_moles) - 1;
+        do {
+            new (WorldMember, mole) FarmMoleState;
+            ++mole;
+        } while (--last != -1);
+    }
+    new (WorldMember, &world->event_icon_sprites) GameSceneWorldEventIconSprites;
+    world->dog_ball_removal_pending = 0;
+
+    world->data.map->SetLocation(world->save->farmer.GetLocation(), world->time_of_day_period,
+        world->time_palette_blend, 30 - world->time_palette_blend);
+    if (world->data.map->map != MAP_FARM)
+        InitializeFarmTerrain(world->farm_tile_attributes, world->save->farm,
+            GetCalendarEffectiveSeason(world->save->clock.calendar) == SEASON_WINTER);
+    if (update_audio && (!world->save->event_state.HasRegisteredEvents()
+        || !world->scene->IsBackgroundMusicActive()))
+        UpdateWorldBackgroundAudio(*world);
+
+    world->data.entity_auxiliary_sprites = new EntityAuxiliarySprites(world);
+    world->data.sprite_effects = nullptr;
+    world->data.sprite_effects = new WorldSpriteEffects(world, world->data.map->map_data_id);
+    for (u32 index = 0; index < ARRAY_COUNT(world->data.entities); ++index)
+        world->GameSceneWorld::vfunc_38(index);
+
+    // Bring the saved slot back into a low register for SmartPtr assignment.
+    SmartPtr<GameSceneWeatherEffect> * effect_owner = weather_slot;
+    *effect_owner = nullptr;
+    if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
+        // Use the same low register for both halves of the summit range check.
+        register MaryMapId const map_id asm("r1") = static_cast<MaryMapId>(world->data.map->map);
+        u32 const & saved_weather = world->save->clock.weather_today;
+        u32 weather;
+        switch (map_id) {
+        case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+        case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+            weather = WEATHER_SUNNY;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+            weather = WEATHER_RAIN;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+            weather = WEATHER_SNOW;
+            break;
+        default:
+            weather = saved_weather;
+            break;
+        }
+        switch (weather) {
+        case WEATHER_RAIN:
+            SetWorldWeatherEffect(*world, GameSceneWeatherEffect::RAIN);
+            break;
+        case WEATHER_SNOW:
+            SetWorldWeatherEffect(*world, GameSceneWeatherEffect::SNOW);
+            break;
+        }
+    }
+
+    RefreshWorldFireplaceSprite(*world);
+    RefreshWorldVase(*world);
+    RefreshWorldBeachHouseSprite(*world);
+    RefreshWorldHillSeasonalSprites(*world);
+    RefreshWorldWinterAndFireplaceSprites(*world);
+
+    GameSceneScriptController const * controller = gCurrentGameSceneScriptController;
+    u32 index = 0;
+    IndexedResourceArchive * icon_archive = &world->data.object_icon_archive;
+    GameSceneEventIconRecord const * icons = controller->event_icon_records;
+    u32 icon_count;
+    do {
+        // Keep the active state across sprite construction for the initial upload flag.
+        register u32 state asm("sl") = icons->state;
+        if (state == 1 && icons->location.map == world->data.map->map) {
+            SmartPtr<GameSceneGroupSprite> * slot = &world->event_icon_sprites[index];
+            // Two scopes keep the group destination and icon owner in their original slots.
+            THUMB_REGISTER_SCOPE(2,
+                GameSceneGroupSprite * icon = new GameSceneGroupSprite(icon_archive,
+                    icons->icon_id, world, 2, 0x1B);
+                icon->upload_pending = state;
+                ReplaceChangeMapIcon(slot, icon);
+            );
+        }
+        ++icons;
+        ++index;
+        // Compare with the count directly, without folding it to the last index.
+        icon_count = ARRAY_COUNT(controller->event_icon_records);
+    } while (index < icon_count);
+
+    if (save->scripted_npc_control) {
+        world->GameSceneWorld::SuspendUpdates();
+        world->GameSceneWorld::ResumeUpdates();
+    }
+
+    map->~GameSceneWorldMapOwner();
+    return world;
+}
 
 GameSceneWorld::~GameSceneWorld()
 {
@@ -830,6 +526,7 @@ asm_unified(
     ".include \"asm/gba.inc\"\n"
     ".align 2, 0\n"
     "\n"
+    ".include \"asm/macro.inc\"\n"
     "    thumb_func_start Draw__14GameSceneWorldRC21GameObjectDrawContext\n"
     "Draw__14GameSceneWorldRC21GameObjectDrawContext: @ 0x080182C8\n"
     "    push {r4, r5, r6, r7, lr}\n"
@@ -3922,22 +3619,6 @@ void GameSceneWorld::RefreshMapTimeOfDayPalette()
 
 extern "C" void RepositionBlockedFarmHouseEntities(GameSceneWorld & world);
 
-typedef void (*DestroyChangeMapIconEntry)(GameSceneGroupSprite *, i32);
-
-// The legacy sprite ABI places its vtable pointer after the base fields.
-enum
-{
-    GroupSpriteVtableOffset = sizeof(GameSceneSpriteBase) - sizeof(void *),
-    DeletingDestructorOffset = 8,
-    DestroyAndReleaseSprite = 3,
-};
-static inline void DestroyChangeMapIcon(GameSceneGroupSprite * sprite)
-{
-    u8 * const vtable = *reinterpret_cast<u8 **>(reinterpret_cast<u8 *>(sprite) + GroupSpriteVtableOffset);
-    DestroyChangeMapIconEntry const destroy = *reinterpret_cast<DestroyChangeMapIconEntry *>(vtable + DeletingDestructorOffset);
-    destroy(sprite, DestroyAndReleaseSprite);
-}
-
 static inline void ClearChangeMapIcon(SmartPtr<GameSceneGroupSprite> * slot, GameSceneGroupSprite * replacement)
 {
     GameSceneGroupSprite * previous = slot->Get();
@@ -3945,18 +3626,6 @@ static inline void ClearChangeMapIcon(SmartPtr<GameSceneGroupSprite> * slot, Gam
         DestroyChangeMapIcon(previous);
     // SmartPtr stores only the owned pointer. Keep the legacy destructor dispatch above.
     *reinterpret_cast<GameSceneGroupSprite **>(slot) = replacement;
-}
-
-static inline void ReplaceChangeMapIcon(SmartPtr<GameSceneGroupSprite> * owner, GameSceneGroupSprite * replacement)
-{
-    SmartPtr<GameSceneGroupSprite> * slot = owner;
-    GameSceneGroupSprite * previous = slot->Get();
-    if (replacement != previous && previous)
-        DestroyChangeMapIcon(previous);
-    // SmartPtr stores only the owned pointer. Keep the legacy destructor dispatch above.
-    *reinterpret_cast<GameSceneGroupSprite **>(slot) = replacement;
-    // This dead assignment keeps the native Thumb register allocation.
-    owner = nullptr;
 }
 
 // Keep the original Thumb entry and its byte-sized audio flag.
