@@ -17,8 +17,9 @@ struct GameStateSaveImage;
 struct RecordsScreenTextRow {
     RecordsScreenTextRow() : y(-1), text(), buffer_index(0), rendered(false) {}
 
-    i16 y : 16;
-    FixedStr<31> text;
+    i16 y;
+    // Both the product name and the padded fish name occupy at most 28 bytes.
+    FixedStr<28> text;
     u32 buffer_index;
     bool rendered;
 };
