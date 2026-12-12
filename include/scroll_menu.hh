@@ -44,51 +44,36 @@ struct ScrollMenuRowAllocation
         : allocator(value), end(nullptr) {}
 };
 
-struct ScrollMenuSpriteRows
+template <class Row>
+struct ScrollMenuRows
 {
-    void PushBack(ScrollMenuSpriteRow const & value);
+    inline void PushBack(Row const & value);
 
 private:
-    static void * AllocateBytes(u32 bytes);
-    static ScrollMenuSpriteRow * Allocate(u32 count);
-    static ScrollMenuSpriteRow * CopyRows(ScrollMenuSpriteRow const * first,
-        ScrollMenuSpriteRow const * last, ScrollMenuSpriteRow * destination);
-    static ScrollMenuSpriteRow * FillRows(ScrollMenuSpriteRow * first,
-        u32 count, ScrollMenuSpriteRow const & value);
-    void Grow(ScrollMenuSpriteRow * old_end, u32 count, ScrollMenuSpriteRow const & value);
+    static inline void * AllocateBytes(u32 bytes);
+    static inline Row * Allocate(u32 count);
+    static inline Row * CopyRows(Row const * first, Row const * last, Row * destination);
+    static inline Row * FillRows(Row * first, u32 count, Row const & value);
+    inline void Grow(Row * old_end, u32 count, Row const & value);
 
 public:
-    ScrollMenuSpriteRows(ScrollMenuRowAllocator const & allocator = ScrollMenuRowAllocator())
+    ScrollMenuRows(ScrollMenuRowAllocator const & allocator = ScrollMenuRowAllocator())
         : first(nullptr), last(nullptr), allocation(allocator) {}
 
-    ~ScrollMenuSpriteRows()
+    ~ScrollMenuRows()
     {
         destroy_ptrs(first, last);
         if (first != nullptr)
             free(first);
     }
 
-    ScrollMenuSpriteRow * first;
-    ScrollMenuSpriteRow * last;
-    ScrollMenuRowAllocation<ScrollMenuSpriteRow> allocation;
+    Row * first;
+    Row * last;
+    ScrollMenuRowAllocation<Row> allocation;
 };
 
-struct ScrollMenuTransferRows
-{
-    ScrollMenuTransferRows(ScrollMenuRowAllocator const & allocator = ScrollMenuRowAllocator())
-        : first(nullptr), last(nullptr), allocation(allocator) {}
-
-    ~ScrollMenuTransferRows()
-    {
-        destroy_ptrs(first, last);
-        if (first != nullptr)
-            free(first);
-    }
-
-    ScrollMenuTransferRow * first;
-    ScrollMenuTransferRow * last;
-    ScrollMenuRowAllocation<ScrollMenuTransferRow> allocation;
-};
+typedef ScrollMenuRows<ScrollMenuSpriteRow> ScrollMenuSpriteRows;
+typedef ScrollMenuRows<ScrollMenuTransferRow> ScrollMenuTransferRows;
 
 #pragma interface "scroll_menu.hh"
 struct ScrollMenuPage

@@ -121,7 +121,7 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     virtual u32 Draw();
     u32 const * DrawAnimalName(u32 index, char const * text);
     void AddAnimalRow(u32 row, Livestock const & animal,
-        u8 const * tiles, u8 const * palette);
+        u8 const * tiles, u16 const * palette);
 #if defined(REGION_JP)
     enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2 };
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)

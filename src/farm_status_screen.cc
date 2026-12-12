@@ -6,27 +6,27 @@
 #include "game_state.hh"
 #include "scroll_state.hh"
 extern "C" u8 const gAdultCowIconTiles[];
-extern "C" u8 const gAdultCowIconPalette[];
+extern "C" u16 const gAdultCowIconPalette[];
 extern "C" u8 const gYoungCowIconTiles[];
-extern "C" u8 const gYoungCowIconPalette[];
+extern "C" u16 const gYoungCowIconPalette[];
 extern "C" u8 const gPregnantCowIconTiles[];
-extern "C" u8 const gPregnantCowIconPalette[];
+extern "C" u16 const gPregnantCowIconPalette[];
 extern "C" u8 const gCalfIconTiles[];
-extern "C" u8 const gCalfIconPalette[];
+extern "C" u16 const gCalfIconPalette[];
 extern "C" u8 const gMilkedCowIconTiles[];
-extern "C" u8 const gMilkedCowIconPalette[];
+extern "C" u16 const gMilkedCowIconPalette[];
 extern "C" u8 const gAdultChickenIconTiles[];
-extern "C" u8 const gAdultChickenIconPalette[];
+extern "C" u16 const gAdultChickenIconPalette[];
 extern "C" u8 const gChickIconTiles[];
-extern "C" u8 const gChickIconPalette[];
+extern "C" u16 const gChickIconPalette[];
 extern "C" u8 const gAdultSheepIconTiles[];
-extern "C" u8 const gAdultSheepIconPalette[];
+extern "C" u16 const gAdultSheepIconPalette[];
 extern "C" u8 const gShearedSheepIconTiles[];
-extern "C" u8 const gShearedSheepIconPalette[];
+extern "C" u16 const gShearedSheepIconPalette[];
 extern "C" u8 const gPregnantSheepIconTiles[];
-extern "C" u8 const gPregnantSheepIconPalette[];
+extern "C" u16 const gPregnantSheepIconPalette[];
 extern "C" u8 const gLambIconTiles[];
-extern "C" u8 const gLambIconPalette[];
+extern "C" u16 const gLambIconPalette[];
 
 asm_unified(
     ".text\n"
@@ -10831,9 +10831,9 @@ u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
 
 asm_unified(
     "    .align 2, 0\n"
-    "\t.global AddAnimalRow__20FarmStatusAnimalPageUiRC9LivestockPCUcT3\n"
+    "\t.global AddAnimalRow__20FarmStatusAnimalPageUiRC9LivestockPCUcPCUs\n"
     "\t.thumb_func\n"
-    "AddAnimalRow__20FarmStatusAnimalPageUiRC9LivestockPCUcT3:\n"
+    "AddAnimalRow__20FarmStatusAnimalPageUiRC9LivestockPCUcPCUs:\n"
     "\tpush {r4, r5, r6, r7, lr}\n"
     "\tmov r7, sl\n"
     "\tmov r6, sb\n"
@@ -11474,7 +11474,7 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
         Chicken const * chicken = save_image->farm.coop.GetChicken(slot);
         if (chicken) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (chicken->GetGrowthStage()) {
             case Chicken::STAGE_1:
                 tiles = gAdultChickenIconTiles;
@@ -11503,7 +11503,7 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
         Cow const * cow = save_image->farm.barn.GetCow(slot);
         if (cow) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (static_cast<u32>(cow->GetGrowthStage())) {
             case Cow::STAGE_2:
                 tiles = gAdultCowIconTiles;
@@ -11543,7 +11543,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
         Sheep const * sheep = save_image->farm.barn.GetSheep(slot);
         if (sheep) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (sheep->GetGrowthStage()) {
             case Sheep::STAGE_1:
                 tiles = gAdultSheepIconTiles;
@@ -23423,7 +23423,7 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
         Chicken const * chicken = save_image->farm.coop.GetChicken(slot);
         if (chicken) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (chicken->GetGrowthStage()) {
             case Chicken::STAGE_1:
                 tiles = gAdultChickenIconTiles;
@@ -23452,7 +23452,7 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
         Cow const * cow = save_image->farm.barn.GetCow(slot);
         if (cow) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (static_cast<u32>(cow->GetGrowthStage())) {
             case Cow::STAGE_2:
                 tiles = gAdultCowIconTiles;
@@ -23492,7 +23492,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
         Sheep const * sheep = save_image->farm.barn.GetSheep(slot);
         if (sheep) {
             u8 const * tiles;
-            u8 const * palette;
+            u16 const * palette;
             switch (sheep->GetGrowthStage()) {
             case Sheep::STAGE_1:
                 tiles = gAdultSheepIconTiles;
