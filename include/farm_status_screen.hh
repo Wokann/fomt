@@ -297,10 +297,10 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
         }
         return 1;
     }
-    NewGameTextTileBuffer<2> day_and_gold_unit;
+    NewGameTextTileBuffer<2> gold_unit;
     NewGameTextTileBuffer<2> plus_sign;
     NewGameTextTileBuffer<2> minus_sign;
-    u8 unk_744[0x7C8 - 0x744];
+    NewGameTextTileBuffer<2> day_unit;
 #if defined(REGION_JP)
     enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
 #else
