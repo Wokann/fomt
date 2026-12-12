@@ -27,18 +27,29 @@ struct Product;
 
 // Four transient farm moles share a 12-byte record. State tracks pending or
 // active sprites; phase tracks appearance, waiting, and retreat.
-struct FarmMoleState {
-    FarmMoleState() : state(0), sprite(nullptr) {}
+struct PACKED FarmMoleStatus {
+    FarmMoleStatus() : state(0) {}
 
-    u8 State() const { return state; }
-    u8 Phase() const { return phase; }
-    u8 remaining_frames;
     u8 state : 2;
     u8 phase : 2;
     u8 unk_01_04 : 4;
+};
+
+struct FarmMoleTile {
+    u16 x;
+    u16 y;
+};
+
+struct FarmMoleState {
+    FarmMoleState() : sprite(nullptr) {}
+
+    u8 State() const { return status.state; }
+    u8 Phase() const { return status.phase; }
+
+    u8 remaining_frames;
+    FarmMoleStatus status;
     u8 unk_02[2];
-    u16 tile_x;
-    u16 tile_y;
+    FarmMoleTile tile;
     SmartPtr<GameSceneIndexedSprite> sprite;
 };
 

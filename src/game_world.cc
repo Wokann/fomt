@@ -488,10 +488,10 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
         FarmMoleState & entry = farm_moles[index];
         if (entry.State() != 1)
             continue;
-        switch (entry.phase) {
+        switch (entry.status.phase) {
         case 0:
             if (entry.sprite->UpdateAnimation().flags.wrapped) {
-                entry.phase = 1;
+                entry.status.phase = 1;
                 GameSceneIndexedSprite * sprite = entry.sprite.Get();
                 sprite->SetAnimation(0x86B);
                 entry.remaining_frames = 120;
@@ -499,14 +499,14 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             break;
         case 1:
             if (--entry.remaining_frames == 0) {
-                entry.phase = 2;
+                entry.status.phase = 2;
                 GameSceneIndexedSprite * sprite = entry.sprite.Get();
                 sprite->SetAnimation(0x873);
             }
             break;
         case 2:
             if (entry.sprite->UpdateAnimation().flags.wrapped) {
-                entry.state = 0;
+                entry.status.state = 0;
                 entry.sprite = nullptr;
             }
             break;
@@ -5862,10 +5862,10 @@ u32 GameSceneWorld::DigFarmSoil(Location const & location)
         }
         if (result == 3) {
             for (u32 index = 0; index < ARRAY_COUNT(this->farm_moles); ++index) {
-                if (this->farm_moles[index].state == 0) {
-                    this->farm_moles[index].state = 2;
-                    this->farm_moles[index].tile_x = hit.tile_x;
-                    this->farm_moles[index].tile_y = hit.tile_y;
+                if (this->farm_moles[index].status.state == 0) {
+                    this->farm_moles[index].status.state = 2;
+                    this->farm_moles[index].tile.x = hit.tile_x;
+                    this->farm_moles[index].tile.y = hit.tile_y;
                     break;
                 }
             }
@@ -5884,8 +5884,8 @@ void GameSceneWorld::SpawnPendingFarmMoles()
     for (u32 index = 0; index < ARRAY_COUNT(farm_moles); ++index) {
         FarmMoleState & entry = farm_moles[index];
         if (entry.State() == 2) {
-            entry.state = 1;
-            entry.phase = 0;
+            entry.status.state = 1;
+            entry.status.phase = 0;
             entry.sprite = new GameSceneIndexedSprite(GetActorAnimationArchive(),
                 ANIMATION_ID_2159, this, 3, 26, false);
             created = true;
@@ -5955,10 +5955,10 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
         bool handled = false;
         for (u32 index = 0; index < ARRAY_COUNT(world.farm_moles); ++index) {
             FarmMoleState & entry = world.farm_moles[index];
-            if (entry.State() == 1 && tile_x == entry.tile_x && tile_y == entry.tile_y) {
+            if (entry.State() == 1 && tile_x == entry.tile.x && tile_y == entry.tile.y) {
                 if (entry.Phase() != 2) {
                     world.scene->PlaySong(0, 192);
-                    entry.phase = 2;
+                    entry.status.phase = 2;
                     entry.sprite->SetAnimation(ANIMATION_ID_2163);
                     func_0800EEF8(world.save->farmer);
                 }
