@@ -7046,256 +7046,128 @@ MaryItemArticleId GameSceneWorld::SwapRecordPlayerAlbum(MaryItemArticleId articl
     return static_cast<MaryItemArticleId>(album.GetArticle().GetId());
 }
 
-asm_unified(
-    ".text\n"
-    "    thumb_func_start GrazeNearestMatureGrass\n"
-    "GrazeNearestMatureGrass:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x20\n"
-    "    mov sl, r0\n"
-    "    adds r7, r1, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [sp, #4]\n"
-    "    mov r8, r0\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp, #8]\n"
-    "    mov ip, r1\n"
-    "    movs r4, #0\n"
-    "    ldr r0, .L0801DFC8 @ =0x00001038\n"
-    "    add r0, sl\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r2, .L0801DFCC @ =0x000009DC\n"
-    "    adds r2, r0, r2\n"
-    "    str r2, [sp, #0x18]\n"
-    ".L0801DEDE:\n"
-    "    movs r3, #0\n"
-    "    adds r6, r4, #1\n"
-    "    mov sb, r6\n"
-    "    movs r5, #0x8c\n"
-    "    lsls r5, r5, #1\n"
-    "    movs r0, #0xac\n"
-    "    muls r0, r4, r0\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    adds r2, r0, r1\n"
-    "    lsls r0, r4, #4\n"
-    "    adds r0, #0xb8\n"
-    "    str r0, [sp, #0x1c]\n"
-    ".L0801DEF6:\n"
-    "    ldr r1, [r2]\n"
-    "    lsls r0, r1, #0x18\n"
-    "    lsrs r0, r0, #0x1a\n"
-    "    cmp r0, #0x14\n"
-    "    bne .L0801DF3C\n"
-    "    lsls r0, r1, #0x14\n"
-    "    lsrs r0, r0, #0x1c\n"
-    "    cmp r0, #5\n"
-    "    bne .L0801DF3C\n"
-    "    movs r6, #0\n"
-    "    ldrsh r1, [r7, r6]\n"
-    "    subs r1, r5, r1\n"
-    "    movs r6, #2\n"
-    "    ldrsh r0, [r7, r6]\n"
-    "    ldr r6, [sp, #0x1c]\n"
-    "    subs r0, r6, r0\n"
-    "    adds r6, r1, #0\n"
-    "    muls r6, r1, r6\n"
-    "    adds r1, r6, #0\n"
-    "    adds r6, r0, #0\n"
-    "    muls r6, r0, r6\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r1, r0\n"
-    "    adds r0, r1, #0\n"
-    "    mov r6, ip\n"
-    "    cmp r6, #0\n"
-    "    beq .L0801DF32\n"
-    "    ldr r6, [sp, #4]\n"
-    "    cmp r1, r6\n"
-    "    bge .L0801DF3C\n"
-    ".L0801DF32:\n"
-    "    movs r1, #1\n"
-    "    mov ip, r1\n"
-    "    mov r8, r3\n"
-    "    str r4, [sp, #8]\n"
-    "    str r0, [sp, #4]\n"
-    ".L0801DF3C:\n"
-    "    adds r5, #0x10\n"
-    "    adds r2, #4\n"
-    "    adds r3, #1\n"
-    "    cmp r3, #0x2a\n"
-    "    bls .L0801DEF6\n"
-    "    movs r1, #0x2b\n"
-    "    mov r4, sb\n"
-    "    cmp r4, #0x18\n"
-    "    bls .L0801DEDE\n"
-    "    mov r2, ip\n"
-    "    cmp r2, #0\n"
-    "    bne .L0801DF56\n"
-    "    b .L0801E072\n"
-    ".L0801DF56:\n"
-    "    ldr r0, .L0801DFC8 @ =0x00001038\n"
-    "    add r0, sl\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r3, .L0801DFCC @ =0x000009DC\n"
-    "    adds r0, r0, r3\n"
-    "    ldr r6, [sp, #8]\n"
-    "    muls r1, r6, r1\n"
-    "    mov r7, r8\n"
-    "    adds r4, r7, r1\n"
-    "    lsls r1, r4, #2\n"
-    "    adds r0, r0, r1\n"
-    "    bl CutWithSickle__9FieldPlot\n"
-    "    mov r1, sl\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r1, [r0, #0x14]\n"
-    "    mov r0, sl\n"
-    "    bl _call_via_r1\n"
-    "    cmp r0, #2\n"
-    "    bne .L0801E06E\n"
-    "    lsls r0, r7, #1\n"
-    "    adds r0, #0x22\n"
-    "    str r0, [sp, #0xc]\n"
-    "    lsls r0, r6, #1\n"
-    "    mov r2, sl\n"
-    "    ldr r2, [r2, #4]\n"
-    "    str r2, [sp, #0x10]\n"
-    "    adds r0, #0x14\n"
-    "    mov sb, r0\n"
-    "    adds r5, r4, #0\n"
-    "    subs r5, #0x2b\n"
-    "    adds r4, r6, #0\n"
-    "    subs r4, #1\n"
-    "    movs r3, #2\n"
-    "    str r3, [sp, #0x14]\n"
-    ".L0801DF9E:\n"
-    "    ldr r0, .L0801DFC8 @ =0x00001038\n"
-    "    add r0, sl\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r6, .L0801DFCC @ =0x000009DC\n"
-    "    adds r1, r0, r6\n"
-    "    movs r0, #0\n"
-    "    mov r7, r8\n"
-    "    cmp r7, #0\n"
-    "    blt .L0801DFBE\n"
-    "    cmp r4, #0\n"
-    "    blt .L0801DFBE\n"
-    "    cmp r7, #0x2a\n"
-    "    bgt .L0801DFBE\n"
-    "    cmp r4, #0x18\n"
-    "    bgt .L0801DFBE\n"
-    "    movs r0, #1\n"
-    ".L0801DFBE:\n"
-    "    cmp r0, #0\n"
-    "    beq .L0801DFD0\n"
-    "    lsls r0, r5, #2\n"
-    "    adds r3, r1, r0\n"
-    "    b .L0801DFD2\n"
-    "    .align 2, 0\n"
-    ".L0801DFC8: .word 0x00001038\n"
-    ".L0801DFCC: .word 0x000009DC\n"
-    ".L0801DFD0:\n"
-    "    movs r3, #0\n"
-    ".L0801DFD2:\n"
-    "    adds r6, r3, #0\n"
-    "    cmp r6, #0\n"
-    "    beq .L0801E05C\n"
-    "    ldr r0, .L0801E014 @ =0x00001038\n"
-    "    add r0, sl\n"
-    "    ldr r0, [r0]\n"
-    "    ldr r1, .L0801E018 @ =0x000009DC\n"
-    "    adds r2, r0, r1\n"
-    "    adds r3, r4, #0\n"
-    "    lsls r0, r5, #2\n"
-    "    adds r0, r0, r2\n"
-    "    mov ip, r0\n"
-    "    adds r0, r4, #1\n"
-    "    movs r1, #0\n"
-    "    mov r7, r8\n"
-    "    cmp r7, #0\n"
-    "    blt .L0801E002\n"
-    "    cmp r0, #0\n"
-    "    blt .L0801E002\n"
-    "    cmp r7, #0x2a\n"
-    "    bgt .L0801E002\n"
-    "    cmp r0, #0x18\n"
-    "    bgt .L0801E002\n"
-    "    movs r1, #1\n"
-    ".L0801E002:\n"
-    "    cmp r1, #0\n"
-    "    beq .L0801E01C\n"
-    "    movs r1, #0x2b\n"
-    "    muls r0, r1, r0\n"
-    "    add r0, r8\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r1, r2, r0\n"
-    "    b .L0801E01E\n"
-    "    .align 2, 0\n"
-    ".L0801E014: .word 0x00001038\n"
-    ".L0801E018: .word 0x000009DC\n"
-    ".L0801E01C:\n"
-    "    movs r1, #0\n"
-    ".L0801E01E:\n"
-    "    subs r0, r3, #1\n"
-    "    movs r3, #0\n"
-    "    mov r7, r8\n"
-    "    cmp r7, #0\n"
-    "    blt .L0801E036\n"
-    "    cmp r0, #0\n"
-    "    blt .L0801E036\n"
-    "    cmp r7, #0x2a\n"
-    "    bgt .L0801E036\n"
-    "    cmp r0, #0x18\n"
-    "    bgt .L0801E036\n"
-    "    movs r3, #1\n"
-    ".L0801E036:\n"
-    "    cmp r3, #0\n"
-    "    beq .L0801E046\n"
-    "    movs r3, #0x2b\n"
-    "    muls r0, r3, r0\n"
-    "    add r0, r8\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r2, r2, r0\n"
-    "    b .L0801E048\n"
-    ".L0801E046:\n"
-    "    movs r2, #0\n"
-    ".L0801E048:\n"
-    "    mov r0, ip\n"
-    "    bl GetOverlayTiles__C9FieldPlotPC9FieldPlotT1\n"
-    "    str r0, [sp]\n"
-    "    ldr r0, [sp, #0x10]\n"
-    "    ldr r1, [sp, #0xc]\n"
-    "    mov r2, sb\n"
-    "    adds r3, r6, #0\n"
-    "    bl RefreshFieldPlotTiles\n"
-    ".L0801E05C:\n"
-    "    movs r6, #2\n"
-    "    add sb, r6\n"
-    "    adds r5, #0x2b\n"
-    "    adds r4, #1\n"
-    "    ldr r7, [sp, #0x14]\n"
-    "    subs r7, #1\n"
-    "    str r7, [sp, #0x14]\n"
-    "    cmp r7, #0\n"
-    "    bge .L0801DF9E\n"
-    ".L0801E06E:\n"
-    "    movs r0, #1\n"
-    "    b .L0801E074\n"
-    ".L0801E072:\n"
-    "    movs r0, #0\n"
-    ".L0801E074:\n"
-    "    add sp, #0x20\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "\n"
-);
+static inline FieldPlot const * GetGrazingPlot(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 row, i32 index)
+{
+    return field.Contains(column, row) ? &field.plots[index] : nullptr;
+}
+
+static inline FieldPlot const * GetGrazingNeighbor(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 other_row, i32 width)
+{
+    // Keep the neighbor row separate from the redraw cursor until the bounds check.
+    i32 row = other_row;
+    return field.Contains(column, row) ? &field.plots[row * width + column] : nullptr;
+}
+
+static inline FieldPlotRenderData const * GetGrazingOverlay(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 row, i32 index, i32 width)
+{
+    FieldPlot const & center = field.plots[index];
+    FieldPlot const * below = GetGrazingNeighbor(field, column, row + 1, width);
+    --row;
+    FieldPlot const * above = GetGrazingNeighbor(field, column, row, width);
+    return center.GetOverlayTiles(below, above);
+}
+
+bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
+{
+    enum {
+        GRASS_PLOT_CONTENTS = 20,
+        MATURE_GRASS_STAGE = 5,
+        FIRST_PLOT_X = 280,
+        FIRST_PLOT_Y = 184,
+        PLOT_SIZE = 16,
+    };
+
+    i32 best_distance = 0;
+    i32 best_column = 0;
+    i32 best_row = 0;
+
+    // Reserve the redraw locals before the scan to keep the original spill order.
+    u32 tile_x;
+    GameSceneWorldMap * map;
+    i32 remaining;
+
+    bool found = false;
+    u32 row = 0;
+    i32 width = Farm::FIELD_WIDTH;
+    FieldPlot const * plots = save->farm.field.plots;
+
+    do {
+        u32 column = 0;
+        u32 next_row = row + 1;
+        i32 x = FIRST_PLOT_X;
+        // Add the row stride first to preserve the Thumb operand order.
+        FieldPlot const * plot = reinterpret_cast<FieldPlot const *>(
+            row * sizeof(FieldPlot[Farm::FIELD_WIDTH]) + reinterpret_cast<uptr>(plots));
+        i32 y = row * PLOT_SIZE + FIRST_PLOT_Y;
+        do {
+            if (plot->GetContentsType() == GRASS_PLOT_CONTENTS
+                && plot->GetContentsStage() == MATURE_GRASS_STAGE) {
+                i32 dx = x - position.x;
+                i32 dy = y - position.y;
+                i32 distance = static_cast<i32>(static_cast<u32>(dx) * dx + static_cast<u32>(dy) * dy);
+                // The comparison and the saved distance use separate registers.
+                register i32 candidate asm("r0") = distance;
+                asm("" : "+l"(candidate));
+                if (!found || distance < best_distance) {
+                    found = true;
+                    best_column = column;
+                    // Preserve the scan row across the inner loop.
+                    THUMB_REGISTER_SCOPE(1, best_row = row);
+                    best_distance = candidate;
+                }
+            }
+            x += PLOT_SIZE;
+            ++plot;
+            ++column;
+        } while (column < Farm::FIELD_WIDTH);
+        row = next_row;
+    } while (row < Farm::FIELD_HEIGHT);
+
+    if (found) {
+        FieldPlot * field = save->farm.field.plots;
+        i32 selected = best_column + Farm::FIELD_WIDTH * best_row;
+        field[selected].CutWithSickle();
+
+        // Six empty statements preserve the live ranges across the virtual map query.
+        // Shorter sequences spill the scan coordinates and increase the stack frame.
+        asm volatile("");
+        asm volatile("");
+        asm volatile("");
+        asm volatile("");
+        asm volatile("");
+        asm volatile("");
+        if (vfunc_14() == MAP_FARM) {
+            tile_x = best_column * 2 + 34;
+            u32 first_tile_y = best_row * 2 + 20;
+            map = data.map.value;
+            u32 tile_y = first_tile_y;
+
+            // Redraw the row above the cut grass, the plot itself and the row below.
+            i32 index = selected - Farm::FIELD_WIDTH;
+            i32 redraw_row = best_row - 1;
+            remaining = 2;
+            do {
+                FieldPlot const * plot = GetGrazingPlot(save->farm.field, best_column,
+                    redraw_row, index);
+                if (plot != nullptr) {
+                    RefreshFieldPlotTiles(map, tile_x, tile_y, plot,
+                        GetGrazingOverlay(save->farm.field, best_column, redraw_row, index, width));
+                }
+                tile_y += 2;
+                index += Farm::FIELD_WIDTH;
+                // Keep the row advance independent of the neighbor calculation.
+                i32 step;
+                THUMB_REGISTER_SCOPE(1, step = 1);
+                redraw_row += step;
+            } while (--remaining >= 0);
+        }
+        return true;
+    }
+    return false;
+}
 
 extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world);
 
