@@ -8,14 +8,6 @@
 #include "random.hh"
 #include "unknown_inlines.hh"
 
-enum MineLayoutKind {
-    MINE_LAYOUT_TOP_FLOOR = 0,
-    MINE_LAYOUT_LARGE = 1,
-    MINE_LAYOUT_MEDIUM = 2,
-    MINE_LAYOUT_SMALL = 3,
-    MINE_LAYOUT_LAKE_B9 = 4,
-};
-
 enum {
     MINE_DEFAULT_WIDTH = 13,
     MINE_DEFAULT_HEIGHT = 6,
@@ -30,12 +22,7 @@ enum {
     MINE_ROCK_PLACEMENT_ATTEMPTS = 9,
 };
 
-enum {
-    MINE_FIRST_TILE_COLUMN = 2,
-    MINE_FIRST_TILE_ROW = 7,
-    MINE_TILES_PER_CELL_SHIFT = 1,
-    MINE_INVALID_CELL_COORDINATE = 0xFF,
-};
+enum { MINE_INVALID_CELL_COORDINATE = 0xFF };
 
 enum {
     MINE_SOIL_RANDOM_SHIFT = 4,

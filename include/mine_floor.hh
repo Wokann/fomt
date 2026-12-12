@@ -8,6 +8,20 @@ struct GameStateSaveImage;
 
 enum { MINE_EXCLUDED_POSITION_COUNT = 12 };
 
+enum MineLayoutKind {
+    MINE_LAYOUT_TOP_FLOOR = 0,
+    MINE_LAYOUT_LARGE = 1,
+    MINE_LAYOUT_MEDIUM = 2,
+    MINE_LAYOUT_SMALL = 3,
+    MINE_LAYOUT_LAKE_B9 = 4,
+};
+
+enum {
+    MINE_FIRST_TILE_COLUMN = 2,
+    MINE_FIRST_TILE_ROW = 7,
+    MINE_TILES_PER_CELL_SHIFT = 1,
+};
+
 enum MineFloorCellType {
     MINE_CELL_SOIL = 0,
     MINE_CELL_DUG_SOIL = 1,
