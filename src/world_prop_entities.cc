@@ -35,11 +35,6 @@ CoopEggEntity::CoopEggEntity(GameObjectBase * world, Location const & location)
 {
 }
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-);
-
 Box CoopEggEntity::GetBox() const
 {
     return Box(0, 1, 0, 1, x_q16 >> 16, y_q16 >> 16);
@@ -605,461 +600,159 @@ void EntityEventEffectController::Update()
         sparkles = nullptr;
 }
 
-asm_unified(
-    "    thumb_func_start Draw__27EntityEventEffectControllerRC17EntityDrawContext\n"
-    "Draw__27EntityEventEffectControllerRC17EntityDrawContext:\n"
-    "    push\t{r4, r5, r6, r7, lr}\n"
-    "    mov\tr7, sl\n"
-    "    mov\tr6, r9\n"
-    "    mov\tr5, r8\n"
-    "    push\t{r5, r6, r7}\n"
-    "    sub\tsp, #140\t@ 0x8c\n"
-    "    str\tr0, [sp, #92]\t@ 0x5c\n"
-    "    movs\tr2, #12\n"
-    "    ldrsh\tr0, [r1, r2]\n"
-    "    str\tr0, [sp, #96]\t@ 0x60\n"
-    "    movs\tr2, #14\n"
-    "    ldrsh\tr0, [r1, r2]\n"
-    "    str\tr0, [sp, #100]\t@ 0x64\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    ldr\tr1, [r1, #8]\n"
-    "    str\tr0, [sp, #52]\t@ 0x34\n"
-    "    str\tr1, [sp, #56]\t@ 0x38\n"
-    "    ldr\tr1, [sp, #92]\t@ 0x5c\n"
-    "    ldr\tr0, [r1, #20]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038A9C\n"
-    "    b .Lus_08038BA2\n"
-    ".Lus_08038A9C:\n"
-    "    str\tr0, [sp, #104]\t@ 0x68\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr1, [sp, #56]\t@ 0x38\n"
-    "    str\tr0, [sp, #108]\t@ 0x6c\n"
-    "    str\tr1, [sp, #112]\t@ 0x70\n"
-    "    movs\tr1, #0\n"
-    "    str\tr1, [sp, #116]\t@ 0x74\n"
-    "    ldr\tr2, [sp, #104]\t@ 0x68\n"
-    "    ldr\tr0, [r2, #0]\n"
-    "    cmp\tr1, r0\n"
-    "    bcs .Lus_08038BA2\n"
-    "    adds\tr5, r2, #0\n"
-    "    adds\tr5, #64\t@ 0x40\n"
-    "    adds\tr2, #20\n"
-    "    str\tr2, [sp, #136]\t@ 0x88\n"
-    "    ldr\tr6, [sp, #104]\t@ 0x68\n"
-    "    adds\tr6, #4\n"
-    ".Lus_08038ABE:\n"
-    "    ldr\tr0, [sp, #108]\t@ 0x6c\n"
-    "    ldr\tr1, [sp, #112]\t@ 0x70\n"
-    "    str\tr0, [sp, #60]\t@ 0x3c\n"
-    "    str\tr1, [sp, #64]\t@ 0x40\n"
-    "    ldrb\tr0, [r5, #17]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038B86\n"
-    "    movs\tr1, #6\n"
-    "    ldrsh\tr0, [r5, r1]\n"
-    "    ldr\tr2, [sp, #96]\t@ 0x60\n"
-    "    subs\tr2, r0, r2\n"
-    "    mov\tr9, r2\n"
-    "    movs\tr1, #8\n"
-    "    ldrsh\tr0, [r5, r1]\n"
-    "    ldr\tr2, [sp, #100]\t@ 0x64\n"
-    "    subs\tr4, r0, r2\n"
-    "    ldr r0, .Lus_08038B30\n"
-    "    mov\tsl, r0\n"
-    "    add\tr1, sp, #60\t@ 0x3c\n"
-    "    mov\tr8, r1\n"
-    "    ldr\tr1, [r6, #40]\t@ 0x28\n"
-    "    ldr\tr3, [r1, #0]\n"
-    "    ldrh\tr2, [r6, #52]\t@ 0x34\n"
-    "    lsls\tr2, r2, #2\n"
-    "    ldr\tr0, [r6, #44]\t@ 0x2c\n"
-    "    adds\tr0, r0, r2\n"
-    "    ldrh\tr2, [r0, #0]\n"
-    "    add\tr0, sp, #20\n"
-    "    ldr\tr3, [r3, #16]\n"
-    "    bl _call_via_r3\n"
-    "    add\tr7, sp, #20\n"
-    "    mov\tr2, r8\n"
-    "    ldr\tr3, [r2, #4]\n"
-    "    ldr\tr2, [r6, #0]\n"
-    "    ldr\tr1, [r6, #8]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038B38\n"
-    "    ldrh\tr0, [r6, #12]\n"
-    "    mov\tr1, sl\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r7, #0\n"
-    "    str\tr1, [sp, #4]\n"
-    "    str\tr2, [sp, #8]\n"
-    "    str\tr0, [sp, #12]\n"
-    "    ldr\tr2, [sp, #136]\t@ 0x88\n"
-    "    str\tr2, [sp, #16]\n"
-    "    adds\tr0, r3, #0\n"
-    "    mov\tr1, r9\n"
-    "    adds\tr2, r4, #0\n"
-    "    movs\tr3, #255\t@ 0xff\n"
-    "    ldr r4, .Lus_08038B34\n"
-    "    bl _call_via_r4\n"
-    "    b .Lus_08038B3A\n"
-    ".Lus_08038B30: .word 0x00007FFF\n"
-    ".Lus_08038B34: .word SubmitWorldSpriteRecords\n"
-    ".Lus_08038B38:\n"
-    "    movs\tr0, #0\n"
-    ".Lus_08038B3A:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038B82\n"
-    "    ldrb\tr0, [r5, #0]\n"
-    "    adds\tr4, r5, #0\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038B82\n"
-    "    mov\tr0, r8\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    adds\tr2, r7, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    ldrb\tr0, [r5, #1]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038B68\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    b .Lus_08038B7E\n"
-    ".Lus_08038B68:\n"
-    "    ldrb\tr0, [r5, #2]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038B7E\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r5, #2]\n"
-    ".Lus_08038B7E:\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lus_08038B82:\n"
-    "    movs\tr0, #0\n"
-    "    b .Lus_08038B88\n"
-    ".Lus_08038B86:\n"
-    "    movs\tr0, #1\n"
-    ".Lus_08038B88:\n"
-    "    strb\tr0, [r5, #17]\n"
-    "    adds\tr5, #80\t@ 0x50\n"
-    "    ldr\tr1, [sp, #136]\t@ 0x88\n"
-    "    adds\tr1, #80\t@ 0x50\n"
-    "    str\tr1, [sp, #136]\t@ 0x88\n"
-    "    adds\tr6, #80\t@ 0x50\n"
-    "    ldr\tr2, [sp, #116]\t@ 0x74\n"
-    "    adds\tr2, #1\n"
-    "    str\tr2, [sp, #116]\t@ 0x74\n"
-    "    ldr\tr1, [sp, #104]\t@ 0x68\n"
-    "    ldr\tr0, [r1, #0]\n"
-    "    cmp\tr2, r0\n"
-    "    bcc .Lus_08038ABE\n"
-    ".Lus_08038BA2:\n"
-    "    ldr\tr2, [sp, #92]\t@ 0x5c\n"
-    "    ldr\tr0, [r2, #8]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038C30\n"
-    "    adds\tr5, r0, #0\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr1, [sp, #56]\t@ 0x38\n"
-    "    str\tr0, [sp, #68]\t@ 0x44\n"
-    "    str\tr1, [sp, #72]\t@ 0x48\n"
-    "    movs\tr0, #150\t@ 0x96\n"
-    "    lsls\tr0, r0, #1\n"
-    "    ldr\tr1, [sp, #96]\t@ 0x60\n"
-    "    subs\tr1, r0, r1\n"
-    "    mov\tr9, r1\n"
-    "    movs\tr0, #100\t@ 0x64\n"
-    "    ldr\tr2, [sp, #100]\t@ 0x64\n"
-    "    subs\tr2, r0, r2\n"
-    "    mov\tr8, r2\n"
-    "    add\tr7, sp, #68\t@ 0x44\n"
-    "    adds\tr6, r5, #0\n"
-    "    adds\tr6, #40\t@ 0x28\n"
-    "    ldr\tr4, [r7, #4]\n"
-    "    adds\tr0, r5, #0\n"
-    "    ldmia\tr0!, {r3}\n"
-    "    ldr\tr1, [r0, #4]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038C04\n"
-    "    ldrh\tr1, [r5, #12]\n"
-    "    adds\tr2, r5, #0\n"
-    "    adds\tr2, #16\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    lsls\tr0, r0, #8\n"
-    "    str\tr0, [sp, #0]\n"
-    "    str\tr6, [sp, #4]\n"
-    "    str\tr3, [sp, #8]\n"
-    "    str\tr1, [sp, #12]\n"
-    "    str\tr2, [sp, #16]\n"
-    "    adds\tr0, r4, #0\n"
-    "    mov\tr1, r9\n"
-    "    mov\tr2, r8\n"
-    "    movs\tr3, #255\t@ 0xff\n"
-    "    ldr r4, .Lus_08038C00\n"
-    "    bl _call_via_r4\n"
-    "    b .Lus_08038C06\n"
-    ".Lus_08038C00: .word SubmitWorldSpriteRecords\n"
-    ".Lus_08038C04:\n"
-    "    movs\tr0, #0\n"
-    ".Lus_08038C06:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038C30\n"
-    "    adds\tr4, r5, #0\n"
-    "    adds\tr4, #72\t@ 0x48\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038C30\n"
-    "    ldr\tr1, [r7, #0]\n"
-    "    adds\tr2, r6, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r5, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lus_08038C30:\n"
-    "    ldr\tr1, [sp, #92]\t@ 0x5c\n"
-    "    ldr\tr0, [r1, #12]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038CC8\n"
-    "    adds\tr5, r0, #0\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr1, [sp, #56]\t@ 0x38\n"
-    "    str\tr0, [sp, #76]\t@ 0x4c\n"
-    "    str\tr1, [sp, #80]\t@ 0x50\n"
-    "    adds\tr0, r5, #0\n"
-    "    adds\tr0, #81\t@ 0x51\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    lsls\tr0, r0, #3\n"
-    "    ldr\tr1, [sp, #96]\t@ 0x60\n"
-    "    subs\tr1, #240\t@ 0xf0\n"
-    "    subs\tr0, r0, r1\n"
-    "    mov\tr9, r0\n"
-    "    ldr\tr0, [r5, #76]\t@ 0x4c\n"
-    "    asrs\tr0, r0, #16\n"
-    "    ldr\tr2, [sp, #100]\t@ 0x64\n"
-    "    subs\tr2, r0, r2\n"
-    "    mov\tr8, r2\n"
-    "    add\tr7, sp, #76\t@ 0x4c\n"
-    "    adds\tr6, r5, #0\n"
-    "    adds\tr6, #40\t@ 0x28\n"
-    "    ldr\tr4, [r7, #4]\n"
-    "    adds\tr0, r5, #0\n"
-    "    ldmia\tr0!, {r3}\n"
-    "    ldr\tr1, [r0, #4]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038C9C\n"
-    "    ldrh\tr1, [r5, #12]\n"
-    "    adds\tr2, r5, #0\n"
-    "    adds\tr2, #16\n"
-    "    movs\tr0, #128\t@ 0x80\n"
-    "    lsls\tr0, r0, #8\n"
-    "    str\tr0, [sp, #0]\n"
-    "    str\tr6, [sp, #4]\n"
-    "    str\tr3, [sp, #8]\n"
-    "    str\tr1, [sp, #12]\n"
-    "    str\tr2, [sp, #16]\n"
-    "    adds\tr0, r4, #0\n"
-    "    mov\tr1, r9\n"
-    "    mov\tr2, r8\n"
-    "    movs\tr3, #255\t@ 0xff\n"
-    "    ldr r4, .Lus_08038C98\n"
-    "    bl _call_via_r4\n"
-    "    b .Lus_08038C9E\n"
-    "    .align 2, 0\n"
-    ".Lus_08038C98: .word SubmitWorldSpriteRecords\n"
-    ".Lus_08038C9C:\n"
-    "    movs\tr0, #0\n"
-    ".Lus_08038C9E:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038CC8\n"
-    "    adds\tr4, r5, #0\n"
-    "    adds\tr4, #72\t@ 0x48\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038CC8\n"
-    "    ldr\tr1, [r7, #0]\n"
-    "    adds\tr2, r6, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r5, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    adds\tr1, r6, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r5, #0\n"
-    "    movs\tr2, #0\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #0\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lus_08038CC8:\n"
-    "    ldr\tr1, [sp, #92]\t@ 0x5c\n"
-    "    ldr\tr0, [r1, #16]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038CD2\n"
-    "    b .Lus_08038DE0\n"
-    ".Lus_08038CD2:\n"
-    "    str\tr0, [sp, #120]\t@ 0x78\n"
-    "    ldr\tr0, [sp, #52]\t@ 0x34\n"
-    "    ldr\tr1, [sp, #56]\t@ 0x38\n"
-    "    str\tr0, [sp, #84]\t@ 0x54\n"
-    "    str\tr1, [sp, #88]\t@ 0x58\n"
-    "    movs\tr2, #0\n"
-    "    str\tr2, [sp, #124]\t@ 0x7c\n"
-    "    ldr\tr0, [sp, #120]\t@ 0x78\n"
-    "    adds\tr0, #20\n"
-    "    str\tr0, [sp, #128]\t@ 0x80\n"
-    "    ldr r1, .Lus_08038D68\n"
-    "    str\tr1, [sp, #132]\t@ 0x84\n"
-    "    ldr\tr5, [sp, #120]\t@ 0x78\n"
-    "    adds\tr5, #4\n"
-    ".Lus_08038CEE:\n"
-    "    ldr\tr2, [sp, #120]\t@ 0x78\n"
-    "    movs\tr1, #162\t@ 0xa2\n"
-    "    lsls\tr1, r1, #1\n"
-    "    adds\tr0, r2, r1\n"
-    "    ldr\tr2, [sp, #124]\t@ 0x7c\n"
-    "    adds\tr0, r0, r2\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038DC8\n"
-    "    ldr\tr1, [sp, #132]\t@ 0x84\n"
-    "    ldrh\tr0, [r1, #0]\n"
-    "    ldr\tr2, [sp, #96]\t@ 0x60\n"
-    "    subs\tr2, r0, r2\n"
-    "    mov\tr9, r2\n"
-    "    ldrh\tr0, [r1, #2]\n"
-    "    ldr\tr1, [sp, #100]\t@ 0x64\n"
-    "    subs\tr4, r0, r1\n"
-    "    adds\tr6, r5, #0\n"
-    "    movs\tr2, #128\t@ 0x80\n"
-    "    lsls\tr2, r2, #8\n"
-    "    mov\tsl, r2\n"
-    "    add\tr0, sp, #84\t@ 0x54\n"
-    "    mov\tr8, r0\n"
-    "    ldr\tr1, [r5, #40]\t@ 0x28\n"
-    "    ldr\tr3, [r1, #0]\n"
-    "    ldrh\tr2, [r5, #52]\t@ 0x34\n"
-    "    lsls\tr2, r2, #2\n"
-    "    ldr\tr0, [r5, #44]\t@ 0x2c\n"
-    "    adds\tr0, r0, r2\n"
-    "    ldrh\tr2, [r0, #0]\n"
-    "    add\tr0, sp, #20\n"
-    "    ldr\tr3, [r3, #16]\n"
-    "    bl _call_via_r3\n"
-    "    add\tr7, sp, #20\n"
-    "    mov\tr1, r8\n"
-    "    ldr\tr3, [r1, #4]\n"
-    "    ldr\tr2, [r5, #0]\n"
-    "    ldr\tr1, [r5, #8]\n"
-    "    negs\tr0, r1\n"
-    "    orrs\tr0, r1\n"
-    "    cmp\tr0, #0\n"
-    "    bge .Lus_08038D70\n"
-    "    ldrh\tr0, [r5, #12]\n"
-    "    mov\tr1, sl\n"
-    "    str\tr1, [sp, #0]\n"
-    "    adds\tr1, r7, #0\n"
-    "    str\tr1, [sp, #4]\n"
-    "    str\tr2, [sp, #8]\n"
-    "    str\tr0, [sp, #12]\n"
-    "    ldr\tr2, [sp, #128]\t@ 0x80\n"
-    "    str\tr2, [sp, #16]\n"
-    "    adds\tr0, r3, #0\n"
-    "    mov\tr1, r9\n"
-    "    adds\tr2, r4, #0\n"
-    "    movs\tr3, #255\t@ 0xff\n"
-    "    ldr r4, .Lus_08038D6C\n"
-    "    bl _call_via_r4\n"
-    "    b .Lus_08038D72\n"
-    "    .align 2, 0\n"
-    ".Lus_08038D68: .word gEntityEventSparklePositions\n"
-    ".Lus_08038D6C: .word SubmitWorldSpriteRecords\n"
-    ".Lus_08038D70:\n"
-    "    movs\tr0, #0\n"
-    ".Lus_08038D72:\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038DC8\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #60\t@ 0x3c\n"
-    "    ldrb\tr1, [r0, #0]\n"
-    "    mov\tr9, r0\n"
-    "    cmp\tr1, #0\n"
-    "    beq .Lus_08038DC8\n"
-    "    mov\tr0, r8\n"
-    "    ldr\tr1, [r0, #0]\n"
-    "    adds\tr2, r7, #0\n"
-    "    adds\tr2, #8\n"
-    "    adds\tr0, r6, #0\n"
-    "    bl QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange\n"
-    "    adds\tr0, r6, #0\n"
-    "    adds\tr0, #61\t@ 0x3d\n"
-    "    ldrb\tr0, [r0, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    beq .Lus_08038DA8\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    b .Lus_08038DC2\n"
-    ".Lus_08038DA8:\n"
-    "    adds\tr4, r6, #0\n"
-    "    adds\tr4, #62\t@ 0x3e\n"
-    "    ldrb\tr0, [r4, #0]\n"
-    "    cmp\tr0, #0\n"
-    "    bne .Lus_08038DC2\n"
-    "    adds\tr1, r7, #0\n"
-    "    adds\tr1, #16\n"
-    "    adds\tr0, r6, #0\n"
-    "    movs\tr2, #1\n"
-    "    bl UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc\n"
-    "    movs\tr0, #1\n"
-    "    strb\tr0, [r4, #0]\n"
-    ".Lus_08038DC2:\n"
-    "    movs\tr0, #0\n"
-    "    mov\tr1, r9\n"
-    "    strb\tr0, [r1, #0]\n"
-    ".Lus_08038DC8:\n"
-    "    ldr\tr2, [sp, #128]\t@ 0x80\n"
-    "    adds\tr2, #64\t@ 0x40\n"
-    "    str\tr2, [sp, #128]\t@ 0x80\n"
-    "    ldr\tr0, [sp, #132]\t@ 0x84\n"
-    "    adds\tr0, #4\n"
-    "    str\tr0, [sp, #132]\t@ 0x84\n"
-    "    adds\tr5, #64\t@ 0x40\n"
-    "    ldr\tr1, [sp, #124]\t@ 0x7c\n"
-    "    adds\tr1, #1\n"
-    "    str\tr1, [sp, #124]\t@ 0x7c\n"
-    "    cmp\tr1, #4\n"
-    "    bls .Lus_08038CEE\n"
-    ".Lus_08038DE0:\n"
-    "    add\tsp, #140\t@ 0x8c\n"
-    "    pop\t{r3, r4, r5}\n"
-    "    mov\tr8, r3\n"
-    "    mov\tr9, r4\n"
-    "    mov\tsl, r5\n"
-    "    pop\t{r4, r5, r6, r7}\n"
-    "    pop\t{r0}\n"
-    "    bx\tr0\n"
-);
+static inline u32 SubmitEffectGroup(GameSceneSpriteBase * sprite, GameSceneSpriteDrawContext * context,
+    i32 x, i32 y, u32 sort_key, IndexedResourceGroupResult const * group)
+{
+    WorldSpriteDrawBuffer * buffer;
+    GameObjectBase * world;
+    ObjTileCollectionEntry * tiles;
 
+    // Keep the draw buffer live while the Thumb load advances from world to tiles.
+    THUMB_REGISTER_SCOPE(5, buffer = context->buffer);
+    THUMB_REGISTER_SCOPE(4, {
+        world = sprite->world;
+        tiles = &sprite->tiles;
+    });
+    if (tiles->HasHandle()) {
+        u32 tile = sprite->tile_index;
+        GameScenePaletteIndices const & palettes = sprite->palettes;
+        return SubmitWorldSpriteRecords(buffer, x, y, 0xFF, sort_key, group->sprites,
+            world, tile, palettes);
+    }
+    return 0;
+}
+
+static inline u32 SubmitIndexedEffect(GameSceneSpriteBase * sprite, GameSceneSpriteDrawContext * context,
+    i32 x, i32 y, u32 sort_key, IndexedResourceGroupResult const * group)
+{
+    WorldSpriteDrawBuffer * buffer = context->buffer;
+    GameObjectBase * world = sprite->world;
+    u32 handle = sprite->tiles.handle;
+
+    // The sign bit of handle | -handle implements the Thumb nonzero test.
+    if (static_cast<i32>(-handle | handle) < 0) {
+        u32 tile = sprite->tile_index;
+        GameScenePaletteIndices const & palettes = sprite->palettes;
+        return SubmitWorldSpriteRecords(buffer, x, y, 0xFF, sort_key, group->sprites,
+            world, tile, palettes);
+    }
+    return 0;
+}
+
+static inline void UploadIndexedEffect(GameSceneIndexedSprite & sprite,
+    GameSceneSpriteDrawContext * context, IndexedResourceGroupResult const * group)
+{
+    if (sprite.tiles_pending_upload) {
+        sprite.QueueTileUpload(*context->queue, group->tiles);
+        if (sprite.upload_palettes_each_group)
+            sprite.UploadPalettes(group->palettes, 1);
+        else if (!sprite.palette_uploaded) {
+            sprite.UploadPalettes(group->palettes, 1);
+            sprite.palette_uploaded = 1;
+        }
+        sprite.tiles_pending_upload = 0;
+    }
+}
+
+static inline void DrawEventSparkle(GameSceneIndexedSprite * sprite, i32 x, i32 y,
+    u32 sort_key, GameSceneSpriteDrawContext * context)
+{
+    IndexedResourceGroupResult const & group = sprite->handle.GetGroupData();
+    u32 drawn = SubmitIndexedEffect(sprite, context, x, y, sort_key, &group);
+    if (drawn)
+        UploadIndexedEffect(*sprite, context, &group);
+
+    // Keep the sprite receiver separate from the cursor advanced by the loop.
+    asm("" : "+l"(sprite));
+}
+
+static inline void DrawScrollingEffect(EventScrollingSprite * record, GameSceneSpriteDrawContext context,
+    i32 camera_x, i32 camera_y)
+{
+    EventScrollingSprite & item = *record;
+    if (item.draw_on_next_call) {
+        i32 x = (item.x_q16 >> 16) - camera_x;
+        i32 y = item.y - camera_y;
+        u32 sort_key = 0x7FFF;
+        GameSceneSpriteDrawContext * draw = &context;
+        IndexedResourceGroupResult const & group = item.sprite.handle.GetGroupData();
+        u32 drawn = SubmitIndexedEffect(&item.sprite, draw, x, y, sort_key, &group);
+        if (drawn)
+            UploadIndexedEffect(item.sprite, draw, &group);
+        item.draw_on_next_call = false;
+    } else {
+        item.draw_on_next_call = true;
+    }
+}
+
+static inline void DrawEventGroup(GameSceneGroupSprite * sprite, GameSceneSpriteDrawContext * context,
+    i32 x, i32 y, u8 tint)
+{
+    IndexedResourceGroupResult * group = &sprite->group;
+    if (SubmitEffectGroup(sprite, context, x, y, 0x8000, group) && sprite->upload_pending) {
+        // Keep the same group register through both uploads.
+        THUMB_REGISTER_SCOPE(4, asm("" : : "l"(group)));
+        sprite->QueueTileUpload(*context->queue, group->tiles);
+
+        // Prepare the palette range and receiver before loading the tint.
+        register IndexedResourcePaletteRange * palettes asm("r1") = &group->palettes;
+        register GameSceneSpriteBase * target asm("r0") = sprite;
+        target->UploadPalettes(*palettes, tint);
+        sprite->upload_pending = 0;
+    }
+}
+
+void EntityEventEffectController::Draw(EntityDrawContext const & input)
+{
+    i32 camera_x = input.camera_x;
+    i32 camera_y = input.camera_y;
+    GameSceneSpriteDrawContext context(input.queue, input.buffer);
+
+    if (scrolling_sprites.Get() != nullptr) {
+        EventScrollingSprites * scrolling = scrolling_sprites.Get();
+        GameSceneSpriteDrawContext scroll_context = context;
+
+        // Materialize this copy before agbcp allocates the loop counter.
+        (void)&scroll_context;
+        // Index the backing words so the record and palette advance independently.
+        for (u32 index = 0; index < scrolling->count; ++index) {
+            EventScrollingSprite * item = reinterpret_cast<EventScrollingSprite *>(
+                &scrolling->storage[index * (sizeof(EventScrollingSprite) / sizeof(u32))]);
+            DrawScrollingEffect(item, scroll_context, camera_x, camera_y);
+        }
+    }
+
+    if (moon.Get() != nullptr) {
+        MoonViewingEffectState * effect = moon.Get();
+        GameSceneSpriteDrawContext moon_context = context;
+        DrawEventGroup(&effect->sprite, &moon_context, 300 - camera_x, 100 - camera_y, 1);
+    }
+
+    if (sunrise.Get() != nullptr) {
+        NewYearSunriseEffectState * effect = sunrise.Get();
+        GameSceneSpriteDrawContext sunrise_context = context;
+        i32 tile_x = effect->x_tile_offset * 8;
+        i32 left = camera_x - 240;
+        DrawEventGroup(&effect->sprite, &sunrise_context,
+            tile_x - left, (effect->y_q16 >> 16) - camera_y, 0);
+    }
+
+    if (sparkles.Get() != nullptr) {
+        EntityStarSparkles * stars = sparkles.Get();
+        GameSceneSpriteDrawContext star_context = context;
+        EntityEventSparklePosition const * positions = gEntityEventSparklePositions;
+        // Keep the palette cursor separate from the sparkle record cursor.
+        for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
+            if (!stars->complete[index]) {
+                DrawEventSparkle(reinterpret_cast<GameSceneIndexedSprite *>(
+                        &stars->storage[index * (sizeof(GameSceneIndexedSprite) / sizeof(u32))]),
+                    positions[index].x - camera_x,
+                    positions[index].y - camera_y,
+                    0x8000, &star_context);
+            }
+        }
+    }
+}
 
 extern "C" void CreateControllerNewYearSunriseEffect(EntityEventEffectController & controller)
 {
