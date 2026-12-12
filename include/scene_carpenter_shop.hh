@@ -53,8 +53,7 @@ struct CarpenterShopSceneCore : ShopScreenCore {
     FixedStr<99> quantity_description;
     i32 phase;
     bool has_purchased;
-    u32 remodel_count;
-    u32 remodel_catalog_indices[3];
+    ShopScreenList<u32, 3> remodel_catalog;
     CarpenterShopLabelTiles label_tiles[20];
     FixedStr<127> remodel_description;
     bool lumber_bin_was_full;

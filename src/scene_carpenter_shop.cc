@@ -1,3 +1,10 @@
+#include "decimal_text.hh"
+#include "font_decimal.hh"
+#include "game_state.hh"
+#include "hardware_blend_owner.hh"
+#include "hardware_dma_queue.hh"
+#include "world_runtime.hh"
+#include "thumb_register_scope.h"
 #include "shop_ui.hh"
 #include "money_account.hh"
 #include "rucksack.hh"
@@ -5,15 +12,9 @@
 #include "game_scene.hh"
 #include "scene_carpenter_shop.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
-
 CarpenterShopSceneCore::CarpenterShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image), quantity_description(), phase(0),
-      has_purchased(false), remodel_count(0),
+      has_purchased(false), remodel_catalog(),
       label_tiles(),
       remodel_description(gText_Carpenter_InitialPageBreak),
       lumber_bin_was_full(false)
@@ -24,528 +25,145 @@ CarpenterShopSceneCore::~CarpenterShopSceneCore()
 {
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start DrawCatalog__22CarpenterShopSceneCore\n"
-    "DrawCatalog__22CarpenterShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xe4\n"
-    "adds r7, r0, #0\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r2, r7, r0\n"
-    "movs r1, #0xaa\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r1, [r2]\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, #4\n"
-    "adds r1, r2, r1\n"
-    "subs r1, r1, r0\n"
-    "asrs r1, r1, #2\n"
-    "ldr r0, [r2]\n"
-    "subs r0, r0, r1\n"
-    "str r0, [r2]\n"
-    "adds r1, r2, #0\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_0046\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r1, r1, r0\n"
-    "cmp r1, #0\n"
-    "beq .Lcarpenter_2_0040\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_0040:\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_0046:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, .Lcarpenter_2_00a0\n"
-    "cmp r0, r1\n"
-    "bne .Lcarpenter_2_0074\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_0074\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_006e\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_006e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_0074:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r4, #0xfa\n"
-    "lsls r4, r4, #1\n"
-    "adds r0, r0, r4\n"
-    "bl GetUpgradeLevel__C9FarmHouse\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_00a4\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r7, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_00fc\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_00f6\n"
-    "movs r0, #2\n"
-    "b .Lcarpenter_2_00f4\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_2_00a0: .word 0x3e7\n"
-    ".Lcarpenter_2_00a4:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r6, #0xfa\n"
-    "lsls r6, r6, #1\n"
-    "adds r0, r0, r6\n"
-    "bl GetUpgradeLevel__C9FarmHouse\n"
-    "cmp r0, #1\n"
-    "bne .Lcarpenter_2_00ce\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_00fc\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_00f6\n"
-    "movs r0, #3\n"
-    "b .Lcarpenter_2_00f4\n"
-    ".Lcarpenter_2_00ce:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl HasBathroom__C9FarmHouse\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_00fc\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_00fc\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_00f6\n"
-    "movs r0, #4\n"
-    ".Lcarpenter_2_00f4:\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_00f6:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_00fc:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0x82\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r0, r3\n"
-    "bl GetUpgradeLevel__C4Coop\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_012c\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r7, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_012c\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_0126\n"
-    "movs r0, #5\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_0126:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_012c:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r6, #0xbe\n"
-    "lsls r6, r6, #3\n"
-    "adds r0, r0, r6\n"
-    "bl GetUpgradeLevel__C4Barn\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_015c\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_015c\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_0156\n"
-    "movs r0, #6\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_0156:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_015c:\n"
-    "ldr r0, [r7, #8]\n"
-    "bl HasTownCottage__C18GameStateSaveImage\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_0188\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_0188\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_0182\n"
-    "movs r0, #7\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_0182:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_0188:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetUpgradeLevel__C9FarmHouse\n"
-    "cmp r0, #2\n"
-    "bne .Lcarpenter_2_01f8\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r7, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_01b8\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_01b2\n"
-    "movs r0, #8\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_01b2:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_01b8:\n"
-    "movs r6, #0xa9\n"
-    "lsls r6, r6, #2\n"
-    "adds r1, r7, r6\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_01d8\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_01d2\n"
-    "movs r0, #9\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_01d2:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_01d8:\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_01f8\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_2_01f2\n"
-    "movs r0, #0xa\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_2_01f2:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_2_01f8:\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lcarpenter_2_0308\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0x88\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0x90\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "movs r4, #4\n"
-    "mov sb, r4\n"
-    "adds r5, r7, #0\n"
-    "adds r5, #0x20\n"
-    "movs r6, #0x24\n"
-    "adds r6, r6, r7\n"
-    "mov ip, r6\n"
-    "ldr r0, [r7, #0x20]\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r5, r0\n"
-    "adds r4, r0, #0\n"
-    "str r5, [sp, #0xdc]\n"
-    "adds r1, r6, #0\n"
-    "ldr r2, [r5]\n"
-    "cmp r1, r4\n"
-    "beq .Lcarpenter_2_0278\n"
-    ".Lcarpenter_2_0272:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r4\n"
-    "bne .Lcarpenter_2_0272\n"
-    ".Lcarpenter_2_0278:\n"
-    "mov r1, ip\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #4\n"
-    "subs r0, r2, r0\n"
-    "str r0, [r5]\n"
-    "movs r2, #0\n"
-    "mov r8, r2\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r8, r0\n"
-    "blo .Lcarpenter_2_0294\n"
-    "b .Lcarpenter_2_03d0\n"
-    ".Lcarpenter_2_0294:\n"
-    "add r4, sp, #0xa0\n"
-    "mov sl, r4\n"
-    "adds r6, r3, #0\n"
-    "adds r6, r7, r6\n"
-    "str r6, [sp, #0xd8]\n"
-    "movs r0, #0xaa\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r7, r0\n"
-    "str r0, [sp, #0xe0]\n"
-    "mov r1, sb\n"
-    "lsls r5, r1, #6\n"
-    ".Lcarpenter_2_02aa:\n"
-    "ldr r2, [sp, #0xe0]\n"
-    "ldr r3, [r2]\n"
-    "lsls r0, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Lcarpenter_2_030c\n"
-    "mov r1, sl\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r4, r6}\n"
-    "stm r1!, {r2, r4, r6}\n"
-    "ldm r0!, {r4, r6}\n"
-    "stm r1!, {r4, r6}\n"
-    "cmp r3, #1\n"
-    "bhi .Lcarpenter_2_0390\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "adds r1, r1, r5\n"
-    "adds r1, #0x32\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+enum CarpenterShopProduct {
+    CARPENTER_BUY_LUMBER = 0,
+    CARPENTER_BUY_GOLDEN_LUMBER = 1,
+    CARPENTER_FIRST_HOUSE_EXTENSION = 2,
+    CARPENTER_SECOND_HOUSE_EXTENSION = 3,
+    CARPENTER_ADD_BATHTUB = 4,
+    CARPENTER_EXPAND_COOP = 5,
+    CARPENTER_EXPAND_BARN = 6,
+    CARPENTER_BUILD_TOWN_COTTAGE = 7,
+    CARPENTER_REMODEL_WINDOW = 8,
+    CARPENTER_REMODEL_DOGHOUSE = 9,
+    CARPENTER_REMODEL_MAILBOX = 10,
+    CARPENTER_WINDOW_WITH_SHUTTERS = 11,
+    CARPENTER_WINDOW_WITHOUT_SHUTTERS = 12,
+    CARPENTER_ROUND_WINDOW = 13,
+    CARPENTER_RED_DOGHOUSE = 14,
+    CARPENTER_BLUE_DOGHOUSE = 15,
+    CARPENTER_STRANGE_DOGHOUSE = 16,
+    CARPENTER_RED_MAILBOX = 17,
+    CARPENTER_BLUE_MAILBOX = 18,
+    CARPENTER_STRANGE_MAILBOX = 19,
+};
+
+static inline IndexedResourceGroupResult ReadCarpenterIcon(IndexedResourceHandle const & handle, u16 const & index)
+{
+    return handle.resource->GetGroupData(handle.resolved_resource[index].group_index);
+}
+
+i32 CarpenterShopSceneCore::DrawCatalog()
+{
+    u32 * limit;
+    // Preserve the count reload after computing the range to erase.
+    u32 * catalog_begin = catalog.Begin();
+    u32 * catalog_end = catalog.End();
+    catalog.count = static_cast<u32 volatile &>(catalog.count) - (catalog_end - catalog_begin);
+    ShopScreenList<u32, 40> * stock = &catalog;
+    // Keep the insertion base independent of the count used by the capacity check.
+    asm("" : "+l"(stock));
+    if (catalog.count < 40) {
+        u32 * destination = &stock->entries[catalog.count];
+        if (destination)
+            *destination = CARPENTER_BUY_LUMBER;
+        ++catalog.count;
+    }
+    if (save->farm.GetStoredLumberCount() == Farm::MAX_STORED_LUMBER)
+        catalog.PushBack(CARPENTER_BUY_GOLDEN_LUMBER);
+    if (save->farm.farm_house.GetUpgradeLevel() == 0)
+        catalog.PushBack(CARPENTER_FIRST_HOUSE_EXTENSION);
+    else if (save->farm.farm_house.GetUpgradeLevel() == 1)
+        catalog.PushBack(CARPENTER_SECOND_HOUSE_EXTENSION);
+    else if (!save->farm.farm_house.HasBathroom())
+        catalog.PushBack(CARPENTER_ADD_BATHTUB);
+    if (save->farm.coop.GetUpgradeLevel() == 0)
+        catalog.PushBack(CARPENTER_EXPAND_COOP);
+    if (save->farm.barn.GetUpgradeLevel() == 0)
+        catalog.PushBack(CARPENTER_EXPAND_BARN);
+    if (!save->HasTownCottage())
+        catalog.PushBack(CARPENTER_BUILD_TOWN_COTTAGE);
+    if (save->farm.farm_house.GetUpgradeLevel() == 2) {
+        catalog.PushBack(CARPENTER_REMODEL_WINDOW);
+        catalog.PushBack(CARPENTER_REMODEL_DOGHOUSE);
+        catalog.PushBack(CARPENTER_REMODEL_MAILBOX);
+    }
+
+    ShopScreenRow row;
+    row.x = 16;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite sprite(&archive);
+    IndexedResourceGroupResult group;
+    i32 tile_row = 4;
+
+    // Clearing the rows uses separate low registers for the list, end, cursor and saved count.
+    register ShopScreenList<ShopScreenRow, 40> * list asm("r5") = &rows;
+    ShopScreenRow * first = rows.Begin();
+    ShopScreenRow * last = list->entries + rows.count;
+    register ShopScreenRow * stop asm("r4") = last;
+
+    ShopScreenList<ShopScreenRow, 40> * output = list;
+    ShopScreenRow * current = first;
+    // The folded high half keeps the destruction cursor distinct from the first row.
+    if (static_cast<u16>(rows.count) >> 16)
+        current = list->entries;
+    register ShopScreenRow * it asm("r1") = current;
+    u32 old_count;
+    {
+        register u32 before asm("r2") = list->count;
+        old_count = before;
+        for (; it != stop; ++it)
+            it->~ShopScreenRow();
+        current = first;
+    }
+    list->count = old_count - (last - current);
+
+    CarpenterCatalogEntry entry;
+    u32 i = 0;
+    if (i < catalog.Size()) {
+        CarpenterCatalogEntry * item = &entry;
+        do {
+            limit = &catalog.count;
+            u32 index = catalog[i];
+            *item = gCarpenterCatalog[index];
+            if (index <= CARPENTER_BUY_GOLDEN_LUMBER) {
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+                DrawDecimalTo2x2Tilemap(item->gold_cost, &scroll.value->rows[tile_row][25], 0xA0, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+                DrawDecimalTo1x2Tilemap(item->gold_cost, &scroll.value->rows[tile_row][25], 0xA0, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r5\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "ldr r6, [sp, #0xe0]\n"
-    "ldr r0, [r6]\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_2_0310\n"
-    "add r4, sp, #0xd4\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0x59\n"
-    "b .Lcarpenter_2_0318\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_2_0308: .word gCommonIndexedResourceArchive\n"
-    ".Lcarpenter_2_030c: .word gCarpenterCatalog\n"
-    ".Lcarpenter_2_0310:\n"
-    "mov r4, sp\n"
-    "adds r4, #0xd5\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0x5a\n"
-    ".Lcarpenter_2_0318:\n"
-    "bl __7ArticleUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C7Article\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "add r4, sp, #0x4c\n"
-    "adds r0, r4, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xb4\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xb4\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x80\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r6}\n"
-    "stm r0!, {r1, r2, r6}\n"
-    "ldm r4!, {r3, r6}\n"
-    "stm r0!, {r3, r6}\n"
-    "add r1, sp, #8\n"
-    "mov r2, sb\n"
-    "lsls r0, r2, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lcarpenter_2_03b6\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "ldr r3, [sp, #0xdc]\n"
-    "adds r0, r3, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_2_0388\n"
-    "ldm r1!, {r2, r4, r6}\n"
-    "stm r0!, {r2, r4, r6}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lcarpenter_2_0388:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    "b .Lcarpenter_2_03b6\n"
-    ".Lcarpenter_2_0390:\n"
-    "lsls r1, r3, #3\n"
-    "adds r1, r1, r3\n"
-    "lsls r1, r1, #0x12\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r5\n"
-    "adds r0, #4\n"
-    "movs r3, #0xd0\n"
-    "lsls r3, r3, #0x10\n"
-    "adds r1, r1, r3\n"
-    "lsrs r1, r1, #0x10\n"
-    "movs r2, #0\n"
-    "str r2, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r2, #0x12\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    ".Lcarpenter_2_03b6:\n"
-    "adds r5, #0x80\n"
-    "movs r6, #2\n"
-    "add sb, r6\n"
-    "ldr r0, [sp, #0xe0]\n"
-    "adds r0, #4\n"
-    "str r0, [sp, #0xe0]\n"
-    "movs r1, #1\n"
-    "add r8, r1\n"
-    "ldr r2, [sp, #0xd8]\n"
-    "ldr r0, [r2]\n"
-    "cmp r8, r0\n"
-    "bhs .Lcarpenter_2_03d0\n"
-    "b .Lcarpenter_2_02aa\n"
-    ".Lcarpenter_2_03d0:\n"
-    "ldr r0, .Lcarpenter_2_03e8\n"
-    "str r0, [sp, #0x18]\n"
-    "mov r0, sb\n"
-    "add sp, #0xe4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_2_03e8: .word __vt_23IndexedResourceProvider\n"
-    "\n"
-);
+                Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, 32);
+                u16 icon;
+                if (catalog[i] == CARPENTER_BUY_LUMBER)
+                    icon = Article(ITEM_ARTICLE_LUMBER).GetIconId();
+                else
+                    icon = Article(ITEM_ARTICLE_GOLDEN_LUMBER).GetIconId();
+                IndexedResourceHandle * handle = &sprite.handle;
+                // Keep the handle address and the catalog bound live across icon resolution.
+                asm("" : "+l"(handle));
+                if (limit == &catalog.count)
+                    ResolveIndexedResourceHandle(handle, icon);
+                group = ReadCarpenterIcon(sprite.handle, handle->current_entry_index);
+                row.y = tile_row * 8;
+                row.tiles = group.tiles.GetData();
+                row.palette = group.palettes.GetData();
+                if (rows.count < 40) {
+                    ShopScreenRow * dst = &output->entries[rows.count];
+                    if (dst)
+                        *dst = row;
+                    ++rows.count;
+                }
+            } else {
+                u16 tile = index * 36;
+                Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][2], static_cast<u16>(tile + 0xD0),
+                    18, 2, 0, 32);
+            }
+            tile_row += 2;
+            ++i;
+        } while (i < *limit);
+    }
+    return tile_row;
+}
 
 i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
 {
@@ -591,7 +209,6 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     } while (--rows_left >= 0);
     return tile_row;
 }
-
 
 void CarpenterShopSceneCore::UpdateDescription(u32 selection)
 {
@@ -649,2285 +266,651 @@ void CarpenterShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-asm_unified(
-    "thumb_func_start Run__22CarpenterShopSceneCore\n"
-    "Run__22CarpenterShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0x70\n"
-    "adds r6, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r6, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0\n"
-    "mov sl, r0\n"
-    "mov r1, sp\n"
-    "adds r1, #0x44\n"
-    "str r1, [sp, #0x60]\n"
-    "mov r2, sp\n"
-    "adds r2, #0x48\n"
-    "str r2, [sp, #0x64]\n"
-    "mov r3, sp\n"
-    "adds r3, #0x24\n"
-    "str r3, [sp, #0x58]\n"
-    ".Lcarpenter_5_002e:\n"
-    "mov r4, sl\n"
-    "lsls r1, r4, #2\n"
-    "add r1, sl\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_00ec\n"
-    "add r0, sp, #0x10\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r5, r7}\n"
-    "stm r0!, {r2, r5, r7}\n"
-    "ldm r1!, {r3, r4}\n"
-    "stm r0!, {r3, r4}\n"
-    "mov r7, sl\n"
-    "lsls r5, r7, #3\n"
-    "add r5, sl\n"
-    "lsls r4, r5, #5\n"
-    "add r4, sl\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r4, r6\n"
-    "movs r0, #0xe4\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r1, r0\n"
-    "add r0, sp, #0x44\n"
-    "movs r2, #0x12\n"
-    "strh r2, [r0]\n"
-    "movs r7, #2\n"
-    "ldr r3, [sp, #0x60]\n"
-    "strh r7, [r3, #2]\n"
-    "ldr r0, [sp, #0x44]\n"
-    "adds r1, #4\n"
-    "movs r2, #0\n"
-    "bl Clear2DGfxBuffer\n"
-    "adds r1, r4, r6\n"
-    "movs r0, #0xe4\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r1, r0\n"
-    "ldr r2, [sp, #0x10]\n"
-    "add r0, sp, #0x48\n"
-    "movs r3, #0x12\n"
-    "strh r3, [r0]\n"
-    "movs r0, #2\n"
-    "ldr r7, [sp, #0x64]\n"
-    "strh r0, [r7, #2]\n"
-    "ldr r0, [sp, #0x48]\n"
-    "adds r1, #4\n"
-    "str r2, [sp]\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #4]\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #8]\n"
-    "movs r3, #0\n"
-    "bl DrawStringTo2DGfxBufferExt\n"
-    "lsls r5, r5, #2\n"
-    "adds r5, #0xd0\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDmaQueue\n"
-    "adds r4, r4, r6\n"
-    "movs r7, #0xe4\n"
-    "lsls r7, r7, #3\n"
-    "adds r4, r4, r7\n"
-    "adds r4, #4\n"
-    "str r0, [sp, #0x68]\n"
-    "lsls r5, r5, #5\n"
-    "movs r0, #0xc0\n"
-    "lsls r0, r0, #0x13\n"
-    "adds r5, r5, r0\n"
-    "add r0, sp, #0x24\n"
-    "adds r1, r4, #0\n"
-    "adds r2, r5, #0\n"
-    "movs r3, #0x90\n"
-    "lsls r3, r3, #3\n"
-    "bl __21DmaTransferDescriptorPCvPvUi\n"
-    "ldr r2, [sp, #0x68]\n"
-    "ldr r1, [r2, #4]\n"
-    "ldr r0, [r2, #0xc]\n"
-    "cmp r1, r0\n"
-    "beq .Lcarpenter_5_00f0\n"
-    "cmp r1, #0\n"
-    "beq .Lcarpenter_5_00de\n"
-    "adds r0, r1, #0\n"
-    "ldr r1, [sp, #0x58]\n"
-    "ldm r1!, {r3, r4, r5}\n"
-    "stm r0!, {r3, r4, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lcarpenter_5_00de:\n"
-    "ldr r7, [sp, #0x68]\n"
-    "ldr r0, [r7, #4]\n"
-    "adds r0, #0x10\n"
-    "str r0, [r7, #4]\n"
-    "movs r0, #1\n"
-    "add sl, r0\n"
-    "b .Lcarpenter_5_01c8\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_00ec: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_00f0:\n"
-    "str r1, [sp, #0x6c]\n"
-    "movs r1, #1\n"
-    "str r1, [sp, #0x50]\n"
-    "ldr r2, [sp, #0x68]\n"
-    "ldr r0, [r2]\n"
-    "ldr r3, [sp, #0x6c]\n"
-    "subs r0, r3, r0\n"
-    "asrs r4, r0, #4\n"
-    "str r4, [sp, #0x4c]\n"
-    "add r1, sp, #0x50\n"
-    "add r0, sp, #0x4c\n"
-    "cmp r4, #1\n"
-    "bhs .Lcarpenter_5_010c\n"
-    "adds r0, r1, #0\n"
-    ".Lcarpenter_5_010c:\n"
-    "ldr r0, [r0]\n"
-    "adds r0, r4, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_012a\n"
-    "lsls r4, r0, #4\n"
-    "adds r0, r4, #0\n"
-    "bl malloc\n"
-    "mov sb, r4\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_012e\n"
-    "mov r0, sb\n"
-    "bl RetryMemoryAllocation\n"
-    "b .Lcarpenter_5_012e\n"
-    ".Lcarpenter_5_012a:\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    ".Lcarpenter_5_012e:\n"
-    "adds r4, r0, #0\n"
-    "mov r8, r4\n"
-    "ldr r4, [sp, #0x68]\n"
-    "ldr r2, [r4]\n"
-    "mov r3, r8\n"
-    "movs r5, #1\n"
-    "add sl, r5\n"
-    "ldr r7, [sp, #0x6c]\n"
-    "cmp r2, r7\n"
-    "beq .Lcarpenter_5_015c\n"
-    ".Lcarpenter_5_0142:\n"
-    "cmp r3, #0\n"
-    "beq .Lcarpenter_5_0152\n"
-    "adds r0, r3, #0\n"
-    "adds r1, r2, #0\n"
-    "ldm r1!, {r4, r5, r7}\n"
-    "stm r0!, {r4, r5, r7}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lcarpenter_5_0152:\n"
-    "adds r2, #0x10\n"
-    "adds r3, #0x10\n"
-    "ldr r0, [sp, #0x6c]\n"
-    "cmp r2, r0\n"
-    "bne .Lcarpenter_5_0142\n"
-    ".Lcarpenter_5_015c:\n"
-    "adds r4, r3, #0\n"
-    "ldr r0, [sp, #0x50]\n"
-    "cmp r0, #1\n"
-    "bne .Lcarpenter_5_0178\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_0174\n"
-    "adds r0, r4, #0\n"
-    "ldr r1, [sp, #0x58]\n"
-    "ldm r1!, {r2, r3, r5}\n"
-    "stm r0!, {r2, r3, r5}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lcarpenter_5_0174:\n"
-    "adds r4, #0x10\n"
-    "b .Lcarpenter_5_01a0\n"
-    ".Lcarpenter_5_0178:\n"
-    "mov ip, r0\n"
-    "adds r2, r4, #0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_019e\n"
-    ".Lcarpenter_5_0180:\n"
-    "cmp r2, #0\n"
-    "beq .Lcarpenter_5_0190\n"
-    "adds r0, r2, #0\n"
-    "ldr r1, [sp, #0x58]\n"
-    "ldm r1!, {r3, r4, r7}\n"
-    "stm r0!, {r3, r4, r7}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lcarpenter_5_0190:\n"
-    "movs r5, #1\n"
-    "rsbs r5, r5, #0\n"
-    "add ip, r5\n"
-    "adds r2, #0x10\n"
-    "mov r7, ip\n"
-    "cmp r7, #0\n"
-    "bne .Lcarpenter_5_0180\n"
-    ".Lcarpenter_5_019e:\n"
-    "adds r4, r2, #0\n"
-    ".Lcarpenter_5_01a0:\n"
-    "ldr r0, [sp, #0x68]\n"
-    "ldr r2, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "adds r1, r0, #0\n"
-    "cmp r0, r2\n"
-    "beq .Lcarpenter_5_01b2\n"
-    ".Lcarpenter_5_01ac:\n"
-    "adds r1, #0x10\n"
-    "cmp r1, r2\n"
-    "bne .Lcarpenter_5_01ac\n"
-    ".Lcarpenter_5_01b2:\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_01ba\n"
-    "bl free\n"
-    ".Lcarpenter_5_01ba:\n"
-    "mov r0, sb\n"
-    "add r0, r8\n"
-    "mov r1, r8\n"
-    "ldr r2, [sp, #0x68]\n"
-    "str r1, [r2]\n"
-    "str r4, [r2, #4]\n"
-    "str r0, [r2, #0xc]\n"
-    ".Lcarpenter_5_01c8:\n"
-    "mov r3, sl\n"
-    "cmp r3, #0x13\n"
-    "bhi .Lcarpenter_5_01d0\n"
-    "b .Lcarpenter_5_002e\n"
-    ".Lcarpenter_5_01d0:\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__22CarpenterShopSceneCore\n"
-    "adds r7, r0, #0\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r4, #0xc\n"
-    "ldrsh r1, [r6, r4]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r5, #0xaa\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r0, r5\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__22CarpenterShopSceneCoreUi\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "add r1, sp, #0x10\n"
-    "movs r2, #0x3f\n"
-    "strh r2, [r1]\n"
-    "adds r0, #0x50\n"
-    "strh r2, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lcarpenter_5_02b0\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #0x10]\n"
-    "ldr r1, .Lcarpenter_5_02b4\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r7, #0\n"
-    "str r7, [sp, #0x5c]\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, .Lcarpenter_5_02b8\n"
-    "cmp r0, r1\n"
-    "bne .Lcarpenter_5_0270\n"
-    "ldr r0, .Lcarpenter_5_02bc\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_5_0270:\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r3, [sp, #0x10]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lcarpenter_5_028c\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_028c:\n"
-    "ldr r1, [sp, #0x5c]\n"
-    "cmp r1, #0\n"
-    "beq .Lcarpenter_5_0296\n"
-    "bl .Lcarpenter_5_12b0\n"
-    ".Lcarpenter_5_0296:\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r6, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #0xb\n"
-    "bls .Lcarpenter_5_02a6\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_02a6:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lcarpenter_5_02c0\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_02b0: .word __vt_19HardwareBlendObject\n"
-    ".Lcarpenter_5_02b4: .word 0x889\n"
-    ".Lcarpenter_5_02b8: .word 0x3e7\n"
-    ".Lcarpenter_5_02bc: .word 0x61f0\n"
-    ".Lcarpenter_5_02c0: .word .Lcarpenter_5_02c4\n"
-    ".Lcarpenter_5_02c4: .word .Lcarpenter_5_02f4\n"
-    ".word .Lcarpenter_5_0abc\n"
-    ".word .Lcarpenter_5_0cfc\n"
-    ".word .Lcarpenter_5_0ee8\n"
-    ".word .Lcarpenter_5_0ec0\n"
-    ".word .Lcarpenter_5_0f10\n"
-    ".word .Lcarpenter_5_0f6e\n"
-    ".word .Lcarpenter_5_0fe8\n"
-    ".word .Lcarpenter_5_1108\n"
-    ".word .Lcarpenter_5_114c\n"
-    ".word .Lcarpenter_5_122c\n"
-    ".word .Lcarpenter_5_125c\n"
-    ".Lcarpenter_5_02f4:\n"
-    "ldr r0, [r6, #0x14]\n"
-    "ldr r1, [r6, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Lcarpenter_5_030e\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r3, #0xaa\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__22CarpenterShopSceneCoreUi\n"
-    ".Lcarpenter_5_030e:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r5, r6, r4\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateShopInputState\n"
-    "ldr r7, .Lcarpenter_5_0360\n"
-    "adds r0, r6, r7\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_032c\n"
-    "b .Lcarpenter_5_0a64\n"
-    ".Lcarpenter_5_032c:\n"
-    "add r4, sp, #0x14\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r5, r0\n"
-    "ldr r3, [r0]\n"
-    "lsls r0, r3, #2\n"
-    "mov r8, r0\n"
-    "adds r1, r0, r3\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_0364\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r5, r7}\n"
-    "stm r0!, {r2, r5, r7}\n"
-    "ldm r1!, {r2, r5}\n"
-    "stm r0!, {r2, r5}\n"
-    "mov sl, r4\n"
-    "cmp r3, #0xa\n"
-    "bls .Lcarpenter_5_0358\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0358:\n"
-    "ldr r0, .Lcarpenter_5_0368\n"
-    "add r0, r8\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0360: .word 0x6a1\n"
-    ".Lcarpenter_5_0364: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_0368: .word .Lcarpenter_5_036c\n"
-    ".Lcarpenter_5_036c: .word .Lcarpenter_5_0398\n"
-    ".word .Lcarpenter_5_0480\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_06b4\n"
-    ".word .Lcarpenter_5_077c\n"
-    ".word .Lcarpenter_5_0870\n"
-    ".word .Lcarpenter_5_0964\n"
-    ".Lcarpenter_5_0398:\n"
-    "ldr r1, [r6, #8]\n"
-    "ldr r7, .Lcarpenter_5_03d0\n"
-    "adds r0, r1, r7\n"
-    "ldr r2, [r0]\n"
-    "movs r3, #0\n"
-    "mov r4, sl\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r2, r0\n"
-    "bhs .Lcarpenter_5_03ac\n"
-    "movs r3, #1\n"
-    ".Lcarpenter_5_03ac:\n"
-    "mov sb, r3\n"
-    "cmp r3, #0\n"
-    "beq .Lcarpenter_5_03d8\n"
-    "ldr r1, .Lcarpenter_5_03d4\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "b .Lcarpenter_5_098e\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_03d0: .word 0x1aa8\n"
-    ".Lcarpenter_5_03d4: .word gText_Carpenter_InsufficientGold\n"
-    ".Lcarpenter_5_03d8:\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, .Lcarpenter_5_03f0\n"
-    "cmp r0, r1\n"
-    "bls .Lcarpenter_5_03f8\n"
-    "ldr r1, .Lcarpenter_5_03f4\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lcarpenter_5_0988\n"
-    ".Lcarpenter_5_03f0: .word 0x3e6\n"
-    ".Lcarpenter_5_03f4: .word gText_Carpenter_LumberBinFull\n"
-    ".Lcarpenter_5_03f8:\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, .Lcarpenter_5_0470\n"
-    "subs r2, r1, r0\n"
-    "ldr r1, .Lcarpenter_5_0474\n"
-    "adds r0, r6, r1\n"
-    "mov r3, sl\n"
-    "ldr r1, [r3, #4]\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "add r1, sp, #0x34\n"
-    "movs r2, #7\n"
+static inline void ShowOwnedQuantity(CarpenterShopSceneCore * shop, FixedStr<99> * description,
+    char const * quantity_text)
+{
+    description->AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
+    description->AppendClipped(quantity_text);
+    description->AppendClipped(gShopCommonQuantitySuffixTextRef);
+    SetShopDescriptionText(shop, shop->quantity_description);
+}
+
+// The constructor takes the stack address directly. The queue reuses the returned pointer.
+static inline DmaTransferDescriptor * PrepareCarpenterLabelTransfer(DmaTransferDescriptor * upload,
+    void const * data, void * destination, u32 size)
+{
+    upload->SetCopy(data, destination, size);
+    return upload;
+}
+
+struct CarpenterShopSelection {
+    HardwareBlendOwner fade;
+    CarpenterCatalogEntry entry;
+
+    CarpenterShopSelection(HardwareBlendObject * command) : fade(command) {}
+};
+
+static inline void AppendCarpenterQuantity(FixedStr<99> & buffer, char const * text, u32 terminator)
+{
+    char * destination = &buffer[0];
+    u32 used = strlen(destination);
+    char * end = destination + used;
+    u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+    if (remaining) {
+        u32 length = strlen(text);
+        if (length > remaining)
+            length = remaining;
+        memcpy(end, text, length);
+        end[length] = terminator;
+    }
+}
+
+static inline CarpenterShopLabelTiles * GetCarpenterLabel(CarpenterShopSceneCore * shop, u32 index, u32 offset)
+{
+    uptr address = index * sizeof(CarpenterShopLabelTiles) + reinterpret_cast<uptr>(shop);
+    // Each label operation adds the member offset after computing the slot stride.
+    asm("" : "+l"(address));
+    return reinterpret_cast<CarpenterShopLabelTiles *>(address + offset);
+}
+
+static inline void RepositionCarpenterCatalog(CarpenterShopSceneCore * shop, i32 row_count)
+{
+    shop->scroll_y = 0;
+    shop->cursor.y = 40;
+    ResetScrollPosition(shop->scroll.value, shop->scroll_y);
+    SetScrollBottomLimit(shop->scroll.value, (row_count + 8) * 8);
+}
+
+static inline void AddRemodelChoice(u32 choice, ShopScreenList<u32, 3> * list)
+{
+    if (list->count < 3) {
+        u32 * position = list->End();
+        if (position)
+            *position = choice;
+        ++list->count;
+    }
+}
+
+static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first, u32 * last)
+{
+    u32 * end = list->End();
+    if (last != end)
+        copy_ptrs_inl(last, end, first, __true_type());
+    // Reload the count after the range calculation, even when the entire menu is cleared.
+    list->count = static_cast<u32 volatile &>(list->count) - (last - first);
+}
+
+void CarpenterShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+
+    u32 offset = offsetof(CarpenterShopSceneCore, label_tiles);
+    for (u32 index = 0; index < sizeof(label_tiles) / sizeof(label_tiles[0]); ++index) {
+        CarpenterCatalogEntry entry = gCarpenterCatalog[index];
+        DmaTransferDescriptor upload;
+        CarpenterShopLabelTiles * clear_label = GetCarpenterLabel(this, index, offset);
+        UiTextTileDimensions clear_size(18, 2);
+        Clear2DGfxBuffer(clear_size.Pack(), clear_label->tiles, 0);
+
+        CarpenterShopLabelTiles * label = GetCarpenterLabel(this, index, offset);
+        char const * text = entry.menu_text;
+        UiTextTileDimensions text_size(18, 2);
+        DrawStringTo2DGfxBufferExt(text_size.Pack(), label->tiles,
+            0, 0, text, 0, 1);
+
+        u32 tile = 0xD0 + index * (18 * 2);
+        HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
+        u32 const * data = GetCarpenterLabel(this, index, offset)->tiles;
+        HardwareDmaQueue * queue = dma;
+        DmaTransferDescriptor const * descriptor = PrepareCarpenterLabelTransfer(&upload,
+            data, BG_VRAM_TILES[tile], sizeof(label_tiles[0].tiles));
+        queue->PushBack(*descriptor);
+    }
+
+    i32 row_count = DrawCatalog();
+    SetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, (row_count + 8) * 8);
+    UpdateDescription(catalog[selected_row]);
+
+    {
+        HardwareDisplayRegisterValue blend_control;
+        GetHardwareDisplayState(&state)->SetBlendControl(blend_control = BLDCNT_TGT1_ALL);
+    }
+
+    CarpenterShopSelection selection(new HardwareBlendObject(GetHardwareDisplayState(&state)));
+    i16 const fade_step = 0x889;
+    selection.fade.Begin(fade_step, 1, 1);
+    GetHardwareCommandList(&state)->Append(selection.fade.object);
+
+    enum {
+        SELECT_PRODUCT,
+        SELECT_REMODEL,
+        CHOOSE_QUANTITY,
+        CLOSE_MAIN_MESSAGE,
+        CLOSE_REMODEL_MESSAGE,
+        REBUILD_MAIN_CATALOG,
+        OFFER_CONSTRUCTION,
+        CONFIRM_CONSTRUCTION,
+        OFFER_REMODEL,
+        CONFIRM_REMODEL,
+        OFFER_MORE,
+        LEAVE_SHOP
+    };
+
+    // Reuse the balance across the purchase and construction checks.
+    u32 balance;
+    bool finished = false;
+    if (save->farm.GetStoredLumberCount() == Farm::MAX_STORED_LUMBER)
+        lumber_bin_was_full = true;
+
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        if (selection.fade.IsQueued()) {
+            UpdateShopScreenDisplay(this);
+            continue;
+        }
+        if (finished)
+            return;
+
+        switch (phase) {
+        case SELECT_PRODUCT:
+            if (previous_selected_row != static_cast<i32>(selected_row))
+                UpdateDescription(catalog[selected_row]);
+            previous_selected_row = selected_row;
+            UpdateShopInputState(this, catalog.Size());
+            if (confirm_ready) {
+                CarpenterCatalogEntry * current = &selection.entry;
+                u32 index = catalog[selected_row];
+                *current = gCarpenterCatalog[index];
+                CarpenterCatalogEntry * entry = current;
+                char quantity_text[16];
+                u32 space;
+                FixedStr<99> * description;
+
+                switch (index) {
+                case CARPENTER_BUY_LUMBER: {
+                    GameStateSaveImage * game;
+                    // Weight the save pointer load to keep it live through the price check.
+                    THUMB_REGISTER_SCOPE(4, game = save);
+                    balance = game->money_account.GetBalance();
+                    bool insufficient = balance < entry->gold_cost;
+                    u32 terminator = insufficient;
+                    // On success the comparison yields zero. Keep that byte live for both terminators.
+                    asm("" : "+r"(terminator));
+                    if (insufficient) {
+                        SetShopMessageText(this, gText_Carpenter_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else if (game->farm.GetStoredLumberCount() >= Farm::MAX_STORED_LUMBER) {
+                        SetShopMessageText(this, gText_Carpenter_LumberBinFull);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        space = Farm::MAX_STORED_LUMBER - save->farm.GetStoredLumberCount();
+                        quantity_selector.Configure(entry->gold_cost, space, 5);
+                        phase = CHOOSE_QUANTITY;
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+                        FormatFullWidthDecimal(save->farm.GetStoredLumberCount(), quantity_text, 7);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+                        FormatSignedDecimal(save->farm.GetStoredLumberCount(), quantity_text, 7);
 #endif
-    "ldr r5, .Lcarpenter_5_0478\n"
-    "adds r0, r6, r5\n"
-    "mov r7, sb\n"
-    "strb r7, [r0]\n"
-    "adds r7, r0, #0\n"
-    "ldr r0, .Lcarpenter_5_047c\n"
-    "mov sl, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r1, r7, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "bne .Lcarpenter_5_044e\n"
-    "b .Lcarpenter_5_05f2\n"
-    ".Lcarpenter_5_044e:\n"
-    "mov r0, sl\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_5_045c\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_5_045c:\n"
-    "mov r0, r8\n"
-    "mov r1, sl\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r4\n"
-    "mov r3, sb\n"
-    "b .Lcarpenter_5_05f0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0470: .word 0x3e7\n"
-    ".Lcarpenter_5_0474: .word 0x684\n"
-    ".Lcarpenter_5_0478: .word 0x6a4\n"
-    ".Lcarpenter_5_047c: .word gText_Carpenter_LumberHeader\n"
-    ".Lcarpenter_5_0480:\n"
-    "ldr r1, [r6, #8]\n"
-    "ldr r4, .Lcarpenter_5_049c\n"
-    "adds r0, r1, r4\n"
-    "ldr r2, [r0]\n"
-    "movs r3, #0\n"
-    "mov r5, sl\n"
-    "ldr r0, [r5, #4]\n"
-    "cmp r2, r0\n"
-    "bhs .Lcarpenter_5_0494\n"
-    "movs r3, #1\n"
-    ".Lcarpenter_5_0494:\n"
-    "cmp r3, #0\n"
-    "beq .Lcarpenter_5_04a4\n"
-    "ldr r1, .Lcarpenter_5_04a0\n"
-    "b .Lcarpenter_5_0976\n"
-    ".Lcarpenter_5_049c: .word 0x1aa8\n"
-    ".Lcarpenter_5_04a0: .word gText_Carpenter_InsufficientGold\n"
-    ".Lcarpenter_5_04a4:\n"
-    "movs r2, #0\n"
-    "mov r8, r2\n"
-    "ldr r3, .Lcarpenter_5_0514\n"
-    "mov sb, r3\n"
-    "adds r0, r1, r3\n"
-    "bl GetEmptyItemSlotCount__C8Rucksack\n"
-    "adds r7, r0, #0\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lcarpenter_5_0518\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "lsrs r5, r1, #0x1f\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetShelf__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_04ec\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "movs r1, #0x5a\n"
-    "bl GetAvailableSpaceFor__C5ShelfUi\n"
-    "mov r8, r0\n"
-    ".Lcarpenter_5_04ec:\n"
-    "adds r0, r7, r5\n"
-    "mov r3, r8\n"
-    "adds r2, r0, r3\n"
-    "cmp r2, #0\n"
-    "bne .Lcarpenter_5_0520\n"
-    "ldr r1, .Lcarpenter_5_051c\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r6, r5\n"
-    "b .Lcarpenter_5_098e\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0514: .word 0x1c38\n"
-    ".Lcarpenter_5_0518: .word 0x1c2c\n"
-    ".Lcarpenter_5_051c: .word gText_Carpenter_EquipmentFull\n"
-    ".Lcarpenter_5_0520:\n"
-    "ldr r7, .Lcarpenter_5_06a0\n"
-    "adds r0, r6, r7\n"
-    "mov r3, sl\n"
-    "ldr r1, [r3, #4]\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r6, r5\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "movs r7, #0\n"
-    "mov r8, r7\n"
-    "ldr r0, [r6, #8]\n"
-    "add r0, sb\n"
-    "movs r1, #0x5a\n"
-    "bl GetAmountOfArticles__C8RucksackUi\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_057c\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #1\n"
-    "bne .Lcarpenter_5_057c\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl GetArticle__C8HeldItem\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0x54\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x5a\n"
-    "bne .Lcarpenter_5_057c\n"
-    "movs r0, #1\n"
-    "mov r8, r0\n"
-    ".Lcarpenter_5_057c:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetShelf__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_05a0\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "movs r1, #0x5a\n"
-    "bl GetAmountOf__C5ShelfUi\n"
-    "adds r7, r0, #0\n"
-    ".Lcarpenter_5_05a0:\n"
-    "mov r3, r8\n"
-    "adds r0, r5, r3\n"
-    "adds r0, r0, r7\n"
-    "add r1, sp, #0x34\n"
-    "movs r2, #7\n"
+
+                        quantity_description[0] = terminator;
+                        description = &quantity_description;
+                        AppendCarpenterQuantity(*description, gText_Carpenter_LumberHeader, terminator);
+                        ShowOwnedQuantity(this, description, quantity_text);
+                    }
+                    break;
+                }
+
+                case CARPENTER_BUY_GOLDEN_LUMBER: {
+                    GameStateSaveImage * game;
+                    // Weight the save pointer load to keep it live through the price check.
+                    THUMB_REGISTER_SCOPE(4, game = save);
+                    balance = game->money_account.GetBalance();
+                    bool insufficient = balance < entry->gold_cost;
+                    if (insufficient) {
+                        SetShopMessageText(this, gText_Carpenter_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        u32 shelf_space = 0;
+                        u32 empty_slots = game->farmer.rucksack.GetEmptyItemSlotCount();
+                        u32 held_empty = static_cast<u8>(IsHeldItemEmpty(&save->farmer.held_item)) != 0;
+                        if (save->farm.farm_house.GetShelf() != nullptr)
+                            shelf_space = save->farm.farm_house.GetShelf()->GetAvailableSpaceFor(
+                                ITEM_ARTICLE_GOLDEN_LUMBER);
+                        space = empty_slots + held_empty + shelf_space;
+                        if (space == 0) {
+                            SetShopMessageText(this, gText_Carpenter_EquipmentFull);
+                            dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                            phase = CLOSE_MAIN_MESSAGE;
+                        } else {
+                            quantity_selector.Configure(entry->gold_cost, space, 5);
+                            phase = CHOOSE_QUANTITY;
+                            u32 held_one = 0;
+                            u32 owned_shelf = 0;
+
+                            u32 owned_pack = save->farmer.rucksack.GetAmountOfArticles(ITEM_ARTICLE_GOLDEN_LUMBER);
+                            if (!IsHeldItemEmpty(&save->farmer.held_item)
+                                && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+                                && save->farmer.held_item.GetArticle().GetId() == ITEM_ARTICLE_GOLDEN_LUMBER)
+                                held_one = 1;
+                            if (save->farm.farm_house.GetShelf() != nullptr)
+                                owned_shelf = save->farm.farm_house.GetShelf()->GetAmountOf(ITEM_ARTICLE_GOLDEN_LUMBER);
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+                            FormatFullWidthDecimal(owned_pack + held_one + owned_shelf, quantity_text, 7);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+                            FormatSignedDecimal(owned_pack + held_one + owned_shelf, quantity_text, 7);
 #endif
-    "ldr r4, .Lcarpenter_5_06a4\n"
-    "adds r0, r6, r4\n"
-    "movs r5, #0\n"
-    "mov sl, r5\n"
-    "mov r7, sl\n"
-    "strb r7, [r0]\n"
-    "adds r7, r0, #0\n"
-    "ldr r0, .Lcarpenter_5_06a8\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r1, r7, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_5_05f2\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_5_05e0\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_5_05e0:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r4\n"
-    "mov r3, sl\n"
-    ".Lcarpenter_5_05f0:\n"
-    "strb r3, [r0]\n"
-    ".Lcarpenter_5_05f2:\n"
-    "ldr r0, .Lcarpenter_5_06ac\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r4, r7, r0\n"
-    "mov r8, r4\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_5_062a\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_5_0618\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_5_0618:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r5, r8\n"
-    "adds r1, r5, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_5_062a:\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r1, r7, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_5_065c\n"
-    "add r0, sp, #0x34\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_5_064a\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_5_064a:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #0x34\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_5_065c:\n"
-    "ldr r0, .Lcarpenter_5_06b0\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r7, #0\n"
-    "bl strlen\n"
-    "adds r7, r7, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_5_0690\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lcarpenter_5_0680\n"
-    "adds r4, r5, #0\n"
-    ".Lcarpenter_5_0680:\n"
-    "adds r0, r7, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_5_0690:\n"
-    "ldr r3, .Lcarpenter_5_06a4\n"
-    "adds r1, r6, r3\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopDescriptionText\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_06a0: .word 0x684\n"
-    ".Lcarpenter_5_06a4: .word 0x6a4\n"
-    ".Lcarpenter_5_06a8: .word gText_Carpenter_GoldenLumberHeader\n"
-    ".Lcarpenter_5_06ac: .word gShopCommonOwnedQuantityLabelTextRef\n"
-    ".Lcarpenter_5_06b0: .word gShopCommonQuantitySuffixTextRef\n"
-    ".Lcarpenter_5_06b4:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lcarpenter_5_06e0\n"
-    "adds r0, r0, r4\n"
-    "bl GetConstruction__C4Gotz\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_06e8\n"
-    "ldr r1, .Lcarpenter_5_06e4\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "b .Lcarpenter_5_098e\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_06e0: .word 0x1f64\n"
-    ".Lcarpenter_5_06e4: .word gText_Carpenter_CannotAcceptAnotherJob\n"
-    ".Lcarpenter_5_06e8:\n"
-    "ldr r1, [r6, #8]\n"
-    "ldr r2, .Lcarpenter_5_071c\n"
-    "adds r0, r1, r2\n"
-    "ldr r2, [r0]\n"
-    "movs r3, #0\n"
-    "mov r4, sl\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r2, r0\n"
-    "bhs .Lcarpenter_5_06fc\n"
-    "movs r3, #1\n"
-    ".Lcarpenter_5_06fc:\n"
-    "cmp r3, #0\n"
-    "beq .Lcarpenter_5_0724\n"
-    "ldr r1, .Lcarpenter_5_0720\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "b .Lcarpenter_5_098e\n"
-    ".Lcarpenter_5_071c: .word 0x1aa8\n"
-    ".Lcarpenter_5_0720: .word gText_Carpenter_InsufficientGold\n"
-    ".Lcarpenter_5_0724:\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2, #8]\n"
-    "cmp r0, r1\n"
-    "bhs .Lcarpenter_5_0754\n"
-    "ldr r1, .Lcarpenter_5_0750\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "b .Lcarpenter_5_098e\n"
-    ".Lcarpenter_5_0750: .word gText_Carpenter_InsufficientLumber\n"
-    ".Lcarpenter_5_0754:\n"
-    "ldr r1, .Lcarpenter_5_0778\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "movs r0, #6\n"
-    "str r0, [r1]\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0778: .word gText_Carpenter_ThreeDayConfirmation\n"
-    ".Lcarpenter_5_077c:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lcarpenter_5_07a8\n"
-    "adds r0, r0, r1\n"
-    "bl GetConstruction__C4Gotz\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_07b0\n"
-    "ldr r1, .Lcarpenter_5_07ac\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r6, r2\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "b .Lcarpenter_5_098e\n"
-    ".Lcarpenter_5_07a8: .word 0x1f64\n"
-    ".Lcarpenter_5_07ac: .word gText_Carpenter_CannotAcceptAnotherJob\n"
-    ".Lcarpenter_5_07b0:\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #8\n"
-    "bl DrawRemodelChoices__22CarpenterShopSceneCorei\n"
-    "adds r7, r0, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r4, #0xc9\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r5, #0xc\n"
-    "ldrsh r1, [r6, r5]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "movs r7, #0xe2\n"
-    "lsls r7, r7, #3\n"
-    "adds r2, r6, r7\n"
-    "ldr r0, .Lcarpenter_5_086c\n"
-    "adds r1, r6, r0\n"
-    "ldr r0, [r2]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r2, r0\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #2\n"
-    "ldr r1, [r2]\n"
-    "subs r0, r1, r0\n"
-    "str r0, [r2]\n"
-    "movs r3, #0xb\n"
-    "adds r1, r2, #0\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_081a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0814\n"
-    "str r3, [r0]\n"
-    ".Lcarpenter_5_0814:\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_5_081a:\n"
-    "movs r2, #0xc\n"
-    "movs r3, #0xe2\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_083a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0834\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0834:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_083a:\n"
-    "movs r2, #0xd\n"
-    "movs r4, #0xe2\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_085a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0854\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0854:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_085a:\n"
-    "movs r0, #0\n"
-    "str r0, [r6, #0x10]\n"
-    "subs r0, #1\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r6, r5\n"
-    "b .Lcarpenter_5_0a58\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_086c: .word 0x714\n"
-    ".Lcarpenter_5_0870:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r7, .Lcarpenter_5_089c\n"
-    "adds r0, r0, r7\n"
-    "bl GetConstruction__C4Gotz\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_08a4\n"
-    "ldr r1, .Lcarpenter_5_08a0\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "b .Lcarpenter_5_098e\n"
-    ".Lcarpenter_5_089c: .word 0x1f64\n"
-    ".Lcarpenter_5_08a0: .word gText_Carpenter_CannotAcceptAnotherJob\n"
-    ".Lcarpenter_5_08a4:\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #9\n"
-    "bl DrawRemodelChoices__22CarpenterShopSceneCorei\n"
-    "adds r7, r0, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r3, #0xc9\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r4, #0xc\n"
-    "ldrsh r1, [r6, r4]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "movs r5, #0xe2\n"
-    "lsls r5, r5, #3\n"
-    "adds r2, r6, r5\n"
-    "ldr r7, .Lcarpenter_5_0960\n"
-    "adds r1, r6, r7\n"
-    "ldr r0, [r2]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r2, r0\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #2\n"
-    "ldr r1, [r2]\n"
-    "subs r0, r1, r0\n"
-    "str r0, [r2]\n"
-    "movs r3, #0xe\n"
-    "adds r1, r2, #0\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_090e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0908\n"
-    "str r3, [r0]\n"
-    ".Lcarpenter_5_0908:\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_5_090e:\n"
-    "movs r2, #0xf\n"
-    "movs r0, #0xe2\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_092e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0928\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0928:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_092e:\n"
-    "movs r2, #0x10\n"
-    "movs r3, #0xe2\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_094e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0948\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0948:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_094e:\n"
-    "movs r0, #0\n"
-    "str r0, [r6, #0x10]\n"
-    "subs r0, #1\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "b .Lcarpenter_5_0a58\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0960: .word 0x714\n"
-    ".Lcarpenter_5_0964:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r5, .Lcarpenter_5_0998\n"
-    "adds r0, r0, r5\n"
-    "bl GetConstruction__C4Gotz\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_09a0\n"
-    "ldr r1, .Lcarpenter_5_099c\n"
-    ".Lcarpenter_5_0976:\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r7, #0xd2\n"
-    "lsls r7, r7, #2\n"
-    "adds r0, r6, r7\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    ".Lcarpenter_5_0988:\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    ".Lcarpenter_5_098e:\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0998: .word 0x1f64\n"
-    ".Lcarpenter_5_099c: .word gText_Carpenter_CannotAcceptAnotherJob\n"
-    ".Lcarpenter_5_09a0:\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0xa\n"
-    "bl DrawRemodelChoices__22CarpenterShopSceneCorei\n"
-    "adds r7, r0, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r2, #0xc9\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r3, #0xc\n"
-    "ldrsh r1, [r6, r3]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "movs r4, #0xe2\n"
-    "lsls r4, r4, #3\n"
-    "adds r2, r6, r4\n"
-    "ldr r5, .Lcarpenter_5_0a60\n"
-    "adds r1, r6, r5\n"
-    "ldr r0, [r2]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r2, r0\n"
-    "subs r0, r0, r1\n"
-    "asrs r0, r0, #2\n"
-    "ldr r1, [r2]\n"
-    "subs r0, r1, r0\n"
-    "str r0, [r2]\n"
-    "movs r3, #0x11\n"
-    "adds r1, r2, #0\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_0a0a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0a04\n"
-    "str r3, [r0]\n"
-    ".Lcarpenter_5_0a04:\n"
-    "ldr r0, [r2]\n"
-    "adds r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lcarpenter_5_0a0a:\n"
-    "movs r2, #0x12\n"
-    "movs r7, #0xe2\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_0a2a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0a24\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0a24:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_0a2a:\n"
-    "movs r2, #0x13\n"
-    "movs r0, #0xe2\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #2\n"
-    "bhi .Lcarpenter_5_0a4a\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0a44\n"
-    "str r2, [r0]\n"
-    ".Lcarpenter_5_0a44:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lcarpenter_5_0a4a:\n"
-    "movs r0, #0\n"
-    "str r0, [r6, #0x10]\n"
-    "subs r0, #1\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    ".Lcarpenter_5_0a58:\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0a60: .word 0x714\n"
-    ".Lcarpenter_5_0a64:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_0a76\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0a76:\n"
-    "ldr r3, .Lcarpenter_5_0a8c\n"
-    "adds r0, r6, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0a94\n"
-    "ldr r1, .Lcarpenter_5_0a90\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lcarpenter_5_0a9c\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0a8c: .word 0x70c\n"
-    ".Lcarpenter_5_0a90: .word gText_Carpenter_NeedAnythingElse\n"
-    ".Lcarpenter_5_0a94:\n"
-    "ldr r1, .Lcarpenter_5_0ab8\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lcarpenter_5_0a9c:\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r1, r6, r5\n"
-    "movs r0, #0xb\n"
-    "str r0, [r1]\n"
-    "bl .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0ab8: .word gText_Carpenter_AreYouSureNow\n"
-    ".Lcarpenter_5_0abc:\n"
-    "ldr r0, [r6, #0x14]\n"
-    "ldr r1, [r6, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Lcarpenter_5_0ad4\n"
-    "lsls r0, r1, #2\n"
-    "adds r0, r0, r6\n"
-    "ldr r7, .Lcarpenter_5_0b10\n"
-    "adds r0, r0, r7\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__22CarpenterShopSceneCoreUi\n"
-    ".Lcarpenter_5_0ad4:\n"
-    "ldr r0, [r6, #0x10]\n"
-    "str r0, [r6, #0x14]\n"
-    "movs r0, #0xe2\n"
-    "lsls r0, r0, #3\n"
-    "adds r5, r6, r0\n"
-    "ldr r1, [r5]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateShopInputState\n"
-    "ldr r1, .Lcarpenter_5_0b14\n"
-    "adds r0, r6, r1\n"
-    "ldrb r4, [r0]\n"
-    "cmp r4, #0\n"
-    "bne .Lcarpenter_5_0af2\n"
-    "b .Lcarpenter_5_0cb0\n"
-    ".Lcarpenter_5_0af2:\n"
-    "movs r4, #0\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r0, r5, r0\n"
-    "ldr r0, [r0]\n"
-    "subs r0, #0xb\n"
-    "cmp r0, #8\n"
-    "bhi .Lcarpenter_5_0bce\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lcarpenter_5_0b18\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0b10: .word 0x714\n"
-    ".Lcarpenter_5_0b14: .word 0x6a1\n"
-    ".Lcarpenter_5_0b18: .word .Lcarpenter_5_0b1c\n"
-    ".Lcarpenter_5_0b1c: .word .Lcarpenter_5_0b40\n"
-    ".word .Lcarpenter_5_0b4e\n"
-    ".word .Lcarpenter_5_0b5c\n"
-    ".word .Lcarpenter_5_0b6a\n"
-    ".word .Lcarpenter_5_0b78\n"
-    ".word .Lcarpenter_5_0b86\n"
-    ".word .Lcarpenter_5_0b98\n"
-    ".word .Lcarpenter_5_0baa\n"
-    ".word .Lcarpenter_5_0bbc\n"
-    ".Lcarpenter_5_0b40:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetWindowStyle__C9FarmHouse\n"
-    "b .Lcarpenter_5_0ba4\n"
-    ".Lcarpenter_5_0b4e:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetWindowStyle__C9FarmHouse\n"
-    "b .Lcarpenter_5_0bb6\n"
-    ".Lcarpenter_5_0b5c:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r5, #0xfa\n"
-    "lsls r5, r5, #1\n"
-    "adds r0, r0, r5\n"
-    "bl GetWindowStyle__C9FarmHouse\n"
-    "b .Lcarpenter_5_0b92\n"
-    ".Lcarpenter_5_0b6a:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r7, #0xfa\n"
-    "lsls r7, r7, #1\n"
-    "adds r0, r0, r7\n"
-    "bl GetDoghouseStyle__C9FarmHouse\n"
-    "b .Lcarpenter_5_0ba4\n"
-    ".Lcarpenter_5_0b78:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetDoghouseStyle__C9FarmHouse\n"
-    "b .Lcarpenter_5_0bb6\n"
-    ".Lcarpenter_5_0b86:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetDoghouseStyle__C9FarmHouse\n"
-    ".Lcarpenter_5_0b92:\n"
-    "cmp r0, #2\n"
-    "bne .Lcarpenter_5_0bce\n"
-    "b .Lcarpenter_5_0bd2\n"
-    ".Lcarpenter_5_0b98:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetMailboxStyle__C9FarmHouse\n"
-    ".Lcarpenter_5_0ba4:\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_0bce\n"
-    "b .Lcarpenter_5_0bd2\n"
-    ".Lcarpenter_5_0baa:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r5, #0xfa\n"
-    "lsls r5, r5, #1\n"
-    "adds r0, r0, r5\n"
-    "bl GetMailboxStyle__C9FarmHouse\n"
-    ".Lcarpenter_5_0bb6:\n"
-    "cmp r0, #1\n"
-    "bne .Lcarpenter_5_0bce\n"
-    "b .Lcarpenter_5_0bd2\n"
-    ".Lcarpenter_5_0bbc:\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r7, #0xfa\n"
-    "lsls r7, r7, #1\n"
-    "adds r0, r0, r7\n"
-    "bl GetMailboxStyle__C9FarmHouse\n"
-    "cmp r0, #2\n"
-    "bne .Lcarpenter_5_0bce\n"
-    "movs r4, #1\n"
-    ".Lcarpenter_5_0bce:\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_0bf4\n"
-    ".Lcarpenter_5_0bd2:\n"
-    "ldr r1, .Lcarpenter_5_0bf0\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "b .Lcarpenter_5_0c80\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0bf0: .word gText_Carpenter_SameCurrentShape\n"
-    ".Lcarpenter_5_0bf4:\n"
-    "add r4, sp, #0x14\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "ldr r3, .Lcarpenter_5_0c48\n"
-    "adds r0, r0, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r1, r0, #2\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_0c4c\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r5, r7}\n"
-    "stm r0!, {r2, r5, r7}\n"
-    "ldm r1!, {r3, r5}\n"
-    "stm r0!, {r3, r5}\n"
-    "ldr r1, [r6, #8]\n"
-    "ldr r7, .Lcarpenter_5_0c50\n"
-    "adds r0, r1, r7\n"
-    "ldr r2, [r0]\n"
-    "movs r3, #0\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r2, r0\n"
-    "bhs .Lcarpenter_5_0c28\n"
-    "movs r3, #1\n"
-    ".Lcarpenter_5_0c28:\n"
-    "cmp r3, #0\n"
-    "beq .Lcarpenter_5_0c58\n"
-    "ldr r1, .Lcarpenter_5_0c54\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r6, r2\n"
-    "b .Lcarpenter_5_0c80\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0c48: .word 0x714\n"
-    ".Lcarpenter_5_0c4c: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_0c50: .word 0x1aa8\n"
-    ".Lcarpenter_5_0c54: .word gText_Carpenter_InsufficientGold\n"
-    ".Lcarpenter_5_0c58:\n"
-    "adds r0, r1, #0\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, [r4, #8]\n"
-    "cmp r0, r1\n"
-    "bhs .Lcarpenter_5_0c8c\n"
-    "ldr r1, .Lcarpenter_5_0c88\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    ".Lcarpenter_5_0c80:\n"
-    "movs r0, #4\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0c88: .word gText_Carpenter_InsufficientLumber\n"
-    ".Lcarpenter_5_0c8c:\n"
-    "ldr r1, .Lcarpenter_5_0cac\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "movs r0, #8\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0cac: .word gText_Carpenter_ThreeDayConfirmation\n"
-    ".Lcarpenter_5_0cb0:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_0cc0\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0cc0:\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__22CarpenterShopSceneCore\n"
-    "adds r7, r0, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r6, r2]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r6, r3\n"
-    "str r4, [r0]\n"
-    "b .Lcarpenter_5_0f64\n"
-    ".Lcarpenter_5_0cfc:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "adds r4, r0, #0\n"
-    "movs r0, #1\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .Lcarpenter_5_0d0e\n"
-    "b .Lcarpenter_5_0e70\n"
-    ".Lcarpenter_5_0d0e:\n"
-    "ldr r4, .Lcarpenter_5_0d70\n"
-    "adds r0, r6, r4\n"
-    "ldr r7, [r0, #0x14]\n"
-    "movs r5, #1\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "add r0, sp, #0x14\n"
-    "mov r8, r0\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r1, r6\n"
-    "mov sb, r1\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "add r0, sb\n"
-    "ldr r0, [r0]\n"
-    "lsls r1, r0, #2\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_0d74\n"
-    "mov r0, r8\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldm r1!, {r2, r3}\n"
-    "stm r0!, {r2, r3}\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lcarpenter_5_0d78\n"
-    "adds r0, r0, r4\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2, #4]\n"
-    "muls r1, r7, r1\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r6, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "mov r3, sb\n"
-    "adds r4, r3, r0\n"
-    "ldr r4, [r4]\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_0d7c\n"
-    "cmp r4, #1\n"
-    "beq .Lcarpenter_5_0d90\n"
-    "b .Lcarpenter_5_0e1c\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0d70: .word 0x684\n"
-    ".Lcarpenter_5_0d74: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_0d78: .word 0x1aa8\n"
-    ".Lcarpenter_5_0d7c:\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "adds r1, r7, #0\n"
-    "bl AddStoredLumber__4FarmUi\n"
-    "ldr r1, .Lcarpenter_5_0d8c\n"
-    "b .Lcarpenter_5_0e06\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0d8c: .word gText_Carpenter_StoreLumber\n"
-    ".Lcarpenter_5_0d90:\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r4, .Lcarpenter_5_0df8\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0dbe\n"
-    "ldr r4, [r6, #8]\n"
-    "ldr r5, .Lcarpenter_5_0df8\n"
-    "adds r4, r4, r5\n"
-    "mov r5, sp\n"
-    "adds r5, #0x55\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #0x5a\n"
-    "bl __7ArticleUi\n"
-    "ldrb r1, [r5]\n"
-    "adds r0, r4, #0\n"
-    "bl SetHeldArticle\n"
-    "subs r7, #1\n"
-    "movs r5, #0\n"
-    ".Lcarpenter_5_0dbe:\n"
-    "cmp r7, #0\n"
-    "beq .Lcarpenter_5_0e14\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lcarpenter_5_0dfc\n"
-    "adds r0, r0, r1\n"
-    "movs r1, #0x5a\n"
-    "adds r2, r7, #0\n"
-    "bl AddAmountOfArticle__8RucksackUiUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r7, r4\n"
-    "bls .Lcarpenter_5_0dd8\n"
-    "movs r5, #0\n"
-    ".Lcarpenter_5_0dd8:\n"
-    "cmp r4, #0\n"
-    "beq .Lcarpenter_5_0e14\n"
-    "ldr r0, [r6, #8]\n"
-    "movs r2, #0xfa\n"
-    "lsls r2, r2, #1\n"
-    "adds r0, r0, r2\n"
-    "bl GetShelf__9FarmHouse\n"
-    "movs r1, #0x5a\n"
-    "adds r2, r4, #0\n"
-    "bl AddAmountOf__5ShelfUiUi\n"
-    "cmp r5, #0\n"
-    "beq .Lcarpenter_5_0e04\n"
-    "ldr r1, .Lcarpenter_5_0e00\n"
-    "b .Lcarpenter_5_0e06\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0df8: .word 0x1c2c\n"
-    ".Lcarpenter_5_0dfc: .word 0x1c38\n"
-    ".Lcarpenter_5_0e00: .word gText_Carpenter_DeliveryAll\n"
-    ".Lcarpenter_5_0e04:\n"
-    "ldr r1, .Lcarpenter_5_0e10\n"
-    ".Lcarpenter_5_0e06:\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lcarpenter_5_0e1c\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0e10: .word gText_Carpenter_DeliverySome\n"
-    ".Lcarpenter_5_0e14:\n"
-    "ldr r1, .Lcarpenter_5_0e60\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lcarpenter_5_0e1c:\n"
-    "ldr r3, .Lcarpenter_5_0e64\n"
-    "adds r0, r6, r3\n"
-    "movs r5, #1\n"
-    "strb r5, [r0]\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r4, r6, r7\n"
-    "movs r0, #0xa\n"
-    "str r0, [r4]\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "bl GetStoredLumberCount__C4Farm\n"
-    "ldr r1, .Lcarpenter_5_0e68\n"
-    "cmp r0, r1\n"
-    "beq .Lcarpenter_5_0e4a\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0e4a:\n"
-    "ldr r0, .Lcarpenter_5_0e6c\n"
-    "adds r1, r6, r0\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0e56\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0e56:\n"
-    "strb r5, [r1]\n"
-    "movs r0, #5\n"
-    "str r0, [r4]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0e60: .word gText_Carpenter_PurchaseComplete\n"
-    ".Lcarpenter_5_0e64: .word 0x70c\n"
-    ".Lcarpenter_5_0e68: .word 0x3e7\n"
-    ".Lcarpenter_5_0e6c: .word 0x61f0\n"
-    ".Lcarpenter_5_0e70:\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_0ea8\n"
-    "ldr r1, .Lcarpenter_5_0ea4\n"
-    "adds r0, r6, r1\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r6, r2\n"
-    "str r4, [r0]\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r3, #0xaa\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateDescription__22CarpenterShopSceneCoreUi\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0ea4: .word 0x684\n"
-    ".Lcarpenter_5_0ea8:\n"
-    "ldr r4, .Lcarpenter_5_0ebc\n"
-    "adds r1, r6, r4\n"
-    "ldrb r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "bne .Lcarpenter_5_0eb4\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0eb4:\n"
-    "adds r0, r1, #0\n"
-    "bl Update__26UiPurchaseQuantitySelector\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0ebc: .word 0x684\n"
-    ".Lcarpenter_5_0ec0:\n"
-    "movs r5, #0xd4\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_0ece\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0ece:\n"
-    "movs r7, #0xd2\n"
-    "lsls r7, r7, #2\n"
-    "adds r0, r6, r7\n"
-    "bl HideUiWindowPortrait\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #1\n"
-    "str r0, [r1]\n"
-    "subs r0, #2\n"
-    "str r0, [r6, #0x14]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0ee8:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_0ef6\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0ef6:\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r6, r2\n"
-    "bl HideUiWindowPortrait\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "subs r0, #1\n"
-    "str r0, [r6, #0x14]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0f10:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_0f1e\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0f1e:\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r6, r5\n"
-    "bl HideUiWindowPortrait\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r0, r6, r7\n"
-    "movs r4, #0\n"
-    "str r4, [r0]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__22CarpenterShopSceneCore\n"
-    "adds r7, r0, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r6, r2]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    ".Lcarpenter_5_0f64:\n"
-    "str r4, [r6, #0x10]\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r6, #0x14]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0f6e:\n"
-    "movs r3, #0xd4\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r6, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_0f7c\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0f7c:\n"
-    "movs r5, #0xd2\n"
-    "lsls r5, r5, #2\n"
-    "adds r4, r6, r5\n"
-    "adds r0, r4, #0\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r7, #0xaa\n"
-    "lsls r7, r7, #2\n"
-    "adds r0, r0, r7\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #7\n"
-    "bne .Lcarpenter_5_0fbc\n"
-    "ldr r1, .Lcarpenter_5_0fb4\n"
-    "ldr r2, .Lcarpenter_5_0fb8\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r0, [sp, #0xc]\n"
-    "adds r0, r4, #0\n"
-    "movs r3, #0\n"
-    "bl SetUiWindowChoices\n"
-    "b .Lcarpenter_5_0fd2\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0fb4: .word gText_Carpenter_Build\n"
-    ".Lcarpenter_5_0fb8: .word gText_Carpenter_DontBuild\n"
-    ".Lcarpenter_5_0fbc:\n"
-    "ldr r1, .Lcarpenter_5_0fe0\n"
-    "ldr r2, .Lcarpenter_5_0fe4\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r0, [sp, #0xc]\n"
-    "adds r0, r4, #0\n"
-    "movs r3, #0\n"
-    "bl SetUiWindowChoices\n"
-    ".Lcarpenter_5_0fd2:\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #7\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_0fe0: .word gText_Carpenter_Upgrade\n"
-    ".Lcarpenter_5_0fe4: .word gText_Carpenter_DontUpgrade\n"
-    ".Lcarpenter_5_0fe8:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_0ff6\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_0ff6:\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r2, r2, r6\n"
-    "mov sb, r2\n"
-    "mov r0, sb\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "mov sl, r0\n"
-    "cmp r0, #1\n"
-    "beq .Lcarpenter_5_1010\n"
-    "cmp r0, #2\n"
-    "beq .Lcarpenter_5_10e8\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_1010:\n"
-    "add r4, sp, #0x14\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "movs r3, #0xaa\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r0, r3\n"
-    "ldr r0, [r0]\n"
-    "lsls r1, r0, #2\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_10d0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r5, r7}\n"
-    "stm r0!, {r2, r5, r7}\n"
-    "ldm r1!, {r3, r5}\n"
-    "stm r0!, {r3, r5}\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r7, .Lcarpenter_5_10d4\n"
-    "adds r0, r0, r7\n"
-    "ldr r1, [r4, #0xc]\n"
-    "bl OrderConstruction__4GotzUi\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lcarpenter_5_10d8\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r4, #4]\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r6, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "ldr r1, [r4, #8]\n"
-    "bl SubtractStoredLumber__4FarmUi\n"
-    "ldr r2, .Lcarpenter_5_10dc\n"
-    "adds r2, r2, r6\n"
-    "mov r8, r2\n"
-    "ldrb r0, [r2]\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_10aa\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "bl ClearScrollBuffer\n"
-    "adds r0, r6, #0\n"
-    "bl DrawCatalog__22CarpenterShopSceneCore\n"
-    "adds r7, r0, #0\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r6, #0xc]\n"
-    "movs r3, #0xc9\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #0x28\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r6, r2]\n"
-    "bl ResetScrollPosition\n"
-    "ldr r0, [r6, #0x1c]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "str r4, [r6, #0x10]\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r6, #0x14]\n"
-    "mov r3, r8\n"
-    "strb r5, [r3]\n"
-    ".Lcarpenter_5_10aa:\n"
-    "ldr r1, .Lcarpenter_5_10e0\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "mov r0, sb\n"
-    "movs r1, #0xad\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0xa\n"
-    "str r0, [r1]\n"
-    "ldr r5, .Lcarpenter_5_10e4\n"
-    "adds r0, r6, r5\n"
-    "mov r7, sl\n"
-    "strb r7, [r0]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_10d0: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_10d4: .word 0x1f64\n"
-    ".Lcarpenter_5_10d8: .word 0x1aa8\n"
-    ".Lcarpenter_5_10dc: .word 0x61f0\n"
-    ".Lcarpenter_5_10e0: .word gText_Carpenter_StartUpgradeTomorrow\n"
-    ".Lcarpenter_5_10e4: .word 0x70c\n"
-    ".Lcarpenter_5_10e8:\n"
-    "ldr r1, .Lcarpenter_5_1104\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "mov r0, sb\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r6, r0\n"
-    "movs r0, #0xa\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
+
+                            char * buffer = &quantity_description[0];
+                            u32 terminator = 0;
+                            *buffer = terminator;
+                            description = &quantity_description;
+                            AppendCarpenterQuantity(*description, gText_Carpenter_GoldenLumberHeader, terminator);
+                            ShowOwnedQuantity(this, description, quantity_text);
+                        }
+                    }
+                    break;
+                }
+
+                case CARPENTER_FIRST_HOUSE_EXTENSION:
+                case CARPENTER_SECOND_HOUSE_EXTENSION:
+                case CARPENTER_ADD_BATHTUB:
+                case CARPENTER_EXPAND_COOP:
+                case CARPENTER_EXPAND_BARN:
+                case CARPENTER_BUILD_TOWN_COTTAGE:
+                    if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
+                        SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        GameStateSaveImage * game;
+                        // Weight the save pointer load to keep it live through the price check.
+                        THUMB_REGISTER_SCOPE(4, game = save);
+                        balance = game->money_account.GetBalance();
+                        bool insufficient = balance < entry->gold_cost;
+                        if (insufficient) {
+                            SetShopMessageText(this, gText_Carpenter_InsufficientGold);
+                            dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                            phase = CLOSE_MAIN_MESSAGE;
+                        } else if (game->farm.GetStoredLumberCount() < entry->lumber_cost) {
+                            SetShopMessageText(this, gText_Carpenter_InsufficientLumber);
+                            dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                            phase = CLOSE_MAIN_MESSAGE;
+                        } else {
+                            SetShopMessageText(this, gText_Carpenter_ThreeDayConfirmation);
+                            dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                            phase = OFFER_CONSTRUCTION;
+                        }
+                    }
+                    break;
+
+                case CARPENTER_REMODEL_WINDOW:
+                    if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
+                        SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        ClearScrollBuffer(scroll.value);
+                        row_count = DrawRemodelChoices(CARPENTER_REMODEL_WINDOW);
+                        RepositionCarpenterCatalog(this, row_count);
+                        ResetRemodelRange(&remodel_catalog,
+                            remodel_catalog.Begin(), remodel_catalog.End());
+                        AddRemodelChoice(CARPENTER_WINDOW_WITH_SHUTTERS, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_WINDOW_WITHOUT_SHUTTERS, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_ROUND_WINDOW, &remodel_catalog);
+                        selected_row = 0;
+                        previous_selected_row = -1;
+                        phase = SELECT_REMODEL;
+                    }
+                    break;
+
+                case CARPENTER_REMODEL_DOGHOUSE:
+                    if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
+                        SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        ClearScrollBuffer(scroll.value);
+                        row_count = DrawRemodelChoices(CARPENTER_REMODEL_DOGHOUSE);
+                        RepositionCarpenterCatalog(this, row_count);
+                        ResetRemodelRange(&remodel_catalog,
+                            remodel_catalog.Begin(), remodel_catalog.End());
+                        AddRemodelChoice(CARPENTER_RED_DOGHOUSE, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_BLUE_DOGHOUSE, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_STRANGE_DOGHOUSE, &remodel_catalog);
+                        selected_row = 0;
+                        previous_selected_row = -1;
+                        phase = SELECT_REMODEL;
+                    }
+                    break;
+
+                case CARPENTER_REMODEL_MAILBOX:
+                    if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
+                        SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_MAIN_MESSAGE;
+                    } else {
+                        ClearScrollBuffer(scroll.value);
+                        row_count = DrawRemodelChoices(CARPENTER_REMODEL_MAILBOX);
+                        RepositionCarpenterCatalog(this, row_count);
+                        ResetRemodelRange(&remodel_catalog,
+                            remodel_catalog.Begin(), remodel_catalog.End());
+                        AddRemodelChoice(CARPENTER_RED_MAILBOX, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_BLUE_MAILBOX, &remodel_catalog);
+                        AddRemodelChoice(CARPENTER_STRANGE_MAILBOX, &remodel_catalog);
+                        selected_row = 0;
+                        previous_selected_row = -1;
+                        phase = SELECT_REMODEL;
+                    }
+                    break;
+                }
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&state) & B_BUTTON)) {
+                if (has_purchased)
+                    SetShopMessageText(this, gText_Carpenter_NeedAnythingElse);
+                else
+                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
+                dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                phase = LEAVE_SHOP;
+            }
+            break;
+
+        case SELECT_REMODEL:
+            if (previous_selected_row != static_cast<i32>(selected_row))
+                UpdateDescription(remodel_catalog[selected_row]);
+            previous_selected_row = selected_row;
+            UpdateShopInputState(this, remodel_catalog.Size());
+            if (confirm_ready) {
+                bool same_style = false;
+
+                switch (remodel_catalog[selected_row]) {
+                case CARPENTER_WINDOW_WITH_SHUTTERS:
+                    if (save->farm.farm_house.GetWindowStyle() == 0)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_WINDOW_WITHOUT_SHUTTERS:
+                    if (save->farm.farm_house.GetWindowStyle() == 1)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_ROUND_WINDOW:
+                    if (save->farm.farm_house.GetWindowStyle() == 2)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_RED_DOGHOUSE:
+                    if (save->farm.farm_house.GetDoghouseStyle() == 0)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_BLUE_DOGHOUSE:
+                    if (save->farm.farm_house.GetDoghouseStyle() == 1)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_STRANGE_DOGHOUSE:
+                    if (save->farm.farm_house.GetDoghouseStyle() == 2)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_RED_MAILBOX:
+                    if (save->farm.farm_house.GetMailboxStyle() == 0)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_BLUE_MAILBOX:
+                    if (save->farm.farm_house.GetMailboxStyle() == 1)
+                        same_style = true;
+                    break;
+
+                case CARPENTER_STRANGE_MAILBOX:
+                    if (save->farm.farm_house.GetMailboxStyle() == 2)
+                        same_style = true;
+                    break;
+                }
+                if (same_style) {
+                    SetShopMessageText(this, gText_Carpenter_SameCurrentShape);
+                    dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                    phase = CLOSE_REMODEL_MESSAGE;
+                } else {
+                    CarpenterCatalogEntry * entry = &selection.entry;
+                    *entry = gCarpenterCatalog[remodel_catalog[selected_row]];
+                    GameStateSaveImage * game;
+                    // Weight the save pointer load to keep it live through the price check.
+                    THUMB_REGISTER_SCOPE(11, game = save);
+                    balance = game->money_account.GetBalance();
+                    bool insufficient = balance < entry->gold_cost;
+                    if (insufficient) {
+                        SetShopMessageText(this, gText_Carpenter_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_REMODEL_MESSAGE;
+                    } else if (game->farm.GetStoredLumberCount() < entry->lumber_cost) {
+                        SetShopMessageText(this, gText_Carpenter_InsufficientLumber);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = CLOSE_REMODEL_MESSAGE;
+                    } else {
+                        SetShopMessageText(this, gText_Carpenter_ThreeDayConfirmation);
+                        dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                        phase = OFFER_REMODEL;
+                    }
+                }
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&state) & B_BUTTON)) {
+                ClearScrollBuffer(scroll.value);
+                row_count = DrawCatalog();
+                RepositionCarpenterCatalog(this, row_count);
+                phase = SELECT_PRODUCT;
+                selected_row = 0;
+                previous_selected_row = -1;
+            }
+            break;
+
+        case CHOOSE_QUANTITY:
+            if (GetHardwarePressedKeys(&state) & A_BUTTON) {
+                u32 quantity = quantity_selector.GetQuantity();
+                bool all_to_shelf = true;
+                quantity_selector.Hide();
+                CarpenterCatalogEntry * entry = &selection.entry;
+                *entry = gCarpenterCatalog[catalog[selected_row]];
+                SubtractMoneyFromAccount(&save->money_account, quantity * entry->gold_cost);
+                DrawShopMoney(this);
+
+                switch (catalog[selected_row]) {
+                case CARPENTER_BUY_LUMBER: {
+                    save->farm.AddStoredLumber(quantity);
+                    SetShopMessageText(this, gText_Carpenter_StoreLumber);
+                    break;
+                }
+
+                case CARPENTER_BUY_GOLDEN_LUMBER: {
+                    if (IsHeldItemEmpty(&save->farmer.held_item)) {
+                        SetHeldArticle(&save->farmer.held_item, Article(ITEM_ARTICLE_GOLDEN_LUMBER));
+                        --quantity;
+                        all_to_shelf = false;
+                    }
+                    u32 remaining;
+                    if (quantity != 0) {
+                        remaining = save->farmer.rucksack.AddAmountOfArticle(ITEM_ARTICLE_GOLDEN_LUMBER, quantity);
+                        if (quantity > remaining)
+                            all_to_shelf = false;
+                        if (remaining != 0) {
+                            save->farm.farm_house.GetShelf()->AddAmountOf(ITEM_ARTICLE_GOLDEN_LUMBER, remaining);
+                            if (all_to_shelf)
+                                SetShopMessageText(this, gText_Carpenter_DeliveryAll);
+                            else
+                                SetShopMessageText(this, gText_Carpenter_DeliverySome);
+                            break;
+                        }
+                    }
+                    SetShopMessageText(this, gText_Carpenter_PurchaseComplete);
+                    break;
+                }
+                }
+                has_purchased = true;
+                dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                phase = OFFER_MORE;
+                if (save->farm.GetStoredLumberCount() == Farm::MAX_STORED_LUMBER && !lumber_bin_was_full) {
+                    lumber_bin_was_full = true;
+                    phase = REBUILD_MAIN_CATALOG;
+                }
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&state) & B_BUTTON)) {
+                quantity_selector.Hide();
+                phase = SELECT_PRODUCT;
+                UpdateDescription(catalog[selected_row]);
+            } else if (quantity_selector.IsActive()) {
+                quantity_selector.Update();
+            }
+            break;
+
+        case CLOSE_REMODEL_MESSAGE:
+            if (dialog_state == 3) {
+                HideUiWindowPortrait(&dialog);
+                phase = SELECT_REMODEL;
+                previous_selected_row = -1;
+            }
+            break;
+
+        case CLOSE_MAIN_MESSAGE:
+            if (dialog_state == 3) {
+                HideUiWindowPortrait(&dialog);
+                phase = SELECT_PRODUCT;
+                previous_selected_row = -1;
+            }
+            break;
+
+        case REBUILD_MAIN_CATALOG:
+            if (dialog_state == 3) {
+                HideUiWindowPortrait(&dialog);
+                phase = SELECT_PRODUCT;
+
+                ClearScrollBuffer(scroll.value);
+                row_count = DrawCatalog();
+                RepositionCarpenterCatalog(this, row_count);
+                selected_row = 0;
+                previous_selected_row = -1;
+            }
+            break;
+
+        case OFFER_CONSTRUCTION:
+            if (dialog_state == 3) {
+                HideUiWindowPortrait(&dialog);
+                if (catalog[selected_row] == CARPENTER_BUILD_TOWN_COTTAGE)
+                    SetUiWindowChoices(&dialog, gText_Carpenter_Build, gText_Carpenter_DontBuild,
+                    nullptr, nullptr, nullptr, nullptr, nullptr);
+                else
+                    SetUiWindowChoices(&dialog, gText_Carpenter_Upgrade, gText_Carpenter_DontUpgrade,
+                    nullptr, nullptr, nullptr, nullptr, nullptr);
+                phase = CONFIRM_CONSTRUCTION;
+            }
+            break;
+
+        case CONFIRM_CONSTRUCTION:
+            if (dialog_state == 3) {
+                switch (dialog.GetChoiceResult()) {
+                case 1: {
+                    CarpenterCatalogEntry * entry = &selection.entry;
+                    *entry = gCarpenterCatalog[catalog[selected_row]];
+                    save->npcs.gotz.OrderConstruction(entry->construction);
+                    SubtractMoneyFromAccount(&save->money_account, entry->gold_cost);
+                    DrawShopMoney(this);
+                    save->farm.SubtractStoredLumber(entry->lumber_cost);
+                    if (lumber_bin_was_full) {
+                        ClearScrollBuffer(scroll.value);
+                        row_count = DrawCatalog();
+                        RepositionCarpenterCatalog(this, row_count);
+                        selected_row = 0;
+                        previous_selected_row = -1;
+                        lumber_bin_was_full = false;
+                    }
+                    SetShopMessageText(this, gText_Carpenter_StartUpgradeTomorrow);
+                    dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
+                    phase = OFFER_MORE;
+                    has_purchased = true;
+                    break;
+                }
+
+                case 2:
 #if defined(REGION_US) || defined(REGION_EU)
-    ".Lcarpenter_5_1104: .word gText_Carpenter_AreYouSureNow_2\n"
+                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow_2);
 #elif defined(REGION_JP) || defined(REGION_DE)
-    ".Lcarpenter_5_1104: .word gText_Carpenter_AreYouSureNow\n"
+                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
 #endif
-    ".Lcarpenter_5_1108:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_1116\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_1116:\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r4, r6, r2\n"
-    "adds r0, r4, #0\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r1, .Lcarpenter_5_1144\n"
-    "ldr r2, .Lcarpenter_5_1148\n"
-    "movs r0, #0\n"
-    "str r0, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r0, [sp, #0xc]\n"
-    "adds r0, r4, #0\n"
-    "movs r3, #0\n"
-    "bl SetUiWindowChoices\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #9\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_1144: .word gText_Carpenter_Upgrade\n"
-    ".Lcarpenter_5_1148: .word gText_Carpenter_DontUpgrade\n"
-    ".Lcarpenter_5_114c:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lcarpenter_5_115a\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_115a:\n"
-    "movs r7, #0xd2\n"
-    "lsls r7, r7, #2\n"
-    "adds r5, r6, r7\n"
-    "adds r0, r5, #0\n"
-    "bl GetChoiceResult__C12UiStateOwner\n"
-    "mov r8, r0\n"
-    "cmp r0, #1\n"
-    "beq .Lcarpenter_5_1172\n"
-    "cmp r0, #2\n"
-    "beq .Lcarpenter_5_120c\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".Lcarpenter_5_1172:\n"
-    "add r4, sp, #0x14\n"
-    "ldr r0, [r6, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r6\n"
-    "ldr r1, .Lcarpenter_5_11f0\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "lsls r1, r0, #2\n"
-    "adds r1, r1, r0\n"
-    "lsls r1, r1, #2\n"
-    "ldr r2, .Lcarpenter_5_11f4\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r1, r2\n"
-    "ldm r1!, {r2, r3, r7}\n"
-    "stm r0!, {r2, r3, r7}\n"
-    "ldm r1!, {r2, r3}\n"
-    "stm r0!, {r2, r3}\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r7, .Lcarpenter_5_11f8\n"
-    "adds r0, r0, r7\n"
-    "ldr r1, [r4, #0xc]\n"
-    "bl OrderConstruction__4GotzUi\n"
-    "ldr r0, [r6, #8]\n"
-    "ldr r1, .Lcarpenter_5_11fc\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r4, #4]\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r6, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [r6, #8]\n"
-    "adds r0, #0x14\n"
-    "ldr r1, [r4, #8]\n"
-    "bl SubtractStoredLumber__4FarmUi\n"
-    "ldr r2, .Lcarpenter_5_1200\n"
-    "adds r1, r6, r2\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "beq .Lcarpenter_5_11ca\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lcarpenter_5_11ca:\n"
-    "ldr r1, .Lcarpenter_5_1204\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #0xad\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r6, r3\n"
-    "movs r0, #5\n"
-    "str r0, [r1]\n"
-    "ldr r4, .Lcarpenter_5_1208\n"
-    "adds r0, r6, r4\n"
-    "mov r5, r8\n"
-    "strb r5, [r0]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_11f0: .word 0x714\n"
-    ".Lcarpenter_5_11f4: .word gCarpenterCatalog\n"
-    ".Lcarpenter_5_11f8: .word 0x1f64\n"
-    ".Lcarpenter_5_11fc: .word 0x1aa8\n"
-    ".Lcarpenter_5_1200: .word 0x61f0\n"
-    ".Lcarpenter_5_1204: .word gText_Carpenter_StartUpgradeTomorrow\n"
-    ".Lcarpenter_5_1208: .word 0x70c\n"
-    ".Lcarpenter_5_120c:\n"
-    "ldr r1, .Lcarpenter_5_1228\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r7, #0xe1\n"
-    "lsls r7, r7, #3\n"
-    "adds r1, r6, r7\n"
-    "movs r0, #5\n"
-    "str r0, [r1]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
+                    dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                    phase = OFFER_MORE;
+                    break;
+                }
+            }
+            break;
+
+        case OFFER_REMODEL:
+            if (dialog_state == 3) {
+                HideUiWindowPortrait(&dialog);
+                SetUiWindowChoices(&dialog, gText_Carpenter_Upgrade, gText_Carpenter_DontUpgrade,
+                    nullptr, nullptr, nullptr, nullptr, nullptr);
+                phase = CONFIRM_REMODEL;
+            }
+            break;
+
+        case CONFIRM_REMODEL:
+            if (dialog_state == 3) {
+                switch (dialog.GetChoiceResult()) {
+                case 1: {
+                    CarpenterCatalogEntry * entry = &selection.entry;
+                    *entry = gCarpenterCatalog[remodel_catalog[selected_row]];
+                    save->npcs.gotz.OrderConstruction(entry->construction);
+                    SubtractMoneyFromAccount(&save->money_account, entry->gold_cost);
+                    DrawShopMoney(this);
+                    save->farm.SubtractStoredLumber(entry->lumber_cost);
+                    if (lumber_bin_was_full)
+                        lumber_bin_was_full = false;
+                    SetShopMessageText(this, gText_Carpenter_StartUpgradeTomorrow);
+                    dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
+                    phase = REBUILD_MAIN_CATALOG;
+                    has_purchased = true;
+                    break;
+                }
+
+                case 2:
 #if defined(REGION_US) || defined(REGION_EU)
-    ".Lcarpenter_5_1228: .word gText_Carpenter_AreYouSureNow_2\n"
+                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow_2);
 #elif defined(REGION_JP) || defined(REGION_DE)
-    ".Lcarpenter_5_1228: .word gText_Carpenter_AreYouSureNow\n"
+                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
 #endif
-    ".Lcarpenter_5_122c:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r6, r1\n"
-    "ldr r4, [r0]\n"
-    "cmp r4, #3\n"
-    "bne .Lcarpenter_5_12a0\n"
-    "ldr r1, .Lcarpenter_5_1258\n"
-    "adds r0, r6, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r6, r2\n"
-    "movs r1, #0xac\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r6, r3\n"
-    "str r4, [r0]\n"
-    "b .Lcarpenter_5_12a0\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_1258: .word gText_Carpenter_NeedAnythingMore\n"
-    ".Lcarpenter_5_125c:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r6, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lcarpenter_5_12a0\n"
-    "ldr r2, [sp, #0x10]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "lsrs r1, r0, #0x1f\n"
-    "cmp r1, #0\n"
-    "bne .Lcarpenter_5_12a0\n"
-    "movs r5, #0xe1\n"
-    "lsls r5, r5, #3\n"
-    "adds r0, r6, r5\n"
-    "str r1, [r0]\n"
-    "movs r7, #1\n"
-    "str r7, [sp, #0x5c]\n"
-    "ldr r1, .Lcarpenter_5_12ac\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r6, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0x10]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lcarpenter_5_12a0:\n"
-    "adds r0, r6, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "bl .Lcarpenter_5_0270\n"
-    ".align 2, 0\n"
-    ".Lcarpenter_5_12ac: .word 0x889\n"
-    ".Lcarpenter_5_12b0:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "add sp, #0x70\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-);
+                    dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                    phase = REBUILD_MAIN_CATALOG;
+                    break;
+                }
+            }
+            break;
+
+        case OFFER_MORE:
+            if (dialog_state == 3) {
+                SetShopMessageText(this, gText_Carpenter_NeedAnythingMore);
+                dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
+                phase = CLOSE_MAIN_MESSAGE;
+            }
+            break;
+
+        case LEAVE_SHOP:
+            if (dialog_state == 3 && !selection.fade.IsQueued()) {
+                phase = SELECT_PRODUCT;
+                finished = true;
+                selection.fade.End(fade_step, 1, 1);
+                GetHardwareCommandList(&state)->Append(selection.fade.object);
+            }
+            break;
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 CarpenterShopScene::CarpenterShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new CarpenterShopSceneCore(image)), continuation(next)
 {
 }
-
-asm_unified(
-    ".text\n"
-);
 
 CarpenterShopScene::~CarpenterShopScene()
 {
