@@ -50,9 +50,6 @@ struct ScrollMenuRows
     inline void PushBack(Row const & value);
 
 private:
-    static inline void * AllocateBytes(u32 bytes);
-    static inline Row * Allocate(u32 count);
-    static inline Row * CopyRows(Row const * first, Row const * last, Row * destination);
     static inline Row * FillRows(Row * first, u32 count, Row const & value);
     inline void Grow(Row * old_end, u32 count, Row const & value);
 

@@ -11,7 +11,6 @@
 #include "font_decimal.hh"
 #include "font_draw.hh"
 #include "gbaio.h"
-#include "hardware_dma_queue.hh"
 
 extern "C" u8 const gCommonIndexedResourceArchive[];
 extern "C" char const gText_FarmStatus_OverviewTitle[];
@@ -199,120 +198,6 @@ FarmStatusScreenCore::FarmStatusScreenCore(GameStateSaveImage * image, u8 argume
     SelectPage(pages[selected_page].page);
 }
 
-// The report inserts into the DMA descriptor range. Using the shorter
-// append-only path changes how agbcp shares the label and row addresses.
-static inline void * AllocateReportBytes(u32 bytes)
-{
-    void * result = malloc(bytes);
-    if (result == nullptr)
-        result = RetryMemoryAllocation(bytes);
-    return result;
-}
-
-template <class Row>
-static inline Row * AllocateReportRows(u32 count)
-{
-    return count != 0
-        ? static_cast<Row *>(AllocateReportBytes(count * sizeof(Row)))
-        : nullptr;
-}
-
-template <class Row>
-static inline Row * CopyReportRows(Row const * first,
-    Row const * last, Row * result)
-{
-    Row * current = result;
-    for (; first != last; ++first, ++current)
-        std::construct(current, *first);
-    return current;
-}
-
-static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDescriptor * position, u32 count,
-    DmaTransferDescriptor const & value, bool at_end)
-{
-    u32 old_size = queue->Size();
-    u32 new_size = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateReportRows<DmaTransferDescriptor>(new_size);
-    DmaTransferDescriptor * end = replacement;
-    end = CopyReportRows(queue->first, position, end);
-    if (count == 1) {
-        std::construct(end, value);
-        ++end;
-    } else {
-        end = std::uninitialized_fill_n(end, count, value);
-    }
-    if (!at_end) {
-        u32 remaining = std::distance(position, queue->last);
-        end = CopyReportRows(position, position + remaining, end);
-    }
-    std::destroy(queue->first, queue->last);
-    if (queue->first != nullptr)
-        free(queue->first);
-    DmaTransferDescriptor * capacity_end = replacement + new_size;
-    queue->first = replacement;
-    queue->last = end;
-    queue->allocation.end = capacity_end;
-}
-
-static inline void AppendReportTransfer(HardwareDmaQueue * queue,
-    DmaTransferDescriptor const & value)
-{
-    if (queue->last != queue->allocation.end) {
-        std::construct(queue->last, value);
-        std::advance(queue->last, 1);
-    } else {
-        GrowReportTransfers(queue, queue->last, 1, value, true);
-    }
-}
-
-static inline void QueueReportTransfer(HardwareDmaQueue * queue, void const * source,
-    void * destination, u32 byte_count)
-{
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(source, destination, byte_count);
-    AppendReportTransfer(queue, transfer);
-}
-
-// The overview appends icons at the end of the live range.
-static inline void GrowReportIcons(ScrollMenuSpriteRows * queue, ScrollMenuSpriteRow * position,
-    u32 count, ScrollMenuSpriteRow const & value)
-{
-    u32 old_size = position - queue->first;
-    u32 new_size = old_size + std::max(old_size, count);
-    ScrollMenuSpriteRow * replacement = AllocateReportRows<ScrollMenuSpriteRow>(new_size);
-    ScrollMenuSpriteRow * end = replacement;
-    end = CopyReportRows(queue->first, position, end);
-    if (count == 1) {
-        std::construct(end, value);
-        ++end;
-    } else {
-        end = std::uninitialized_fill_n(end, count, value);
-    }
-    // The explicit destruction loop keeps the old end live in agbcp.
-    ScrollMenuSpriteRow * const old_last = queue->last;
-    for (ScrollMenuSpriteRow * old = queue->first; old != old_last; ++old)
-        std::destroy(old);
-    if (queue->first != nullptr)
-        free(queue->first);
-    ScrollMenuSpriteRow * capacity_end = replacement;
-    // Advancing the end iterator preserves the stack order of the page labels.
-    std::advance(capacity_end, new_size);
-    queue->first = replacement;
-    queue->last = end;
-    queue->allocation.end = capacity_end;
-}
-
-static inline void AppendReportIcon(ScrollMenuSpriteRows * queue,
-    ScrollMenuSpriteRow const & value)
-{
-    if (queue->last != queue->allocation.end) {
-        std::construct(queue->last, value);
-        ++queue->last;
-    } else {
-        GrowReportIcons(queue, queue->last, 1, value);
-    }
-}
-
 static inline FixedStr<22> FarmStatusTitle(GameStateSaveImage const & image)
 {
     FixedStr<22> title(image.farm.GetName());
@@ -407,7 +292,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 0;
     icon.tiles = gFarmStatusCreatureIcon11Tiles;
     icon.palette = gFarmStatusCreatureIcon11Palette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
     u32 balance = save_image->money_account.balance;
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(balance, &view->rows[row][22], 0x120, 0, 32);
@@ -421,7 +306,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 0;
     icon.tiles = gFarmStatusFarmerPortraitTiles;
     icon.palette = gFarmStatusFarmerPortraitPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
     farmer_name.Clear();
     farmer_name.DrawString(0, 0, save_image->farmer.GetName());
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), farmer_name.TileData(),
@@ -470,7 +355,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
         if (spouse != nullptr) {
             icon.y = row * 8;
             icon.x = 0;
-            AppendReportIcon(&sprites, icon);
+            AppendReportRow(&sprites, icon);
             spouse_name.Clear();
             spouse_name.DrawString(0, 0, save_image->npcs.GetCharacterName(character));
             QueueReportTransfer(GetHardwareDmaQueue(&menu->state), spouse_name.TileData(),
@@ -488,7 +373,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
             icon.x = 120;
             icon.tiles = gFarmStatusChildPortraitTiles;
             icon.palette = gFarmStatusChildPortraitPalette;
-            AppendReportIcon(&sprites, icon);
+            AppendReportRow(&sprites, icon);
             child_name.Clear();
             child_name.DrawString(0, 0, child->GetName());
             QueueReportTransfer(GetHardwareDmaQueue(&menu->state), child_name.TileData(),
@@ -506,7 +391,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 0;
     icon.tiles = gAnimalFestivalIcon09Tiles;
     icon.palette = gAnimalFestivalIcon09Palette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
     if (save_image->dog.IsFestivalWinner())
         Fill2DGfxTilemapRect(&view->rows[row - 2][0], static_cast<u16>(champion_tile), 2, 2, 1, 32);
     dog_name.Clear();
@@ -524,7 +409,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
         icon.x = 120;
         icon.tiles = gFarmStatusHorsePortraitTiles;
         icon.palette = gFarmStatusHorsePortraitPalette;
-        AppendReportIcon(&sprites, icon);
+        AppendReportRow(&sprites, icon);
         if (horse->IsFestivalWinner())
             Fill2DGfxTilemapRect(&view->rows[row - 2][15],
                 static_cast<u16>(champion_tile), 2, 2, 1, 32);
@@ -544,7 +429,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 32;
     icon.tiles = gAdultChickenIconTiles;
     icon.palette = gAdultChickenIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.coop.CountChickens(), &view->rows[row][9], 0x120, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -554,7 +439,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 148;
     icon.tiles = gFarmStatusChickenCountIconTiles;
     icon.palette = gFarmStatusChickenCountIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.coop.GetStoredBushelCount(),
         &view->rows[row][25], 0x120, 0, 32);
@@ -569,7 +454,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 32;
     icon.tiles = gAdultCowIconTiles;
     icon.palette = gAdultCowIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.barn.CountCows(), &view->rows[row][9], 0x120, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -579,7 +464,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 148;
     icon.tiles = gFarmStatusCowCountIconTiles;
     icon.palette = gFarmStatusCowCountIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.barn.GetStoredBushelCount(),
         &view->rows[row][25], 0x120, 0, 32);
@@ -594,7 +479,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 32;
     icon.tiles = gAdultSheepIconTiles;
     icon.palette = gAdultSheepIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.barn.CountSheeps(), &view->rows[row][9], 0x120, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -607,7 +492,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 32;
     icon.tiles = gFarmStatusSheepCountIconTiles;
     icon.palette = gFarmStatusSheepCountIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->cooking_recipes.CountLearnedRecipes(),
         &view->rows[row][11], 0x120, 0, 32);
@@ -620,7 +505,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.x = 148;
     icon.tiles = gFarmStatusLearnedRecipeCountIconTiles;
     icon.palette = gFarmStatusLearnedRecipeCountIconPalette;
-    AppendReportIcon(&sprites, icon);
+    AppendReportRow(&sprites, icon);
 #if defined(REGION_JP)
     DrawDecimalTo2x2Tilemap(save_image->farm.GetStoredLumberCount(),
         &view->rows[row][25], 0x120, 0, 32);
