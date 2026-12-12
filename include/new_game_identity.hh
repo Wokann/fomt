@@ -1,9 +1,7 @@
 #ifndef NEW_GAME_IDENTITY_HH
 #define NEW_GAME_IDENTITY_HH
 
-// Four fixed form fields are rendered as two tile rows each. Widths are
-// shared with the remaining assembly; field count and height describe this
-// screen's actual format, not arbitrary additional rows or fields.
+// Values and captions occupy two tile rows per field.
 #define NEW_GAME_IDENTITY_FIELD_COUNT 4
 #define NEW_GAME_IDENTITY_TILE_HEIGHT 2
 #define NEW_GAME_IDENTITY_VALUE_WIDTH 12
@@ -12,21 +10,6 @@
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 #define NEW_GAME_IDENTITY_LABEL_WIDTH 14
 #endif
-
-// Each 4bpp tile is 32 bytes. The native buffer has one u32 prefix; the
-// bootstrap has two words.
-#define NEW_GAME_IDENTITY_VALUE_TILE_BYTES (NEW_GAME_IDENTITY_VALUE_WIDTH * NEW_GAME_IDENTITY_TILE_HEIGHT * 32)
-#define NEW_GAME_IDENTITY_LABEL_TILE_BYTES (NEW_GAME_IDENTITY_LABEL_WIDTH * NEW_GAME_IDENTITY_TILE_HEIGHT * 32)
-#define NEW_GAME_IDENTITY_VALUE_BUFFER_BYTES (4 + NEW_GAME_IDENTITY_VALUE_TILE_BYTES)
-#define NEW_GAME_IDENTITY_LABEL_BUFFER_BYTES (4 + NEW_GAME_IDENTITY_LABEL_TILE_BYTES)
-#define NEW_GAME_IDENTITY_VALUE_TILES_OFFSET (8 + 4)
-#define NEW_GAME_IDENTITY_LABEL_TILES_OFFSET (8 + NEW_GAME_IDENTITY_FIELD_COUNT * NEW_GAME_IDENTITY_VALUE_BUFFER_BYTES + 4)
-#define NEW_GAME_IDENTITY_CORE_DATA_OFFSET (8 + NEW_GAME_IDENTITY_FIELD_COUNT * (NEW_GAME_IDENTITY_VALUE_BUFFER_BYTES + NEW_GAME_IDENTITY_LABEL_BUFFER_BYTES))
-#define NEW_GAME_IDENTITY_CORE_UI_OFFSET (NEW_GAME_IDENTITY_CORE_DATA_OFFSET + 4)
-#define NEW_GAME_IDENTITY_CORE_MUSIC_OFFSET (NEW_GAME_IDENTITY_CORE_UI_OFFSET + 4)
-#define NEW_GAME_IDENTITY_CORE_FIELDS_OFFSET (NEW_GAME_IDENTITY_CORE_MUSIC_OFFSET + 4)
-
-#ifndef __ASSEMBLER__
 
 #include "new_game_ui.hh"
 #include "scene.hh"
@@ -93,8 +76,6 @@ struct NewGameIdentityCore : HardwareContext {
 
 EXTERN_C
 
-// UI setup retains native assembly. Construction and the running core/scene
-// share their real allocation and return-owner ABI.
 // Both constructors pass the existing packed date by value: season in bits
 // 0..1 and the zero-based day in bits 2..6. Bit 7 is not part of the date.
 // Construct the bootstrap, uninitialized tile buffers and owned UI, then
@@ -133,7 +114,5 @@ extern char const gText_NewGameIdentity_DogName[];
 extern char const gText_NewGameIdentity_Confirm[];
 extern char const gText_NewGameIdentity_Yes[];
 extern char const gText_NewGameIdentity_No[];
-
-#endif // !__ASSEMBLER__
 
 #endif // NEW_GAME_IDENTITY_HH
