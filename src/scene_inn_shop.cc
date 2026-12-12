@@ -1,14 +1,13 @@
+#include "font_decimal.hh"
+#include "font_draw.hh"
+#include "game_state_types.hh"
+#include "hardware_blend.hh"
 #include "money_account.hh"
 #include "prelude.h"
 #include "scene_inn_shop.hh"
 #include "shop_ui.hh"
 #include "item.hh"
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
+#include "thumb_register_scope.h"
 
 InnShopSceneCore::InnShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image), phase(0), has_ordered(false), order()
@@ -40,759 +39,239 @@ void InnShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__16InnShopSceneCore\n"
-    "Run__16InnShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xf4\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_0038\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_0032\n"
-    "movs r0, #0\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_0032:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_0038:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldrb r0, [r0, #0x12]\n"
-    "lsls r0, r0, #0x1b\n"
-    "lsrs r0, r0, #0x1b\n"
-    "cmp r0, #0x11\n"
-    "bhi .Linn_shop_4_00de\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_0064\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_005e\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_005e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_0064:\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r7, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_0084\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_007e\n"
-    "movs r0, #2\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_007e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_0084:\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r7, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_00a4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_009e\n"
-    "movs r0, #3\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_009e:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_00a4:\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r1, r7, r5\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_00c4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_00be\n"
-    "movs r0, #4\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_00be:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_00c4:\n"
-    "movs r6, #0xa9\n"
-    "lsls r6, r6, #2\n"
-    "adds r1, r7, r6\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_013e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_0138\n"
-    "movs r0, #5\n"
-    "b .Linn_shop_4_0136\n"
-    ".Linn_shop_4_00de:\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_00fe\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_00f8\n"
-    "movs r0, #6\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_00f8:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_00fe:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_011e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_0118\n"
-    "movs r0, #7\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_0118:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_011e:\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r7, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_013e\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_0138\n"
-    "movs r0, #8\n"
-    ".Linn_shop_4_0136:\n"
-    "str r0, [r2]\n"
-    ".Linn_shop_4_0138:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Linn_shop_4_013e:\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r4, #4\n"
-    "str r4, [sp, #0xe0]\n"
-    "add r6, sp, #0x34\n"
-    "ldr r1, .Linn_shop_4_0204\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x64\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x68\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x7c\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x98\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x9c\n"
-    "str r4, [r3]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0xa4\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0xac\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0xb4\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "movs r5, #0\n"
-    "mov sb, r5\n"
-    "movs r6, #0xa9\n"
-    "lsls r6, r6, #2\n"
-    "adds r0, r7, r6\n"
-    "ldr r0, [r0]\n"
-    "add r6, sp, #0xbc\n"
-    "cmp sb, r0\n"
-    "blo .Linn_shop_4_01ae\n"
-    "b .Linn_shop_4_02bc\n"
-    ".Linn_shop_4_01ae:\n"
-    "add r0, sp, #0x18\n"
-    "mov r8, r0\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #2\n"
-    "adds r1, r7, r1\n"
-    "str r1, [sp, #0xe4]\n"
-    "mov sl, r8\n"
-    "movs r2, #0xaa\n"
-    "lsls r2, r2, #2\n"
-    "adds r5, r7, r2\n"
-    "subs r3, #0x34\n"
-    "str r3, [sp, #0xe8]\n"
-    ".Linn_shop_4_01c6:\n"
-    "add r1, sp, #8\n"
-    "ldr r4, [sp, #0xe0]\n"
-    "lsls r0, r4, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r1, [r5]\n"
-    "lsls r0, r1, #3\n"
-    "subs r0, r0, r1\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Linn_shop_4_0208\n"
-    "mov r1, r8\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldm r0!, {r2, r3, r4}\n"
-    "stm r1!, {r2, r3, r4}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1, #0xc]\n"
-    "cmp r0, #0\n"
-    "bne .Linn_shop_4_020c\n"
-    "ldr r1, [sp, #0x18]\n"
-    "adds r0, r6, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r6, #0\n"
-    "bl GetIconId__C4Food\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "b .Linn_shop_4_020e\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_0204: .word gCommonIndexedResourceArchive\n"
-    ".Linn_shop_4_0208: .word gInnShopMenu\n"
-    ".Linn_shop_4_020c:\n"
-    "ldr r1, [sp, #0x18]\n"
-    ".Linn_shop_4_020e:\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x68]\n"
-    "ldr r3, [r1]\n"
-    "ldr r4, [sp, #0xe8]\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x6c]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xc0\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xc0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x9c\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldr r0, [sp, #0xa4]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0xac]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Linn_shop_4_0272\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Linn_shop_4_026c\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Linn_shop_4_026c:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Linn_shop_4_0272:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "ldr r3, [sp, #0xe0]\n"
-    "lsls r4, r3, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+extern "C" u8 const gCommonIndexedResourceArchive[];
+
+namespace {
+
+// Call the Food constructor with the shared slot already in a low register.
+void ConstructFood(void *, u32) asm("__4FoodUi");
+
+enum InnMenuSlot {
+    InnWater,
+    InnBoxLunch,
+    InnSalad,
+    InnApplePie,
+    InnCheeseCake,
+    InnCookies,
+    InnGrapeJuice,
+    InnPineappleJuice,
+    InnMilk,
+};
+
+enum InnShopPhase {
+    BrowseMenu,
+    ShowOrderNotice,
+    PayForOrder,
+    LeaveInnShop,
+};
+
+enum {
+    LastLunchHour = 17,
+    PriceFirstTile = 160,
+    InnFadeStep = 0x889,
+    InnNoticeComplete = 3,
+};
+
+} // namespace
+
+void InnShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+    catalog.PushBack(InnWater);
+    if (save->clock.calendar.time.clock_hour <= LastLunchHour) {
+        catalog.PushBack(InnBoxLunch);
+        catalog.PushBack(InnSalad);
+        catalog.PushBack(InnApplePie);
+        catalog.PushBack(InnCheeseCake);
+        catalog.PushBack(InnCookies);
+    } else {
+        catalog.PushBack(InnGrapeJuice);
+        catalog.PushBack(InnPineappleJuice);
+        catalog.PushBack(InnMilk);
+    }
+
+    ShopScreenRow row;
+    InnShopMenuEntry offer;
+    InnShopMenuEntry const * selected;
+    row.x = 16;
+    u32 tile_row = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite icon(&archive);
+    IndexedResourceGroupResult group;
+    typedef HardwareBlendObject * BlendPointer;
+    // The icon preview, blend control and fade pointer use this slot in succession.
+    u8 storage[sizeof(BlendPointer)] ALIGN(4);
+
+    u32 i = 0;
+    u32 const menu_count = catalog.Size();
+    void * const preview_storage = storage;
+    if (i < menu_count) {
+        InnShopMenuEntry * destination = &offer;
+        u32 const * menu_size;
+        do {
+            menu_size = &catalog.count;
+            row.y = tile_row * 8;
+            u32 const * slot = &catalog[i];
+            *destination = gInnShopMenu[*slot];
+            selected = &offer;
+            u32 override_icon;
+            // Keep the override load on the menu copy before resolving the icon.
+            THUMB_REGISTER_SCOPE(1, override_icon = destination->uses_description_override);
+            u32 icon_id;
+            if (override_icon == 0) {
+                ConstructFood(preview_storage, offer.food_ui_id);
+                Food const * preview = static_cast<Food *>(preview_storage);
+                icon_id = preview->GetIconId();
+            } else {
+                icon_id = offer.food_ui_id;
+            }
+
+            // This identity folds away after keeping the group return slot inside the loop.
+            if (menu_size == &catalog.count) {
+                IndexedResourceHandle * handle = &icon.handle;
+                ResolveIndexedResourceHandle(handle, icon_id);
+                group = handle->GetGroupData();
+                row.tiles = group.tiles.GetData();
+                row.palette = group.palettes.GetData();
+                rows.PushBack(row);
+            }
+
+            u16 * price_tile = &scroll.value->rows[tile_row][25];
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(selected->price, price_tile, PriceFirstTile, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(selected->price, price_tile, PriceFirstTile, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "ldr r0, [sp, #0xe0]\n"
-    "adds r0, #2\n"
-    "str r0, [sp, #0xe0]\n"
-    "adds r5, #4\n"
-    "movs r1, #1\n"
-    "add sb, r1\n"
-    "ldr r2, [sp, #0xe4]\n"
-    "ldr r0, [r2]\n"
-    "cmp sb, r0\n"
-    "blo .Linn_shop_4_01c6\n"
-    ".Linn_shop_4_02bc:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "movs r3, #0xc\n"
-    "ldrsh r1, [r7, r3]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [sp, #0xe0]\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r1, [r7, #0x10]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16InnShopSceneCoreUi\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r1, #0x3f\n"
-    "strh r1, [r6]\n"
-    "adds r0, #0x50\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Linn_shop_4_037c\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [r6]\n"
-    "ldr r1, .Linn_shop_4_0380\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [r6]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xec]\n"
-    "mov sb, r6\n"
-    "movs r5, #0xa9\n"
-    "lsls r5, r5, #2\n"
-    "adds r5, r7, r5\n"
-    "str r5, [sp, #0xf0]\n"
-    "ldr r6, .Linn_shop_4_0384\n"
-    "adds r6, r6, r7\n"
-    "mov r8, r6\n"
-    ".Linn_shop_4_0340:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "mov r0, sb\n"
-    "ldr r3, [r0]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Linn_shop_4_035c\n"
-    "b .Linn_shop_4_05be\n"
-    ".Linn_shop_4_035c:\n"
-    "ldr r1, [sp, #0xec]\n"
-    "cmp r1, #0\n"
-    "beq .Linn_shop_4_0364\n"
-    "b .Linn_shop_4_05cc\n"
-    ".Linn_shop_4_0364:\n"
-    "ldr r2, .Linn_shop_4_0388\n"
-    "adds r4, r7, r2\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #1\n"
-    "bne .Linn_shop_4_0370\n"
-    "b .Linn_shop_4_04dc\n"
-    ".Linn_shop_4_0370:\n"
-    "cmp r0, #1\n"
-    "bgt .Linn_shop_4_038c\n"
-    "cmp r0, #0\n"
-    "beq .Linn_shop_4_039a\n"
-    "b .Linn_shop_4_05be\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_037c: .word __vt_19HardwareBlendObject\n"
-    ".Linn_shop_4_0380: .word 0x889\n"
-    ".Linn_shop_4_0384: .word 0x6ac\n"
-    ".Linn_shop_4_0388: .word 0x6a4\n"
-    ".Linn_shop_4_038c:\n"
-    "cmp r0, #2\n"
-    "bne .Linn_shop_4_0392\n"
-    "b .Linn_shop_4_050e\n"
-    ".Linn_shop_4_0392:\n"
-    "cmp r0, #3\n"
-    "bne .Linn_shop_4_0398\n"
-    "b .Linn_shop_4_0590\n"
-    ".Linn_shop_4_0398:\n"
-    "b .Linn_shop_4_05be\n"
-    ".Linn_shop_4_039a:\n"
-    "ldr r0, [r7, #0x14]\n"
-    "ldr r1, [r7, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Linn_shop_4_03a8\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__16InnShopSceneCoreUi\n"
-    ".Linn_shop_4_03a8:\n"
-    "ldr r3, .Linn_shop_4_042c\n"
-    "adds r0, r7, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Linn_shop_4_04a0\n"
-    "add r3, sp, #0x18\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "ldr r5, [sp, #0xf0]\n"
-    "adds r0, r5, r0\n"
-    "ldr r1, [r0]\n"
-    "lsls r0, r1, #3\n"
-    "subs r0, r0, r1\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Linn_shop_4_0430\n"
-    "adds r1, r3, #0\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r6, .Linn_shop_4_0434\n"
-    "adds r0, r0, r6\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0\n"
-    "ldr r0, [r3, #4]\n"
-    "mov sl, r3\n"
-    "cmp r1, r0\n"
-    "blo .Linn_shop_4_03ec\n"
-    "movs r2, #1\n"
-    ".Linn_shop_4_03ec:\n"
-    "cmp r2, #0\n"
-    "beq .Linn_shop_4_0480\n"
-    "movs r0, #2\n"
-    "str r0, [r4]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, .Linn_shop_4_0438\n"
-    "adds r4, r7, r0\n"
-    "ldr r0, [r4]\n"
-    "cmp r5, r0\n"
-    "beq .Linn_shop_4_040a\n"
-    "bl __builtin_delete\n"
-    ".Linn_shop_4_040a:\n"
-    "str r5, [r4]\n"
-    "mov r1, sl\n"
-    "ldr r0, [r1, #0xc]\n"
-    "cmp r0, #0\n"
-    "bne .Linn_shop_4_043c\n"
-    "add r4, sp, #0xc0\n"
-    "ldr r1, [sp, #0x18]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r4, #0\n"
-    "bl GetIconId__C4Food\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "b .Linn_shop_4_043e\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_042c: .word 0x6a1\n"
-    ".Linn_shop_4_0430: .word gInnShopMenu\n"
-    ".Linn_shop_4_0434: .word 0x1aa8\n"
-    ".Linn_shop_4_0438: .word 0x6ac\n"
-    ".Linn_shop_4_043c:\n"
-    "ldr r0, [sp, #0x18]\n"
-    ".Linn_shop_4_043e:\n"
-    "str r0, [r5]\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3, #0x18]\n"
-    "str r0, [r1, #4]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r4, .Linn_shop_4_047c\n"
-    "adds r0, r0, r4\n"
-    "ldrh r1, [r1]\n"
-    "bl SetHeldActorGraphicIndex\n"
-    "ldr r0, [r7, #8]\n"
-    "subs r4, #0x54\n"
-    "adds r0, r0, r4\n"
-    "mov r5, sl\n"
-    "ldr r1, [r5, #0x10]\n"
-    "bl AdjustFarmerStamina\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r4\n"
-    "ldr r1, [r5, #0x14]\n"
-    "bl AdjustFarmerFatigue\n"
-    "mov r6, r8\n"
-    "ldr r1, [r6]\n"
-    "ldr r0, [r5, #0x10]\n"
-    "str r0, [r1, #8]\n"
-    "ldr r0, [r5, #0x14]\n"
-    "str r0, [r1, #0xc]\n"
-    "b .Linn_shop_4_04c6\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_047c: .word 0x1c2c\n"
-    ".Linn_shop_4_0480:\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Linn_shop_4_049c\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x55\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #1\n"
-    "str r2, [r4]\n"
-    "b .Linn_shop_4_04c6\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_049c: .word gText_InnShop_InsufficientGold\n"
-    ".Linn_shop_4_04a0:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Linn_shop_4_04c6\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Linn_shop_4_04d8\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x53\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #3\n"
-    "str r0, [r4]\n"
-    ".Linn_shop_4_04c6:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "str r0, [r7, #0x14]\n"
-    "ldr r4, [sp, #0xf0]\n"
-    "ldr r1, [r4]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopInputState\n"
-    "b .Linn_shop_4_05be\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_04d8: .word gText_InnShop_NoOrder\n"
-    ".Linn_shop_4_04dc:\n"
-    "movs r5, #0xd4\n"
-    "lsls r5, r5, #2\n"
-    "adds r0, r7, r5\n"
-    "ldr r1, [r0]\n"
-    "cmp r1, #3\n"
-    "bne .Linn_shop_4_05be\n"
-    "movs r6, #0xd5\n"
-    "lsls r6, r6, #3\n"
-    "adds r0, r7, r6\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Linn_shop_4_04f8\n"
-    "str r1, [r4]\n"
-    "b .Linn_shop_4_05be\n"
-    ".Linn_shop_4_04f8:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "bl HideUiWindowPortrait\n"
-    "ldr r2, [sp, #0xec]\n"
-    "str r2, [r4]\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "str r0, [r7, #0x14]\n"
-    "b .Linn_shop_4_05be\n"
-    ".Linn_shop_4_050e:\n"
-    "add r3, sp, #0x18\n"
-    "mov sl, r3\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "ldr r5, [sp, #0xf0]\n"
-    "adds r0, r5, r0\n"
-    "ldr r3, [r0]\n"
-    "lsls r0, r3, #3\n"
-    "subs r0, r0, r3\n"
-    "lsls r0, r0, #2\n"
-    "ldr r2, .Linn_shop_4_0580\n"
-    "mov r1, sl\n"
-    "adds r0, r0, r2\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldm r0!, {r2, r5, r6}\n"
-    "stm r1!, {r2, r5, r6}\n"
-    "ldr r0, [r0]\n"
-    "str r0, [r1]\n"
-    "cmp r3, #0\n"
-    "beq .Linn_shop_4_0546\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r6, .Linn_shop_4_0584\n"
-    "adds r0, r0, r6\n"
-    "movs r1, #1\n"
-    "bl AddPaidInnOrders__13NpcCollectionUi\n"
-    ".Linn_shop_4_0546:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Linn_shop_4_0588\n"
-    "adds r0, r0, r1\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2, #4]\n"
-    "bl SubtractMoneyFromAccount\n"
-    "movs r3, #0xd5\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "movs r5, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl DrawShopMoney\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Linn_shop_4_058c\n"
-    "bl SetShopMessageText\n"
-    "movs r6, #0xd2\n"
-    "lsls r6, r6, #2\n"
-    "adds r0, r7, r6\n"
-    "movs r1, #0x54\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #1\n"
-    "str r0, [r4]\n"
-    "b .Linn_shop_4_05be\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_0580: .word gInnShopMenu\n"
-    ".Linn_shop_4_0584: .word 0x1cd4\n"
-    ".Linn_shop_4_0588: .word 0x1aa8\n"
-    ".Linn_shop_4_058c: .word gText_InnShop_OrderComplete\n"
-    ".Linn_shop_4_0590:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Linn_shop_4_05be\n"
-    "movs r2, #1\n"
-    "str r2, [sp, #0xec]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Linn_shop_4_05c8\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "mov r3, sb\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Linn_shop_4_05be:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "b .Linn_shop_4_0340\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_05c8: .word 0x889\n"
-    ".Linn_shop_4_05cc:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "ldr r0, .Linn_shop_4_05ec\n"
-    "str r0, [sp, #0x34]\n"
-    "add sp, #0xf4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Linn_shop_4_05ec: .word __vt_23IndexedResourceProvider\n"
-);
+            Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, 32);
+            tile_row += 2;
+            // Retain the catalog cursor across the tilemap calls.
+            THUMB_REGISTER_SCOPE(1, ++i);
+        } while (i < *menu_size);
+    }
+
+    SetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, static_cast<i16>((tile_row + 8) * 8));
+    UpdateDescription(selected_row);
+    {
+        HardwareDisplayState * display = GetHardwareDisplayState(&state);
+        HardwareDisplayRegisterValue * control = new (preview_storage) HardwareDisplayRegisterValue;
+        display->SetBlendControl(*control = BLDCNT_TGT1_ALL);
+    }
+    HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
+    BlendPointer * owner = new (preview_storage) BlendPointer;
+    *owner = fade;
+    BeginHardwareBlend(&fade->blend, InnFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(*owner);
+
+    bool closing = false;
+    // Keep the slot address live across frame updates, separate from the closing flag.
+    BlendPointer * active_slot = owner;
+    InnShopMenuEntry * entry;
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        HardwareBlendObject * active = *active_slot;
+        ShopScreenList<u32, 40> * menu = &catalog;
+        if (!active->IsLinked()) {
+            if (closing) {
+                delete active;
+                return;
+            }
+
+            switch (phase) {
+            case BrowseMenu:
+                if (previous_selected_row != static_cast<i32>(selected_row))
+                    UpdateDescription(selected_row);
+                if (confirm_ready) {
+                    entry = &offer;
+                    *entry = gInnShopMenu[(*menu)[selected_row]];
+                    u32 const balance = save->money_account.GetBalance();
+                    // Stage the comparison flag before the price load on Thumb.
+                    bool affordable = false;
+                    u32 const price = entry->price;
+                    selected = entry;
+                    if (balance >= price)
+                        affordable = true;
+
+                    if (affordable) {
+                        phase = PayForOrder;
+                        InnShopOrder * purchase = new InnShopOrder;
+                        void ** slot = &order.value;
+                        if (purchase != *slot)
+                            delete static_cast<InnShopOrder *>(*slot);
+                        *slot = purchase;
+
+                        u32 icon_id;
+                        if (selected->uses_description_override == 0) {
+                            Food food(offer.food_ui_id);
+                            icon_id = food.GetIconId();
+                        } else {
+                            icon_id = offer.food_ui_id;
+                        }
+                        purchase->icon_id = icon_id;
+                        InnShopOrder * saved = static_cast<InnShopOrder *>(order.value);
+                        saved->unk_04 = selected->unk_18;
+                        SetHeldActorGraphicIndex(&save->farmer.held_item, static_cast<u16>(saved->icon_id));
+                        AdjustFarmerStamina(save->farmer, selected->stamina_change);
+                        AdjustFarmerFatigue(save->farmer, selected->fatigue_change);
+                        saved = static_cast<InnShopOrder *>(order.value);
+                        saved->stamina_change = selected->stamina_change;
+                        saved->fatigue_change = selected->fatigue_change;
+                    } else {
+                        SetShopMessageText(this, gText_InnShop_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_DOUG_ANGRY);
+                        phase = ShowOrderNotice;
+                    }
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    SetShopMessageText(this, gText_InnShop_NoOrder);
+                    dialog.ShowPortrait(TALK_PORTRAIT_DOUG_NORMAL);
+                    phase = LeaveInnShop;
+                }
+                previous_selected_row = selected_row;
+                UpdateShopInputState(this, menu->Size());
+                break;
+
+            case ShowOrderNotice:
+                if (dialog_state == InnNoticeComplete) {
+                    if (has_ordered) {
+                        phase = LeaveInnShop;
+                    } else {
+                        HideUiWindowPortrait(&dialog);
+                        phase = BrowseMenu;
+                        previous_selected_row = -1;
+                    }
+                }
+                break;
+
+            case PayForOrder: {
+                entry = &offer;
+                selected = entry;
+                u32 index = (*menu)[selected_row];
+                *entry = gInnShopMenu[index];
+                if (index != InnWater)
+                    save->npcs.AddPaidInnOrders(1);
+                SubtractMoneyFromAccount(&save->money_account, selected->price);
+                has_ordered = true;
+                DrawShopMoney(this);
+                SetShopMessageText(this, gText_InnShop_OrderComplete);
+                dialog.ShowPortrait(TALK_PORTRAIT_DOUG_HAPPY);
+                phase = ShowOrderNotice;
+                break;
+            }
+
+            case LeaveInnShop:
+                if (dialog_state == InnNoticeComplete) {
+                    closing = true;
+                    EndHardwareBlend(&active->blend, InnFadeStep, 1, 1);
+                    GetHardwareCommandList(&state)->Append(*active_slot);
+                }
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 InnShopScene::InnShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new InnShopSceneCore(image)), continuation(next)
