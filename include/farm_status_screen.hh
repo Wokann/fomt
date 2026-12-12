@@ -123,10 +123,19 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     void AddAnimalRow(u32 row, Livestock const & animal,
         u8 const * tiles, u16 const * palette);
 #if defined(REGION_JP)
-    enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2 };
+    enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2, SEASON_COLUMN = 21 };
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6 };
+    enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6, SEASON_COLUMN = 17 };
 #endif
+    enum {
+        CONDITION_TILE = 0x38,
+        SEASON_TILE = CONDITION_TILE + 3 * CONDITION_LABEL_WIDTH * 2,
+        YEAR_TILE = SEASON_TILE + 4 * SEASON_LABEL_WIDTH * 2,
+        DAY_TILE = YEAR_TILE + 4,
+        CHAMPION_TILE = DAY_TILE + 4,
+        HEART_TILE = CHAMPION_TILE + 4,
+    };
+
     NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
     NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
     NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
