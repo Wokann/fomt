@@ -1,14 +1,15 @@
+#include "thumb_register_scope.h"
+#include "font_decimal.hh"
+#include "font_draw.hh"
+#include "game_state_types.hh"
+#include "hardware_blend_owner.hh"
+#include "shop_ui.hh"
+
 #include "money_account.hh"
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_clinic_shop.hh"
 #include "item.hh"
-
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
 
 ClinicShopSceneCore::ClinicShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
@@ -31,1067 +32,292 @@ void ClinicShopSceneCore::UpdateDescription(u32 selection)
     SetShopDescriptionText(this, food.GetDesc());
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__19ClinicShopSceneCore\n"
-    "Run__19ClinicShopSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xec\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0xa9\n"
-    "lsls r0, r0, #2\n"
-    "adds r1, r7, r0\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lclinic_3_0038\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lclinic_3_0032\n"
-    "movs r0, #0\n"
-    "str r0, [r2]\n"
-    ".Lclinic_3_0032:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lclinic_3_0038:\n"
-    "movs r2, #0xa9\n"
-    "lsls r2, r2, #2\n"
-    "adds r1, r7, r2\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lclinic_3_0058\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lclinic_3_0052\n"
-    "movs r0, #2\n"
-    "str r0, [r2]\n"
-    ".Lclinic_3_0052:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lclinic_3_0058:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, #0x54\n"
-    "movs r1, #0x32\n"
-    "bl IsDisplayEnabled__C11ShippingBini\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_0096\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, #0x54\n"
-    "movs r1, #0x32\n"
-    "bl GetAmountShipped__C11ShippingBini\n"
-    "cmp r0, #0x31\n"
-    "bls .Lclinic_3_0096\n"
-    "movs r3, #0xa9\n"
-    "lsls r3, r3, #2\n"
-    "adds r1, r7, r3\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lclinic_3_0096\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lclinic_3_0090\n"
-    "movs r0, #1\n"
-    "str r0, [r2]\n"
-    ".Lclinic_3_0090:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lclinic_3_0096:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, #0x54\n"
-    "movs r1, #0x33\n"
-    "bl IsDisplayEnabled__C11ShippingBini\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_00d4\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, #0x54\n"
-    "movs r1, #0x33\n"
-    "bl GetAmountShipped__C11ShippingBini\n"
-    "cmp r0, #0x31\n"
-    "bls .Lclinic_3_00d4\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r1, r7, r4\n"
-    "ldr r0, [r1]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lclinic_3_00d4\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, #4\n"
-    "adds r2, r1, r0\n"
-    "cmp r2, #0\n"
-    "beq .Lclinic_3_00ce\n"
-    "movs r0, #3\n"
-    "str r0, [r2]\n"
-    ".Lclinic_3_00ce:\n"
-    "ldr r0, [r1]\n"
-    "adds r0, #1\n"
-    "str r0, [r1]\n"
-    ".Lclinic_3_00d4:\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "movs r0, #4\n"
-    "mov sl, r0\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lclinic_3_02e8\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r3, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r3, #4]\n"
-    "add r2, sp, #0x88\n"
-    "str r4, [r2]\n"
-    "strh r4, [r2, #4]\n"
-    "add r1, sp, #0x90\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "movs r6, #0\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "adds r1, #0x10\n"
-    "str r1, [sp, #0xe8]\n"
-    "cmp r6, r0\n"
-    "bhs .Lclinic_3_0232\n"
-    "adds r2, r4, #0\n"
-    "adds r2, r7, r2\n"
-    "str r2, [sp, #0xcc]\n"
-    "adds r3, r7, #0\n"
-    "adds r3, #0x20\n"
-    "str r3, [sp, #0xd0]\n"
-    "add r4, sp, #0xc4\n"
-    "mov r8, r4\n"
-    "movs r0, #0xaa\n"
-    "lsls r0, r0, #2\n"
-    "adds r5, r7, r0\n"
-    "add r1, sp, #0x4c\n"
-    "mov sb, r1\n"
-    ".Lclinic_3_015c:\n"
-    "add r1, sp, #8\n"
-    "mov r2, sl\n"
-    "lsls r0, r2, #3\n"
-    "strh r0, [r1]\n"
-    "ldr r0, [r5]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lclinic_3_02ec\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r2, sp, #0xc4\n"
-    "str r0, [r2]\n"
-    "str r1, [r2, #4]\n"
-    "ldr r1, [r2]\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl __4FoodUi\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "bl GetIconId__C4Food\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "mov r0, sb\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "mov r4, sb\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa4\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xa4\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "add r0, sp, #0x80\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2, r3}\n"
-    "stm r0!, {r1, r2, r3}\n"
-    "ldm r4!, {r1, r2}\n"
-    "stm r0!, {r1, r2}\n"
-    "ldr r0, [sp, #0x88]\n"
-    "str r0, [sp, #0x10]\n"
-    "ldr r0, [sp, #0x90]\n"
-    "str r0, [sp, #0x14]\n"
-    "ldr r0, [r7, #0x20]\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lclinic_3_01ec\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "ldr r3, [sp, #0xd0]\n"
-    "adds r0, r3, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_01e6\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lclinic_3_01e6:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lclinic_3_01ec:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "mov r0, sl\n"
-    "lsls r4, r0, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "mov r2, r8\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r3, #0x20\n"
-    "str r3, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+extern "C" u8 const gCommonIndexedResourceArchive[];
+
+namespace {
+
+enum ClinicCatalogSlot {
+    Bodigizer,
+    BodigizerXL,
+    Turbojolt,
+    TurbojoltXL,
+};
+
+enum ClinicShopPhase {
+    BrowseMedicine,
+    OfferMoreMedicine,
+    DismissClinicNotice,
+    ChooseMedicineQuantity,
+    ConfirmClinicExit,
+};
+
+enum {
+    HerbShippingRequirement = 50,
+    PriceFirstTile = 160,
+    OwnedQuantityDigits = 7,
+    QuantitySelectorColumn = 5,
+    ClinicFadeStep = 0x889,
+    ClinicNoticeComplete = 3,
+};
+
+struct ClinicBlendOwner : HardwareBlendOwner {
+    explicit ClinicBlendOwner(HardwareBlendObject * blend)
+        : HardwareBlendOwner(blend)
+    {
+    }
+
+    // Keep the blend owner in the completed icon return slot.
+    u8 aggregate_storage[0];
+};
+
+} // namespace
+
+void ClinicShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+    catalog.PushBack(Bodigizer);
+    catalog.PushBack(Turbojolt);
+    if (save->farm.shipping_bin.IsDisplayEnabled(ITEM_FOOD_YELLOW_GRASS)
+        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_YELLOW_GRASS) >= HerbShippingRequirement)
+        catalog.PushBack(BodigizerXL);
+    if (save->farm.shipping_bin.IsDisplayEnabled(ITEM_FOOD_ORANGE_GRASS)
+        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_ORANGE_GRASS) >= HerbShippingRequirement)
+        catalog.PushBack(TurbojoltXL);
+
+    ShopScreenRow row;
+    ClinicCatalogEntry offer;
+    row.x = 16;
+    u32 tile_row = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite icon(&archive);
+    IndexedResourceGroupResult group;
+
+    u32 const * item_count;
+    ShopScreenList<ShopScreenRow, 40> * display_rows;
+    u32 i = 0;
+    if (i < catalog.Size()) {
+        do {
+            item_count = &catalog.count;
+            display_rows = &rows;
+            row.y = tile_row * 8;
+            ClinicCatalogEntry const product = gClinicCatalog[catalog[i]];
+            // Use a low register for the copy and keep its address across icon resolution.
+            register ClinicCatalogEntry * destination asm("r2") = &offer;
+            *destination = product;
+            ClinicCatalogEntry const * selected = &offer;
+
+            {
+                u32 const & code = destination->food_id;
+                Food preview(code);
+                u16 icon_id = preview.GetIconId();
+                ResolveIndexedResourceHandle(&icon.handle, icon_id);
+            }
+            group = icon.handle.GetGroupData();
+            row.tiles = group.tiles.GetData();
+            row.palette = group.palettes.GetData();
+            display_rows->PushBack(row);
+
+            u16 * price_tile = &scroll.value->rows[tile_row][25];
+            u32 price;
+            // Keep the price source live through the row insertion.
+            THUMB_REGISTER_SCOPE(3, price = selected->price);
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(price, price_tile, PriceFirstTile, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(price, price_tile, PriceFirstTile, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "str r1, [sp]\n"
-    "movs r4, #0x20\n"
-    "str r4, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "movs r0, #2\n"
-    "add sl, r0\n"
-    "adds r5, #4\n"
-    "adds r6, #1\n"
-    "ldr r1, [sp, #0xcc]\n"
-    "ldr r0, [r1]\n"
-    "cmp r6, r0\n"
-    "blo .Lclinic_3_015c\n"
-    ".Lclinic_3_0232:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "movs r2, #0xc\n"
-    "ldrsh r1, [r7, r2]\n"
-    "bl SetScrollPosition\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "mov r1, sl\n"
-    "adds r1, #8\n"
-    "lsls r1, r1, #0x13\n"
-    "asrs r1, r1, #0x10\n"
-    "bl SetScrollBottomLimit\n"
-    "ldr r1, [r7, #0x10]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__19ClinicShopSceneCoreUi\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r1, #0x3f\n"
-    "ldr r3, [sp, #0xe8]\n"
-    "strh r1, [r3]\n"
-    "adds r0, #0x50\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #0\n"
-    "str r0, [r4]\n"
-    "str r0, [r4, #4]\n"
-    "ldr r0, .Lclinic_3_02f0\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "str r4, [r0]\n"
-    "ldr r1, .Lclinic_3_02f4\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0xe8]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xd4]\n"
-    ".Lclinic_3_02ac:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r0, [sp, #0xe8]\n"
-    "ldr r3, [r0]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lclinic_3_02c8\n"
-    "b .Lclinic_3_088c\n"
-    ".Lclinic_3_02c8:\n"
-    "ldr r1, [sp, #0xd4]\n"
-    "cmp r1, #0\n"
-    "beq .Lclinic_3_02d0\n"
-    "b .Lclinic_3_0898\n"
-    ".Lclinic_3_02d0:\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bls .Lclinic_3_02de\n"
-    "b .Lclinic_3_088c\n"
-    ".Lclinic_3_02de:\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .Lclinic_3_02f8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_02e8: .word gCommonIndexedResourceArchive\n"
-    ".Lclinic_3_02ec: .word gClinicCatalog\n"
-    ".Lclinic_3_02f0: .word __vt_19HardwareBlendObject\n"
-    ".Lclinic_3_02f4: .word 0x889\n"
-    ".Lclinic_3_02f8: .word .Lclinic_3_02fc\n"
-    ".Lclinic_3_02fc:\n"
-    ".word .Lclinic_3_0310\n"
-    ".word .Lclinic_3_0668\n"
-    ".word .Lclinic_3_069c\n"
-    ".word .Lclinic_3_06c4\n"
-    ".word .Lclinic_3_0844\n"
-    ".Lclinic_3_0310:\n"
-    "ldr r0, [r7, #0x14]\n"
-    "ldr r1, [r7, #0x10]\n"
-    "cmp r0, r1\n"
-    "beq .Lclinic_3_031e\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__19ClinicShopSceneCoreUi\n"
-    ".Lclinic_3_031e:\n"
-    "ldr r3, .Lclinic_3_0468\n"
-    "adds r0, r7, r3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .Lclinic_3_032a\n"
-    "b .Lclinic_3_0604\n"
-    ".Lclinic_3_032a:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r4, #0xaa\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r0, r4\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lclinic_3_046c\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r4, sp, #0xc4\n"
-    "str r0, [r4]\n"
-    "str r1, [r4, #4]\n"
-    "ldr r0, [r4, #4]\n"
-    "str r0, [sp, #0xd8]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0xdc]\n"
-    "mov sl, r1\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r2, .Lclinic_3_0470\n"
-    "adds r0, r0, r2\n"
-    "bl GetEmptyItemSlotCount__C8Rucksack\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "mov sb, r3\n"
-    "add r0, sb\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r8, r4\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_0388\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r4, #0xfa\n"
-    "lsls r4, r4, #1\n"
-    "adds r0, r0, r4\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "bl GetAvailableSpaceFor__C6FridgeUi\n"
-    "mov sl, r0\n"
-    ".Lclinic_3_0388:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r5, .Lclinic_3_0474\n"
-    "adds r0, r0, r5\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_039c\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #0xdc]\n"
-    ".Lclinic_3_039c:\n"
-    "ldr r4, [sp, #0xdc]\n"
-    "adds r0, r6, r4\n"
-    "add sl, r0\n"
-    "movs r0, #0\n"
-    "str r0, [sp, #0xe0]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #0xe4]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r2, .Lclinic_3_0470\n"
-    "adds r0, r0, r2\n"
-    "mov r3, r8\n"
-    "ldr r1, [r3]\n"
-    "bl GetAmountOfFood__C8RucksackUi\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "add r0, sb\n"
-    "bl GetFridge__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_03d8\n"
-    "ldr r0, [r7, #8]\n"
-    "add r0, sb\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r4, r8\n"
-    "ldr r1, [r4]\n"
-    "bl GetAmountOf__C6FridgeUi\n"
-    "str r0, [sp, #0xe4]\n"
-    ".Lclinic_3_03d8:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "add r4, sp, #0xa4\n"
-    "cmp r0, #0\n"
-    "bne .Lclinic_3_0418\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #0\n"
-    "bne .Lclinic_3_0418\n"
-    "ldr r1, [r7, #8]\n"
-    "adds r1, r1, r5\n"
-    "adds r0, r4, #0\n"
-    "bl GetHeldFood\n"
-    "adds r0, r4, #0\n"
-    "bl GetId__C4Food\n"
-    "movs r2, #0\n"
-    "mov r3, r8\n"
-    "ldr r1, [r3]\n"
-    "cmp r0, r1\n"
-    "bne .Lclinic_3_0410\n"
-    "movs r2, #1\n"
-    ".Lclinic_3_0410:\n"
-    "cmp r2, #0\n"
-    "beq .Lclinic_3_0418\n"
-    "movs r0, #1\n"
-    "str r0, [sp, #0xe0]\n"
-    ".Lclinic_3_0418:\n"
-    "ldr r1, [sp, #0xe0]\n"
-    "adds r0, r6, r1\n"
-    "ldr r2, [sp, #0xe4]\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #7\n"
+            Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, 32);
+            tile_row += 2;
+            // Preserve the loop counter separately from the catalog cursor.
+            THUMB_REGISTER_SCOPE(2, ++i);
+        } while (i < *item_count);
+    }
+    SetScrollPosition(scroll.value, scroll_y);
+    SetScrollBottomLimit(scroll.value, static_cast<i16>((tile_row + 8) * 8));
+    UpdateDescription(selected_row);
+    {
+        HardwareDisplayState * display = GetHardwareDisplayState(&state);
+        HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
+        display->SetBlendControl(control);
+    }
+
+    ClinicBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
+    fade.Begin(ClinicFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(fade.object);
+    bool closing = false;
+
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        if (!fade.object->IsLinked()) {
+            if (closing)
+                return;
+
+            switch (phase) {
+            case BrowseMedicine:
+                if (previous_selected_row != static_cast<i32>(selected_row))
+                    UpdateDescription(selected_row);
+                if (confirm_ready) {
+                    offer = gClinicCatalog[catalog[selected_row]];
+                    u32 price = offer.price;
+                    u32 empty_hand = 0;
+                    u32 capacity = 0;
+                    u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
+                    if (save->farm.farm_house.GetFridge() != nullptr)
+                        capacity = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(offer.food_id);
+                    if (IsHeldItemEmpty(&save->farmer.held_item))
+                        empty_hand = 1;
+                    capacity += bag_space + empty_hand;
+
+                    u32 held_count = 0;
+                    u32 fridge_count = 0;
+                    u32 bag_count = save->farmer.rucksack.GetAmountOfFood(offer.food_id);
+                    if (save->farm.farm_house.GetFridge() != nullptr)
+                        fridge_count = save->farm.farm_house.GetFridge()->GetAmountOf(offer.food_id);
+                    if (!IsHeldItemEmpty(&save->farmer.held_item)
+                        && save->farmer.held_item.GetKind() == HeldItem::KIND_FOOD) {
+                        Food held = GetHeldFood(&save->farmer.held_item);
+                        bool same_food = (held.GetId() == offer.food_id);
+                        if (same_food)
+                            held_count = 1;
+                    }
+
+                    char owned_quantity[2 * OwnedQuantityDigits + 1];
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+                    FormatFullWidthDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+                    FormatSignedDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
 #endif
-    "ldr r0, [r7, #8]\n"
-    "ldr r3, .Lclinic_3_0478\n"
-    "adds r0, r0, r3\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0\n"
-    "mov r4, r8\n"
-    "ldr r0, [r4, #4]\n"
-    "cmp r1, r0\n"
-    "blo .Lclinic_3_043c\n"
-    "movs r2, #1\n"
-    ".Lclinic_3_043c:\n"
-    "cmp r2, #0\n"
-    "bne .Lclinic_3_0442\n"
-    "b .Lclinic_3_05e0\n"
-    ".Lclinic_3_0442:\n"
-    "mov r0, sl\n"
-    "cmp r0, #0\n"
-    "bne .Lclinic_3_0480\n"
-    "ldr r1, .Lclinic_3_047c\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #0x79\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #1\n"
-    "b .Lclinic_3_064c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0468: .word 0x6a1\n"
-    ".Lclinic_3_046c: .word gClinicCatalog\n"
-    ".Lclinic_3_0470: .word 0x1c38\n"
-    ".Lclinic_3_0474: .word 0x1c2c\n"
-    ".Lclinic_3_0478: .word 0x1aa8\n"
-    ".Lclinic_3_047c: .word gText_Clinic_InventoryFull\n"
-    ".Lclinic_3_0480:\n"
-    "ldr r3, .Lclinic_3_05cc\n"
-    "adds r0, r7, r3\n"
-    "ldr r1, [sp, #0xd8]\n"
-    "mov r2, sl\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "movs r4, #0xe1\n"
-    "lsls r4, r4, #3\n"
-    "adds r1, r7, r4\n"
-    "movs r0, #3\n"
-    "str r0, [r1]\n"
-    "add r5, sp, #0xb4\n"
-    "mov r0, r8\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r5, #0\n"
-    "bl __4FoodUi\n"
-    "ldr r1, .Lclinic_3_05d0\n"
-    "adds r4, r7, r1\n"
-    "movs r2, #0\n"
-    "mov sl, r2\n"
-    "mov r3, sl\n"
-    "strb r3, [r4]\n"
-    "adds r0, r5, #0\n"
-    "bl GetName__C4Food\n"
-    "mov sb, r0\n"
-    "mov r5, sb\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lclinic_3_04ec\n"
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lclinic_3_04da\n"
-    "adds r5, r6, #0\n"
-    ".Lclinic_3_04da:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r5\n"
-    "mov r3, sl\n"
-    "strb r3, [r0]\n"
-    ".Lclinic_3_04ec:\n"
-    "ldr r0, .Lclinic_3_05d4\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lclinic_3_0522\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lclinic_3_0510\n"
-    "adds r5, r6, #0\n"
-    ".Lclinic_3_0510:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lclinic_3_0522:\n"
-    "ldr r0, .Lclinic_3_05d8\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r3, r4, r0\n"
-    "mov r8, r3\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lclinic_3_055a\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lclinic_3_0548\n"
-    "adds r5, r6, #0\n"
-    ".Lclinic_3_0548:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lclinic_3_055a:\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lclinic_3_058c\n"
-    "add r0, sp, #0xa4\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lclinic_3_057a\n"
-    "adds r5, r6, #0\n"
-    ".Lclinic_3_057a:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #0xa4\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lclinic_3_058c:\n"
-    "ldr r0, .Lclinic_3_05dc\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r6, r4, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lclinic_3_05c0\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lclinic_3_05b0\n"
-    "adds r4, r5, #0\n"
-    ".Lclinic_3_05b0:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lclinic_3_05c0:\n"
-    "ldr r3, .Lclinic_3_05d0\n"
-    "adds r1, r7, r3\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    "b .Lclinic_3_064e\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_05cc: .word 0x684\n"
-    ".Lclinic_3_05d0: .word 0x6a4\n"
-    ".Lclinic_3_05d4: .word gText_Clinic_BlankLinePair\n"
-    ".Lclinic_3_05d8: .word gShopCommonOwnedQuantityLabelTextRef\n"
-    ".Lclinic_3_05dc: .word gShopCommonQuantitySuffixTextRef\n"
-    ".Lclinic_3_05e0:\n"
-    "ldr r1, .Lclinic_3_0600\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "movs r1, #0x7d\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r0, #0xe1\n"
-    "lsls r0, r0, #3\n"
-    "adds r1, r7, r0\n"
-    "movs r0, #1\n"
-    "b .Lclinic_3_064c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0600: .word gText_Clinic_InsufficientGold\n"
-    ".Lclinic_3_0604:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_064e\n"
-    "ldr r1, .Lclinic_3_0628\n"
-    "adds r0, r7, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_0630\n"
-    "ldr r1, .Lclinic_3_062c\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lclinic_3_0638\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0628: .word 0x70c\n"
-    ".Lclinic_3_062c: .word gText_Clinic_NoAdditionalPurchase\n"
-    ".Lclinic_3_0630:\n"
-    "ldr r1, .Lclinic_3_0664\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lclinic_3_0638:\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r7, r2\n"
-    "movs r1, #0x79\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #4\n"
-    ".Lclinic_3_064c:\n"
-    "str r0, [r1]\n"
-    ".Lclinic_3_064e:\n"
-    "ldr r0, [r7, #0x10]\n"
-    "str r0, [r7, #0x14]\n"
-    "movs r4, #0xa9\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopInputState\n"
-    "b .Lclinic_3_088c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0664: .word gText_Clinic_NoPurchaseRestAdvice\n"
-    ".Lclinic_3_0668:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lclinic_3_0676\n"
-    "b .Lclinic_3_088c\n"
-    ".Lclinic_3_0676:\n"
-    "ldr r1, .Lclinic_3_0698\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r7, r2\n"
-    "movs r1, #0x79\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r7, r3\n"
-    "movs r0, #2\n"
-    "str r0, [r1]\n"
-    "b .Lclinic_3_088c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0698: .word gText_Clinic_PurchaseMorePrompt\n"
-    ".Lclinic_3_069c:\n"
-    "movs r4, #0xd4\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .Lclinic_3_06aa\n"
-    "b .Lclinic_3_088c\n"
-    ".Lclinic_3_06aa:\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "bl HideUiWindowPortrait\n"
-    "movs r2, #0xe1\n"
-    "lsls r2, r2, #3\n"
-    "adds r1, r7, r2\n"
-    "movs r0, #0\n"
-    "str r0, [r1]\n"
-    "subs r0, #1\n"
-    "str r0, [r7, #0x14]\n"
-    "b .Lclinic_3_088c\n"
-    ".Lclinic_3_06c4:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "adds r4, r0, #0\n"
-    "movs r0, #1\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .Lclinic_3_06d6\n"
-    "b .Lclinic_3_0800\n"
-    ".Lclinic_3_06d6:\n"
-    "ldr r3, .Lclinic_3_079c\n"
-    "adds r0, r7, r3\n"
-    "ldr r6, [r0, #0x14]\n"
-    "movs r5, #1\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "ldr r1, [r7, #0x10]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__19ClinicShopSceneCoreUi\n"
-    "ldr r0, [r7, #0x10]\n"
-    "lsls r0, r0, #2\n"
-    "adds r0, r0, r7\n"
-    "movs r4, #0xaa\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r0, r4\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lclinic_3_07a0\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r4, sp, #0xc4\n"
-    "str r0, [r4]\n"
-    "str r1, [r4, #4]\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lclinic_3_07a4\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r4, #4]\n"
-    "muls r1, r6, r1\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r7, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r2, .Lclinic_3_07a8\n"
-    "adds r0, r0, r2\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "mov r8, r4\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_0758\n"
-    "subs r6, #1\n"
-    "ldr r5, [r7, #8]\n"
-    "ldr r3, .Lclinic_3_07a8\n"
-    "adds r5, r5, r3\n"
-    "add r4, sp, #0xa4\n"
-    "mov r0, r8\n"
-    "ldr r1, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "ldrb r1, [r4]\n"
-    "ldrb r0, [r4, #1]\n"
-    "lsls r0, r0, #8\n"
-    "orrs r0, r1\n"
-    "ldrb r1, [r4, #2]\n"
-    "lsls r1, r1, #0x10\n"
-    "orrs r1, r0\n"
-    "adds r0, r5, #0\n"
-    "bl SetHeldFood\n"
-    "movs r5, #0\n"
-    ".Lclinic_3_0758:\n"
-    "cmp r6, #0\n"
-    "beq .Lclinic_3_07d0\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lclinic_3_07ac\n"
-    "adds r0, r0, r1\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r6, #0\n"
-    "bl AddAmountOfFood__8RucksackUiUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r6, r4\n"
-    "bls .Lclinic_3_0774\n"
-    "movs r5, #0\n"
-    ".Lclinic_3_0774:\n"
-    "cmp r4, #0\n"
-    "beq .Lclinic_3_07d0\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r3, #0xfa\n"
-    "lsls r3, r3, #1\n"
-    "adds r0, r0, r3\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r2, r8\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r4, #0\n"
-    "bl AddAmountOf__6FridgeUiUi\n"
-    "cmp r5, #0\n"
-    "beq .Lclinic_3_07b4\n"
-    "ldr r1, .Lclinic_3_07b0\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "b .Lclinic_3_07bc\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_079c: .word 0x684\n"
-    ".Lclinic_3_07a0: .word gClinicCatalog\n"
-    ".Lclinic_3_07a4: .word 0x1aa8\n"
-    ".Lclinic_3_07a8: .word 0x1c2c\n"
-    ".Lclinic_3_07ac: .word 0x1c38\n"
-    ".Lclinic_3_07b0: .word gText_Clinic_Delivery\n"
-    ".Lclinic_3_07b4:\n"
-    "ldr r1, .Lclinic_3_07cc\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    ".Lclinic_3_07bc:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x79\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "b .Lclinic_3_07e4\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_07cc: .word gText_Clinic_DeliveryPartial\n"
-    ".Lclinic_3_07d0:\n"
-    "ldr r1, .Lclinic_3_07f8\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopMessageText\n"
-    "movs r4, #0xd2\n"
-    "lsls r4, r4, #2\n"
-    "adds r0, r7, r4\n"
-    "movs r1, #0x7a\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    ".Lclinic_3_07e4:\n"
-    "movs r1, #0xe1\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "movs r1, #1\n"
-    "str r1, [r0]\n"
-    "ldr r2, .Lclinic_3_07fc\n"
-    "adds r0, r7, r2\n"
-    "strb r1, [r0]\n"
-    "b .Lclinic_3_088c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_07f8: .word gText_Clinic_PurchaseComplete\n"
-    ".Lclinic_3_07fc: .word 0x70c\n"
-    ".Lclinic_3_0800:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_082c\n"
-    "ldr r3, .Lclinic_3_0828\n"
-    "adds r0, r7, r3\n"
-    "bl Hide__26UiPurchaseQuantitySelector\n"
-    "ldr r1, [r7, #0x10]\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateDescription__19ClinicShopSceneCoreUi\n"
-    "movs r1, #0xe1\n"
-    "lsls r1, r1, #3\n"
-    "adds r0, r7, r1\n"
-    "str r4, [r0]\n"
-    "b .Lclinic_3_088c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0828: .word 0x684\n"
-    ".Lclinic_3_082c:\n"
-    "ldr r2, .Lclinic_3_0840\n"
-    "adds r1, r7, r2\n"
-    "ldrb r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "beq .Lclinic_3_088c\n"
-    "adds r0, r1, #0\n"
-    "bl Update__26UiPurchaseQuantitySelector\n"
-    "b .Lclinic_3_088c\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0840: .word 0x684\n"
-    ".Lclinic_3_0844:\n"
-    "movs r3, #0xd4\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lclinic_3_088c\n"
-    "ldr r4, [sp, #0xe8]\n"
-    "ldr r2, [r4]\n"
-    "ldr r1, [r2]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "lsrs r1, r0, #0x1f\n"
-    "cmp r1, #0\n"
-    "bne .Lclinic_3_088c\n"
-    "movs r3, #0xe1\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r7, r3\n"
-    "str r1, [r0]\n"
-    "movs r4, #1\n"
-    "str r4, [sp, #0xd4]\n"
-    "ldr r1, .Lclinic_3_0894\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0xc\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0xe8]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lclinic_3_088c:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "b .Lclinic_3_02ac\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_0894: .word 0x889\n"
-    ".Lclinic_3_0898:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "ldr r0, .Lclinic_3_08b8\n"
-    "str r0, [sp, #0x18]\n"
-    "add sp, #0xec\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lclinic_3_08b8: .word __vt_23IndexedResourceProvider\n"
-);
+
+                    // Folded away before emission. The two catalog accesses keep the
+                    // offer address in a high register across the stock and price checks.
+                    if ((static_cast<u16>(price) >> 16) != 0) {
+                        THUMB_REGISTER_SCOPE(7, {
+                            if (offer.price != gClinicCatalog[catalog[selected_row]].price
+                                || offer.food_id != gClinicCatalog[catalog.entries[selected_row]].food_id)
+                                asm ("" : : "r"(&offer));
+                        });
+                    }
+
+                    bool affordable = (save->money_account.GetBalance() >= offer.price);
+                    if (affordable) {
+                        if (capacity == 0) {
+                            SetShopMessageText(this, gText_Clinic_InventoryFull);
+                            dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
+                            phase = OfferMoreMedicine;
+                        } else {
+                            // Keep capacity in a high register through quantity selection.
+                            THUMB_REGISTER_SCOPE(4, quantity_selector.Configure(
+                                price, capacity, QuantitySelectorColumn));
+                            phase = ChooseMedicineQuantity;
+                            Food medicine(offer.food_id);
+                            description.Clear();
+                            char const * name = medicine.GetName();
+                            FixedStr<99> & label = description;
+                            // Measure the name in a low register while retaining the copy source.
+                            register char const * length_source asm("r5") = name;
+                            description.AppendClipped(name, length_source);
+                            label.AppendClipped(gText_Clinic_BlankLinePair);
+                            label.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
+                            label.AppendClipped(owned_quantity);
+                            label.AppendClipped(gShopCommonQuantitySuffixTextRef);
+                            SetShopDescriptionText(this, description);
+                        }
+                    } else {
+                        SetShopMessageText(this, gText_Clinic_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
+                        phase = OfferMoreMedicine;
+                    }
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    if (has_purchased)
+                        SetShopMessageText(this, gText_Clinic_NoAdditionalPurchase);
+                    else
+                        SetShopMessageText(this, gText_Clinic_NoPurchaseRestAdvice);
+                    dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
+                    phase = ConfirmClinicExit;
+                }
+                previous_selected_row = selected_row;
+                UpdateShopInputState(this, catalog.Size());
+                break;
+
+            case OfferMoreMedicine:
+                if (dialog_state == ClinicNoticeComplete) {
+                    SetShopMessageText(this, gText_Clinic_PurchaseMorePrompt);
+                    dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
+                    phase = DismissClinicNotice;
+                }
+                break;
+
+            case DismissClinicNotice:
+                if (dialog_state == ClinicNoticeComplete) {
+                    HideUiWindowPortrait(&dialog);
+                    phase = BrowseMedicine;
+                    previous_selected_row = -1;
+                }
+                break;
+
+            case ChooseMedicineQuantity:
+                if (GetHardwarePressedKeys(&state) & A_BUTTON) {
+                    u32 remaining = quantity_selector.GetQuantity();
+                    bool all_delivered = true;
+                    quantity_selector.Hide();
+                    UpdateDescription(selected_row);
+                    offer = gClinicCatalog[catalog[selected_row]];
+                    SubtractMoneyFromAccount(&save->money_account, offer.price * remaining);
+                    DrawShopMoney(this);
+
+                    if (IsHeldItemEmpty(&save->farmer.held_item)) {
+                        --remaining;
+                        SetHeldFood(&save->farmer.held_item, Food(offer.food_id));
+                        all_delivered = false;
+                    }
+                    if (remaining != 0) {
+                        u32 unplaced = save->farmer.rucksack.AddAmountOfFood(offer.food_id, remaining);
+                        if (remaining > unplaced)
+                            all_delivered = false;
+                        if (unplaced != 0) {
+                            save->farm.farm_house.GetFridge()->AddAmountOf(offer.food_id, unplaced);
+                            if (all_delivered)
+                                SetShopMessageText(this, gText_Clinic_Delivery);
+                            else
+                                SetShopMessageText(this, gText_Clinic_DeliveryPartial);
+                            dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
+                            // Delivery skips the in-person receipt but shares its phase update.
+                            goto receipt;
+                        }
+                    }
+                    SetShopMessageText(this, gText_Clinic_PurchaseComplete);
+                    dialog.ShowPortrait(TALK_PORTRAIT_ELLI_HAPPY);
+receipt:
+                    phase = OfferMoreMedicine;
+                    has_purchased = true;
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    quantity_selector.Hide();
+                    UpdateDescription(selected_row);
+                    phase = BrowseMedicine;
+                } else if (quantity_selector.IsActive()) {
+                    quantity_selector.Update();
+                }
+                break;
+
+            case ConfirmClinicExit:
+                if (dialog_state == ClinicNoticeComplete) {
+                    HardwareBlendObject * active = fade.object;
+                    if (!active->IsLinked()) {
+                        phase = BrowseMedicine;
+                        closing = true;
+                        u32 step = ClinicFadeStep;
+                        EndHardwareBlend(&active->blend, step, 1, 1);
+                        GetHardwareCommandList(&state)->Append(fade.object);
+                    }
+                }
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 ClinicShopScene::ClinicShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new ClinicShopSceneCore(image)), continuation(next)
