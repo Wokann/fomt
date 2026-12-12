@@ -12,12 +12,6 @@
 #include "scene_supermarket.hh"
 #include "item.hh"
 
-asm_unified(
-    ".text\n"
-    ".include \"asm/macro.inc\"\n"
-    ".include \"asm/gba.inc\"\n"
-);
-
 SupermarketSceneCore::SupermarketSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
 {
@@ -448,10 +442,6 @@ SceneTransitionOwner SupermarketScene::Run()
     return continuation;
 }
 
-asm_unified(
-    ".text\n"
-);
-
 SupermarketPurchaseSceneCore::SupermarketPurchaseSceneCore(
     GameStateSaveImage * image, MarySupermarketItemId item)
     : ShopScreenCore(image), item_id(item), phase(0)
@@ -469,733 +459,225 @@ void SupermarketPurchaseSceneCore::UpdateDescription(u32 index)
     SetShopDescriptionText(this, food.GetDesc());
 }
 
-asm_unified(
-    "    .align 2, 0\n"
-    "thumb_func_start Run__28SupermarketPurchaseSceneCore\n"
-    "Run__28SupermarketPurchaseSceneCore:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #0xd8\n"
-    "adds r7, r0, #0\n"
-    "bl EnableHardwareForcedBlank\n"
-    "adds r0, r7, #0\n"
-    "bl InitializeShopScreenDisplay\n"
-    "movs r0, #0x10\n"
-    "str r0, [sp, #0xc]\n"
-    "add r6, sp, #0x18\n"
-    "ldr r1, .Lsupermarket_9_03b4\n"
-    "adds r0, r6, #0\n"
-    "bl __22IndexedResourceArchivePCUc\n"
-    "add r0, sp, #0x48\n"
-    "movs r5, #0\n"
-    "movs r4, #0\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "add r0, sp, #0x4c\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #0\n"
-    "movs r3, #0x80\n"
-    "lsls r3, r3, #1\n"
-    "bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "add r0, sp, #0x60\n"
-    "strh r4, [r0]\n"
-    "strh r4, [r0, #2]\n"
-    "strh r4, [r0, #4]\n"
-    "strh r4, [r0, #6]\n"
-    "strh r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "strb r5, [r0, #0x10]\n"
-    "strb r5, [r0, #0x11]\n"
-    "str r4, [r0, #0x14]\n"
-    "strb r5, [r0, #0x18]\n"
-    "add r0, sp, #0x7c\n"
-    "strb r5, [r0]\n"
-    "add r5, sp, #0x80\n"
-    "str r4, [sp, #0x80]\n"
-    "strh r4, [r5, #4]\n"
-    "add r0, sp, #0x88\n"
-    "mov sl, r0\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "add r1, sp, #0x90\n"
-    "mov sb, r1\n"
-    "str r4, [r1]\n"
-    "strh r4, [r1, #4]\n"
-    "add r0, sp, #0x98\n"
-    "str r4, [r0]\n"
-    "strh r4, [r0, #4]\n"
-    "add r1, sp, #8\n"
-    "movs r0, #0x20\n"
-    "strh r0, [r1]\n"
-    "ldr r2, .Lsupermarket_9_03b8\n"
-    "adds r0, r7, r2\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lsupermarket_9_03bc\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r3, sp, #0xc4\n"
-    "mov r8, r3\n"
-    "mov r4, r8\n"
-    "str r0, [r4]\n"
-    "str r1, [r4, #4]\n"
-    "add r6, sp, #0xa0\n"
-    "ldr r1, [r4]\n"
-    "adds r0, r6, #0\n"
-    "bl __4FoodUi\n"
-    "adds r0, r6, #0\n"
-    "bl GetIconId__C4Food\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "add r4, sp, #0x4c\n"
-    "adds r0, r4, #0\n"
-    "bl ResolveIndexedResourceHandle\n"
-    "ldr r1, [sp, #0x4c]\n"
-    "ldr r3, [r1]\n"
-    "ldrh r2, [r4, #0xc]\n"
-    "lsls r2, r2, #2\n"
-    "ldr r0, [sp, #0x50]\n"
-    "adds r0, r0, r2\n"
-    "ldrh r2, [r0]\n"
-    "add r0, sp, #0xa4\n"
-    "ldr r3, [r3, #0x10]\n"
-    "bl _call_via_r3\n"
-    "add r4, sp, #0xa4\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r4, #0\n"
-    "movs r2, #0x20\n"
-    "bl memcpy\n"
-    "adds r0, r4, #0\n"
-    "ldm r0!, {r1, r2, r3}\n"
-    "stm r5!, {r1, r2, r3}\n"
-    "ldm r0!, {r1, r2, r3}\n"
-    "stm r5!, {r1, r2, r3}\n"
-    "ldm r0!, {r1, r2}\n"
-    "stm r5!, {r1, r2}\n"
-    "mov r3, sl\n"
-    "ldr r0, [r3]\n"
-    "str r0, [sp, #0x10]\n"
-    "mov r1, sb\n"
-    "ldr r0, [r1]\n"
-    "str r0, [sp, #0x14]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x20\n"
-    "ldr r0, [r7, #0x20]\n"
-    "mov sl, r8\n"
-    "cmp r0, #0x27\n"
-    "bhi .Lsupermarket_9_0114\n"
-    "lsls r0, r0, #4\n"
-    "adds r0, #4\n"
-    "adds r0, r1, r0\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_010e\n"
-    "add r1, sp, #8\n"
-    "ldm r1!, {r2, r3, r4}\n"
-    "stm r0!, {r2, r3, r4}\n"
-    "ldr r1, [r1]\n"
-    "str r1, [r0]\n"
-    ".Lsupermarket_9_010e:\n"
-    "ldr r0, [r7, #0x20]\n"
-    "adds r0, #1\n"
-    "str r0, [r7, #0x20]\n"
-    ".Lsupermarket_9_0114:\n"
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r1, [r0, #0x18]\n"
-    "movs r4, #4\n"
-    "lsls r4, r4, #6\n"
-    "adds r1, r1, r4\n"
-    "adds r1, #0x32\n"
-    "mov r2, sl\n"
-    "ldr r0, [r2, #4]\n"
-    "movs r6, #0x20\n"
-    "str r6, [sp]\n"
-    "movs r2, #0xa0\n"
-    "movs r3, #0\n"
+namespace {
+
+enum FoodPurchasePhase {
+    ChooseFoodQuantity,
+    ShowFoodPurchaseReceipt,
+    FadeOutFoodPurchase,
+};
+
+} // namespace
+
+void SupermarketPurchaseSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+
+    ShopScreenRow row;
+    row.x = 16;
+    i32 tile_row = 4;
+    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    ShopScreenSprite preview(&archive);
+    IndexedResourceGroupResult group;
+    row.y = tile_row * 8;
+
+    SupermarketCatalogEntry offer;
+    SupermarketCatalogEntry const product = gSupermarketFoodCatalog[item_id];
+    // Keep the catalog snapshot across icon resolution and use a low register for the copy.
+    register SupermarketCatalogEntry * snapshot asm("r8") = &offer;
+    register SupermarketCatalogEntry * destination asm("r4") = snapshot;
+    *destination = product;
+    {
+        u32 const & code = destination->item_id;
+        Food food(code);
+        u16 food_icon = food.GetIconId();
+        ResolveIndexedResourceHandle(&preview.handle, food_icon);
+    }
+    group = preview.handle.GetGroupData();
+    row.tiles = group.tiles.GetData();
+    row.palette = group.palettes.GetData();
+
+    // Read the row count before retaining the offer for the purchase loop.
+    u32 count = rows.Size();
+    SupermarketCatalogEntry const * selected = snapshot;
+    if (count < ARRAY_COUNT(rows.entries)) {
+        ShopScreenRow * entry = rows.End();
+        new (entry) ShopScreenRow(row);
+        ++rows.count;
+    }
+
+    {
+        u16 * price_tile = &scroll.value->rows[tile_row][25];
 #if defined(REGION_JP)
-    "bl DrawDecimalTo2x2Tilemap\n"
+        DrawDecimalTo2x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl DrawDecimalTo1x2Tilemap\n"
+        DrawDecimalTo1x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
 #endif
-    "ldr r0, [r7, #0x1c]\n"
-    "ldr r0, [r0, #0x18]\n"
-    "adds r0, r0, r4\n"
-    "adds r0, #0x34\n"
-    "movs r5, #0\n"
-    "str r5, [sp]\n"
-    "str r6, [sp, #4]\n"
-    "movs r1, #0x20\n"
-    "movs r2, #2\n"
-    "movs r3, #2\n"
-    "bl Fill2DGfxTilemapRect\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "movs r1, #0x3f\n"
-    "add r3, sp, #0xa0\n"
-    "strh r1, [r3]\n"
-    "adds r0, #0x50\n"
-    "strh r1, [r0]\n"
-    "movs r0, #0x10\n"
-    "bl __builtin_new\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareDisplayState\n"
-    "adds r1, r0, #0\n"
-    "str r5, [r4]\n"
-    "str r5, [r4, #4]\n"
-    "ldr r0, .Lsupermarket_9_03c0\n"
-    "str r0, [r4, #8]\n"
-    "adds r5, r4, #0\n"
-    "adds r5, #0xc\n"
-    "adds r0, r5, #0\n"
-    "bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "str r4, [sp, #0xa0]\n"
-    "ldr r1, .Lsupermarket_9_03c4\n"
-    "adds r0, r5, #0\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl BeginHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r1, [sp, #0xa0]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    "movs r4, #0\n"
-    "str r4, [sp, #0xcc]\n"
-    "ldr r1, .Lsupermarket_9_03b8\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "lsls r0, r0, #3\n"
-    "ldr r1, .Lsupermarket_9_03bc\n"
-    "adds r0, r0, r1\n"
-    "ldr r1, [r0, #4]\n"
-    "ldr r0, [r0]\n"
-    "add r2, sp, #0xc4\n"
-    "str r0, [r2]\n"
-    "str r1, [r2, #4]\n"
-    "mov r2, sl\n"
-    "ldr r2, [r2, #4]\n"
-    "mov sb, r2\n"
-    "movs r3, #0\n"
-    "str r3, [sp, #0xd0]\n"
-    "mov r8, r3\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r4, .Lsupermarket_9_03c8\n"
-    "adds r0, r0, r4\n"
-    "bl GetEmptyItemSlotCount__C8Rucksack\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r5, #0xfa\n"
-    "lsls r5, r5, #1\n"
-    "adds r0, r0, r5\n"
-    "bl GetFridge__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_01ec\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "bl GetAvailableSpaceFor__C6FridgeUi\n"
-    "mov r8, r0\n"
-    ".Lsupermarket_9_01ec:\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r4, .Lsupermarket_9_03cc\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_0200\n"
-    "movs r3, #1\n"
-    "str r3, [sp, #0xd0]\n"
-    ".Lsupermarket_9_0200:\n"
-    "ldr r0, [sp, #0xd0]\n"
-    "adds r2, r6, r0\n"
-    "add r2, r8\n"
-    "ldr r1, .Lsupermarket_9_03d0\n"
-    "adds r0, r7, r1\n"
-    "mov r1, sb\n"
-    "movs r3, #5\n"
-    "bl Configure__26UiPurchaseQuantitySelectorUiUiUi\n"
-    "movs r2, #0\n"
-    "mov sb, r2\n"
-    "mov r8, r2\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r3, .Lsupermarket_9_03c8\n"
-    "adds r0, r0, r3\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "bl GetAmountOfFood__C8RucksackUi\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetFridge__9FarmHouse\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_0246\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r5\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r3, sl\n"
-    "ldr r1, [r3]\n"
-    "bl GetAmountOf__C6FridgeUi\n"
-    "mov r8, r0\n"
-    ".Lsupermarket_9_0246:\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl IsHeldItemEmpty\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .Lsupermarket_9_0284\n"
-    "ldr r0, [r7, #8]\n"
-    "adds r0, r0, r4\n"
-    "bl GetKind__C8HeldItem\n"
-    "cmp r0, #0\n"
-    "bne .Lsupermarket_9_0284\n"
-    "ldr r1, [r7, #8]\n"
-    "adds r1, r1, r4\n"
-    "add r0, sp, #0xa4\n"
-    "bl GetHeldFood\n"
-    "add r0, sp, #0xa4\n"
-    "bl GetId__C4Food\n"
-    "movs r2, #0\n"
-    "mov r4, sl\n"
-    "ldr r1, [r4]\n"
-    "cmp r0, r1\n"
-    "bne .Lsupermarket_9_027c\n"
-    "movs r2, #1\n"
-    ".Lsupermarket_9_027c:\n"
-    "cmp r2, #0\n"
-    "beq .Lsupermarket_9_0284\n"
-    "movs r0, #1\n"
-    "mov sb, r0\n"
-    ".Lsupermarket_9_0284:\n"
-    "mov r1, sb\n"
-    "adds r0, r6, r1\n"
-    "add r0, r8\n"
-    "add r1, sp, #0xa4\n"
-    "movs r2, #7\n"
+    }
+    Fill2DGfxTilemapRect(&scroll.value->rows[tile_row][26], 32, 2, 2, 0, 32);
+    {
+        HardwareDisplayState * display = GetHardwareDisplayState(&state);
+        HardwareDisplayRegisterValue control;
+        u16 flags = BLDCNT_TGT1_ALL;
+        // Stage the halfword before updating the display shadow.
+        static_cast<volatile u16 &>(control.value) = flags;
+        display->registers.blend_control = flags;
+    }
+
+    struct BlendCommand {
+        HardwareBlendObject * object;
+        // Keep the command in the completed icon return slot, as in the seed shop.
+        u8 aggregate_storage[0];
+    } command;
+    HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
+    command.object = fade;
+    BeginHardwareBlend(&fade->blend, SeedShopFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(command.object);
+    bool closing = false;
+
+    offer = gSupermarketFoodCatalog[item_id];
+    u32 price = selected->price;
+    u32 empty_hand = 0;
+    u32 fridge_space = 0;
+    u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
+    if (save->farm.farm_house.GetFridge() != nullptr)
+        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(selected->item_id);
+    if (IsHeldItemEmpty(&save->farmer.held_item))
+        empty_hand = 1;
+    u32 capacity = bag_space + empty_hand + fridge_space;
+    quantity_selector.Configure(price, capacity, QuantitySelectorColumn);
+
+    u32 held_count = 0;
+    u32 fridge_count = 0;
+    u32 bag_count = save->farmer.rucksack.GetAmountOfFood(selected->item_id);
+    if (save->farm.farm_house.GetFridge() != nullptr)
+        fridge_count = save->farm.farm_house.GetFridge()->GetAmountOf(selected->item_id);
+    if (!IsHeldItemEmpty(&save->farmer.held_item)
+        && save->farmer.held_item.GetKind() == HeldItem::KIND_FOOD) {
+        Food held = GetHeldFood(&save->farmer.held_item);
+        bool same_food = (held.GetId() == selected->item_id);
+        if (same_food)
+            held_count = 1;
+    }
+
+    char owned_quantity[2 * OwnedQuantityDigits + 1];
 #if defined(REGION_JP)
-    "bl FormatFullWidthDecimal\n"
+    FormatFullWidthDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    "bl FormatSignedDecimal\n"
+    FormatSignedDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
 #endif
-    "add r5, sp, #0xb4\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "adds r0, r5, #0\n"
-    "bl __4FoodUi\n"
-    "movs r3, #0xd5\n"
-    "lsls r3, r3, #3\n"
-    "adds r4, r7, r3\n"
-    "movs r0, #0\n"
-    "strb r0, [r4]\n"
-    "adds r0, r5, #0\n"
-    "bl GetName__C4Food\n"
-    "mov sb, r0\n"
-    "mov r5, sb\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lsupermarket_9_02e4\n"
-    "adds r0, r5, #0\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lsupermarket_9_02d2\n"
-    "adds r5, r6, #0\n"
-    ".Lsupermarket_9_02d2:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r0, r2, r5\n"
-    "movs r3, #0\n"
-    "strb r3, [r0]\n"
-    ".Lsupermarket_9_02e4:\n"
-    "ldr r0, .Lsupermarket_9_03d4\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lsupermarket_9_031a\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lsupermarket_9_0308\n"
-    "adds r5, r6, #0\n"
-    ".Lsupermarket_9_0308:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lsupermarket_9_031a:\n"
-    "ldr r0, .Lsupermarket_9_03d8\n"
-    "ldr r0, [r0]\n"
-    "mov sb, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r3, r4, r0\n"
-    "mov r8, r3\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lsupermarket_9_0352\n"
-    "mov r0, sb\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lsupermarket_9_0340\n"
-    "adds r5, r6, #0\n"
-    ".Lsupermarket_9_0340:\n"
-    "mov r0, r8\n"
-    "mov r1, sb\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r0, r8\n"
-    "adds r1, r0, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lsupermarket_9_0352:\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r1, r4, r0\n"
-    "mov r8, r1\n"
-    "movs r1, #0x63\n"
-    "subs r6, r1, r0\n"
-    "cmp r6, #0\n"
-    "beq .Lsupermarket_9_0384\n"
-    "add r0, sp, #0xa4\n"
-    "bl strlen\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, r6\n"
-    "bls .Lsupermarket_9_0372\n"
-    "adds r5, r6, #0\n"
-    ".Lsupermarket_9_0372:\n"
-    "mov r0, r8\n"
-    "add r1, sp, #0xa4\n"
-    "adds r2, r5, #0\n"
-    "bl memcpy\n"
-    "mov r2, r8\n"
-    "adds r1, r2, r5\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lsupermarket_9_0384:\n"
-    "ldr r0, .Lsupermarket_9_03dc\n"
-    "ldr r0, [r0]\n"
-    "mov r8, r0\n"
-    "adds r0, r4, #0\n"
-    "bl strlen\n"
-    "adds r6, r4, r0\n"
-    "movs r1, #0x63\n"
-    "subs r5, r1, r0\n"
-    "cmp r5, #0\n"
-    "beq .Lsupermarket_9_03e6\n"
-    "mov r0, r8\n"
-    "bl strlen\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, r5\n"
-    "bls .Lsupermarket_9_03a8\n"
-    "adds r4, r5, #0\n"
-    ".Lsupermarket_9_03a8:\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "adds r2, r4, #0\n"
-    "bl memcpy\n"
-    "b .Lsupermarket_9_03e0\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_03b4: .word gCommonIndexedResourceArchive\n"
-    ".Lsupermarket_9_03b8: .word 0x6a4\n"
-    ".Lsupermarket_9_03bc: .word gSupermarketFoodCatalog\n"
-    ".Lsupermarket_9_03c0: .word __vt_19HardwareBlendObject\n"
-    ".Lsupermarket_9_03c4: .word 0x889\n"
-    ".Lsupermarket_9_03c8: .word 0x1c38\n"
-    ".Lsupermarket_9_03cc: .word 0x1c2c\n"
-    ".Lsupermarket_9_03d0: .word 0x684\n"
-    ".Lsupermarket_9_03d4: .word gText_Supermarket_BlankLinePair\n"
-    ".Lsupermarket_9_03d8: .word gShopCommonOwnedQuantityLabelTextRef\n"
-    ".Lsupermarket_9_03dc: .word gShopCommonQuantitySuffixTextRef\n"
-    ".Lsupermarket_9_03e0:\n"
-    "adds r1, r6, r4\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    ".Lsupermarket_9_03e6:\n"
-    "movs r3, #0xd5\n"
-    "lsls r3, r3, #3\n"
-    "adds r1, r7, r3\n"
-    "adds r0, r7, #0\n"
-    "bl SetShopDescriptionText\n"
-    "mov r4, sp\n"
-    "adds r4, #0xa0\n"
-    "str r4, [sp, #0xd4]\n"
-    "movs r0, #1\n"
-    "mov sb, r0\n"
-    ".Lsupermarket_9_03fc:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareFrame\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateHardwareInput\n"
-    "ldr r1, [sp, #0xd4]\n"
-    "ldr r3, [r1]\n"
-    "ldr r1, [r3]\n"
-    "rsbs r0, r1, #0\n"
-    "orrs r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .Lsupermarket_9_0418\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".Lsupermarket_9_0418:\n"
-    "ldr r2, [sp, #0xcc]\n"
-    "cmp r2, #0\n"
-    "beq .Lsupermarket_9_0420\n"
-    "b .Lsupermarket_9_05d8\n"
-    ".Lsupermarket_9_0420:\n"
-    "ldr r4, .Lsupermarket_9_04e0\n"
-    "adds r4, r4, r7\n"
-    "mov r8, r4\n"
-    "ldr r0, [r4]\n"
-    "cmp r0, #1\n"
-    "bne .Lsupermarket_9_042e\n"
-    "b .Lsupermarket_9_0594\n"
-    ".Lsupermarket_9_042e:\n"
-    "cmp r0, #1\n"
-    "ble .Lsupermarket_9_0434\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".Lsupermarket_9_0434:\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_043a\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".Lsupermarket_9_043a:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #1\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .Lsupermarket_9_044a\n"
-    "b .Lsupermarket_9_054c\n"
-    ".Lsupermarket_9_044a:\n"
-    "ldr r1, .Lsupermarket_9_04e4\n"
-    "adds r0, r7, r1\n"
-    "ldr r6, [r0, #0x14]\n"
-    "movs r5, #1\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r2, .Lsupermarket_9_04e8\n"
-    "adds r0, r0, r2\n"
-    "adds r1, r6, #0\n"
-    "bl AddUnk00_6__13NpcCollectionUi\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r3, .Lsupermarket_9_04ec\n"
-    "adds r0, r0, r3\n"
-    "mov r4, sl\n"
-    "ldr r1, [r4, #4]\n"
-    "muls r1, r6, r1\n"
-    "bl SubtractMoneyFromAccount\n"
-    "adds r0, r7, #0\n"
-    "bl DrawShopMoney\n"
-    "ldr r0, [sp, #0xd0]\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_04a4\n"
-    "subs r6, r6, r0\n"
-    "ldr r5, [r7, #8]\n"
-    "ldr r1, .Lsupermarket_9_04f0\n"
-    "adds r5, r5, r1\n"
-    "add r4, sp, #0xb8\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "adds r0, r4, #0\n"
-    "bl __4FoodUi\n"
-    "ldrb r1, [r4]\n"
-    "ldrb r0, [r4, #1]\n"
-    "lsls r0, r0, #8\n"
-    "orrs r0, r1\n"
-    "ldrb r1, [r4, #2]\n"
-    "lsls r1, r1, #0x10\n"
-    "orrs r1, r0\n"
-    "adds r0, r5, #0\n"
-    "bl SetHeldFood\n"
-    "movs r5, #0\n"
-    ".Lsupermarket_9_04a4:\n"
-    "cmp r6, #0\n"
-    "beq .Lsupermarket_9_04c4\n"
-    "ldr r0, [r7, #8]\n"
-    "ldr r1, .Lsupermarket_9_04f4\n"
-    "adds r0, r0, r1\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r6, #0\n"
-    "bl AddAmountOfFood__8RucksackUiUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r6, r4\n"
-    "bls .Lsupermarket_9_04c0\n"
-    "movs r5, #0\n"
-    ".Lsupermarket_9_04c0:\n"
-    "cmp r4, #0\n"
-    "bne .Lsupermarket_9_04fc\n"
-    ".Lsupermarket_9_04c4:\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lsupermarket_9_04f8\n"
-    "bl SetShopMessageText\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x44\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "mov r4, sb\n"
-    "mov r0, r8\n"
-    "str r4, [r0]\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_04e0: .word 0x70c\n"
-    ".Lsupermarket_9_04e4: .word 0x684\n"
-    ".Lsupermarket_9_04e8: .word 0x1cd4\n"
-    ".Lsupermarket_9_04ec: .word 0x1aa8\n"
-    ".Lsupermarket_9_04f0: .word 0x1c2c\n"
-    ".Lsupermarket_9_04f4: .word 0x1c38\n"
-    ".Lsupermarket_9_04f8: .word gText_Supermarket_ThankYou\n"
-    ".Lsupermarket_9_04fc:\n"
-    "ldr r0, [r7, #8]\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "bl GetFridge__9FarmHouse\n"
-    "mov r2, sl\n"
-    "ldr r1, [r2]\n"
-    "adds r2, r4, #0\n"
-    "bl AddAmountOf__6FridgeUiUi\n"
-    "cmp r5, #0\n"
-    "beq .Lsupermarket_9_0524\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lsupermarket_9_0520\n"
-    "bl SetShopMessageText\n"
-    "b .Lsupermarket_9_052c\n"
-    ".align 2, 0\n"
+
+    Food described_food(selected->item_id);
+    description.Clear();
+    char const * name = described_food.GetName();
+    FixedStr<99> & text = description;
+    // Keep the name available for copying while measuring its length in a low register.
+    register char const * length_source asm("r5") = name;
+    text.AppendClipped(name, length_source);
+    text.AppendClipped(gText_Supermarket_BlankLinePair);
+    text.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
+    text.AppendClipped(owned_quantity);
+    text.AppendClipped(gShopCommonQuantitySuffixTextRef);
+    SetShopDescriptionText(this, description);
+
+    HardwareBlendObject * const * fade_slot = &command.object;
+    i32 receipt_phase = ShowFoodPurchaseReceipt;
+
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        HardwareBlendObject * active_fade = *fade_slot;
+        if (!active_fade->IsLinked()) {
+            if (closing) {
+                delete active_fade;
+                return;
+            }
+
+            i32 * current_phase = &phase;
+            switch (*current_phase) {
+            case ChooseFoodQuantity:
+                if (static_cast<u8>(GetHardwarePressedKeys(&state)) & A_BUTTON) {
+                    u32 remaining = quantity_selector.GetQuantity();
+                    bool all_delivered = true;
+                    save->npcs.AddUnk00_6(remaining);
+                    SubtractMoneyFromAccount(&save->money_account, selected->price * remaining);
+                    DrawShopMoney(this);
+
+                    if (empty_hand != 0) {
+                        remaining -= empty_hand;
+                        SetHeldFood(&save->farmer.held_item, Food(selected->item_id));
+                        all_delivered = false;
+                    }
+
+                    u32 unplaced;
+                    if (remaining != 0) {
+                        // This folded-out constraint keeps the receipt registers live during
+                        // allocation without adding a phase write or a runtime branch.
+                        if ((static_cast<u16>(remaining) >> 16) != 0)
+                            asm("" : : "l"(current_phase), "l"(receipt_phase));
+                        unplaced = save->farmer.rucksack.AddAmountOfFood(selected->item_id, remaining);
+                        if (remaining > unplaced)
+                            all_delivered = false;
+                        // Branch past the common receipt only for a refrigerator delivery.
+                        if (unplaced != 0)
+                            goto deliver_food;
+                    }
+
+                    {
+                        // Load the shop receiver before the message address.
+                        register ShopScreenCore * screen asm("r0") = this;
+                        SetShopMessageText(screen, gText_Supermarket_ThankYou);
+                    }
+                    dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
+                    *current_phase = receipt_phase;
+                    break;
+
+deliver_food:
+                    save->farm.farm_house.GetFridge()->AddAmountOf(selected->item_id, unplaced);
+                    // Keep the receiver in r0 before loading either regional receipt.
+                    if (all_delivered) {
+                        register ShopScreenCore * screen asm("r0") = this;
 #if defined(REGION_JP)
-    ".Lsupermarket_9_0520: .word gText_Supermarket_FoodDelivery\n"
+                        SetShopMessageText(screen, gText_Supermarket_FoodDelivery);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lsupermarket_9_0520: .word gText_Supermarket_DeliveryPartial\n"
+                        SetShopMessageText(screen, gText_Supermarket_DeliveryPartial);
 #endif
-    ".Lsupermarket_9_0524:\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lsupermarket_9_0544\n"
-    "bl SetShopMessageText\n"
-    ".Lsupermarket_9_052c:\n"
-    "movs r3, #0xd2\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r7, r3\n"
-    "movs r1, #0x44\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "ldr r4, .Lsupermarket_9_0548\n"
-    "adds r0, r7, r4\n"
-    "mov r1, sb\n"
-    "str r1, [r0]\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".align 2, 0\n"
+                    } else {
+                        register ShopScreenCore * screen asm("r0") = this;
 #if defined(REGION_JP)
-    ".Lsupermarket_9_0544: .word gText_Supermarket_FoodDelivery_2\n"
+                        SetShopMessageText(screen, gText_Supermarket_FoodDelivery_2);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ".Lsupermarket_9_0544: .word gText_Supermarket_FoodDelivery\n"
+                        SetShopMessageText(screen, gText_Supermarket_FoodDelivery);
 #endif
-    ".Lsupermarket_9_0548: .word 0x70c\n"
-    ".Lsupermarket_9_054c:\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwarePressedKeys\n"
-    "movs r1, #2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_057c\n"
-    "adds r0, r7, #0\n"
-    "ldr r1, .Lsupermarket_9_0578\n"
-    "bl SetShopMessageText\n"
-    "movs r2, #0xd2\n"
-    "lsls r2, r2, #2\n"
-    "adds r0, r7, r2\n"
-    "movs r1, #0x46\n"
-    "bl ShowPortrait__C12UiStateOwnerUi\n"
-    "mov r3, sb\n"
-    "mov r4, r8\n"
-    "str r3, [r4]\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_0578: .word gText_Supermarket_FoodPurchaseConfirmation\n"
-    ".Lsupermarket_9_057c:\n"
-    "ldr r0, .Lsupermarket_9_0590\n"
-    "adds r1, r7, r0\n"
-    "ldrb r0, [r1, #8]\n"
-    "cmp r0, #0\n"
-    "beq .Lsupermarket_9_05ca\n"
-    "adds r0, r1, #0\n"
-    "bl Update__26UiPurchaseQuantitySelector\n"
-    "b .Lsupermarket_9_05ca\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_0590: .word 0x684\n"
-    ".Lsupermarket_9_0594:\n"
-    "movs r1, #0xd4\n"
-    "lsls r1, r1, #2\n"
-    "adds r0, r7, r1\n"
-    "ldr r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .Lsupermarket_9_05ca\n"
-    "movs r0, #2\n"
-    "mov r2, r8\n"
-    "str r0, [r2]\n"
-    "movs r4, #1\n"
-    "str r4, [sp, #0xcc]\n"
-    "adds r0, r3, #0\n"
-    "adds r0, #0xc\n"
-    "ldr r1, .Lsupermarket_9_05d4\n"
-    "movs r2, #1\n"
-    "movs r3, #1\n"
-    "bl EndHardwareBlend\n"
-    "adds r0, r7, #0\n"
-    "bl GetHardwareCommandList\n"
-    "ldr r2, [r0, #8]\n"
-    "ldr r3, [sp, #0xd4]\n"
-    "ldr r1, [r3]\n"
-    "ldr r2, [r2, #0x10]\n"
-    "bl _call_via_r2\n"
-    ".Lsupermarket_9_05ca:\n"
-    "adds r0, r7, #0\n"
-    "bl UpdateShopScreenDisplay\n"
-    "b .Lsupermarket_9_03fc\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_05d4: .word 0x889\n"
-    ".Lsupermarket_9_05d8:\n"
-    "ldr r0, [r3, #8]\n"
-    "ldr r2, [r0, #0xc]\n"
-    "adds r0, r3, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    "ldr r0, .Lsupermarket_9_05f8\n"
-    "str r0, [sp, #0x18]\n"
-    "add sp, #0xd8\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".Lsupermarket_9_05f8: .word __vt_23IndexedResourceProvider\n"
-    "\n"
-);
+                    }
+                    dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
+                    phase = receipt_phase;
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    // Preserve the same receiver-first order on cancellation.
+                    register ShopScreenCore * screen asm("r0") = this;
+                    SetShopMessageText(screen, gText_Supermarket_FoodPurchaseConfirmation);
+                    dialog.ShowPortrait(TALK_PORTRAIT_JEFF_AFRAID);
+                    *current_phase = receipt_phase;
+                } else if (quantity_selector.IsActive()) {
+                    quantity_selector.Update();
+                }
+                break;
+            case ShowFoodPurchaseReceipt:
+                if (dialog_state == SeedShopNoticeComplete) {
+                    *current_phase = FadeOutFoodPurchase;
+                    closing = true;
+                    EndHardwareBlend(&active_fade->blend, SeedShopFadeStep, 1, 1);
+                    GetHardwareCommandList(&state)->Append(*fade_slot);
+                }
+                break;
+            case FadeOutFoodPurchase:
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 SupermarketPurchaseScene::SupermarketPurchaseScene(
     SceneTransitionOwner next, GameStateSaveImage * image,
