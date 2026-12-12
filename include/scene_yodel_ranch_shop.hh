@@ -19,8 +19,6 @@ struct YodelRanchAnimalSaleEntry {
 // Native 12 by 2 tile label, preceded by one untouched word.
 struct YodelRanchNameTiles {
     YodelRanchNameTiles() {}
-    u32 TileBytes() const { return sizeof(tiles); }
-    u32 const * TileData() const { return tiles; }
     void Clear()
     {
         UiTextTileDimensions size(12, 2);
@@ -28,9 +26,11 @@ struct YodelRanchNameTiles {
     }
     void Draw(char const * text)
     {
+        // Keep the foreground separate from the background argument during Thumb reload.
+        u32 foreground = 1;
         UiTextTileDimensions size(12, 2);
         DrawStringTo2DGfxBufferExt(size.Pack(), tiles,
-            0, 0, text, 0, 1);
+            0, 0, text, 0, foreground);
     }
     u32 unk_00;
     u32 tiles[12 * 2 * 8];
